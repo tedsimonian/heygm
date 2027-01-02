@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { prose, repair, story, validation } from "../../../tests/e2e/captainSizedRecord";
+import { prose, repair, story, validation } from "../../../tests/e2e/personSizedRecord";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -8,14 +8,14 @@ import { seedTask } from "./seedTask";
 import { graphFor, type LiveFacts, viewOf } from "./taskView";
 
 /**
- * INF-15579's approved plan, part board-cache: the board's row cache keeps
+ * An approved plan, part board-cache: the board's row cache keeps
  * only the fields its rows read, and reads the rest from the record when
- * something asks, so "every screen, phone and first mate read of the board
+ * something asks, so "every screen, phone and GM read of the board
  * must still get the fields it shows; a dropped field shows blank" never
  * happens. A bounded check over every row shape the lean copy branches on
  * (`SHAPES`: 3 brief sizes x 2 intents x 3 report shapes x 8 sets of
  * delivery words x 3 closes = 432), each built by the app's own writers with
- * the saved words of a long-used home's rows (`tests/e2e/captainSizedRecord.ts`):
+ * the saved words of a long-used home's rows (`tests/e2e/personSizedRecord.ts`):
  *
  * 1. Every field of a kept closed row reads back as the saved record's.
  * 2. A kept closed row's view equals the whole record's view, and building
@@ -100,14 +100,14 @@ function seedRow(f: ReturnType<typeof taskProtocolFixture>, shape: Shape, index:
       ...(shape.delivery.includes("ciRepair") ? { ciRepair: repair(id, 1_500, at) } : {}),
     });
   if (shape.close === "done")
-    f.tasks.close(id, { status: "done", reason: "landed", actor: "captain" });
+    f.tasks.close(id, { status: "done", reason: "landed", actor: "person" });
   if (shape.close === "dropped")
-    f.tasks.close(id, { status: "dropped", reason: "discarded", actor: "captain" });
+    f.tasks.close(id, { status: "dropped", reason: "discarded", actor: "person" });
   f.tick(1_000);
   return id;
 }
 
-describe("the board's lean closed rows (INF-15579, part board-cache)", () => {
+describe("the board's lean closed rows (HGM-15579, part board-cache)", () => {
   it("covers every row shape the lean copy branches on", () => {
     expect(SHAPES).toHaveLength(432);
     expect(new Set(SHAPES.map((shape) => JSON.stringify(shape))).size).toBe(432);
@@ -166,13 +166,8 @@ describe("the board's lean closed rows (INF-15579, part board-cache)", () => {
         // The refresh keeps the row again from what the writer saved; a live
         // row reaches the cache closed this way.
         if (shape.close === "live")
-          f.tasks.close(id, { status: "done", reason: "landed", actor: "captain" });
-        else
-          f.tasks.updateFields(
-            id,
-            { title: `Keep the board current ${index}, renamed` },
-            "firstmate",
-          );
+          f.tasks.close(id, { status: "done", reason: "landed", actor: "person" });
+        else f.tasks.updateFields(id, { title: `Keep the board current ${index}, renamed` }, "gm");
         const again = vi.spyOn(f.tasks, "get");
         const board = f.protocol.board();
         const refreshReads = again.mock.calls.filter(([read]) => read === id);

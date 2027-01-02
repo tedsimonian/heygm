@@ -32,7 +32,7 @@ On the stage the aside is framed (`--line-1`, `--radius-m`, `--bg-1`, 560px); in
 - **Two ways in:** "How do you want to connect OpenRouter?" with a primary small Button "Sign in with your browser", a secondary "API key" and a ghost Cancel; a provider with one way in goes at once.
   Codex asks the same way, with "Sign in with a device code" as the secondary, so no provider's inner words show.
 - **Terms to read first** (Antigravity on a Google AI plan): the title in `--fg-1` weight 500, its sentences as `--text-sm` `--fg-2` lines, its links as small text links that open in the browser, then a primary small Button that starts the sign-in beside a ghost "Not now"; nothing runs until the primary is pressed.
-- **A browser page:** one `--text-sm` line, the full sign-in address in a selectable, scrollable mono box (`.fm-sign-in-url`), and small secondary Buttons "Open the sign-in page" and "Copy address", with an inline "Address copied."; when no browser opened, a `--danger` `role="alert"` line says so.
+- **A browser page:** one `--text-sm` line, the full sign-in address in a selectable, scrollable mono box (`.gm-sign-in-url`), and small secondary Buttons "Open the sign-in page" and "Copy address", with an inline "Address copied."; when no browser opened, a `--danger` `role="alert"` line says so.
 - **A device code:** one `--text-sm` line with the code in a mono `--bg-3` chip with wide tracking.
 - **A key:** a mono password Input with a primary Submit, under a line saying where the key comes from.
 

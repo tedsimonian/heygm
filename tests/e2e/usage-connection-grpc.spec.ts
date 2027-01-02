@@ -5,13 +5,13 @@ import { USAGE_CONNECTION_FILE } from "../../src/core/usageReport/usageConnectio
 import * as m from "../../src/shared/i18n/messages.generated";
 import { type GrpcReceived, grpcCollectorStandIn } from "../helpers/otlpProto";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { leaveSettings } from "./handoverCards";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 const TOKEN = "glc_invented-grafana-cloud-token";
@@ -28,11 +28,11 @@ function metricNames(received: GrpcReceived[]): string[] {
 }
 
 /**
- * INF-10595's approved plan, part 2 (docs/usage-report.md, "The person's
+ * An approved plan, part 2 (docs/usage-report.md, "The person's
  * reporting connection"): the person chooses OTLP/gRPC for their reporting
  * connection in Settings → Intelligence, reached by keys, with an
  * Authorization header kept in Secrets; Edit shows the choice again, and
- * quitting sends the crew's turn to their collector as OTLP/gRPC Export
+ * quitting sends the studio's turn to their collector as OTLP/gRPC Export
  * calls carrying the header, applied inside Secrets. The app, its Secrets
  * controller and its sending are real; custody is the Secrets harness's
  * disposable stand-in, the model is the mock provider and the collector a
@@ -97,7 +97,7 @@ test("the person's reporting connection sends over OTLP/gRPC with its kept heade
       await expect(form).toHaveCount(0);
     });
 
-    await test.step("the crew takes a turn", async () => {
+    await test.step("the studio takes a turn", async () => {
       await leaveSettings(page);
       const input = promptInput(page);
       await expect(input).toBeEnabled();
@@ -112,7 +112,7 @@ test("the person's reporting connection sends over OTLP/gRPC with its kept heade
           { timeout: 30_000 },
         )
         .toBe(true);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
     });
 
     await test.step("quitting sends Export calls with the kept header", async () => {

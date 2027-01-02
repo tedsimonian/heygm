@@ -3,7 +3,7 @@ import { englishOf, type Said, type SaidPart, said, wordSaid } from "./i18n/said
 
 /**
  * Restart (docs/devices.md, "Restarting"): what Settings → Devices and the
- * first mate's `device-restart` get back from `inf:devices:restart`, as
+ * GM's `device-restart` get back from `gm:devices:restart`, as
  * typed data. `restarted` once it was asked to restart there, with `back`
  * when it said hello again within the wait; `letGo` when Restart later let
  * it go while its work was being saved, with nothing restarted; `refused`
@@ -18,8 +18,8 @@ export const DEVICE_RESTART_REFUSALS = [
   "not-logged-in",
   /** An update, a move, a removal or another restart settles it now. */
   "busy",
-  /** It left for another first mate. */
-  "other-firstmate",
+  /** It left for another GM. */
+  "other-gm",
   /** It was reached and the restart did not happen: its service manager refused, or the answer was lost. */
   "failed",
 ] as const;
@@ -55,11 +55,8 @@ export function restartRefusalSaid(
       return [said("devicesRestartNotLoggedIn", { device }), said("devicesRestartNotLoggedInNext")];
     case "busy":
       return [said("devicesRestartBusy", { device }), said("devicesRestartBusyNext")];
-    case "other-firstmate":
-      return [
-        said("devicesRestartOtherFirstmate", { device }),
-        said("devicesRestartOtherFirstmateNext"),
-      ];
+    case "other-gm":
+      return [said("devicesRestartOtherGm", { device }), said("devicesRestartOtherGmNext")];
     case "failed":
       return [said("devicesRestartFailed", { device }), said("devicesRestartFailedNext")];
   }

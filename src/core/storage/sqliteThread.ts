@@ -6,7 +6,7 @@ import type { SessionFileLook, SessionFileRead } from "./sessionReader";
 /**
  * SQLite databases, and the transcripts they index, on a thread of their
  * own, for disk work the main thread must never wait on: the completion
- * journal (`SessionCompletionStore`), which reads a crewmate's transcript as
+ * journal (`SessionCompletionStore`), which reads a helper's transcript as
  * it grows and commits what it found, the start's read of the live tasks
  * (`readLiveTasksAhead`), and the folding of the record's write-ahead log
  * (`foldLogOffThread`). Each waits for the disk, and on a busy disk those

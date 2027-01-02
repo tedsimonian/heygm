@@ -3,7 +3,7 @@ import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
 import { appPathsFor } from "../paths";
-import { boundTool, FIRSTMATE_TOOLS } from "../session/tools";
+import { boundTool, GM_TOOLS } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
 import { seatSessionSpec } from "./seat";
 
@@ -26,9 +26,9 @@ describe("seatSessionSpec", () => {
     });
     const tools = [typed];
     const spec = seatSessionSpec({
-      paths: appPathsFor("/tmp/firstmate"),
+      paths: appPathsFor("/tmp/gm"),
       binding: fakeBinding(),
-      model: { provider: "fm-mock", id: "mock-1" },
+      model: { provider: "gm-mock", id: "mock-1" },
       tools,
     });
     expect(spec.builtins).toBe("none");
@@ -38,12 +38,12 @@ describe("seatSessionSpec", () => {
     }
   });
 
-  it("serves the short-name sentence only to a Claude seat, and stamps the prompt it served (INF-3718)", () => {
+  it("serves the short-name sentence only to a Claude seat, and stamps the prompt it served", () => {
     const specFor = (binding: Parameters<typeof seatSessionSpec>[0]["binding"]) =>
       seatSessionSpec({
-        paths: appPathsFor("/tmp/firstmate"),
+        paths: appPathsFor("/tmp/gm"),
         binding,
-        model: { provider: "fm-mock", id: "mock-1" },
+        model: { provider: "gm-mock", id: "mock-1" },
         tools: [],
       });
     const claude = specFor({ backend: "claude", accountId: "claude-1" });
@@ -59,8 +59,8 @@ describe("seatSessionSpec", () => {
     }
   });
 
-  it("offers no filesystem tool in the Firstmate tool set", () => {
-    const names = FIRSTMATE_TOOLS.map((tool) => tool.name);
+  it("offers no filesystem tool in the GM tool set", () => {
+    const names = GM_TOOLS.map((tool) => tool.name);
     for (const name of FILESYSTEM_TOOL_NAMES) {
       expect(names, name).not.toContain(name);
     }

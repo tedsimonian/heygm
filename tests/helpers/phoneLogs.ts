@@ -5,7 +5,7 @@ import { createInterface } from "node:readline";
 import { keepPhoneDiagnostic } from "../../scripts/phone-checks.ts";
 import { budgetTimer } from "./budgets.ts";
 
-/** INF-1122: keep the owned simulator's log before XCTest can tear its domain down.
+/** Keep the owned simulator's log before XCTest can tear its domain down.
  * A post-failure `simctl spawn log show` can no longer enter that domain. This live
  * stream retains everything it heard, including the reason it stopped, and joins
  * both pipes and its evidence writer before the simulator is deleted.

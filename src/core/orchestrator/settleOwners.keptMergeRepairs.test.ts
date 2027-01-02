@@ -1,12 +1,12 @@
 /**
- * The captain's kept merge approval (FI3-304) through merges made
+ * The person's kept merge approval through merges made
  * elsewhere, other pull requests and repairs: a pull request merged by hand,
  * a merge card shown for one pull request among several, repairs declared
  * with their impact and their independent assessment, the host's branch
  * rules, and every way the approval is taken back.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
- * The kept merge fixture (tests/helpers/crewHarnessGit.ts) is a real project
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
+ * The kept merge fixture (tests/helpers/studioHarnessGit.ts) is a real project
  * folder.
  */
 
@@ -17,16 +17,24 @@ import { REPAIR_ASSESSMENT_SOURCE } from "@shared/checkRepair";
 import type { MergeReview } from "@shared/mergeReview";
 import { CHECK_WORDS, MERGE_WORDS } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
+import { AT, CODEX, row, snapshot } from "../../../tests/helpers/placedWorkRecord";
+import {
+  haiku,
+  opus,
+  type SpentReading,
+  spentClaudeRouter,
+} from "../../../tests/helpers/spentClaudeRouter";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   reportTurn,
   SETTLE_MERGE,
   settleLines,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import {
   APPROVED,
   approved,
@@ -39,15 +47,7 @@ import {
   REPAIRED,
   repair,
   repairTurn,
-} from "../../../tests/helpers/crewHarnessGit";
-import { deferred } from "../../../tests/helpers/deferred";
-import { AT, CODEX, row, snapshot } from "../../../tests/helpers/placedWorkRecord";
-import {
-  haiku,
-  opus,
-  type SpentReading,
-  spentClaudeRouter,
-} from "../../../tests/helpers/spentClaudeRouter";
+} from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ForgeError, type ForgePull } from "../forge";
 import { buildModelsCatalog } from "../quota/catalog";
@@ -69,10 +69,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("CrewSupervisor", () => {
-  describe("the captain's kept merge approval (FI3-304)", () => {
+describe("StudioSupervisor", () => {
+  describe("the person's kept merge approval", () => {
     it("self-merging preserves explicit withdrawal and unrelated decisions", async () => {
       const h = await kept();
       h.supervisor.withdrawMergeApproval(h.taskId);
@@ -88,10 +88,10 @@ describe("CrewSupervisor", () => {
       ).toBe("autonomy-off");
       expect(h.forge.merges).toEqual([]);
       const other = await approved();
-      // INF-2744: with its merge card up the app merges itself; this reads the first mate's merge.
+      // With its merge card up the app merges itself; this reads the GM's merge.
       other.supervisor.cards.takeDown(other.card.id, "The GM merges this one.");
       editPolicies(other, { autonomy: true });
-      other.tasks.placement.setGate(other.taskId, { kind: "captain", ref: "unrelated-decision" });
+      other.tasks.placement.setGate(other.taskId, { kind: "person", ref: "unrelated-decision" });
       expect(
         (await other.supervisor.settling.settle.settleTaskDetailed(other.taskId, "merge-pr")).text,
       ).toContain("the task is parked on the user");
@@ -100,7 +100,7 @@ describe("CrewSupervisor", () => {
 
     it("explains a sent merge while accepting the next policy, without pretending the request can be stopped", async () => {
       const h = await approved();
-      // INF-2744: with its merge card up the app merges itself; this reads the first mate's merge.
+      // With its merge card up the app merges itself; this reads the GM's merge.
       h.supervisor.cards.takeDown(h.card.id, "The GM merges this one.");
       editPolicies(h, { autonomy: true });
       const sent = deferred<void>();
@@ -121,10 +121,10 @@ describe("CrewSupervisor", () => {
       expect(h.tasks.get(h.taskId)?.status).toBe("done");
     });
 
-    it("closes a task whose pull request was merged on GitHub by hand as merged, on the Firstmate's own settle (FI3-213)", async () => {
+    it("closes a task whose pull request was merged on GitHub by hand as merged, on the GM's own settle", async () => {
       const harness = await approved();
       const { supervisor, tasks, taskId, forge } = harness;
-      // The project asks before merging: while #7 is open, the merge is the captain's.
+      // The project asks before merging: while #7 is open, the merge is the person's.
       expect(supervisor.facts.taskAutonomy(taskId)).toBe(false);
       expect(
         (await supervisor.settling.settle.settleTaskDetailed(taskId, "merge-pr")).refusal?.refused,
@@ -139,7 +139,7 @@ describe("CrewSupervisor", () => {
       expect(forge.merges).toEqual([]);
     });
 
-    it("closes it as merged on the captain's click too, sending nothing to GitHub (FI3-213)", async () => {
+    it("closes it as merged on the person's click too, sending nothing to GitHub", async () => {
       const harness = await approved();
       harness.forge.merged = true;
       harness.supervisor.cardActions.act(harness.card.id, "merge");
@@ -152,21 +152,21 @@ describe("CrewSupervisor", () => {
       expect(harness.forge.merges).toEqual([]);
     });
 
-    // INF-2490, the captain's q2 "fix now": RUU-35's release pull request,
-    // on release-please's branch, merged while autonomy was on, and the first
-    // mate's merge refused it as another branch's pull request. It closes as
+    // The person's q2 "fix now": RUU-35's release pull request,
+    // on release-please's branch, merged while autonomy was on, and the
+    // GM's merge refused it as another branch's pull request. It closes as
     // merged with autonomy on or off, once none of the task's other pull
     // requests reads open (q4).
     it.each([
       ["on", true],
       ["off", false],
     ] as const)(
-      "closes as merged on the GM's settle with autonomy %s, once none of the task's other pull requests is open (INF-2490)",
+      "closes as merged on the GM's settle with autonomy %s, once none of the task's other pull requests is open (HGM-2490)",
       async (_label, autonomy) => {
         const harness = await approved({ referenced: true });
         const { supervisor, tasks, taskId, forge } = harness;
         if (autonomy) {
-          // INF-2744: with its merge card up the app merges itself; this reads the first mate's merge.
+          // With its merge card up the app merges itself; this reads the GM's merge.
           supervisor.cards.takeDown(harness.card.id, "The GM merges this one.");
           editPolicies(harness, { autonomy: true });
         }
@@ -182,7 +182,7 @@ describe("CrewSupervisor", () => {
           number: 8,
           headSha: REPAIRED,
           base: "main",
-          branch: "fm/task-next",
+          branch: "heygm/task-next",
           method: "squash",
           title: "fix: label the meter",
           at: Date.now(),
@@ -200,50 +200,50 @@ describe("CrewSupervisor", () => {
       },
     );
 
-    // INF-2546 R11, the captain's "with autonomy on, the first mate merges
-    // the finishing change": the first mate's settle merges the task's
+    // The person's "with autonomy on, the GM merges
+    // the finishing change": the GM's settle merges the task's
     // current change - here another branch's pull request - once, and closes
     // the task as merged; with autonomy off the same settle sends nothing.
-    it("merges the current change on another branch on the first mate's settle with autonomy on, and closes the task as merged (INF-2546)", async () => {
+    it("merges the current change on another branch on the GM's settle with autonomy on, and closes the task as merged", async () => {
       const harness = await approved({ referenced: true });
       const { supervisor, tasks, taskId, forge } = harness;
       expect(tasks.get(taskId)?.delivery?.checkTarget).toMatchObject({
         number: 7,
-        branch: "fm/task-earlier",
+        branch: "heygm/task-earlier",
       });
       const held = await supervisor.settling.settle.settleTaskDetailed(taskId, "merge-pr");
       expect(held.text).not.toContain("Merged");
       expect(forge.merges).toEqual([]);
       expect(tasks.get(taskId)?.status).not.toBe("done");
-      // INF-1879: putting the question away grants no permission and leaves it open.
-      // With autonomy on, its author withdraws the now-unnecessary question before the first mate merges.
+      // Putting the question away grants no permission and leaves it open.
+      // With autonomy on, its author withdraws the now-unnecessary question before the GM merges.
       supervisor.close(harness.card.id);
       await tick();
       expect(harness.cards().find((card) => card.id === harness.card.id)?.minimized).toBe(true);
       expect(forge.merges).toEqual([]);
-      // INF-2744: its author withdraws the question before autonomy turns on,
+      // Its author withdraws the question before autonomy turns on,
       // or the app would merge from the card itself.
       await harness.specs[0]?.onCloseCard?.({
         cardId: harness.card.id,
         reason: "The GM owns this merge.",
       });
       editPolicies(harness, { autonomy: true });
-      harness.crewmate.finishPrompt();
+      harness.helper.finishPrompt();
       await tick();
       const result = await supervisor.settling.settle.settleTaskDetailed(taskId, "merge-pr");
       expect(result.text).toContain("Merged #7");
       expect(forge.merges).toEqual([APPROVED]);
       expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "merged" });
       expect(
-        tasks.changesFor(taskId).find((change) => change.head.branch === "fm/task-earlier")
+        tasks.changesFor(taskId).find((change) => change.head.branch === "heygm/task-earlier")
           ?.receipt,
       ).toMatchObject({ outcome: "merged", reason: "merged" });
     });
 
-    // INF-2546 R8, the captain's keep-open fallback: another pull request on
-    // the task that cannot be read may still be open, so the first mate's
+    // The person's keep-open fallback: another pull request on
+    // the task that cannot be read may still be open, so the GM's
     // merge of the already-merged change keeps the task open and says so.
-    it("keeps the task open on the first mate's settle while another of its pull requests cannot be read (INF-2546)", async () => {
+    it("keeps the task open on the GM's settle while another of its pull requests cannot be read", async () => {
       const harness = await approved({ referenced: true });
       const { supervisor, tasks, taskId, forge } = harness;
       forge.merged = true;
@@ -257,7 +257,7 @@ describe("CrewSupervisor", () => {
         number: 8,
         headSha: REPAIRED,
         base: "main",
-        branch: "fm/task-next",
+        branch: "heygm/task-next",
         method: "squash",
         title: "fix: label the meter",
         at: Date.now(),
@@ -279,13 +279,13 @@ describe("CrewSupervisor", () => {
       expect(forge.merges).toEqual([]);
     });
 
-    // INF-2525, the captain's words: "if they both got raised, then we
+    // The person's words: "if they both got raised, then we
     // should make sure the merge card doesn't close the task directly", and
     // their written-in answer: "it should become the agent's judgment for
     // what's the appropriate next steps". A question up beside the merge
-    // card: the click merges, the task and the question stay, the crewmate
+    // card: the click merges, the task and the question stay, the helper
     // hears what is still open, and only its own next step closes the task.
-    it("merges on the captain's click with a question open, keeps the task and the question, and closes as merged once it is settled (INF-2525)", async () => {
+    it("merges on the person's click with a question open, keeps the task and the question, and closes as merged once it is settled", async () => {
       const h = await approved();
       await h.specs[0]?.onCard?.({
         title: "Which unit should the meter show?",
@@ -301,7 +301,7 @@ describe("CrewSupervisor", () => {
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
       await vi.waitFor(() =>
-        expect(h.crewmate.promptCalls.join("\n")).toContain(
+        expect(h.helper.promptCalls.join("\n")).toContain(
           'because the card "Which unit should the meter show?" on this task is still open',
         ),
       );
@@ -312,23 +312,23 @@ describe("CrewSupervisor", () => {
       });
       const question = h.cards().find((card) => card.title === "Which unit should the meter show?");
       expect(question).toBeDefined();
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       const held = await h.supervisor.settling.settle.settleTaskDetailed(h.taskId, "merge-pr");
       expect(held.text).toContain(
         'the card "Which unit should the meter show?" on this task is still open',
       );
       expect(h.tasks.get(h.taskId)?.status).toBe("active");
-      h.supervisor.closeCard(question?.id ?? "", { kind: "crewmate", taskId: h.taskId });
+      h.supervisor.closeCard(question?.id ?? "", { kind: "helper", taskId: h.taskId });
       const result = await h.supervisor.settling.settle.settleTaskDetailed(h.taskId, "merge-pr");
       expect(result.text).toBe("#7 is already merged on GitHub.");
       expect(h.tasks.get(h.taskId)).toMatchObject({ status: "done", closedReason: "merged" });
       expect(h.forge.merges).toEqual([APPROVED]);
     });
 
-    // INF-2525: another of the task's pull requests still open keeps it open
-    // past the captain's merge of the finishing change too.
-    it("merges on the captain's click with another pull request open and keeps the task open (INF-2525)", async () => {
+    // Another of the task's pull requests still open keeps it open
+    // past the person's merge of the finishing change too.
+    it("merges on the person's click with another pull request open and keeps the task open", async () => {
       const h = await approved();
       const next: MergeReview = {
         id: "review-next",
@@ -339,7 +339,7 @@ describe("CrewSupervisor", () => {
         number: 8,
         headSha: REPAIRED,
         base: "main",
-        branch: "fm/task-next",
+        branch: "heygm/task-next",
         method: "squash",
         title: "fix: label the meter",
         at: Date.now(),
@@ -349,22 +349,20 @@ describe("CrewSupervisor", () => {
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
       await vi.waitFor(() =>
-        expect(h.crewmate.promptCalls.join("\n")).toContain(
-          "because #8 on this task is still open",
-        ),
+        expect(h.helper.promptCalls.join("\n")).toContain("because #8 on this task is still open"),
       );
       expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", delivery: { ci: "merged" } });
     });
 
-    // INF-2626, fix 1 (the captain's "File the checked fixes"): a task whose own
+    // Fix 1 (the person's "File the checked fixes"): a task whose own
     // pull request closed unmerged while another task's merged pull request
     // delivered its work held open, because no close it tried fit. settle_task's
     // description now names carried_on for it; this is that route working.
-    it("closes a task whose own pull request closed unmerged, delivered by another task's merged one, done through carried_on (INF-2626)", async () => {
+    it("closes a task whose own pull request closed unmerged, delivered by another task's merged one, done through carried_on", async () => {
       const h = await approved();
       h.supervisor.close(h.card.id);
       await tick();
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       h.forge.changeFor = async () => null;
       h.forge.pull = async (number: number): Promise<ForgePull> =>
@@ -396,7 +394,7 @@ describe("CrewSupervisor", () => {
       seedDelivery(h.tasks, carrier.id, { prNumber: 65, ci: "merged" });
 
       // The merge close reads its own closed #7, so it cannot close it.
-      // INF-2744: with its merge card up the app merges itself; this reads the first mate's merge.
+      // With its merge card up the app merges itself; this reads the GM's merge.
       h.supervisor.cards.takeDown(h.card.id, "The GM merges this one.");
       editPolicies(h, { autonomy: true });
       const merge = await h.supervisor.settling.settle.settleTaskDetailed(h.taskId, "merge-pr");
@@ -416,9 +414,9 @@ describe("CrewSupervisor", () => {
       expect(h.forge.merges).toEqual([]);
     });
 
-    // INF-2490: a merge card names one change, finishing or continuing, so
+    // A merge card names one change, finishing or continuing, so
     // its line can say whether the click closes the task.
-    it("refuses a card that offers both the finishing merge and a continuing one (INF-2490)", async () => {
+    it("refuses a card that offers both the finishing merge and a continuing one", async () => {
       const h = await approved({ referenced: true });
       const review = h.tasks.get(h.taskId)?.delivery?.mergeReviews?.[0];
       if (!review) throw new Error("Missing review");
@@ -442,21 +440,21 @@ describe("CrewSupervisor", () => {
       expect(h.cards().some((card) => card.title === "Merge both")).toBe(false);
     });
 
-    // INF-2546 R1, under the captain's "several changes per task, one per
+    // Under the person's "several changes per task, one per
     // PR": a merge card offers the change it was shown for. Once check_change
     // makes another pull request current, a click that approves no head -
-    // the first mate's merge card, carrying no story - merges nothing; the
-    // crewmate's merge card, whose click approves its pull request's
-    // version, merges that pull request and never the current one (INF-2746:
+    // the GM's merge card, carrying no story - merges nothing; the
+    // helper's merge card, whose click approves its pull request's
+    // version, merges that pull request and never the current one (an earlier task:
     // "every request to merge a PR ... a request is just like calling a tool").
-    it("merges only the pull request a merge card was shown for once another is current, and refuses a click that approves no head (INF-2546, INF-2746)", async () => {
+    it("merges only the pull request a merge card was shown for once another is current, and refuses a click that approves no head", async () => {
       const h = await approved();
       expect(h.tasks.get(h.taskId)?.delivery?.completionOffers?.at(-1)).toMatchObject({
         cardId: h.card.id,
         prNumber: 7,
         shownFor: 7,
       });
-      const firstmateCard = h.supervisor.addFirstmateCard({
+      const gmCard = h.supervisor.addGmCard({
         taskId: h.taskId,
         title: "The meter fix is ready to merge",
         body: "<p>The checks passed on the meter fix.</p>",
@@ -467,9 +465,7 @@ describe("CrewSupervisor", () => {
         ],
       });
       expect(
-        h.tasks
-          .get(h.taskId)
-          ?.delivery?.completionOffers?.find((offer) => offer.cardId === firstmateCard),
+        h.tasks.get(h.taskId)?.delivery?.completionOffers?.find((offer) => offer.cardId === gmCard),
       ).toMatchObject({ shownFor: 7 });
       const next: MergeReview = {
         id: "review-next",
@@ -480,13 +476,13 @@ describe("CrewSupervisor", () => {
         number: 8,
         headSha: REPAIRED,
         base: "main",
-        branch: "fm/task-next",
+        branch: "heygm/task-next",
         method: "squash",
         title: "fix: label the meter",
         at: Date.now(),
       };
       seedDelivery(h.tasks, h.taskId, { mergeReviews: [next], checkTarget: next });
-      expect(() => h.supervisor.cardActions.act(firstmateCard, "merge")).toThrow(
+      expect(() => h.supervisor.cardActions.act(gmCard, "merge")).toThrow(
         CardChoiceUnavailableError,
       );
       await tick();
@@ -509,7 +505,7 @@ describe("CrewSupervisor", () => {
       });
       const { repo } = await h.repos.setup({ kind: "init", name: "other-meter" });
       h.repos.configure(repo.id, { origin: destination, delivery: "direct-pr" });
-      const branch = "fm/task-other-meter";
+      const branch = "heygm/task-other-meter";
       other.referencedBranch = branch;
       const read = other.pull.bind(other);
       other.pull = async (number) => ({ ...(await read(number)), headRepo: "o/other" });
@@ -548,13 +544,13 @@ describe("CrewSupervisor", () => {
       });
     });
 
-    // Re-review INF-2546 R1, under the same words: the change a merge card
+    // Re-review an earlier task, under the same words: the change a merge card
     // was shown for is kept apart from the head it approves. An offer the
     // same card makes again at a moved head approves no head, so its click
-    // refuses once another pull request is current; four later first mate
+    // refuses once another pull request is current; four later GM
     // cards do not push an open card's offer out, so that card's click still
-    // merges the pull request it was shown for (INF-2746).
-    it("keeps the change a merge card was shown for when its offer approves no head and after four later cards, refusing a click that approves no head once another change is current (INF-2546)", async () => {
+    // merges the pull request it was shown for.
+    it("keeps the change a merge card was shown for when its offer approves no head and after four later cards, refusing a click that approves no head once another change is current", async () => {
       const h = await approved();
       const offerOf = (cardId: string) =>
         h.tasks
@@ -587,7 +583,7 @@ describe("CrewSupervisor", () => {
       expect(offerOf(again.id)).toMatchObject({ headSha: REPAIRED, shownFor: 7 });
       expect(offerOf(again.id)?.prNumber).toBeUndefined();
       for (const title of ["One", "Two", "Three", "Four"])
-        h.supervisor.addFirstmateCard({
+        h.supervisor.addGmCard({
           taskId: h.taskId,
           title: `GM card ${title}`,
           body: "<p>The checks passed on the meter fix.</p>",
@@ -608,7 +604,7 @@ describe("CrewSupervisor", () => {
         number: 8,
         headSha: REPAIRED,
         base: "main",
-        branch: "fm/task-next",
+        branch: "heygm/task-next",
         method: "squash",
         title: "fix: label the meter",
         at: Date.now(),
@@ -620,10 +616,10 @@ describe("CrewSupervisor", () => {
       await tick();
       expect(h.forge.merges).toEqual([]);
       expect(h.tasks.get(h.taskId)?.status).not.toBe("done");
-      // The app took that card's Merge off and told its crewmate (INF-4031),
+      // The app took that card's Merge off and told its helper,
       // whose turn ends before the kept approval's attempt.
-      expect(h.crewmate.promptCalls.join("\n")).toContain(`Your merge card ${again.id}`);
-      h.crewmate.finishPrompt();
+      expect(h.helper.promptCalls.join("\n")).toContain(`Your merge card ${again.id}`);
+      h.helper.finishPrompt();
       await tick();
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.authorization()).toMatchObject({ target: { prNumber: 7 } }));
@@ -633,14 +629,14 @@ describe("CrewSupervisor", () => {
       expect(h.forge.merges).toEqual([]);
     });
 
-    // Re-review INF-2546 R3, under the captain's "several changes per task,
-    // one per PR": the captain's click on a continuing merge of the task's
+    // Re-review an earlier task, under the person's "several changes per task,
+    // one per PR": the person's click on a continuing merge of the task's
     // own pull request makes it current with its own number, so the approval
     // is of the change the slot names and it merges, keeping the task open.
-    it("merges the task's own pull request on a continuing merge card clicked while another pull request was current (INF-2546)", async () => {
+    it("merges the task's own pull request on a continuing merge card clicked while another pull request was current", async () => {
       const h = await approved();
       h.forge.referencedBranch = h.tasks.get(h.taskId)?.branch;
-      expect(await h.checkService.checkTool.checkForCrew(h.taskId, { pull: 7 })).toContain(
+      expect(await h.checkService.checkTool.checkForStudio(h.taskId, { pull: 7 })).toContain(
         "Merge review",
       );
       const own = h.tasks
@@ -651,7 +647,7 @@ describe("CrewSupervisor", () => {
         ...own,
         id: "review-other",
         number: 8,
-        branch: "fm/task-other",
+        branch: "heygm/task-other",
         headSha: REPAIRED,
       };
       seedDelivery(h.tasks, h.taskId, {
@@ -685,12 +681,12 @@ describe("CrewSupervisor", () => {
       expect(h.tasks.get(h.taskId)?.status).not.toBe("done");
     });
 
-    it("mints an approval of the offer the captain saw at the head its checks read, and keeps it through a 405 conflict", async () => {
+    it("mints an approval of the offer the person saw at the head its checks read, and keeps it through a 405 conflict", async () => {
       const { authorization, card, tasks, taskId, ops, forge } = await kept();
       expect(authorization()).toMatchObject({
         version: 1,
         status: "standing",
-        issuer: "captain",
+        issuer: "person",
         approvedHead: APPROVED,
         lineage: [],
         card: { id: card.id, offerId: card.offerId, actionId: "merge" },
@@ -706,7 +702,7 @@ describe("CrewSupervisor", () => {
       expect(forge.merges).toEqual([]);
     });
 
-    it("merges a repair declared with impact none once, when the crewmate's turn ends, with no second click or card", async () => {
+    it("merges a repair declared with impact none once, when the helper's turn ends, with no second click or card", async () => {
       const harness = await kept();
       let said: string | undefined;
       await repairTurn(harness, async () => {
@@ -761,14 +757,14 @@ describe("CrewSupervisor", () => {
       expect(harness.authorization()?.lineage).toHaveLength(1);
     });
 
-    // INF-9847, the captain's ask that a batch repair not wait for their click: a repair that
-    // changed the approved work ends the approval, and holds the merge for the captain only
-    // when the captain decides the new card: neither the task merges on its own at that
+    // The person's ask that a batch repair not wait for their click: a repair that
+    // changed the approved work ends the approval, and holds the merge for the person only
+    // when the person decides the new card: neither the task merges on its own at that
     // moment nor the merge question decides its merges.
-    it("holds an unknown impact until the crewmate decides it, and on a task that merges on its own ends on changed-work with no hold, so the app merges its new card (INF-9847)", async () => {
+    it("holds an unknown impact until the helper decides it, and on a task that merges on its own ends on changed-work with no hold, so the app merges its new card", async () => {
       const harness = await kept();
       editPolicies(harness, { autonomy: true });
-      expect(harness.authorization()).toMatchObject({ status: "standing", issuer: "captain" });
+      expect(harness.authorization()).toMatchObject({ status: "standing", issuer: "person" });
       await repairTurn(harness, async () => {
         harness.forge.headSha = REPAIRED;
         await harness.declare(repair("unknown"));
@@ -815,9 +811,9 @@ describe("CrewSupervisor", () => {
       expect(harness.forge.merges).toEqual([]);
     });
 
-    // INF-9808's fix v2: the app's own approval of a batch repair's first fix, ended by an
+    // A fix v2: the app's own approval of a batch repair's first fix, ended by an
     // honest changed-work declaration, left the second fix waiting hours for a click.
-    it("ends the app's own approval on changed-work with no hold, names it, and the app approves the new card once its checks pass (INF-9847)", async () => {
+    it("ends the app's own approval on changed-work with no hold, names it, and the app approves the new card once its checks pass", async () => {
       const harness = await approved();
       harness.forge.refuse = new ForgeError("refused", conflict);
       editPolicies(harness, { autonomy: true });
@@ -844,7 +840,7 @@ describe("CrewSupervisor", () => {
       expect(card?.actions ?? []).toEqual([]);
     });
 
-    it("keeps holding on a task that merges on its own when the captain withdraws the approval or their newer guidance changes the work (INF-9847)", async () => {
+    it("keeps holding on a task that merges on its own when the person withdraws the approval or their newer guidance changes the work", async () => {
       const withdrawn = await kept();
       editPolicies(withdrawn, { autonomy: true });
       withdrawn.supervisor.withdrawMergeApproval(withdrawn.taskId);
@@ -857,18 +853,18 @@ describe("CrewSupervisor", () => {
       const guided = await kept();
       editPolicies(guided, { autonomy: true });
       expect(
-        await guided.supervisor.steer.steerFromCrewmateTab(guided.taskId, "Rename it to gauge."),
+        await guided.supervisor.steer.steerFromHelperTab(guided.taskId, "Rename it to gauge."),
       ).toEqual({ ok: true });
       expect(
         await guided.declare({
-          captainGuidance: {
+          personGuidance: {
             mark: 1,
             impact: "changed-work",
             evidence: "They asked for a new name.",
           },
         }),
       ).toContain("the user decides again");
-      guided.crewmate.finishPrompt();
+      guided.helper.finishPrompt();
       await tick();
       expect(guided.authorization()).toMatchObject({ status: "invalidated", holds: true });
       expect(
@@ -879,10 +875,10 @@ describe("CrewSupervisor", () => {
     });
 
     /**
-     * The repair its crewmate declared unknown, handed to one independent
-     * assessment (FI3-663): the host files the assessment under the builder,
-     * starts it on the second crewmate, and reads its first line as the
-     * verdict. INF-2625's plan, the crew supervisor's third step, moves this
+     * The repair its helper declared unknown, handed to one independent
+     * assessment: the host files the assessment under the builder,
+     * starts it on the second helper, and reads its first line as the
+     * verdict. A plan, the studio supervisor's third step, moves this
      * path out of the supervisor; these pin what it does first.
      */
     async function assessed() {
@@ -943,7 +939,7 @@ describe("CrewSupervisor", () => {
       await h.supervisor.disposeAll();
     });
 
-    // INF-5021: the repair's assessment is a review the app starts on its
+    // The repair's assessment is a review the app starts on its
     // own, so it asks the reviewer question too, and routes with the pick.
     it("asks the reviewer question for a repair's assessment, as the app's own start, and routes with its pick", async () => {
       const fable = { provider: "anthropic-claude", id: "claude-fable-5-2" };
@@ -982,14 +978,14 @@ describe("CrewSupervisor", () => {
       await harness.supervisor.disposeAll();
     });
 
-    // INF-9185 F21: docs/routing.md "A start a spent allowance stops" - the captain's Run on, held
+    // An earlier task F21: docs/routing.md "A start a spent allowance stops" - the person's Run on, held
     // for that computer and level until the reset, reaches the repair's assessment too.
-    it("starts a repair's assessment on the model the captain chose for a spent allowance", async () => {
+    it("starts a repair's assessment on the model the person chose for a spent allowance", async () => {
       const reading: SpentReading = { resetsAtMs: Date.now() + 3 * 60 * 60 * 1000, opusLeft: 80 };
       const harness = await kept({ realRouter: (db) => spentClaudeRouter(db, reading) });
       expect(harness.sessionSpecs[0]?.model).toEqual(opus);
       reading.opusLeft = 0;
-      // The captain's Run on Claude Haiku 5.5 for this computer's hard work, as the card holds it.
+      // The person's Run on Claude Haiku 5.5 for this computer's hard work, as the card holds it.
       vi.spyOn(harness.supervisor.starts.spent, "held").mockImplementation((device, level) =>
         device === "local" && level === "high" ? `${haiku.provider}/${haiku.id}` : undefined,
       );
@@ -1050,7 +1046,7 @@ describe("CrewSupervisor", () => {
       expect(harness.reviewer.promptCalls).toHaveLength(1);
     });
 
-    // INF-11899's plan, part b, reaches only a review's brief: an assessment's
+    // A plan, part b, reaches only a review's brief: an assessment's
     // brief carries no builder's report, so its basis keeps the builder's own.
     it("keeps the builder's report in a repair assessment's basis", async () => {
       const harness = await kept();
@@ -1069,7 +1065,7 @@ describe("CrewSupervisor", () => {
 
     it("ends the kept approval with a hold when the assessment finds the work changed, and tells the builder once", async () => {
       const harness = await assessed();
-      const builderPrompts = harness.crewmate.promptCalls.length;
+      const builderPrompts = harness.helper.promptCalls.length;
       await reportTurn(
         harness.reviewer,
         harness.assessorId,
@@ -1084,9 +1080,9 @@ describe("CrewSupervisor", () => {
         }),
       );
       await vi.waitFor(() =>
-        expect(harness.crewmate.promptCalls.length).toBeGreaterThan(builderPrompts),
+        expect(harness.helper.promptCalls.length).toBeGreaterThan(builderPrompts),
       );
-      const told = harness.crewmate.promptCalls.slice(builderPrompts).join("\n");
+      const told = harness.helper.promptCalls.slice(builderPrompts).join("\n");
       expect(told).toContain(
         renderWake({
           facts: {
@@ -1104,10 +1100,10 @@ describe("CrewSupervisor", () => {
       expect(harness.forge.merges).toEqual([]);
     });
 
-    it("ends the kept approval with no hold when the assessment finds the work changed on a task that merges on its own, and tells the builder the app approves its new card (INF-9847)", async () => {
+    it("ends the kept approval with no hold when the assessment finds the work changed on a task that merges on its own, and tells the builder the app approves its new card", async () => {
       const harness = await assessed();
       editPolicies(harness, { autonomy: true });
-      const builderPrompts = harness.crewmate.promptCalls.length;
+      const builderPrompts = harness.helper.promptCalls.length;
       await reportTurn(
         harness.reviewer,
         harness.assessorId,
@@ -1121,13 +1117,13 @@ describe("CrewSupervisor", () => {
         }),
       );
       await vi.waitFor(() =>
-        expect(harness.crewmate.promptCalls.length).toBeGreaterThan(builderPrompts),
+        expect(harness.helper.promptCalls.length).toBeGreaterThan(builderPrompts),
       );
-      expect(harness.crewmate.promptCalls.slice(builderPrompts).join("\n")).toContain(
+      expect(harness.helper.promptCalls.slice(builderPrompts).join("\n")).toContain(
         "so the user's kept merge approval ended. This task merges on its own, so the app approves your new merge card once its checks pass, unless that card asks the user first.",
       );
       await harness.emit("Ready to merge the assessed fix");
-      harness.crewmate.finishPrompt();
+      harness.helper.finishPrompt();
       await vi.waitFor(() => expect(harness.forge.merges).toEqual([REPAIRED]));
     });
 
@@ -1150,7 +1146,7 @@ describe("CrewSupervisor", () => {
         }),
       );
       await vi.waitFor(() =>
-        expect(harness.crewmate.promptCalls.join("\n")).toContain(
+        expect(harness.helper.promptCalls.join("\n")).toContain(
           renderWake({
             facts: { kind: "repair-assessed", head: REPAIRED, verdict: "failed" },
           }),
@@ -1210,7 +1206,7 @@ describe("CrewSupervisor", () => {
       expect(settleLines(harness.tasks, harness.taskId)).toContain(
         keptFeedLine("host-queue", "GitHub"),
       );
-      // Nothing is asked of the first mate while the queue holds it.
+      // Nothing is asked of the GM while the queue holds it.
       expect(harness.ops.join("\n")).not.toContain("merge queue");
       const first = harness.authorization()?.retryAt ?? 0;
       expect(first).toBeGreaterThan(Date.now());
@@ -1274,7 +1270,7 @@ describe("CrewSupervisor", () => {
     // Intent: piece 5's "until the host merges or removes it": a removal is
     // never sent again on the app's own timer, which would run the queue's
     // checks again for a version nobody looked at.
-    it("keeps the approval when GitHub removes the version from its merge queue, tells the first mate once, and sends it again only on its crewmate's answer", async () => {
+    it("keeps the approval when GitHub removes the version from its merge queue, tells the GM once, and sends it again only on its helper's answer", async () => {
       const harness = await approved();
       const ticker = new Ticker({
         now: () => Date.now(),
@@ -1298,15 +1294,15 @@ describe("CrewSupervisor", () => {
       expect(harness.authorization()?.handed?.removed).toBeGreaterThan(0);
       // An untimed wait: no tick sends it again.
       expect(harness.authorization()?.retryAt).toBeUndefined();
-      // INF-10951 part 2: the removal goes to the task's own crewmate as one typed row, and the
-      // first mate hears once that it was sent and steers nothing.
+      // The removal goes to the task's own helper as one typed row, and the
+      // GM hears once that it was sent and steers nothing.
       const heard = () =>
-        [...harness.crewmate.promptCalls, ...harness.crewmate.steers.map((steer) => steer.text)]
+        [...harness.helper.promptCalls, ...harness.helper.steers.map((steer) => steer.text)]
           .join("\n")
           .split(`removed ${APPROVED} from the merge queue of its branch without merging it`);
       await vi.waitFor(() => expect(heard()).toHaveLength(2));
       expect(
-        harness.ops.filter((line) => line.includes(keptStopSentNote(APPROVED, "captain"))),
+        harness.ops.filter((line) => line.includes(keptStopSentNote(APPROVED, "person"))),
       ).toHaveLength(1);
       await repairTurn(harness, async () => {});
       expect(harness.forge.sends).toBe(1);
@@ -1342,7 +1338,7 @@ describe("CrewSupervisor", () => {
       harness.supervisor.disposeAll();
     });
 
-    it("keeps the captain's merge of a GitLab merge request the same way, in GitLab's words", async () => {
+    it("keeps the person's merge of a GitLab merge request the same way, in GitLab's words", async () => {
       const harness = await kept({ kind: "gitlab" });
       expect(harness.authorization()).toMatchObject({
         status: "standing",
@@ -1404,28 +1400,28 @@ describe("CrewSupervisor", () => {
       expect(harness.authorization()?.attempt).toBeUndefined();
     });
 
-    // INF-1272, the captain: "A stop still means something is wrong; only
+    // The person: "A stop still means something is wrong; only
     // quits and updates keep the approval."
-    it("stands across a quit that cuts the crewmate's turn, where an interrupt ends it", async () => {
+    it("stands across a quit that cuts the helper's turn, where an interrupt ends it", async () => {
       const harness = await kept();
       const standing = harness.authorization();
-      await harness.supervisor.steer.steerCrewmate(harness.taskId, "bring it up to date");
+      await harness.supervisor.steer.steerHelper(harness.taskId, "bring it up to date");
       await harness.supervisor.disposeAll();
       expect(harness.authorization()).toEqual(standing);
       expect(harness.authorization()?.status).not.toBe("revoked");
       expect(harness.forge.merges).toEqual([]);
     });
 
-    // INF-1364: a first-mate merge button is not a new crewmate completion
+    // A gm merge button is not a new helper completion
     // offer, whether present at preflight or added during the checks read.
     it.each(["before-retry", "during-checks"] as const)(
-      "keeps the user's approval when a first-mate merge card appears %s",
+      "keeps the user's approval when a gm merge card appears %s",
       async (arrival) => {
         const h = await kept();
         const approvedId = h.authorization()?.id;
-        let firstmateCard: string | undefined;
+        let gmCard: string | undefined;
         const emit = () => {
-          firstmateCard = h.supervisor.addFirstmateCard({
+          gmCard = h.supervisor.addGmCard({
             taskId: h.taskId,
             title: "Merge with the phone check red",
             body: "<p>The user can keep the original merge approval.</p>",
@@ -1444,7 +1440,7 @@ describe("CrewSupervisor", () => {
         }
         await repairTurn(h, async () => {});
         await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
-        expect(firstmateCard).toBeDefined();
+        expect(gmCard).toBeDefined();
         expect(h.authorization()).toMatchObject({ id: approvedId, status: "consumed" });
         expect(h.tasks.get(h.taskId)).toMatchObject({ status: "done", closedReason: "merged" });
         const evidence = process.env.HEYGM_MERGE_OFFER_EVIDENCE;
@@ -1455,7 +1451,7 @@ describe("CrewSupervisor", () => {
               {
                 arrival,
                 approvedId,
-                firstmateCard,
+                gmCard,
                 authorization: h.authorization(),
                 merges: h.forge.merges,
                 task: {
@@ -1470,7 +1466,7 @@ describe("CrewSupervisor", () => {
       },
     );
 
-    // INF-4018: only a card at another version asks again; one at the
+    // Only a card at another version asks again; one at the
     // version the approval covers is refused and leaves it to merge.
     it("refuses a completion card at the kept version, which then merges, and an interruption revokes it with a hold", async () => {
       const harness = await kept();
@@ -1482,29 +1478,29 @@ describe("CrewSupervisor", () => {
       expect(harness.authorization()).toMatchObject({ status: "consumed" });
       expect(harness.forge.merges).toHaveLength(1);
       const again = await kept();
-      await again.supervisor.steer.steerCrewmate(again.taskId, "bring it up to date");
-      await again.supervisor.sessions.interruptCrewmate(again.taskId, "interrupt");
+      await again.supervisor.steer.steerHelper(again.taskId, "bring it up to date");
+      await again.supervisor.sessions.interruptHelper(again.taskId, "interrupt");
       expect(again.authorization()).toMatchObject({ status: "revoked", holds: true });
       expect(again.forge.merges).toEqual([]);
     });
 
-    // INF-2114, the captain's choice ("Keep it, and merge while the task waits
+    // The person's choice ("Keep it, and merge while the task waits
     // in the backlog"): moving a started task back to the backlog stops its
     // turn but keeps the approval, which merges the approved version there.
     it("a move back to the backlog keeps it, and the approved version merges there", async () => {
       const harness = await kept();
-      await harness.supervisor.steer.steerCrewmate(harness.taskId, "bring it up to date");
+      await harness.supervisor.steer.steerHelper(harness.taskId, "bring it up to date");
       expect(harness.supervisor.hostOps.runTaskOp(harness.taskId, "unqueue-task")).toBeUndefined();
       expect(harness.tasks.get(harness.taskId)?.backlogSince).not.toBeNull();
       // The stand-in's abort only asks, as a provider's does; the stopped turn ends here.
-      await vi.waitFor(() => expect(harness.crewmate.aborts).toHaveLength(1));
+      await vi.waitFor(() => expect(harness.helper.aborts).toHaveLength(1));
       expect(harness.authorization()).toMatchObject({ status: "standing" });
-      harness.crewmate.finishPrompt();
+      harness.helper.finishPrompt();
       await vi.waitFor(() => expect(harness.forge.merges).toHaveLength(1));
       expect(harness.authorization()).toMatchObject({ status: "consumed" });
     });
 
-    it("the captain's withdrawal takes it back with a hold, and only his new click merges", async () => {
+    it("the person's withdrawal takes it back with a hold, and only his new click merges", async () => {
       const harness = await kept();
       expect(harness.supervisor.withdrawMergeApproval(harness.taskId)).toMatchObject({ ok: true });
       expect(harness.authorization()).toMatchObject({ status: "revoked", holds: true });
@@ -1519,20 +1515,15 @@ describe("CrewSupervisor", () => {
       expect(harness.forge.merges).toEqual([]);
     });
 
-    it("a steer the Firstmate sends in the captain's turn holds it until the crewmate declares that guidance, then merges once (FI3-662)", async () => {
+    it("a steer the GM sends in the person's turn holds it until the helper declares that guidance, then merges once", async () => {
       const h = await kept();
-      await h.supervisor.steer.steerCrewmate(
-        h.taskId,
-        "Should the meter be renamed?",
-        "firstmate",
-        {
-          captainWords: true,
-        },
-      );
-      expect(h.crewmate.promptCalls.at(-1)).toContain(`${GUIDANCE_MARK_WORDS} 1 `);
+      await h.supervisor.steer.steerHelper(h.taskId, "Should the meter be renamed?", "gm", {
+        personWords: true,
+      });
+      expect(h.helper.promptCalls.at(-1)).toContain(`${GUIDANCE_MARK_WORDS} 1 `);
       h.forge.headSha = REPAIRED;
       await h.declare(repair("none"));
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       await vi.waitFor(() =>
         expect(h.authorization()?.waiting).toMatchObject({ on: "guidance", head: REPAIRED }),
@@ -1541,20 +1532,20 @@ describe("CrewSupervisor", () => {
       expect(h.forge.merges).toEqual([]);
       expect(h.events).toContainEqual(
         expect.objectContaining({
-          type: "firstmate_note",
+          type: "gm_note",
           taskId: h.taskId,
           said: { m: "feedGuidanceKeepsPlace", a: { task: "Ship the meter" } },
         }),
       );
-      // The Firstmate's own steer outside his turn is not his guidance, and
+      // The GM's own steer outside his turn is not his guidance, and
       // a mark no message of his named cannot be declared.
       let said: string | undefined;
       await repairTurn(h, async () => {
         expect(
-          await h.declare({ captainGuidance: { mark: 2, impact: "none", evidence: "Kept." } }),
+          await h.declare({ personGuidance: { mark: 2, impact: "none", evidence: "Kept." } }),
         ).toContain("mark 2 is not one the user's messages named; the newest is 1");
         said = await h.declare({
-          captainGuidance: { mark: 1, impact: "none", evidence: "He kept the name." },
+          personGuidance: { mark: 1, impact: "none", evidence: "He kept the name." },
         });
       });
       expect(said).toContain("so it no longer holds the merge");
@@ -1568,7 +1559,7 @@ describe("CrewSupervisor", () => {
       });
     });
 
-    it("his reply under a crewmate's card holds it too, and changed-work ends it with a hold autonomy cannot pass (FI3-662)", async () => {
+    it("his reply under a helper's card holds it too, and changed-work ends it with a hold autonomy cannot pass", async () => {
       const h = await kept();
       // The repaired head's checks are still running, so its turn's end merges nothing yet.
       h.forge.states = ["pending"];
@@ -1587,22 +1578,20 @@ describe("CrewSupervisor", () => {
       await vi.waitFor(() => expect(h.authorization()?.waiting).toMatchObject({ on: "checks" }));
       const question = h.cards().find((card) => card.title === "Rename the meter?") as Card;
       h.supervisor.cardActions.replyToCard(question.id, "Rename it to gauge.");
-      await vi.waitFor(() =>
-        expect(h.crewmate.promptCalls.at(-1)).toContain("Rename it to gauge."),
-      );
-      expect(h.crewmate.promptCalls.at(-1)).toContain(`${GUIDANCE_MARK_WORDS} 1 `);
+      await vi.waitFor(() => expect(h.helper.promptCalls.at(-1)).toContain("Rename it to gauge."));
+      expect(h.helper.promptCalls.at(-1)).toContain(`${GUIDANCE_MARK_WORDS} 1 `);
       expect(h.authorization()?.guidance).toMatchObject({ latest: 1, declared: 0 });
       h.forge.states = ["success"];
       expect(
         await h.declare({
-          captainGuidance: {
+          personGuidance: {
             mark: 1,
             impact: "changed-work",
             evidence: "He asked for a new name.",
           },
         }),
       ).toContain("put up a new merge card");
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       expect(h.authorization()).toMatchObject({ status: "invalidated", holds: true });
       expect(h.forge.merges).toEqual([]);
@@ -1613,35 +1602,33 @@ describe("CrewSupervisor", () => {
       expect(h.forge.merges).toEqual([]);
     });
 
-    it("a line he types in the task's Crewmate tab holds it too, and his words stay his on the record (FI3-662)", async () => {
+    it("a line he types in the task's Helper tab holds it too, and his words stay his on the record", async () => {
       const h = await kept();
-      expect(
-        await h.supervisor.steer.steerFromCrewmateTab(h.taskId, "Rename it to gauge."),
-      ).toEqual({
+      expect(await h.supervisor.steer.steerFromHelperTab(h.taskId, "Rename it to gauge.")).toEqual({
         ok: true,
       });
       expect(h.authorization()?.guidance).toMatchObject({ latest: 1, declared: 0 });
-      expect(h.crewmate.promptCalls.at(-1)).toContain(`${GUIDANCE_MARK_WORDS} 1 `);
+      expect(h.helper.promptCalls.at(-1)).toContain(`${GUIDANCE_MARK_WORDS} 1 `);
       const steered = h.tasks.timeline(h.taskId).filter((event) => event.kind === "steered");
       const span = steered.at(-1)?.data?.words as { from: number; to: number } | undefined;
       expect(span && steered.at(-1)?.text.slice(span.from, span.to)).toBe("Rename it to gauge.");
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       await vi.waitFor(() => expect(h.authorization()?.waiting).toMatchObject({ on: "guidance" }));
       expect(h.forge.merges).toEqual([]);
     });
 
-    it("guidance that comes while his own click waits for the crewmate's turn keeps the click instead of merging (FI3-662)", async () => {
+    it("guidance that comes while his own click waits for the helper's turn keeps the click instead of merging", async () => {
       const h = await approved();
-      await h.supervisor.steer.steerCrewmate(h.taskId, "polish the docs");
+      await h.supervisor.steer.steerHelper(h.taskId, "polish the docs");
       h.supervisor.cardActions.act(h.card.id, "merge");
       await tick();
       expect(h.authorization()?.status).toBe("standing");
-      await h.supervisor.steer.steerCrewmate(h.taskId, "Hold on, rename it first.", "firstmate", {
-        captainWords: true,
+      await h.supervisor.steer.steerHelper(h.taskId, "Hold on, rename it first.", "gm", {
+        personWords: true,
       });
       expect(h.authorization()?.guidance).toMatchObject({ latest: 1, declared: 0 });
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       await vi.waitFor(() =>
         expect(settleLines(h.tasks, h.taskId)).toContain(
@@ -1680,11 +1667,11 @@ describe("CrewSupervisor", () => {
     });
 
     it("leaves the merge's words alone on a card whose click approves nothing, whatever the checks read", async () => {
-      // There a click on such checks is refused and nothing waits (INF-23).
-      const { supervisor, tasks, cards } = setup(fakeCrewmate());
+      // There a click on such checks is refused and nothing waits.
+      const { supervisor, tasks, cards } = setup(fakeHelper());
       seedTask(tasks, { id: "merge", title: "Ship it", status: "idle", worktreeDir: "/pr" });
       vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-      const id = supervisor.addFirstmateCard({
+      const id = supervisor.addGmCard({
         requiredActions: [],
         taskId: "merge",
         title: "Settle",
@@ -1698,14 +1685,14 @@ describe("CrewSupervisor", () => {
     });
 
     it("a click on an offer the host never published at a known head approves nothing", async () => {
-      const { supervisor, tasks } = setup(fakeCrewmate(), {
+      const { supervisor, tasks } = setup(fakeHelper(), {
         mergePullRequest: vi.fn(
           async (): Promise<PrOutcome> => ({ ok: false, text: conflict, problem: conflict }),
         ),
       });
       seedTask(tasks, { id: "merge", title: "Ship it", status: "idle", worktreeDir: "/pr" });
       vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-      const id = supervisor.addFirstmateCard({
+      const id = supervisor.addGmCard({
         requiredActions: [],
         taskId: "merge",
         title: "Settle",
@@ -1722,7 +1709,7 @@ describe("CrewSupervisor", () => {
     });
 
     it("retires a kept click from before this version at boot, and says so", async () => {
-      const { tasks, ops } = setup(fakeCrewmate());
+      const { tasks, ops } = setup(fakeHelper());
       // Seeded before the boot's resume runs, as an earlier process left it.
       seedTask(tasks, { id: "legacy", title: "Kept before", status: "idle", worktreeDir: "/pr" });
       seedDelivery(tasks, "legacy", { mergeOrder: { at: 1, proceedWithOpen: false } });
@@ -1732,7 +1719,7 @@ describe("CrewSupervisor", () => {
     });
   });
 
-  // The captain's report (INF-3092): a crewmate pushed a new version under an
+  // The person's report: a helper pushed a new version under an
   // open merge card, and the card still showed the earlier version's checks
   // passed with Merge the pull request, because nothing read the push.
   describe("a push under an open merge card", () => {
@@ -1743,12 +1730,12 @@ describe("CrewSupervisor", () => {
     const mergeWords = (card: Card | undefined) =>
       card?.actions.find((action) => action.effect?.kind === "merge" && !action.passes)?.label;
 
-    it("reads the pushed version on the next tick after the crewmate's turn, so the card shows its running checks", async () => {
+    it("reads the pushed version on the next tick after the helper's turn, so the card shows its running checks", async () => {
       const h = await approved({ checkWatch: true });
       const shown = () => h.cards().find((card) => card.id === h.card.id);
       expect(checksCell(shown())).toContain(CHECK_WORDS.green);
       expect(mergeWords(shown())).toBe(MERGE_WORDS["merge-pr"]);
-      // The crewmate's plain git push from its shell: the pull request is at
+      // The helper's plain git push from its shell: the pull request is at
       // a new version whose checks run, and nothing tells the app.
       await repairTurn(h, async () => {
         h.forge.headSha = REPAIRED;

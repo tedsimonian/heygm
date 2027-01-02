@@ -6,7 +6,7 @@ import {
 import type { TaskQueryRow } from "../../src/core/tasks/taskQuery";
 
 /**
- * INF-416 piece K and INF-8684 fix 3: a by-key read that fits is indented JSON
+ * A by-key read that fits is indented JSON
  * when its only fields over 1,000 characters are the ones the overview keeps
  * (resolution, plan_parts, a closing offer's card_words). A read with a longer
  * field of any other kind is an overview naming the fields still to read; those

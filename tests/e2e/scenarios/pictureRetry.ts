@@ -17,21 +17,21 @@ export function newestPictures(body: string): unknown[] {
     : [];
 }
 
-/** INF-1433: an unanswered picture gets a notice; the next captain turn reports its own input. */
+/** An unanswered picture gets a notice; the next person turn reports its own input. */
 export const pictureRetry: Scenario = () => {
-  let captainTurns = 0;
-  return ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  let personTurns = 0;
+  return ({ body, isGm, wantsStream, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (hasToolResults) return { text: "I have shown what arrived." };
     const turn = latestServedTurn(body);
     if (!turn?.segments.some((segment) => segment.kind === "user")) {
       return { text: "No answer shown." };
     }
-    captainTurns += 1;
+    personTurns += 1;
     // A note naming a task that does not exist is refused. The
     // shared retry's later reaction cannot cover that failed answer, so the
     // real delivery check raises the notice without changing shared scripts.
-    if (captainTurns === 1) {
+    if (personTurns === 1) {
       return {
         calls: [
           {

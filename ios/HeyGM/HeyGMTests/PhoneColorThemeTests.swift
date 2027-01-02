@@ -4,7 +4,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-6888's part 3, approved by the captain: the phone wears the computer's built-in color themes, each device its
+/// Approved by the person: the phone wears the computer's built-in color themes, each device its
 /// own pick. These read the colors a pick draws through the same trait and environment the app's window carries.
 @MainActor final class PhoneColorThemeTests: XCTestCase {
     /// Dracula's own background and accent, as its makers publish them.
@@ -56,9 +56,9 @@ import XCTest
         }
     }
 
-    /// The crew animation's colors follow the pick through the cache the scene draws with, including between two
+    /// The studio animation's colors follow the pick through the cache the scene draws with, including between two
     /// themes on one base, where the base alone would keep the first theme's colors (the spec's cache keyed on the theme).
-    func testTheCrewPaletteFollowsThePick() {
+    func testTheStudioPaletteFollowsThePick() {
         func environment(_ theme: PhoneColorTheme) -> EnvironmentValues {
             var values = EnvironmentValues()
             values.colorScheme = .dark
@@ -67,13 +67,13 @@ import XCTest
         }
         let cache = CharacterPainter.Cache()
         let dracula = cache.palette(environment(.dracula))
-        assertClose((dracula.bg.r, dracula.bg.g, dracula.bg.b), Self.draculaBackground, "The crew draws on Dracula's background")
+        assertClose((dracula.bg.r, dracula.bg.g, dracula.bg.b), Self.draculaBackground, "The studio draws on Dracula's background")
         let tokyo = cache.palette(environment(.tokyoNight))
         assertClose((tokyo.bg.r, tokyo.bg.g, tokyo.bg.b), Self.tokyoNightBackground, "The same cache redraws on Tokyo Night's background")
     }
 
-    /// INF-7024: the old green terminal of INF-6888's own-theme fixtures, as the computer's `workedOwnThemes` sends it.
-    private static let oldTerminal = try! JSONDecoder().decode(PhoneOwnTheme.self, from: Data(##"{"id":"own-old-terminal","name":"Old terminal","base":"dark","tokens":{"--bg-0":"#020a03","--material-tint":"rgba(2, 10, 3, 1)","--bg-1":"#031305","--bg-2":"#001c05","--bg-3":"#04250c","--line-1":"rgba(131, 202, 141, 0.2)","--line-2":"rgba(131, 202, 141, 0.24)","--fg-1":"#3ddc5a","--fg-2":"#209a39","--fg-3":"#1c7a2d","--accent":"#8dff9c","--accent-strong":"#00d37a","--accent-dim":"rgba(141, 255, 156, 0.14)","--accent-glow":"rgba(141, 255, 156, 0.35)","--ok":"#8dff9c","--ok-dim":"rgba(141, 255, 156, 0.14)","--hot":"#ffd23d","--hot-dim":"rgba(255, 210, 61, 0.14)","--hot-glow":"rgba(255, 210, 61, 0.35)","--warn":"#ffd23d","--warn-dim":"rgba(255, 210, 61, 0.14)","--danger":"#ff5a4d","--danger-dim":"rgba(255, 90, 77, 0.12)","--captain":"#5b9bff","--captain-dim":"rgba(91, 155, 255, 0.14)","--idle":"#596f5c","--slot-premium":"#ff5a4d","--slot-high":"#ffd23d","--slot-medium":"#8dff9c","--slot-low":"#869988","--wire-accent":"#8dff9c","--wire-hot":"#ffd23d","--wire-dim":"#1a7730","--on-accent":"#020a03"}}"##.utf8))
+    /// The old green terminal of an earlier task's own-theme fixtures, as the computer's `workedOwnThemes` sends it.
+    private static let oldTerminal = try! JSONDecoder().decode(PhoneOwnTheme.self, from: Data(##"{"id":"own-old-terminal","name":"Old terminal","base":"dark","tokens":{"--bg-0":"#020a03","--material-tint":"rgba(2, 10, 3, 1)","--bg-1":"#031305","--bg-2":"#001c05","--bg-3":"#04250c","--line-1":"rgba(131, 202, 141, 0.2)","--line-2":"rgba(131, 202, 141, 0.24)","--fg-1":"#3ddc5a","--fg-2":"#209a39","--fg-3":"#1c7a2d","--accent":"#8dff9c","--accent-strong":"#00d37a","--accent-dim":"rgba(141, 255, 156, 0.14)","--accent-glow":"rgba(141, 255, 156, 0.35)","--ok":"#8dff9c","--ok-dim":"rgba(141, 255, 156, 0.14)","--hot":"#ffd23d","--hot-dim":"rgba(255, 210, 61, 0.14)","--hot-glow":"rgba(255, 210, 61, 0.35)","--warn":"#ffd23d","--warn-dim":"rgba(255, 210, 61, 0.14)","--danger":"#ff5a4d","--danger-dim":"rgba(255, 90, 77, 0.12)","--person":"#5b9bff","--person-dim":"rgba(91, 155, 255, 0.14)","--idle":"#596f5c","--slot-premium":"#ff5a4d","--slot-high":"#ffd23d","--slot-medium":"#8dff9c","--slot-low":"#869988","--wire-accent":"#8dff9c","--wire-hot":"#ffd23d","--wire-dim":"#1a7730","--on-accent":"#020a03"}}"##.utf8))
 
     /// An own theme the computer sent draws its own background and accent through the window's trait, and the same
     /// theme saved again with another accent is a new trait value, so every view resolves its colors again.
@@ -118,7 +118,7 @@ import XCTest
         XCTAssertEqual(appearance.look, .dark)
     }
 
-    /// The captain's choice on the review of own themes on the phone: each kept computer's themes are kept, so a pick
+    /// The person's choice on the review of own themes on the phone: each kept computer's themes are kept, so a pick
     /// survives showing another computer, and goes back to its base only once the computer that sent it drops it or is
     /// forgotten.
     func testAnOwnPickSurvivesShowingAnotherComputer() {

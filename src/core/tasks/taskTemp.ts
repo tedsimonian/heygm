@@ -4,19 +4,19 @@ import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
 import { said } from "@shared/i18n/said";
 import type { KeptFilesKeep } from "@shared/keptFiles";
-import { removeCrewSignIns } from "../antigravity/antigravityHomes";
-import { type AppPaths, crewmateSessionsDir } from "../paths";
+import { removeStudioSignIns } from "../antigravity/antigravityHomes";
+import { type AppPaths, helperSessionsDir } from "../paths";
 import { lstat, mkdir, readdir, readFile, rename, rm } from "../plainFs";
 import type { TaskRetentionFields } from "../storage/taskRecords";
 import { type KeptWorkingFiles, keptTempNote } from "./keptWorkingFiles";
 import { TaskService } from "./taskService";
 
 /**
- * A task's temporary folder (FI3-1701, option A): `crewmates/<taskId>/temp/`,
+ * A task's temporary folder: `helpers/<taskId>/temp/`,
  * beside evidence, for bulk working material. The app provisions it and
  * records that with a marker beside the folder, never inside it, so emptying
  * the folder does not drop the contract. A folder named temp that the app
- * did not provision — including one a crewmate already filled — keeps the
+ * did not provision — including one a helper already filled — keeps the
  * week-long leftover policy. Cleanup removes only a provisioned folder, and
  * only after the task is done or dropped. Its walks read through `plainFs`,
  * so an app's `.asar` file inside is a file, never a mounted volume.
@@ -27,7 +27,7 @@ export const TEMP_DIR_NAME = "temp";
 export const TEMP_MARKER_NAME = ".heygm-temp";
 export const TEMP_OWNERSHIP_TOKEN = "heygm-temp-v1\n";
 /**
- * The marker Firstmate 3000 wrote before the HeyGM rename, with its own
+ * The marker GM 3000 wrote before the HeyGM rename, with its own
  * token: still ownership, so a folder it provisioned is removed at the close.
  */
 export const OLDER_TEMP_MARKER_NAME = ".fm3000-temp";
@@ -219,7 +219,7 @@ type TasksReader = Pick<
 >;
 
 export type TaskTempFilesOptions = {
-  paths: Pick<AppPaths, "crewmatesDir" | "worktreeTrashDir">;
+  paths: Pick<AppPaths, "helpersDir" | "worktreeTrashDir">;
   tasks: TasksReader;
   deleteInBackground: (dir: string) => void;
   now: () => number;
@@ -255,7 +255,7 @@ export type TaskTempFilesOptions = {
  * Open and active tasks, including a failure that can resume, are never
  * touched, because their records are not closed. The same close removes
  * the Antigravity sign-in the task's record folder here may hold
- * (`removeCrewSignIns`), and the first pass after a start, which reads
+ * (`removeStudioSignIns`), and the first pass after a start, which reads
  * every closed task, removes what earlier versions left.
  */
 export class TaskTempFiles {
@@ -310,7 +310,7 @@ export class TaskTempFiles {
   /**
    * The first pass reads every closed task; a later one only the closes
    * since the last pass and the tasks it could not clear, never the whole
-   * record (INF-3032).
+   * record.
    */
   private async pass(): Promise<void> {
     const now = this.options.now();
@@ -354,7 +354,7 @@ export class TaskTempFiles {
     // Its programs have ended, so no run here still reads the sign-in its
     // record folder may hold: the link a run here made, or the token a work
     // computer's copy brought home before that copy left it out.
-    await removeCrewSignIns(crewmateSessionsDir(this.options.paths, record.id));
+    await removeStudioSignIns(helperSessionsDir(this.options.paths, record.id));
     // The files its reports handed on stay: a steer after the close still
     // hands them, and they go with its other leftover files a week on, or
     // later while live work builds on it (`closedTaskFiles.ts`).
@@ -374,7 +374,7 @@ export class TaskTempFiles {
     const closedAt = record.closedAt;
     const keeping = keep && closedAt !== null && keep.keptUntil(closedAt) !== null;
     return removeOwnedTempFolder(
-      join(this.options.paths.crewmatesDir, record.id),
+      join(this.options.paths.helpersDir, record.id),
       this.options.paths.worktreeTrashDir,
       record.id,
       this.options.deleteInBackground,

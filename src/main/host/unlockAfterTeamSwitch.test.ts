@@ -8,12 +8,12 @@ import { createDarwinSecretCustody, type DarwinCustodyApi } from "./darwinSecret
 import type { KeychainFile } from "./keychainProcess";
 import { darwinUnlock, interactiveUnlock } from "./nativeSecrets";
 
-// Intent: INF-7345 - after an update to a release signed by another Apple team,
+// Intent: After an update to a release signed by another Apple team,
 // Save said Secrets storage was locked, Unlock and the Keychain password
 // changed nothing, and the card dropped Unlock as if it had worked. An Unlock
 // that leaves storage locked keeps Unlock on the card and in Settings and says
 // to choose Always Allow; one that re-trusts the app lets Save keep the secret.
-// The captain's review: while storage is locked, Unlock is the card's one step,
+// The person's review: while storage is locked, Unlock is the card's one step,
 // under a warning in its body, with no Save beside it.
 // The Mac's real composition (createDarwinSecretCustody, darwinUnlock,
 // interactiveUnlock) runs under SecretsSettings and ProtectedSecrets; only the
@@ -22,7 +22,7 @@ import { darwinUnlock, interactiveUnlock } from "./nativeSecrets";
 type Caller = "old-team" | "new-team";
 type Dialog = "allow" | "always-allow" | "deny";
 // The OSStatus codes macOS answers: a silent read of an item another team's
-// app made gave errSecAuthFailed on a scratch keychain (INF-7345's live probe).
+// app made gave errSecAuthFailed on a scratch keychain (an earlier task's live probe).
 const OK = 0;
 const NOT_FOUND = -25300;
 const AUTH_FAILED = -25293;

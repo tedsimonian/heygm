@@ -15,7 +15,7 @@ import { TIMELINE_CAP } from "./timelineCompaction";
  * 1. However many lines a task's timeline holds, compaction never removes or
  *    changes a card's raised line or a line that stopped or started the
  *    task: a move into or out of the backlog, an edit of its start policy,
- *    a record of the captain's stop, or a failed start back on request; nor
+ *    a record of the person's stop, or a failed start back on request; nor
  *    the line that attached a message to it, nor a note a once-only guard
  *    looks for before it writes the note again.
  * 2. Every other ordinary line still folds: after each write the timeline
@@ -88,7 +88,7 @@ function isGuardLine(event: TaskEvent): boolean {
     data.backlog !== undefined ||
     data.startPolicy !== undefined ||
     changes?.startPolicy !== undefined ||
-    data.captainStop !== undefined
+    data.personStop !== undefined
   );
 }
 
@@ -131,7 +131,7 @@ function history(seed: number) {
     startPolicy: "on-request",
     createdAt: now,
   });
-  const actor = (): TaskEventActor => (pick(2) === 0 ? "captain" : "firstmate");
+  const actor = (): TaskEventActor => (pick(2) === 0 ? "person" : "gm");
   const ordinary = (task: string): Op[] => [
     {
       name: "report",
@@ -187,7 +187,7 @@ function history(seed: number) {
       run: () => {
         const askId = `m-${messages++}`;
         tasks.capture.openAsk({ id: askId, text: "Did the nightly build pass?" });
-        tasks.capture.attachAsk(askId, task, "tool:steer_crewmate");
+        tasks.capture.attachAsk(askId, task, "tool:steer_helper");
         return 1;
       },
     },
@@ -206,10 +206,10 @@ function history(seed: number) {
       },
     },
     {
-      name: "captain-stop",
+      name: "person-stop",
       task: STARTED,
       run: () => {
-        const stopped = tasks.starts.declareCaptainStop(STARTED, "firstmate");
+        const stopped = tasks.starts.declarePersonStop(STARTED, "gm");
         return stopped.ok && stopped.changed ? 1 : 0;
       },
     },
@@ -247,10 +247,10 @@ function history(seed: number) {
       },
     },
     {
-      name: "captain-stop",
+      name: "person-stop",
       task: UNSTARTED,
       run: () => {
-        const stopped = tasks.starts.declareCaptainStop(UNSTARTED, "firstmate");
+        const stopped = tasks.starts.declarePersonStop(UNSTARTED, "gm");
         return stopped.ok && stopped.changed ? 1 : 0;
       },
     },

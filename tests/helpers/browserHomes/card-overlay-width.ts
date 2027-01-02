@@ -11,11 +11,11 @@ const MOST = 2;
 
 /** Each note's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [`overlay-width-${i + 1}`],
 ]);
 
-/** The first mate's notes, the first on top, each as wide as the host decides at emit (`decidedCardWidth`). */
+/** The GM's notes, the first on top, each as wide as the host decides at emit (`decidedCardWidth`). */
 export default function seed(userDataDir: string, { notes }: Input): void {
   if (notes.length > MOST) throw new Error(`The seed shows at most ${MOST} notes`);
   const db = openDatabase(userDataDir);
@@ -25,8 +25,8 @@ export default function seed(userDataDir: string, { notes }: Input): void {
       const width = decidedCardWidth(note);
       cards.upsert({
         id: `overlay-width-${i + 1}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 50,
         title: note.title,
         body: note.body,

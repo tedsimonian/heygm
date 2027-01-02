@@ -10,7 +10,7 @@ import { seedDelivery } from "../taskDelivery";
 
 /** Every task the home holds: the window reads the record of each one it opens, names or draws. */
 export const asked = ["atlas", "survey", "chart", "print", "north", "south"].map(
-  (id): HomeRead => ["inf:tasks:detail", [id]],
+  (id): HomeRead => ["gm:tasks:detail", [id]],
 );
 
 /**
@@ -101,7 +101,7 @@ export default function seed(userDataDir: string): void {
     tasks.close("north", {
       status: "done",
       reason: "finished",
-      actor: "firstmate",
+      actor: "gm",
       text: "finished: The north bay is sounded.",
       data: {
         why: "finished",
@@ -120,7 +120,7 @@ export default function seed(userDataDir: string): void {
       },
     });
     // A real idle task has a workspace, or boot starts it again.
-    const worktreeDir = join(userDataDir, "crew", "south");
+    const worktreeDir = join(userDataDir, "studio", "south");
     mkdirSync(worktreeDir, { recursive: true });
     seedTask(tasks, {
       id: "south",
@@ -137,8 +137,8 @@ export default function seed(userDataDir: string): void {
       name: "Soundings",
       description: "Tasks about depth soundings.",
     });
-    tasks.replaceTags("chart", { names: ["Soundings"] }, "captain");
-    tasks.noteProgress("chart", "Drawing the south bay's soundings.", "crewmate", [
+    tasks.replaceTags("chart", { names: ["Soundings"] }, "person");
+    tasks.noteProgress("chart", "Drawing the south bay's soundings.", "helper", [
       { label: "Read the old chart", short: "Read", state: "done" },
       { label: "Draw the new soundings", short: "Draw", state: "current" },
       { label: "Check them against the survey", short: "Check", state: "next" },

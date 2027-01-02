@@ -1,11 +1,11 @@
 /**
- * A started task's switch to another model asked while its crewmate's turn
+ * A started task's switch to another model asked while its helper's turn
  * runs (docs/task-record.md, "Switching a started task to another model"),
- * from the record's footer by keys. The task's goal (INF-11647, part
+ * from the record's footer by keys. The task's goal (part
  * waiting-model-move): show the waiting switch as "Switching to <pick> when
  * this turn ends. <running> keeps working until then.", with Switch now and
  * Keep <running>, and lines on the Activity tab when asked and when switched.
- * Switch now carries the work on on the new model (the captain's choice on
+ * Switch now carries the work on on the new model (the person's choice on
  * this change's review).
  */
 
@@ -13,19 +13,18 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
+import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/studioRenewals";
 import {
   modelSwitchedLine,
   switchAskedLine,
   switchKeptLine,
 } from "../../src/core/orchestrator/taskMoves";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -34,6 +33,7 @@ import { seedQuotaFixture } from "./quotaFixtures";
 import { expandDock, nowRow, recordCard, recordFrame, recordTab } from "./rails";
 import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 const GROK = starterFor("xai", "medium");
@@ -66,14 +66,14 @@ function project(): string {
 async function launch(): Promise<LaunchedApp> {
   process.env.PI_OFFLINE = "1";
   const dir = scratchDir("heygm-e2e-switch-home-");
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -110,13 +110,13 @@ async function launch(): Promise<LaunchedApp> {
   });
 }
 
-/** The captain's words to the first mate, whose turn makes `calls`. */
+/** The person's words to the GM, whose turn makes `calls`. */
 async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   const mock = launched.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
-  await waitForFirstmateIdle(launched.page);
-  const answer = mock.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(launched.page);
+  const answer = mock.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(launched.page);
@@ -147,11 +147,11 @@ test("a model switch asked mid-turn waits on the record's footer, ends with Keep
     await window.heygm.devices.runsOn(result.repo.id, null);
     return result;
   }, project());
-  // The crewmate's first step is held open, so its turn is mid-way.
+  // The helper's first step is held open, so its turn is mid-way.
   const words = `Fix the header in website ${HELD_MOVE_TURN_MARKER}.`;
   await ask(app, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the header",
         goal: `The header is fixed ${HELD_MOVE_TURN_MARKER}.`,
@@ -186,8 +186,8 @@ test("a model switch asked mid-turn waits on the record's footer, ends with Keep
   expect(mock.heldRequests()).toBe(1);
   expect((await view(page, task.id))?.model).toBe(`xai/${GROK}`);
 
-  // Asked again, by the captain's own door this time, then Switch now: the
-  // turn ends as the Crewmate tab's Stop ends it, the switch runs at that
+  // Asked again, by the person's own door this time, then Switch now: the
+  // turn ends as the Helper tab's Stop ends it, the switch runs at that
   // turn's end, and the new model carries the work on.
   expect(
     await page.evaluate(([taskId, model]) => window.heygm.task.switchModel(taskId, { model }), [
@@ -212,8 +212,8 @@ test("a model switch asked mid-turn waits on the record's footer, ends with Keep
   // The Activity tab names each step: asked, kept, asked again, and switched.
   await pressKey(recordTab(page, "activity"), "Enter");
   const activity = recordFrame(page).locator('[data-record][data-view="activity"]');
-  await expect(activity).toContainText(switchAskedLine("firstmate", PICK).text);
-  await expect(activity).toContainText(switchKeptLine("captain", RUNNING, PICK).text);
-  await expect(activity).toContainText(switchAskedLine("captain", PICK).text);
-  await expect(activity).toContainText(modelSwitchedLine("captain", RUNNING, PICK, {}).text);
+  await expect(activity).toContainText(switchAskedLine("gm", PICK).text);
+  await expect(activity).toContainText(switchKeptLine("person", RUNNING, PICK).text);
+  await expect(activity).toContainText(switchAskedLine("person", PICK).text);
+  await expect(activity).toContainText(modelSwitchedLine("person", RUNNING, PICK, {}).text);
 });

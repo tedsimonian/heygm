@@ -1207,7 +1207,7 @@
       <string>Thay đổi %2$@ sẽ ảnh hưởng đến %1$ld thứ khác.</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
+  <key>studioAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1221,7 +1221,7 @@
       <string>%2$@, %1$ld người giúp</string>
     </dict>
   </dict>
-  <key>crewShowAll</key>
+  <key>studioShowAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1235,7 +1235,7 @@
       <string>Hiện tất cả %1$ld</string>
     </dict>
   </dict>
-  <key>crewmateCut</key>
+  <key>helperCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1249,7 +1249,7 @@
       <string>Còn %1$ld ký tự không được hiển thị.</string>
     </dict>
   </dict>
-  <key>crewmateEarlier</key>
+  <key>helperEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1263,7 +1263,7 @@
       <string>Có %1$ld dòng trước đó không được hiển thị.</string>
     </dict>
   </dict>
-  <key>crewmateMoreLines</key>
+  <key>helperMoreLines</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1277,7 +1277,7 @@
       <string>+%1$ld dòng</string>
     </dict>
   </dict>
-  <key>crewmatePicturesMissing</key>
+  <key>helperPicturesMissing</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2215,7 +2215,7 @@
       <string>%2$@ / %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
+  <key>phoneRecordStudioEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3027,7 +3027,7 @@
       <string>%1$ld phút trước</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
+  <key>recordNoteStudioAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3041,7 +3041,7 @@
       <string>Đang trả lời lại sau %1$ld lần thử không thành công ở nhà cung cấp của nó</string>
     </dict>
   </dict>
-  <key>recordNoteCrewLintAtCommit</key>
+  <key>recordNoteStudioLintAtCommit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3055,7 +3055,7 @@
       <string>lint khi commit: %1$ld phát hiện - %2$@</string>
     </dict>
   </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
+  <key>recordNoteStudioQuietSteersUnread</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>

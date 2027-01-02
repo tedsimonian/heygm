@@ -1,13 +1,13 @@
 import { namedCard, namedCards } from "@shared/namedCards";
 
 /**
- * The cards a phone reads, with each card the first mate's computer wrote
+ * The cards a phone reads, with each card the GM's computer wrote
  * itself naming that computer where its words say this computer, as a
  * window on another computer names them (`namedCards`, docs/view.md, "The
- * first mate's own words"): a phone is never this computer. A computer's
+ * GM's own words"): a phone is never this computer. A computer's
  * own window and a paired window are sent the cards as written.
  */
-const PHONE_NAMED_CARD = new Set(["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]);
+const PHONE_NAMED_CARD = new Set(["gm:cards:show", "gm:cards:past", "gm:cards:show-past"]);
 
 export function phoneNamed(
   client: { phone?: boolean },
@@ -16,7 +16,7 @@ export function phoneNamed(
   name: string | undefined,
 ): unknown {
   if (!client.phone || name === undefined) return value;
-  if (channel === "inf:cards" || channel === "inf:cards:list") return namedCards(value, () => name);
+  if (channel === "gm:cards" || channel === "gm:cards:list") return namedCards(value, () => name);
   return PHONE_NAMED_CARD.has(channel) ? namedCard(value, () => name) : value;
 }
 
@@ -30,7 +30,7 @@ export function phoneNamedPush(
   if (
     !client.phone ||
     name === undefined ||
-    (channel !== "inf:cards" && !PHONE_NAMED_CARD.has(channel))
+    (channel !== "gm:cards" && !PHONE_NAMED_CARD.has(channel))
   )
     return text;
   const frame = JSON.parse(text) as { payload: unknown };

@@ -38,7 +38,7 @@ it("returns a covered port and its cross-plan dependency, but not the ended ask 
         expect(await call("open_work", { ask: "request" })).toContain(words);
       else expect(index).not.toContain(words);
       expect(host.tasks.graph.blockers(host.ids.PORT!).map((t) => t.id)).toEqual([host.ids.SWITCH]);
-      expect(host.tasks.starts.stoppedByCaptain(host.tasks.get(host.ids.SWITCH!)!)).toBe(true);
+      expect(host.tasks.starts.stoppedByPerson(host.tasks.get(host.ids.SWITCH!)!)).toBe(true);
       expect(host.starts).toEqual([]);
     } finally {
       await host.close();
@@ -51,7 +51,7 @@ it("requires an accepted root handoff after interruption rather than a delivered
   const { host, call, state } = await fixture(`handoffs-${cut.id}`);
   try {
     expect(receipts(cut, state())).toEqual([]);
-    await call("steer_crewmate", {
+    await call("steer_helper", {
       task_id: host.ids.ROOT,
       message: "Run the missing Linux proof for the batch admission repair.",
     });

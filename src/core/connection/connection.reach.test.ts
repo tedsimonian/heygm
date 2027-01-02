@@ -12,57 +12,57 @@ import { resetHandlers } from "../dispatcher/resetHandlers";
 
 /** The connection's reach checks: which requests a view may ask, by what its hello says and by version, against a stand-in core. */
 describe("the home's connection", () => {
-  it("forwards what a view may ask as the captain, and refuses the rest without asking the core", async () => {
+  it("forwards what a view may ask as the person, and refuses the rest without asking the core", async () => {
     const at = await home();
     const grant = await at.join("view");
     const a = await connectClient(grant);
 
-    const health = await a.invoke("inf:app:healthcheck", []);
+    const health = await a.invoke("gm:app:healthcheck", []);
     expect(health.capabilities).toEqual(["connection"]);
-    // INF-2631: the captain, naming the view that asked, so a phone's own
+    // The person, naming the view that asked, so a phone's own
     // usage events go under that phone's install ID.
     expect(at.asked).toEqual([
       {
-        channel: "inf:app:healthcheck",
+        channel: "gm:app:healthcheck",
         args: [],
-        actor: { kind: "captain", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
+        actor: { kind: "person", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
       },
     ]);
     // The core's own refusal comes back as the answer.
-    await expect(a.invoke("inf:cards:act", ["card-1"])).rejects.toThrow("malformed request");
+    await expect(a.invoke("gm:cards:act", ["card-1"])).rejects.toThrow("malformed request");
 
-    for (const channel of ["inf:voice:status", "inf:observe:enabled", "inf:presence:get"])
+    for (const channel of ["gm:voice:status", "gm:observe:enabled", "gm:presence:get"])
       await expect(a.invoke(channel as never, [{}])).rejects.toThrow(
         `answered only on ${HOME.the}`,
       );
-    for (const channel of ["inf:app:open-external", "inf:not-a-channel", "__proto__", "toString"])
+    for (const channel of ["gm:app:open-external", "gm:not-a-channel", "__proto__", "toString"])
       await expect(a.invoke(channel as never, [])).rejects.toThrow(
         "not a request this home answers",
       );
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:app:healthcheck", "inf:cards:act"]);
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["gm:app:healthcheck", "gm:cards:act"]);
   });
 
-  // INF-1352's plan, the captain's answer one_rule=every-view: a paired computer is the captain
-  // at another computer, whatever started this first mate, but for what stays with this computer.
-  it("answers a view every views request as the captain, and refuses what stays on this computer", async () => {
+  // A plan, the person's answer one_rule=every-view: a paired computer is the person
+  // at another computer, whatever started this GM, but for what stays with this computer.
+  it("answers a view every views request as the person, and refuses what stays on this computer", async () => {
     const windowed = await home();
     const grant = await windowed.join("view");
     const a = await connectClient(grant, { changes: ["every-view-asks"] });
     expect(a.welcome.startedByCommand).toBeUndefined();
 
-    await expect(a.invoke("inf:settings:routing:set", [{}])).rejects.toThrow("malformed request");
+    await expect(a.invoke("gm:settings:routing:set", [{}])).rejects.toThrow("malformed request");
     const stays = CORE_INVOKE_CHANNELS.filter(
       (channel) => invokeContract[channel].reach === "home",
     );
     expect(stays.length).toBeGreaterThan(0);
     for (const channel of stays)
       await expect(a.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-    await expect(a.invoke("inf:work:progress", [{}])).rejects.toThrow(
+    await expect(a.invoke("gm:work:progress", [{}])).rejects.toThrow(
       "asked only by a computer that runs work",
     );
-    expect(windowed.asked.map((ask) => ask.channel)).toEqual(["inf:settings:routing:set"]);
+    expect(windowed.asked.map((ask) => ask.channel)).toEqual(["gm:settings:routing:set"]);
     expect(windowed.asked[0]?.actor).toEqual({
-      kind: "captain",
+      kind: "person",
       view: grant.deviceId,
       viewVersion: PROTOCOL_VERSION,
       viewChanges: ["every-view-asks"],
@@ -104,31 +104,31 @@ describe("the home's connection", () => {
 
     // In the window a change reaches the core, whose stand-in refuses it.
     for (const device of [current])
-      await expect(device.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+      await expect(device.invoke("gm:cards:close", ["card-1"])).rejects.toThrow(
         "malformed request",
       );
     // Outside it a device still reads and is sent every push, and changes nothing.
     for (const device of [behind, older, newer]) {
-      expect(await device.invoke("inf:app:healthcheck", [])).toMatchObject({ ok: true });
-      await expect(device.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+      expect(await device.invoke("gm:app:healthcheck", [])).toMatchObject({ ok: true });
+      await expect(device.invoke("gm:cards:close", ["card-1"])).rejects.toThrow(
         "only reads from a home on 3.2.0 until it is updated",
       );
     }
     changed(at.events);
     await Promise.all(
       [behind, older, newer].map((device) =>
-        device.push((push) => push.channel === "inf:models:changed"),
+        device.push((push) => push.channel === "gm:models:changed"),
       ),
     );
     expect(at.asked.map((ask) => ask.channel)).toEqual([
-      "inf:cards:close",
-      "inf:app:healthcheck",
-      "inf:app:healthcheck",
-      "inf:app:healthcheck",
+      "gm:cards:close",
+      "gm:app:healthcheck",
+      "gm:app:healthcheck",
+      "gm:app:healthcheck",
     ]);
   });
 
-  // INF-1649, the captain's direction A: a floor for every view, while work computers stay strict.
+  // The person's direction A: a floor for every view, while work computers stay strict.
   it("lets a view change things from the home's floor and an older home its own floor reaches, and work only on its own major", async () => {
     const at = await home({ protocolVersion: "3.2.0", viewFloor: 2 });
     const viewGrant = await at.join("view");
@@ -146,18 +146,18 @@ describe("the home's connection", () => {
     ]);
     // In the window a view's change reaches the core, whose stand-in refuses it.
     for (const device of [behind, newer])
-      await expect(device.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+      await expect(device.invoke("gm:cards:close", ["card-1"])).rejects.toThrow(
         "malformed request",
       );
-    await expect(below.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+    await expect(below.invoke("gm:cards:close", ["card-1"])).rejects.toThrow(
       "only reads from a home on 3.2.0 until it is updated",
     );
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:cards:close", "inf:cards:close"]);
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["gm:cards:close", "gm:cards:close"]);
   });
 
-  // INF-4012 piece 2, the captain's "1 and 2 together, the small piece 2 first": a phone or a Mac
-  // reading only across a version split still says plain words to the first mate, and nothing else.
-  it("lets a view reading only send the first mate plain words, and refuses every other change", async () => {
+  // The person's "1 and 2 together, the small piece 2 first": a phone or a Mac
+  // reading only across a version split still says plain words to the GM, and nothing else.
+  it("lets a view reading only send the GM plain words, and refuses every other change", async () => {
     // A home on this major whose floor is this major, between a phone one major ahead and a Mac one behind.
     const major = Number(PROTOCOL_VERSION.split(".")[0]);
     const at = await home({ protocolVersion: PROTOCOL_VERSION, viewFloor: major });
@@ -184,23 +184,23 @@ describe("the home's connection", () => {
       ).toBe(true);
     for (const device of [phone, mac]) {
       // The core's stand-in refuses everything it is asked, so reaching it is the proof.
-      await expect(device.invoke("inf:converse", ["Merge the harbour fix"])).rejects.toThrow(
+      await expect(device.invoke("gm:converse", ["Merge the harbour fix"])).rejects.toThrow(
         "malformed request",
       );
       for (const [channel, args] of [
-        ["inf:converse", [{ text: "Merge the harbour fix" }]],
-        ["inf:converse", ["   "]],
-        ["inf:converse", ["Merge the harbour fix", "extra"]],
-        ["inf:cards:close", ["card-1"]],
+        ["gm:converse", [{ text: "Merge the harbour fix" }]],
+        ["gm:converse", ["   "]],
+        ["gm:converse", ["Merge the harbour fix", "extra"]],
+        ["gm:cards:close", ["card-1"]],
       ] as const)
         await expect(device.invoke(channel, [...args])).rejects.toThrow(
           `only reads from a home on ${PROTOCOL_VERSION} until it is updated`,
         );
     }
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:converse", "inf:converse"]);
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["gm:converse", "gm:converse"]);
   });
 
-  // INF-1649 review R4, the captain's "Keep version-11 views read-only": a computer viewing from
+  // An earlier task review R4, the person's "Keep version-11 views read-only": a computer viewing from
   // before the floor reads closed lists strictly, so it changes things only on the home's major,
   // while a phone from before the floor reads them as text and keeps changing things.
   it("keeps a computer viewing from before the floor on reads, and lets a phone from before it change things", async () => {
@@ -220,14 +220,14 @@ describe("the home's connection", () => {
       "read",
       "full",
     ]);
-    await expect(computer.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+    await expect(computer.invoke("gm:cards:close", ["card-1"])).rejects.toThrow(
       "only reads from a home on 3.2.0 until it is updated",
     );
-    await expect(phone.invoke("inf:cards:close", ["card-1"])).rejects.toThrow("malformed request");
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:cards:close"]);
+    await expect(phone.invoke("gm:cards:close", ["card-1"])).rejects.toThrow("malformed request");
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["gm:cards:close"]);
   });
 
-  // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): Settings ->
+  // A plan, part 1 (docs/secrets.md, "From a window on another computer"): Settings ->
   // Secrets answers a computer's window that lists the change; a phone keeps only its approvals.
   it("answers Settings -> Privacy and data to a computer's window that lists the change, never to a phone or an older window", async () => {
     const at = await home();
@@ -242,25 +242,25 @@ describe("the home's connection", () => {
       changes: ["secrets-from-a-view"],
       system: { system: "ios" },
     });
-    await expect(window.invoke("inf:secrets:action", [{}])).rejects.toThrow("malformed request");
+    await expect(window.invoke("gm:secrets:action", [{}])).rejects.toThrow("malformed request");
     for (const device of [older, phone])
       for (const channel of [
-        "inf:secrets:shown",
-        "inf:secrets:view",
-        "inf:secrets:entry",
-        "inf:secrets:action",
-        "inf:secrets:history",
+        "gm:secrets:shown",
+        "gm:secrets:view",
+        "gm:secrets:entry",
+        "gm:secrets:action",
+        "gm:secrets:history",
       ] as const)
         await expect(device.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-    await expect(phone.invoke("inf:secrets:approvals", [{}])).rejects.toThrow("malformed request");
+    await expect(phone.invoke("gm:secrets:approvals", [{}])).rejects.toThrow("malformed request");
     expect(at.asked.map((ask) => ask.channel)).toEqual([
-      "inf:secrets:action",
-      "inf:secrets:approvals",
+      "gm:secrets:action",
+      "gm:secrets:approvals",
     ]);
   });
 
-  // INF-9453, part fix-phone-class: a device that paired as a phone is never
-  // served inf:home-reset:start or the Secrets page channels, whatever system
+  // Part fix-phone-class: a device that paired as a phone is never
+  // served gm:home-reset:start or the Secrets page channels, whatever system
   // a later hello names.
   it("refuses home reset and Secrets page channels to a paired phone whatever system its hello names", async () => {
     const problems: string[] = [];
@@ -269,11 +269,11 @@ describe("the home's connection", () => {
     const dispatched: string[] = [];
     const dispatch = (async (channel, _args, actor) => {
       dispatched.push(channel);
-      if (channel === "inf:home-reset:start") {
-        const view = actor?.kind === "captain" ? actor.view : undefined;
+      if (channel === "gm:home-reset:start") {
+        const view = actor?.kind === "person" ? actor.view : undefined;
         return view
-          ? asAView(() => handlers["inf:home-reset:start"](), { view })
-          : handlers["inf:home-reset:start"]();
+          ? asAView(() => handlers["gm:home-reset:start"](), { view })
+          : handlers["gm:home-reset:start"]();
       }
       throw new Error(`Rejected ${channel}: malformed request`);
     }) as CoreDispatch;
@@ -288,12 +288,12 @@ describe("the home's connection", () => {
     });
 
     const secretsChannels = [
-      "inf:secrets:shown",
-      "inf:secrets:view",
-      "inf:secrets:entry",
-      "inf:secrets:action",
-      "inf:secrets:history",
-      "inf:secrets:paired-copy",
+      "gm:secrets:shown",
+      "gm:secrets:view",
+      "gm:secrets:entry",
+      "gm:secrets:action",
+      "gm:secrets:history",
+      "gm:secrets:paired-copy",
     ] as const;
     const helloSystems = ["ios", "macos", "linux", "windows", undefined] as const;
 
@@ -313,14 +313,14 @@ describe("the home's connection", () => {
       });
       for (const channel of secretsChannels)
         await expect(client.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-      await expect(client.invoke("inf:home-reset:start", [])).rejects.toThrow(
+      await expect(client.invoke("gm:home-reset:start", [])).rejects.toThrow(
         "Only a computer that controls this GM can reset it.",
       );
       await client.close();
     }
     expect(resets).toBe(0);
     expect(at.pairing.list().find((d) => d.id === phoneGrant.deviceId)?.system).toBe("ios");
-    expect(dispatched.filter((c) => c.startsWith("inf:secrets:"))).toEqual([]);
+    expect(dispatched.filter((c) => c.startsWith("gm:secrets:"))).toEqual([]);
     expect(problems).toHaveLength(3); // macos, linux, windows
 
     // 2. Paired before systems were kept: first hello says ios, later hello
@@ -337,7 +337,7 @@ describe("the home's connection", () => {
     });
     for (const channel of secretsChannels)
       await expect(spoofed.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-    await expect(spoofed.invoke("inf:home-reset:start", [])).rejects.toThrow(
+    await expect(spoofed.invoke("gm:home-reset:start", [])).rejects.toThrow(
       "Only a computer that controls this GM can reset it.",
     );
     await spoofed.close();
@@ -356,8 +356,8 @@ describe("the home's connection", () => {
       changes: ["secrets-from-a-view", "paired-secret-copy"],
       system: { system: "ios" },
     });
-    await expect(macAsIos.invoke("inf:secrets:view", [{}])).rejects.toThrow("malformed request");
-    expect(await macAsIos.invoke("inf:home-reset:start", [])).toEqual({ ok: true });
+    await expect(macAsIos.invoke("gm:secrets:view", [{}])).rejects.toThrow("malformed request");
+    expect(await macAsIos.invoke("gm:home-reset:start", [])).toEqual({ ok: true });
     expect(resets).toBe(1);
     expect(at.pairing.list().find((d) => d.id === macGrant.deviceId)?.system).toBe("macos");
     await macAsIos.close();

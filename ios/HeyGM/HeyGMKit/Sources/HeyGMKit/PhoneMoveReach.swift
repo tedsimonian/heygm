@@ -3,8 +3,8 @@ import Network
 import Security
 import Synchronization
 
-/// The phone's side of a move's reach check and of Reach it at another address (docs/ios.md, "Moving the first
-/// mate"; `src/shared/contract-changes/home-move-reach-phone.md`): every dial is one TLS 1.3 handshake pinned to a
+/// The phone's side of a move's reach check and of Reach it at another address (docs/ios.md, "Moving the 
+/// GM"; `src/shared/contract-changes/home-move-reach-phone.md`): every dial is one TLS 1.3 handshake pinned to a
 /// computer's key, and an address counts as reached only once that handshake finished with that key.
 public enum PhoneMoveReach {
     /// Why an address was not reached, as the computer's check names it (`homeDialWhySchema`).
@@ -16,9 +16,9 @@ public enum PhoneMoveReach {
     public typealias Dial = @Sendable (_ address: String, _ pin: String) async -> Why?
 
     /// The live frame the home asks a window or phone by (`WINDOW_ASK_LIVE`).
-    public static let askChannel = "inf:view:ask"
-    /// The ask a move's reach check sends (`inf:devices:reach`).
-    public static let reachChannel = "inf:devices:reach"
+    public static let askChannel = "gm:view:ask"
+    /// The ask a move's reach check sends (`gm:devices:reach`).
+    public static let reachChannel = "gm:devices:reach"
     /// Each dial's own limit, the computer's `REACH_DIAL_MS`; the home waits twice as long for the whole answer.
     public static let dialSeconds: Double = 5
     /// What `work` gives by `deadline`, or nil once it passed; work still running then is left to finish unread.
@@ -41,7 +41,7 @@ public enum PhoneMoveReach {
         public let pin: String
     }
 
-    /// The reach check in a live `inf:view:ask` frame's payload meant for this phone; nil for any other ask, one for
+    /// The reach check in a live `gm:view:ask` frame's payload meant for this phone; nil for any other ask, one for
     /// another device, or one whose shape the computer's schema would refuse.
     public static func ask(_ payload: Any?, deviceID: String) -> Ask? {
         guard let frame = payload as? [String: Any],
@@ -56,7 +56,7 @@ public enum PhoneMoveReach {
         return Ask(id: id, addresses: addresses, pin: pin)
     }
 
-    /// The `inf:view:answer` arguments: every address dialed at once, each with why where that key did not answer.
+    /// The `gm:view:answer` arguments: every address dialed at once, each with why where that key did not answer.
     public static func answer(_ ask: Ask, dial: @escaping Dial) async -> [Any] {
         let found = await withTaskGroup(of: (Int, Why?).self) { group in
             for (index, address) in ask.addresses.enumerated() {

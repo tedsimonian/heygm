@@ -1,7 +1,7 @@
 /**
  * Finished work that waited outside the project reads as joined once another
  * task's merge brings it (docs/task-record.md, "Work that is not in the
- * game"), through the real CrewSupervisor on real git.
+ * game"), through the real StudioSupervisor on real git.
  */
 
 import { execFileSync } from "node:child_process";
@@ -11,14 +11,14 @@ import { notJoined } from "@shared/tasks";
 import { expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -26,7 +26,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Integration budget (docs/test-cohorts.md): real git for two tasks and a local merge.
 vi.setConfig({ testTimeout: 20_000 });
@@ -54,8 +54,8 @@ it.each<[How, boolean, boolean]>([
 ])("a merge that %s (asked to bring it: %s) joins it: %s", async (how, asked, joined) => {
   const repo = gitRepo();
   try {
-    const [first, second] = [fakeCrewmate(), fakeCrewmate()];
-    const h = setup(first, { realWorkspace: true, crewmates: [second] });
+    const [first, second] = [fakeHelper(), fakeHelper()];
+    const h = setup(first, { realWorkspace: true, helpers: [second] });
     const { repo: view } = await h.repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
     h.repos.configure(view.id, { delivery: "local-only" });
     const start = async (title: string) => {
@@ -87,14 +87,14 @@ it.each<[How, boolean, boolean]>([
     const bring = await start("Bring the frog in");
     if (asked) {
       h.tasks.capture.openAsk({ id: "add-it", text: "Add it", hintTaskId: frog.taskId });
-      h.tasks.capture.attachAsk("add-it", bring.taskId, "tool:spawn_crewmate", true);
+      h.tasks.capture.attachAsk("add-it", bring.taskId, "tool:spawn_helper", true);
     }
     if (how === "takes its commit") git(bring.copy, "merge", "-q", "--no-edit", saved);
     else if (how === "writes it again") commitFile(bring.copy, "frog.txt", "big and green\n");
     else commitFile(bring.copy, "pond.txt", "deep\n");
     await reportTurn(second, bring.taskId, "It is in.");
     await endTurn(second, bring.taskId, "Done.");
-    await h.supervisor.settling.settle.settleTask(bring.taskId, "land", undefined, "captain");
+    await h.supervisor.settling.settle.settleTask(bring.taskId, "land", undefined, "person");
     expect(h.tasks.get(bring.taskId)).toMatchObject({ status: "done", closedReason: "landed" });
     expect(waits()).toBe(!joined);
     await h.supervisor.disposeAll();

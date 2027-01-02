@@ -40,7 +40,7 @@ export const FRAME_PARTS_SCRIPT = `  var PART_WORDS = 60;
       if (part) return;
       // A heading goes with what it is about; words after the picture that say what to do stay with it.
       if (/^H[1-6]$/.test(blocks[index].tagName) && of[index + 1] === "ask") { of[index] = "ask"; return; }
-      if (index < seen || blocks[index].closest("[data-inf-after-merge-lead]") || blocks[index].hasAttribute("data-inf-changed")) { of[index] = "try"; return; }
+      if (index < seen || blocks[index].closest("[data-gm-after-merge-lead]") || blocks[index].hasAttribute("data-gm-changed")) { of[index] = "try"; return; }
       of[index] = "more";
       words += (blocks[index].textContent.match(/\\S+/g) || []).length;
     });
@@ -54,12 +54,12 @@ export const FRAME_PARTS_SCRIPT = `  var PART_WORDS = 60;
     var parts = readParts();
     var at = parts && parts.all.indexOf(form.part) >= 0 ? form.part : "try";
     form.parts = parts && { all: parts.all, at: at };
-    document.querySelectorAll("[data-inf-part]").forEach(function (block) {
-      if (!parts || parts.blocks.indexOf(block) < 0) { block.removeAttribute("data-inf-part"); block.removeAttribute("data-inf-part-off"); }
+    document.querySelectorAll("[data-gm-part]").forEach(function (block) {
+      if (!parts || parts.blocks.indexOf(block) < 0) { block.removeAttribute("data-gm-part"); block.removeAttribute("data-gm-part-off"); }
     });
     if (parts) parts.blocks.forEach(function (block, index) {
-      if (block.getAttribute("data-inf-part") !== parts.of[index]) block.setAttribute("data-inf-part", parts.of[index]);
-      setMark(block, "data-inf-part-off", parts.of[index] !== at);
+      if (block.getAttribute("data-gm-part") !== parts.of[index]) block.setAttribute("data-gm-part", parts.of[index]);
+      setMark(block, "data-gm-part-off", parts.of[index] !== at);
     });
   }
   function showPart(part) {
@@ -70,6 +70,6 @@ export const FRAME_PARTS_SCRIPT = `  var PART_WORDS = 60;
     resize();
   }
   function showPartOf(element) {
-    var block = element && element.closest("[data-inf-part-off]");
-    if (block) showPart(block.getAttribute("data-inf-part"));
+    var block = element && element.closest("[data-gm-part-off]");
+    if (block) showPart(block.getAttribute("data-gm-part"));
   }`;

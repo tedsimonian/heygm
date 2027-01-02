@@ -2,12 +2,12 @@
    panel"): one shared row per saved rule - its state, its name and its
    next run - and the app's words when the rules cannot be read. */
 
-.fm-automation-panel {
+.gm-automation-panel {
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
 
-.fm-automation-panel-list {
+.gm-automation-panel-list {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -16,14 +16,14 @@
   list-style: none;
 }
 
-.fm-automation-panel-said {
+.gm-automation-panel-said {
   margin: 0;
   padding: 5px 6px;
   color: var(--fg-3);
 }
 
 /* Kept running: the jobs kept past their task's close, below the rules. */
-.fm-automation-panel-heading {
+.gm-automation-panel-heading {
   margin: 0;
   padding: 10px 6px 4px;
   color: var(--fg-3);

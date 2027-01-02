@@ -1,9 +1,9 @@
 /**
  * Data from outside as an agent receives it (docs/integrations.md, "Data
- * from outside"; INF-951). Google's Workspace user data policy asks an app
+ * from outside"). Google's Workspace user data policy asks an app
  * whose agents read Gmail and Calendar to protect "against prompt injection
  * techniques": anyone can write a message or an invitation, and its words
- * reach the first mate or a crewmate as an integration's answer.
+ * reach the GM or a helper as an integration's answer.
  *
  * The host knows which words came from outside, so it says so in the text
  * itself. Each span sits between an opening and a closing mark that carry
@@ -15,12 +15,12 @@
  * a long answer keeps its start or its end, so one of the two lines stays
  * with what it keeps. The opening mark also carries
  * the moment the words were read, so a later pass can find each span in
- * what was saved (INF-952).
+ * what was saved.
  */
 
 /**
  * The label Gmail, Calendar, Drive, Docs and Sheets answers and event summaries reach every
- * agent under (INF-951): anyone can write a message, an invitation or a shared file, so
+ * agent under: anyone can write a message, an invitation or a shared file, so
  * its words sit between marks they could not forge, as data from outside
  * (docs/integrations.md, "Data from outside").
  */

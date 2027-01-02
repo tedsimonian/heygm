@@ -3,7 +3,7 @@ import { saidLine } from "@shared/i18n/said";
 import type { CoreEventSink } from "../events";
 import { homeJudgeAsker, type JudgeAsker } from "../factory/gameJudge";
 import type { HostCapabilities } from "../host";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { AppPaths } from "../paths";
 import type { HomeQuestionOptions } from "../session/homeQuestionTurns";
 import { CostLimitStore } from "../storage/costLimitStore";
@@ -29,7 +29,7 @@ export function startHomeGames({
   repos,
   emit,
   questions,
-  crew,
+  studio,
   note,
   paths,
   judges,
@@ -41,7 +41,7 @@ export function startHomeGames({
   emit: CoreEventSink;
   questions: HomeQuestionOptions & Pick<GameTurns, "recordUsage">;
   /** Late-bound: the supervisor is built after this. */
-  crew: () => CrewSupervisor;
+  studio: () => StudioSupervisor;
   /** One line in the GM's chat. */
   note: (line: ReturnType<typeof saidLine>) => void;
   /** Whether the person lets a judge read each version. */
@@ -72,7 +72,7 @@ export function startHomeGames({
     tasks,
     repoPath: (repoId) => repos.get(repoId)?.path,
     pages: host.playtestPages,
-    changed: (diaries) => emit("inf:game:diaries-changed", diaries),
+    changed: (diaries) => emit("gm:game:diaries-changed", diaries),
   });
   const gameNotebook = homeGameNotebook({ ...notebook, repos, tasks });
   const gameMemories = new GameMemories(paths.gameMemoryFile);
@@ -81,10 +81,10 @@ export function startHomeGames({
     file: paths.keepBuildingFile,
     tasks,
     byDefault: () => gameMemories.last.keepBuilding === true,
-    cards: () => crew().cards.values(),
-    sweep: () => crew().intake.graphChanged(),
+    cards: () => studio().cards.values(),
+    sweep: () => studio().intake.graphChanged(),
     say: (line) => note(saidLine(line)),
-    changed: (repoId) => emit("inf:game:building-changed", repoId),
+    changed: (repoId) => emit("gm:game:building-changed", repoId),
   });
   tasks.landsByItself = (record) => keepBuilding.lands(record);
   const costs = new CostLimitStore(notebook.db);

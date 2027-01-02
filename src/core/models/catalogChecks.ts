@@ -18,7 +18,7 @@ import { STARTER_SLOTS } from "@shared/modelSlots";
  * - a starter a generation behind its family, unless HELD_BACK says why;
  * - a tracked id the catalog no longer serves at all;
  * - for a hand-kept list (Claude's), a family whose newest generation the
- *   list does not name - FI3-74's shape.
+ *   list does not name - an earlier task's shape.
  *
  * Everything else - older generations re-listed, ids nobody tracks - is the
  * DIGEST: printed for a person at every run, never a failure.

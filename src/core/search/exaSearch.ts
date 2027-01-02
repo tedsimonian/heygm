@@ -4,7 +4,7 @@ import { localStandIn } from "./keyedSearch";
 /**
  * Exa Free: Exa's public search over its MCP address, with no account and no
  * key (docs/web-search.md). The request carries the query and the number of
- * pages wanted, nothing else of the crewmate's. The request and the reply's
+ * pages wanted, nothing else of the helper's. The request and the reply's
  * shape follow pi-web-access's `exa.ts` (MIT).
  */
 export const EXA_FREE_URL = "https://mcp.exa.ai/mcp?tools=web_search_exa";
@@ -126,26 +126,26 @@ export async function exaSearch(
     body = await response.text();
   } catch (caught) {
     const reason = caught instanceof Error ? caught.message : String(caught);
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return { searched: false, sources: [], failure: `Exa could not be reached (${reason})` };
   }
   if (response.status === 429) return { searched: false, sources: [], limited: true };
   if (!response.ok)
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return { searched: false, sources: [], failure: `Exa answered ${response.status}` };
   const reply = rpcReply(body);
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (!reply) return { searched: false, sources: [], failure: "Exa sent an empty answer" };
   if (reply.error)
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return { searched: false, sources: [], failure: "Exa sent an error" };
   // The free address answers a limit with 200 and this mark, not a 429.
   if (reply.result?._meta?.["ai.exa/rateLimited"] === true)
     return { searched: false, sources: [], limited: true };
   // Exa's own words on an error stay out of the answer: only its pages
-  // reach the crewmate, and only between reader-data marks.
+  // reach the helper, and only between reader-data marks.
   if (reply.result?.isError)
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return { searched: false, sources: [], failure: "Exa sent an error" };
   const text = reply.result?.content?.find((part) => part.type === "text" && part.text)?.text;
   return { searched: true, sources: text ? exaSources(text) : [] };

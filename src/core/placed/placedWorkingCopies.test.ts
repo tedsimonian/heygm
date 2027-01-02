@@ -34,10 +34,10 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { pathsOf } from "../folderMove/due";
 import { rewriteDatabases } from "../folderMove/rewrite";
-import { PlacedTasks } from "../helper/placedTasks";
 import { recordUnpushed, unpushedCommits } from "../orchestrator/checkedOutHead";
-import { crewmateCardPicturesDir } from "../paths";
+import { helperCardPicturesDir } from "../paths";
 import { seedTask } from "../tasks/seedTask";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { git } from "../workspace/git";
 import { ProjectChanges } from "../workspace/projectChanges";
 import { ProjectContributions } from "../workspace/projectContributions";
@@ -99,7 +99,7 @@ async function moveProjectFolder(
   return to;
 }
 
-/** INF-1965: the publication fixtures describe their actual committed, unserved footer file. */
+/** The publication fixtures describe their actual committed, unserved footer file. */
 function footerStory(base: string, head: string): ChangePresentationDraft {
   return {
     title: "feat: a blue footer",
@@ -143,7 +143,7 @@ describe("a task that runs on a computer that runs work", () => {
     await git(former.home, ["remote", "set-url", "origin", current.origin]);
     home.repos.configure(repo.id, { origin: current.origin });
     model([{ text: "Continued at the new address." }]);
-    await home.supervisor.steer.steerCrewmate("t-new-home", "Continue the footer change.");
+    await home.supervisor.steer.steerHelper("t-new-home", "Continue the footer change.");
     await expect.poll(() => home.tasks.get("t-new-home")?.activity).toBe("idle");
     const remote = await git(work, ["config", "--get", `branch.${branch}.remote`]);
     expect(await git(work, ["remote", "get-url", remote])).toBe(current.origin);
@@ -177,7 +177,7 @@ describe("a task that runs on a computer that runs work", () => {
     await git(former.home, ["remote", "set-url", "origin", current.origin]);
     home.repos.configure(repo.id, { origin: current.origin });
     model([{ text: "Rebuilt at the new address." }]);
-    await home.supervisor.steer.steerCrewmate("t-rebuilt", "Rebuild the footer there.");
+    await home.supervisor.steer.steerHelper("t-rebuilt", "Rebuild the footer there.");
     await expect.poll(() => home.tasks.get("t-rebuilt")?.activity).toBe("idle");
     await git(work, ["fetch", "--quiet", current.origin, "main"]);
     await git(work, ["reset", "--quiet", "--hard", "FETCH_HEAD"]);
@@ -206,10 +206,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(clone, ["for-each-ref", "refs/remotes/origin"])).toBe(originRefs);
   });
 
-  // INF-6225's builder committed on a second branch and pushed it to the
+  // An earlier task's builder committed on a second branch and pushed it to the
   // task's branch where the project lives; its reviews were blocked three
   // times at the task branch left behind, never at the version it built.
-  it("reviews the commit its working copy there has checked out, not the task's branch left behind when the crewmate commits on another branch", async () => {
+  it("reviews the commit its working copy there has checked out, not the task's branch left behind when the helper commits on another branch", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
     const home = at.home();
@@ -238,7 +238,7 @@ describe("a task that runs on a computer that runs work", () => {
     const review = at.folders(handle.taskId).work;
     expect(await git(review, ["rev-parse", "HEAD"])).toBe(tip);
     // The work its brief hands on, carried into the reviewer's working copy,
-    // is that commit too (INF-6378).
+    // is that commit too.
     const carried = await git(review, [
       "for-each-ref",
       "--format=%(refname)",
@@ -247,7 +247,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(review, ["rev-parse", carried])).toBe(tip);
   });
 
-  it("prepares a story on the home after transferring the work computer's inspected pictures, without showing a card or uploading (INF-92)", async () => {
+  it("prepares a story on the home after transferring the work computer's inspected pictures, without showing a card or uploading", async () => {
     const project = await gitProject();
     const upload = vi.fn(async () => {
       throw new Error("Preparation uploads nothing");
@@ -332,7 +332,7 @@ describe("a task that runs on a computer that runs work", () => {
       },
       { text: "The story is prepared." },
     ]);
-    await home.supervisor.steer.steerCrewmate("t-story", "Prepare the selected story now.");
+    await home.supervisor.steer.steerHelper("t-story", "Prepare the selected story now.");
     await expect.poll(() => home.tasks.get("t-story")?.outcome).toBe("The story is prepared.");
     expect(
       home.tasks.delivery.changePresentation("t-story")?.revisions.length,
@@ -341,13 +341,13 @@ describe("a task that runs on a computer that runs work", () => {
     const story = home.tasks.delivery.changePresentation("t-story")?.revisions[0];
     const asset = story?.assets[0];
     if (!asset) throw new Error("No retained picture reached home");
-    expect(readFileSync(join(crewmateCardPicturesDir(home.paths, "t-story"), asset.file))).toEqual(
+    expect(readFileSync(join(helperCardPicturesDir(home.paths, "t-story"), asset.file))).toEqual(
       source,
     );
     expect(story?.head).toBe(project.main);
     expect(story?.version).toBe(2);
     expect(story?.checked).toHaveLength(1);
-    // INF-169 F13: only the home retains prepared copies after transfer.
+    // An earlier task F13: only the home retains prepared copies after transfer.
     expect(readdirSync(at.folders("t-story").cards)).toEqual([]);
     expect(readFileSync(picture)).toEqual(source);
     expect(home.tasks.delivery.changePresentation("t-story")?.receipts[0]?.state).toBe("prepared");
@@ -390,14 +390,14 @@ describe("a task that runs on a computer that runs work", () => {
     writeFileSync(join(work, "footer.html"), "<footer>blue</footer>\n");
     const tip = await commit(work, "feat: a blue footer");
     writeFileSync(join(work, "notes.txt"), "still thinking\n");
-    // INF-1965 adds the saved-story prerequisite without changing who sends the branch up.
+    // An earlier task adds the saved-story prerequisite without changing who sends the branch up.
     const publication: Step[] = [
       { tools: [{ name: "prepare_change", args: { story: footerStory(project.main, tip) } }] },
       { tools: [{ name: "open_change", args: { title: "feat: a blue footer", presentation: 1 } }] },
       {
         tools: [
           { name: "download_artifact", args: { runId: 41, artifactId: 9 } },
-          // INF-1932: only the files it needs, saved beside the whole archive.
+          // Only the files it needs, saved beside the whole archive.
           { name: "download_artifact", args: { runId: 41, artifactId: 9, files: ["ipad/rest/"] } },
         ],
       },
@@ -405,7 +405,7 @@ describe("a task that runs on a computer that runs work", () => {
     ];
     model(publication);
     const opening = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-copy", "Open the change.");
+    await home.supervisor.steer.steerHelper("t-copy", "Open the change.");
     await expect.poll(() => api.requests.length - opening).toBe(publication.length);
     await expect.poll(() => home.tasks.get("t-copy")?.activity).toBe("idle");
 
@@ -435,7 +435,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(said(api.requests.at(-1))).toContain(`.heygm-artifacts/run-41/${selected}`);
     expect(existsSync(join(project.home, ".heygm-artifacts"))).toBe(false);
 
-    await home.supervisor.sessions.interruptCrewmate("t-copy", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-copy", "cancel");
     await expect.poll(() => home.tasks.get("t-copy")?.workspaceState).toBe("removed");
     expect(existsSync(work)).toBe(false);
     const kept = await git(project.home, ["rev-parse", keptRefFor("t-copy")]);
@@ -451,9 +451,9 @@ describe("a task that runs on a computer that runs work", () => {
     );
   });
 
-  // INF-5142: a replacement's starting work crossed with the project's whole
+  // A replacement's starting work crossed with the project's whole
   // history, 91 MB where under 1 MB would do, and six at once cut the
-  // connection. INF-5155's review: main had often moved since this Mac last
+  // connection. A review: main had often moved since this Mac last
   // fetched, so it lacked the commit the computer's new working copy is on.
   it("sends a replacement's starting work there as only the commits its working copy lacks, fetching main here first", async () => {
     const project = await gitProject();
@@ -505,7 +505,7 @@ describe("a task that runs on a computer that runs work", () => {
     const ask = home.devices.ask.bind(home.devices);
     const pieces: string[] = [];
     vi.spyOn(home.devices, "ask").mockImplementation(((deviceId, channel, args, options) => {
-      if (channel === "inf:session:source-file") pieces.push((args as [{ data: string }])[0].data);
+      if (channel === "gm:session:source-file") pieces.push((args as [{ data: string }])[0].data);
       return ask(deviceId, channel, args, options);
     }) as typeof home.devices.ask);
     const to = await home.placed.sourceRef(
@@ -528,7 +528,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect((await git(work, ["rev-list", `${main}..${to}`])).split("\n")).toEqual([tip]);
   });
 
-  // INF-5142 part 5: a task branching from work kept here on a branch git
+  // A task branching from work kept here on a branch git
   // takes but the transfer order's letters do not, such as release/1.2.
   it("sends starting work kept on a branch named with a dot, under a stand-in ref it removes after", async () => {
     const project = await gitProject();
@@ -558,10 +558,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(project.home, ["rev-parse", "release/1.2"])).toBe(tip);
   });
 
-  // INF-13480: a move of the home left closed tasks' kept refs behind, and
+  // A move of the home left closed tasks' kept refs behind, and
   // every start built on one failed saying only that the starting ref could
   // not be bundled. The error names the ref, whose work it is and that the
-  // ref is missing on the computer where the first mate lives.
+  // ref is missing on the computer where the GM lives.
   it("refuses starting work whose kept ref the home lacks, naming the ref and whose work it is", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)), {
@@ -588,13 +588,13 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(at.folders("t-redraft").work, ["for-each-ref", "refs/heygm/"])).toBe("");
   });
 
-  // Review INF-2546 R2, under the captain's "Fix it in this change" for
+  // Review an earlier task, under the person's "Fix it in this change" for
   // delivering an independent story from a computer that runs work: a
-  // crewmate there that checks out another branch prepares that branch's
+  // helper there that checks out another branch prepares that branch's
   // story and opens it from here, as one on this Mac does. The branch comes
   // home to the task's own ref for it, so this Mac's branch of the same name
   // never moves, and the task's own story stays empty.
-  it("prepares and opens the story of another branch the crewmate checked out there, bringing that branch home to the task's own ref for it", async () => {
+  it("prepares and opens the story of another branch the helper checked out there, bringing that branch home to the task's own ref for it", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.from("")));
     const home = at.home();
@@ -624,7 +624,7 @@ describe("a task that runs on a computer that runs work", () => {
     ];
     model(publication);
     const opening = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-other", "Open the reading fix.");
+    await home.supervisor.steer.steerHelper("t-other", "Open the reading fix.");
     await expect.poll(() => api.requests.length - opening).toBe(publication.length);
     await expect.poll(() => home.tasks.get("t-other")?.activity).toBe("idle");
 
@@ -670,7 +670,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await home.placed.checkedOut("t-hidden")).toEqual({ branch, head, dirty: true });
   });
 
-  // Intent: INF-7081's goal, a bug being fixed: a crewmate there renamed its task's branch and
+  // Intent: An earlier task's goal, a bug being fixed: a helper there renamed its task's branch and
   // pushed the new name, and this Mac, which heard only the checked-out branch's name, opened a
   // pull request for it that merged outside its batch. The former name crosses in the answer.
   it("hears the name a checkout there was renamed from", async () => {
@@ -694,8 +694,8 @@ describe("a task that runs on a computer that runs work", () => {
     });
   });
 
-  // Intent: INF-8206's goal, a bug being fixed: on INF-8100 a crewmate there committed the
-  // captain's revision and pushed nothing, and this Mac, which read unpushed commits only in a
+  // Intent: An earlier task's goal, a bug being fixed: on an earlier task a helper there committed the
+  // person's revision and pushed nothing, and this Mac, which read unpushed commits only in a
   // working copy here, kept Merge on at the version the card showed.
   it("reads the commits a working copy there holds past the pushed version", async () => {
     const project = await gitProject();
@@ -720,7 +720,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await unpushedCommits(record, head, home.placed)).toBeUndefined();
   });
 
-  // Intent: INF-8206's review: a read taken while that computer is out of reach, as a home
+  // Intent: A review: a read taken while that computer is out of reach, as a home
   // waking before its paired connection returns does, cleared the saved reading and so ended
   // the merge card's tip hold, bringing the card back at its old version. A computer on a
   // version without the unpushed answer must not read as having nothing ahead either.
@@ -832,7 +832,7 @@ describe("a task that runs on a computer that runs work", () => {
       await expect.poll(() => home.tasks.get("t-fork-move")?.shape?.computer_move).toBeUndefined();
     };
     expect(
-      await home.supervisor.moves.requestComputerMove("t-fork-move", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-fork-move", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     await settleMove();
     const here = home.tasks.get("t-fork-move")?.worktreeDir ?? "";
@@ -856,7 +856,7 @@ describe("a task that runs on a computer that runs work", () => {
       version.mockRestore();
     }
     expect(
-      await home.supervisor.moves.requestComputerMove("t-fork-move", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-fork-move", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await settleMove();
     const again = at.folders("t-fork-move").work;
@@ -876,7 +876,7 @@ describe("a task that runs on a computer that runs work", () => {
     });
   });
 
-  it("INF-203 F1: the real home accepts a clean placed run and effect request, but refuses dirty placed work", async () => {
+  it("HGM-203 F1: the real home accepts a clean placed run and effect request, but refuses dirty placed work", async () => {
     const project = await gitProject();
     const at = await world((repo) => project.forge(Buffer.alloc(0), repo?.path));
     const home = at.home();
@@ -923,7 +923,7 @@ describe("a task that runs on a computer that runs work", () => {
       },
       { text: "The checkout scenario is recorded." },
     ]);
-    await home.supervisor.steer.steerCrewmate(
+    await home.supervisor.steer.steerHelper(
       "t-validation",
       "Record the scenario before reading its result.",
     );
@@ -1002,7 +1002,7 @@ describe("a task that runs on a computer that runs work", () => {
       },
       { text: "The home has the proof and unanswered request." },
     ]);
-    await home.supervisor.steer.steerCrewmate(
+    await home.supervisor.steer.steerHelper(
       "t-validation",
       "Record the observed run and request, not approval.",
     );
@@ -1014,7 +1014,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(kept).toMatchObject({ head, deviceId: at.deviceId, verdict: "go" });
     expect(
       readFileSync(
-        join(crewmateCardPicturesDir(home.paths, "t-validation"), kept!.evidence[0]!.file),
+        join(helperCardPicturesDir(home.paths, "t-validation"), kept!.evidence[0]!.file),
         "utf8",
       ),
     ).toBe(observed);
@@ -1034,7 +1034,7 @@ describe("a task that runs on a computer that runs work", () => {
       },
       { text: "The dirty report was refused." },
     ]);
-    await home.supervisor.steer.steerCrewmate(
+    await home.supervisor.steer.steerHelper(
       "t-validation",
       "Check whether a dirty checkout can record the same proof.",
     );
@@ -1042,18 +1042,18 @@ describe("a task that runs on a computer that runs work", () => {
     expect(said(api.requests.at(-1))).toContain("Commit the current work before validation");
     expect(home.tasks.get("t-validation")?.delivery?.liveValidation?.runs).toHaveLength(1);
     console.log(
-      "INF-203 placed home proof",
+      "HGM-203 placed home proof",
       JSON.stringify({ head, kept: kept!.evidence, observed, dirtyRefused: true }),
     );
   });
 
-  // INF-97: INF-40 started on the Mac mini before its home moved Firstmate
+  // An earlier task started on the Mac mini before its home moved GM
   // 3000's folder into HeyGM's. A reviewed open_change read the branch
   // in the older folder's copy of the project, which never received it:
-  // "git -C .../firstmate-3000/fleet/heygm rev-parse fm/task-68b12f57
+  // "git -C .../gm-3000/fleet/heygm rev-parse heygm/task-68b12f57
   // ... unknown revision". The move now rewrites the task's record of this
   // Mac's project folder, and the open still reads the project's folder now.
-  it("opens a reviewed change from the project's folder once the home's folder has moved, never from the older copy (INF-97)", async () => {
+  it("opens a reviewed change from the project's folder once the home's folder has moved, never from the older copy", async () => {
     const project = await gitProject();
     const at = await world((repo) => project.forge(Buffer.alloc(0), repo?.path));
     const { repo } = await adoptHere(at.home().repos, project.home);
@@ -1072,7 +1072,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(repo.path, ["rev-parse", ref])).toBe(checkpoint);
     writeFileSync(join(work, "footer.html"), "<footer>blue</footer>\n");
     const tip = await commit(work, "feat: a blue footer");
-    // INF-125 adds an explicit proof prerequisite; INF-97 still owns the real moved-folder/git boundary below.
+    // An earlier task adds an explicit proof prerequisite; an earlier task still owns the real moved-folder/git boundary below.
     seedDelivery(at.home().tasks, "t-moved", {
       reviewVerdict: "pass",
       reviewSha: tip,
@@ -1080,7 +1080,7 @@ describe("a task that runs on a computer that runs work", () => {
       liveValidation: noSurfaceProof(
         tip,
         "fixture-reviewer",
-        "INF-97 is a git-publication fixture with no running application; footer.html is unserved branch content, not a claimed UI result.",
+        "HGM-97 is a git-publication fixture with no running application; footer.html is unserved branch content, not a claimed UI result.",
       ),
     });
 
@@ -1088,7 +1088,7 @@ describe("a task that runs on a computer that runs work", () => {
     const home = at.home();
     expect(home.repos.get(repo.id)?.path).toBe(moved);
     expect(home.tasks.get("t-moved")?.repoDir).toBe(moved);
-    // INF-1965: the moved project keeps the same saved-story prerequisite as any plain branch.
+    // The moved project keeps the same saved-story prerequisite as any plain branch.
     const publication: Step[] = [
       { tools: [{ name: "prepare_change", args: { story: footerStory(project.main, tip) } }] },
       { tools: [{ name: "open_change", args: { title: "feat: a blue footer", presentation: 1 } }] },
@@ -1096,7 +1096,7 @@ describe("a task that runs on a computer that runs work", () => {
     ];
     model(publication);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-moved", "Open the change.");
+    await home.supervisor.steer.steerHelper("t-moved", "Open the change.");
     await expect.poll(() => api.requests.length - requests).toBe(publication.length);
     await expect.poll(() => home.tasks.get("t-moved")?.activity).toBe("idle");
 
@@ -1110,7 +1110,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(repo.path, ["rev-parse", ref])).toBe(checkpoint);
   });
 
-  it("merges a task's branch from that computer into the project's folder once the home's folder has moved (INF-97)", async () => {
+  it("merges a task's branch from that computer into the project's folder once the home's folder has moved", async () => {
     const project = await gitProject();
     const at = await world();
     const { repo } = await adoptHere(at.home().repos, project.home);
@@ -1131,7 +1131,7 @@ describe("a task that runs on a computer that runs work", () => {
       "land",
       undefined,
       undefined,
-      "captain",
+      "person",
     );
 
     expect(landed.text).toBe('Merged "website" into main.');
@@ -1139,11 +1139,11 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(repo.path, ["rev-parse", "main"])).toBe(project.main);
   });
 
-  // INF-572, the captain's approved plan: a project's folder deleted on this
+  // The person's approved plan: a project's folder deleted on this
   // Mac does not stop a task bound for the computer that runs work, which
   // clones its own; its branch cannot come home into the missing folder, so
   // its merge is refused naming the folder, and the folder's repair is filed.
-  it("starts a task there while this Mac's folder is missing, and refuses its branch coming home into it (INF-572)", async () => {
+  it("starts a task there while this Mac's folder is missing, and refuses its branch coming home into it", async () => {
     const project = await gitProject();
     const at = await world();
     const home = at.home();
@@ -1176,7 +1176,7 @@ describe("a task that runs on a computer that runs work", () => {
       "land",
       undefined,
       undefined,
-      "captain",
+      "person",
     );
     const repair = home.tasks
       .list()
@@ -1190,10 +1190,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(existsSync(project.home)).toBe(false);
   });
 
-  // INF-45: read_workflow's description promises a short read and a run
-  // watch for runId alone, and the release crewmate on the Mac mini was
-  // refused it ("Rejected inf:work:read-workflow: malformed request").
-  it("reads a run there by its number alone, watches it here, and wakes the crewmate there when it ends (INF-45)", async () => {
+  // read_workflow's description promises a short read and a run
+  // watch for runId alone, and the release helper on the Mac mini was
+  // refused it ("Rejected gm:work:read-workflow: malformed request").
+  it("reads a run there by its number alone, watches it here, and wakes the helper there when it ends", async () => {
     const project = await gitProject();
     // HeyGM's first alpha release run and two of its jobs, as GitHub
     // listed them while its checks still ran and once it passed.
@@ -1260,7 +1260,7 @@ describe("a task that runs on a computer that runs work", () => {
       expect.objectContaining({ runId, name: "release", failureSeen: false }),
     ]);
 
-    // The run ends; the home's next minute reads it and wakes the crewmate there once.
+    // The run ends; the home's next minute reads it and wakes the helper there once.
     finished = true;
     await home.supervisor.watch.pollCheckWatches(now() + 61_000);
     await expect.poll(() => api.requests.length - requests).toBe(3);
@@ -1282,7 +1282,7 @@ describe("a task that runs on a computer that runs work", () => {
 
     await home.drop();
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
-    await home.supervisor.sessions.interruptCrewmate("t-away", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-away", "cancel");
     expect(home.tasks.get("t-away")?.status).toBe("dropped");
     expect(existsSync(work)).toBe(true);
     expect(home.tasks.get("t-away")?.workspaceState).toBe("present");
@@ -1317,7 +1317,7 @@ describe("a task that runs on a computer that runs work", () => {
 
     await home.drop();
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
-    await home.supervisor.sessions.interruptCrewmate("t-review", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-review", "cancel");
     await at.stopComputer();
     // The keep that version answered: the checkout alone, saved there and remembered.
     const clone = await git(work, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);

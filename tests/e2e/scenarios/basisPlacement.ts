@@ -2,13 +2,13 @@ import { browserShellMessages } from "../browserScript";
 import type { Scenario } from "../mockProvider";
 import { calledTool, providerMessages } from "../providerRequest";
 
-/** INF-1870: leave disposable evidence beside a basis and read it from a continuation. */
+/** Leave disposable evidence beside a basis and read it from a continuation. */
 export const BASIS_PROBE = "basis locality probe";
 export const BASIS_EVIDENCE = "The basis reproduction is available.";
 export const basisPlacement: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream) return undefined;
     const messages = providerMessages(body);
     const assignment = messages.findLastIndex(
       (message) => message.role === "user" && message.text.includes(BASIS_PROBE),

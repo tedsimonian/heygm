@@ -20,9 +20,9 @@ type Saved = z.infer<typeof record>;
 const turns = new KeyedTurns();
 
 /**
- * Outside both the first mate's travelling record and the grants replaced on
+ * Outside both the GM's travelling record and the grants replaced on
  * a move. The local core owns it while running (also beside a command), the
- * desktop shell only when this computer runs no first mate.
+ * desktop shell only when this computer runs no GM.
  */
 export class ComputerDictation {
   private constructor(

@@ -5,18 +5,18 @@ import { TailscaleWayRow } from "./DevicesLinks";
 
 /**
  * This computer's own built-in Tailscale, on its own row in Your devices on a
- * computer that controls another computer's first mate (docs/view.md,
+ * computer that controls another computer's GM (docs/view.md,
  * "Settings on a view"; design skill `components/devices/DevicesTab`). It
  * reads and sets this computer's helper through the local
- * `inf:devices:local-tailscale:*` channels, never the first mate's computer:
- * one `userData/tailscale` state belongs to each computer, whichever first
- * mate it controls. It stands on this computer's row in the list that
+ * `gm:devices:local-tailscale:*` channels, never the GM's computer:
+ * one `userData/tailscale` state belongs to each computer, whichever
+ * GM it controls. It stands on this computer's row in the list that
  * computer answers, and on `ThisComputerAlone` while that list cannot be read.
  */
 export function LocalTailscaleRow({
   standing,
 }: {
-  /** Where the first mate's computer reads this computer on Tailscale, when it is a gap or the Tailscale app. */
+  /** Where the GM's computer reads this computer on Tailscale, when it is a gap or the Tailscale app. */
   standing?: { text: string; warn: boolean } | undefined;
 } = {}) {
   const [status, setStatus] = useState<TailscaleStatus | null>(null);
@@ -56,7 +56,7 @@ export function LocalTailscaleRow({
 
   if (!status) return null;
   return (
-    <div className="fm-devices-tailscale-peer" data-local-tailscale="">
+    <div className="gm-devices-tailscale-peer" data-local-tailscale="">
       <TailscaleWayRow
         tailscale={status}
         busy={busy}
@@ -72,7 +72,7 @@ export function LocalTailscaleRow({
 }
 
 /**
- * This computer's row on its own, drawn while the first mate's computer
+ * This computer's row on its own, drawn while the GM's computer
  * cannot answer its device list, such as while it is out of reach: built-in
  * Tailscale is how this computer reaches it from another network, so its
  * switch must stay where it lives (design skill `components/devices/DevicesTab`,
@@ -80,12 +80,12 @@ export function LocalTailscaleRow({
  */
 export function ThisComputerAlone({ home }: { home: string }) {
   return (
-    <div className="fm-devices-row fm-devices-entry" data-this-computer-alone="">
-      <div className="fm-devices-head">
-        <span className="fm-devices-dot" />
-        <span className="fm-devices-text">
-          <span className="fm-devices-name">{m.settingsDevicesThisComputerAlone()}</span>
-          <span className="fm-devices-detail">
+    <div className="gm-devices-row gm-devices-entry" data-this-computer-alone="">
+      <div className="gm-devices-head">
+        <span className="gm-devices-dot" />
+        <span className="gm-devices-text">
+          <span className="gm-devices-name">{m.settingsDevicesThisComputerAlone()}</span>
+          <span className="gm-devices-detail">
             {m.settingsDevicesThisComputerAloneDetail({ name: home })}
           </span>
         </span>

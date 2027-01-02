@@ -11,7 +11,7 @@ import {
   searchProject,
 } from "./projectReads";
 
-// Intent: INF-10069's approved plan, part `firstmate-reads`, in the captain's words "two read-only
+// Intent: An approved plan, part `gm-reads`, in the person's words "two read-only
 // commands inside the project, read a file and search": read a file "by a path inside the asked
 // project's folder, with a size cap and an optional line range", and search "file names by pattern
 // and file text by expression"; "neither writes, runs anything or reaches outside the folder".
@@ -141,7 +141,7 @@ describe("searching a project", () => {
     expect(both.matches.map((match) => match.path)).toEqual(["README.md"]);
   });
 
-  // Intent: INF-15552, from INF-15538's reading of the captain's first mate on commands: two
+  // Intent: From an earlier task's reading of the person's GM on commands: two
   // searches wrote a case-insensitive match as a leading (?i), which JavaScript refuses.
   it("matches in any case for an expression that starts with (?i)", async () => {
     const { project } = layout();
@@ -203,7 +203,7 @@ describe("searching a project", () => {
   });
 });
 
-// The rule, as the captain's words give it: whatever path a read or search is handed, it prints
+// The rule, as the person's words give it: whatever path a read or search is handed, it prints
 // nothing from outside the project's folder. A bounded check: every path of up to four parts drawn
 // from the parts below, read and searched under, on a real folder whose links point out and in.
 // The outside file holds a marker no file inside holds, so an answer that holds it left the folder.

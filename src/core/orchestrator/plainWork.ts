@@ -1,13 +1,13 @@
 import type { ChangePresentationDraft } from "@shared/changePresentation";
 import * as m from "@shared/i18n/messages.generated";
 import { branchWorkGoesInto } from "@shared/workingBranch";
-import { crewmateCardPicturesDir } from "../paths";
+import { helperCardPicturesDir } from "../paths";
 import { stageChangePresentation } from "../pi/changePresentation";
 import { resolveCommitName } from "../workspace/commitName";
 import { git } from "../workspace/git";
 import { landingBranch } from "../workspace/localLand";
-import type { CrewCore } from "./crewCore";
-import type { TaskRuntime } from "./crewRuntime";
+import type { StudioCore } from "./studioCore";
+import type { TaskRuntime } from "./studioRuntime";
 
 /** The one merge card of a plain job, revised by each later turn. */
 const CARD_ID = "small-change";
@@ -34,10 +34,10 @@ export function closingLines(words: string): string[] {
  * the app commits what it left, writes the story from the person's words and
  * the helper's closing ones, and shows the merge card. No model takes part.
  * It answers why a change got no card, such as a game check that failed, for
- * the first mate to read with the report; with no change there is none.
+ * the GM to read with the report; with no change there is none.
  */
 export async function offerPlainWork(
-  core: CrewCore,
+  core: StudioCore,
   task: TaskRuntime,
   closing: string,
 ): Promise<string | undefined> {
@@ -69,7 +69,7 @@ export async function offerPlainWork(
     const base = await git(cwd, ["merge-base", head, `refs/heads/${into}`]);
     if (base === head) return undefined;
     // A turn the app started, such as a notebook notice, that moved nothing leaves the card its words.
-    const up = core.crewmateCards.openMergeCard(task.id);
+    const up = core.helperCards.openMergeCard(task.id);
     if (
       up &&
       !core.cards.answerOwed(up.id) &&
@@ -104,11 +104,11 @@ export async function offerPlainWork(
       requiredActions: [],
       unfinished: [],
     };
-    const cards = core.crewmateCards;
+    const cards = core.helperCards;
     return await cards.whileShowing(task.id, async () => {
       const staged = await stageChangePresentation(story, {
         worktree: cwd,
-        dir: crewmateCardPicturesDir(core.options.paths, task.id),
+        dir: helperCardPicturesDir(core.options.paths, task.id),
         taskId: task.id,
       });
       const steps = await walk(task.id, staged, { plain: true });
@@ -117,13 +117,13 @@ export async function offerPlainWork(
       const open = cards.openMergeCard(task.id);
       const asked = open && core.cards.answerOwed(open.id) ? open.id : undefined;
       const answersMessage =
-        asked && core.cards.thread(asked).messages.findLast(({ who }) => who === "captain")?.id;
+        asked && core.cards.thread(asked).messages.findLast(({ who }) => who === "person")?.id;
       const answer = await cards.showMergeCard(task, steps, {
         id: CARD_ID,
         ...(answersMessage ? { reply: closing, answersMessage } : {}),
       });
       // The turn that made it is over, so no close-out of its own brings the card.
-      core.cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+      core.cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
       return cards.openMergeCard(task.id) ? undefined : answer;
     });
   } catch (caught) {

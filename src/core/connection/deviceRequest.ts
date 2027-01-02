@@ -46,16 +46,16 @@ import { type TerminalStepReads, terminalStepFor } from "./terminalStepCompatibi
 import { webSearchServicesFor } from "./webSearchServicesCompatibility";
 
 // i18n-exempt: an error for a program, never shown.
-const CREW_AT_DOOR_UNREAD = "HeyGM could not tell which program asked, so nothing changed.";
+const STUDIO_AT_DOOR_UNREAD = "HeyGM could not tell which program asked, so nothing changed.";
 
 const CORE_CHANNELS = new Set<string>(CORE_INVOKE_CHANNELS);
 
 /** What answering a device's request reaches of the connection's run. */
 export type RequestAnswerSeams = {
   dispatch: CoreDispatch;
-  options: Pick<ConnectionOptions, "crewAtDoor">;
+  options: Pick<ConnectionOptions, "studioAtDoor">;
   homeVersion: string;
-  /** Why changes wait while the first mate moves to another computer; null otherwise. */
+  /** Why changes wait while the GM moves to another computer; null otherwise. */
   movingNow: () => string | null;
   windowAsked: { stray(channel: string, args: unknown, client: Client): boolean };
   doorEnds: Pick<WeakMap<object, LoopbackEnds>, "get">;
@@ -116,7 +116,7 @@ export async function answerRequest(
         frame.id,
         outcome,
         frame.held,
-        frame.channel === "inf:tasks:board" ? boardText : undefined,
+        frame.channel === "gm:tasks:board" ? boardText : undefined,
       ));
     } catch {
       text = JSON.stringify({
@@ -145,11 +145,11 @@ export async function answerRequest(
     });
     return;
   }
-  // The first mate is moving to another computer (docs/devices.md,
-  // "Moving the first mate"): work asked now is never answered here, so
+  // The GM is moving to another computer (docs/devices.md,
+  // "Moving the GM"): work asked now is never answered here, so
   // the computer asks it again of the new home, which answers it once;
   // a change from a view is refused, and reads still answer. Start my
-  // first mate here again passes: it is how the captain ends a move whose
+  // GM here again passes: it is how the person ends a move whose
   // destination never answers.
   const moving = movingNow();
   if (moving) {
@@ -168,7 +168,7 @@ export async function answerRequest(
   }
   // The version rule (docs/contract.md): outside the window a device
   // reads, and changes nothing until it is updated, but a paired view
-  // still says plain words to the first mate (`READ_ONLY_ASKS`).
+  // still says plain words to the GM (`READ_ONLY_ASKS`).
   if (
     client.access === "read" &&
     invokeContract[channel].effect === "change" &&
@@ -180,20 +180,20 @@ export async function answerRequest(
     });
     return;
   }
-  // Only the person at this computer answers its yes: a program the crew
+  // Only the person at this computer answers its yes: a program the studio
   // started that reached the local door is refused (docs/managed-policy.md,
   // "A yes on this computer").
-  if (client.local && PERSON_HERE_CHANNELS.has(channel) && options.crewAtDoor) {
+  if (client.local && PERSON_HERE_CHANNELS.has(channel) && options.studioAtDoor) {
     const ends = doorEnds.get(client.ws);
-    const crew = ends ? await options.crewAtDoor(ends) : CREW_AT_DOOR_UNREAD;
-    if (crew) return reply({ ok: false, error: crew });
+    const studio = ends ? await options.studioAtDoor(ends) : STUDIO_AT_DOOR_UNREAD;
+    if (studio) return reply({ ok: false, error: studio });
   }
   if (windowAsked.stray(channel, frame.args, client))
     return reply({ ok: true, value: { ok: true } });
   try {
-    // A paired view is the captain at another Mac: the same actor the
+    // A paired view is the person at another Mac: the same actor the
     // desktop adapter stamps, with the contract's reach as the limit, so
-    // the words it types are his own words (the captain's pick, FI3-709).
+    // the words it types are his own words (the person's pick).
     // A computer that runs work asks as itself, by the pairing it proved.
     const answered = await dispatch(
       channel,
@@ -203,7 +203,7 @@ export async function answerRequest(
     );
     const looked = lookFor(
       channel,
-      channel.startsWith("inf:cards")
+      channel.startsWith("gm:cards")
         ? withoutUnreadActions(draftsFor(channel, answered, client.changes), client.actionReads)
         : automationFor(
             channel,
@@ -246,7 +246,7 @@ export async function answerRequest(
       client.changes,
     );
     const read =
-      channel === "inf:cards:list"
+      channel === "gm:cards:list"
         ? legacyCardSnapshot(value, client.cardReads)
         : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
     const kinds = phoneNamed(

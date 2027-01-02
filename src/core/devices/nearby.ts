@@ -28,7 +28,7 @@ import type { DnsSdRun } from "./dnsSd";
 const SERVICE = ["_ssh._tcp", "local."] as const;
 
 /**
- * Each run of dns-sd ends by itself (`-t`), so a Firstmate that stopped
+ * Each run of dns-sd ends by itself (`-t`), so a GM that stopped
  * without a word leaves nothing listening for long: a browse after this
  * many seconds, when another starts if the list is still looked for, and a
  * Mac's name after five, when that Mac is left off.
@@ -125,7 +125,7 @@ export type NearbyMacsOptions = {
   avahi?: DnsSdRun | null;
   /** This Mac's own names on the network (`ownNetworkNames`). */
   ownNames: () => Promise<readonly string[]>;
-  /** The user Firstmate runs as here. */
+  /** The user GM runs as here. */
   user: string;
   /** Told the whole view whenever it reads differently. */
   changed: (view: NearbyMacsView) => void;

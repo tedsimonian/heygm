@@ -25,7 +25,7 @@ import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * A sign-in page's call to an authenticator app on the browser's computer
- * while the captain holds a task's browser (docs/task-browser.md, "A program
+ * while the person holds a task's browser (docs/task-browser.md, "A program
  * on the browser's computer"), on the built-in engine. Its intent is pull
  * request #2381's need: a sign-in whose only way to confirm is an
  * authenticator app on the computer finishes in a task's browser, with Allow
@@ -35,7 +35,7 @@ import { pressWindowKey, typeInto } from "./windowKeys";
  *
  * The sign-in page is on a name off this computer, as Okta's is, so the
  * built-in engine is shown letting a page that is not on loopback reach it:
- * the name is the captain's private site and leads to this computer's own
+ * the name is the person's private site and leads to this computer's own
  * private network address, the nearest to a public page a run with no
  * network can serve, and the browser reaches it through its guard as it
  * reaches a public one.
@@ -54,7 +54,7 @@ import { pressWindowKey, typeInto } from "./windowKeys";
  * authenticator this computer serves on loopback ports, answering as
  * Okta's sign-in widget expects (a `/probe`, then a POST to `/challenge`);
  * it needs no Mac and shares nothing but the hermetic launcher's throwaway
- * home. The crewmate is the take journey's script.
+ * home. The helper is the take journey's script.
  */
 
 const APP_LINK =
@@ -67,7 +67,7 @@ const PARTNER_LINK = "msauth://auth?request=eyJraWQiOiJwYXJ0bmVyIn0";
 const PARTNER_NAME = "partner.example";
 
 function signInPage(ports: number[]): string {
-  // biome-ignore lint/plugin/e2e-frame-door: the partner's frames are pages the crewmate's browser loads inside the sign-in page; the spec reads no frame.
+  // biome-ignore lint/plugin/e2e-frame-door: the partner's frames are pages the helper's browser loads inside the sign-in page; the spec reads no frame.
   return `<!doctype html><html><head><title>Sign in</title>
 <style>body{background:rgb(240,242,245);color:rgb(30,30,30);font:28px sans-serif;padding:24px}button{font:inherit;margin:6px}</style></head><body>
 <h1>Verify it's you</h1>
@@ -209,7 +209,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const task =
-      await test.step("the captain takes a task's browser on the sign-in page", async () => {
+      await test.step("the person takes a task's browser on the sign-in page", async () => {
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
         await expect
@@ -224,7 +224,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
           .locator("[data-browser-chrome]")
           .getByRole("button", { name: m.cardPageTake() })
           .click();
-        await expect(view(page, shown.id)).toHaveAttribute("data-browser-state", "captain", {
+        await expect(view(page, shown.id)).toHaveAttribute("data-browser-state", "person", {
           timeout: 30_000,
         });
         for (const name of [SIGN_IN_NAME, PARTNER_NAME]) {
@@ -325,7 +325,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageGive() })
         .click();
-      await expect(shown).not.toHaveAttribute("data-browser-state", "captain");
+      await expect(shown).not.toHaveAttribute("data-browser-state", "person");
       expect(
         await onPage(
           app,

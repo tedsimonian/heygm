@@ -3,12 +3,12 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite } from "./taskBrowser";
 
-// A tax site like the one in INF-1734: a letter offered as a file to save,
+// A tax site like the one in an earlier task: a letter offered as a file to save,
 // and a table the page builds itself and offers as a download.
 const LETTER = "%PDF-1.7\n% Notice CP2000, tax year 2025\n";
 const SITE = `<!doctype html><title>Notices</title>
@@ -17,14 +17,14 @@ const SITE = `<!doctype html><title>Notices</title>
 <a href="/letter.pdf">Download notice CP2000</a>
 <button onclick="const a=document.createElement('a');a.href=window.URL.createObjectURL(new Blob(['date,total\\n2026-11-02,4\\n'],{type:'text/csv'}));a.download='totals.csv';document.body.append(a);a.click()">Export totals</button>`;
 
-// The captain's pick on INF-2442's card, "Attachments, downloads, large
+// The person's pick on an earlier task's card, "Attachments, downloads, large
 // recordings and the other Mac's record reach the hand-over folder", and
-// INF-1734's goal: the task browser saves a file it downloads into the
-// task's evidence folder, where the crewmate reads it and hands it on.
+// an earlier task's goal: the task browser saves a file it downloads into the
+// task's evidence folder, where the helper reads it and hands it on.
 // This journey runs the real core and the real Electron host in the
 // hermetic launcher; the completion signal is the file on disk and the
-// crewmate's answer naming it.
-test("a file the task's browser downloads lands in the task's evidence folder, and the crewmate is told where", async ({
+// helper's answer naming it.
+test("a file the task's browser downloads lands in the task's evidence folder, and the helper is told where", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -83,7 +83,7 @@ test("a file the task's browser downloads lands in the task's evidence folder, a
       },
       { bundle, evidence },
     );
-    const call = async (method: keyof CrewmateBrowser, input: unknown = {}) => {
+    const call = async (method: keyof HelperBrowser, input: unknown = {}) => {
       const result = await launched.app.evaluate(
         async (_electron, args) => {
           const probe = (globalThis as typeof globalThis & { __downloadProbe: Probe })
@@ -126,7 +126,7 @@ test("a file the task's browser downloads lands in the task's evidence folder, a
       return naming() ?? "";
     };
 
-    // The crewmate clicks the site's link to its letter: the file lands in
+    // The helper clicks the site's link to its letter: the file lands in
     // the evidence folder under the site's own name, the owner's alone.
     let from = transcript.length;
     await call("act", { action: "click", ref: ref("Download notice CP2000") });

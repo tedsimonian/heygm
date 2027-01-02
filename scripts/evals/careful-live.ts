@@ -1,4 +1,4 @@
-// A local fixture bridge for an ordinary crewmate, never a provider/session launcher.
+// A local fixture bridge for an ordinary helper, never a provider/session launcher.
 import { parseArgs } from "node:util";
 import { openModuleRunner } from "../moduleRunner.ts";
 

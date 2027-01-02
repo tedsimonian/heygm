@@ -13,7 +13,7 @@ import {
   workOutTheme,
 } from "./colorThemes";
 
-// The approved plan for color themes (INF-6888): each built-in theme is six
+// The approved plan for color themes: each built-in theme is six
 // colors, worked out into every token with readability floors and distances.
 // The expected tokens were worked out by the plan's own lab script, a separate
 // implementation, from the same six colors.
@@ -179,7 +179,7 @@ describe("the color math", () => {
 });
 
 describe("the built-in themes", () => {
-  it("are the thirteen the captain chose, under their makers' names", () => {
+  it("are the thirteen the person chose, under their makers' names", () => {
     expect(BUILT_IN_THEME_IDS).toEqual([
       "rose-pine",
       "rose-pine-moon",
@@ -223,7 +223,7 @@ describe("the built-in themes", () => {
       expect(on(t["--fg-1"], worst)).toBeGreaterThanOrEqual(7);
       expect(on(t["--fg-2"], worst)).toBeGreaterThanOrEqual(4.5);
       expect(on(t["--fg-3"], worst)).toBeGreaterThanOrEqual(3);
-      for (const state of ["--accent", "--hot", "--danger", "--captain"]) {
+      for (const state of ["--accent", "--hot", "--danger", "--person"]) {
         expect(on(t[state], t["--bg-2"])).toBeGreaterThanOrEqual(3);
       }
       expect(on(t["--on-accent"], t["--accent"])).toBeGreaterThanOrEqual(4.5);
@@ -249,7 +249,7 @@ describe("working out a theme", () => {
       accent: "#89b4fa",
       hot: "#8aadf4",
       danger: "#f38ba8",
-      captain: "#cba6f7",
+      person: "#cba6f7",
     });
     expect(faults).toHaveLength(1);
     expect(faults[0]).toMatch(/^hot .* is too close to accent/);
@@ -262,7 +262,7 @@ describe("working out a theme", () => {
       accent: "#ca9ee6",
       hot: "#ef9f76",
       danger: "#e78284",
-      captain: "#8caaee",
+      person: "#8caaee",
     });
     expect(tokens["--fg-1"]).toBe("#e7edff");
     expect(moved.some((line) => line.startsWith("text #c6d0f5 → #e7edff"))).toBe(true);
@@ -272,7 +272,7 @@ describe("working out a theme", () => {
 describe("which theme a look shows", () => {
   it("shows a built-in theme only on its own base", () => {
     expect(shownTheme("dracula", "dark")).toBe("dracula");
-    // A Light picture of a window wearing Dracula shows plain Light (INF-5511).
+    // A Light picture of a window wearing Dracula shows plain Light.
     expect(shownTheme("dracula", "light")).toBeNull();
     expect(shownTheme("one-light", "light")).toBe("one-light");
   });

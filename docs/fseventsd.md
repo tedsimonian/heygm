@@ -2,21 +2,21 @@
 
 Each Mac that runs work reads the macOS file change service, `fseventsd`, about once a minute without administrator access, but only while an enabled runbook offers the watch (`fseventsd-watch`, which Computer cleanup's manifest names).
 With Computer cleanup off, the home asks no computer to read it (the resource order's `{ fseventsd: false }`) and drops a reading an older computer still sends, so no notice, card or note about it appears.
-The home remembers each Mac a reading named opted in to the automatic restart (`file-events:opted-in` in settings) and, when Computer cleanup goes off, raises one card per such Mac: Turn automatic restart off runs the off line behind an administrator prompt on that Mac (the `inf:computer:fseventsd-auto-off` order for a Mac that runs work), and Keep it on leaves the job and forgets the Mac.
+The home remembers each Mac a reading named opted in to the automatic restart (`file-events:opted-in` in settings) and, when Computer cleanup goes off, raises one card per such Mac: Turn automatic restart off runs the off line behind an administrator prompt on that Mac (the `gm:computer:fseventsd-auto-off` order for a Mac that runs work), and Keep it on leaves the job and forgets the Mac.
 The prompt opens only on the Mac in front of the person; a Mac not yet in reach, or whose version lacks the order, shows only the Terminal line until it can take the order, and turning Computer cleanup on again withdraws the card.
 Turning it off withdraws an open card, except one whose restart prompt is still waiting, which is withdrawn once that prompt's three minutes pass.
 The optional daemon reading does not hold up ordinary CPU or memory sampling.
 The reading uses the footprint that `top` reports, already including compressed memory, and processor use as a percentage of one core.
 The memory warning identifies this footprint separately from what tasks hold and swap.
-A footprint over 1 GB raises one first-mate notice per process identity and a card naming the Mac and its reading.
+A footprint over 1 GB raises one gm notice per process identity and a card naming the Mac and its reading.
 A healthy copy typically uses a few megabytes; brief growth can subside, so HeyGM restarts the service on its own only where the person turned on automatic restart, and only past 2 GB.
 
 ## Restart on that Mac
 
 Choose Restart file change service on the affected Mac to open the macOS administrator prompt.
 That local prompt belongs to macOS; HeyGM receives no password from it.
-If that Mac runs the first mate, Restart file change service in a paired computer's window reviews the same one-time command over SSH (`docs/required-actions.md`, "Running from another computer").
-The current incident must still name that Mac and process; the first mate records the pending restart before allowing the command and waits for a replacement reading afterwards.
+If that Mac runs the GM, Restart file change service in a paired computer's window reviews the same one-time command over SSH (`docs/required-actions.md`, "Running from another computer").
+The current incident must still name that Mac and process; the GM records the pending restart before allowing the command and waits for a replacement reading afterwards.
 During the SSH run the card in every window says Running over SSH instead of asking for approval in a macOS prompt.
 The SSH choice does not install the separate automatic restart job.
 Restart from Terminal on the card still gives the manual command for the affected Mac.
@@ -46,7 +46,7 @@ as Node's `fs.watch` does,
 on that program's main dispatch queue,
 whichever thread opened the watch,
 and FSEvents registers the watch again right there with a call that returns only once the new copy answers.
-In the app that queue is the main thread, so with `fs.watch` it stopped for as long as the new copy took to be ready: 58 seconds on a busy Mac (INF-18705).
+In the app that queue is the main thread, so with `fs.watch` it stopped for as long as the new copy took to be ready: 58 seconds on a busy Mac.
 A worker thread changes nothing, and a plain Node child never drains that queue, so its watches hear nothing more after a restart.
 The program watches on a dispatch queue of its own, so only it waits, and it hears the changes that follow the restart.
 

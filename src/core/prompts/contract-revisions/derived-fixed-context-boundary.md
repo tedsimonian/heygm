@@ -1,7 +1,7 @@
 # The fixed-context boundary is derived, and each rule has one home
 
-INF-416 piece H, from the captain's Approve and build on the audit plan.
-The first mate's fixed-context ceiling was a hand-kept 19,770 beside a 19,772 boundary the test already knew how to derive, and the contract doc still said 18,000 tokens and 25 tools.
+From the person's Approve and build on the audit plan.
+The GM's fixed-context ceiling was a hand-kept 19,770 beside a 19,772 boundary the test already knew how to derive, and the contract doc still said 18,000 tokens and 25 tools.
 The test now derives the boundary: the 65,536-token floor, minus the 12,288 reserve, minus the promised 33,476-token conversation.
 A change that would cross it trims first.
 The boundary is not a second number a revision raises.

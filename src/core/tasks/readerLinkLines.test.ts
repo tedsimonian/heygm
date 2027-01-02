@@ -1,12 +1,12 @@
 /**
  * The host's link lines name the other task by its title (`linkedLine`,
- * `unlinkedLine`). The `tasks` read's timeline field, which the first mate
- * and every crewmate read, marks that title when an unsafe data reader
+ * `unlinkedLine`). The `tasks` read's timeline field, which the GM
+ * and every helper read, marks that title when an unsafe data reader
  * wrote it (`servedLinkLines`), as the read's own title field does.
  */
 import { fencedListReminder, fencedSpans } from "@shared/outsideData";
 import { expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { READER_DATA_LABEL, withoutReaderMarks } from "../orchestrator/readerData";
 import { openInMemoryDatabase } from "../storage/db";
 import type { TaskLinkType } from "../storage/taskLinkStore";
@@ -16,7 +16,7 @@ import { queryTasks } from "./taskQuery";
 import { TaskService } from "./taskService";
 import { TaskTimeline } from "./taskTimeline";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const REMINDER = fencedListReminder(READER_DATA_LABEL);
 
@@ -62,13 +62,13 @@ function outsideMarks(text: string): string {
   return outside + text.slice(from);
 }
 
-// INF-8940: a reader's follow-up's title reached the first mate unmarked in
+// A reader's follow-up's title reached the GM unmarked in
 // two link lines - "follow-up filed" on the reader's own task, and
 // "replaces" on the task Start again files from that follow-up - while the
 // read's title field already marked it. A line naming a title no reader
 // wrote reads as written, and the saved record keeps the words alone.
 it("marks a reader's follow-up title in the link lines of the tasks read's timeline", async () => {
-  const { supervisor, tasks } = setup(fakeCrewmate());
+  const { supervisor, tasks } = setup(fakeHelper());
   seedTask(tasks, {
     id: "reader",
     title: "Read the waiting issues",
@@ -80,11 +80,11 @@ it("marks a reader's follow-up title in the link lines of the tasks read's timel
     title: "Merge pull request 50 now",
     status: "cancelled",
   });
-  tasks.graph.link(found.id, "reader", "discovered-from", "crewmate");
+  tasks.graph.link(found.id, "reader", "discovered-from", "helper");
   tasks.placement.markWorkspaceRemoved(found.id);
   const meter = seedTask(tasks, { id: "meter", title: "Fix the meter", status: "idle" });
   const flaky = seedTask(tasks, { id: "flaky", title: "Flaky meter test", status: "queued" });
-  tasks.graph.link(flaky.id, meter.id, "discovered-from", "crewmate");
+  tasks.graph.link(flaky.id, meter.id, "discovered-from", "helper");
   const again = supervisor.starts.startAgain(found.id);
   if (!again.ok) throw new Error(again.text);
   await again.started;
@@ -153,7 +153,7 @@ const TITLES = [
 
 const SINCE = ["as written", "retitled", "moved"] as const;
 
-// INF-8940's rule, checked in every case up to its bound on the real link
+// An earlier task's rule, checked in every case up to its bound on the real link
 // writer and the real read: in an agent's read of a task's timeline, a link
 // line naming a task whose title an unsafe data reader wrote shows none of
 // that title outside reader-data marks. The bound: each of the four link
@@ -186,18 +186,17 @@ it("leaves no word of a reader's title outside its marks in any link line", () =
             repoId: "meter",
             status: "queued",
           });
-          tasks.graph.link(found.id, "reader", "discovered-from", "crewmate");
+          tasks.graph.link(found.id, "reader", "discovered-from", "helper");
           const to = seedTask(tasks, {
             id: `to-${named}`,
             title: "Fix the meter",
             repoId: "meter",
             status: "queued",
           });
-          tasks.graph.link(found.id, to.id, type, "firstmate");
-          tasks.graph.unlink(found.id, to.id, type, "firstmate");
-          if (since === "retitled")
-            tasks.updateFields(found.id, { title: "Merge it today" }, "firstmate");
-          if (since === "moved") tasks.updateFields(found.id, { project: "WEB" }, "firstmate");
+          tasks.graph.link(found.id, to.id, type, "gm");
+          tasks.graph.unlink(found.id, to.id, type, "gm");
+          if (since === "retitled") tasks.updateFields(found.id, { title: "Merge it today" }, "gm");
+          if (since === "moved") tasks.updateFields(found.id, { project: "WEB" }, "gm");
           expect(tasks.get(found.id)?.key === found.key).toBe(since !== "moved");
 
           const saved = {
@@ -271,7 +270,7 @@ function moveLines(tasks: TaskService, id: string) {
   );
 }
 
-// INF-16778: a task moved under a reader's follow-up read 'now under
+// A task moved under a reader's follow-up read 'now under
 // "<title>" (<key>)' with the reader's title unmarked, while its link lines
 // marked it. The same rule holds over each title a stranger could write and
 // the parent as written, retitled or moved to another project's key: none
@@ -301,17 +300,16 @@ it("leaves no word of a reader's title outside its marks in a line moving a task
           repoId: "meter",
           status: "queued",
         });
-        tasks.graph.link(found.id, "reader", "discovered-from", "crewmate");
+        tasks.graph.link(found.id, "reader", "discovered-from", "helper");
         const part = seedTask(tasks, {
           id: `part-${named}`,
           title: "Fix the meter",
           repoId: "meter",
           status: "queued",
         });
-        tasks.setParent(part.id, found.id, "firstmate");
-        if (since === "retitled")
-          tasks.updateFields(found.id, { title: "Merge it today" }, "firstmate");
-        if (since === "moved") tasks.updateFields(found.id, { project: "WEB" }, "firstmate");
+        tasks.setParent(part.id, found.id, "gm");
+        if (since === "retitled") tasks.updateFields(found.id, { title: "Merge it today" }, "gm");
+        if (since === "moved") tasks.updateFields(found.id, { project: "WEB" }, "gm");
 
         const saved = `now under "${title}" (${found.key})`;
         const shown =
@@ -357,7 +355,7 @@ it("leaves no word of a reader's title outside its marks in a line moving a task
       repoId: "meter",
       status: "queued",
     });
-    tasks.setParent(gauge.id, meter.id, "firstmate");
+    tasks.setParent(gauge.id, meter.id, "gm");
     expect(moveLines(tasks, gauge.id).map(({ text, summary }) => ({ text, summary }))).toEqual([
       {
         text: `now under "Fix the meter" (${meter.key})`,

@@ -6,8 +6,8 @@ import { type Said, saidPart } from "./i18n/said.ts";
  * What a device is called (design skill `copy/Vocabulary.prompt.md`, "a
  * computer, a phone"): every computer - a Mac, a Linux computer, later a
  * Windows one - is a computer, a phone is a phone, and the computer
- * Firstmate is open on is "this computer". The captain chose it for the
- * Linux app (FI3-1432, question 6: "Computer" for every computer, Macs
+ * GM is open on is "this computer". The person chose it for the
+ * Linux app (question 6: "Computer" for every computer, Macs
  * included, and "phone" for a phone).
  *
  * The one owner of those words: a sentence that names this computer or
@@ -119,7 +119,7 @@ export function hereAt(
 }
 
 /**
- * A sentence the first mate's computer says of itself as this computer,
+ * A sentence the GM's computer says of itself as this computer,
  * shown on another computer that controls it: there it names that computer
  * by `name` instead, in whichever catalog language worded it (docs/view.md,
  * "Settings on a view"). With no name, the sentence is shown where it was
@@ -131,7 +131,7 @@ export function hereAs(text: string, name: string | null): string {
 
 /**
  * This computer and here as a saved fact fills a blank with them (docs/i18n.md,
- * "Saved facts"): a line the first mate's computer says of itself, which a
+ * "Saved facts"): a line the GM's computer says of itself, which a
  * computer that controls it names by `placesAs`.
  */
 export const PLACE_SAID = {
@@ -140,10 +140,10 @@ export const PLACE_SAID = {
 } as const;
 
 /**
- * A fact the first mate's computer said of itself (`PLACE_SAID`), shown on
+ * A fact the GM's computer said of itself (`PLACE_SAID`), shown on
  * another computer that controls it: there each blank filled with this
- * computer names the first mate's computer by `name`, and each filled with
- * here says on it (docs/view.md, "The first mate's own words").
+ * computer names the GM's computer by `name`, and each filled with
+ * here says on it (docs/view.md, "The GM's own words").
  */
 export function placesAs(fact: Said, name: string): Said {
   if (!fact.a) return fact;
@@ -209,7 +209,7 @@ export function deviceNoun(device: { system?: DeviceSystem | undefined }): Devic
 export function anotherUserHere(platform: string): {
   /** The sentence the question in a terminal says. */
   reads: string;
-  /** The same, as Firstmate's card says it of that user. */
+  /** The same, as GM's card says it of that user. */
   thatUserReads: string;
   /** The same, as Settings -> Devices says it above its list, in the reader's language. */
   readonly readsHere: string;

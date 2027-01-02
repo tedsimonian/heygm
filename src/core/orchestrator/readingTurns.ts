@@ -6,7 +6,7 @@ import { setImmediate } from "node:timers";
  * share one line, since one tick sets both off. They ask the host together,
  * so the answers land together, and each sets off up to four record writes
  * and all that hears them: run back to back, 48 check readings held the main
- * thread for a second on the captain's record (INF-17159).
+ * thread for a second on the person's record.
  *
  * The readings form one line because Node runs every immediate already queued
  * before it takes other work, so an immediate each would still run as one

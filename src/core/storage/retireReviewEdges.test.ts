@@ -4,7 +4,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { openDatabase, REVIEW_EDGES_VERSION } from "./db";
 
-// INF-1876: the host holds nothing on a builder for its review, so the
+// The host holds nothing on a builder for its review, so the
 // `blocks` edge an earlier release recorded from each host review onto its
 // builder goes at the upgrade, and every other wait keeps its row and mark.
 
@@ -13,7 +13,7 @@ function service(db: ReturnType<typeof openDatabase>) {
   return new TaskService({ db, strict: true, now: () => (now += 1_000) });
 }
 
-describe("migration 107 (the review's edge, INF-1876)", () => {
+describe("migration 107 (the review's edge, HGM-1876)", () => {
   it("removes the host's review edges and keeps every other wait with its mark", () => {
     const dir = scratchDir("review-edges-");
     const before = openDatabase(dir, REVIEW_EDGES_VERSION - 1);
@@ -40,12 +40,12 @@ describe("migration 107 (the review's edge, INF-1876)", () => {
     older.graph.link("review", "builder", "blocks", "host", true);
     older.graph.link("earlier", "builder", "blocks", "host", true);
     // A must-merge-first filing, a required action's prerequisite and a
-    // wait the first mate recorded: every live one holds the close
-    // (INF-3167), and the marks stay on the rows as history.
-    older.graph.link("continue", "builder", "blocks", "crewmate", true);
+    // wait the GM recorded: every live one holds the close,
+    // and the marks stay on the rows as history.
+    older.graph.link("continue", "builder", "blocks", "helper", true);
     older.graph.link("prerequisite", "builder", "blocks", "host", true);
-    older.graph.link("finder", "builder", "blocks", "firstmate");
-    older.close("earlier", { status: "done", reason: "finished", actor: "firstmate" });
+    older.graph.link("finder", "builder", "blocks", "gm");
+    older.close("earlier", { status: "done", reason: "finished", actor: "gm" });
     expect(older.graph.blockersHoldingClose("builder").map((row) => row.id)).toEqual([
       "review",
       "continue",
@@ -62,9 +62,9 @@ describe("migration 107 (the review's edge, INF-1876)", () => {
         .filter((link) => link.type === "blocks")
         .map((link) => ({ from: link.fromId, actor: link.actor, holdsMerge: link.holdsMerge })),
     ).toEqual([
-      { from: "continue", actor: "crewmate", holdsMerge: true },
+      { from: "continue", actor: "helper", holdsMerge: true },
       { from: "prerequisite", actor: "host", holdsMerge: true },
-      { from: "finder", actor: "firstmate", holdsMerge: false },
+      { from: "finder", actor: "gm", holdsMerge: false },
     ]);
     expect(tasks.graph.blockersHoldingClose("builder").map((row) => row.id)).toEqual([
       "continue",

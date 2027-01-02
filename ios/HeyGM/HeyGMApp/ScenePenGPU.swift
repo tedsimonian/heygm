@@ -1,7 +1,7 @@
 import Metal
 import simd
 
-/// INF-3851 piece 2: draws a `PenBatch` on the graphics chip (`ScenePenShaders`). Each blurred layer is drawn into a
+/// Draws a `PenBatch` on the graphics chip (`ScenePenShaders`). Each blurred layer is drawn into a
 /// small texture, blurred with three box passes each way and laid over its target; the frame itself is drawn
 /// straight into the target texture, cleared by the pass, in the order the painters drew.
 /// Colours stay sRGB-encoded and premultiplied, as the Core Graphics pen paints them, so the two pens blend alike.

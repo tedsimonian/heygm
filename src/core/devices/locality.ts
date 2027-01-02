@@ -9,12 +9,12 @@ import { join } from "node:path";
  * cannot tell; the home asks before the link exists instead. It leaves a
  * fresh token in a file under `/tmp`, which only this Mac has and which every
  * user on this Mac can read, and the look over SSH reads that path there:
- * the token read back means the other end is this Mac, as the captain's user
+ * the token read back means the other end is this Mac, as the person's user
  * or another one; anything else is another Mac. The file goes once read.
  *
  * The token is no secret, and nothing is kept that names this Mac's hardware.
- * It tells a mistake - adding the captain's own user on this Mac - from
- * another Mac with the same user number; code already running as the captain
+ * It tells a mistake - adding the person's own user on this Mac - from
+ * another Mac with the same user number; code already running as the person
  * could answer either way, and pairing never guarded against that.
  */
 

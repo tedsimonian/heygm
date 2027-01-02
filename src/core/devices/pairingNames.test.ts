@@ -39,7 +39,7 @@ function pairingIn(dir: string) {
 
 /** Joins a computer that runs work, under `name`, as Settings → Devices' invite does. */
 function joinComputer(pairing: DevicePairing, name: string): string {
-  const key = createKeyIdentity("Firstmate device");
+  const key = createKeyIdentity("GM device");
   const outcome = pairing.claim(
     {
       code: parsePairingLink(pairing.invite({ kind: "work" }).link).code,
@@ -140,7 +140,7 @@ describe("a chosen name on the devices list", () => {
     expect(pairing.names.own()).toBeUndefined();
   });
 
-  // INF-8443's approved plan, part 2: This computer's row asks "What to call" its own name.
+  // An approved plan, part 2: This computer's row asks "What to call" its own name.
   it("tells a window's Rename this computer's own name and the one chosen for it", () => {
     const { pairing } = pairingIn(join(scratchDir("pairing-names-"), "devices"));
     expect(pairing.names.ownNames(HOME)).toEqual({ name: HOME });

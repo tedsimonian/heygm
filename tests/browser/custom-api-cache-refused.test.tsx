@@ -39,13 +39,13 @@ test("a Chat line picks Short, and a refusal of its marks goes back to None with
   });
   let sent: CustomApiConnectInput | undefined;
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": { destination: GATEWAY.baseUrl, network: "public" },
-    "inf:accounts:custom:connect": (input: CustomApiConnectInput) => {
+    "gm:accounts:custom:profiles": [],
+    "gm:accounts:custom:address": { destination: GATEWAY.baseUrl, network: "public" },
+    "gm:accounts:custom:connect": (input: CustomApiConnectInput) => {
       sent = input;
       return { view: drafted(input) };
     },
-    "inf:accounts:custom:check": () => {
+    "gm:accounts:custom:check": () => {
       const view = drafted(sent as CustomApiConnectInput);
       const refused = view.models[0]?.cacheRetention === "short";
       return {
@@ -64,8 +64,8 @@ test("a Chat line picks Short, and a refusal of its marks goes back to None with
         ),
       };
     },
-    "inf:accounts:custom:save": () => GATEWAY,
-    "inf:accounts:custom:cancel": { ok: true },
+    "gm:accounts:custom:save": () => GATEWAY,
+    "gm:accounts:custom:cancel": { ok: true },
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   let closed = false;
@@ -94,7 +94,7 @@ test("a Chat line picks Short, and a refusal of its marks goes back to None with
       m.accountsCustomApiCacheRefusedSaid({ reason: REASON }) + m.accountsCustomApiCacheUseNone(),
     );
     expect(cache.value).toBe("short");
-    expect(bridge.requests("inf:accounts:custom:save")).toEqual([]);
+    expect(bridge.requests("gm:accounts:custom:save")).toEqual([]);
 
     (refusal.querySelector("button") as HTMLButtonElement).focus();
     await userEvent.keyboard("{Enter}");

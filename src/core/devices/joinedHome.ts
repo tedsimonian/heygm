@@ -16,14 +16,14 @@ import { type OwnList, ownListSchema } from "@shared/ownList";
 import {
   type Appearance,
   appearanceSchema,
-  crewLabelsOf,
-  DEFAULT_CREW_LABELS,
+  DEFAULT_STUDIO_LABELS,
   joinSize,
   type Layout,
   layoutSchema,
   type PanelProjects,
   panelProjectsSchema,
   splitSize,
+  studioLabelsOf,
   themeSchema,
 } from "@shared/preferences";
 import { z } from "zod";
@@ -41,13 +41,13 @@ import {
 import { ownHomePin, writePrivate } from "./identity";
 
 /**
- * What an app that controls Firstmate on another Mac keeps (docs/view.md):
+ * What an app that controls GM on another Mac keeps (docs/view.md):
  * its grant to dial that Mac, that Mac's own name once it has said it, and
  * when it joined - in `userData/joined/` (0700, every file 0600), which this
  * class alone writes. It keeps no record of that Mac's work. When it stops
  * controlling that Mac it deletes the grant, and its own key with it, and
  * keeps one note of which Mac it left, which its first launch says. Its own
- * look - size, theme, wash, crew model names and how its panels sit - is
+ * look - size, theme, wash, studio model names and how its panels sit - is
  * kept here too while it controls that Mac, and goes when it leaves, and so
  * are the keys a person changed on this Mac (docs/keyboard.md).
  */
@@ -91,7 +91,7 @@ const colorThemeFileSchema = z.strictObject({
 /**
  * Says the look was written or read by a version with the 40% default wash,
  * so its 0% is a later choice that stays. A look an older version saved has
- * no such file, and its 0% moves to 40% once, as the first mate's own
+ * no such file, and its 0% moves to 40% once, as the GM's own
  * settings do. Beside the look, not in it: an
  * older version reads `appearance.json` strictly.
  */
@@ -113,29 +113,29 @@ const panelProjectsFileSchema = z.strictObject({
 });
 const smallerSizeFileSchema = z.strictObject({ version: z.literal(1), size: z.number() });
 /**
- * The look's crew labels when they show a task's key or short title, beside
+ * The look's studio labels when they show a task's key or short title, beside
  * the look for the same reason; `appearance.json` keeps Off and Model as
- * `showCrewModelNames`, which an older version reads (`crewLabelsOf`).
+ * `showStudioModelNames`, which an older version reads (`studioLabelsOf`).
  */
-const CREW_LABELS_FILE = "crew-labels.json";
-const crewLabelsFileSchema = z.strictObject({
+const STUDIO_LABELS_FILE = "studio-labels.json";
+const studioLabelsFileSchema = z.strictObject({
   version: z.literal(1),
   labels: z.enum(["key", "short"]),
 });
 /**
- * Says the look's crew labels had their one move to Short title, the default
+ * Says the look's studio labels had their one move to Short title, the default
  * since: a look on Model without it, chosen or never chosen, since an older
  * version saves both alike, moves once, and a Model chosen afterwards stays.
  */
-const CREW_LABELS_MOVED_FILE = "crew-labels-short.json";
+const STUDIO_LABELS_MOVED_FILE = "studio-labels-short.json";
 /**
- * No grouping in the crew animation, beside the look for the same reason:
+ * No grouping in the studio animation, beside the look for the same reason:
  * `appearance.json` keeps by computer meanwhile, which an older version
  * reads. It holds only while the look reads by computer, so an older
  * version's pick of by project since wins.
  */
-const CREW_GROUPING_FILE = "crew-grouping.json";
-const crewGroupingFileSchema = z.strictObject({
+const STUDIO_GROUPING_FILE = "studio-grouping.json";
+const studioGroupingFileSchema = z.strictObject({
   version: z.literal(1),
   grouping: z.literal("none"),
 });
@@ -154,15 +154,15 @@ const ownThemesFileSchema = z.strictObject({
  */
 const OWN_LIST_JOINED_FILE = "own-list-joined.json";
 /**
- * This first mate's list of own styles and themes as this computer last
+ * This GM's list of own styles and themes as this computer last
  * heard it (docs/view.md, "Your own styles and themes"). The look shows the
- * shown first mate's list; this copy says which picks came from this one's,
+ * shown GM's list; this copy says which picks came from this one's,
  * so only its own word drops one. It goes with the grant, as the joined mark does.
  */
 const OWN_LIST_FILE = "own-list.json";
 const ownListFileSchema = z.strictObject({ version: z.literal(1), list: ownListSchema });
 /**
- * The grant this app kept its own first mate beside: it came while the
+ * The grant this app kept its own GM beside: it came while the
  * profile here had something done, so the window stays itself, after a
  * restart too (docs/view.md, "Following along").
  */
@@ -181,7 +181,7 @@ const lookSchema = z.strictObject({
 });
 /**
  * This Mac's own look while it controls another: its appearance and layout
- * (captain's pick), and the keys a person changed here, as saved.
+ * (person's pick), and the keys a person changed here, as saved.
  */
 export type OwnLook = { appearance: Appearance; layout: Layout; keyboard?: unknown };
 
@@ -218,7 +218,7 @@ const leftSchema = z.strictObject({
   reason: leftReasonSchema,
   at: z.number().int().nonnegative(),
   /**
-   * A computer that runs work whose removal has not finished (docs/helper.md,
+   * A computer that runs work whose removal has not finished (docs/work-mode.md,
    * "Removed"): what it could not remove yet, empty until its first try ends.
    * Absent once it finished, and on an app that controls another Mac.
    */
@@ -234,7 +234,7 @@ export type LeftNote = Omit<z.infer<typeof leftSchema>, "version" | "unfinished"
 
 /**
  * `left.json` once its words no longer hold, such as after joining again
- * beside this computer's own first mate, while the device it left must still
+ * beside this computer's own GM, while the device it left must still
  * never open again (`leftSchema`'s `deviceId`).
  */
 const leftDeviceOnlySchema = z.strictObject({
@@ -248,14 +248,14 @@ export class JoinedHome {
     private readonly onProblem: (text: string) => void = (text) => console.warn(`[joined] ${text}`),
   ) {}
 
-  /** The folder this store keeps, which the list of kept first mates shares (`./firstMates.ts`). */
+  /** The folder this store keeps, which the list of kept GMs shares (`./gms.ts`). */
   folder(): string {
     return this.dir;
   }
 
   /**
    * The Mac this app controls, or null when it controls none. A file that
-   * cannot be read is none: the app holds Firstmate itself, and says so once
+   * cannot be read is none: the app holds GM itself, and says so once
    * in its log.
    */
   read(): Joined | null {
@@ -276,7 +276,7 @@ export class JoinedHome {
 
   /**
    * Whether the grant here was saved by a newer HeyGM than this one
-   * (docs/helper.md, "Saved by a newer HeyGM"): `home.json` reads as
+   * (docs/work-mode.md, "Saved by a newer HeyGM"): `home.json` reads as
    * this version's record but for a later version number or fields this
    * version does not know. It is not read as no grant, and nothing here
    * writes over it. False with no file, or one unreadable for another reason.
@@ -355,7 +355,7 @@ export class JoinedHome {
 
   /**
    * The highest home number this grant's home said (docs/devices.md,
-   * "Moving the first mate"): a home with a lower one is one a move left
+   * "Moving the GM"): a home with a lower one is one a move left
    * behind, which this computer never takes again. 1 before any said more.
    */
   homeNumber(): number {
@@ -425,7 +425,7 @@ export class JoinedHome {
   /**
    * The home said whether this computer runs on the home's own Mac; kept on
    * the grant, which its background and its run read while the home is out
-   * of reach (docs/helper.md, "In the background").
+   * of reach (docs/work-mode.md, "In the background").
    */
   onHomeMac(onHomeMac: boolean): void {
     this.heard({ onHomeMac });
@@ -510,32 +510,32 @@ export class JoinedHome {
   /**
    * Stops controlling it: the grant and its key are deleted, and one note says
    * which Mac and why. With `unfinished`, a computer that runs work notes too
-   * that removing what Firstmate set up here has begun and not finished; with
+   * that removing what GM set up here has begun and not finished; with
    * `deviceId`, which device on that Mac's list this was; with `keepLook`,
-   * this computer's own look stays for the other first mates it keeps.
+   * this computer's own look stays for the other GMs it keeps.
    */
   leave(note: LeftNote, unfinished?: readonly string[], deviceId?: string, keepLook = false): void {
     this.dropGrant();
-    // The look stays while this computer keeps other first mates, which share it.
+    // The look stays while this computer keeps other GMs, which share it.
     if (!keepLook) {
       rmSync(join(this.dir, LOOK_FILE), { force: true });
       rmSync(join(this.dir, WASH_MOVED_FILE), { force: true });
       rmSync(join(this.dir, COLOR_THEME_FILE), { force: true });
       rmSync(join(this.dir, SMALLER_SIZE_FILE), { force: true });
       rmSync(join(this.dir, PANEL_PROJECTS_FILE), { force: true });
-      rmSync(join(this.dir, CREW_LABELS_FILE), { force: true });
-      rmSync(join(this.dir, CREW_LABELS_MOVED_FILE), { force: true });
-      rmSync(join(this.dir, CREW_GROUPING_FILE), { force: true });
+      rmSync(join(this.dir, STUDIO_LABELS_FILE), { force: true });
+      rmSync(join(this.dir, STUDIO_LABELS_MOVED_FILE), { force: true });
+      rmSync(join(this.dir, STUDIO_GROUPING_FILE), { force: true });
     }
     this.noteLeft(note, unfinished, deviceId);
   }
 
   /**
-   * Writes the note of which first mate this computer left or was removed
-   * by: for `leave` once the top grant is gone, and for `FirstMates.leave`
-   * when another first mate goes while any top grant stays. Without
+   * Writes the note of which GM this computer left or was removed
+   * by: for `leave` once the top grant is gone, and for `Gms.leave`
+   * when another GM goes while any top grant stays. Without
    * `deviceId`, the device an earlier note recorded stays: a note about
-   * another first mate must not let the window open the one it left again.
+   * another GM must not let the window open the one it left again.
    */
   noteLeft(note: LeftNote, unfinished?: readonly string[], deviceId?: string): void {
     const kept = deviceId ?? this.leftDeviceId();
@@ -549,7 +549,7 @@ export class JoinedHome {
 
   /**
    * Clears the note's words, which no longer hold once this computer keeps
-   * another first mate (`FirstMates.add`); the device it recorded stays.
+   * another GM (`Gms.add`); the device it recorded stays.
    */
   clearLeftWords(): void {
     const deviceId = this.leftDeviceId();
@@ -566,7 +566,7 @@ export class JoinedHome {
     this.write(OWN_LIST_JOINED_FILE, { version: 1 });
   }
 
-  /** This first mate's list as last heard here (`OWN_LIST_FILE`); null when none or unreadable. */
+  /** This GM's list as last heard here (`OWN_LIST_FILE`); null when none or unreadable. */
   ownListCopy(): OwnList | null {
     const path = join(this.dir, OWN_LIST_FILE);
     if (!existsSync(path)) return null;
@@ -591,16 +591,16 @@ export class JoinedHome {
     rmSync(join(this.dir, STEPPED_DOWN_FILE), { force: true });
   }
 
-  /** Notes that this app kept its own first mate when the grant for `deviceId` came. */
+  /** Notes that this app kept its own GM when the grant for `deviceId` came. */
   keepOwn(deviceId: string): void {
     if (this.keptOwnDeviceId() === deviceId) return;
     this.write(KEPT_OWN_FILE, { version: 1, deviceId });
   }
 
   /**
-   * The grant this app kept its own first mate beside (`keepOwn`), or null.
+   * The grant this app kept its own GM beside (`keepOwn`), or null.
    * A note that cannot be read is null too, so a window that kept its own
-   * first mate then opens as the home's view at its next start, since
+   * GM then opens as the home's view at its next start, since
    * `Shell.start` adopts a waiting grant at once (docs/view.md, "Following along").
    */
   keptOwnDeviceId(): string | null {
@@ -648,13 +648,13 @@ export class JoinedHome {
       const colorTheme = this.colorTheme(saved.theme);
       const ownColorThemes = this.ownThemes();
       const size = joinSize(saved.size, this.smallerSize());
-      const crewLabels = this.labelsMoved(saved, this.crewLabels());
-      const notGrouped = (saved.crewGrouping ?? "computer") === "computer" && this.notGrouped();
+      const studioLabels = this.labelsMoved(saved, this.studioLabels());
+      const notGrouped = (saved.studioGrouping ?? "computer") === "computer" && this.notGrouped();
       const appearance = {
         ...saved,
         ...(size === undefined ? {} : { size }),
-        ...(crewLabels === null ? {} : { crewLabels }),
-        ...(notGrouped ? { crewGrouping: "none" as const } : {}),
+        ...(studioLabels === null ? {} : { studioLabels }),
+        ...(notGrouped ? { studioGrouping: "none" as const } : {}),
         ...(colorTheme === null ? {} : { colorTheme }),
         ...(ownColorThemes.length === 0 ? {} : { ownColorThemes }),
       };
@@ -668,28 +668,29 @@ export class JoinedHome {
     const {
       colorTheme,
       ownColorThemes,
-      crewLabels: _crewLabels,
-      crewGrouping,
+      studioLabels: _studioLabels,
+      studioGrouping,
       size: chosenSize,
       ...rest
     } = look.appearance;
     const size = splitSize(chosenSize);
-    const labels = crewLabelsOf(look.appearance);
+    const labels = studioLabelsOf(look.appearance);
     const appearance = {
       ...rest,
-      showCrewModelNames: labels !== "off",
+      showStudioModelNames: labels !== "off",
       ...(size.look === undefined ? {} : { size: size.look }),
-      ...(crewGrouping === "project" ? { crewGrouping } : {}),
+      ...(studioGrouping === "project" ? { studioGrouping } : {}),
     };
     // The marker goes first for a Model look, and its failure fails the save:
     // a Model saved unmarked would read as an older version's and move.
-    if (labels === "model" && !existsSync(join(this.dir, CREW_LABELS_MOVED_FILE)))
-      this.write(CREW_LABELS_MOVED_FILE, { version: 1 });
-    if (crewGrouping === "none") this.write(CREW_GROUPING_FILE, { version: 1, grouping: "none" });
-    else rmSync(join(this.dir, CREW_GROUPING_FILE), { force: true });
+    if (labels === "model" && !existsSync(join(this.dir, STUDIO_LABELS_MOVED_FILE)))
+      this.write(STUDIO_LABELS_MOVED_FILE, { version: 1 });
+    if (studioGrouping === "none")
+      this.write(STUDIO_GROUPING_FILE, { version: 1, grouping: "none" });
+    else rmSync(join(this.dir, STUDIO_GROUPING_FILE), { force: true });
     if (labels === "key" || labels === "short")
-      this.write(CREW_LABELS_FILE, { version: 1, labels });
-    else rmSync(join(this.dir, CREW_LABELS_FILE), { force: true });
+      this.write(STUDIO_LABELS_FILE, { version: 1, labels });
+    else rmSync(join(this.dir, STUDIO_LABELS_FILE), { force: true });
     if (size.below === undefined) rmSync(join(this.dir, SMALLER_SIZE_FILE), { force: true });
     else this.write(SMALLER_SIZE_FILE, { version: 1, size: size.below });
     // The marker goes first for a 0% look, and its failure fails the save:
@@ -764,7 +765,7 @@ export class JoinedHome {
   }
 
   /**
-   * The saved crew labels with a look on Model moved to Short title once. A
+   * The saved studio labels with a look on Model moved to Short title once. A
    * failed write still answers Short title and leaves the marker unwritten,
    * so the next read tries the move again.
    */
@@ -772,23 +773,23 @@ export class JoinedHome {
     saved: z.infer<typeof lookSchema>["appearance"],
     labels: "key" | "short" | null,
   ): "key" | "short" | null {
-    if (existsSync(join(this.dir, CREW_LABELS_MOVED_FILE))) return labels;
-    if (crewLabelsOf(labels === null ? saved : { ...saved, crewLabels: labels }) !== "model") {
+    if (existsSync(join(this.dir, STUDIO_LABELS_MOVED_FILE))) return labels;
+    if (studioLabelsOf(labels === null ? saved : { ...saved, studioLabels: labels }) !== "model") {
       this.markLabelsMoved();
       return labels;
     }
     try {
-      this.write(CREW_LABELS_FILE, { version: 1, labels: DEFAULT_CREW_LABELS });
-      this.write(CREW_LABELS_MOVED_FILE, { version: 1 });
+      this.write(STUDIO_LABELS_FILE, { version: 1, labels: DEFAULT_STUDIO_LABELS });
+      this.write(STUDIO_LABELS_MOVED_FILE, { version: 1 });
     } catch {}
-    return DEFAULT_CREW_LABELS;
+    return DEFAULT_STUDIO_LABELS;
   }
 
-  /** Writes the crew labels' marker when it is missing; a failed write is tried again by the next read or save. */
+  /** Writes the studio labels' marker when it is missing; a failed write is tried again by the next read or save. */
   private markLabelsMoved(): void {
-    if (existsSync(join(this.dir, CREW_LABELS_MOVED_FILE))) return;
+    if (existsSync(join(this.dir, STUDIO_LABELS_MOVED_FILE))) return;
     try {
-      this.write(CREW_LABELS_MOVED_FILE, { version: 1 });
+      this.write(STUDIO_LABELS_MOVED_FILE, { version: 1 });
     } catch {}
   }
 
@@ -803,12 +804,12 @@ export class JoinedHome {
     }
   }
 
-  /** The saved crew labels beside the look; none, or a file that cannot be read, is null. */
-  private crewLabels(): "key" | "short" | null {
-    const path = join(this.dir, CREW_LABELS_FILE);
+  /** The saved studio labels beside the look; none, or a file that cannot be read, is null. */
+  private studioLabels(): "key" | "short" | null {
+    const path = join(this.dir, STUDIO_LABELS_FILE);
     if (!existsSync(path)) return null;
     try {
-      return crewLabelsFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).labels;
+      return studioLabelsFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).labels;
     } catch {
       return null;
     }
@@ -816,10 +817,10 @@ export class JoinedHome {
 
   /** Whether no grouping is saved beside the look; a file that cannot be read is not. */
   private notGrouped(): boolean {
-    const path = join(this.dir, CREW_GROUPING_FILE);
+    const path = join(this.dir, STUDIO_GROUPING_FILE);
     if (!existsSync(path)) return false;
     try {
-      return crewGroupingFileSchema.safeParse(JSON.parse(readFileSync(path, "utf8"))).success;
+      return studioGroupingFileSchema.safeParse(JSON.parse(readFileSync(path, "utf8"))).success;
     } catch {
       return false;
     }

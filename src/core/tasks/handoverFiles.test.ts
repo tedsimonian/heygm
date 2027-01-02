@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { appPathsFor, crewmateHandoverDir } from "../paths";
+import { appPathsFor, helperHandoverDir } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { CLOSED_TASK_FILES_KEPT_MS, ClosedTaskFiles } from "./closedTaskFiles";
 import {
@@ -17,14 +17,14 @@ import { TaskService } from "./taskService";
 import { TaskTempFiles } from "./taskTemp";
 
 /**
- * Files one task hands another (INF-992, direction B: "a second task can
- * hand files to the waiting task"), under the captain's words on it: "make
+ * Files one task hands another ("a second task can
+ * hand files to the waiting task"), under the person's words on it: "make
  * sure file content never gets printed or leaked because it's possible the
  * file can contain secrets". The transfer between two computers is
  * `placedCallbacks.test.ts`'s; this file owns the copies on one computer.
  */
 
-const SECRET = `client_secret=${createHash("sha256").update("INF-992").digest("hex")}`;
+const SECRET = `client_secret=${createHash("sha256").update("HGM-992").digest("hex")}`;
 
 function clientFile(): string {
   const file = join(scratchDir("heygm-handover-source-"), "client secret.json");
@@ -57,7 +57,7 @@ describe("files one task hands another", () => {
     expect(statSync(delivered).mode & 0o777).toBe(0o600);
   });
 
-  // INF-8051's review: a picture is named by the digest its message recorded, so its copy
+  // A review: a picture is named by the digest its message recorded, so its copy
   // must hold those bytes, not whatever the kept file holds when it is copied.
   it("delivers a copy only when it holds the bytes of the digest it is named by", async () => {
     const source = clientFile();
@@ -101,7 +101,7 @@ describe("files one task hands another", () => {
 
   it("outlives its task's close, so a later steer still delivers it, and goes with the week-old leftovers", async () => {
     // The session audit's finding: 3 of 10 hand-overs in a day were lost,
-    // because the source task closed before the first mate's steer handed
+    // because the source task closed before the GM's steer handed
     // its files on. A hand-over after the close must still arrive.
     const paths = appPathsFor(scratchDir("heygm-handover-close-"));
     let now = 1;
@@ -118,7 +118,7 @@ describe("files one task hands another", () => {
     });
     const source = clientFile();
     for (const id of ["t-here", "t-there", "t-held"])
-      await keepHandoverFiles([source], crewmateHandoverDir(paths, id));
+      await keepHandoverFiles([source], helperHandoverDir(paths, id));
     const temp = new TaskTempFiles({
       paths,
       tasks,
@@ -129,9 +129,9 @@ describe("files one task hands another", () => {
     now = 2;
     await temp.sweep();
     for (const id of ["t-here", "t-there", "t-held"])
-      expect(await keptHandoverFiles(crewmateHandoverDir(paths, id))).toHaveLength(1);
+      expect(await keptHandoverFiles(helperHandoverDir(paths, id))).toHaveLength(1);
 
-    const [listed] = await keptHandoverFiles(crewmateHandoverDir(paths, "t-here"));
+    const [listed] = await keptHandoverFiles(helperHandoverDir(paths, "t-here"));
     const into = join(scratchDir("heygm-handover-in-"), "temp", "handover");
     const delivered = await deliverHandoverFile(listed?.path ?? "", into, listed?.file ?? "");
     expect(readFileSync(delivered)).toEqual(readFileSync(source));
@@ -147,8 +147,8 @@ describe("files one task hands another", () => {
     });
     now = 2 + CLOSED_TASK_FILES_KEPT_MS;
     await leftovers.sweep();
-    expect(existsSync(crewmateHandoverDir(paths, "t-here"))).toBe(false);
-    expect(existsSync(crewmateHandoverDir(paths, "t-there"))).toBe(false);
-    expect(await keptHandoverFiles(crewmateHandoverDir(paths, "t-held"))).toHaveLength(1);
+    expect(existsSync(helperHandoverDir(paths, "t-here"))).toBe(false);
+    expect(existsSync(helperHandoverDir(paths, "t-there"))).toBe(false);
+    expect(await keptHandoverFiles(helperHandoverDir(paths, "t-held"))).toHaveLength(1);
   });
 });

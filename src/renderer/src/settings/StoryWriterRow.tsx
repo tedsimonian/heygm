@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useModelNames } from "../app/useModelNames";
 import { Button } from "../design";
 import { openTaste } from "../story/openStory";
-import { FIRSTMATE_SELECT_STYLE, firstmateModelKey, firstmateModelOptionLabel } from "./GeneralTab";
+import { GM_SELECT_STYLE, gmModelKey, gmModelOptionLabel } from "./GeneralTab";
 import { MissingModelNote, ModelGroups } from "./modelGroups";
 import { SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
@@ -41,7 +41,7 @@ export function StoryWriterRow() {
               }),
             );
           }}
-          style={FIRSTMATE_SELECT_STYLE}
+          style={GM_SELECT_STYLE}
         >
           <option value="">
             {!picked && view?.using
@@ -54,9 +54,9 @@ export function StoryWriterRow() {
           <ModelGroups models={view?.models ?? []}>
             {(model) => (
               <option key={keyOf(model)} value={keyOf(model)}>
-                {firstmateModelOptionLabel(
+                {gmModelOptionLabel(
                   model,
-                  new Map([[firstmateModelKey(model), nameOf(firstmateModelKey(model))]]),
+                  new Map([[gmModelKey(model), nameOf(gmModelKey(model))]]),
                 )}
               </option>
             )}

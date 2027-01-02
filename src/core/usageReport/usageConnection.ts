@@ -145,7 +145,7 @@ const lookupAll: McpResolver = async (hostname) =>
  * but checked against the computer's trusted list, as the company setup's
  * collector is, its headers kept as hidden Secrets entries the module never
  * reads back, and the one format the tool reading it takes. Save is the person's
- * consent to send the crew's usage there with those headers, as signing in
+ * consent to send the studio's usage there with those headers, as signing in
  * is to a sign-in's use, so a send asks nothing.
  */
 export function usageConnection(deps: UsageConnectionDeps): UsageConnection {

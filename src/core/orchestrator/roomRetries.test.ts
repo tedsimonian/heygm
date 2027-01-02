@@ -1,27 +1,27 @@
 /**
- * INF-13309's audit, finding 3, which the captain chose to build: a start
+ * An earlier task's audit, finding 3, which the person chose to build: a start
  * that failed for want of room starts again by itself once a reading shows
  * room, on the go it already had (docs/task-graph.md, "A start that found no
- * room"). Each case drives a real CrewSupervisor and a real Router through
- * the crew harness, as the spent allowance's own cases do.
+ * room"). Each case drives a real StudioSupervisor and a real Router through
+ * the studio harness, as the spent allowance's own cases do.
  */
 import { describe, expect, it, vi } from "vitest";
+import { type SpentReading, spentClaudeRouter } from "../../../tests/helpers/spentClaudeRouter";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { type SpentReading, spentClaudeRouter } from "../../../tests/helpers/spentClaudeRouter";
+} from "../../../tests/helpers/studioHarness";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HOUR = 60 * 60 * 1000;
 
 function world() {
   const reading: SpentReading = { resetsAtMs: Date.now() + 3 * HOUR };
-  const harness = setup(fakeCrewmate(), {
+  const harness = setup(fakeHelper(), {
     realRouter: (db) => spentClaudeRouter(db, reading),
     accountlessServes: () => false,
     accounts: {
@@ -40,7 +40,7 @@ function world() {
 }
 
 describe("a failed start that found no room", () => {
-  it("starts again by itself once a reading shows room, and the spent card's wake no longer asks the first mate to start it", async () => {
+  it("starts again by itself once a reading shows room, and the spent card's wake no longer asks the GM to start it", async () => {
     const { commission, supervisor, reading, sessionSpecs, opWakes, tasks } = world();
     const first = await commission("Rework the sync engine");
     await first.started;

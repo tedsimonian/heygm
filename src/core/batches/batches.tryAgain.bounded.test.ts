@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { passed, REPO, setup } from "../../../tests/helpers/batchesHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 
-// Intent: the defect INF-17296 found on main. Try again on a paused project whose merge still
+// Intent: the defect an earlier task found on main. Try again on a paused project whose merge still
 // runs combines only its own batch's changes and leaves the rest of the line waiting
 // (docs/forge.md, "A project's record has one writer at a time"). With that line out of the saved
 // record meanwhile, a story confirmed for one of its changes is skipped as one the record names
@@ -38,7 +38,7 @@ const PARSER: BatchChange = {
   body: "- Dates with a time zone are read as written.",
   at: 1_000,
 };
-/** The change whose story its crewmate confirms, as first confirmed. */
+/** The change whose story its helper confirms, as first confirmed. */
 const LEGEND: BatchChange = {
   taskId: "t-legend",
   branch: "heygm/chart-legend",

@@ -4,12 +4,12 @@ import {
   ambientMusicValue,
   ambientPausedValue,
   costLimitValue,
-  crewLabelsValue,
-  crewModelNamesValue,
   enabledValue,
   fontsValue,
   panelsSwitchValue,
   sizeValue,
+  studioLabelsValue,
+  studioModelNamesValue,
   themeValue,
   washValue,
 } from "./settingValues";
@@ -36,7 +36,7 @@ export type PanelUnreadable = keyof typeof PANEL_UNREADABLE;
 
 /**
  * What a panel reads of one catalog line: its panel value, read from the
- * line's own `current` answer as `readValue` reads it for the first mate,
+ * line's own `current` answer as `readValue` reads it for the GM,
  * but cut to what a panel may see; or the ground it is unreadable on.
  */
 export type PanelSetting =
@@ -49,8 +49,8 @@ const readable = {
   font: { value: fontsValue },
   "window-wash": { value: washValue },
   "window-size": { value: sizeValue },
-  "crew-model-names": { value: crewModelNamesValue },
-  "crew-labels": { value: crewLabelsValue },
+  "studio-model-names": { value: studioModelNamesValue },
+  "studio-labels": { value: studioLabelsValue },
   // A momentary hush stays inside the window; a pause is saved, so it reads.
   "ambient-music": { value: (c) => ({ ...ambientMusicValue(c), ...ambientPausedValue(c) }) },
   notifications: { value: enabledValue },
@@ -140,12 +140,12 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   dictation: { unreadable: "home" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
-  "firstmate-model": { unreadable: "unchecked" },
-  "firstmate-account": { unreadable: "names" },
-  "crew-slots": { unreadable: "unchecked" },
-  "crew-speed": { unreadable: "unchecked" },
-  "crew-reasoning": { unreadable: "unchecked" },
-  "crew-slots-reset": { unreadable: "unchecked" },
+  "gm-model": { unreadable: "unchecked" },
+  "gm-account": { unreadable: "names" },
+  "studio-slots": { unreadable: "unchecked" },
+  "studio-speed": { unreadable: "unchecked" },
+  "studio-reasoning": { unreadable: "unchecked" },
+  "studio-slots-reset": { unreadable: "unchecked" },
   "model-pins": { unreadable: "unchecked" },
   "decision-model": { unreadable: "unchecked" },
   "live-voice-style": { unreadable: "later" },
@@ -178,11 +178,11 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "kept-job-remove": { unreadable: "read" },
   "kept-job-forget": { unreadable: "read" },
   "ambient-away": { unreadable: "later" },
-  "crew-grouping": { unreadable: "later" },
+  "studio-grouping": { unreadable: "later" },
   "side-by-side-views": { unreadable: "later" },
   "card-view": { unreadable: "later" },
   "card-size": { unreadable: "later" },
-  "crew-actions": { unreadable: "later" },
+  "studio-actions": { unreadable: "later" },
   language: { unreadable: "later" },
   "usage-unit": { unreadable: "later" },
   "key-reminders": { unreadable: "later" },

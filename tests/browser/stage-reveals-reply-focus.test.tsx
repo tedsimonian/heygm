@@ -7,8 +7,8 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, inShown, SHOWN_ENTRY, shownEntry } from "./stack";
 import { openSize, openWindow } from "./window";
 
-// FI3-722: the reply field keeps the focus through a send, by Enter or by the
-// send control, so the captain types the next reply straight away. The keys
+// The reply field keeps the focus through a send, by Enter or by the
+// send control, so the person types the next reply straight away. The keys
 // go to whatever holds the focus; nothing clicks the field again.
 
 const CARD_ID = "lone";
@@ -19,7 +19,7 @@ const REPLY = "and the flaky retry - keep it?";
 const replyField = () => inShown("[data-card-reply] textarea") as HTMLTextAreaElement;
 
 const sent = (text: string) =>
-  [...document.querySelectorAll(`${SHOWN_ENTRY} [data-thread-message="captain"]`)].some((message) =>
+  [...document.querySelectorAll(`${SHOWN_ENTRY} [data-thread-message="person"]`)].some((message) =>
     message.textContent?.includes(text),
   );
 
@@ -29,9 +29,9 @@ test("after a reply under a lone card, the next reply is typed straight away", a
   answerStack(bridge, home);
   // The core records each reply and answers with the card's thread.
   const messages: CardMessage[] = [];
-  bridge.answer("inf:cards:reply", (cardId, reply): CardThread => {
+  bridge.answer("gm:cards:reply", (cardId, reply): CardThread => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
-    messages.push({ id: messages.length + 1, cardId, who: "captain", text, at: Date.now() });
+    messages.push({ id: messages.length + 1, cardId, who: "person", text, at: Date.now() });
     return { cardId, messages: [...messages] };
   });
   await openSize();
@@ -68,6 +68,6 @@ test("after a reply under a lone card, the next reply is typed straight away", a
 
   await userEvent.keyboard("And the tide table?");
   await expect.poll(() => replyField().value).toBe("And the tide table?");
-  expect(bridge.requests("inf:cards:reply").map(([cardId]) => cardId)).toEqual([CARD_ID, CARD_ID]);
+  expect(bridge.requests("gm:cards:reply").map(([cardId]) => cardId)).toEqual([CARD_ID, CARD_ID]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

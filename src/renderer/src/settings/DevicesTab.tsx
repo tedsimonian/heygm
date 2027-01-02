@@ -13,7 +13,7 @@ import {
   isPhone,
   wordedDeviceLabel,
 } from "@shared/devices";
-import { switches } from "@shared/firstMates";
+import { switches } from "@shared/gms";
 import * as m from "@shared/i18n/messages.generated";
 import { NEARBY_OFF, NEARBY_RENEW_MS, type NearbyMacsView } from "@shared/nearbyMacs";
 import type { ComputerDirected } from "@shared/placement";
@@ -39,12 +39,12 @@ import type { DeviceTailscale, TailscaleStatus } from "@shared/tailscale";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
-import { ANOTHER_GM_ITEM } from "../devices/FirstMateSwitcher";
+import { ANOTHER_GM_ITEM } from "../devices/GmSwitcher";
 import { isView, updateThereWords } from "../devices/viewWords";
 import { ControllingTab } from "./ControllingTab";
 import { canOf } from "./DevicesLinks";
 import { canEditAddress, type DevicesPlace, DevicesTabView } from "./DevicesTabView";
-import { FirstMatesSection } from "./FirstMatesSection";
+import { GmsSection } from "./GmsSection";
 import "./devices.css";
 import {
   type Busy,
@@ -70,18 +70,18 @@ export { DevicesTabView } from "./DevicesTabView";
  * Settings -> Devices (design skill components/devices/DevicesTab and
  * AddAMac, docs/devices.md): Your devices - this Mac, then each Mac or user
  * added, with when each was last seen, whether a Mac controls this
- * Firstmate now, and what each computer that runs work runs, its sign-ins
+ * GM now, and what each computer that runs work runs, its sign-ins
  * and its tasks, each with Remove - the link or command that adds one, and
  * where devices find this Mac.
  *
- * A link or a command exists only after the captain's own click, here or on
- * Firstmate's card, and lives in its panel alone: it is held in this
+ * A link or a command exists only after the person's own click, here or on
+ * GM's card, and lives in its panel alone: it is held in this
  * window's memory, never saved, so a restart forgets it and the panel is
  * simply gone. A card's button lands here with what to do on arrival
  * (`pendingDeviceArrival`).
  *
  * A Mac added by its address stands in the list while this Mac reaches it
- * and sets it up over Remote Login, and a computer whose Firstmate is
+ * and sets it up over Remote Login, and a computer whose GM is
  * updating, or that this Mac is telling where it is now, says so on its row
  * (design skill `components/devices/AddAMac`). Each step is a feed line the
  * core says; the rows follow those steps, in this window's memory alone.
@@ -100,7 +100,7 @@ export { DevicesTabView } from "./DevicesTabView";
  * again - and Change address reaches it somewhere else (design skill
  * `components/devices/DevicesTab`, "Reached over your SSH").
  *
- * A computer connected on another version of Firstmate says so, with
+ * A computer connected on another version of GM says so, with
  * Update, which brings it to this Mac's version, or makes the command that
  * does for one too old to update from here.
  *
@@ -116,9 +116,9 @@ export { DevicesTabView } from "./DevicesTabView";
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 
 /**
- * The tab: the first mate's devices, and on a computer that controls it,
+ * The tab: the GM's devices, and on a computer that controls it,
  * which computer and Leave above them (`ControllingTab`, docs/view.md,
- * "Settings on a view"). A first mate there too old to answer its devices
+ * "Settings on a view"). A GM there too old to answer its devices
  * to a view says so in their place.
  */
 export function DevicesTab() {
@@ -128,10 +128,10 @@ export function DevicesTab() {
   const remoteAllows =
     policy && remoteLimited(policy.effective) ? allowedRemoteKinds(policy.effective) : undefined;
   const thisMac = useShellStore((s) => s.thisMac);
-  // Several first mates kept: Your first mates leads, with Leave on the shown row.
-  const several = useShellStore((s) => switches(s.firstMates));
+  // Several GMs kept: Your GMs leads, with Leave on the shown row.
+  const several = useShellStore((s) => switches(s.gms));
   const [place, setPlace] = useState<DevicesPlace>("list");
-  // The switcher's own rows open another GM's place (`openFirstMatesSettings`).
+  // The switcher's own rows open another GM's place (`openGmsSettings`).
   const anotherGmAsked = useShellStore(
     (s) => s.settingsItem?.section === "devices" && s.settingsItem.item === ANOTHER_GM_ITEM,
   );
@@ -154,7 +154,7 @@ export function DevicesTab() {
           about={m.settingsDevicesAnotherGmAbout()}
           onBack={() => setPlace("list")}
         />
-        {takesAnother && <FirstMatesSection addOnly={controls && !several} />}
+        {takesAnother && <GmsSection addOnly={controls && !several} />}
       </div>
     );
   const controlling = controls ? <ControllingTab mac={thisMac} rowHidden={several} /> : undefined;
@@ -162,7 +162,7 @@ export function DevicesTab() {
     return (
       <div data-settings-rows="">
         {controlling}
-        <div className="fm-devices-say" data-devices-wait="">
+        <div className="gm-devices-say" data-devices-wait="">
           {updateThereWords(thisMac)}
         </div>
       </div>
@@ -180,7 +180,7 @@ export function DevicesTab() {
 }
 
 /**
- * What an add by its address carries beyond the address: each the captain's own answer.
+ * What an add by its address carries beyond the address: each the person's own answer.
  * `abilities` is + A computer's form's choice, given only by the form's own Add it and the
  * questions that add asks after; every other add grants both.
  */
@@ -567,9 +567,9 @@ function HomeDevicesTab({
 
   // Adding a Mac by its address: the row follows each step from the press
   // on. A refusal keeps the address in the field and says its two lines in
-  // that aside. Try again is the captain's own click. A Mac whose user runs
-  // another Firstmate's work asks once; `leave` is the yes. A Mac that did
-  // not let the captain's key in asks for that user's password, which goes
+  // that aside. Try again is the person's own click. A Mac whose user runs
+  // another GM's work asks once; `leave` is the yes. A Mac that did
+  // not let the person's key in asks for that user's password, which goes
   // on this one call and is kept nowhere here. The answer is kept with the
   // try (`useAddTry`), so it lands in this tab even when it opened again.
   const addAt = useCallback(async (typed: string, with_: AddWith = {}) => {
@@ -588,8 +588,8 @@ function HomeDevicesTab({
     const mine = useAddTry.getState().start(address);
     setAddressRefusal(null);
     // The row says what is under way at once: checking the key that computer
-    // answers with; reaching it with a key once the captain said this is the
-    // computer, the call that carries `confirm`; or letting Firstmate's own
+    // answers with; reaching it with a key once the person said this is the
+    // computer, the call that carries `confirm`; or letting GM's own
     // key in, the call that carries the password.
     setups.addFrom(address, password ? "letting-in" : confirm ? "reaching" : "checking");
     try {
@@ -804,7 +804,7 @@ function HomeDevicesTab({
   }, []);
   /**
    * + A computer: its address form, empty, with the caret in the field
-   * (captain's pick on INF-4926). During an add by its address the form
+   * (person's pick on an earlier task). During an add by its address the form
    * holds that address instead and waits for that add's answer.
    */
   const openAddressForm = useCallback(() => {
@@ -865,7 +865,7 @@ function HomeDevicesTab({
     [devices, refresh],
   );
 
-  // Update later: the update waiting on its crew's work goes, and the list says so once it has.
+  // Update later: the update waiting on its studio's work goes, and the list says so once it has.
   const updateLater = useCallback(
     async (deviceId: string) => {
       setProblem(null);
@@ -938,8 +938,8 @@ function HomeDevicesTab({
   );
 
   // A card's button lands here with what to do: make a link or a command,
-  // add a Mac at an address, update Firstmate on one, or remove a device.
-  // The click was the captain's own; this only carries it out - but a
+  // add a Mac at an address, update GM on one, or remove a device.
+  // The click was the person's own; this only carries it out - but a
   // computer out of reach asks how first.
   useEffect(() => {
     if (policyPending || !arrival || packageUpdate || packageUpdateOwner.current) return;
@@ -989,7 +989,7 @@ function HomeDevicesTab({
       if (!takeArrival()) return;
       setSelected(null);
       openAddressForm();
-      // The first mate's card asked for a computer that only takes work or only controls.
+      // The GM's card asked for a computer that only takes work or only controls.
       if (arrival.can) setAddAbilities(grantOf(arrival.can));
       return;
     }
@@ -1066,7 +1066,7 @@ function HomeDevicesTab({
   ]);
 
   // A computer a card or a panel named (`settingsItem`): its row is chosen,
-  // and every control there stays the captain's own.
+  // and every control there stays the person's own.
   const itemArrival = useShellStore((s) =>
     s.settingsItem?.section === "devices" ? s.settingsItem.item : null,
   );

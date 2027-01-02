@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { plantProgram } from "../../src/core/loginShellStub";
 
 /**
- * INF-2394 measure 4: external home inputs have one layout owner, not inline launch callbacks.
+ * An earlier task measure 4: external home inputs have one layout owner, not inline launch callbacks.
  * @journey-area src/core/hostEnv.ts
  * @journey-area src/core/workspace/
  * @journey-area src/core/session/
@@ -43,7 +43,7 @@ export function contributionGitHome(
 
 /**
  * A person's own git identity, as their computer has one: git authors a new
- * project's first commit, a crewmate's commit and a local merge with it.
+ * project's first commit, a helper's commit and a local merge with it.
  */
 export function gitIdentityHome(name: string, email: string): (homeDir: string) => void {
   return (homeDir) =>

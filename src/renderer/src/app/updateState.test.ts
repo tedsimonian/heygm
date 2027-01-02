@@ -17,7 +17,7 @@ const OFFERED: UpdateStatus = {
   install: { asksPassword: false, restarts: true },
 };
 
-// INF-8412 review, the captain's choice: a Windows or Linux copy reports no
+// An earlier task review, the person's choice: a Windows or Linux copy reports no
 // phase and refuses a channel change for its whole install, so the Update
 // channel row locks while this window's install runs. A Mac copy that only
 // downloads still takes a change, which stops the download.

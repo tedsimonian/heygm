@@ -33,7 +33,7 @@ internal class PhoneSessionHomeUpdate(
     private val _homeUpdateLine = MutableStateFlow<String?>(null)
     val homeUpdateLine: StateFlow<String?> = _homeUpdateLine.asStateFlow()
     /**
-     * INF-14651's plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
+     * A plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
      * source now; [homeUpdateChecking] while a pressed check reads there, and [homeUpdateCheckFailed] once one did not
      * reach that source, until an answer from it comes, keeping the version known before.
      */

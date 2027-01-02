@@ -11,7 +11,7 @@ import { queryTasks } from "./taskQuery";
 import { TaskService } from "./taskService";
 import { TaskTimeline } from "./taskTimeline";
 
-// INF-1296 B: stable source/file cuts must also survive the agent tool's
+// An earlier task B: stable source/file cuts must also survive the agent tool's
 // transport paging, not only TaskTimeline.read's entry paging.
 it("holds an incomplete agent timeline read at its first cut when backdated history arrives", async () => {
   const db = openInMemoryDatabase();
@@ -69,7 +69,7 @@ function pagedTask(tasks: TaskService, timeline: TaskTimeline, id: string) {
   return task;
 }
 
-it("loads the retained timeline only for the captain-approved explicit field request", () => {
+it("loads the retained timeline only for the person-approved explicit field request", () => {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db });
   const timeline = new TaskTimeline({ tasks });

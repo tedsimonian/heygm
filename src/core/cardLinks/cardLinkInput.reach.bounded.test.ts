@@ -11,7 +11,7 @@ import { CardLinkInputStore } from "./cardLinkInputStore";
 import type { CardLinkRow } from "./cardLinkStore";
 
 /**
- * The plan's machine-checked rule (INF-14427, part share-input): no text from a card's link reaches an agent's input
+ * The plan's machine-checked rule (part share-input): no text from a card's link reaches an agent's input
  * unless the person sends it. Bounded check over every source file the app is built from and every table of a real
  * record:
  *
@@ -191,12 +191,12 @@ describe("no text from a card's link reaches an agent's input unless the person 
 
   it("answers the words to windows alone, and to no read an app panel may make", () => {
     const carrying = Object.entries(cardChannels).filter(([name]) =>
-      name.startsWith("inf:card-link-input:"),
+      name.startsWith("gm:card-link-input:"),
     );
     expect(carrying.map(([name]) => name).sort()).toEqual([
-      "inf:card-link-input:card",
-      "inf:card-link-input:counts",
-      "inf:card-link-input:remove",
+      "gm:card-link-input:card",
+      "gm:card-link-input:counts",
+      "gm:card-link-input:remove",
     ]);
     for (const [, channel] of carrying)
       expect("reach" in channel ? channel.reach : undefined).toBe("views");

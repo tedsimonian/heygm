@@ -36,21 +36,21 @@ import { handOverAccounts, handOverForges, REGISTRY_FILE } from "./handOverSignI
 import { RECORD_ROOTS, removePlaced, restoreAside, setAsideRecord } from "./record";
 
 /**
- * INF-13042 (INF-13035's approved plan, part 1). Two rules checked across
+ * An earlier task (an approved plan, part 1). Two rules checked across
  * cases, with a fixed seed so every run tries the same ones:
  *
  * 1. Undo: a hand-over cut short at any step, or finished and then refused
- *    because the first mate did not start, is taken back by the arrive's own
+ *    because the GM did not start, is taken back by the arrive's own
  *    undo from its journal alone, as a restart reads it from its step log,
- *    leaving every file of the work service and the first mate's data folder
+ *    leaving every file of the work service and the GM's data folder
  *    as it was before the arrive.
  * 2. No sign-in lost or doubled: after a hand-over each login appears once
- *    in the first mate's accounts, every account either side held keeps its
+ *    in the GM's accounts, every account either side held keeps its
  *    folder somewhere, every id the service used names a row that is there,
- *    and each host where projects live is signed in once, the first mate's
+ *    and each host where projects live is signed in once, the GM's
  *    own kept where both held one.
  *
- * INF-13332 adds a third, bounded by every step an undo can end at:
+ * An earlier task adds a third, bounded by every step an undo can end at:
  *
  * 3. Undo run again: the arrive's own undo (`IncomingHomeMove`), ended at
  *    any step it takes back, or right after its last, before the move's
@@ -85,7 +85,7 @@ const pick = <T>(next: () => number, items: readonly T[]): T =>
   items[Math.floor(next() * items.length)] as T;
 
 /**
- * The arrive as the hand-over finds it: the first mate's own record set
+ * The arrive as the hand-over finds it: the GM's own record set
  * aside under the move (`setAsideRecord`) and the arriving one placed, here
  * a copy of the one set aside.
  */
@@ -131,7 +131,7 @@ describe("a hand-over taken back", () => {
         rmSync(journalFile, { force: true });
       };
 
-      // Finished, then refused: the first mate did not start.
+      // Finished, then refused: the GM did not start.
       placeRecord(at.homeData);
       const done = await handOver(at, undefined, save());
       expect(done.result.tasks).toEqual([{ id: "t1", copy: way.copy }]);
@@ -431,7 +431,7 @@ describe("sign-ins handed over", () => {
         const own = join(root, "accounts");
         const ownRows = accounts(next, "own", Math.floor(next() * 4));
         const theirRows = accounts(next, "svc", Math.floor(next() * 5));
-        // Now and then the service holds a row the first mate's store holds too, by its id.
+        // Now and then the service holds a row the GM's store holds too, by its id.
         if (ownRows.length && next() < 0.2) {
           const copied = pick(next, ownRows);
           if (

@@ -5,18 +5,18 @@ import { scratchDir } from "./scratchDirs";
 
 /**
  * A computer that runs work, before and after its first update to
- * HeyGM (docs/helper.md, "Under the other name"): its work starts in
- * Firstmate 3000's folder under `appData`, and its work run moves that whole
+ * HeyGM (docs/work-mode.md, "Under the other name"): its work starts in
+ * GM 3000's folder under `appData`, and its work run moves that whole
  * folder into HeyGM's with the real move engine before it starts.
  */
 
-/** Where the work is before the move: Firstmate 3000's folder's `work/`. */
+/** Where the work is before the move: GM 3000's folder's `work/`. */
 export function olderWorkFolder(appData: string): string {
-  return join(appData, userDataFolderOf("fm", "release"), "work");
+  return join(appData, userDataFolderOf("gm", "release"), "work");
 }
 
 /**
- * The one-time move of Firstmate 3000's folder into HeyGM's, with the
+ * The one-time move of GM 3000's folder into HeyGM's, with the
  * computer's work stopped; answers where the work is now. `platform` picks
  * the copier: a Mac's spawns `cp -c`, so a unit test moves with Node's own
  * copy, as a Linux computer does.
@@ -25,9 +25,9 @@ export async function moveWorkFolder(
   appData: string,
   platform: NodeJS.Platform = process.platform,
 ): Promise<string> {
-  const to = join(appData, userDataFolderOf("inf", "release"));
+  const to = join(appData, userDataFolderOf("gm", "release"));
   const moved = await runMove(
-    { from: join(appData, userDataFolderOf("fm", "release")), to },
+    { from: join(appData, userDataFolderOf("gm", "release")), to },
     {
       platform,
       claudeConfigDir: scratchDir("heygm-moved-claude-"),

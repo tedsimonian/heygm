@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * INF-11143's deck order, ported for Android Swipe to decide: the card that comes up after a throw is the card drawn
+ * An earlier task's deck order, ported for Android Swipe to decide: the card that comes up after a throw is the card drawn
  * underneath, in stack order, and nothing moves the deck while a throw holds it. The iPhone's `PhoneCardDeckOrderTests`.
  */
 class PhoneCardDeckOrderTest {

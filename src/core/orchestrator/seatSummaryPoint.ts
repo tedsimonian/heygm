@@ -1,15 +1,11 @@
-import {
-  FIRSTMATE_SUMMARY_REOPEN_TOKENS,
-  firstmateCompaction,
-  summaryCompaction,
-} from "../session/compaction";
+import { GM_SUMMARY_REOPEN_TOKENS, gmCompaction, summaryCompaction } from "../session/compaction";
 import type { SessionCompaction } from "../session/session";
-import type { FirstmateReload, SettingsStore } from "../storage/settingsStore";
-import { FIRSTMATE_MAX_OUTPUT_TOKENS } from "./seat";
+import type { GmReload, SettingsStore } from "../storage/settingsStore";
+import { GM_MAX_OUTPUT_TOKENS } from "./seat";
 
 /**
- * Where the first mate's conversation summarizes (INF-17701's plan;
- * docs/firstmate-runaway-hardening.md, "Conversation length"). Under
+ * Where the GM's conversation summarizes (a plan;
+ * docs/gm-runaway-hardening.md, "Conversation length"). Under
  * Automatic the point follows the reload: what the conversation held at the
  * first request that carried the whole context after a summary or a fresh
  * start. The seat tells it what happens to the conversation; the session
@@ -20,7 +16,7 @@ import { FIRSTMATE_MAX_OUTPUT_TOKENS } from "./seat";
  * conversation already holds, and that size is no reload.
  *
  * A lower reload than the last one takes effect only while the conversation
- * is still under the point it gives, so a smaller crew never makes an open
+ * is still under the point it gives, so a smaller studio never makes an open
  * conversation summarize sooner; past it, the earlier point holds until the
  * next summary.
  */
@@ -35,34 +31,34 @@ export class SeatSummaryPoint {
   constructor(
     private readonly settings: Pick<
       SettingsStore,
-      "getSummaryPoint" | "getFirstmateReload" | "setFirstmateReload"
+      "getSummaryPoint" | "getGmReload" | "setGmReload"
     >,
   ) {}
 
   /**
    * A session opened on `conversation`; `resumed` when it carries on one that
-   * already held turns. The crew is the same in another conversation, so its
-   * last reload stands until this one is measured: a large crew's first turn
+   * already held turns. The studio is the same in another conversation, so its
+   * last reload stands until this one is measured: a large studio's first turn
    * never runs at the floor. Only with none measured yet does the floor stand.
    */
   opened(conversation: string, resumed: boolean): void {
-    const saved = this.settings.getFirstmateReload();
+    const saved = this.settings.getGmReload();
     if (saved?.conversation === conversation) return;
     this.start(conversation, saved, !resumed);
   }
 
   /** The conversation was folded into a summary: its next whole context is a new reload. */
   folded(): void {
-    const saved = this.settings.getFirstmateReload();
+    const saved = this.settings.getGmReload();
     if (saved) this.start(saved.conversation, saved, true);
   }
 
   /** A new stretch starts from the newest reload known, a smaller one not yet taken included. */
-  private start(conversation: string, last: FirstmateReload | null, measuring: boolean): void {
+  private start(conversation: string, last: GmReload | null, measuring: boolean): void {
     this.wholeRead = false;
     this.held = undefined;
     const tokens = last?.lower ?? last?.tokens;
-    this.settings.setFirstmateReload({
+    this.settings.setGmReload({
       conversation,
       ...(tokens === undefined ? {} : { tokens }),
       ...(measuring ? { measuring } : {}),
@@ -71,17 +67,17 @@ export class SeatSummaryPoint {
 
   /** The conversation read an input that carried the whole context. */
   wholeContextRead(): void {
-    if (this.settings.getFirstmateReload()?.measuring) this.wholeRead = true;
+    if (this.settings.getGmReload()?.measuring) this.wholeRead = true;
   }
 
   requestHeld(tokens: number): void {
     this.held = tokens;
     if (!this.wholeRead) return;
     this.wholeRead = false;
-    const saved = this.settings.getFirstmateReload();
+    const saved = this.settings.getGmReload();
     if (!saved) return;
     const { conversation, tokens: before } = saved;
-    this.settings.setFirstmateReload(
+    this.settings.setGmReload(
       before === undefined || tokens >= before
         ? { conversation, tokens }
         : { conversation, tokens: before, lower: tokens },
@@ -105,21 +101,21 @@ export class SeatSummaryPoint {
     const point = (rule: SessionCompaction) => rule.maxContextTokens ?? Number.POSITIVE_INFINITY;
     const from = point(this.given.rule);
     const to = point(this.now(this.given.floor));
-    return from !== to && Math.abs(from - to) >= FIRSTMATE_SUMMARY_REOPEN_TOKENS;
+    return from !== to && Math.abs(from - to) >= GM_SUMMARY_REOPEN_TOKENS;
   }
 
   private now(floor: SessionCompaction): SessionCompaction {
     this.settle(floor);
-    const reload = this.settings.getFirstmateReload()?.tokens;
-    return summaryCompaction(this.settings.getSummaryPoint(), firstmateCompaction(reload, floor));
+    const reload = this.settings.getGmReload()?.tokens;
+    return summaryCompaction(this.settings.getSummaryPoint(), gmCompaction(reload, floor));
   }
 
   private settle(floor: SessionCompaction): void {
-    const saved = this.settings.getFirstmateReload();
+    const saved = this.settings.getGmReload();
     if (saved?.lower === undefined || this.held === undefined) return;
-    const point = firstmateCompaction(saved.lower, floor).maxContextTokens;
+    const point = gmCompaction(saved.lower, floor).maxContextTokens;
     // The last answer's own words are in the conversation too, past what its request held.
-    if (point === undefined || this.held + FIRSTMATE_MAX_OUTPUT_TOKENS >= point) return;
-    this.settings.setFirstmateReload({ conversation: saved.conversation, tokens: saved.lower });
+    if (point === undefined || this.held + GM_MAX_OUTPUT_TOKENS >= point) return;
+    this.settings.setGmReload({ conversation: saved.conversation, tokens: saved.lower });
   }
 }

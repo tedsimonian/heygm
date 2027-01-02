@@ -5,7 +5,7 @@ import NIOCore
 import NIOPosix
 import NIOSSH
 
-/// INF-1183 (the captain's plan A, "Only the joining"): the phone signs in to its home over SSH
+/// An earlier task (the person's plan A, "Only the joining"): the phone signs in to its home over SSH
 /// by the address its person typed, runs one fixed command there that asks the open HeyGM
 /// for a one-use phone link, and joins with that link as with a scanned code. SSH carries only
 /// the joining; every connection after it is the pinned connection, as today.

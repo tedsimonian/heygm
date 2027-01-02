@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { budgetTimer, type DeadlineTimer, GRADES_BUDGETS } from "./budgets.ts";
 
-// INF-804: on a fresh simulator Photos hands over a chosen photo only once it has opened its shared-with-you
+// On a fresh simulator Photos hands over a chosen photo only once it has opened its shared-with-you
 // library, which took up to six minutes after boot with simulators booting side by side. A part that chooses a
 // photo waits for Photos to say so, and fails rather than wait past its finite boot ceiling.
-// INF-1170: Photos can also fail to open that library, or wait on a call that never comes back, and then the
+// Photos can also fail to open that library, or wait on a call that never comes back, and then the
 // message never arrives. The wait reads both in Photos' own log and recovers each once, so a slow start still
 // waits, a failed one ends at once if it fails again, and a stalled one gets its call answered.
 const PHOTOS_SAYS =
@@ -41,12 +41,12 @@ const logStamp = (date: Date) =>
 
 /**
  * Waits for the owned simulator's Photos to open its shared-with-you library.
- * INF-907: a wait that fails before the part's tests start keeps what explains it - the readiness stream's
+ * A wait that fails before the part's tests start keeps what explains it - the readiness stream's
  * output and the simulator's log since boot (failureLog's processes) - before the gate deletes the simulator.
- * INF-1170: when Photos says it failed to open the library, the wait restarts Photos once and asks it for its
+ * When Photos says it failed to open the library, the wait restarts Photos once and asks it for its
  * libraries again; when Photos' call to the scheduler goes unanswered past its budget, the wait restarts the
  * scheduler, which takes the call up again. The ceiling after boot is the same either way.
- * INF-1438: on the simulator the gate starts once for a device's every part, the wait begins when the device
+ * On the simulator the gate starts once for a device's every part, the wait begins when the device
  * starts, beside its first part; the query since boot finds a library Photos opened before the stream began,
  * and `stopping` ends the wait when the gate stops.
  */
@@ -274,7 +274,7 @@ export async function photosOpened({
   }
 }
 
-// INF-1438: minutes after boot Photos runs a background migration of its library whose actions wait on services
+// Minutes after boot Photos runs a background migration of its library whose actions wait on services
 // the simulator lacks, until the simulator's scheduler ends the migration ten to sixteen minutes later, and a
 // photo added meanwhile waits as long (Oct 26's talk parts: 13.7 and 18.8 minutes). A healthy Photos takes the
 // photo within a second, and a restarted one within a second more.
@@ -286,7 +286,7 @@ const PHOTOS_DAEMON = "user/foreground/com.apple.assetsd";
 
 /**
  * Puts the library photo in the simulator's Photos, which has opened its library. When Photos has not taken it
- * within its budget, its background migration holds the library (INF-1438): the wait restarts Photos, which
+ * within its budget, its background migration holds the library: the wait restarts Photos, which
  * starts that migration over later, adds the photo again, and ends once Photos has opened its shared-with-you
  * library again, which a part that chooses a photo needs as much as the photo.
  */

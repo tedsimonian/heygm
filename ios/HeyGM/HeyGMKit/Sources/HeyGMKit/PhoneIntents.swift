@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-2553, the captain's direction B: every change the captain makes on this phone is an intent, drawn at once over
+/// The person's direction B: every change the person makes on this phone is an intent, drawn at once over
 /// the home's last snapshot and kept until the home's own evidence settles it. The snapshot is never edited, so taking
 /// a prediction back is dropping its intent. The table of kinds, what each predicts and what settles it is
 /// `src/shared/intents.ts`; `Fixtures/PhoneIntents.json` is the fixture both sides replay.
@@ -13,26 +13,26 @@ public struct PhoneIntent: Sendable, Equatable, Identifiable {
         /// Put a card aside: it leaves the stage for its task row.
         case putAside(card: String, lifecycle: String?, offer: String?)
         case bringBack(card: String)
-        /// INF-4541: the captain saw this update of the card, so N new and the arrows' dots skip it before the home's
+        /// The person saw this update of the card, so N new and the arrows' dots skip it before the home's
         /// own seen mark comes back.
         case seen(card: String, lifecycle: String?, update: String)
-        /// A reply under a card: its words join the thread, marked sending. `before` counts the captain's messages the
+        /// A reply under a card: its words join the thread, marked sending. `before` counts the person's messages the
         /// thread showed at the tap, sending ones included: the home writes a reply's words its own way (trimmed, with a
         /// line for each picture), so the evidence counts messages and never compares words.
         case reply(card: String, text: String, before: Int)
-        /// A message to the first mate: it shows as the last turn, marked sending. `before` is the last turn shown at the
+        /// A message to the GM: it shows as the last turn, marked sending. `before` is the last turn shown at the
         /// tap, which the home's turn for this message follows; the words are never compared.
         case send(text: String, before: PhoneTurnMark?)
         /// Start or Continue a task: the record and its row read Starting.
         case start(task: String, move: String)
         /// Explicit Done or Dismiss: the record and row show the selected ending.
         case finish(task: String, ending: PhoneTaskEnding)
-        /// Interrupt a crewmate's turn: the record reads Stopping.
+        /// Interrupt a helper's turn: the record reads Stopping.
         case interrupt(task: String)
-        /// Steer a crewmate: the words show as sent in its transcript. `before` counts the captain's steers the
+        /// Steer a helper: the words show as sent in its transcript. `before` counts the person's steers the
         /// transcript showed at the tap, sending ones included, as a reply's does.
         case steer(task: String, text: String, before: Int)
-        /// Take back the newest message (INF-6763's plan): the strip reads it Reverted, its words struck.
+        /// Take back the newest message (a plan): the strip reads it Reverted, its words struck.
         case takeBack(ask: String)
     }
 
@@ -48,7 +48,7 @@ public struct PhoneIntent: Sendable, Equatable, Identifiable {
 
 /// The two explicit task endings offered by the home; never inferred from a card leaving.
 /// Both close as answered: Done receipts an answer, and the question's Decline (still sent as
-/// `dismiss-question`) is the captain's answer no to every choice (INF-3108).
+/// `dismiss-question`) is the person's answer no to every choice.
 public enum PhoneTaskEnding: String, Sendable, CaseIterable {
     case answerDone = "answer-done"
     case dismissQuestion = "dismiss-question"
@@ -83,10 +83,10 @@ public enum PhoneSnapshot: Sendable {
     case board(PhoneBoard)
     case task(PhoneTask)
     case turn(PhoneLastTurn?)
-    case crew(PhoneCrew)
+    case studio(PhoneStudio)
 }
 
-/// The captain's pending intents and the rules that settle them; pure, so the session only wires it.
+/// The person's pending intents and the rules that settle them; pure, so the session only wires it.
 public struct PhoneIntentLedger: Sendable {
     public private(set) var intents: [PhoneIntent] = []
     private var lastID = 0
@@ -110,7 +110,7 @@ public struct PhoneIntentLedger: Sendable {
         intents[index].state = .accepted
     }
 
-    /// The result was lost (a cut connection, the serve watchdog, a reload): the prediction stays, by the captain's
+    /// The result was lost (a cut connection, the serve watchdog, a reload): the prediction stays, by the person's
     /// choice, until the first snapshot read after the phone reaches its computer again.
     public mutating func lose(_ id: Int, welcome: Int) {
         guard let index = intents.firstIndex(where: { $0.id == id }), intents[index].state == .sent else { return }
@@ -187,7 +187,7 @@ public struct PhoneIntentLedger: Sendable {
             return cards.contains { $0.id == id } ? nil : .void
         case let (.reply(id, _, before), .thread(card, thread)):
             guard card == id else { return nil }
-            return captainMessages(thread) > before ? .holds : .lacks
+            return personMessages(thread) > before ? .holds : .lacks
         case let (.send(_, before), .turn(turn)):
             guard let turn else { return .lacks }
             return PhoneTurnMark(turn) != before && turn.previous?.you == before?.you ? .holds : .lacks
@@ -203,9 +203,9 @@ public struct PhoneIntentLedger: Sendable {
             return board.tasks.first { $0.id == id }.map(stopped) ?? .void
         case let (.interrupt(id), .task(task)):
             return task.id == id ? stopped(task) : nil
-        case let (.steer(id, _, before), .crew(crew)):
-            guard crew.taskId == id else { return nil }
-            return captainSteers(crew) > before ? .holds : .lacks
+        case let (.steer(id, _, before), .studio(studio)):
+            guard studio.taskId == id else { return nil }
+            return personSteers(studio) > before ? .holds : .lacks
         case let (.takeBack(ask), .turn(turn)):
             // A last turn that no longer holds the message moved past it; a message it holds settles by its mark.
             guard let turn else { return .lacks }
@@ -217,14 +217,14 @@ public struct PhoneIntentLedger: Sendable {
     /// An identity the phone did not hold matches any; one it held must match.
     private static func same(_ now: String?, _ then: String?) -> Bool { then == nil || now == then }
 
-    /// The captain's messages in a thread, those still sending included.
-    public static func captainMessages(_ thread: PhoneJSON?) -> Int {
-        (thread?["messages"].list ?? []).filter { $0["who"].text == "captain" }.count
+    /// The person's messages in a thread, those still sending included.
+    public static func personMessages(_ thread: PhoneJSON?) -> Int {
+        (thread?["messages"].list ?? []).filter { $0["who"].text == "person" }.count
     }
 
-    /// The captain's steers in a transcript, those still sending included.
-    public static func captainSteers(_ crew: PhoneCrew?) -> Int {
-        (crew?.lines ?? []).filter { $0.kind == "sent" && $0.from == "captain" }.count
+    /// The person's steers in a transcript, those still sending included.
+    public static func personSteers(_ studio: PhoneStudio?) -> Int {
+        (studio?.lines ?? []).filter { $0.kind == "sent" && $0.from == "person" }.count
     }
 
     private static func started(_ task: PhoneTask, _ move: String) -> PhoneIntentEvidence {
@@ -267,14 +267,14 @@ public enum PhoneIntentFold {
         return cards
     }
 
-    /// A reply's words join its thread as the captain's, marked `sending`, as the thread push will carry them.
+    /// A reply's words join its thread as the person's, marked `sending`, as the thread push will carry them.
     public static func threads(_ synced: [String: PhoneJSON], _ intents: [PhoneIntent]) -> [String: PhoneJSON] {
         var threads = synced
         for intent in intents {
             guard case let .reply(id, text, _) = intent.kind else { continue }
             var thread: [String: PhoneJSON] = ["cardId": .string(id), "messages": .array([])]
             if case .object(let held) = threads[id] ?? .null { thread = held }
-            let message: PhoneJSON = .object(["who": .string("captain"), "text": .string(text),
+            let message: PhoneJSON = .object(["who": .string("person"), "text": .string(text),
                                               "at": .number(intent.at.timeIntervalSince1970 * 1000), "sending": .bool(true)])
             thread["messages"] = .array((thread["messages"] ?? .null).list + [message])
             threads[id] = .object(thread)
@@ -308,7 +308,7 @@ public enum PhoneIntentFold {
             switch intent.kind {
             case let .start(_, move):
                 task.startAttempt = PhoneTask.StartAttempt(phase: "preparing", since: intent.at.timeIntervalSince1970 * 1000)
-                // The host leaves the start wait out while an attempt stands (INF-2935: no wait line while Starting).
+                // The host leaves the start wait out while an attempt stands (no wait line while Starting).
                 task.queueWait = nil
                 task.moves = (task.moves ?? [:]).merging([move: PhoneMove(ok: false, text: nil)]) { $1 }
             case let .finish(_, ending):
@@ -323,14 +323,14 @@ public enum PhoneIntentFold {
     }
 
     /// A steer's words show as sent in its transcript, under an id the home never writes.
-    public static func crew(_ synced: PhoneCrew, _ intents: [PhoneIntent]) -> PhoneCrew {
-        let lines = intents.compactMap { intent -> PhoneCrew.Line? in
+    public static func studio(_ synced: PhoneStudio, _ intents: [PhoneIntent]) -> PhoneStudio {
+        let lines = intents.compactMap { intent -> PhoneStudio.Line? in
             guard case let .steer(id, text, _) = intent.kind, id == synced.taskId else { return nil }
-            return PhoneCrew.Line(id: "\(PhoneCrew.Line.sendingPrefix)\(intent.id)", kind: "sent", text: text, title: nil,
-                                  summary: nil, from: "captain", name: nil, target: nil, reading: nil, result: nil)
+            return PhoneStudio.Line(id: "\(PhoneStudio.Line.sendingPrefix)\(intent.id)", kind: "sent", text: text, title: nil,
+                                  summary: nil, from: "person", name: nil, target: nil, reading: nil, result: nil)
         }
         guard !lines.isEmpty else { return synced }
-        return PhoneCrew(taskId: synced.taskId, earlier: synced.earlier, lines: synced.lines + lines, revision: synced.revision)
+        return PhoneStudio(taskId: synced.taskId, earlier: synced.earlier, lines: synced.lines + lines, revision: synced.revision)
     }
 }
 
@@ -379,13 +379,13 @@ extension PhoneCard {
     }
 }
 
-extension PhoneCrew.Line {
+extension PhoneStudio.Line {
     /// The id prefix of a steer the home has not shown yet.
     public static let sendingPrefix = "sending-"
     public var sending: Bool { id.hasPrefix(Self.sendingPrefix) }
 }
 
-/// Why a change shown at the tap was taken back, said once where the captain is.
+/// Why a change shown at the tap was taken back, said once where the person is.
 public struct PhoneChangeNotice: Equatable, Sendable, Identifiable {
     public let id = UUID()
     public let words: String

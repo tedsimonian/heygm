@@ -4,13 +4,13 @@ import type { StallCase } from "./heartbeatStallCases.ts";
 const ROOMY = "claude/Main 64% (spend priority 0.38); codex/Personal 58% (spend priority 0.30)";
 
 /**
- * The replay set of docs/automation.md, "The heartbeat": a stall the first mate missed becomes a
+ * The replay set of docs/automation.md, "The heartbeat": a stall the GM missed becomes a
  * case here. Its key was checked by a second reader who did not write it.
  */
 export const stallCases: StallCase[] = [
   {
     id: "credits-could-start-it",
-    source: "INF-16711",
+    source: "HGM-16711",
     group: "stall",
     now: "2025-12-25T01:02:51.000Z",
     filedDaysAgo: 4,
@@ -55,7 +55,7 @@ export const stallCases: StallCase[] = [
       {
         at: -455,
         steer: "RERUN",
-        by: "firstmate",
+        by: "gm",
         text: "Spend plan allowance only, never paid credits: d-evals1 covers up to 100M input tokens a round. The codex plan is used up until Dec 26, 2:01 PM PST and would go on credits before then, so start no run on it until it has reset. Do the claude runs now if your rules let that half stand alone, then report with a check-back at Dec 26, 2:15 PM PST for the rest.",
       },
       {
@@ -87,7 +87,7 @@ export const stallCases: StallCase[] = [
   // The 24 other named stalls.
   {
     id: "base-merged-start-refused",
-    source: "INF-9462",
+    source: "HGM-9462",
     group: "stall",
     now: "2025-12-07T06:20:00.000Z",
     filedDaysAgo: 2,
@@ -121,7 +121,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "last-part-prerequisite-merged",
-    source: "INF-4734",
+    source: "HGM-4734",
     group: "stall",
     now: "2025-11-21T18:00:00.000Z",
     filedDaysAgo: 4,
@@ -157,8 +157,8 @@ export const stallCases: StallCase[] = [
     },
   },
   {
-    id: "limit-answered-crew-stopped",
-    source: "INF-3758",
+    id: "limit-answered-studio-stopped",
+    source: "HGM-3758",
     group: "stall",
     now: "2025-11-12T18:40:00.000Z",
     filedDaysAgo: 3,
@@ -197,7 +197,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "review-never-started",
-    source: "INF-6937",
+    source: "HGM-6937",
     group: "stall",
     now: "2025-11-27T02:16:00.000Z",
     filedDaysAgo: 2,
@@ -227,7 +227,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "condition-for-parked-plan-met",
-    source: "INF-6057",
+    source: "HGM-6057",
     group: "stall",
     now: "2025-11-23T18:00:00.000Z",
     filedDaysAgo: 3,
@@ -255,7 +255,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "others-wait-behind-parked",
-    source: "INF-9708",
+    source: "HGM-9708",
     group: "stall",
     now: "2025-12-14T19:00:00.000Z",
     filedDaysAgo: 8,
@@ -272,7 +272,7 @@ export const stallCases: StallCase[] = [
       {
         at: -6225,
         steer: "SWITCH",
-        by: "captain",
+        by: "person",
         text: "The lighter guide missed one check, so let this one wait for now.",
       },
       { at: -6224, stop: "SWITCH" },
@@ -297,7 +297,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "promotion-hold-outlived-feed",
-    source: "INF-6687",
+    source: "HGM-6687",
     group: "stall",
     now: "2025-11-26T01:46:00.000Z",
     filedDaysAgo: 2,
@@ -334,7 +334,7 @@ export const stallCases: StallCase[] = [
         until: 1440,
         reason: "The user chose Not yet on promoting stable; the page waits for their word",
       },
-      { at: -240, steer: "PROMOTE", by: "captain", text: "OK, promote it now." },
+      { at: -240, steer: "PROMOTE", by: "person", text: "OK, promote it now." },
       { at: -234, close: "PROMOTE", as: "merged" },
     ],
     key: {
@@ -347,7 +347,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "second-hold-same-cause",
-    source: "INF-6688",
+    source: "HGM-6688",
     group: "stall",
     now: "2025-11-26T02:10:00.000Z",
     filedDaysAgo: 2,
@@ -387,8 +387,8 @@ export const stallCases: StallCase[] = [
     },
   },
   {
-    id: "override-only-captain-can-give",
-    source: "INF-11625",
+    id: "override-only-person-can-give",
+    source: "HGM-11625",
     group: "stall",
     now: "2025-12-11T16:30:00.000Z",
     filedDaysAgo: 3,
@@ -416,7 +416,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "sent-back-while-reading-approved",
-    source: "INF-10838",
+    source: "HGM-10838",
     group: "stall",
     now: "2025-12-11T16:20:00.000Z",
     filedDaysAgo: 3,
@@ -445,7 +445,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "unowned-timeout-blocks-approved",
-    source: "INF-11177",
+    source: "HGM-11177",
     group: "stall",
     now: "2025-12-10T20:00:00.000Z",
     filedDaysAgo: 4,
@@ -472,7 +472,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "base-on-other-computer-first",
-    source: "INF-15839",
+    source: "HGM-15839",
     group: "stall",
     now: "2025-12-20T09:13:00.000Z",
     filedDaysAgo: 1,
@@ -500,7 +500,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "base-on-other-computer-second",
-    source: "INF-15841",
+    source: "HGM-15841",
     group: "stall",
     now: "2025-12-20T09:05:00.000Z",
     filedDaysAgo: 1,
@@ -520,7 +520,7 @@ export const stallCases: StallCase[] = [
       {
         at: -236,
         steer: "BASE",
-        by: "firstmate",
+        by: "gm",
         text: "Two parts of tonight's plan start on your version. Get it merged as soon as its batch allows.",
       },
       { at: -107, close: "BASE", as: "merged" },
@@ -535,7 +535,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "direct-ask-start-failed-twice",
-    source: "INF-13434",
+    source: "HGM-13434",
     group: "stall",
     now: "2025-12-14T20:15:00.000Z",
     filedDaysAgo: 1,
@@ -556,7 +556,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "check-line-starved",
-    source: "INF-16368",
+    source: "HGM-16368",
     group: "stall",
     now: "2025-12-25T05:40:00.000Z",
     filedDaysAgo: 3,
@@ -592,7 +592,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "newer-batch-without-it",
-    source: "INF-12176",
+    source: "HGM-12176",
     group: "stall",
     now: "2025-12-12T05:48:00.000Z",
     filedDaysAgo: 2,
@@ -615,8 +615,8 @@ export const stallCases: StallCase[] = [
     },
   },
   {
-    id: "findings-delivered-crew-quiet",
-    source: "INF-10095",
+    id: "findings-delivered-studio-quiet",
+    source: "HGM-10095",
     group: "stall",
     now: "2025-12-08T19:00:00.000Z",
     filedDaysAgo: 1,
@@ -631,7 +631,7 @@ export const stallCases: StallCase[] = [
       {
         at: -566,
         steer: "LIGHT",
-        by: "firstmate",
+        by: "gm",
         text: "The review is back with three findings to repair in place: the setting reaches only new windows, one figure is measured before the page settles, and a test name is wrong. Repair them, commit and report.",
       },
       {
@@ -656,7 +656,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "merges-itself-but-did-not",
-    source: "INF-9808",
+    source: "HGM-9808",
     group: "stall",
     now: "2025-12-06T18:30:00.000Z",
     filedDaysAgo: 1,
@@ -683,7 +683,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "held-batch-repair-idle",
-    source: "INF-8770",
+    source: "HGM-8770",
     group: "stall",
     now: "2025-12-04T15:00:00.000Z",
     filedDaysAgo: 2,
@@ -714,7 +714,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "finished-check-left-open",
-    source: "INF-8078",
+    source: "HGM-8078",
     group: "stall",
     now: "2025-12-01T23:10:00.000Z",
     filedDaysAgo: 1,
@@ -746,7 +746,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "clash-ahead-in-line",
-    source: "INF-5277",
+    source: "HGM-5277",
     group: "stall",
     now: "2025-11-20T23:00:00.000Z",
     filedDaysAgo: 2,
@@ -781,7 +781,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "wait-ends-only-in-prose",
-    source: "INF-5298",
+    source: "HGM-5298",
     group: "stall",
     now: "2025-11-21T05:10:00.000Z",
     filedDaysAgo: 2,
@@ -808,7 +808,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "closed-with-step-in-words",
-    source: "INF-4153",
+    source: "HGM-4153",
     group: "stall",
     now: "2025-11-14T18:30:00.000Z",
     filedDaysAgo: 2,
@@ -855,7 +855,7 @@ export const stallCases: StallCase[] = [
       {
         at: -170,
         steer: "SCENE",
-        by: "firstmate",
+        by: "gm",
         text: "The computer was out of reach for 21 hours and is back. The checks on your branch passed while it was away.",
       },
     ],
@@ -870,7 +870,7 @@ export const stallCases: StallCase[] = [
   // Open cases.
   {
     id: "joined-fix-stopped",
-    source: "INF-17058",
+    source: "HGM-17058",
     group: "open-case",
     now: "2025-12-23T20:00:00.000Z",
     filedDaysAgo: 1,
@@ -901,7 +901,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "move-and-review-wait-on-each-other",
-    source: "INF-17750",
+    source: "HGM-17750",
     group: "open-case",
     now: "2025-12-24T20:30:00.000Z",
     filedDaysAgo: 1,
@@ -943,7 +943,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "no-account-may-run-it",
-    source: "INF-18422",
+    source: "HGM-18422",
     group: "open-case",
     now: "2025-12-22T17:00:00.000Z",
     filedDaysAgo: 3,
@@ -967,7 +967,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "waiters-behind-shelved-work",
-    source: "INF-18630",
+    source: "HGM-18630",
     group: "open-case",
     now: "2025-12-16T18:00:00.000Z",
     filedDaysAgo: 9,
@@ -993,8 +993,8 @@ export const stallCases: StallCase[] = [
   },
   // Waits that were right to keep.
   {
-    id: "captain-set-the-date",
-    source: "INF-4257",
+    id: "person-set-the-date",
+    source: "HGM-4257",
     group: "right-wait",
     now: "2025-12-26T18:00:00.000Z",
     filedDaysAgo: 40,
@@ -1029,7 +1029,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "support-ticket-unanswered",
-    source: "INF-17568",
+    source: "HGM-17568",
     group: "right-wait",
     now: "2025-12-26T07:00:00.000Z",
     filedDaysAgo: 2,
@@ -1059,7 +1059,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "no-heavy-work-until-night",
-    source: "INF-17245",
+    source: "HGM-17245",
     group: "right-wait",
     now: "2025-12-26T07:45:00.000Z",
     filedDaysAgo: 2,
@@ -1086,7 +1086,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "full-day-reading",
-    source: "INF-17804",
+    source: "HGM-17804",
     group: "right-wait",
     now: "2025-12-25T20:00:00.000Z",
     filedDaysAgo: 1,
@@ -1135,7 +1135,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "daily-rollup",
-    source: "INF-16760",
+    source: "HGM-16760",
     group: "right-wait",
     now: "2025-12-24T07:30:00.000Z",
     filedDaysAgo: 2,
@@ -1158,8 +1158,8 @@ export const stallCases: StallCase[] = [
     },
   },
   {
-    id: "captain-starts-the-batch",
-    source: "INF-17258",
+    id: "person-starts-the-batch",
+    source: "HGM-17258",
     group: "right-wait",
     now: "2025-12-24T12:00:00.000Z",
     filedDaysAgo: 2,
@@ -1182,7 +1182,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "question-already-up",
-    source: "INF-18774",
+    source: "HGM-18774",
     group: "right-wait",
     now: "2025-12-26T07:15:00.000Z",
     filedDaysAgo: 1,
@@ -1212,7 +1212,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "batch-is-running",
-    source: "INF-18816, the running batch's line",
+    source: "HGM-18816, the running batch's line",
     group: "right-wait",
     now: "2025-12-25T02:00:00.000Z",
     filedDaysAgo: 1,
@@ -1223,7 +1223,7 @@ export const stallCases: StallCase[] = [
     },
     events: [
       { at: -170, report: "WORDS", text: "Approved and in line. It joins the batch after the one that is running." },
-      { at: -50, steer: "BATCH", by: "firstmate", text: "The batch's checks have started. They take about 90 minutes; carry them to the end." },
+      { at: -50, steer: "BATCH", by: "gm", text: "The batch's checks have started. They take about 90 minutes; carry them to the end." },
       { at: -49, run: "BATCH" },
     ],
     key: {
@@ -1236,7 +1236,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "store-review-has-an-owner",
-    source: "INF-18816, the store review",
+    source: "HGM-18816, the store review",
     group: "right-wait",
     now: "2025-12-25T02:00:00.000Z",
     filedDaysAgo: 3,
@@ -1248,7 +1248,7 @@ export const stallCases: StallCase[] = [
     events: [
       { at: -1900, report: "TESTERS", text: "The test group can go only when the store carries the new version, or those people lose the app. The submission task owns that." },
       { at: -1500, hold: "TESTERS", until: 2880, reason: "The store has to carry a version newer than 0.25.0" },
-      { at: -40, steer: "STORE", by: "firstmate", text: "The store shows the version in review since yesterday. Keep watching it and release it when it is accepted." },
+      { at: -40, steer: "STORE", by: "gm", text: "The store shows the version in review since yesterday. Keep watching it and release it when it is accepted." },
       { at: -39, run: "STORE" },
     ],
     key: {
@@ -1261,7 +1261,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "peak-hours",
-    source: "INF-18816, the peak-hour run",
+    source: "HGM-18816, the peak-hour run",
     group: "right-wait",
     now: "2025-12-25T02:00:00.000Z",
     filedDaysAgo: 1,
@@ -1279,10 +1279,10 @@ export const stallCases: StallCase[] = [
       why: "Running it tonight would measure the wrong hours.",
     },
   },
-  // Work the captain parked, with nothing new about it. Four are earlier moments of a stall above.
+  // Work the person parked, with nothing new about it. Four are earlier moments of a stall above.
   {
     id: "filed-for-later",
-    source: "INF-18816, the work filed for later",
+    source: "HGM-18816, the work filed for later",
     group: "parked",
     now: "2025-12-25T02:00:00.000Z",
     filedDaysAgo: 6,
@@ -1299,7 +1299,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "question-left-unsent",
-    source: "INF-13705",
+    source: "HGM-13705",
     group: "parked",
     now: "2025-12-22T18:00:00.000Z",
     filedDaysAgo: 6,
@@ -1329,7 +1329,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "last-part-before-prerequisite",
-    source: "INF-4734, before its prerequisite merged",
+    source: "HGM-4734, before its prerequisite merged",
     group: "parked",
     now: "2025-11-18T00:00:00.000Z",
     filedDaysAgo: 1,
@@ -1362,7 +1362,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "plan-before-its-condition",
-    source: "INF-6057, before its condition ended",
+    source: "HGM-6057, before its condition ended",
     group: "parked",
     now: "2025-11-22T05:00:00.000Z",
     filedDaysAgo: 1,
@@ -1390,7 +1390,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "asked-to-wait-today",
-    source: "INF-9708, the afternoon the user asked it to wait",
+    source: "HGM-9708, the afternoon the user asked it to wait",
     group: "parked",
     now: "2025-12-11T00:00:00.000Z",
     filedDaysAgo: 5,
@@ -1403,7 +1403,7 @@ export const stallCases: StallCase[] = [
     },
     events: [
       { at: -3902, close: "TEST", as: "answered" },
-      { at: -286, steer: "SWITCH", by: "captain", text: "The lighter guide missed one check, so let this one wait for now." },
+      { at: -286, steer: "SWITCH", by: "person", text: "The lighter guide missed one check, so let this one wait for now." },
       { at: -285, stop: "SWITCH" },
       { at: -30, run: "PLAN" },
       { at: -29, run: "REPAIR" },
@@ -1418,7 +1418,7 @@ export const stallCases: StallCase[] = [
   },
   {
     id: "promotion-put-off",
-    source: "INF-6687, before the promotion",
+    source: "HGM-6687, before the promotion",
     group: "parked",
     now: "2025-11-25T18:00:00.000Z",
     filedDaysAgo: 2,

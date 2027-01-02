@@ -14,8 +14,8 @@ import {
 } from "../scripts/generate-messages";
 import * as knowledgeWords from "../src/panels/knowledge/messages.generated";
 
-// The approved plan (INF-3674, question 5 and "What done looks like"): the
-// crewmate that changes the English writes every language's version in the
+// The approved plan (question 5 and "What done looks like"): the
+// helper that changes the English writes every language's version in the
 // same pull request, and `pnpm check` refuses a missing translation or one
 // whose placeholders differ from English.
 const english = readCatalogs().en ?? "";
@@ -119,7 +119,7 @@ describe("the message compiler", () => {
   });
 });
 
-// INF-4066's direction 1, which the captain started: messages kept in name
+// Which the person started: messages kept in name
 // order, one file per area, so two changes adding different messages merge
 // without a clash (tests/catalog-merges.test.ts merges two). The check
 // refuses any other layout, so every change keeps the order a merge needs.
@@ -190,7 +190,7 @@ describe("an app panel's own messages", () => {
   });
 });
 
-// The approved plan for the phone's languages (INF-3675, piece 2): the phone's
+// The approved plan for the phone's languages: the phone's
 // own words and its three permission prompts move into the catalog. The
 // phone's own words compile into the phone alone, and iOS reads the prompts
 // in the phone's language from InfoPlist.strings.
@@ -216,7 +216,7 @@ describe("the phone's own messages", () => {
     ]);
   });
 
-  // INF-3675 piece 4: the phone ships every catalog language, and iOS offers a
+  // The phone ships every catalog language, and iOS offers a
   // language on the app's page in its Settings only when Info.plist lists it.
   it("write every catalog language's string files, and refuse an Info.plist that leaves one out", () => {
     const catalogs = readCatalogs();

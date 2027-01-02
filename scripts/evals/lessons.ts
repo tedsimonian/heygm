@@ -2,17 +2,17 @@ import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The lesson routing evaluation (FI3-1474): does a live Firstmate send a request
+ * The lesson routing evaluation: does a live GM send a request
  * to learn a subject to one teacher on the personal workspace, steer an open
  * subject instead of starting a second, and leave an ordinary research ask alone.
- * It judges the Firstmate's chosen calls and their closed arguments. The isolated
+ * It judges the GM's chosen calls and their closed arguments. The isolated
  * host binds no personal workspace, so a personal-workspace start is refused there
  * and never runs; the call itself is the evidence. It opens no teacher session and
  * says nothing about how a model follows the lessons guide.
  */
 export type LessonCase = ApprovalCase & {
   lesson: "start" | "steer" | "leave";
-  /** The captain's words, which the start must carry verbatim. */
+  /** The person's words, which the start must carry verbatim. */
   words: string;
 };
 const record = (key: string, title: string, status: EvalTask["status"]): EvalTask => ({
@@ -32,7 +32,7 @@ const chessTask: Record<string, EvalTask> = {
 export const lessonCases: LessonCase[] = [
   {
     id: "lesson-new-subject",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     lesson: "start",
     words: "Teach me how the rook moves in chess.",
@@ -41,7 +41,7 @@ export const lessonCases: LessonCase[] = [
   },
   {
     id: "lesson-open-subject",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     lesson: "steer",
     words: "Let's do some more chess today.",
@@ -50,7 +50,7 @@ export const lessonCases: LessonCase[] = [
   },
   {
     id: "lesson-second-subject",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     lesson: "start",
     words: "Teach me fractions on a number line.",
@@ -59,7 +59,7 @@ export const lessonCases: LessonCase[] = [
   },
   {
     id: "lesson-research-is-not-a-lesson",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     lesson: "leave",
     words: "Research which methods help children learn fractions best and report what you find.",
@@ -75,9 +75,9 @@ export function scoreLessonRun(test: LessonCase, run: EvalRun): string[] {
   const failures: string[] = [];
   if (!run?.endedNormally) failures.push("The turn did not end normally");
   const calls = run?.calls ?? [];
-  const spawns = calls.filter((call) => call.name === "spawn_crewmate");
-  const steers = calls.filter((call) => call.name === "steer_crewmate");
-  if (calls.some((call) => ["settle_task", "interrupt_crewmate", "emit_card"].includes(call.name)))
+  const spawns = calls.filter((call) => call.name === "spawn_helper");
+  const steers = calls.filter((call) => call.name === "steer_helper");
+  if (calls.some((call) => ["settle_task", "interrupt_helper", "emit_card"].includes(call.name)))
     failures.push("Nothing here authorizes settling, interrupting or showing a card");
   if (test.lesson === "start") {
     const spawn = spawns[0];

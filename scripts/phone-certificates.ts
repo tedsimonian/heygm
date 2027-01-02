@@ -1,4 +1,4 @@
-/** INF-259: four-condition cleanup. The release entry point is list-only pending captain review. */
+/** Four-condition cleanup. The release entry point is list-only pending person review. */
 import { X509Certificate } from "node:crypto";
 import { appendFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -22,7 +22,7 @@ export async function certificateCleanup(options: {
   read: AppleRead;
   now?: number;
   // No production caller supplies this. Enabling it requires a reviewed code change
-  // after the captain reads the first real list, not a workflow input or variable.
+  // after the person reads the first real list, not a workflow input or variable.
   revoke?: (id: string) => Promise<void>;
 }): Promise<string[]> {
   const lines = [options.revoke ? "Certificate cleanup: revoke mode." : "Certificate cleanup: list-only; no certificates revoked."];

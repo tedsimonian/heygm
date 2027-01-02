@@ -79,10 +79,10 @@ export async function startCustomApiFixture(
       sendCustomStream(
         res,
         result
-          ? (responses ? customResponsesText : customChatText)("FIRSTMATE_CUSTOM_API_OK")
+          ? (responses ? customResponsesText : customChatText)("GM_CUSTOM_API_OK")
           : (responses ? customResponsesCall : customChatCall)(
-              "firstmate_echo",
-              '{"text":"FIRSTMATE_CUSTOM_API_OK"}',
+              "gm_echo",
+              '{"text":"GM_CUSTOM_API_OK"}',
             ),
       );
       return;

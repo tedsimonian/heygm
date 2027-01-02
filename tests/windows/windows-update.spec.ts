@@ -77,13 +77,13 @@ import {
 
 /**
  * HeyGM on Windows updates itself (docs/windows.md, "The update
- * check"; INF-4243's piece 7, as INF-5230's plan re-scoped it). windows.yml
+ * check"; an earlier task, as a plan re-scoped it). windows.yml
  * built two unsigned test versions of one channel from this commit, whose
  * release source is this machine's own feed, and installed the older one
  * the way a person's double-click does. The journey gives the PC Git for
  * Windows on the person's yes, so the window starts the command through
  * Task Scheduler as it does every day, signs in, changes a setting and
- * starts a task whose crewmate's turn is still running. On an alpha copy
+ * starts a task whose helper's turn is still running. On an alpha copy
  * the person chooses Stable in Settings -> General and back. Then the feed
  * offers the newer version three ways, each pressed on Settings -> General's
  * Version row: with a checksum the download does not match, which installs
@@ -116,7 +116,7 @@ const within = async (done: () => boolean) => {
   await expect.poll(done, { timeout: 60_000, intervals: [500] }).toBe(true);
 };
 
-/** The version the window's first mate says this copy is, with its update. */
+/** The version the window's GM says this copy is, with its update. */
 const updateStatus = (page: Page) => page.evaluate(() => window.heygm.update.status());
 
 test("HeyGM on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
@@ -180,7 +180,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
           timeout: 120_000,
         })
         .toBe(true);
-      // The first window ran its own first mate while it had no Git; the
+      // The first window ran its own GM while it had no Git; the
       // journey's window, opened next, starts the command beside itself.
       for (const { pid } of topAppProcesses()) {
         try {
@@ -260,7 +260,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       const was = await page.evaluate(() => window.heygm.settings.getNotifications());
       await page.evaluate((enabled) => window.heygm.settings.setNotifications(enabled), !was);
       notifications.before = !was;
-      // A task, asked of the first mate as a person asks.
+      // A task, asked of the GM as a person asks.
       const title = `${UPDATE_RESUME_MARKER} on ${channel}`;
       const input = promptInput(page);
       await input.click();
@@ -268,7 +268,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       await input.press("Enter");
       key = await taskKey(page, title);
       keep("task-before.txt", key);
-      // Its crewmate's model is still working: the stand-in holds the turn open.
+      // Its helper's model is still working: the stand-in holds the turn open.
       await expect.poll(() => provider?.heldRequests(), { timeout: 120_000 }).toBe(1);
     });
 
@@ -299,7 +299,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       await expect(row).toBeVisible();
       return row;
     };
-    /** The older copy goes on as it was: its window and its command, at the older version, with no installer kept and its crewmate's turn still running. */
+    /** The older copy goes on as it was: its window and its command, at the older version, with no installer kept and its helper's turn still running. */
     const olderGoesOn = async () => {
       const windowPid = launched?.process.pid ?? 0;
       expect(stillRunning([windowPid])).toEqual([windowPid]);
@@ -358,7 +358,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       }
     });
 
-    // INF-8407: a Windows copy installed from the early alpha downloads page
+    // A Windows copy installed from the early alpha downloads page
     // followed Alpha with no way to choose Stable. The alpha job takes that
     // path: the choice saves the channel with no version, which the update
     // below keeps. The stable job chooses nothing, so its update still proves
@@ -484,7 +484,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       const row = await versionRow();
       const windowPid = launched?.process.pid;
       await row.getByRole("button", { name: UPDATE_WORDS.retry, exact: true }).click();
-      // The command saves its crew's work and ends, the installer replaces
+      // The command saves its studio's work and ends, the installer replaces
       // the copy and opens the new window through the Start menu entry.
       // Every process of the hand-over seen while the copy is replaced, kept
       // whatever the wait answers: which ran, from which parent, and when it ended.
@@ -670,7 +670,7 @@ test("the Windows hand-over keeps a copy still saving, reopens a copy on its own
   const [entry] = removalEntries();
   if (!entry) throw new Error("no removal entry");
   const executable = join(dirname(uninstallerOf(entry)), "HeyGM.exe");
-  const root = scratchDir("inf-windows-hand-over-");
+  const root = scratchDir("gm-windows-hand-over-");
   const profile = join(root, "a person's other folder");
   const sibling = join(root, "a sibling folder");
   mkdirSync(profile, { recursive: true });

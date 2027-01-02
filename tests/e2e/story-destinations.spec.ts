@@ -31,14 +31,13 @@ import {
 import { cardScroller, riskRatings, shownCard, stageAtRest } from "./stack";
 
 /**
- * INF-1965: every destination's completion carries the saved story, radar and merge line.
+ * Every destination's completion carries the saved story, radar and merge line.
  * Each journey owns a disposable git project and host readings, then commissions a real
  * task through the app, publishes its story and merges only through the existing consent.
  * Hosted descriptions must read back the story; branches and local work must merge the
  * committed change without a fabricated request number. With autonomy on, the app merges
- * from the same merge card on its own (INF-2744); the card stays off the stack as the
- * story note until its merge has a result, then shows once with its story and merged line
- * (INF-2533).
+ * from the same merge card on its own; the card stays off the stack as the
+ * story note until its merge has a result, then shows once with its story and merged line.
  * The hermetic launcher and disposable GitHub/GitLab services are its only prerequisites;
  * no sign-in, account, keychain or resource is shared with another journey.
  */
@@ -134,9 +133,9 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
             (entry) => entry.title === DESTINATION_STORY_TITLE,
           )?.taskId;
         if (note) {
-          // INF-2744: the crewmate shows its merge card as any task does, and with
+          // The helper shows its merge card as any task does, and with
           // autonomy on the app merges from it on its own, with no click or typed
-          // request; the card waits off the stack as the story note until then (INF-2533).
+          // request; the card waits off the stack as the story note until then.
           await expect
             .poll(
               async () => {
@@ -171,9 +170,9 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           description = ((await response.json()) as { body: string }).body;
         }
         if (stub) expect(description).toContain(presentationMarkdownText(why));
-        // INF-7476: the description carries no hidden lines naming the app.
+        // The description carries no hidden lines naming the app.
         if (stub) expect(description).not.toContain("<!--");
-        // A saved merge card the captain has not clicked grants nothing: the remote main
+        // A saved merge card the person has not clicked grants nothing: the remote main
         // still has only the seed.
         if (!note) expect(git("-C", bare, "rev-parse", "main")).toBe(initial);
         if (!note) await showStoryTop();

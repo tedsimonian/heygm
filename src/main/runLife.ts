@@ -2,11 +2,6 @@ import { existsSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { join } from "node:path";
 import type { LocalDoorRun } from "@core/connection/localDoor";
-import { agentRunExit } from "@core/helper/background";
-import { forgetRunAgentFiles, restartOwnJob } from "@core/helper/runAgent";
-import { type RunPipes, watchRunForce } from "@core/helper/runForce";
-import { userUnitsDir } from "@core/helper/serviceLifecycle";
-import { watchRunStop } from "@core/helper/windowsTask";
 import { configureSettingsPath } from "@core/hostEnv";
 import { ownWindowsBirth } from "@core/placed/windowsProcesses";
 import { restClock } from "@core/restClock";
@@ -19,9 +14,14 @@ import {
 } from "@core/silence/serverSide";
 import { clearPrivateTemp, type DataFolderPrivacy } from "@core/storage/ownerOnly";
 import { computerTrustSettled } from "@core/trustedRoots";
+import { agentRunExit } from "@core/workMode/background";
+import { forgetRunAgentFiles, restartOwnJob } from "@core/workMode/runAgent";
+import { type RunPipes, watchRunForce } from "@core/workMode/runForce";
+import { userUnitsDir } from "@core/workMode/serviceLifecycle";
+import { watchRunStop } from "@core/workMode/windowsTask";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { app } from "electron";
 import { hostPlatform } from "../core/platform";
 import { readElectronKeychainStatus } from "./host/electronKeychain";
@@ -89,7 +89,7 @@ export type RunHold = {
   privacy: DataFolderPrivacy | null;
   /**
    * The stop and force stop a run reads once its folder and saved data are
-   * accepted, before its first mate finishes starting (`accepted`, in `startApp`).
+   * accepted, before its GM finishes starting (`accepted`, in `startApp`).
    */
   readers: (() => void)[];
 };
@@ -130,10 +130,10 @@ export class RunLife {
   }
 
   // The installed program was replaced, by its package or by this run's
-  // own updater: the run stops its crew as a quit does and ends with the
+  // own updater: the run stops its studio as a quit does and ends with the
   // code its starter starts the new version on.
-  // A run that ends to start its first mate again here ends the same
-  // way, with words of its own (docs/devices.md, "Moving the first mate").
+  // A run that ends to start its GM again here ends the same
+  // way, with words of its own (docs/devices.md, "Moving the GM").
   endToStartAgain(reason: "updated" | "restart"): void {
     if (this.endedUpdated) return;
     this.endedUpdated = true;
@@ -146,7 +146,7 @@ export class RunLife {
 
   readonly endUpdated = () => this.endToStartAgain("updated");
 
-  /** A run whose first mate moved away or was reset ends with 0, and nothing starts it again here. */
+  /** A run whose GM moved away or was reset ends with 0, and nothing starts it again here. */
   endForGood(line: string): void {
     this.resets.forgetRunEntries();
     process.stdout.write(`${line}\n`);
@@ -155,11 +155,11 @@ export class RunLife {
   }
 
   /**
-   * Ends a run on a folder that controls a first mate on another computer,
+   * Ends a run on a folder that controls a GM on another computer,
    * which has nothing to run here. One its own agent started would only end
    * this way at every start, and launchd and systemd start a run that failed
    * again ten seconds later, so it takes that agent's files away, as a run
-   * whose first mate moved does, and ends with 0, which nothing starts again.
+   * whose GM moved does, and ends with 0, which nothing starts again.
    * The files go by the agent's label, which names the one agent that started
    * it, whatever data folder that agent's run opens. One started by hand ends
    * with 1, saying why.
@@ -294,7 +294,7 @@ export class RunLife {
     });
     // Once ready, Electron puts its own handler for these signals in the system's place, which
     // quits as a quit does: a run on a Mac never heard its stop as a stop, and one asked while its
-    // first mate started ended as if it controlled another computer. Node asks the system for a
+    // GM started ended as if it controlled another computer. Node asks the system for a
     // signal again only when its first listener comes, so every listener (signal-exit's too) is
     // taken off and put back, in its order, after Electron's: the signal comes here again.
     void app.whenReady().then(() => {
@@ -326,7 +326,7 @@ export class RunLife {
       ),
     );
     // Restart it and Start it here end a run that does not answer by asking it to end itself, by
-    // its process and start, on a thread a stuck first mate does not hold up (`endRunByForce`).
+    // its process and start, on a thread a stuck GM does not hold up (`endRunByForce`).
     // Only a run this app's own agent started is ever asked so; one started by hand reads nothing,
     // and nor does a run on a folder it refuses, which ends in `startApp` with nothing started on it.
     let stopForceWatch = () => {};
@@ -382,17 +382,17 @@ export class RunLife {
   }
 
   /** Once its core started: Activity hears each wake and restart its guard made. */
-  guardTells(broadcastEvent: (event: FmEvent) => void): void {
+  guardTells(broadcastEvent: (event: GmEvent) => void): void {
     this.guard?.tells(({ outcome, silentMs }) => {
       broadcastEvent({ type: "server_silent", outcome, silentMs });
       return true;
     });
   }
 
-  /** Once its first mate started: follows its installed program and says it started. */
+  /** Once its GM started: follows its installed program and says it started. */
   started(isDev: boolean): void {
     // Both a run and the app a person updates are this one installed
-    // program: once it is replaced, the run stops its crew as a quit does
+    // program: once it is replaced, the run stops its studio as a quit does
     // and ends, so its starter starts the new version.
     followInstalledProgram({
       path:

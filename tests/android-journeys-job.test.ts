@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { jobStarts, loadYamlFile } from "./helpers/releaseWorkflows";
 
-// The ask (INF-13091): an Android journeys job that fails in setup ends quickly. In run 49179783676, job 6's second
+// The ask: an Android journeys job that fails in setup ends quickly. In run 49179783676, job 6's second
 // attempt failed setting Gradle up after three minutes, then sat in the step that keeps the journeys' reports, with no
 // report to keep, until GitHub ended the job 55 minutes after it started.
 
@@ -70,7 +70,7 @@ it("keeps a failed journey's reports, within five minutes", () => {
   expect(steps[reports]?.["timeout-minutes"]).toBeLessThanOrEqual(5);
 });
 
-// INF-16480's answer: a class runs on through an adb drop, and the drop's record is kept whether the job passed or not.
+// An answer: a class runs on through an adb drop, and the drop's record is kept whether the job passed or not.
 it("keeps the adb link records of a job that passed or failed, within five minutes, and none after a failed setup", () => {
   expect(linkRecords).toBeGreaterThan(emulator);
   expect(keeps(undefined, linkRecords)).toBe(true);

@@ -138,7 +138,7 @@ describe("Macs nearby", () => {
     const { macs, dnsSd } = nearby();
     expect(macs.ask(true)).toEqual({ state: "looking", user: "kun", macs: [] });
     const browse = dnsSd.browse();
-    // Each run ends by itself, so nothing listens long after Firstmate stopped.
+    // Each run ends by itself, so nothing listens long after GM stopped.
     expect(browse.args).toEqual(["-t", "75", "-B", "_ssh._tcp", "local."]);
     for (const line of BROWSED) browse.line(line);
     // Each Mac is asked its name once, however many interfaces announce it.
@@ -292,7 +292,7 @@ describe("Macs nearby", () => {
   });
 });
 
-// INF-10489's plan, part 1, as its review chose: a move's reach line says when macOS keeps this Mac off the local network.
+// A plan, part 1, as its review chose: a move's reach line says when macOS keeps this Mac off the local network.
 describe("whether macOS keeps this app off the local network", () => {
   it("reads macOS's refusal from a short browse, and stops it", async () => {
     const { run, runs } = standIn();

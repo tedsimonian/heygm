@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import { READY_OF_SOURCE, READY_SAMPLE_MS, READY_SAMPLER_SOURCE } from "./readyTime";
 
-// INF-17894: "Make each main-thread freeze record say how long that thread was
+// "Make each main-thread freeze record say how long that thread was
 // ready to run but not running", and "Where a system cannot give this number,
 // the record says so and never shows zero."
 

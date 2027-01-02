@@ -54,7 +54,7 @@ const KEYBOARD = [
   [0x95, 0x01, 0x75, 0x08, 0x81, 0x01],
   [0x95, 0x06, 0x75, 0x08, 0x15, 0x00, 0x25, 0x65, 0x19, 0x00, 0x29, 0x65, 0x81, 0x00, 0xc0],
 ].flat();
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 const KEYBOARD_NAME = "HeyGM test keyboard";
 const KEYBOARD_MS = 10_000;
 
@@ -89,7 +89,7 @@ function plugIn(phone: AndroidPhone) {
     child,
     there,
     key: async (key: PlaytestKey, down: boolean): Promise<void> => {
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       if (!(await there)) throw new CouldNotTell("This virtual phone takes no keys from a test.");
       if (down) held.add(key);
       else held.delete(key);
@@ -102,7 +102,7 @@ const quoted = (text: string): string => `'${text.replaceAll("'", "'\\''")}'`;
 
 /** `screencap`'s raw picture: width, height and format, on newer phones a color space, then the pixels. */
 export function screenPicture(raw: Buffer): Picture {
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   if (raw.length < 12) throw new CouldNotTell("The phone gave no picture.");
   const [width, height, format] = [0, 4, 8].map((at) => raw.readUInt32LE(at)) as [
     number,
@@ -112,7 +112,7 @@ export function screenPicture(raw: Buffer): Picture {
   const head = raw.length - width * height * 4;
   // 1 and 2 are the two ways to keep red, green, blue and one more byte.
   if ((format !== 1 && format !== 2) || (head !== 12 && head !== 16))
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     throw new CouldNotTell("The phone gave a picture this test cannot read.");
   const rgb = Buffer.allocUnsafe(width * height * 3);
   for (let from = head, to = 0; from < raw.length; from += 4) {
@@ -150,7 +150,7 @@ export function framesShown(latency: string): number[] {
 /** One line of the phone's log without its level and number, which would hide what the game said. */
 const logLine = (line: string): string => line.replace(/^[A-Z]\/(.*?)\s*\(\s*\d+\): /, "$1: ");
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 async function installed(phone: AndroidPhone, apk: string, game: string): Promise<string> {
   await phone.adb(["wait-for-device"], COMES_BACK_MS).catch(() => {});
   // The person may have an older copy with another signature, which Android would not replace.
@@ -160,7 +160,7 @@ async function installed(phone: AndroidPhone, apk: string, game: string): Promis
   } catch (error) {
     const said = `${(error as { stderr?: Buffer }).stderr ?? ""} ${(error as Error).message}`;
     const why = /INSTALL_\w+[^\n\r\]]*/.exec(said)?.[0] ?? said.trim().slice(0, 300);
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     throw new NotTested(`The virtual phone did not take the game: ${why}`);
   }
   const answer = await phone.shell(
@@ -169,18 +169,18 @@ async function installed(phone: AndroidPhone, apk: string, game: string): Promis
   );
   const screen = answer.split(/\r?\n/).at(-1)?.trim() ?? "";
   if (!screen.startsWith(`${game}/`))
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     throw new NotTested(`The APK holds no game named ${game} that can be opened.`);
   return screen;
 }
 
 /** Plays on a phone that is already open, and leaves it open. */
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 export async function playOnPhone(
   phone: AndroidPhone,
   { plan, gameDir, signal }: Parameters<StartGame>[0],
 ): Promise<RunningGame> {
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   if (!("apk" in plan.start)) throw new NotTested("The plan names no APK to install.");
   const { package: game } = plan.start;
   // Plugged in before the game opens, because a game may start again when a keyboard comes.
@@ -188,7 +188,7 @@ export async function playOnPhone(
   let screen: string;
   try {
     screen = await installed(phone, await gameFile(gameDir, plan.start.apk), game);
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (signal.aborted) throw new NotTested("The test was stopped before it began.");
   } catch (error) {
     keyboard.child.kill();
@@ -259,7 +259,7 @@ export async function playOnPhone(
   );
   watching.once("close", () => {
     if (end === null && !stopped)
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       lost =
         "The line to the virtual phone dropped, so nothing can be said of the game. Test again.";
   });
@@ -307,7 +307,7 @@ export async function playOnPhone(
       ]);
       covered = focus.includes(` ${game}/`)
         ? null
-        : // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        : // i18n-exempt: the report, served to the studio (docs/playtest.md)
           `Something else is in front of the game on the phone: ${/ (\S+)\}/.exec(focus)?.[1] ?? "nothing with a name"}.`;
       if (covered !== null) {
         // A game that crashed leaves the phone's home screen, and is heard of a moment later.
@@ -344,7 +344,7 @@ export async function playOnPhone(
       const said = await phone.shell("dumpsys SurfaceFlinger | grep GLES:");
       const by = said.replace(/^.*?GLES:\s*/s, "").split(/\r?\n/)[0] ?? "";
       return {
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         name: `a hidden Android emulator${by ? `: ${by}` : ""}`,
         graphicsCard: by === "" ? null : !/swiftshader|llvmpipe/i.test(by),
       };

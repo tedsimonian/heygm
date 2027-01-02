@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The approved Android plan's stylus part (INF-10381, part 8): a stylus touch anywhere moves the message box to the top
+ * The approved Android plan's stylus part: a stylus touch anywhere moves the message box to the top
  * of Home's column with the card under it, on a phone, an upright tablet and a tablet on its side, notes that the device
  * has seen a stylus, and a finger's focus on the box puts it back at the foot. The pictures go into
  * `build/outputs/roborazzi` as `stylus-<pose>.png`.
@@ -75,7 +75,7 @@ class PhoneStylusScreensTest(private val pose: Pose) : PhoneScreenFixture() {
     }
 
     /**
-     * INF-14290: at the top, Photos and Send stand beside the box's first line, so the hint's line, and a typed first line
+     * At the top, Photos and Send stand beside the box's first line, so the hint's line, and a typed first line
      * in its place, have their middle on the buttons' middle. The line's middle stood 5 dp above Photos' and 3 dp above
      * Send's.
      */

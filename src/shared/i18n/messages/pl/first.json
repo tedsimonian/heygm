@@ -1,12 +1,12 @@
 {
-  "firstCrewmateCards": "Gdy będzie mieć odpowiedź albo będzie potrzebować twojego wyboru, przyniosę to tutaj jako kartę taką jak ta. Karty to jedyna część, która wymaga ciebie.",
-  "firstCrewmateHandoff": "Twoja prośba trafiła ode mnie do pomocnika. Pracuje on w tle i może to chwilę potrwać.",
-  "firstCrewmateLater": "Później",
-  "firstCrewmateLaterCard": "Karta wraca tutaj",
-  "firstCrewmateLaterWhat": "Odpowiedź albo wybór",
-  "firstCrewmateNow": "Teraz",
-  "firstCrewmateNowWatch": "Nie trzeba tego pilnować",
-  "firstCrewmateNowWorks": "Pomocnik pracuje",
-  "firstCrewmatePutAway": "Możesz odłożyć tę kartę. Praca trwa dalej, a ty możesz w tym czasie poprosić mnie o coś innego.",
-  "firstCrewmateTitle": "Pomocnik już się tym zajmuje"
+  "firstHelperCards": "Gdy będzie mieć odpowiedź albo będzie potrzebować twojego wyboru, przyniosę to tutaj jako kartę taką jak ta. Karty to jedyna część, która wymaga ciebie.",
+  "firstHelperHandoff": "Twoja prośba trafiła ode mnie do pomocnika. Pracuje on w tle i może to chwilę potrwać.",
+  "firstHelperLater": "Później",
+  "firstHelperLaterCard": "Karta wraca tutaj",
+  "firstHelperLaterWhat": "Odpowiedź albo wybór",
+  "firstHelperNow": "Teraz",
+  "firstHelperNowWatch": "Nie trzeba tego pilnować",
+  "firstHelperNowWorks": "Pomocnik pracuje",
+  "firstHelperPutAway": "Możesz odłożyć tę kartę. Praca trwa dalej, a ty możesz w tym czasie poprosić mnie o coś innego.",
+  "firstHelperTitle": "Pomocnik już się tym zajmuje"
 }

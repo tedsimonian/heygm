@@ -16,15 +16,15 @@ import {
  * An app opened from the Dock or Finder inherits launchd's search path -
  * only the system folders - while the person's node, pnpm and gh live
  * where their shell's startup files say (nvm's, in .zshrc). Before the
- * host search path (src/core/hostEnv.ts) every crewmate shell and every
- * dependency install on such a launch failed to find them: nine crew
+ * host search path (src/core/hostEnv.ts) every helper shell and every
+ * dependency install on such a launch failed to find them: nine studio
  * reports of "no node, pnpm or gh" and 20 of 21 installs failing.
  *
  * This launches the app the way the Dock does - PATH pinned to the system
  * folders - with the person's login shell standing in as `$SHELL`, whose
  * interactive startup file puts an nvm-shaped node on the path, and asks
- * the Firstmate for work whose crewmate runs `node --version`. The answer
- * the captain reads in the feed is that node's.
+ * the GM for work whose helper runs `node --version`. The answer
+ * the person reads in the feed is that node's.
  */
 
 const SYSTEM_PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
@@ -51,7 +51,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("a crewmate's shell on a Dock-launched app finds the node the person's shell sets up", async () => {
+test("a helper's shell on a Dock-launched app finds the node the person's shell sets up", async () => {
   const { page } = launched;
   const input = promptInput(page);
   await input.click();

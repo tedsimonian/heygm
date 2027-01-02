@@ -102,7 +102,7 @@ export type FrameMountSpec = {
   }) => void;
   /** The selection a Copy and Annotate offer was shown for is gone. */
   onSelectionCleared?: () => void;
-  /** The captain pressed inside the frame's annotated document. */
+  /** The person pressed inside the frame's annotated document. */
   onPointerDown?: () => void;
   revision?: { offerId: string; starts: readonly number[] };
   /** Read-catalog names the plugin declared (its manifest's capabilities.reads). */
@@ -114,7 +114,7 @@ export type FrameMountSpec = {
   /**
    * The gesture, and where the frame was when it made it: only the host
    * knows the iframe's place in the window, so anything it must position
-   * against a frame's own contents (a panel's crew summary, which sits
+   * against a frame's own contents (a panel's studio summary, which sits
    * beside the one row it rests on) needs the rect here to turn frame
    * coordinates into window ones.
    *
@@ -143,16 +143,16 @@ export type FrameMountSpec = {
   onInteraction?: () => void;
   /**
    * A press began in the frame, by pointer or key, as its bridge says.
-   * The frame's own script could say it too: whether it was the captain's
+   * The frame's own script could say it too: whether it was the person's
    * is the caller's call (`whenFrameHeld`).
    */
   onPressed?: () => void;
   onLiveChange?: () => void;
   onLink?: (href: string) => void;
   /**
-   * A press on a `data-inf-draft` control in the frame's current document:
+   * A press on a `data-gm-draft` control in the frame's current document:
    * the words to start the message box with. Whether the press was the
-   * captain's own is the caller's call, as a link's is.
+   * person's own is the caller's call, as a link's is.
    */
   onDraft?: (text: string, starter?: import("@shared/welcome").WelcomeStarter) => void;
   /**
@@ -160,7 +160,7 @@ export type FrameMountSpec = {
    * pictures of its group as the frame saw them, and which one. The
    * envelope is checked here; which sources may be shown is the caller's
    * call (`viewablePictures`). `asked` says the body's own script asked
-   * for the drawing (`inf.picture`) rather than a press landing on it.
+   * for the drawing (`gm.picture`) rather than a press landing on it.
    */
   onImage?: (
     index: number,
@@ -190,18 +190,18 @@ export type FrameMountSpec = {
   onSound?: (sound: FrameSound) => void;
   /**
    * The task keys a card body or a task's record writes that name recorded
-   * tasks (FI3-594, FI3-1271): pushed to every document after its `ready`
+   * tasks: pushed to every document after its `ready`
    * and again on every change, so the bridge links each one. A mount
    * without them links nothing.
    */
   taskKeys?: readonly string[];
   /**
-   * A card body's mount: the bridge links the addresses its words write
-   * (INF-7045), where a panel's words stay as written.
+   * A card body's mount: the bridge links the addresses its words write,
+   * where a panel's words stay as written.
    */
   addresses?: true;
   /**
-   * The one of those keys a rest elsewhere in the window lights (INF-237),
+   * The one of those keys a rest elsewhere in the window lights,
    * or null: pushed with the keys and again to every new document.
    */
   litKey?: string | null;
@@ -236,8 +236,8 @@ export type FrameMountSpec = {
    */
   onQuestioned?: (where: FrameQuestioned) => void;
   /**
-   * A part of the body asked to open full screen (`inf.expand`), or, in the
-   * full-screen copy, said where it stands: which `[data-inf-expand]` part,
+   * A part of the body asked to open full screen (`gm.expand`), or, in the
+   * full-screen copy, said where it stands: which `[data-gm-expand]` part,
    * and its state as JSON. Only a mount that offers it tells the frame so.
    */
   onExpand?: (index: number, state: string) => void;
@@ -269,7 +269,7 @@ export type FrameMountSpec = {
   onWord?: (word: FrameWord) => void;
   /**
    * View state pushed down to the frame, re-pushed on every document birth
-   * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
+   * (`gm.state` / `gm.onState`). Host-owned and not app data: the now
    * panel's selected row is the shell's, because the shell owns the pane
    * docked beside it.
    */
@@ -282,7 +282,7 @@ export type FrameMountSpec = {
   width?: CardWidth;
   /**
    * The card is maximized, its body read as prose or as a preview: pushed
-   * with the width as the document's `data-inf-maximized`.
+   * with the width as the document's `data-gm-maximized`.
    */
   maximized?: Maximized;
   /** How tall a picture may stand in a card on the stage, pushed with the width. */
@@ -291,13 +291,13 @@ export type FrameMountSpec = {
    * The box the card's chrome holds over the top right of the document, in
    * CSS pixels from its top and right edges (a merge card's risk chart,
    * docs/card-authoring.md "The risk chart"): the bridge sets it as
-   * `--inf-inset-width` and `--inf-inset-height`, which the frame stylesheet's
-   * `[data-inf-inset]` spacer keeps clear. Pushed after every `ready` and on
+   * `--gm-inset-width` and `--gm-inset-height`, which the frame stylesheet's
+   * `[data-gm-inset]` spacer keeps clear. Pushed after every `ready` and on
    * every change, the way the width is.
    */
   inset?: FrameInset;
   /**
-   * The document's markup, refreshed in place (FI3-1093): pushed after every
+   * The document's markup, refreshed in place: pushed after every
    * `ready` and on every change, and the bridge rewrites only what differs,
    * so a node the refresh leaves alone - the link under a press - stays. Only
    * a card's fact strip carries it; its document is never rebuilt for it.
@@ -306,7 +306,7 @@ export type FrameMountSpec = {
   /**
    * The store slice this mount may reach (one plugin vehicle, Phase A item
    * 4): the extension id the HOST bound, never one the frame names, and for
-   * a page drawn for a crewmate's build its draft's own slice (`draft`).
+   * a page drawn for a helper's build its draft's own slice (`draft`).
    * Absent, the `store` verb is refused.
    */
   store?: { extensionId: string; draft?: true };
@@ -344,7 +344,7 @@ export type FrameMountSpec = {
    * answered FRAME_WATCHDOG_MISSES of the watchdog's pings in a row: as
    * long a run of answers as the run of misses that stops a page. A mount
    * that reloads a stopped page on its own takes it as that reload having
-   * worked (INF-3798).
+   * worked.
    */
   onSteady?: () => void;
   /**
@@ -358,7 +358,7 @@ export type FrameMountSpec = {
     onAnswers: (answers: FrameAnswers) => void;
     onDocumentChange?: () => void;
     /**
-     * A past card's body (FI3-579): the document fills the draft, then
+     * A past card's body: the document fills the draft, then
      * disables every control it holds and any that arrive later, except a
      * demo's Play button, which only opens the viewer.
      */
@@ -396,7 +396,7 @@ const browserTimers: WatchdogTimers = {
   clearInterval: (handle) => globalThis.clearInterval(handle as ReturnType<typeof setInterval>),
 };
 
-/** The extension store's two ends, as the app's IPC serves them (`inf:plugins:db`). */
+/** The extension store's two ends, as the app's IPC serves them (`gm:plugins:db`). */
 export type FrameStoreDeps = {
   request: (request: PersonalStoreRequest) => Promise<PersonalStoreResponse>;
   onChange: (listener: (change: PersonalStoreChange) => void) => () => void;
@@ -437,8 +437,8 @@ export type FrameControllerDeps = {
    * Asks the main process for an answer that changes nothing. Every message
    * between the window and a frame passes through the main process, so a
    * second in which it has not answered says nothing about the frame: that
-   * tick counts no miss (INF-935), and a ping is judged only by the answer
-   * to a question asked after the main process passed it on (INF-3798).
+   * tick counts no miss, and a ping is judged only by the answer
+   * to a question asked after the main process passed it on.
    * Absent, the main process is taken to answer each question by the next
    * tick.
    */
@@ -606,9 +606,9 @@ export class FrameController {
     if (this.ready) this.port.post(lookMessage(this.look));
   }
 
-  /** Hands a part back its state from the full-screen copy (`inf-expanded`). */
+  /** Hands a part back its state from the full-screen copy (`gm-expanded`). */
   expanded(index: number, state: string): void {
-    if (this.ready) this.port.post({ fm: V, type: "expanded", index, state });
+    if (this.ready) this.port.post({ gm: V, type: "expanded", index, state });
   }
 
   /**
@@ -619,7 +619,7 @@ export class FrameController {
   setState(state: unknown): void {
     this.spec = { ...this.spec, state };
     if (this.ready) {
-      this.port.post({ fm: V, type: "state", state });
+      this.port.post({ gm: V, type: "state", state });
       this.hostUpdated();
     }
   }
@@ -639,7 +639,7 @@ export class FrameController {
     const before = this.spec.inset;
     if (before?.width === inset?.width && before?.height === inset?.height) return;
     this.spec = { ...this.spec, inset };
-    if (this.ready && inset) this.port.post({ fm: V, type: "inset", ...inset });
+    if (this.ready && inset) this.port.post({ gm: V, type: "inset", ...inset });
   }
 
   /** Pushes the document's markup; a document not yet born gets it on its `ready`. */
@@ -647,7 +647,7 @@ export class FrameController {
     if (markup === this.spec.markup) return;
     this.spec = { ...this.spec, markup };
     if (this.ready && markup !== undefined) {
-      this.port.post({ fm: V, type: "markup", html: markup });
+      this.port.post({ gm: V, type: "markup", html: markup });
       this.hostUpdated();
     }
   }
@@ -655,24 +655,24 @@ export class FrameController {
   /** Pushes the keys a card body links; a document not yet born gets them on its `ready`. */
   setTaskKeys(keys: readonly string[] | undefined): void {
     this.spec = { ...this.spec, taskKeys: keys };
-    if (this.ready && keys) this.port.post({ fm: V, type: "tasks", keys: [...keys] });
+    if (this.ready && keys) this.port.post({ gm: V, type: "tasks", keys: [...keys] });
   }
 
   /** Pushes the key a rest elsewhere lights; a document not yet born gets it on its `ready`. */
   setLitKey(key: string | null): void {
     if ((this.spec.litKey ?? null) === key) return;
     this.spec = { ...this.spec, litKey: key };
-    if (this.ready) this.port.post({ fm: V, type: "lit", key });
+    if (this.ready) this.port.post({ gm: V, type: "lit", key });
   }
 
   /** Pushes the knowledge references a card body links; a document not yet born gets them on its `ready`. */
   setEntryRefs(refs: readonly FrameEntryRef[] | undefined): void {
     this.spec = { ...this.spec, entryRefs: refs };
-    if (this.ready && refs) this.port.post({ fm: V, type: "entries", entries: [...refs] });
+    if (this.ready && refs) this.port.post({ gm: V, type: "entries", entries: [...refs] });
   }
 
   /**
-   * The card is shown (FI3-871): its page, and every later document of the
+   * The card is shown: its page, and every later document of the
    * mount, releases its held scripts and animations. A document not yet
    * born gets it on its `ready`, after the rest of what it was born into.
    * Once shown, a mount stays shown.
@@ -680,7 +680,7 @@ export class FrameController {
   activate(): void {
     if (this.disposed || this.activated) return;
     this.activated = true;
-    if (this.ready) this.port.post({ fm: V, type: "activate" });
+    if (this.ready) this.port.post({ gm: V, type: "activate" });
   }
 
   /**
@@ -736,11 +736,11 @@ export class FrameController {
         this.documentId = message.document;
         this.port.post(lookMessage(this.look));
         if (this.spec.state !== undefined) {
-          this.port.post({ fm: V, type: "state", state: this.spec.state });
+          this.port.post({ gm: V, type: "state", state: this.spec.state });
         }
         if (this.spec.form) {
           this.port.post({
-            fm: V,
+            gm: V,
             type: "form",
             fill: this.spec.form.fill() ?? null,
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
@@ -749,9 +749,9 @@ export class FrameController {
         }
         if (this.spec.width)
           this.port.post(widthMessage(this.spec.width, this.spec.maximized, this.spec.picture));
-        if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
+        if (this.spec.inset) this.port.post({ gm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
-          this.port.post({ fm: V, type: "markup", html: this.spec.markup });
+          this.port.post({ gm: V, type: "markup", html: this.spec.markup });
         // The keys the host hears from this document: a picture's, for a
         // mount that opens pictures, and an Escape that leaves it. Before the
         // task keys and references: a card's addresses link first, so a key
@@ -764,7 +764,7 @@ export class FrameController {
           this.spec.addresses
         ) {
           this.port.post({
-            fm: V,
+            gm: V,
             type: "keys",
             pictures: this.spec.onImage !== undefined,
             escape: this.spec.onEscape !== undefined,
@@ -774,20 +774,20 @@ export class FrameController {
           });
         }
         if (this.spec.taskKeys) {
-          this.port.post({ fm: V, type: "tasks", keys: [...this.spec.taskKeys] });
+          this.port.post({ gm: V, type: "tasks", keys: [...this.spec.taskKeys] });
         }
-        if (this.spec.litKey) this.port.post({ fm: V, type: "lit", key: this.spec.litKey });
+        if (this.spec.litKey) this.port.post({ gm: V, type: "lit", key: this.spec.litKey });
         if (this.spec.entryRefs) {
-          this.port.post({ fm: V, type: "entries", entries: [...this.spec.entryRefs] });
+          this.port.post({ gm: V, type: "entries", entries: [...this.spec.entryRefs] });
         }
         if (message.document)
           this.port.post({
-            fm: V,
+            gm: V,
             type: "initialize",
             document: message.document,
             ...(this.spec.rebuildsAccessibility ? { rebuildAccessibility: true as const } : {}),
           });
-        if (this.activated) this.port.post({ fm: V, type: "activate" });
+        if (this.activated) this.port.post({ gm: V, type: "activate" });
         this.armWatchdog();
         this.listenToStore();
         this.spec.onBorn?.();
@@ -881,7 +881,7 @@ export class FrameController {
         // width reaches it, every word on a line of its own, as a card's
         // fact strip does on Linux. That is no height the frame will have,
         // and taking it flashes a scrollbar that narrows the card and moves
-        // every frame's width under its drawing (INF-4619). The page
+        // every frame's width under its drawing. The page
         // reports again once it has its width.
         if (message.width !== 0) {
           this.spec.onResize?.(message.height);
@@ -992,7 +992,7 @@ export class FrameController {
         if (!this.spec.form) return;
         // `questions` is what a footer click collects: a plain reading carries none.
         const {
-          fm: _fm,
+          gm: _gm,
           type: _type,
           seq,
           questions: _q,
@@ -1010,7 +1010,7 @@ export class FrameController {
         return;
       }
       case "request": {
-        const { id, fm: _fm, type: _type, ...rest } = message;
+        const { id, gm: _gm, type: _type, ...rest } = message;
         const asker: Asker = { id, document: this.documentId, birth: this.births };
         const request = frameRequestSchema.safeParse(rest);
         if (!request.success) {
@@ -1033,7 +1033,7 @@ export class FrameController {
   ): void {
     if (!this.ready || !this.documentId || !this.spec.onAnnotation) return;
     this.port.post({
-      fm: V,
+      gm: V,
       type: "annotation",
       document: this.documentId,
       mode,
@@ -1085,7 +1085,7 @@ export class FrameController {
       const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
       this.revealing = { seq, offerId, resolve: finish };
       this.port.post({
-        fm: V,
+        gm: V,
         type: "reveal",
         document: this.documentId!,
         seq,
@@ -1117,7 +1117,7 @@ export class FrameController {
         resolve(text === undefined ? undefined : { seq, text });
       };
       this.finding = { seq, read: finish };
-      this.port.post({ fm: V, type: "find-read", document: this.documentId!, seq });
+      this.port.post({ gm: V, type: "find-read", document: this.documentId!, seq });
     });
   }
 
@@ -1146,7 +1146,7 @@ export class FrameController {
       const markId = ++this.findMarks;
       this.finding = { seq: mark, mark: finish, markId };
       this.port.post({
-        fm: V,
+        gm: V,
         type: "find-mark",
         document: this.documentId!,
         seq: mark,
@@ -1164,7 +1164,7 @@ export class FrameController {
    * undefined when the document is not born or does not answer.
    */
   question(
-    ask: Omit<Extract<HostMessage, { type: "question" }>, "fm" | "type" | "seq">,
+    ask: Omit<Extract<HostMessage, { type: "question" }>, "gm" | "type" | "seq">,
   ): Promise<FrameQuestioned | undefined> {
     if (this.disposed || !this.ready || !this.spec.form) return Promise.resolve(undefined);
     this.questioning?.resolve(undefined);
@@ -1177,7 +1177,7 @@ export class FrameController {
       };
       const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
       this.questioning = { seq, resolve: finish };
-      this.port.post({ fm: V, type: "question", seq, ...ask });
+      this.port.post({ gm: V, type: "question", seq, ...ask });
     });
   }
 
@@ -1200,7 +1200,7 @@ export class FrameController {
         globalThis.clearTimeout(timer);
         resolve(answers);
       });
-      this.port.post({ fm: V, type: "collect", seq, focusUnpicked });
+      this.port.post({ gm: V, type: "collect", seq, focusUnpicked });
     });
   }
 
@@ -1212,16 +1212,16 @@ export class FrameController {
    */
   fill(answers: CardAnswer[]): boolean {
     if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
-    this.port.post({ fm: V, type: "fill", answers });
+    this.port.post({ gm: V, type: "fill", answers });
     return true;
   }
 
   page(page: number | "all", focus: boolean): void {
-    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "page", page, focus });
+    if (!this.disposed && this.ready) this.port.post({ gm: V, type: "page", page, focus });
   }
 
   part(part: FramePart): void {
-    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "part", part });
+    if (!this.disposed && this.ready) this.port.post({ gm: V, type: "part", part });
   }
 
   /**
@@ -1231,7 +1231,7 @@ export class FrameController {
    */
   returnFocus(): void {
     if (this.disposed || !this.ready) return;
-    this.port.post({ fm: V, type: "focus" });
+    this.port.post({ gm: V, type: "focus" });
   }
 
   /**
@@ -1255,7 +1255,7 @@ export class FrameController {
     if (this.disposed || !this.ready || !this.documentId) return;
     if (start && "leaveToCursor" in start) {
       this.port.post({
-        fm: V,
+        gm: V,
         type: "visual",
         document: this.documentId,
         on: false,
@@ -1264,7 +1264,7 @@ export class FrameController {
       return;
     }
     this.port.post({
-      fm: V,
+      gm: V,
       type: "visual",
       document: this.documentId,
       on: start !== null,
@@ -1281,29 +1281,29 @@ export class FrameController {
     page: number;
   }): void {
     if (this.disposed || !this.ready || !this.documentId) return;
-    this.port.post({ fm: V, type: "cursor-key", document: this.documentId, ...input });
+    this.port.post({ gm: V, type: "cursor-key", document: this.documentId, ...input });
   }
 
   /** Carries the visible cursor into view after the card body scrolled. */
   cursorScroll(view: { top: number; page: number }): void {
     if (this.disposed || !this.ready || !this.documentId) return;
-    this.port.post({ fm: V, type: "cursor-scroll", document: this.documentId, ...view });
+    this.port.post({ gm: V, type: "cursor-scroll", document: this.documentId, ...view });
   }
 
   /** Steps between questions in cursor mode, or returns to the last/first question from buttons. */
   cursorQuestion(ask: { step: 1 | -1; fromButtons?: boolean; top: number; page: number }): void {
     if (this.disposed || !this.ready || !this.documentId) return;
-    this.port.post({ fm: V, type: "cursor-question", document: this.documentId, ...ask });
+    this.port.post({ gm: V, type: "cursor-question", document: this.documentId, ...ask });
   }
 
   /** A movement command's key: the bridge presses it on the element focused inside. */
   move(key: MoveKey): void {
     if (this.disposed || !this.ready) return;
-    this.port.post({ fm: V, type: "move", key });
+    this.port.post({ gm: V, type: "move", key });
   }
 
   /**
-   * Resolves once the frame has answered a ping sent now (INF-1146). The
+   * Resolves once the frame has answered a ping sent now. The
    * frame's messages reach the window in the order it sent them, however
    * late its process sends them, so by then the window has heard every
    * press that began in the frame before the ping reached it (`pressed`,
@@ -1323,7 +1323,7 @@ export class FrameController {
         resolve();
       };
       this.hearing.set(seq, answered);
-      this.port.post({ fm: V, type: "ping", seq });
+      this.port.post({ gm: V, type: "ping", seq });
     });
   }
 
@@ -1363,7 +1363,7 @@ export class FrameController {
       if (change.extensionId !== this.spec.store?.extensionId) return;
       if ((change.draft === true) !== (this.spec.store.draft === true)) return;
       this.storeSeen.told(change.key);
-      this.port.post({ fm: V, type: "store", key: change.key });
+      this.port.post({ gm: V, type: "store", key: change.key });
     });
     const stopResyncs = this.deps.store.onResync?.(() => void this.resyncStore());
     this.stopStoreNotices = () => {
@@ -1402,7 +1402,7 @@ export class FrameController {
         // A new document reads its slice fresh when it is born.
         if (!answer || this.disposed || !this.ready || birth !== this.births) return;
         for (const key of this.storeSeen.toTell(answer.entries ?? [])) {
-          this.port.post({ fm: V, type: "store", key });
+          this.port.post({ gm: V, type: "store", key });
         }
       } while (this.storeResyncAsks !== asked);
     } finally {
@@ -1448,7 +1448,7 @@ export class FrameController {
    *
    * Every message between the window and a frame waits in the main process,
    * so the watchdog judges a frame only against the main process's own
-   * answers (INF-935): a tick while the main process has not answered the
+   * answers: a tick while the main process has not answered the
    * question the last tick asked judges nothing and sends nothing. A ping
    * goes out before its tick's question, so that question's answer says the
    * main process passed the ping on. A healthy frame answers at once, so its
@@ -1457,7 +1457,7 @@ export class FrameController {
    * it is still unanswered then. Judged by the first answer alone, a main
    * process that stalls again a few milliseconds after each answer let the
    * question's answer through and held the frame's, so a healthy frame
-   * missed once per stall (INF-3798). A throttled host clock only pings
+   * missed once per stall. A throttled host clock only pings
    * less often - it never counts a miss the frame did not make.
    *
    * Before `ready` a tick counts the document as not yet born, once the
@@ -1526,7 +1526,7 @@ export class FrameController {
     }
     this.watched = this.watched.filter((ping) => ping.judgedBy > this.mainAnswered);
     this.pingSeq += 1;
-    this.port.post({ fm: V, type: "ping", seq: this.pingSeq });
+    this.port.post({ gm: V, type: "ping", seq: this.pingSeq });
     this.askMain();
     // Its tick's question says the main process passed it on; the next one,
     // asked once that answer is in, judges it.
@@ -1756,15 +1756,15 @@ export class FrameController {
     if (!to) return;
     this.port.post(
       result === undefined
-        ? { fm: V, type: "response", ...to, ok: true }
-        : { fm: V, type: "response", ...to, ok: true, result },
+        ? { gm: V, type: "response", ...to, ok: true }
+        : { gm: V, type: "response", ...to, ok: true, result },
     );
   }
 
   private refuse(asker: Asker, code: FrameError["code"], message: string): void {
     const to = this.addressed(asker);
     if (!to) return;
-    this.port.post({ fm: V, type: "response", ...to, ok: false, error: { code, message } });
+    this.port.post({ gm: V, type: "response", ...to, ok: false, error: { code, message } });
   }
 
   private dropSubscriptions(): void {

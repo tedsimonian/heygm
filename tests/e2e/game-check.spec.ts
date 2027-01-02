@@ -34,7 +34,7 @@ const PATH = { "game/vision.md": "The lamp is the only light.\n" };
 
 /**
  * A person asks for one small change to a game with a map. HeyGM plays the
- * version itself, sends a failed one back to the crewmate and shows the card
+ * version itself, sends a failed one back to the helper and shows the card
  * only for the version that passed (docs/game-map.md). Its data is a
  * disposable local project; it shares no sign-in or folder with another journey.
  */

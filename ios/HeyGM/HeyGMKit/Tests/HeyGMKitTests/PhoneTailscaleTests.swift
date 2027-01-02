@@ -7,7 +7,7 @@ import XCTest
 @testable import HeyGMKit
 @testable import PhoneTestIdentity
 
-/// INF-9620 part 2: unit tests and bounded formal verification checks for embedded Tailscale routing, store,
+/// Unit tests and bounded formal verification checks for embedded Tailscale routing, store,
 /// lifecycle serialization, one-POST join fallback, and PinnedTransport over a SOCKS5 loopback proxy.
 final class PhoneTailscaleTests: XCTestCase {
     private func makeDefaults() -> UserDefaults {
@@ -37,7 +37,7 @@ final class PhoneTailscaleTests: XCTestCase {
     }
 
     func testStateDirIsExcludedFromBackups() throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("inf-ts-state-\(UUID().uuidString)", isDirectory: true)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("gm-ts-state-\(UUID().uuidString)", isDirectory: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
         let dir = try PhoneTailscaleStore.stateDirURL(base: root)
         XCTAssertEqual(dir.lastPathComponent, "HeyGMTailscale")
@@ -106,7 +106,7 @@ final class PhoneTailscaleTests: XCTestCase {
     /// becomes stopped mid-session, and restarting on sign-in-again.
     @MainActor func testControllerLifecycleStopStartSerializationAndSignInAgain() async throws {
         let defaults = makeDefaults()
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("inf-ts-ctrl-\(UUID().uuidString)", isDirectory: true)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("gm-ts-ctrl-\(UUID().uuidString)", isDirectory: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
         let proxy = PhoneTailscaleProxy(host: "127.0.0.1", port: 51234, password: "pw")
         let standIn = PhoneTailscaleStandIn(
@@ -308,7 +308,7 @@ final class PhoneTailscaleTests: XCTestCase {
     /// within the wait limit.
     @MainActor func testActiveProxyWaitsWhileStartingAndReturnsNilWithoutWait() async throws {
         let defaults = makeDefaults()
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("inf-ts-wait-\(UUID().uuidString)", isDirectory: true)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("gm-ts-wait-\(UUID().uuidString)", isDirectory: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
         let proxy = PhoneTailscaleProxy(host: "127.0.0.1", port: 52345, password: "wait-pw")
         let standIn = PhoneTailscaleStandIn(state: .starting, proxy: proxy)

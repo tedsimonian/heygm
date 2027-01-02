@@ -5,7 +5,7 @@ import type { TaskView } from "@shared/tasks";
 // scene's fixture to say where each part belongs (./phoneScene.ts).
 
 /**
- * The captain's staged settings (INF-5365, `program_look.moons`): a ring of
+ * The person's staged settings (`program_look.moons`): a ring of
  * 40 px tilted 40 degrees, turning 26 degrees a second, a second ring past
  * ten parts, and a faint ring line. The rest are the preview's own numbers.
  */
@@ -34,12 +34,12 @@ export const CONSTELLATION = {
   /** The program's mark, a hollow ring, px. */
   rootMarkPx: 5,
   /**
-   * A glyph's width on screen, px: running crewmates keep their full size,
+   * A glyph's width on screen, px: running helpers keep their full size,
    * and a remote computer's group asks for the same room on screen.
    */
-  crewGapPx: 25,
+  studioGapPx: 25,
   /**
-   * The gem round the mark (the captain's INF-5365 answer, "Build a gem
+   * The gem round the mark (the person's an earlier task answer, "Build a gem
    * round it"): an icosahedron of this radius, px, that gains a wire as each
    * part finishes and is whole when the program is done.
    */
@@ -73,8 +73,8 @@ function partState(task: TaskView): PartState | null {
 }
 
 /**
- * The parts the stage draws (INF-1037): only the running ones, each a
- * crewmate. A finished or unstarted part draws nothing.
+ * The parts the stage draws: only the running ones, each a
+ * helper. A finished or unstarted part draws nothing.
  */
 export function runningParts(parts: readonly ProgramPart[]): ProgramPart[] {
   return parts.filter((part) => part.state === "live");
@@ -98,7 +98,7 @@ export function programsOf(tasks: readonly TaskView[]): Program[] {
   for (const [parentId, kids] of children) {
     const parent = byId.get(parentId);
     // Only a program the host runs draws its parts round its ring; any other
-    // parent's children orbit as they always have (INF-999).
+    // parent's children orbit as they always have.
     if (!parent?.program) continue;
     const ordered = [...kids].sort(
       (a, b) => a.createdAt - b.createdAt || a.key.localeCompare(b.key),
@@ -138,9 +138,9 @@ const DEG = Math.PI / 180;
  * width in scene px (larger in a remote computer's smaller group), so the
  * room is kept on screen.
  */
-export function moonRings(count: number, gap: number = CONSTELLATION.crewGapPx): MoonRing[] {
+export function moonRings(count: number, gap: number = CONSTELLATION.studioGapPx): MoonRing[] {
   if (count <= 0) return [];
-  const scale = gap / CONSTELLATION.crewGapPx;
+  const scale = gap / CONSTELLATION.studioGapPx;
   const counts =
     count > CONSTELLATION.secondRingPastParts
       ? [Math.ceil(count / 2), Math.floor(count / 2)]
@@ -183,12 +183,12 @@ export type ProgramPlaces = { places: Map<string, NodePlace>; rings: MoonRing[] 
  * Where each running part circles at `seconds` (scene px, y down): in the
  * order filed, evenly round its ring, the first ring turning one way and the
  * second the other. The rings keep their full size wherever the mark sits:
- * a part may pass beyond the stage's edge or over another computer's crew.
+ * a part may pass beyond the stage's edge or over another computer's studio.
  */
 export function layoutProgram(
   parts: readonly ProgramPart[],
   root: { x: number; y: number },
-  gap: number = CONSTELLATION.crewGapPx,
+  gap: number = CONSTELLATION.studioGapPx,
   seconds = 0,
 ): ProgramPlaces {
   const rings = moonRings(parts.length, gap);

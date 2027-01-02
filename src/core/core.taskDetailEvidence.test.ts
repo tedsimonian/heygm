@@ -22,7 +22,7 @@ import { TaskService } from "./tasks/taskService";
 type Story = { title: string; why: string[]; whatChanged: string[]; after: string[] };
 // Real story words from a merge card's saved revisions.
 const stories = (
-  JSON.parse(readFileSync("tests/fixtures/card-revisions/inf-1595-story.json", "utf8")) as {
+  JSON.parse(readFileSync("tests/fixtures/card-revisions/hgm-1595-story.json", "utf8")) as {
     revisions: Story[];
   }
 ).revisions;
@@ -30,7 +30,7 @@ const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`)
 
 /**
  * A task's cards written through the app's own writers before the core
- * boots: each revised in answer to the captain's line under it, closed out,
+ * boots: each revised in answer to the person's line under it, closed out,
  * seen, and all but the last chosen on.
  */
 function seedCards(userDataDir: string, taskId: string): void {
@@ -42,11 +42,11 @@ function seedCards(userDataDir: string, taskId: string): void {
     now,
     tasks,
     cardStore: new CardStore(db),
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -57,7 +57,7 @@ function seedCards(userDataDir: string, taskId: string): void {
     let asked: number | undefined;
     for (let r = 0; r < 3; r++) {
       const story = stories[(c + r) % stories.length] as Story;
-      cardId = cards.emitCrewmateCard(
+      cardId = cards.emitHelperCard(
         taskId,
         {
           id: `merge-${c}`,
@@ -73,10 +73,10 @@ function seedCards(userDataDir: string, taskId: string): void {
         } as never,
         "Reproduce",
       );
-      cards.closeOut({ kind: "crewmate", taskId }, "turn-end");
+      cards.closeOut({ kind: "helper", taskId }, "turn-end");
       const shown = cards.get(cardId);
       if (shown?.offerId) cards.seen(cardId, shown.offerId);
-      if (r < 2) asked = cards.addMessage(cardId, "captain", `Check revision ${r}.`).id;
+      if (r < 2) asked = cards.addMessage(cardId, "person", `Check revision ${r}.`).id;
     }
     if (c < 3) cards.resolve(cards.get(cardId) as Card, "approve", "approve");
   }
@@ -117,7 +117,7 @@ describe("a task's record and its card evidence (#2092)", () => {
     const checks = () => spies.reduce((sum, spy) => sum + spy.mock.calls.length, 0);
     const read = async () => {
       const before = checks();
-      const detail = (await booted.dispatch("inf:tasks:detail", ["t1"])) as TaskDetail;
+      const detail = (await booted.dispatch("gm:tasks:detail", ["t1"])) as TaskDetail;
       return { detail, checked: checks() - before };
     };
 
@@ -134,7 +134,7 @@ describe("a task's record and its card evidence (#2092)", () => {
     // A new line under the open card adds observations; only those are checked.
     const before = observationsOf(db, "t1");
     const open = first.detail.cards[0]?.id as string;
-    booted.services.supervisor.cards.addMessage(open, "captain", "One more question.");
+    booted.services.supervisor.cards.addMessage(open, "person", "One more question.");
     const added = observationsOf(db, "t1") - before;
     expect(added).toBeGreaterThan(0);
     expect((await read()).checked).toBe(added);

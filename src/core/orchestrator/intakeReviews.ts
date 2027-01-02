@@ -9,15 +9,13 @@ import {
 } from "@shared/planCritique";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { keepAppToolMentions, renderKeptAppToolMentions } from "../axi/appToolWords";
-import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
+import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/studioTools";
 import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
 import { expectTaskProject, forgetTaskProject } from "../routing/taskProjects";
 import type { TaskRecord } from "../storage/taskRecords";
 import { effectsAwaitingClearance } from "../tasks/liveValidation";
 import { TaskService } from "../tasks/taskService";
-import { briefCarriesPictures } from "./crewBrief";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import type { TaskIntakeHost } from "./intake";
 import { renderReviewBrief, type SpawnConstraint, type SpawnIntent } from "./intentBrief";
 import { critiqueFacts } from "./planCritiqueFacts";
@@ -36,6 +34,8 @@ import {
 } from "./reviewCarry";
 import { reviewPick, reviewPickSaid } from "./reviewPick";
 import { describeStatus } from "./settleService";
+import { briefCarriesPictures } from "./studioBrief";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { switchedShape } from "./switchLines";
 import { workspaceOf } from "./taskClose";
 import { limitWaitFor } from "./useOnHold";
@@ -43,25 +43,25 @@ import { withBasisVerdict } from "./workShape";
 
 /**
  * The independent reviews and plan critiques a task's change is read by:
- * the commission of each reviewer crewmate. `TaskIntake` builds it and
+ * the commission of each reviewer helper. `TaskIntake` builds it and
  * delegates its two public asks here.
  */
 export class IntakeReviews {
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: TaskIntakeHost,
     private readonly resolveTaskRef: (ref: string, param: string) => TaskRecord,
   ) {}
 
   /**
-   * The answer to a review ask on a version a passed review already covers
-   * (INF-8988): the same version, the same files, or the same change reading
+   * The answer to a review ask on a version a passed review already covers:
+   * the same version, the same files, or the same change reading
    * measured from its own base (`carryPassedReview`), which is recorded.
    * Undefined when no pass covers it, or when a live proof run is recorded
    * and not accepted at this version: only a review at this version can
    * judge that the earlier run still reaches it. Undefined too while an
-   * exact effect asked at this version waits for its clearance
-   * (INF-15068): only a review at this version clears it, so the carried
+   * exact effect asked at this version waits for its clearance:
+   * only a review at this version clears it, so the carried
    * pass would leave the effect with no review to clear it.
    */
   private async passCovering(
@@ -94,8 +94,8 @@ export class IntakeReviews {
 
   /**
    * Commission the independent reviewer of a task's change (delivery rigor
-   * phase 2; a review at any care since INF-1875). Every refusal is a loud
-   * tool error before a row exists: the builder must be crewmate work that
+   * phase 2; a review at any care since an earlier task). Every refusal is a loud
+   * tool error before a row exists: the builder must be helper work that
    * is still open, must have reported, must have commits on its branch to
    * read, and must not already have a review open. The reviewer reads the
    * commit the builder's working copy has checked out (worktrees share the
@@ -103,12 +103,12 @@ export class IntakeReviews {
    * change); whether the push, PR and CI wait for the pass is the care
    * guidance's, which the builder follows. An existing PR never hides a
    * newer builder version; an unreadable current branch holds the review.
-   * The reviewer is a fresh crewmate on the
+   * The reviewer is a fresh helper on the
    * builder's repository, briefed by the host with the fixed review text,
    * its shape `review` established by the host and never the classifier,
    * and linked `blocks` onto the builder so the builder's close waits on
    * its verdict. It is read-only by brief, not by jail - like every
-   * crewmate's isolation.
+   * helper's isolation.
    */
   async commissionReview(
     input: {
@@ -116,15 +116,15 @@ export class IntakeReviews {
       intent: SpawnIntent;
       repoId?: string;
       priority?: number;
-      /** The first mate's spawn: answered once the review is recorded (INF-3060). */
+      /** The GM's spawn: answered once the review is recorded. */
       behind?: boolean;
-      /** The model the first mate's words named, told beside the one that took it (FI3-444), or the one picked on the card's button. */
+      /** The model the GM's words named, told beside the one that took it, or the one picked on the card's button. */
       named?: string;
       /** The Difficulty level picked on the card's button: the review routes at it (docs/delivery-rigor.md, "Choosing the model that reviews"). */
       level?: Slot;
       /**
-       * The first mate's ask: a version a passed review already covers is
-       * answered with that pass and no review starts (INF-8988).
+       * The GM's ask: a version a passed review already covers is
+       * answered with that pass and no review starts.
        */
       passAnswers?: boolean;
       /** The app's own start, on a change rated high risk (docs/delivery-rigor.md, "A high-risk change is reviewed first"). */
@@ -133,7 +133,7 @@ export class IntakeReviews {
     reviewOf: string,
   ): Promise<{
     taskId: string;
-    crewmate: string;
+    helper: string;
     started?: Promise<void>;
     review: ReviewAssigned;
   }> {
@@ -149,7 +149,7 @@ export class IntakeReviews {
         `${handle} is already ${describeStatus(builder)}; there is nothing left to review.`,
       );
     }
-    // A review is an operation on a change at a version (INF-1875): any
+    // A review is an operation on a change at a version: any
     // change with commits can be reviewed on request, at any care. Care is
     // a name the record carries; what it asks for is runbook guidance.
     const delivery = this.host.taskDelivery(builder.id) ?? "local-only";
@@ -173,15 +173,15 @@ export class IntakeReviews {
       );
     }
     // A review of the same work reads the builder's words when the spawn
-    // carries none (INF-1939 friction 5).
+    // carries none.
     const intent: SpawnIntent = {
       ...input.intent,
       userWords: input.intent.userWords || builder.intent?.userWords || "",
       goal: `Review the change for "${builder.title}" and report findings.`,
     };
     // A review after an earlier pass reads only what changed since that
-    // pass (INF-401), and only the live proof at the passed version itself
-    // (INF-2672): the passed version rides the brief and this review's own
+    // pass, and only the live proof at the passed version itself:
+    // the passed version rides the brief and this review's own
     // record, so its later turns keep the same scope.
     const passedHead =
       builder.delivery?.reviewVerdict === "pass" ? builder.delivery.reviewSha : undefined;
@@ -200,7 +200,7 @@ export class IntakeReviews {
       kind: "review",
       kind_source: "host:review",
       basis: builder.id,
-      // The model the captain named is pinned, as for any other start.
+      // The model the person named is pinned, as for any other start.
       ...(input.named ? { override_model_id: input.named } : {}),
     });
     const leveled = input.level ? switchedShape(asked, { level: input.level }) : asked;
@@ -212,7 +212,7 @@ export class IntakeReviews {
     const images = briefCarriesPictures(this.options.tasks, taskId, asked);
     const route = { ...(avoidProvider ? { avoidProvider } : {}), images };
     // With no model named, the decision model reads the standing directions
-    // and answers usual or a model one calls for (INF-5021).
+    // and answers usual or a model one calls for.
     const pick = input.named
       ? undefined
       : await reviewPick(this.options, this.host.placement, {
@@ -221,7 +221,7 @@ export class IntakeReviews {
           brief: told,
           shape: leveled,
           route,
-          started: input.behind ? "first-mate" : input.highRisk ? "risk" : "click",
+          started: input.behind ? "gm" : input.highRisk ? "risk" : "click",
         });
     if (pick?.mode === "wait") {
       throw new Error(
@@ -234,8 +234,8 @@ export class IntakeReviews {
     const routed = await this.host.placement
       .routeTask(taskId, told, shape, builder.deviceId ?? null, route, (routed) => {
         this.refuseUnservedName(builder, handle, input.named, routed);
-        // Two asks for the same review at once - the captain's click and the
-        // first mate's spawn - open one review: the second finds the first.
+        // Two asks for the same review at once - the person's click and the
+        // GM's spawn - open one review: the second finds the first.
         const raced = this.host.openReviewOf(builder.id);
         if (raced) {
           throw new Error(
@@ -268,7 +268,7 @@ export class IntakeReviews {
           validationAssignment: validationAssignment(builder.delivery?.liveValidation, headSha),
         });
         storeFilesTree(this.options.tasks, builder.id, headSha, facts.filesTree);
-        // A review assigned at a repair's version its crewmate declared unknown settles that repair.
+        // A review assigned at a repair's version its helper declared unknown settles that repair.
         if (facts.repair) this.host.reviews.claimRepair(builder.id, taskId, headSha);
       })
       .finally(() => forgetTaskProject(this.options.tasks, taskId));
@@ -278,7 +278,7 @@ export class IntakeReviews {
       });
     // No hold: the parent edge is the one join, a child out of the close
     // gate holds nothing, and whether a merge waits for the verdict is the
-    // care runbook's guidance, never a host edge (INF-1876).
+    // care runbook's guidance, never a host edge.
     this.options.tasks.delivery.recordChangeEvidence(
       builder.id,
       {},
@@ -306,12 +306,12 @@ export class IntakeReviews {
         ...(input.behind ? { asked: true } : {}),
       });
     // The answer names the version assigned, and whether the builder holds
-    // edits not yet committed, which the review cannot see (INF-3141).
+    // edits not yet committed, which the review cannot see.
     const review = { head: headSha, uncommitted: await this.uncommitted(builder) };
-    // The first mate's spawn answers once the review is recorded (INF-3060).
+    // The GM's spawn answers once the review is recorded.
     if (input.behind) {
       const started = this.host.startTaskBehind(taskId, title, start, input.named);
-      return { taskId, crewmate: "starting", started, review };
+      return { taskId, helper: "starting", started, review };
     }
     return { ...(await start()), review };
   }
@@ -319,9 +319,9 @@ export class IntakeReviews {
   /**
    * A plan's critique (#426, docs/delivery-rigor.md "Critiquing a plan"): a
    * review child of a planning task that reads its plan card as shown, the
-   * captain's words, its report and evidence - never its session - in a
+   * person's words, its report and evidence - never its session - in a
    * fresh copy of the default branch, and answers with one typed verdict.
-   * The captain's Critique press starts it; so does review_of naming a
+   * The person's Critique press starts it; so does review_of naming a
    * planning task, whose constraints and delivery note the critic's brief
    * and record keep beside the critique's own read-only one. Refused before
    * a row exists when the planner has no plan card up, a critique already
@@ -331,27 +331,27 @@ export class IntakeReviews {
   async commissionCritique(
     plannerRef: string,
     input: {
-      started: "critique" | "first-mate";
-      /** The words the captain sent with the press. */
+      started: "critique" | "gm";
+      /** The words the person sent with the press. */
       words?: string;
       /**
-       * The user words the first mate's spawn carried beside review_of: no
+       * The user words the GM's spawn carried beside review_of: no
        * press, so never `words`, which the reviewer question, the run record
        * and the planner's notice read as the press's.
        */
       userWords?: string;
-      /** The model the first mate's words named (override_model_id), or the one picked on the Critique button. */
+      /** The model the GM's words named (override_model_id), or the one picked on the Critique button. */
       named?: string;
       /** The Difficulty level picked on the Critique button: the critique routes at it. */
       level?: Slot;
-      /** The first mate's spawn: answered once the critique is recorded. */
+      /** The GM's spawn: answered once the critique is recorded. */
       behind?: boolean;
-      /** The constraints the first mate's spawn passed beside review_of. */
+      /** The constraints the GM's spawn passed beside review_of. */
       constraints?: readonly SpawnConstraint[];
-      /** The delivery note the first mate's spawn passed beside review_of. */
+      /** The delivery note the GM's spawn passed beside review_of. */
       deliveryNote?: string;
     },
-  ): Promise<{ taskId: string; crewmate: string; started?: Promise<void> }> {
+  ): Promise<{ taskId: string; helper: string; started?: Promise<void> }> {
     const planner = this.resolveTaskRef(plannerRef, "review_of");
     const handle = planner.key || planner.id;
     // An operation constraint would make the critique's record an operation
@@ -441,7 +441,7 @@ export class IntakeReviews {
           title,
           prompt: brief,
           intent: {
-            // i18n-exempt: served to the critic crewmate as its goal
+            // i18n-exempt: served to the critic helper as its goal
             goal: `Critique the plan "${planner.title}" and report one typed verdict.`,
             userWords: planner.intent?.userWords ?? "",
             constraints: [{ kind: "read-only" }, ...constraints],
@@ -522,7 +522,7 @@ export class IntakeReviews {
     };
     if (input.behind) {
       const started = this.host.startTaskBehind(taskId, title, start, input.named).then(opened);
-      return { taskId, crewmate: "starting", started };
+      return { taskId, helper: "starting", started };
     }
     return start().then((out) => {
       opened();
@@ -532,8 +532,8 @@ export class IntakeReviews {
 
   /**
    * A review or critique never runs on another model than the one the
-   * captain named: it has no queue to wait in, so nothing starts and the
-   * first mate asks, as a start's named-model wait does.
+   * person named: it has no queue to wait in, so nothing starts and the
+   * GM asks, as a start's named-model wait does.
    */
   private refuseUnservedName(
     builder: TaskRecord,

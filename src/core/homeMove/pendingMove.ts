@@ -26,7 +26,7 @@ export function writePendingMove(stagingDir: string, pending: PendingMove): void
 /**
  * The move a home stopped for and sent, whose destination has not answered
  * yet, or null. A mark that cannot be read is still a mark: the home keeps
- * its first mate stopped rather than risk running beside the new one.
+ * its GM stopped rather than risk running beside the new one.
  */
 export function readPendingMove(stagingDir: string): PendingMove | null {
   const file = join(stagingDir, PENDING_FILE);

@@ -10,7 +10,7 @@ export type LongProcessList = { shells: ChildProcess[]; end: () => Promise<void>
 
 /**
  * Starts shells holding long arguments, so `ps`'s list of every process's command passes 1 MiB on any
- * computer, as a Mac mini running about 2,650 processes printed 1.4 MB (INF-16547). `ps` lists processes by
+ * computer, as a Mac mini running about 2,650 processes printed 1.4 MB. `ps` lists processes by
  * process id, so one started after these comes after them unless the computer's process ids wrapped around
  * in between. A shell `leadsGroup` picks by its index leads its own process group (`detached`), numbered by
  * its own pid; the others stay in the caller's group.

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import {
   SECRET_BRING_CARD_WORDS,
   type SecretBringAnswer,
@@ -29,15 +29,15 @@ import { newReference } from "./settings";
 
 /**
  * Bringing secrets from another tool (docs/secrets.md, "Bringing secrets
- * from another tool"; INF-4718's plan, piece 1): the reverse of `inject`. A
- * crewmate names a source - a program to run, a file to read, or a key its
+ * from another tool"; a plan, piece 1): the reverse of `inject`. A
+ * helper names a source - a program to run, a file to read, or a key its
  * own browser's page shows and hides from it ("Bringing a key a website
  * shows") - how its output holds secrets, and the names it wants, never a
  * value. HeyGM
- * raises its own card; on the captain's press it runs or reads the source
+ * raises its own card; on the person's press it runs or reads the source
  * itself, reads the output through a pipe into buffers inside this
  * process, seals each ticked value with `putSecret`, fills every buffer
- * with zeros, and tells the crewmate names, references and outcomes once.
+ * with zeros, and tells the helper names, references and outcomes once.
  */
 export type SecretBringRequest = {
   /** The asker's own id for this bring: bringing again with it while it waits raises nothing new. */
@@ -101,7 +101,7 @@ export type SecretBringStarted =
 export type SecretBringEnded =
   /** The source ran and each named secret has its outcome. */
   | { bring: string; state: "kept"; secrets: BroughtSecret[] }
-  /** The captain chose Don't bring. */
+  /** The person chose Don't bring. */
   | { bring: string; state: "not-brought" }
   /** The source failed: its exit code or signal, never its output. */
   | { bring: string; state: "failed"; exitCode?: number; signal?: string; why: string }
@@ -268,7 +268,7 @@ export type WaitingBring = z.infer<typeof bringSchema>;
 const bookSchema = z.strictObject({ brings: z.array(bringSchema) });
 
 /**
- * The brings still waiting for the captain, kept beside Secrets in one
+ * The brings still waiting for the person, kept beside Secrets in one
  * small file (`<userData>/secret-brings.json`) only so a restart can end
  * each one and tell its asker. It holds names, places, the bound source and
  * reasons, never a value. `SecretBrings` is its one writer.
@@ -340,7 +340,7 @@ export type SecretBringsOptions = {
   /** Where waiting brings are kept so a restart ends them; none keeps them in memory. */
   file?: string;
   now?: () => number;
-  /** How long a bring waits for the captain, and its source may run; the request lifetime by default. */
+  /** How long a bring waits for the person, and its source may run; the request lifetime by default. */
   lifetimeMs?: number;
 };
 
@@ -407,14 +407,14 @@ export type SecretBringCommand = {
 /**
  * The one owner of brings. Its passes are process-local and single-use, as
  * every Secrets card's are; the values a read holds stay in this process
- * only until they are sealed, the captain says Don't bring or the bring
+ * only until they are sealed, the person says Don't bring or the bring
  * expires, and are then filled with zeros. A bring whose task closes ends by
  * its expiry; its press finds the task closed and reads nothing.
  */
 export class SecretBrings {
   private readonly book: SecretBringBook;
   private readonly offers = new Map<string, Offer>();
-  /** What a read of `lines` with no named secrets found, by bring, until the captain picks. */
+  /** What a read of `lines` with no named secrets found, by bring, until the person picks. */
   private readonly held = new Map<string, Map<string, ReadValue>>();
   private readonly unlocks = new Map<string, PreparedBringUnlock>();
   private readonly ended = new Map<string, SecretBringEnded>();
@@ -466,7 +466,7 @@ export class SecretBrings {
   }
 
   /**
-   * A task's bring from a computer that runs work (`inf:work:secret-bring`;
+   * A task's bring from a computer that runs work (`gm:work:secret-bring`;
    * docs/secrets.md, "Bringing secrets from another tool"). The task and
    * computer are the work route's own, never the request's words. The
    * source was bound there; the card goes up here and names that computer,
@@ -516,7 +516,7 @@ export class SecretBrings {
 
   /**
    * That computer's wait for the press: what to run and read once the
-   * captain pressed, `wait` to ask again after a lifetime with no press, and
+   * person pressed, `wait` to ask again after a lifetime with no press, and
    * `over` once the bring ended or is not that computer's. A run that gets
    * kept keys carries them to this one call (`KeysThere`); any other call
    * waits for the bring to end.
@@ -717,7 +717,7 @@ export class SecretBrings {
       return { bring: copied.id, state: "waiting" };
     }
     const owner = await this.options.owner().catch(() => undefined);
-    // Nothing new a crewmate could use is brought where no use can be
+    // Nothing new a helper could use is brought where no use can be
     // allowed; a bring already waiting above keeps its card.
     if (owner && (await secretAllowsWhere(owner)) === "nowhere")
       return unavailable(SECRET_BRING_WORDS.cannotConfirm);
@@ -926,9 +926,9 @@ export class SecretBrings {
       id: bringCardId(bring.task, bring.id),
       title: bringCardTitle(bring),
       body: bringCardBody(bring, notice),
-      // Its crewmate answers a reply under the card, and the head names its task.
-      meta: this.options.taskTitle?.(bring.task) ?? FIRSTMATE_CARD_META,
-      answeredBy: "crewmate",
+      // Its helper answers a reply under the card, and the head names its task.
+      meta: this.options.taskTitle?.(bring.task) ?? GM_CARD_META,
+      answeredBy: "helper",
       taskId: bring.task,
       actions: [
         {
@@ -969,7 +969,7 @@ export class SecretBrings {
 
   /**
    * Don't bring, or Read it, from the card's chrome (`secrets-decision`).
-   * Bring into Secrets never comes here: it rides `inf:secrets:bring` with
+   * Bring into Secrets never comes here: it rides `gm:secrets:bring` with
    * the ticked rows.
    */
   async decide(pass: string): Promise<void> {
@@ -1088,7 +1088,7 @@ export class SecretBrings {
   }
 
   /**
-   * Bring into Secrets (`inf:secrets:bring`), from the window that shows the
+   * Bring into Secrets (`gm:secrets:bring`), from the window that shows the
    * card: its pass and the ticked rows, never a value. The pass is spent
    * once storage can take what it keeps; the source runs once (or what a
    * read already holds is used), each ticked value is sealed and every

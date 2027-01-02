@@ -7,10 +7,10 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { boundParams, servedSqlRows, writeSqlRows } from "./agentSqlAnswers";
 
 /**
- * INF-16650's plan, part 1 (`agent-sql`): an agent's query answer shows at
+ * A plan, part 1 (`agent-sql`): an agent's query answer shows at
  * most 8,000 characters, cut at a whole row, each cell cut at 300 characters
  * naming its length, and help naming GROUP BY, LIMIT with OFFSET and --out
- * when cut; a crewmate's --out writes every row the engine answered. The
+ * when cut; a helper's --out writes every row the engine answered. The
  * numbers are typed from that plan, never read from the code under test.
  */
 const SERVED = 8_000;
@@ -22,7 +22,7 @@ function taskRows(count: number, titleLength: number, truncated = false): SqlRow
   for (let i = 0; i < count; i++) {
     const words = `Fix the merge card's checks line for batch ${i} `;
     rows.push({
-      key: `INF-${16_000 + i}`,
+      key: `HGM-${16_000 + i}`,
       title: words.repeat(Math.ceil(titleLength / words.length)).slice(0, titleLength),
       closed_at: 1_797_000_000_000 + i * 60_000,
       turns: i % 7,
@@ -54,7 +54,7 @@ describe("an agent's query answer", () => {
     let cases = 0;
     for (const count of counts) {
       for (const length of lengths) {
-        for (const seat of ["crewmate", "firstmate"] as const) {
+        for (const seat of ["helper", "gm"] as const) {
           for (const truncated of [false, true]) {
             cases++;
             const rows = taskRows(count, length, truncated);
@@ -102,20 +102,20 @@ describe("an agent's query answer", () => {
   });
 
   it("binds a plain number as a number and anything else as text", () => {
-    expect(boundParams(["7", "-1.5", "0", "007", "1e3", "INF-12", "", " 7"])).toEqual([
+    expect(boundParams(["7", "-1.5", "0", "007", "1e3", "HGM-12", "", " 7"])).toEqual([
       7,
       -1.5,
       0,
       "007",
       "1e3",
-      "INF-12",
+      "HGM-12",
       "",
       " 7",
     ]);
   });
 });
 
-describe("a crewmate's --out", () => {
+describe("a helper's --out", () => {
   it("writes every row the engine answered as JSON lines, for every row count up to 2,000", async () => {
     const copy = scratchDir("heygm-sql-out-");
     for (const count of [0, 1, 2, 3, 59, 2_000]) {

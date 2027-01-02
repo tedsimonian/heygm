@@ -47,7 +47,7 @@ export function CustomReaderField({
     <>
       <label htmlFor={`${id}-reader`}>
         {m.accountsCustomApiReader()}{" "}
-        <span className="fm-custom-hint">{m.accountsCustomApiKeyOptional()}</span>
+        <span className="gm-custom-hint">{m.accountsCustomApiKeyOptional()}</span>
       </label>
       <FormInput
         id={`${id}-reader`}
@@ -58,11 +58,11 @@ export function CustomReaderField({
         data-custom-reader=""
         onChange={(event) => onChange(event.target.value)}
       />
-      <span className="fm-custom-hint">{m.accountsCustomApiReaderHint()}</span>
+      <span className="gm-custom-hint">{m.accountsCustomApiReaderHint()}</span>
       <div>
         <button
           type="button"
-          className="fm-custom-link"
+          className="gm-custom-link"
           data-custom-reader-format=""
           onClick={() =>
             void window.heygm.app.openExternal(readerFormatPage(currentLanguage())).catch(() => {})
@@ -78,8 +78,8 @@ export function CustomReaderField({
 /** What Save approves beside the token command: the reader exactly as it runs. */
 export function CustomReaderApproval({ command }: { command: string }) {
   return (
-    <div className="fm-custom-command-approval" data-custom-reader-approval>
-      <p className="fm-custom-hint">{m.accountsCustomApiReaderApproval()}</p>
+    <div className="gm-custom-command-approval" data-custom-reader-approval>
+      <p className="gm-custom-hint">{m.accountsCustomApiReaderApproval()}</p>
       <pre>{command}</pre>
     </div>
   );

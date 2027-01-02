@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readBitbucketOpenChanges } from "./changes";
 
-// The task's intent (the captain's "adding bitbucket as another forge
+// The task's intent (the person's "adding bitbucket as another forge
 // integration just like github and gitlab, reaching parity as much as
 // possible"; its plan's piece 4): the open pull requests panel lists the
 // person's open Bitbucket pull requests across their workspaces, newest

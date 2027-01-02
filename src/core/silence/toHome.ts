@@ -12,7 +12,7 @@ const SILENT_SERVER = contractChange("silent-server");
 export function tellsHome(link: {
   state: () => { contact: string; homeChanges?: readonly string[] | null | undefined };
   invoke: (
-    channel: "inf:work:silent",
+    channel: "gm:work:silent",
     args: [Pick<SilenceEvent, "id" | "outcome" | "silentMs">],
   ) => Promise<unknown>;
 }): (event: SilenceEvent) => Promise<boolean> {
@@ -20,7 +20,7 @@ export function tellsHome(link: {
     const state = link.state();
     if (state.contact !== "in-reach" || !listsChange(state.homeChanges, SILENT_SERVER))
       return false;
-    await link.invoke("inf:work:silent", [{ id, outcome, silentMs }]);
+    await link.invoke("gm:work:silent", [{ id, outcome, silentMs }]);
     return true;
   };
 }

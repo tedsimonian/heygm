@@ -121,17 +121,17 @@ describe("the watchdog", () => {
     const { controller, tick, pings } = armed(onUnresponsive);
     tick();
     expect(pings()).toEqual([]); // not armed before the document is born
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     for (let round = 0; round < FRAME_WATCHDOG_MISSES * 3; round++) {
       tick();
       const last = pings().at(-1);
-      controller.receive({ fm: 2, type: "pong", seq: last?.type === "ping" ? last.seq : 0 });
+      controller.receive({ gm: 2, type: "pong", seq: last?.type === "ping" ? last.seq : 0 });
     }
     expect(pings()).toHaveLength(FRAME_WATCHDOG_MISSES * 3);
     expect(onUnresponsive).not.toHaveBeenCalled();
   });
 
-  // INF-1146: a pointing from a frame decides on focus once the frame has
+  // A pointing from a frame decides on focus once the frame has
   // answered a ping sent then, so a press it began first has been heard.
   it("hears a frame out on the answer to its own ping, which the watchdog counts as no miss", async () => {
     const onUnresponsive = vi.fn();
@@ -141,7 +141,7 @@ describe("the watchdog", () => {
       return last?.type === "ping" ? last.seq : 0;
     };
     await expect(controller.heard()).resolves.toBeUndefined(); // no document born yet
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     let heard = 0;
     let asked = 0;
     for (let round = 0; round < FRAME_WATCHDOG_MISSES; round++) {
@@ -153,14 +153,14 @@ describe("the watchdog", () => {
       asked = lastPing();
       // The frame answers the watchdog's ping, sent before the pointing's;
       // the pointing's answer is still on its way at the next tick.
-      controller.receive({ fm: 2, type: "pong", seq: watched });
+      controller.receive({ gm: 2, type: "pong", seq: watched });
     }
     tick();
     expect(onUnresponsive).not.toHaveBeenCalled();
     await flush();
     // Each pointing was heard out by an answer to a later ping; the last is not yet.
     expect(heard).toBe(FRAME_WATCHDOG_MISSES - 1);
-    controller.receive({ fm: 2, type: "pong", seq: asked });
+    controller.receive({ gm: 2, type: "pong", seq: asked });
     await flush();
     expect(heard).toBe(FRAME_WATCHDOG_MISSES);
   });
@@ -168,13 +168,13 @@ describe("the watchdog", () => {
   it("reports a frame that misses consecutive pings once, and stops pinging it", () => {
     const onUnresponsive = vi.fn();
     const { controller, tick, cleared, pings, lastPing } = armed(onUnresponsive);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     // The first ping is judged missed two ticks after it went out; one late
     // answer then resets the count: only consecutive misses count.
     tick();
     tick();
     tick();
-    controller.receive({ fm: 2, type: "pong", seq: lastPing() });
+    controller.receive({ gm: 2, type: "pong", seq: lastPing() });
     for (let round = 1; round < FRAME_WATCHDOG_STOP_INTERVALS; round++) tick();
     expect(onUnresponsive).not.toHaveBeenCalled();
     tick();
@@ -185,7 +185,7 @@ describe("the watchdog", () => {
     tick();
     expect(pings()).toHaveLength(sent);
     // A fresh document (Retry) re-arms it.
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     tick();
     expect(pings()).toHaveLength(sent + 1);
   });
@@ -205,12 +205,12 @@ describe("the watchdog", () => {
     const healthy = armed(vi.fn());
     healthy.controller.expectDocument();
     healthy.tick();
-    healthy.controller.receive({ fm: 2, type: "ready" });
+    healthy.controller.receive({ gm: 2, type: "ready" });
     for (let round = 0; round < FRAME_WATCHDOG_MISSES * 2; round++) {
       healthy.tick();
       const last = healthy.pings().at(-1);
       healthy.controller.receive({
-        fm: 2,
+        gm: 2,
         type: "pong",
         seq: last?.type === "ping" ? last.seq : 0,
       });
@@ -222,7 +222,7 @@ describe("the watchdog", () => {
     let hidden = true;
     const onUnresponsive = vi.fn();
     const { controller, tick, pings } = armed(onUnresponsive, () => hidden);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     for (let round = 0; round < FRAME_WATCHDOG_MISSES * 3; round++) tick();
     expect(onUnresponsive).not.toHaveBeenCalled();
     expect(pings()).toEqual([]);
@@ -239,7 +239,7 @@ describe("the watchdog", () => {
     expect(onUnresponsive).toHaveBeenCalledTimes(1);
   });
 
-  // INF-10094: a window at rest out of sight wakes for no watchdog tick, and a wedged frame is still
+  // A window at rest out of sight wakes for no watchdog tick, and a wedged frame is still
   // stopped once the window shows again.
   it("stops its clock while the window's page is hidden, and starts it again once the page shows", () => {
     let hidden = false;
@@ -261,7 +261,7 @@ describe("the watchdog", () => {
       undefined,
       page,
     );
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     tick();
     expect(pings()).toHaveLength(1);
     hidden = true;
@@ -291,7 +291,7 @@ describe("the watchdog", () => {
       },
     };
     const { controller, tick } = armed(vi.fn(), () => true, undefined, undefined, page);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     tick();
     expect(shown).not.toBeNull();
     controller.dispose();
@@ -307,7 +307,7 @@ describe("the watchdog", () => {
     expect(pings()).toEqual([]);
   });
 
-  // INF-935: every message between the window and a frame passes through
+  // Every message between the window and a frame passes through
   // the main process, so a main-process pause of four seconds stopped an
   // idle panel ("This panel stopped responding.").
   it("counts nothing while the main process has not answered, and still stops a frame that is stuck", async () => {
@@ -320,7 +320,7 @@ describe("the watchdog", () => {
         }),
     );
     const { controller, tick, pings } = armed(onUnresponsive, undefined, askMain);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     tick();
     expect(askMain).toHaveBeenCalledTimes(1);
     // The main process is busy: neither the question nor the frame's answer comes back.
@@ -331,7 +331,7 @@ describe("the watchdog", () => {
     // It answers, and the frame's held answer arrives with it.
     answer();
     await flush();
-    controller.receive({ fm: 2, type: "pong", seq: 1 });
+    controller.receive({ gm: 2, type: "pong", seq: 1 });
     tick();
     expect(pings()).toHaveLength(2);
     // A frame stuck on its own while the main process answers is still
@@ -349,7 +349,7 @@ describe("the watchdog", () => {
     expect(onUnresponsive).toHaveBeenCalledTimes(1);
   });
 
-  // INF-3798: on 0.7.1-alpha.549 the main process stalled back to back for
+  // On 0.7.1-alpha.549 the main process stalled back to back for
   // 0.1 to 9.6 s with a median gap of 3 ms, and four healthy panels were
   // stopped. In each gap the main process answered the window's question
   // and passed the newest ping on; the frame's answer reached it after the
@@ -358,7 +358,7 @@ describe("the watchdog", () => {
     const onUnresponsive = vi.fn();
     const main = heldMain();
     const { controller, tick, pings, lastPing } = armed(onUnresponsive, undefined, main.askMain);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     let held: number | undefined;
     const stallAndGap = async (frameAnswers: boolean) => {
       // The window ticks during a stall: it pings and asks the main process.
@@ -366,7 +366,7 @@ describe("the watchdog", () => {
       // A gap: the frame's answer held through the stall comes through
       // first, then the main process answers, and the newest ping reaches
       // the frame, whose answer waits through the next stall.
-      if (held !== undefined) controller.receive({ fm: 2, type: "pong", seq: held });
+      if (held !== undefined) controller.receive({ gm: 2, type: "pong", seq: held });
       await main.answer();
       held = frameAnswers ? lastPing() : undefined;
     };
@@ -381,7 +381,7 @@ describe("the watchdog", () => {
     expect(onUnresponsive).toHaveBeenCalledTimes(1);
   });
 
-  // INF-3798: a page mounted again during the same stalls waits on the main
+  // A page mounted again during the same stalls waits on the main
   // process at every step of its load, one step per gap.
   it("does not stop a document being born while the main process stalls past each tick", async () => {
     const onUnresponsive = vi.fn();
@@ -394,7 +394,7 @@ describe("the watchdog", () => {
       await main.answer(); // a gap
     }
     expect(onUnresponsive).not.toHaveBeenCalled();
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     tick();
     expect(pings()).toHaveLength(1);
     // A document that is not born while the main process answers every tick is stopped.
@@ -410,7 +410,7 @@ describe("the watchdog", () => {
     expect(onUnresponsive).toHaveBeenCalledTimes(1);
   });
 
-  // INF-3798: a panel mounts a stopped page again on its own once per
+  // A panel mounts a stopped page again on its own once per
   // start, and a page that answered the watchdog this long is a start.
   it("calls a document steady once it answered as many pings in a row as a stop misses, once per document", () => {
     const onSteady = vi.fn();
@@ -418,10 +418,10 @@ describe("the watchdog", () => {
     const answering = (rounds: number) => {
       for (let round = 0; round < rounds; round++) {
         tick();
-        controller.receive({ fm: 2, type: "pong", seq: lastPing() });
+        controller.receive({ gm: 2, type: "pong", seq: lastPing() });
       }
     };
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     // A miss before the run is complete starts it again: an answer to a
     // later ping answers every earlier one, so two pings go unanswered
     // until the first of them is judged.
@@ -435,7 +435,7 @@ describe("the watchdog", () => {
     answering(FRAME_WATCHDOG_STOP_INTERVALS * 2);
     expect(onSteady).toHaveBeenCalledTimes(1);
     // A new document of the mount earns it again.
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     answering(FRAME_WATCHDOG_STOP_INTERVALS);
     expect(onSteady).toHaveBeenCalledTimes(2);
   });
@@ -451,10 +451,10 @@ describe("the watchdog", () => {
   it("never arms for a frame that asked for no watchdog, and disarms on dispose", () => {
     const { controller, posted } = harness();
     controller.expectDocument();
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     expect(posted.filter((m) => m.type === "ping")).toEqual([]);
     const { controller: watched, cleared } = armed(vi.fn());
-    watched.receive({ fm: 2, type: "ready" });
+    watched.receive({ gm: 2, type: "ready" });
     watched.dispose();
     expect(cleared).toEqual(["handle"]);
   });

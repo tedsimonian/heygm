@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { SessionManager } from "@earendil-works/pi-coding-agent";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import { type NativeResponse, startOllamaFixture } from "../../../tests/fixtures/ollamaServer";
@@ -28,7 +28,7 @@ afterEach(async () => {
 async function setup(answer: Parameters<typeof startOllamaFixture>[0]) {
   const server = await startOllamaFixture(answer);
   cleanup.push(server.close);
-  const root = scratchDir("fm-ollama-session-");
+  const root = scratchDir("gm-ollama-session-");
   cleanup.push(() => rmSync(root, { force: true, recursive: true }));
   const cwd = join(root, "home");
   const sessionsDir = join(root, "sessions");
@@ -151,8 +151,8 @@ describe("Ollama through real Pi sessions", () => {
           : cardAnswer,
     );
     const history = SessionManager.create(f.cwd, f.sessionsDir);
-    // ~53k history tokens: too large beside the real Firstmate prompt, but
-    // the summarizer (without Firstmate's tools/prompt) can safely consume it.
+    // ~53k history tokens: too large beside the real GM prompt, but
+    // the summarizer (without GM's tools/prompt) can safely consume it.
     for (let i = 0; i < 80; i++) {
       history.appendMessage({
         role: "user",
@@ -179,7 +179,7 @@ describe("Ollama through real Pi sessions", () => {
     }
     const file = history.getSessionFile();
     const session = await f.create(file);
-    const completions: Extract<FmEvent, { type: "tool_end" }>[] = [];
+    const completions: Extract<GmEvent, { type: "tool_end" }>[] = [];
     session.subscribe((event) => {
       if (event.type === "tool_end" && event.usage) completions.push(event);
     });
@@ -231,7 +231,7 @@ describe("Ollama through real Pi sessions", () => {
     expect(f.cards).toEqual(["<p>4</p>"]);
   });
 
-  it("cancels a timed-out manual compaction and never sends the waiting captain prompt afterward", async () => {
+  it("cancels a timed-out manual compaction and never sends the waiting person prompt afterward", async () => {
     let entered = () => {};
     let release = () => {};
     const started = new Promise<void>((resolve) => {

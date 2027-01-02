@@ -1,14 +1,14 @@
 import { browserShellMessages } from "../browserScript";
-import { MOCK_STANDARD_CARD_BODY } from "../crewCards";
 import type { Scenario } from "../mockProvider";
 import { calledTool, providerMessages } from "../providerRequest";
+import { MOCK_STANDARD_CARD_BODY } from "../studioCards";
 
 /**
  * A project on a plain Git host (git integration PR 1.1, forge-seam e2e): a
  * brief carrying this marker saves a point in its working copy and sends it
  * up with its own shell, reads the raw checks and explicitly declares ready,
  * then offers the completion card and reports. The host's forge seam finds
- * the sent-up copy; the captain's separate click puts it in.
+ * the sent-up copy; the person's separate click puts it in.
  */
 export const SEND_UP_PROMPT_MARKER = "send the meter fix up to its host";
 
@@ -16,9 +16,9 @@ export const MOCK_SENT_UP_CARD_TITLE = "The meter fix is ready to go in";
 
 export const sendUp: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(SEND_UP_PROMPT_MARKER)) return undefined;
-    // INF-1099: a push past the shell's limit becomes a background
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(SEND_UP_PROMPT_MARKER)) return undefined;
+    // A push past the shell's limit becomes a background
     // job. Its receipt is not the push being done: end the turn, and
     // declare the card from that job's exit wake, never pushing again.
     if (calledTool(body, "emit_card") || browserShellMessages(providerMessages(body)).pending) {
@@ -38,7 +38,7 @@ export const sendUp: Scenario =
         ],
       };
     }
-    // INF-1479: no checks is a fact, not automatic readiness, on a plain host too.
+    // No checks is a fact, not automatic readiness, on a plain host too.
     const results = providerMessages(body)
       .filter((message) => message.role === "tool")
       .map((message) => message.text);

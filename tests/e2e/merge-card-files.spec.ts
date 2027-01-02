@@ -27,13 +27,13 @@ import { shownCard, stageAtRest } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-7850, the captain's "Also files made from it, such as a render": a
+ * The person's "Also files made from it, such as a render": a
  * merge card offers the change's own files as Save rows from its saved
  * story. A file in the change comes from the version on offer, and a file
  * made from a version says whether it was this one or an earlier one
  * (docs/forge.md, "Files on a merge card").
  *
- * Its data is a disposable local project and the scripted crewmate in
+ * Its data is a disposable local project and the scripted helper in
  * `scenarios/mergeCardFiles.ts`. Its completion signals are the card's file
  * rows and the saved files in this computer's Downloads, inside the scratch
  * home. It shares no sign-in, account or folder with another journey.
@@ -108,7 +108,7 @@ test("a merge card offers the change's file and the files made from it, each mar
         name: "merge-card-files",
       });
     }
-    // Nothing reaches Downloads until the captain presses Save.
+    // Nothing reaches Downloads until the person presses Save.
     expect(existsSync(join(downloads, "meter-guide.md"))).toBe(false);
 
     await pressKey(guide.getByRole("button"), "Enter");

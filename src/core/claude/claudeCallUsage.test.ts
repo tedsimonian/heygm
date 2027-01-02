@@ -1,7 +1,7 @@
-import type { FmEvent, FmUsage } from "@shared/events";
+import type { GmEvent, GmUsage } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { type ClaudeCallCost, ClaudeCallUsage } from "./claudeCallUsage";
-import { createNormalizerState, fmEventsFromClaudeMessage } from "./claudeEvents";
+import { createNormalizerState, gmEventsFromClaudeMessage } from "./claudeEvents";
 
 // Approved local-cost direction: this is the sanitized priced request captured
 // from the boxed real client (42 input, 7 output, $0.000077), not a tariff table.
@@ -14,8 +14,8 @@ const CALL = {
   cacheWrite: 0,
   cost: 0.000077,
 } satisfies ClaudeCallCost;
-function ending(...calls: ClaudeCallCost[]): FmEvent[] {
-  const models = new Map<string, FmUsage>();
+function ending(...calls: ClaudeCallCost[]): GmEvent[] {
+  const models = new Map<string, GmUsage>();
   for (const call of calls) {
     const part = models.get(call.model) ?? { costSource: "claude" };
     for (const key of ["input", "output", "cacheRead", "cacheWrite", "cost"] as const)
@@ -31,7 +31,7 @@ function ending(...calls: ClaudeCallCost[]): FmEvent[] {
   ];
 }
 function setup() {
-  const recorded: FmUsage[] = [];
+  const recorded: GmUsage[] = [];
   const calls = new ClaudeCallUsage((usage) => recorded.push(usage));
   return { calls, recorded };
 }
@@ -290,7 +290,7 @@ describe("approved Claude local-cost reports and independent turn-end fallback",
         },
       },
     });
-    fmEventsFromClaudeMessage(result(), "task", state);
+    gmEventsFromClaudeMessage(result(), "task", state);
     let observedCancellation = false;
     for (let turn = 0; turn < 2_000; turn++) {
       // Results can follow one request or a tool/subagent batch. Each
@@ -304,7 +304,7 @@ describe("approved Claude local-cost reports and independent turn-end fallback",
         count++;
         cost += CALL.cost;
       }
-      const normalized = fmEventsFromClaudeMessage(result(), "task", state);
+      const normalized = gmEventsFromClaudeMessage(result(), "task", state);
       const delta = normalized.events.find((e) => e.type === "turn_end");
       if (
         delta?.type === "turn_end" &&
@@ -353,10 +353,10 @@ describe("approved Claude local-cost reports and independent turn-end fallback",
   });
 });
 
-// Intent: the approved plan for a waiting crewmate's cache keeps each
+// Intent: the approved plan for a waiting helper's cache keeps each
 // request's cache write lifetime from the provider's own `cache_creation`
 // split, so a quiet look never follows a five-minute write. The usage blocks
-// are a real Claude crewmate request's, the second as the client writes it
+// are a real Claude helper request's, the second as the client writes it
 // with five-minute caching forced.
 const HOUR_WRITE = {
   input_tokens: 2,

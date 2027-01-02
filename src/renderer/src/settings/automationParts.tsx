@@ -10,7 +10,7 @@ import { ANSWER_CHANGED, type ReviewFact } from "./automationWords";
 /**
  * What the parts of an automation's page in Settings → Automation share
  * (docs/automation.md, "The automation's page"): their field styles, the
- * events a rule may listen for, and the prompt and facts as the first mate
+ * events a rule may listen for, and the prompt and facts as the GM
  * gets them.
  */
 
@@ -33,7 +33,7 @@ export const TEXTAREA_STYLE: React.CSSProperties = {
 };
 
 /**
- * The computer Firstmate lives on, by its name, when this one controls it:
+ * The computer GM lives on, by its name, when this one controls it:
  * the automations run there (docs/view.md). Null on that computer itself.
  */
 export function useWhere(): string | null {
@@ -215,7 +215,7 @@ const FILTER_LABELS: Record<string, (() => string) | undefined> = {
   "discord/mentioned/server": m.settingsAutomationFilterDiscordServer,
 };
 
-/** The prompt exactly as Firstmate gets it. */
+/** The prompt exactly as GM gets it. */
 export function PromptBox({ prompt, preview = false }: { prompt: string; preview?: boolean }) {
   return (
     <div

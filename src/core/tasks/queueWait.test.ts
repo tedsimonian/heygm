@@ -43,7 +43,7 @@ function fixture() {
 }
 
 describe("queued task wait facts (nightly audit finding 4)", () => {
-  // INF-7341's plan, part 2, and its review: a wait on an answered plan's parts is dated from
+  // A plan, part 2, and its review: a wait on an answered plan's parts is dated from
   // the answer, or from the wait's own link when it came later ("relationships date their own waits").
   it("dates a wait on an answered plan's parts from the later of the answer and its own link", () => {
     const f = fixture();
@@ -66,14 +66,14 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
         },
       });
       const early = f.create("early", "when-ready");
-      f.tasks.graph.link(plan.id, early.id, "blocks", "firstmate");
+      f.tasks.graph.link(plan.id, early.id, "blocks", "gm");
       f.tick();
       f.tasks.close(plan.id, { status: "done", reason: "answered", actor: "host" });
       const answeredAt = f.now();
       f.tick();
       const late = f.create("late", "when-ready");
       f.tick();
-      f.tasks.graph.link(plan.id, late.id, "blocks", "firstmate");
+      f.tasks.graph.link(plan.id, late.id, "blocks", "gm");
       const linkedAt = f.now();
 
       expect(f.line(early.id)).toMatchObject({
@@ -87,7 +87,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
     }
   });
 
-  // INF-2255: the captain's queueWaitOf/viewOf board freeze. A task waiting
+  // The person's queueWaitOf/viewOf board freeze. A task waiting
   // on many real prerequisites must not search all their edges for each date.
   it("reads prerequisite dates once while preserving the queue wait and its oldest holding edge", () => {
     const f = fixture();
@@ -96,7 +96,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       for (let index = 0; index < 40; index++) {
         const part = f.create(`prerequisite-${index}`);
         f.tick();
-        f.tasks.graph.link(part.id, build.id, "blocks", "firstmate");
+        f.tasks.graph.link(part.id, build.id, "blocks", "gm");
       }
       const blockers = f.tasks.graph.blockers(build.id);
       const links = f.tasks.graph.linksTo(build.id);
@@ -116,7 +116,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       expect(f.view(build.id).queueWait).toEqual(wait);
       console.info(
         JSON.stringify({
-          intent: "INF-2255 queue wait dates",
+          intent: "HGM-2255 queue wait dates",
           prerequisites: blockers.length,
           edgeVisits: visits,
         }),
@@ -133,7 +133,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
     }
   });
 
-  it("shares the first mate’s go and original time across reads, edits and restart", () => {
+  it("shares the GM’s go and original time across reads, edits and restart", () => {
     const f = fixture();
     try {
       f.create("plan");
@@ -141,7 +141,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       expect(original).toMatchObject({ since: f.now() });
       expect(original?.line).toContain("Waiting for the GM’s go");
       f.tick();
-      f.tasks.updateFields("plan", { title: "Refined project plan" }, "firstmate");
+      f.tasks.updateFields("plan", { title: "Refined project plan" }, "gm");
       expect(f.line("plan")).toEqual(original);
       const restarted = new TaskService({ db: f.db, repos: { get: () => undefined }, now: f.now });
       expect(queryTasks(restarted, { key: "plan" }, () => undefined).rows[0]?.waiting).toBe(
@@ -179,7 +179,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.tasks.starts.dispatch("build", {
         workspace: { repoDir: "", worktreeDir: "", branch: "" },
         accountId: null,
-        assignee: "crewmate",
+        assignee: "helper",
       });
       expect(f.view("build").queueWait).toBeUndefined();
     } finally {
@@ -196,9 +196,9 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.create("build", "when-ready");
       f.tick();
       const since = f.now();
-      f.tasks.graph.link("plan", "build", "blocks", "firstmate");
+      f.tasks.graph.link("plan", "build", "blocks", "gm");
       f.tick();
-      f.tasks.graph.link("design", "build", "blocks", "firstmate");
+      f.tasks.graph.link("design", "build", "blocks", "gm");
       expect(f.line("build")).toMatchObject({ since });
       expect(f.line("build")?.line).toContain(plan.key);
       expect(f.line("build")?.line).toContain(design.key);
@@ -210,14 +210,14 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
     }
   });
 
-  // INF-8950 finding 7: a "tell me when" wait sat ten hours on two tasks
+  // A "tell me when" wait sat ten hours on two tasks
   // nobody had started, and its line wrote them like running work.
   it("marks a prerequisite nobody started, and drops the mark once it starts", () => {
     const f = fixture();
     try {
       const fix = f.create("fix");
       f.create("tell", "when-ready");
-      f.tasks.graph.link("fix", "tell", "blocks", "firstmate");
+      f.tasks.graph.link("fix", "tell", "blocks", "gm");
       expect(f.line("tell")?.line).toMatch(
         new RegExp(`^Waiting for ${fix.key} \\(not started\\) · `),
       );
@@ -225,7 +225,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.tasks.starts.dispatch("fix", {
         workspace: { repoDir: "", worktreeDir: "", branch: "" },
         accountId: null,
-        assignee: "crewmate",
+        assignee: "helper",
       });
       expect(f.line("tell")?.line).toMatch(new RegExp(`^Waiting for ${fix.key} · `));
       expect(f.view("tell").waits?.map((wait) => wait.label)).toContain(fix.key);
@@ -278,7 +278,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       expect(f.line("build")).toMatchObject({ since });
       expect(f.line("build")?.line).toContain("Waiting for its start time");
       f.tick();
-      f.tasks.updateFields("build", { priority: 0 }, "firstmate");
+      f.tasks.updateFields("build", { priority: 0 }, "gm");
       expect(f.line("build")?.since).toBe(since);
       f.tasks.placement.setGate("build", {
         kind: "at-time",
@@ -293,7 +293,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.db.close();
     }
   });
-  // The captain's ask to rename the premium level to on demand: the gate keeps its saved ref,
+  // The person's ask to rename the premium level to on demand: the gate keeps its saved ref,
   // bucket:premium, and the board's tile names the level On demand.
   it("names a level gate's models in the level's words, never its saved value", () => {
     const f = fixture();
@@ -319,9 +319,9 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
     try {
       f.create("plan");
       f.create("build");
-      f.tasks.graph.link("plan", "build", "blocks", "firstmate");
+      f.tasks.graph.link("plan", "build", "blocks", "gm");
       f.tick();
-      f.tasks.graph.unlink("plan", "build", "blocks", "firstmate");
+      f.tasks.graph.unlink("plan", "build", "blocks", "gm");
       expect(f.line("build")?.since).toBe(f.now());
       f.tasks.starts.beginStartAttempt("build");
       expect(f.view("build").queueWait).toBeUndefined();
@@ -347,7 +347,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.create("plan");
       f.create("build", "when-ready");
       // At 08:00 UTC: 5 PM in Tokyo, midnight in Los Angeles.
-      f.tasks.graph.link("plan", "build", "blocks", "firstmate");
+      f.tasks.graph.link("plan", "build", "blocks", "gm");
       const lineIn = async (timeZone: string) => {
         process.env.TZ = timeZone;
         await Promise.resolve();
@@ -363,16 +363,16 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
     }
   });
   // Outside request #690, its approved plan's part backlog-filing-reason: a
-  // follow-up a crewmate filed says, wherever its wait is read, whether the
-  // first mate has looked at it, and once it has, that it waits for the
-  // captain's Start with that verdict beside it.
-  describe("a crew filing's wait (#690)", () => {
+  // follow-up a helper filed says, wherever its wait is read, whether the
+  // GM has looked at it, and once it has, that it waits for the
+  // person's Start with that verdict beside it.
+  describe("a studio filing's wait (#690)", () => {
     const VERDICT =
       "Leave planned: it changes the settings page, so it waits for your call on the old layout.";
     const file = (f: ReturnType<typeof fixture>, id: string) => {
       f.create("origin", "when-ready");
       f.create(id);
-      f.tasks.graph.link(id, "origin", "discovered-from", "crewmate");
+      f.tasks.graph.link(id, "origin", "discovered-from", "helper");
     };
     const words = (id: string, f: ReturnType<typeof fixture>) => {
       const shown = f.view(id);
@@ -380,11 +380,11 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
         line: shown.queueWait?.line.split(" · ")[0],
         said: shown.queueWait?.said,
         tile: shown.waits?.find((wait) => wait.kind === "backlog")?.label,
-        filing: shown.crewFiling,
+        filing: shown.studioFiling,
       };
     };
 
-    it("reads unread until the first mate's verdict, then waits for the captain's Start", () => {
+    it("reads unread until the GM's verdict, then waits for the person's Start", () => {
       const f = fixture();
       try {
         file(f, "filed");
@@ -396,7 +396,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
           filing: { state: "unread" },
         });
         f.tick();
-        f.tasks.updateFields("filed", { verdict: VERDICT }, "firstmate");
+        f.tasks.updateFields("filed", { verdict: VERDICT }, "gm");
         expect(words("filed", f)).toEqual({
           line: "Waits for your Start",
           said: { m: "taskQueueWaitFilingYours" },
@@ -405,7 +405,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
         });
         // The verdict moves the words, never the time the wait began.
         expect(f.line("filed")?.since).toBe(unread?.since);
-        f.tasks.updateFields("filed", { verdict: "" }, "firstmate");
+        f.tasks.updateFields("filed", { verdict: "" }, "gm");
         expect(words("filed", f).filing).toEqual({ state: "unread" });
       } finally {
         f.protocol.dispose();
@@ -413,27 +413,27 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       }
     });
 
-    it("keeps the first mate's go for work the captain asked for, stopped or gave the first mate", () => {
+    it("keeps the GM's go for work the person asked for, stopped or gave the GM", () => {
       const f = fixture();
       try {
         f.create("asked");
         f.create("origin", "when-ready");
-        f.create("by-first-mate");
-        f.tasks.graph.link("by-first-mate", "origin", "discovered-from", "firstmate");
+        f.create("by-gm");
+        f.tasks.graph.link("by-gm", "origin", "discovered-from", "gm");
         f.create("stopped", "when-ready");
-        f.tasks.graph.link("stopped", "origin", "discovered-from", "crewmate");
-        f.tasks.updateFields("stopped", { startPolicy: "on-request" }, "captain");
+        f.tasks.graph.link("stopped", "origin", "discovered-from", "helper");
+        f.tasks.updateFields("stopped", { startPolicy: "on-request" }, "person");
         f.tasks.create({
           id: "assigned",
           title: "assigned",
           prompt: "",
           repoId: null,
           startPolicy: "on-request",
-          shape: { kind: "implement", doer: "firstmate" },
+          shape: { kind: "implement", doer: "gm" },
         });
-        f.tasks.graph.link("assigned", "origin", "discovered-from", "crewmate");
-        for (const id of ["asked", "by-first-mate", "stopped", "assigned"]) {
-          expect(f.view(id).crewFiling, id).toBeUndefined();
+        f.tasks.graph.link("assigned", "origin", "discovered-from", "helper");
+        for (const id of ["asked", "by-gm", "stopped", "assigned"]) {
+          expect(f.view(id).studioFiling, id).toBeUndefined();
           expect(words(id, f).said, id).toBeUndefined();
         }
         expect(f.line("asked")?.line).toContain("Waiting for the GM’s go");
@@ -446,11 +446,11 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
   });
 });
 
-// INF-16076: two parts whose start failed read "queued, Waiting for INF-15804" for four hours,
+// Two parts whose start failed read "queued, Waiting for HGM-15804" for four hours,
 // so nobody saw that nothing would start them once that wait closed.
 describe("a failed start ahead of the wait it still has", () => {
   const reason =
-    "This task starts on INF-15804's approved version, whose working copy is on another computer, so it starts only where INF-15804 runs: set its Runs on to that computer.";
+    "This task starts on HGM-15804's approved version, whose working copy is on another computer, so it starts only where HGM-15804 runs: set its Runs on to that computer.";
 
   function failedBehind() {
     const f = fixture();
@@ -458,10 +458,10 @@ describe("a failed start ahead of the wait it still has", () => {
     f.tasks.starts.dispatch("base", {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
     });
     f.create("part", "when-ready");
-    f.tasks.graph.link("base", "part", "blocks", "firstmate");
+    f.tasks.graph.link("base", "part", "blocks", "gm");
     f.tick();
     f.tasks.starts.beginStartAttempt("part");
     f.tasks.starts.returnStart("part", { kind: "failed", reason });
@@ -482,7 +482,7 @@ describe("a failed start ahead of the wait it still has", () => {
         m: "taskQueueWaitCouldNotStartAlso",
         a: { reason, wait: `Waiting for ${base.key}` },
       });
-      // The first mate's task reader reads the same line.
+      // The GM's task reader reads the same line.
       expect(queryTasks(f.tasks, { key: "part" }, () => undefined).rows[0]?.waiting).toBe(
         shown?.line,
       );

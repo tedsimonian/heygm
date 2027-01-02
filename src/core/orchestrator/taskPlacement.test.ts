@@ -1,5 +1,5 @@
 /**
- * Where a task runs, as the crew's placement reads and says it (docs/helper.md,
+ * Where a task runs, as the studio's placement reads and says it (docs/work-mode.md,
  * "Runs on" and "A task's own Runs on"; `TaskPlacement`). These cases pin the
  * behaviour no other test reaches: the wait for a computer on an older
  * version, the wait of a task with no project for a computer too old to take
@@ -16,7 +16,7 @@ import {
   noNewWorkStartRefusal,
   noNewWorkWaitLine,
 } from "@shared/deviceUpdateNudge";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { forgeSignInCardId } from "@shared/forges";
 import { inLanguage } from "@shared/i18n/current";
 import {
@@ -29,30 +29,30 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerSignIns, signInPlace } from "@shared/signIns";
 import { RUNS_ON_SOURCE_WORDS } from "@shared/taskPolicies";
 import { describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { deferred } from "../../../tests/helpers/deferred";
+} from "../../../tests/helpers/studioHarness";
 import { DeviceSetup } from "../devices/deviceSetup";
-import { crewmateComputersNote } from "../pi/piResources";
-import type { CrewMachines } from "../placed/crewMachines";
+import { helperComputersNote } from "../pi/piResources";
+import type { StudioMachines } from "../placed/studioMachines";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { seedTask } from "../tasks/seedTask";
 import { UNCONFIRMED_START_RETURNED } from "../tasks/taskStarts";
 import { seedProject } from "../workspace/seedProject";
-import { QUIT_SETTLE_MS } from "./crewRuntime";
+import { QUIT_SETTLE_MS } from "./studioRuntime";
 import { PLACED_WAIT_DAY_MS } from "./taskPlacement";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MINI = "mini";
 const MINI_NAME = "Mac mini";
 
-/** One computer that runs work, as the crew reads it; `reach.now` says whether it is in reach. */
+/** One computer that runs work, as the studio reads it; `reach.now` says whether it is in reach. */
 function oneComputer(options: { takesRepoless?: boolean } = {}) {
   const reach = { now: false };
   const machines = {
@@ -66,12 +66,12 @@ function oneComputer(options: { takesRepoless?: boolean } = {}) {
     served: async () => undefined,
     accountOf: () => undefined,
     cutOffOf: () => undefined,
-  } as unknown as CrewMachines;
+  } as unknown as StudioMachines;
   return { machines, reach };
 }
 
-function feed(events: FmEvent[]): string[] {
-  return events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : []));
+function feed(events: GmEvent[]): string[] {
+  return events.flatMap((event) => (event.type === "gm_note" ? [event.text] : []));
 }
 
 describe("where a task runs", () => {
@@ -79,7 +79,7 @@ describe("where a task runs", () => {
     let at = 1_000_000;
     const recallUpdateCard = vi.fn();
     const { machines } = oneComputer();
-    const { supervisor, tasks, events } = setup(fakeCrewmate(), {
+    const { supervisor, tasks, events } = setup(fakeHelper(), {
       machines,
       now: () => at,
       takesNoWorkUntilUpdated: (device) => device === MINI,
@@ -117,7 +117,7 @@ describe("where a task runs", () => {
     expect(recallUpdateCard).toHaveBeenCalledTimes(1);
   });
 
-  // INF-5442 behavior 3: this Mac already knew its work computer had to be
+  // An earlier task behavior 3: this Mac already knew its work computer had to be
   // updated before it could take a turn, and a new task still started there,
   // made its working copy and then waited. A computer in reach that takes no
   // new work until it is updated holds the task before it starts.
@@ -125,8 +125,8 @@ describe("where a task runs", () => {
     const recallUpdateCard = vi.fn();
     const { machines, reach } = oneComputer();
     reach.now = true;
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, events } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, events } = setup(helper, {
       machines,
       takesNoWorkUntilUpdated: (device) => device === MINI,
       recallUpdateCard,
@@ -146,23 +146,23 @@ describe("where a task runs", () => {
     // It never claims its start there, so no working copy is made there.
     expect(claimed).not.toHaveBeenCalled();
     expect(tasks.get("t-behind")).toMatchObject({ status: "open", deviceId: MINI });
-    expect(crewmate.promptCalls).toHaveLength(0);
+    expect(helper.promptCalls).toHaveLength(0);
     expect(feed(events)).toEqual([noNewWorkWaitLine('"Header"', MINI_NAME)]);
     expect(recallUpdateCard.mock.calls).toEqual([[MINI]]);
     const record = tasks.get("t-behind");
     expect(record && supervisor.placement.taskPlace(record)).toMatchObject({ noNewWork: true });
   });
 
-  // Intent: INF-6917's goal - where a task runs reads in the reader's language
-  // on the Tasks row, the Now panel, the crew summary and the phone's Tasks.
+  // Intent: An earlier task's goal - where a task runs reads in the reader's language
+  // on the Tasks row, the Now panel, the studio summary and the phone's Tasks.
   // The core sends the place's facts beside its English, so each reader words
   // another user of this Mac, not only a computer's own name.
   it("sends where a task runs as facts beside its English, for another user of this Mac as for another computer", () => {
     const machines = {
       ...oneComputer().machines,
       placeOf: () => signInPlace({ name: "Mac Studio", user: "builder", onThisMac: true }),
-    } as unknown as CrewMachines;
-    const { supervisor, tasks } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor, tasks } = setup(fakeHelper(), { machines });
     seedTask(tasks, {
       id: "t-there",
       title: "Footer",
@@ -183,12 +183,12 @@ describe("where a task runs", () => {
     });
   });
 
-  // The captain's Start of a backlog task held there is a wait, never a failed start.
-  it("keeps the captain's Start of a backlog task for a computer in reach that takes no new work as a wait, never a failed start", async () => {
+  // The person's Start of a backlog task held there is a wait, never a failed start.
+  it("keeps the person's Start of a backlog task for a computer in reach that takes no new work as a wait, never a failed start", async () => {
     const { machines, reach } = oneComputer();
     reach.now = true;
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper, {
       machines,
       takesNoWorkUntilUpdated: (device) => device === MINI,
     });
@@ -202,12 +202,12 @@ describe("where a task runs", () => {
     });
 
     const said = await supervisor.starts.startQueuedNow("t-asked", {
-      audience: "captain",
+      audience: "person",
       direct: true,
     });
     const key = tasks.get("t-asked")?.key;
     expect(said).toBe(noNewWorkStartRefusal(`${key} "Header"`, MINI_NAME, HERE.this));
-    expect(crewmate.promptCalls).toHaveLength(0);
+    expect(helper.promptCalls).toHaveLength(0);
     // Not returned to Backlog with Could not start: it waits there for the update.
     expect(tasks.get("t-asked")?.startNotice).toBeFalsy();
     expect(tasks.starts.startAttemptOf("t-asked")).toBeUndefined();
@@ -217,8 +217,8 @@ describe("where a task runs", () => {
   it("holds a task with no project for a computer too old to take one, and says so once", async () => {
     const { machines, reach } = oneComputer({ takesRepoless: false });
     reach.now = true;
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, events } = setup(crewmate, { machines });
+    const helper = fakeHelper();
+    const { supervisor, tasks, events } = setup(helper, { machines });
     seedTask(tasks, {
       id: "t-repoless",
       title: "Notes",
@@ -231,12 +231,12 @@ describe("where a task runs", () => {
     await supervisor.starts.dispatchQueuedTask("t-repoless");
     expect(tasks.get("t-repoless")).toMatchObject({ status: "open", deviceId: MINI });
     expect(feed(events)).toEqual([updateWaitLine(MINI_NAME, '"Notes"')]);
-    expect(crewmate.promptCalls).toHaveLength(0);
+    expect(helper.promptCalls).toHaveLength(0);
   });
 
   it("settles each lost start once contact is back: a recorded session started, none returns it to the queue, and one on a computer still out of reach keeps waiting", async () => {
     const { machines, reach } = oneComputer();
-    const { supervisor, tasks } = setup(fakeCrewmate(), { machines });
+    const { supervisor, tasks } = setup(fakeHelper(), { machines });
     /** A start accepted, claimed, then cut off before its session was confirmed. */
     const lost = (id: string, device?: string) => {
       seedTask(tasks, {
@@ -277,8 +277,8 @@ describe("where a task runs", () => {
   it("calls a placed task's turn running only while it streams and its computer is in reach", async () => {
     const { machines, reach } = oneComputer();
     reach.now = true;
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate, { machines });
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper, { machines });
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the meter",
       intent: intentOf("Fix the meter's unit."),
@@ -294,14 +294,14 @@ describe("where a task runs", () => {
     reach.now = false;
     expect(running()).toBe(false);
     reach.now = true;
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(running()).toBe(false);
   });
 
   it("refuses a task's own Runs on for closed work, a project the record lacks, and Automatic without a project", () => {
     const { machines } = oneComputer();
-    const { supervisor, tasks } = setup(fakeCrewmate(), { machines });
+    const { supervisor, tasks } = setup(fakeHelper(), { machines });
     seedTask(tasks, { id: "t-closed", title: "Old", status: "cancelled", repoId: null });
     seedTask(tasks, { id: "t-lost", title: "Lost", status: "queued", repoId: "gone" });
     seedTask(tasks, { id: "t-free", title: "Free", status: "queued", repoId: null });
@@ -325,8 +325,8 @@ describe("where a task runs", () => {
     const machines = {
       ...oneComputer().machines,
       computers: () => (listed.now ? [MINI] : []),
-    } as unknown as CrewMachines;
-    const { supervisor, tasks } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor, tasks } = setup(fakeHelper(), { machines });
     seedTask(tasks, {
       id: "t-asked",
       title: "Asked",
@@ -364,7 +364,7 @@ describe("where a task runs", () => {
 
   it("says why a task on Automatic has no computer yet, by how it starts", () => {
     const { machines } = oneComputer();
-    const { supervisor, tasks } = setup(fakeCrewmate(), {
+    const { supervisor, tasks } = setup(fakeHelper(), {
       automatic: { choose: async () => undefined },
       machines,
     });
@@ -395,12 +395,12 @@ describe("where a task runs", () => {
     });
   });
 
-  // INF-16993: Details' Computer choice named the first mate's own computer
+  // Details' Computer choice named the GM's own computer
   // by its placement row's English name, "This computer", whatever language
   // the person chose.
   it("says in Details that Automatic chose this computer, in the person's chosen language", () => {
     const { machines } = oneComputer();
-    const { supervisor, tasks } = setup(fakeCrewmate(), {
+    const { supervisor, tasks } = setup(fakeHelper(), {
       automatic: { choose: async () => undefined },
       machines,
     });
@@ -420,7 +420,7 @@ describe("where a task runs", () => {
         physicalComputerId: "a".repeat(64),
         orderId: "order-1",
         demand: { cpu: 0.5, memoryBytes: 2 * 1024 ** 3 },
-        model: { provider: "fm-mock", id: "mock-1" },
+        model: { provider: "gm-mock", id: "mock-1" },
         acceptedFallback: false,
         requirements: { tools: [] },
         candidateCount: 1,
@@ -440,17 +440,17 @@ describe("where a task runs", () => {
     );
   });
 
-  it("tells a crewmate and the first mate to hand the captain files on a card only where that computer takes them (INF-3757)", () => {
-    // An older computer's emit_card has no files: its crewmate keeps the old way.
+  it("tells a helper and the GM to hand the person files on a card only where that computer takes them", () => {
+    // An older computer's emit_card has no files: its helper keeps the old way.
     const takes = { now: false };
     const machines = {
       ...oneComputer().machines,
       takesCardFiles: () => takes.now,
-    } as unknown as CrewMachines;
-    const { supervisor } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor } = setup(fakeHelper(), { machines });
     expect(supervisor.placement.computersFor(MINI).computers?.cardFiles).toBe(false);
     expect(supervisor.placement.everyComputerTakesCardFiles()).toBe(false);
-    // A crewmate on the home always has them.
+    // A helper on the home always has them.
     expect(supervisor.placement.computersFor(LOCAL_MACHINE_ID).computers).not.toHaveProperty(
       "cardFiles",
     );
@@ -459,60 +459,60 @@ describe("where a task runs", () => {
     expect(supervisor.placement.everyComputerTakesCardFiles()).toBe(true);
   });
 
-  // Intent: INF-7554, piece 1 of the approved plan - a crewmate on the first
-  // mate's computer learns which computers that computer reaches with the
-  // captain's own SSH, so it carries out a brief that acts there instead of
+  // Intent: Piece 1 of the approved plan - a helper on the
+  // GM's computer learns which computers that computer reaches with the
+  // person's own SSH, so it carries out a brief that acts there instead of
   // refusing it; its stamped note never holds the address or the state.
-  it("tells only a crewmate on the first mate's computer which computers it reaches over SSH (INF-7554)", () => {
+  it("tells only a helper on the GM's computer which computers it reaches over SSH", () => {
     const machines = {
       ...oneComputer().machines,
       reachedBySsh: (device: string) => device === MINI,
-    } as unknown as CrewMachines;
-    const { supervisor } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor } = setup(fakeHelper(), { machines });
     const home = supervisor.placement.computersFor(LOCAL_MACHINE_ID).computers;
     expect(home?.workers).toEqual([{ name: MINI_NAME, ssh: true }]);
-    const note = crewmateComputersNote(home!);
+    const note = helperComputersNote(home!);
     expect(note).toContain(
       `${MINI_NAME}, which runs work and which this computer reaches with the user's own SSH`,
     );
     expect(note).toContain(
       "when your brief names its SSH address and the step, run that one step there with ssh at that address",
     );
-    // The crewmate on the Mac mini itself is told nothing of this computer's SSH.
+    // The helper on the Mac mini itself is told nothing of this computer's SSH.
     const there = supervisor.placement.computersFor(MINI).computers;
     expect(there?.workers).toEqual([{ name: MINI_NAME }]);
-    expect(crewmateComputersNote(there!)).not.toContain("SSH");
+    expect(helperComputersNote(there!)).not.toContain("SSH");
   });
 
-  // Intent: INF-8443's approved plan, part 1 - the served text names a
+  // Intent: An approved plan, part 1 - the served text names a
   // renamed computer by its chosen name and once by its own, so either word
-  // from the captain resolves.
-  it("names a computer the captain renamed by that name and once by its own in a crewmate's list", () => {
+  // from the person resolves.
+  it("names a computer the person renamed by that name and once by its own in a helper's list", () => {
     const machines = {
       ...oneComputer().machines,
       nameOf: () => "Build box",
       ownWordOf: () => MINI_NAME,
       placeOf: () => ({ label: "Build box", where: "on Build box", who: "Build box" }),
-    } as unknown as CrewMachines;
-    const { supervisor } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor } = setup(fakeHelper(), { machines });
     const home = supervisor.placement.computersFor(LOCAL_MACHINE_ID).computers;
     expect(home?.workers).toEqual([{ name: "Build box", ownName: MINI_NAME }]);
-    expect(crewmateComputersNote(home!)).toContain(
+    expect(helperComputersNote(home!)).toContain(
       `Build box (also called ${MINI_NAME}), which runs work`,
     );
   });
 
-  // Intent: INF-8443's approved plan, part 1 - a renamed computer's own name
+  // Intent: An approved plan, part 1 - a renamed computer's own name
   // still selects it, so a task placed by that name lands where it did on
-  // main, even for another user on this Mac, whose crew word is its user.
+  // main, even for another user on this Mac, whose studio word is its user.
   it("places a task on a renamed computer by its chosen name or its own, never by its user word", () => {
     const machines = {
       ...oneComputer().machines,
       nameOf: () => "Studio box",
       ownNameOf: () => "Mac Studio",
       ownWordOf: () => "Builder",
-    } as unknown as CrewMachines;
-    const { supervisor } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor } = setup(fakeHelper(), { machines });
     expect(supervisor.placement.resolveRunsOn("studio box")).toBe(MINI);
     expect(supervisor.placement.resolveRunsOn("Mac Studio")).toBe(MINI);
     expect(() => supervisor.placement.resolveRunsOn("Builder")).toThrow(
@@ -522,14 +522,14 @@ describe("where a task runs", () => {
 
   // Intent: outside request #341 and docs/devices.md, "What a computer can
   // do": a computer whose Can take work is off is offered no new task. The
-  // first mate's Runs on is refused with the way to turn it on, and a task
+  // GM's Runs on is refused with the way to turn it on, and a task
   // whose own Runs on names it starts on this Mac instead.
   it("places no new task on a computer whose Can take work is off", () => {
     const machines = {
       ...oneComputer().machines,
       takesNewWork: (device: string) => device !== MINI,
-    } as unknown as CrewMachines;
-    const { supervisor, tasks } = setup(fakeCrewmate(), { machines });
+    } as unknown as StudioMachines;
+    const { supervisor, tasks } = setup(fakeHelper(), { machines });
     seedTask(tasks, {
       id: "t-asked",
       title: "Asked",
@@ -550,7 +550,7 @@ describe("where a task runs", () => {
     });
   });
 
-  // INF-11366's approved plan, part 3: an unsafe data reader runs, with the
+  // An approved plan, part 3: an unsafe data reader runs, with the
   // same fence, on a computer that lists `fenced-reader`, and stays on this
   // Mac for any other, on Automatic, or with no project, whose empty
   // folder only this Mac gives it (docs/agents-reach.md).
@@ -560,8 +560,8 @@ describe("where a task runs", () => {
         ...oneComputer().machines,
         listsChange: (device: string, change: string) =>
           lists && device === MINI && change === "fenced-reader",
-      } as unknown as CrewMachines;
-      const { supervisor, tasks, db } = setup(fakeCrewmate(), { machines });
+      } as unknown as StudioMachines;
+      const { supervisor, tasks, db } = setup(fakeHelper(), { machines });
       seedProject(db, {
         id: "meter",
         name: "meter",
@@ -585,7 +585,7 @@ describe("where a task runs", () => {
     expect(placeOf(true, MINI, false)).toBeNull();
   });
 
-  // Intent: INF-4461, main's failing check - docs/helper.md, "A quit lifts no
+  // Intent: Main's failing check - docs/work-mode.md, "A quit lifts no
   // more of these gates". A computer's new sign-in starts the tasks held for
   // it one after another; a quit during one of those starts, after which the
   // host closes its database, leaves the rest held for that computer's next
@@ -594,7 +594,7 @@ describe("where a task runs", () => {
   it("lifts no more holds for a computer's own sign-in once a quit came during one held task's start", async () => {
     const reached = deferred<void>();
     const held = deferred<void>();
-    const { supervisor, tasks, sessions, db } = setup(fakeCrewmate());
+    const { supervisor, tasks, sessions, db } = setup(fakeHelper());
     vi.mocked(sessions.open).mockImplementationOnce(async () => {
       reached.resolve();
       await held.promise;
@@ -607,7 +607,7 @@ describe("where a task runs", () => {
         title: "website",
         prompt: "Fix the footer.",
         status: "queued",
-        gate: { kind: "captain", ref },
+        gate: { kind: "person", ref },
       });
     const resuming = supervisor.placement.resumeDeviceForgeSignInTasks(MINI, "gitlab.com");
     await reached.promise;
@@ -619,13 +619,13 @@ describe("where a task runs", () => {
     held.resolve();
     await expect(resuming).resolves.toBeUndefined();
   });
-  // INF-9012 review: an Automatic task held on the Mac mini's own GitHub
+  // An earlier task review: an Automatic task held on the Mac mini's own GitHub
   // sign-in is not bound to it, so once it started on this computer its
   // wait stayed recorded and the next wait for that sign-in, after the
   // Mac mini signed in and its sign-in lapsed, raised no card.
   it("raises a computer's GitHub card for the next wait after a task held on it started on this computer", async () => {
     const { machines } = oneComputer();
-    const { supervisor, tasks, cards } = setup(fakeCrewmate(), { machines });
+    const { supervisor, tasks, cards } = setup(fakeHelper(), { machines });
     for (const id of ["t-first", "t-second"])
       seedTask(tasks, { id, title: "website", prompt: "Fix the footer.", status: "queued" });
     const first = tasks.get("t-first");
@@ -644,11 +644,11 @@ describe("where a task runs", () => {
     expect(cards().map((shown) => shown.id)).toContain(card);
   });
 
-  // INF-9012 review: the computer's sign-in resumes a task held on it, and
+  // An earlier task review: the computer's sign-in resumes a task held on it, and
   // that task starting there still says the wait's last line.
   it("says a task held on a computer's own GitHub sign-in started there after that sign-in", async () => {
     const { machines } = oneComputer();
-    const { supervisor, tasks, events } = setup(fakeCrewmate(), { machines });
+    const { supervisor, tasks, events } = setup(fakeHelper(), { machines });
     seedTask(tasks, {
       id: "t-held",
       title: "website",
@@ -675,7 +675,7 @@ describe("where a task runs", () => {
   // held again after it came down raises it again.
   it("takes a computer's GitHub card down once no task waits for that sign-in and no project runs there", async () => {
     const { machines } = oneComputer();
-    const { supervisor, tasks, repos, db, cards } = setup(fakeCrewmate(), { machines });
+    const { supervisor, tasks, repos, db, cards } = setup(fakeHelper(), { machines });
     const forge = { kind: "forge", host: "github.com" } as const;
     const card = forgeSignInCardId("github.com", MINI);
     const shown = () => cards().some((one) => one.id === card);
@@ -689,7 +689,7 @@ describe("where a task runs", () => {
     await tick();
     expect(shown()).toBe(true);
 
-    // The captain's Start lifts the wait first; refused again, it waits again.
+    // The person's Start lifts the wait first; refused again, it waits again.
     tasks.placement.setGate("t-second", null, "started on request");
     await tick();
     expect(shown()).toBe(false);
@@ -717,7 +717,7 @@ describe("where a task runs", () => {
     "keeps a computer's GitHub card up exactly while a task waits there or a project runs there unsigned, over every order opening %s",
     async (first) => {
       const { machines } = oneComputer();
-      const { supervisor, tasks, repos, db, cards } = setup(fakeCrewmate(), { machines });
+      const { supervisor, tasks, repos, db, cards } = setup(fakeHelper(), { machines });
       const card = forgeSignInCardId("github.com", MINI);
       const forge = { kind: "forge", host: "github.com" } as const;
       const meter = seedProject(db, {
@@ -794,7 +794,7 @@ describe("where a task runs", () => {
               supervisor.intake.dropTask(ids[name] as string, { reason: "done elsewhere" });
             } else {
               await supervisor.starts.startQueuedNow(ids[name] as string, {
-                audience: "captain",
+                audience: "person",
                 direct: true,
               });
             }
@@ -850,7 +850,7 @@ type DeviceTaskState = "new" | "held" | "started" | "dropped";
 type DeviceModel = { A: DeviceTaskState; B: DeviceTaskState; runsOn: boolean; signedIn: boolean };
 /**
  * hold: a task is held there for want of that computer's sign-in. start: the
- * captain's Start. drop: the first mate drops it. runsOn and runsOff: the
+ * person's Start. drop: the GM drops it. runsOn and runsOff: the
  * project's Runs on names that computer, then no computer. signIn: that
  * computer reports its GitHub sign-in.
  */

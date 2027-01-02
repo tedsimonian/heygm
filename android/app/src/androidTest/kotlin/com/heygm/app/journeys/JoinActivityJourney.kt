@@ -11,7 +11,7 @@ import org.junit.runner.RunWith
 
 /**
  * The `join-activity` part (scripts/android-test-plan.ts), what the iPhone's `testActivityAndCatchUp` checks: Activity
- * lists the computer's lines newest last, the empty stage is the crew alone with no pager, and a phone out of reach says
+ * lists the computer's lines newest last, the empty stage is the studio alone with no pager, and a phone out of reach says
  * so once, offers Forget and Your computer from the reach line, then catches up with what changed meanwhile.
  *
  * Data: the join note, the review finding closed as the first join journey closes it, and a recorded report while away.
@@ -37,7 +37,7 @@ class JoinActivityJourney : Journey() {
         picture("activity")
         tab("home")
 
-        // The empty stage is the crew alone: no pager and no placeholder words.
+        // The empty stage is the studio alone: no pager and no placeholder words.
         home("empty-cards")
         assertTrue("The stage empties", waitForGone(By.res("card-title")))
         requireAbsent(By.res("card-pager"), "unexpected")

@@ -11,7 +11,7 @@ import { runRefusalLines, terminalQuestion } from "./runHandOver";
  * real move, is ./runHandOver.integration.test.ts.
  */
 
-const NAMES = { from: "Firstmate 3000", to: "HeyGM" };
+const NAMES = { from: "GM 3000", to: "HeyGM" };
 
 function terminal() {
   const input = new PassThrough();

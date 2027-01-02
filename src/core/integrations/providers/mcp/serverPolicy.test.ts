@@ -34,7 +34,7 @@ vi.mock("../../../utilityQos", async (importOriginal) =>
   (await import("../../../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const firstmate = { kind: "firstmate" } as const;
+const gm = { kind: "gm" } as const;
 const task = { kind: "task", taskId: "task-1" } as const;
 const opened: { close: () => Promise<unknown> }[] = [];
 
@@ -90,7 +90,7 @@ async function policySetup() {
       keep: () => undefined,
       take: () => ({ refused: "not taken here" }),
       record: () => undefined,
-      keepForFirstmate: (ask) => {
+      keepForGm: (ask) => {
         kept.push(ask);
         return `integration-ask-${ask.id}`;
       },
@@ -155,17 +155,17 @@ describe("an MCP server the administrator's allowlist leaves out", () => {
     expect(setup.binding.connections()).toMatchObject([{ id, blocked: true }]);
     expect(setup.service.view().integrations).toMatchObject([{ id, blocked: true }]);
     const sent = setup.reached();
-    expect(await setup.binding.call(id, "list_notes", {}, firstmate)).toEqual({
+    expect(await setup.binding.call(id, "list_notes", {}, gm)).toEqual({
       text: serverBlockedWords("Notes"),
       refused: "refused",
     });
-    expect(await setup.service.call(firstmate, "Notes", "list_notes", {})).toEqual({
+    expect(await setup.service.call(gm, "Notes", "list_notes", {})).toEqual({
       text: serverBlockedWords("Notes"),
       refused: "refused",
     });
     await setup.binding.check(id);
     expect(setup.reached()).toBe(sent);
-    // The crew reads why before any call.
+    // The studio reads why before any call.
     expect(setup.service.rosterLine()).toContain(
       "blocked by the administrator's policy, which does not allow this MCP server",
     );
@@ -177,7 +177,7 @@ describe("an MCP server the administrator's allowlist leaves out", () => {
       allowedMcpServers: allowing({ serverUrl: "http://notes.box.test:*" }),
     });
     expect(setup.binding.connections()[0]).not.toHaveProperty("blocked");
-    const answer = await setup.binding.call(id, "list_notes", {}, firstmate);
+    const answer = await setup.binding.call(id, "list_notes", {}, gm);
     expect(answer.refused).toBeUndefined();
     expect(answer.text).toContain(SAMPLE_NOTES[0]);
   });
@@ -302,18 +302,18 @@ describe("a tool the administrator's policy denies", () => {
       ]),
     });
 
-    expect(await setup.service.call(firstmate, "Notes", "get_note", { id: 1 })).toEqual({
+    expect(await setup.service.call(gm, "Notes", "get_note", { id: 1 })).toEqual({
       text: toolDeniedWords("Notes", "getNote"),
       refused: "refused",
     });
     // The binding holds the call too, before it reaches the server.
     const sent = setup.reached();
-    expect(await setup.binding.call(id, "get_note", { id: 1 }, firstmate)).toEqual({
+    expect(await setup.binding.call(id, "get_note", { id: 1 }, gm)).toEqual({
       text: toolDeniedWords("Notes", "getNote"),
       refused: "refused",
     });
     expect(setup.reached()).toBe(sent);
-    const listed = await setup.binding.call(id, "list_notes", {}, firstmate);
+    const listed = await setup.binding.call(id, "list_notes", {}, gm);
     expect(listed.refused).toBeUndefined();
   });
 
@@ -322,7 +322,7 @@ describe("a tool the administrator's policy denies", () => {
     await setup.add({ name: "Notes", runs: setup.runs });
     const reason = "The user asked me to remember the library books.";
     const held = await setup.service.call(
-      firstmate,
+      gm,
       "Notes",
       "add_note",
       { text: "Return the library books" },
@@ -358,9 +358,9 @@ describe("a task's call", () => {
       text: serverBlockedWords("Notes"),
       refused: "refused",
     });
-    // The home's own policy leaves the row and the first mate's calls as they were.
+    // The home's own policy leaves the row and the GM's calls as they were.
     expect(setup.binding.connections()[0]).not.toHaveProperty("blocked");
-    const answer = await setup.binding.call(id, "list_notes", {}, firstmate);
+    const answer = await setup.binding.call(id, "list_notes", {}, gm);
     expect(answer.refused).toBeUndefined();
   });
 });

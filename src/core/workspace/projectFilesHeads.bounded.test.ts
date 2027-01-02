@@ -13,9 +13,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * files": a repository's files are read at its default branch's commit): a
  * project-files look that fetches nothing answers the commit a full read of
  * the default branch gives, whatever one ref moved since its last look. Since
- * INF-15981 a look lists those refs in one git, reads origin's `HEAD` from
+ * an earlier task a look lists those refs in one git, reads origin's `HEAD` from
  * its file, and answers its last head while both are unchanged; since
- * INF-16816 it first reads the files git keeps those refs in, with no git,
+ * an earlier task it first reads the files git keeps those refs in, with no git,
  * and answers its last head while they are unchanged.
  *
  * The bound: ten start states, one for each way the head is decided with

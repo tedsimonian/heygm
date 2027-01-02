@@ -9,9 +9,9 @@ import { describe, expect, it } from "vitest";
 import { ctx, head, later, review, scenario } from "../../../tests/helpers/keyboardCloseValidation";
 import { decideValidation, recordValidation, retiredCheckAsks } from "./liveValidation";
 
-// INF-1824's accepted plan, built from the three records that drew it: one
+// An accepted plan, built from the three records that drew it: one
 // approval per check, a version's gaps on one checklist, accepted gaps that last.
-describe("INF-1824: one approval per check and one card for a version's gaps", () => {
+describe("one approval per check and one card for a version's gaps", () => {
   const third = "d".repeat(40);
   const claudeCheck: ValidationScenario = {
     id: "claude-real-turn",
@@ -46,7 +46,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
       { ...ctx, head: at },
     );
   // The yeses the task keeps, as TaskDeliveries.decideLiveValidation keeps
-  // each yes to a check (INF-4446), none taken back.
+  // each yes to a check, none taken back.
   const kept = (state: LiveValidation) =>
     state.permissions.flatMap((item) =>
       item.yes
@@ -156,7 +156,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     };
   };
 
-  it("INF-1723: script fixes and reruns ride the first approval, so its checks take two approvals, not eight", () => {
+  it("script fixes and reruns ride the first approval, so its checks take two approvals, not eight", () => {
     let state = planned([claudeCheck]);
     expect(() => observed(state, head, "before-approval")).toThrow("needs your approval");
     state = decide(
@@ -167,7 +167,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
       "approve-claude-run",
       ["claude-run"],
     );
-    // Script fixes, a rerun and a model the captain picked: no new ask.
+    // Script fixes, a rerun and a model the person picked: no new ask.
     state = observed(state, head, "first-run");
     state = observed(state, later, "after-script-fix");
     state = observed(state, later, "run-once-more");
@@ -216,8 +216,8 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(() => observed(costlier, third, "costlier")).toThrow(claudeCheck.id);
   });
 
-  it("INF-5122: a run that passed before its check approval is this version's proof once approved, with no second run", () => {
-    // INF-4941: a Linux packages check passed on the reviewed version before its approval
+  it("a run that passed before its check approval is this version's proof once approved, with no second run", () => {
+    // A Linux packages check passed on the reviewed version before its approval
     // and ran again for 113 minutes after it, on the same version, only to count.
     let state = planned([claudeCheck]);
     expect(() => observed(state, head, "passed-before-approval")).toThrow(
@@ -267,11 +267,11 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     });
   });
 
-  // INF-11899 part G: a gap's yes counts after a commit too, while the gap it
+  // A gap's yes counts after a commit too, while the gap it
   // showed still stands, so a builder's fix need not wait on its gap card.
-  it("INF-6250 finding 2: a yes to a check or a standing gap counts after the crewmate commits again", () => {
-    // INF-2279: the crewmate committed a repair while its check card waited,
-    // and the captain's Allow click approved nothing.
+  it("a yes to a check or a standing gap counts after the helper commits again", () => {
+    // The helper committed a repair while its check card waited,
+    // and the person's Allow click approved nothing.
     let state = observed(planned([claudeCheck, codexCheck]), head, "no-sign-ins", [
       claudeCheck.id,
       codexCheck.id,
@@ -312,10 +312,10 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(state.runs.at(-1)?.checkApprovals).toEqual(["codex-run"]);
   });
 
-  // INF-9366 finding 2: on INF-8992 the crewmate reworded only its check's
-  // signal while the card waited, and the captain's Allow 37 minutes later
+  // On an earlier task the helper reworded only its check's
+  // signal while the card waited, and the person's Allow 37 minutes later
   // was refused over words the card never showed.
-  it("INF-9366 finding 2: a check card's yes counts through a rewording of fields it did not show", () => {
+  it("a check card's yes counts through a rewording of fields it did not show", () => {
     let state = planned([claudeCheck]);
     state = recordValidation(
       ask(state, {
@@ -353,7 +353,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     ]);
   });
 
-  it("INF-9366 finding 2: a plan that changes what a waiting check card showed, or drops the check, expires its ask then", () => {
+  it("a plan that changes what a waiting check card showed, or drops the check, expires its ask then", () => {
     let state = planned([claudeCheck, codexCheck]);
     for (const [request, check, card] of [
       ["claude-run", claudeCheck, "claude-card"],
@@ -415,7 +415,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
 
   // Formal verification, bounded check: every subset of five fields reworded
   // while the card waits, three the card shows and two it does not.
-  it("INF-9366 finding 2: a waiting check card's yes counts exactly when no field it showed changed", () => {
+  it("a waiting check card's yes counts exactly when no field it showed changed", () => {
     const rewordings: [keyof ValidationScenario, string][] = [
       ["action", "Run two helper turns on a real Claude model."],
       ["resources", "Your Claude and Codex sign-ins, through the app"],
@@ -456,7 +456,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     }
   });
 
-  it("INF-9366 finding 2: a gap's click still compares every field of its check", () => {
+  it("a gap's click still compares every field of its check", () => {
     let state = observed(planned([claudeCheck]), head, "no-sign-in", [claudeCheck.id]);
     state = recordValidation(
       ask(state, gapRequest(state, claudeCheck.id, "claude-gap")),
@@ -494,7 +494,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     );
     for (const check of checks) state = ask(state, gapRequest(state, check.id, `gap-${check.id}`));
     const ids = checks.map((check) => `gap-${check.id}`);
-    // The captain unticks one row: it stays held.
+    // The person unticks one row: it stays held.
     const partial = decide(state, "gaps-r1", ids, head, ids.slice(0, 3));
     expect(partial.permissions.map((item) => item.state)).toEqual([
       "approved",
@@ -549,7 +549,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(() => decide(effect, "both", ["gap-one", "shared-comment"])).toThrow("only one");
   });
 
-  it("INF-1731: a reworded check keeps its accepted gap, so the gap is asked about once", () => {
+  it("a reworded check keeps its accepted gap, so the gap is asked about once", () => {
     const twoComputers = {
       ...scenario,
       id: "gap-two-computers",
@@ -582,8 +582,8 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(state.permissions.filter((item) => item.request.kind === "gap")).toHaveLength(1);
   });
 
-  // INF-3751: an approval covers the captain's own words for what a run uses
-  // and costs. Built from INF-3565's record, whose third plan paraphrased its
+  // An approval covers the person's own words for what a run uses
+  // and costs. Built from an earlier task's record, whose third plan paraphrased its
   // two approved checks' words and whose fourth put them back word for word.
   const forkCheck: ValidationScenario = {
     id: "reviewed-fork-approval",
@@ -607,7 +607,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
   const storyCheck: ValidationScenario = {
     id: "contributor-story-preservation",
     source:
-      "Accepted piece A and crew-title choice: keep contributor words and put the helpers story in a comment and merged commit.",
+      "Accepted piece A and studio-title choice: keep contributor words and put the helpers story in a comment and merged commit.",
     importance: "required",
     action:
       "Use the actual app on both host stand-ins to prepare and publish the fork story, queue the reviewed version and observe the final squash payload.",
@@ -656,7 +656,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     return planned(paraphrased, state);
   };
 
-  it("INF-3751: a plan that puts the approved words back restores both approvals, with no new question", () => {
+  it("a plan that puts the approved words back restores both approvals, with no new question", () => {
     const paraphrase = approvedThenParaphrased();
     expect(approvalStates(paraphrase)).toEqual(["expired", "expired"]);
     expect(() => observed(paraphrase, head, "paraphrased")).toThrow(forkCheck.id);
@@ -669,9 +669,9 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(answeredCards(restored)).toBe(2);
   });
 
-  it("INF-3751: a record an earlier build left expired heals on its next write", () => {
+  it("a record an earlier build left expired heals on its next write", () => {
     // The earlier build's fourth plan put the words back and left both
-    // approvals expired, as INF-3565's saved record holds them.
+    // approvals expired, as an earlier task's saved record holds them.
     const saved = structuredClone(approvedThenParaphrased());
     saved.scenarioRevision += 1;
     saved.scenarios = [forkCheck, storyCheck];
@@ -688,7 +688,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(healed.stateRevision).toBeGreaterThan(saved.stateRevision ?? 0);
   });
 
-  it("INF-3751: a newer no to the same words, the no itself and an ask whose card ended are never restored", () => {
+  it("a newer no to the same words, the no itself and an ask whose card ended are never restored", () => {
     let state = planned([forkCheck, storyCheck]);
     for (const [id, check] of [
       ["fork-yes", forkCheck],
@@ -745,9 +745,9 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     );
   });
 
-  // INF-4446: a yes the captain already gave approves the check a crewmate
-  // names it for, never past what the captain said since or a costlier run.
-  it("INF-4446: a kept yes approves its named check only for the declared cost, and never over the captain's newer no", () => {
+  // A yes the person already gave approves the check a helper
+  // names it for, never past what the person said since or a costlier run.
+  it("a kept yes approves its named check only for the declared cost, and never over the person's newer no", () => {
     const yes = { card: "card-yes", words: "Use my plan for real turns", at: 2 };
     const named = (state: LiveValidation, id: string) =>
       recordValidation(
@@ -764,7 +764,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     const costlierCheck = { ...claudeCheck, cost: "Ten turns of your plan" };
     const costlier = planned([costlierCheck], approved);
     expect(checkApproval(costlier, costlierCheck, [yes])).toBeUndefined();
-    // The captain declined this check on a card after the yes.
+    // The person declined this check on a card after the yes.
     const asked = recordValidation(
       ask(planned([claudeCheck]), {
         kind: "request",

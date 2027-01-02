@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CardService } from "../../src/core/orchestrator/cardService";
-import { appPathsFor, crewmateSessionsDir } from "../../src/core/paths";
+import { appPathsFor, helperSessionsDir } from "../../src/core/paths";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -33,7 +33,7 @@ const reading = (state: "pending" | "success"): CheckSnapshot => ({
 });
 
 /**
- * One query, as a crewmate's card asks it: every lane's minutes summed
+ * One query, as a helper's card asks it: every lane's minutes summed
  * across the tasks closed in the last seven days, and how many tasks.
  */
 const WEEK_QUERY =
@@ -43,17 +43,17 @@ const WEEK_QUERY =
 function weekCardBody(): string {
   const rows = TASK_TIME_LANES.map(
     (lane) =>
-      `<div class="inf-row" data-lane="${lane}"><span>${lane}</span><span data-bar style="display:inline-block;height:10px;background:var(--accent);width:0"></span><span class="inf-mono" data-minutes>0</span></div>`,
+      `<div class="gm-row" data-lane="${lane}"><span>${lane}</span><span data-bar style="display:inline-block;height:10px;background:var(--accent);width:0"></span><span class="gm-mono" data-minutes>0</span></div>`,
   ).join("");
   return (
     "<p>Tasks with kept time this week: <b data-tasks>0</b></p>" +
-    "<p class='inf-muted'>Answers: <span data-answers>0</span><span data-mount></span><span data-refused></span></p>" +
+    "<p class='gm-muted'>Answers: <span data-answers>0</span><span data-mount></span><span data-refused></span></p>" +
     `<figure aria-label="Minutes by lane">${rows}` +
     "<script>(function () {" +
     "var since = Date.now() - 7 * 24 * 60 * 60 * 1000, answers = 0;" +
     // Which mount of the frame drew it, so a redraw reads apart from a fresh mount.
     "document.querySelector('[data-mount]').dataset.mount = String(Math.random());" +
-    `inf.subscribe("sql", { sql: ${JSON.stringify(WEEK_QUERY)}, params: [since] }, function (value) {` +
+    `gm.subscribe("sql", { sql: ${JSON.stringify(WEEK_QUERY)}, params: [since] }, function (value) {` +
     // A refused read arrives as a value, `{ refused, message }`, never as an error.
     "if (value.refused) { document.querySelector('[data-refused]').textContent = value.refused; return; }" +
     "var most = 1, tasks = 0; answers += 1;" +
@@ -83,11 +83,11 @@ function seed(userDataDir: string) {
     now,
     tasks,
     cardStore: new CardStore(db),
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -117,7 +117,7 @@ function seed(userDataDir: string) {
       accountId: null,
       assignee: "helper 7",
     });
-    const sessions = crewmateSessionsDir(appPathsFor(userDataDir), task.id);
+    const sessions = helperSessionsDir(appPathsFor(userDataDir), task.id);
     mkdirSync(sessions, { recursive: true });
     const sessionFile = join(sessions, `${iso(5).replace(/[:.]/g, "-")}_pi-${id}.jsonl`);
     writeFileSync(
@@ -172,7 +172,7 @@ function seed(userDataDir: string) {
     },
     status: "idle",
   });
-  cards.emitCrewmateCard(
+  cards.emitHelperCard(
     weekly.id,
     {
       id: "week-time",
@@ -215,7 +215,7 @@ async function keptOf(page: Page, id: string): Promise<KeptRow[]> {
 /**
  * The plan for outside request #457, part time-across-tasks: "At each
  * close, the record keeps the task's whole time and each lane's minutes
- * once. A published view, v_task_time_v1, lets the first mate chart a week
+ * once. A published view, v_task_time_v1, lets the GM chart a week
  * of tasks on a card and lets a personal panel sum them." Tasks closed
  * before keep no row, and nothing is guessed for them.
  */

@@ -1,5 +1,7 @@
 import { homedir, userInfo } from "node:os";
 import { resolve } from "node:path";
+import type { HostPresence } from "@core/host";
+import { hostPlatform } from "@core/platform";
 import {
   type AgentRunEnd,
   type KickOutcome,
@@ -15,11 +17,9 @@ import {
   setRunAgentAtLogin,
   startRunAgent,
   stopRunAgent,
-} from "@core/helper/runAgent";
-import { userUnitsDir } from "@core/helper/serviceLifecycle";
-import { type RunInstance, windowsAccount } from "@core/helper/windowsTask";
-import type { HostPresence } from "@core/host";
-import { hostPlatform } from "@core/platform";
+} from "@core/workMode/runAgent";
+import { userUnitsDir } from "@core/workMode/serviceLifecycle";
+import { type RunInstance, windowsAccount } from "@core/workMode/windowsTask";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import type { BuildFlavor } from "@shared/userDataFolders";
@@ -29,9 +29,9 @@ import type { WorkContext } from "./workContext";
 
 /**
  * The window's starter for the command (docs/run.md, "The window starts
- * it"; INF-1352's plan, piece 7): what the window asks of this account's
- * service manager to run its first mate in a program of its own, through
- * the agent `src/core/helper/runAgent.ts` sets up.
+ * it"; a plan, piece 7): what the window asks of this account's
+ * service manager to run its GM in a program of its own, through
+ * the agent `src/core/workMode/runAgent.ts` sets up.
  */
 export type CommandStarter = {
   /** Sets the agent up and starts the run; false where it cannot start here. */
@@ -100,7 +100,7 @@ function homePinned(env: NodeJS.ProcessEnv): boolean {
 
 /**
  * Who keeps the run: the work's own service manager on a Mac and Linux, and
- * on Windows this user's Task Scheduler (@core/helper/windowsTask), which
+ * on Windows this user's Task Scheduler (@core/workMode/windowsTask), which
  * keeps the work's own task there too. A development run stands in schtasks with
  * `HEYGM_SCHTASKS`; one whose data a test isolated names a stand-in or
  * sets up nothing, as a Mac's and Linux's do.
@@ -120,14 +120,14 @@ function runManagerOf(options: {
 }
 
 /**
- * The starter, or null where the window runs its first mate itself: with no
+ * The starter, or null where the window runs its GM itself: with no
  * service manager to start it (another system, or a test that stands in
  * none), for a data folder the person named with a switch, and for an
  * installed app whose home is pinned away from the account's own, each a
  * folder a run started by the service manager would not open. A development run, a
  * test with isolated data among them, starts a command only when it asks to
  * (`WINDOW_STARTS_RUN`), so `pnpm dev` and every other journey keep the
- * window's own first mate and the code they run; an installed app with
+ * window's own GM and the code they run; an installed app with
  * isolated data never starts one.
  */
 export function commandStarter(options: {
@@ -231,7 +231,7 @@ export async function letViewAgentGo(starter: CommandStarter | null): Promise<vo
 /**
  * Start at login starts the command where the window starts it, never the
  * window: a login item the window had moves to the command once the service
- * manager took it, since a window whose start failed runs its first mate
+ * manager took it, since a window whose start failed runs its GM
  * itself and keeps its own.
  */
 export async function moveLoginToCommand(

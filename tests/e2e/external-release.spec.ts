@@ -22,7 +22,7 @@ test("a verified external release closes reported work, not a dismissed note, an
   const userDataDir = scratchDir("heygm-release-settle-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = "fm/task-released";
+  const branch = "heygm/task-released";
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -59,7 +59,7 @@ test("a verified external release closes reported work, not a dismissed note, an
   new CardStore(db).upsert({
     id: "card-released-note",
     taskId: "released",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: RELEASE_NOTE_TITLE,
     meta: "helper 1",
@@ -111,7 +111,7 @@ test("a verified external release closes reported work, not a dismissed note, an
     await pressRow(page, (await row.getAttribute("data-now-key")) ?? "");
     // The row shows the completion note; the record remains available through Show Info.
     await runFromSearch(launched.app, page, "cards.show-info");
-    // The closed line leads the Info tab in the card itself (INF-2261).
+    // The closed line leads the Info tab in the card itself.
     await expect(recordCard(page).getByText(/Released/)).toBeVisible();
     await page.screenshot({
       path: test.info().outputPath("external-release-done.png"),

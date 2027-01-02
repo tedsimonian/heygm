@@ -18,7 +18,7 @@ import { AwayFile } from "../storage/awayFile";
 
 /**
  * What the home keeps of one task's conversation on a computer that runs
- * work, in `crewmates/<task>/placed/` (docs/helper.md, "Work requests"):
+ * work, in `helpers/<task>/placed/` (docs/work-mode.md, "Work requests"):
  *
  * - `calls.jsonl`, each callback's answer or refusal, kept before it is
  *   returned, so a callback asked again after a drop is answered from here,
@@ -91,7 +91,7 @@ export type BrowserRevocation = { device: string; token: string; pageUnknown?: t
 
 /**
  * Where a kept answer's line sits, and the event it was answered after. A
- * task's answers hold what its crewmate's commands read, whole - folder
+ * task's answers hold what its helper's commands read, whole - folder
  * listings, task records, files - so one long conversation's run to tens of
  * megabytes. Held parsed, they take about 1.6 times their size in the script
  * heap, for every task the home loads until it restarts. A report's line is
@@ -128,7 +128,7 @@ export class PlacedLedger {
   /** Every request asked to begin so far, which the next begins after (`begin`). */
   private beginning: Promise<unknown> = Promise.resolve();
 
-  /** `dir` is the task's `crewmates/<task>/placed/` folder. */
+  /** `dir` is the task's `helpers/<task>/placed/` folder. */
   constructor(private readonly dir: string) {
     this.callLog = logIn(dir, "calls.jsonl");
     this.begunLog = logIn(dir, "begun.jsonl");
@@ -222,7 +222,7 @@ export class PlacedLedger {
   }
 
   /**
-   * The task's stay this ledger counts (docs/helper.md, "A task's stay"):
+   * The task's stay this ledger counts (docs/work-mode.md, "A task's stay"):
    * a ledger kept before stays were numbered counts the stay a record from
    * then reads as, the first.
    */
@@ -512,8 +512,8 @@ export function reportOf(
   channel: WorkInvokeChannel,
   request: unknown,
 ): Pick<CallLine, "report"> | Record<string, never> {
-  if (channel !== "inf:work:report") return {};
-  const { text, summary, declared } = request as InvokeRequest<"inf:work:report">[0];
+  if (channel !== "gm:work:report") return {};
+  const { text, summary, declared } = request as InvokeRequest<"gm:work:report">[0];
   return {
     report: {
       text,

@@ -20,7 +20,7 @@ import { FRAME_BRIDGE_SCRIPT } from "./frameScript";
 // The bridge's Copy on a block of text to take out reads its words, the catalog's English
 // Copy and Copied here, from the document's <html> (docs/card-authoring.md, "Text to take out").
 const COPY_WORDS = `${FRAME_COPY_WORD_ATTRIBUTE}="Copy" ${FRAME_COPIED_WORD_ATTRIBUTE}="Copied"`;
-// INF-16998's approved plan: the bridge draws a Before and After pair's words from the catalog in
+// An approved plan: the bridge draws a Before and After pair's words from the catalog in
 // the document's language; the value keeps both shares as placeholders it fills as the line moves.
 const COMPARE_WORDS = `${FRAME_COMPARE_WORDS_ATTRIBUTE}="${JSON.stringify({
   before: "Before",
@@ -66,18 +66,18 @@ describe("the frame document", () => {
     expect(document).toContain(`content="${FRAME_CSP.replaceAll('"', "&quot;")}"`);
   });
 
-  it("marks a card's page held, and no other document (FI3-871)", () => {
+  it("marks a card's page held, and no other document", () => {
     const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };
     expect(buildFrameDocument({ ...parts, held: true })).toContain(
-      `<html lang="en" dir="ltr" ${COPY_WORDS} ${COMPARE_WORDS} data-theme="dark" data-inf-held>`,
+      `<html lang="en" dir="ltr" ${COPY_WORDS} ${COMPARE_WORDS} data-theme="dark" data-gm-held>`,
     );
     expect(buildFrameDocument(parts)).toContain(
       `<html lang="en" dir="ltr" ${COPY_WORDS} ${COMPARE_WORDS} data-theme="dark">`,
     );
-    expect(buildFrameDocument(parts)).not.toMatch(/<html[^>]*data-inf-held/);
+    expect(buildFrameDocument(parts)).not.toMatch(/<html[^>]*data-gm-held/);
   });
 
-  // INF-16998's approved plan: a Before and After pair's words come from the catalog in the
+  // An approved plan: a Before and After pair's words come from the catalog in the
   // frame's language, so an Arabic card's switch and spoken value are Arabic.
   it("carries a Before and After pair's words in the frame's language", () => {
     const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };
@@ -92,7 +92,7 @@ describe("the frame document", () => {
     expect(html).toContain('dir="rtl"');
   });
 
-  // INF-3674's approved plan: a right-to-left language ships in the first round, so a frame runs the way the window does.
+  // An approved plan: a right-to-left language ships in the first round, so a frame runs the way the window does.
   it("is born speaking the window's language, running right to left in a right-to-left one", () => {
     const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };
     expect(buildFrameDocument({ ...parts, language: "ar-XB" })).toContain(
@@ -115,7 +115,7 @@ describe("the frame document", () => {
     }
   });
 
-  // The captain's answer to the review of the first languages (INF-3850):
+  // The person's answer to the review of the first languages:
   // English writes dates in the computer's own forms, which a bare date call
   // in a frame loses in the packaged Mac app, so the frame's document names
   // the locale for its date calls; another language names its own.

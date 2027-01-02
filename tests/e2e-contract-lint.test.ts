@@ -30,7 +30,7 @@ const RULES = {
   // Not an assertion rule: where a spec keeps its evidence ("Per-run e2e evidence").
   evidencePath: "A fixed path in test-results/",
   typedKeys: "Keys typed before focus has landed",
-  pose: "The first mate's pose reads idle",
+  pose: "The GM's pose reads idle",
   frameDoor: "A frame is read through the door",
   bareFocus: "A bare focus() returns before focus has landed",
   textLookup: "A page-wide lookup by typed words or a card's title",
@@ -41,7 +41,7 @@ type Rule = keyof typeof RULES;
 
 /**
  * One fixture line and the rule it should trip, or null when it keeps the
- * contract. The lines near each rule's edge hold INF-2138's faster rules to
+ * contract. The lines near each rule's edge hold an earlier task's faster rules to
  * what the rules caught before: a plain-text check runs ahead of each
  * pattern, so a line holding that text but not the pattern stays clean, and
  * a line the pattern takes is still refused.
@@ -50,9 +50,9 @@ const FIXTURE: readonly (readonly [string, Rule | null])[] = [
   ['document.querySelector("input");', "bareTag"],
   ['document.querySelectorAll("svg circle");', "bareTag"],
   ["document.querySelector('[name=\"task-prompt\"]');", null],
-  ['page.locator(".inf-fact");', "classSelector"],
-  ["page.locator('.inf-fact[title=\"goes in on git.example.test\"]');", "classSelector"],
-  ['frame.locator("[data-card] .fm-body", { hasText: "x" });', "classSelector"],
+  ['page.locator(".gm-fact");', "classSelector"],
+  ["page.locator('.gm-fact[title=\"goes in on git.example.test\"]');", "classSelector"],
+  ['frame.locator("[data-card] .gm-body", { hasText: "x" });', "classSelector"],
   ["page.locator('[title=\"goes in on git.example.test\"]');", null],
   ["page.locator('[data-fact=\"care\"]');", null],
   ["page.locator('[data-path=\"a.b\"]');", null],
@@ -104,8 +104,8 @@ const FIXTURE: readonly (readonly [string, Rule | null])[] = [
   ["await expect(feedLine(page, /meterlab ship · reported: Intent:/)).toBeVisible();", "feedProse"],
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
   ["await expect(feedLine(page, `${TITLE} · started`)).toBeVisible();", "feedProse"],
-  ['await expect(feedLine(page, "Captain: hello there")).toBeVisible();', "feedProse"],
-  ["await expect(feedLine(page, /^Firstmate moved to Codex/)).toBeVisible();", "feedProse"],
+  ['await expect(feedLine(page, "Person: hello there")).toBeVisible();', "feedProse"],
+  ["await expect(feedLine(page, /^GM moved to Codex/)).toBeVisible();", "feedProse"],
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
   ["await expect(feedLine(page, `${MOCK_PANEL_TITLE} removed`)).toBeVisible();", "feedProse"],
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
@@ -133,15 +133,15 @@ const FIXTURE: readonly (readonly [string, Rule | null])[] = [
   ['await page.keyboard.press("Enter");', null],
   ['await field.pressSequentially("history");', null],
   ['await keyboardSettings(page).search.type("keyboard");', null],
-  ['await expect(page.getByRole("img", { name: "First mate - idle" })).toBeVisible();', "pose"],
-  ['await expect(character).toHaveAttribute("aria-label", /First mate - working/);', "pose"],
+  ['await expect(page.getByRole("img", { name: "GM - idle" })).toBeVisible();', "pose"],
+  ['await expect(character).toHaveAttribute("aria-label", /GM - working/);', "pose"],
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
-  ["const pose = `First mate - ${state}`;", "pose"],
-  ["await waitForFirstmateIdle(page);", null],
-  ['await askFirstmate(page, "hello there");', null],
-  ['const character = page.getByRole("img", { name: /^First mate - / });', null],
-  ['const label = "Firstmate - working";', "pose"],
-  ['const heading = "First mate - Idle";', null],
+  ["const pose = `GM - ${state}`;", "pose"],
+  ["await waitForGmIdle(page);", null],
+  ['await askGm(page, "hello there");', null],
+  ['const character = page.getByRole("img", { name: /^GM - / });', null],
+  ['const label = "GM - working";', "pose"],
+  ['const heading = "GM - Idle";', null],
   ["const frame = page.frameLocator(selector);", "frameDoor"],
   ["const body = scope.contentFrame();", "frameDoor"],
   ["const element = page.locator('iframe[title=\"Observe\"]');", "frameDoor"],
@@ -164,7 +164,7 @@ const FIXTURE: readonly (readonly [string, Rule | null])[] = [
     "await expect(launched.page.getByText(card.title, { exact: true })).toBeVisible();",
     "textLookup",
   ],
-  ["await expect(page.getByText(MOCK_FM_CHAT_TEXT)).toHaveCount(0);", null],
+  ["await expect(page.getByText(MOCK_GM_CHAT_TEXT)).toHaveCount(0);", null],
   ['await expect(row.getByText("Checked", { exact: true })).toBeVisible();', null],
   ["await expect(shownCard(page, MOCK_ANSWER_CARD_TITLE)).toBeVisible();", null],
   ["await expect(pager(page, 4)).toBeVisible();", null],
@@ -252,7 +252,7 @@ describe("the e2e assertion contract's lint", () => {
     writeFileSync(join(root, "tests/e2e/model-lists.spec.ts"), source);
     writeFileSync(join(root, "tests/e2e/runEvidence.ts"), source);
     writeFileSync(join(root, "tests/e2e/frames.ts"), source);
-    for (const file of ["windowKeys.ts", "crew.ts", "phase1-shell.spec.ts"])
+    for (const file of ["windowKeys.ts", "studio.ts", "phase1-shell.spec.ts"])
       writeFileSync(join(root, "tests/e2e", file), source);
 
     const diagnostics = lint(root, [
@@ -261,7 +261,7 @@ describe("the e2e assertion contract's lint", () => {
       "tests/e2e/runEvidence.ts",
       "tests/e2e/windowKeys.ts",
       "tests/e2e/frames.ts",
-      "tests/e2e/crew.ts",
+      "tests/e2e/studio.ts",
       "tests/e2e/phase1-shell.spec.ts",
     ]);
 
@@ -285,13 +285,13 @@ describe("the e2e assertion contract's lint", () => {
       expect(rulesIn("tests/e2e/windowKeys.ts")).not.toContain(rule);
       expect(rulesIn("tests/e2e/model-lists.spec.ts")).toContain(rule);
     }
-    for (const file of ["crew.ts", "phase1-shell.spec.ts"]) {
+    for (const file of ["studio.ts", "phase1-shell.spec.ts"]) {
       expect(rulesIn(`tests/e2e/${file}`)).not.toContain("pose");
       expect(rulesIn(`tests/e2e/${file}`)).toContain("typedKeys");
     }
   });
 
-  // INF-518: an edit to a scenario picks only the journeys that import it,
+  // An edit to a scenario picks only the journeys that import it,
   // which holds only while the shared stand-in and the other shared helpers
   // import none (docs/testing.md, "A journey's own scenarios").
   it("refuses a scenario import in the shared stand-in and every shared helper, and keeps it in journeys and scenarios", () => {

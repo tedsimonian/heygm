@@ -71,7 +71,7 @@ test("keyboard Start again replaces dropped work, moves its wait and leaves the 
     expect(dropped.events).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          actor: "captain",
+          actor: "person",
           data: expect.objectContaining({ via: "task-card", startAgain: fresh.key }),
         }),
       ]),

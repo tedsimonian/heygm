@@ -1,32 +1,32 @@
 /**
- * The close's order around what a task left running (INF-3447's approved
+ * The close's order around what a task left running (an earlier task's approved
  * plan, piece 1; docs/leftover-programs.md, "At the close"): the sweep
- * begins once the record has closed and the crewmate's session has ended,
+ * begins once the record has closed and the helper's session has ended,
  * and the working copy goes only after it settles; a stronger-model
  * retry's earlier attempt hands its stops to the retry while the retry is
  * open, and a retry dropped before it started still begins its own sweep
- * (review findings on INF-3447's piece 1). Drives a real CrewSupervisor
- * through the crew harness.
+ * (review findings on an earlier task). Drives a real StudioSupervisor
+ * through the studio harness.
  */
 
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { LeftoverPrograms, openSuccessor } from "../tasks/leftoverPrograms";
 import { legacyStateOf, seedTask } from "../tasks/seedTask";
 import { readStops, taskStopsCommand } from "../tasks/taskStops";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the close's sweep of leftover programs", () => {
   it("begins after the record closes and holds the working copy until it settles", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     let finishSweep = () => {};
     const sweep = new Promise<void>((resolve) => {
       finishSweep = resolve;
@@ -39,14 +39,14 @@ describe("the close's sweep of leftover programs", () => {
       }),
       settled: vi.fn(() => sweep),
     };
-    const harness = setup(crewmate, { leftovers });
+    const harness = setup(helper, { leftovers });
     const { supervisor, tasks, workspace } = harness;
     const { taskId } = await supervisor.intake.commission({
       title: "boot a scratch machine",
       intent: intentOf("check the installer on a scratch machine"),
     });
     await tick();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(legacyStateOf(tasks.get(taskId))).toBe("idle");
 
@@ -67,7 +67,7 @@ describe("the close's sweep of leftover programs", () => {
     const begun: string[] = [];
     let sweeps: LeftoverPrograms | undefined;
     let previousId = "";
-    const harness = setup(fakeCrewmate(), {
+    const harness = setup(fakeHelper(), {
       leftovers: {
         // The earlier attempt's sweep is the real one: it only hands over,
         // so nothing is run here. The retry's is only recorded.
@@ -79,7 +79,7 @@ describe("the close's sweep of leftover programs", () => {
       },
     });
     const { supervisor, tasks, paths } = harness;
-    sweeps = new LeftoverPrograms({ crewmatesDir: paths.crewmatesDir, tasks });
+    sweeps = new LeftoverPrograms({ helpersDir: paths.helpersDir, tasks });
     const previous = seedTask(tasks, {
       id: "attempt1",
       title: "Check the installer on a scratch machine",
@@ -87,9 +87,9 @@ describe("the close's sweep of leftover programs", () => {
       worktreeDir: join(paths.worktreesDir, "attempt1"),
     });
     previousId = previous.id;
-    taskStopsCommand(join(paths.crewmatesDir, previous.id), () => 0).add({
+    taskStopsCommand(join(paths.helpersDir, previous.id), () => 0).add({
       label: "scratch macOS machine",
-      command: "tart stop inf-scratch && tart delete inf-scratch",
+      command: "tart stop gm-scratch && tart delete gm-scratch",
     });
 
     const retry = await supervisor.intake.commission({
@@ -103,10 +103,10 @@ describe("the close's sweep of leftover programs", () => {
     await sweeps.settled(previous.id);
     expect(begun).toEqual([previous.id]);
     const key = tasks.get(retry.taskId)?.key;
-    expect(readStops(join(paths.crewmatesDir, previous.id)).stops).toEqual([]);
-    expect(
-      readStops(join(paths.crewmatesDir, retry.taskId)).stops.map((stop) => stop.label),
-    ).toEqual(["scratch macOS machine"]);
+    expect(readStops(join(paths.helpersDir, previous.id)).stops).toEqual([]);
+    expect(readStops(join(paths.helpersDir, retry.taskId)).stops.map((stop) => stop.label)).toEqual(
+      ["scratch macOS machine"],
+    );
     expect(tasks.timeline(previous.id).map((event) => event.text)).toContain(
       `Leftovers at close: its stop went to ${key}.`,
     );

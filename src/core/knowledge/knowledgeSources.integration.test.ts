@@ -14,7 +14,7 @@ import { captureFile, checkFile } from "./sources";
  */
 
 function repo(): string {
-  const dir = scratchDir("fm-knowledge-sources-");
+  const dir = scratchDir("gm-knowledge-sources-");
   const run = (...args: string[]) =>
     execFileSync("git", ["-C", dir, "-c", "user.name=T", "-c", "user.email=t@localhost", ...args]);
   run("init", "--initial-branch=main");
@@ -57,7 +57,7 @@ describe("evidence from a working copy", () => {
 
   it("refuses a link out of the working copy, and calls a folder that is not a repository uncommitted", async () => {
     const dir = repo();
-    const outside = scratchDir("fm-knowledge-outside-");
+    const outside = scratchDir("gm-knowledge-outside-");
     writeFileSync(join(outside, "secret.txt"), "outside\n");
     symlinkSync(join(outside, "secret.txt"), join(dir, "link.txt"));
     symlinkSync(outside, join(dir, "linked"));
@@ -70,7 +70,7 @@ describe("evidence from a working copy", () => {
       });
       expect(refused, path).toMatchObject({ refused: expect.stringContaining("link") });
     }
-    const plain = scratchDir("fm-knowledge-plain-");
+    const plain = scratchDir("gm-knowledge-plain-");
     writeFileSync(join(plain, "notes.md"), "hello\n");
     const kept = await captureFile({
       root: plain,

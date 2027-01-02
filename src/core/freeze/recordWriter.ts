@@ -7,7 +7,7 @@ import { RECORD_FILE_SOURCE } from "./recordFile";
  *
  * It is the only thread that reads or writes either, because a disk can hold a
  * write for seconds: on the watchdog's own thread, that left the stalls that
- * came meanwhile with no call path (INF-17299).
+ * came meanwhile with no call path.
  *
  * It first marks the unfinished stalls of earlier runs interrupted and hands
  * each over, then says `{ recovered: true }`. After that it hears

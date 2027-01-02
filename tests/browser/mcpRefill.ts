@@ -8,7 +8,7 @@ import { freshHome } from "./freshHome";
 import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
-/** Settings → Integrations' MCP form refilled by a card while an earlier server's sign-in waits (INF-8837 problem 1). */
+/** Settings → Integrations' MCP form refilled by a card while an earlier server's sign-in waits (an earlier task problem 1). */
 
 export const EU = { name: "Acme EU", runs: "https://eu.mcp.acme.example/mcp" };
 export const US = { name: "Acme US", runs: "https://us.mcp.acme.example/mcp" };
@@ -46,14 +46,14 @@ export const EMPTY: IntegrationsView = {
 export async function waitingOnEu(thisMac?: ThisMac) {
   await openSize();
   const bridge = fakeBridge(freshHome());
-  if (thisMac) bridge.answer("inf:devices:this-mac", thisMac);
+  if (thisMac) bridge.answer("gm:devices:this-mac", thisMac);
   let view = EMPTY;
   const settle: { add: (answer: Error | { id: string; view: IntegrationsView }) => void } = {
     add: () => {},
   };
-  bridge.answer("inf:integrations:list", () => view);
+  bridge.answer("gm:integrations:list", () => view);
   bridge.answer(
-    "inf:integrations:add",
+    "gm:integrations:add",
     () =>
       new Promise((resolve, reject) => {
         settle.add = (answer) => (answer instanceof Error ? reject(answer) : resolve(answer));
@@ -67,13 +67,13 @@ export async function waitingOnEu(thisMac?: ThisMac) {
   await userEvent.click(form.getByRole("button", { name: "Connect", exact: true }));
   // The attempt the form named on its add, which a home that knows attempts
   // names back; an older home names none.
-  await expect.poll(() => bridge.requests("inf:integrations:add").length).toBe(1);
-  const how = bridge.requests("inf:integrations:add")[0]?.[1];
+  await expect.poll(() => bridge.requests("gm:integrations:add").length).toBe(1);
+  const how = bridge.requests("gm:integrations:add")[0]?.[1];
   view = {
     ...EMPTY,
     signingIn: { name: EU.name, page: EU_PAGE, ...(how?.attempt ? { attempt: how.attempt } : {}) },
   };
-  bridge.push("inf:integrations", view);
+  bridge.push("gm:integrations", view);
   await expect.element(page.getByRole("button", { name: "Open the page again" })).toBeVisible();
   return {
     bridge,

@@ -8,7 +8,7 @@ import { chooseUpdateChannel, rememberUpdateChannel } from "./updateDownload";
 const marker = (root: string) =>
   JSON.parse(readFileSync(join(root, UPDATE_CHANNEL_MARKER), "utf8"));
 
-// INF-8407: a channel chosen in Settings on Windows or Linux holds through
+// A channel chosen in Settings on Windows or Linux holds through
 // later versions, as a Mac's does, while an update the app installs on its
 // own still remembers its channel only for the version it installed.
 describe("the channel an update remembers", () => {

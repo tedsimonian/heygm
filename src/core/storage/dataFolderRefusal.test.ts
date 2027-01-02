@@ -7,8 +7,8 @@ import { acquireMoveLock, moveLockPathFor } from "./moveLock";
 import { RETIRED_PROFILE_MARKER, RETIRED_PROFILE_TITLE } from "./retiredProfile";
 
 function folderBeside(): { appData: string; data: string } {
-  const appData = scratchDir("fm-data-refusal-");
-  const data = join(appData, "firstmate-3000");
+  const appData = scratchDir("gm-data-refusal-");
+  const data = join(appData, "gm-3000");
   mkdirSync(data);
   return { appData, data };
 }

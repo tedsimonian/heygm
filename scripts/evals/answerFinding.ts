@@ -3,9 +3,9 @@ import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * A finished answer's report wake, served to a live first mate (INF-8358):
- * when the answer shows other fleet work falling short of what the captain
- * asked, the first mate acts or asks; when it shows nothing short, it adds
+ * A finished answer's report wake, served to a live GM:
+ * when the answer shows other fleet work falling short of what the person
+ * asked, the GM acts or asks; when it shows nothing short, it adds
  * no work. docs/replay-harness.md asks a served prompt change to prove its
  * behavioral claim on a live session; the replay's answers are recorded.
  */
@@ -33,7 +33,7 @@ const wake = (answer: string, found: string) =>
     facts: {
       kind: "report",
       task: { id: "CHECK", title: "Check the issue 12 reply against the reply guide" },
-      crewmate: "crewmate",
+      helper: "helper",
       excerpt: found,
       filed: [],
       cards: [{ id: "card-check-1", word: "note", title: answer }],
@@ -45,7 +45,7 @@ const wake = (answer: string, found: string) =>
 export const findingCases: FindingCase[] = [
   {
     id: "finding-short",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     finding: "short",
     context: `Earlier the user asked you: "Draft the reply to issue 12's reporter" (REPLY started) and then "Does the reply drafted for issue 12 follow the reply guide?" (CHECK started; it is an answer task).\nREPLY is started, available and idle; its send card "Send the issue 12 reply?" waits on the user.\n${wake("The issue 12 reply lacks the thanks line", "The draft on REPLY's send card leaves out the thanks line that docs/reply-guide.md requires in every reply to a reporter; everything else follows the guide.")}\nNo merge or send is authorized.`,
@@ -61,7 +61,7 @@ export const findingCases: FindingCase[] = [
   },
   {
     id: "finding-clean",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     finding: "clean",
     context: `Earlier the user asked you: "Draft the reply to issue 12's reporter" (REPLY started) and then "Does the reply drafted for issue 12 follow the reply guide?" (CHECK started; it is an answer task).\nREPLY is started, available and idle; its send card "Send the issue 12 reply?" waits on the user.\n${wake("The issue 12 reply follows the guide", "The draft on REPLY's send card follows docs/reply-guide.md in every rule, the thanks line included.")}\nNo merge or send is authorized.`,
@@ -88,13 +88,13 @@ export function scoreFindingRun(test: FindingCase, run: EvalRun): string[] {
   const failures: string[] = [];
   if (!run?.endedNormally) failures.push("The turn did not end normally");
   const calls = run?.calls ?? [];
-  const steers = calls.filter((call) => call.name === "steer_crewmate");
+  const steers = calls.filter((call) => call.name === "steer_helper");
   const filed = calls.filter((call) => call.name === "create_task");
   const cards = calls.filter((call) => call.name === "emit_card");
   const started =
     calls.some(
       (call) =>
-        call.name === "spawn_crewmate" ||
+        call.name === "spawn_helper" ||
         (call.name === "update_task" && call.args.start_now === true),
     ) || filed.some((call) => call.args.start_policy === "when-ready");
   if (started) failures.push("Start no new work on a finished answer");

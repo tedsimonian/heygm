@@ -5,9 +5,9 @@ import kotlinx.serialization.json.JsonElement
 import java.util.Base64
 
 /**
- * What the captain sent beside their words (docs/composer.md, "Pictures you sent" and "Files you sent";
+ * What the person sent beside their words (docs/composer.md, "Pictures you sent" and "Files you sent";
  * `src/shared/attachments.ts`): each picture by the record that sent it and its number from 1, read whole with
- * `inf:pictures:sent`, and each text file by its name and size, never the preview the first mate read.
+ * `gm:pictures:sent`, and each text file by its name and size, never the preview the GM read.
  */
 data class PhoneSentPictures(
     /** The record to read from, as the computer named it (`SentPictureOwner`); handed back unread. */
@@ -38,7 +38,7 @@ data class PhoneSentPictures(
 data class PhoneSentFile(
     val name: String,
     val bytes: Int,
-    /** Pasted into the message box rather than a file of the captain's: its name is the app's, not theirs. */
+    /** Pasted into the message box rather than a file of the person's: its name is the app's, not theirs. */
     val pasted: Boolean = false,
 ) {
     /** The row's name: the app's own words for a paste, else the file's. */
@@ -73,13 +73,13 @@ data class PhoneSentPictureRead(val state: String, val mimeType: String?, val da
 }
 
 /**
- * A card line's words as the thread shows them: a captain's line that sent pictures or files shows their own words, its
- * pictures and files drawn apart, never the line naming them or a file's preview the first mate read.
+ * A card line's words as the thread shows them: a person's line that sent pictures or files shows their own words, its
+ * pictures and files drawn apart, never the line naming them or a file's preview the GM read.
  */
 object PhoneSentLine {
     fun words(message: JsonElement?): String {
         val words = message["words"].text
-        if (message["who"].text != "captain" || words == null) return message["text"].text ?: ""
+        if (message["who"].text != "person" || words == null) return message["text"].text ?: ""
         return words
     }
 

@@ -9,7 +9,7 @@ import org.junit.Test
 
 /** A long frame arrives in parts the computer announces, and is read once whole (iPhone's `PhoneFrameTests`). */
 class PhonePartsTest {
-    private val frame = """{"t":"push","seq":7,"channel":"inf:tasks","payload":{"tasks":[""" +
+    private val frame = """{"t":"push","seq":7,"channel":"gm:tasks","payload":{"tasks":[""" +
         (1..400).joinToString(",") { """{"id":"t-$it","title":"Chart the buoys é😀 $it"}""" } + "]}}"
 
     @Test fun aFrameInPartsIsReadOnceWhole() {
@@ -31,10 +31,10 @@ class PhonePartsTest {
         assertEquals(short, parts.read(short))
     }
 
-    /** INF-17557: a call's voice waited behind a long board. Its frame now comes between the board's parts. */
+    /** A call's voice waited behind a long board. Its frame now comes between the board's parts. */
     @Test fun aCallsFrameBetweenPartsIsReadAtOnceAndTheLongFrameWhole() {
         val half = frame.indexOf("Chart", frame.length / 2)
-        val voice = "\n" + """{"t":"live","channel":"inf:call:live","payload":{"kind":"cut","callId":"call-1"}}"""
+        val voice = "\n" + """{"t":"live","channel":"gm:call:live","payload":{"kind":"cut","callId":"call-1"}}"""
         val parts = PhoneParts()
         val messages = listOf(
             """{"t":"parts","bytes":${frame.toByteArray(Charsets.UTF_8).size}}""", voice, frame.take(half), voice, frame.drop(half), voice,

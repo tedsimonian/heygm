@@ -5,7 +5,7 @@ import { HandOverJournal } from "../../src/core/homeMove/handOverJournal";
 import { APP_GIT_IDENTITY, git } from "../../src/core/workspace/git";
 
 /**
- * A crewmate's work in a working copy, one thing at a time, for the tests of
+ * A helper's work in a working copy, one thing at a time, for the tests of
  * what a hand-over brings into the project folder. Each leaves git naming
  * something no commit or tree of the branch holds: a file version only the
  * index names, or a commit only the history log names.
@@ -63,7 +63,7 @@ export const WORK = {
 } as const;
 
 /**
- * In a first mate's data folder `root`: a project folder whose branch has
+ * In a GM's data folder `root`: a project folder whose branch has
  * `commits` commits, a work service's bare clone of it, and a task's working
  * copy of that clone.
  */

@@ -29,7 +29,7 @@ const HALF_FROM_ELSEWHERE = await (async () => {
     .toString("base64");
 })();
 
-// Intent: INF-8542's approved plan, "A computer whose runtime lacks ML-KEM
+// Intent: An approved plan, "A computer whose runtime lacks ML-KEM
 // answers without the half and stays on X25519; nothing fails."
 describe("a runtime without ML-KEM", () => {
   it("answers a hybrid ask with its X25519 lock alone, after the one confirmation", async () => {

@@ -30,26 +30,26 @@ const excludedFromSelfSource = [
 ];
 
 // The agents' tool sets come from the tool spec (primitives P7), the same
-// entries the runtimes serve: the Firstmate's set and every crewmate tool,
-// which both crewmate runtimes generate from one list. The channels come from
+// entries the runtimes serve: the GM's set and every helper tool,
+// which both helper runtimes generate from one list. The channels come from
 // the contract itself, wherever its groups of channels are written. Both are
 // app code, so they load through the Vite module runner the other scripts use.
 export async function loadLiveSpecs() {
   const runner = await openModuleRunner();
   try {
-    const { FIRSTMATE_TOOLS } = await runner.import(join(repoRoot, "src/core/session/tools.ts"));
-    const { crewmateToolManifest } = await runner.import(
-      join(repoRoot, "src/core/pi/crewmateTaskTools.ts"),
+    const { GM_TOOLS } = await runner.import(join(repoRoot, "src/core/session/tools.ts"));
+    const { helperToolManifest } = await runner.import(
+      join(repoRoot, "src/core/pi/helperTaskTools.ts"),
     );
     const { invokeContract, pushContract } = await runner.import(join(repoRoot, "src/shared/ipc.ts"));
-    const { fmEventSchema } = await runner.import(join(repoRoot, "src/shared/events.ts"));
+    const { gmEventSchema } = await runner.import(join(repoRoot, "src/shared/events.ts"));
     const { SOURCE_INDEX_COMPARING_BUILDS } = await runner.import(
       join(repoRoot, "src/core/selfSource/resolve.ts"),
     );
     return {
       comparingBuilds: SOURCE_INDEX_COMPARING_BUILDS,
-      events: fmEventSchema.def.options.map((schema) => schema.shape.type.value),
-      tools: { firstmate: [...FIRSTMATE_TOOLS], crewmate: crewmateToolManifest() },
+      events: gmEventSchema.def.options.map((schema) => schema.shape.type.value),
+      tools: { gm: [...GM_TOOLS], helper: helperToolManifest() },
       ipc: { invoke: Object.keys(invokeContract), push: Object.keys(pushContract) },
     };
   } finally {
@@ -103,11 +103,11 @@ export function buildSelfMap({
     commit,
     modules,
     ipc,
-    tools: tools.firstmate,
-    crewmateTools: tools.crewmate,
+    tools: tools.gm,
+    helperTools: tools.helper,
     prompts: {
-      firstmate: { builder: "buildFirstmateSystemPrompt", module: "src/core/pi/piResources.ts" },
-      crewmate: { builder: "buildCrewmateSystemPrompt", module: "src/core/pi/piResources.ts" },
+      gm: { builder: "buildGmSystemPrompt", module: "src/core/pi/piResources.ts" },
+      helper: { builder: "buildHelperSystemPrompt", module: "src/core/pi/piResources.ts" },
       runbooks: { builder: "Runbooks", module: "src/core/runbooks/runbooks.ts" },
     },
     cardPresentations,
@@ -149,13 +149,13 @@ export async function generateSelfSource({ outDir, writeRepoMap = false } = {}) 
 
   rmSync(selfSourceDir, { recursive: true, force: true });
   mkdirSync(selfSourceDir, { recursive: true });
-  // The tracked tree can exceed execFileSync's output buffer (INF-79).
+  // The tracked tree can exceed execFileSync's output buffer.
   // Let git write the archive directly, and retain only the extracted copy.
   const archivePath = resolve(dest, "self-source.tar");
   try {
     git(["archive", `--output=${archivePath}`, commit, "--", ...excludedFromSelfSource]);
     // Paths relative to the folder it fills: Git Bash's tar, first on a
-    // Windows crewmate's search path, reads `C:` as a remote host (INF-1238).
+    // Windows helper's search path, reads `C:` as a remote host.
     execFileSync("tar", ["-xf", join("..", "self-source.tar")], { cwd: selfSourceDir });
   } finally {
     rmSync(archivePath, { force: true });

@@ -9,12 +9,12 @@ import org.junit.runner.RunWith
 
 /**
  * The `cards-revised-scroll` part (scripts/android-test-plan.ts), what the iPhone's
- * `testRevisedCardScrollsToItsChoices` checks. INF-6865, the captain: "having a problem with this card - i can't scroll
- * further up, so i can't see the action buttons". INF-6866 found the cause: a long card revised in place into folded
- * sections with marked new parts, while the captain read it at its end, left the body an inner scroller of a stale
+ * `testRevisedCardScrollsToItsChoices` checks. The person: "having a problem with this card - i can't scroll
+ * further up, so i can't see the action buttons". An earlier task found the cause: a long card revised in place into folded
+ * sections with marked new parts, while the person read it at its end, left the body an inner scroller of a stale
  * height that took the swipe.
  *
- * Data: a crewmate's long decision as card 2 of 3, with figures, two questions, six sections and three choices,
+ * Data: a helper's long decision as card 2 of 3, with figures, two questions, six sections and three choices,
  * revised in place with its new parts marked and every section open, then, while read at its end, revised in place
  * again into folded sections with its new parts marked. Completion, after each version: the body's first words sit at
  * the body's top at rest and at the card's end, a swipe moves the whole body, and every choice can be pressed at rest
@@ -40,7 +40,7 @@ class CardsRevisedScrollJourney : CardLayoutJourney() {
         reviseInPlace(card, "marked")
         problems += revisedScrollProblems("2 revised with its new parts marked, read from its top", card, first, actions)
 
-        // The captain reads down to the card's end, and the crewmate folds every section while it is there.
+        // The person reads down to the card's end, and the helper folds every section while it is there.
         settle(card, up = true)
         reviseInPlace(card, "folded-marked")
         problems += revisedScrollProblems("3 revised into folded sections with new parts marked, read at its end", card, first, actions)
@@ -49,7 +49,7 @@ class CardsRevisedScrollJourney : CardLayoutJourney() {
     }
 
     /**
-     * The crewmate's revision in place, once the phone draws it. The phone builds a card's body anew for each version it
+     * The helper's revision in place, once the phone draws it. The phone builds a card's body anew for each version it
      * shows, so the revision has reached the card once the body on the screen is no longer the one drawn before it.
      */
     private fun reviseInPlace(card: Listed, version: String) {

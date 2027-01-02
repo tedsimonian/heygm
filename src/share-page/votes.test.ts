@@ -2,7 +2,7 @@ import { newShareKey, shareKeys } from "@shared/share/sealing";
 import { describe, expect, it } from "vitest";
 import { buttonState, pressed, type Tally, voteBook, voteState } from "./votes";
 
-// The captain's answer "votes_shown=after" on INF-14427: someone who has not voted on a question sees how many voted,
+// The person's answer "votes_shown=after" on an earlier task: someone who has not voted on a question sees how many voted,
 // never how they split; once they vote they see the split. "A vote is one press on an option and counts at once.
 // Pressing again takes it back. On a question that takes several answers, each tick is a vote." (the plan's spec)
 

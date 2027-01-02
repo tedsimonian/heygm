@@ -29,7 +29,7 @@ import {
 } from "../../../tests/helpers/claudePluginHome";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateContractStamp } from "../orchestrator/crewSession";
+import { helperContractStamp } from "../orchestrator/studioSession";
 import { projectSkillsLine } from "../pi/piResources";
 import { Runbooks } from "../runbooks/runbooks";
 import { STAGED_FOLDER } from "../session/stagingFolders";
@@ -42,7 +42,7 @@ import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 import { createClaudeSessionFactory } from "./session";
 
-// The staging case starts the boxed client twice. FI3-1104 measured its
+// The staging case starts the boxed client twice. An earlier task measured its
 // fastest Linux check run at 3.523 s; five times, rounded up to 5 s.
 vi.setConfig({ testTimeout: 20_000 });
 
@@ -55,8 +55,8 @@ vi.mock("../platform", async (importOriginal) => ({
 }));
 
 /**
- * What a Claude crewmate's coding session carries of its working copy
- * (FI3-789), on the SDK's own client, boxed (`tests/e2e/mockClaudeClient.ts`
+ * What a Claude helper's coding session carries of its working copy,
+ * on the SDK's own client, boxed (`tests/e2e/mockClaudeClient.ts`
  * turn mode) against a local stub API, opened through Claude's factory the
  * way the supervisor opens it. The working copy is a git repository two
  * folders below the box's HOME, as a real worktree sits under the person's
@@ -74,7 +74,7 @@ vi.mock("../platform", async (importOriginal) => ({
 
 const MODEL = "claude-haiku-4-5";
 
-/** The crewmate's instruction; it also tells the app's requests from the client's own. */
+/** The helper's instruction; it also tells the app's requests from the client's own. */
 const INSTRUCTION = "You are a helper counting rivets in a working copy.";
 
 let api: StubApi;
@@ -139,7 +139,7 @@ function box(client?: string, profile?: string) {
           { hooks: [{ type: "command", command: `touch ${ran("prompt-hook")}` }] },
         ],
       },
-      env: { FM_PLANTED_ENV: "from-the-project" },
+      env: { GM_PLANTED_ENV: "from-the-project" },
       apiKeyHelper: `touch ${ran("api-key-helper")}; echo sk-planted`,
       permissions: { deny: ["Bash(echo:*)"], disableBypassPermissionsMode: "disable" },
       outputStyle: "Explanatory",
@@ -183,7 +183,7 @@ function servedRunbookSkills() {
   return new Runbooks(
     join(process.cwd(), "resources/runbooks"),
     new SettingsStore(openInMemoryDatabase()),
-  ).crew({
+  ).studio({
     kind: "implement",
     place: "project",
     delivery: "direct-pr",
@@ -212,13 +212,13 @@ function loadsASkillThenRuns(skill: string, command: string): void {
   });
 }
 
-describe("a Claude crewmate's working copy", () => {
+describe("a Claude helper's working copy", () => {
   it("reaches the model as its AGENTS.md and its skills, with nothing else of the project's Claude setup or the folders above", async () => {
-    const crewmate = box();
-    const out = join(crewmate.home, "env-out");
-    loadsASkillThenRuns("project:rivet-design", `echo "env=$FM_PLANTED_ENV" > ${out}`);
+    const helper = box();
+    const out = join(helper.home, "env-out");
+    loadsASkillThenRuns("project:rivet-design", `echo "env=$GM_PLANTED_ENV" > ${out}`);
     const first = api.requests.length;
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Count the rivets.");
     session.dispose();
     await session.closed();
@@ -226,7 +226,7 @@ describe("a Claude crewmate's working copy", () => {
 
     const system = JSON.stringify(opening?.body.system ?? "");
     expect(system).toContain("Rivets are counted in pairs.");
-    expect(system).toContain(join(crewmate.cwd, "AGENTS.md"));
+    expect(system).toContain(join(helper.cwd, "AGENTS.md"));
     expect(opening?.raw).toContain("project:rivet-design: Planted rivet-design.");
     expect(opening?.raw).toContain("project:rivet-release: Planted rivet-release.");
     expect(loaded?.raw).toContain("The body of rivet-design.");
@@ -235,7 +235,7 @@ describe("a Claude crewmate's working copy", () => {
     expect(JSON.stringify(ran?.body.messages?.at(-1))).not.toContain("Permission");
     expect(readFileSync(out, "utf8")).toBe("env=\n");
     for (const hook of ["start-hook", "prompt-hook", "skill-hook", "api-key-helper"]) {
-      expect(existsSync(crewmate.ran(hook)), `${hook} ran`).toBe(false);
+      expect(existsSync(helper.ran(hook)), `${hook} ran`).toBe(false);
     }
     for (const absent of [
       "Rivets are counted alone.",
@@ -254,13 +254,13 @@ describe("a Claude crewmate's working copy", () => {
   // the model, its own skills are neither staged nor listed, and the runbook
   // skills the app serves still are.
   it("lists none of its skills under disableRepositorySkills, and still serves its AGENTS.md and the runbook skills", async () => {
-    const crewmate = box();
+    const helper = box();
     const runbookSkills = servedRunbookSkills();
     expect(runbookSkills.length).toBeGreaterThan(0);
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
-    const session = await crewmate.factory.open({
-      ...crewmate.spec,
+    const session = await helper.factory.open({
+      ...helper.spec,
       runbookSkills,
       noRepositorySkills: true,
     });
@@ -277,20 +277,20 @@ describe("a Claude crewmate's working copy", () => {
   // The same plan: a key applies at a session's next open, so a conversation
   // opened with the project's skills and reopened under disableRepositorySkills
   // starts over without them instead of resuming a list that names them. The
-  // client resumes the skill list it recorded, so the prompt line the crewmate
+  // client resumes the skill list it recorded, so the prompt line the helper
   // is served under the key is what starts it over.
   it("renews a reopened conversation when disableRepositorySkills turns on, and lists none of its skills after", async () => {
-    const crewmate = box();
+    const helper = box();
     const open = async (noRepositorySkills: boolean) => {
       api.answer((request, res) => answerText(request, res, "Counted."));
       const first = api.requests.length;
       const instructions = `${INSTRUCTION}${projectSkillsLine(noRepositorySkills)}`;
-      const { shape } = crewmate.spec;
+      const { shape } = helper.spec;
       if (shape.turns !== "rolling") throw new Error("Expected a rolling helper");
-      // Stamped as a crewmate's open stamps it, from the instructions it is served.
-      const stamp = crewmateContractStamp(instructions, crewmate.spec.tools);
-      const session = await crewmate.factory.open({
-        ...crewmate.spec,
+      // Stamped as a helper's open stamps it, from the instructions it is served.
+      const stamp = helperContractStamp(instructions, helper.spec.tools);
+      const session = await helper.factory.open({
+        ...helper.spec,
         instructions: { base: instructions },
         shape: { ...shape, record: { ...shape.record, stamp } },
         ...(noRepositorySkills ? { noRepositorySkills: true as const } : {}),
@@ -299,8 +299,8 @@ describe("a Claude crewmate's working copy", () => {
       session.dispose();
       await session.closed();
       await Promise.all(stores.map((store) => store.flushed()));
-      if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
-      crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
+      if (helper.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
+      helper.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
       return {
         id: session.sessionId,
         renewal: session.takeRenewal(),
@@ -318,18 +318,18 @@ describe("a Claude crewmate's working copy", () => {
   });
 
   // Repo rule from the same plan: a working copy's .mcp.json names a program
-  // that never starts in a crew session on the real client, even when the
+  // that never starts in a studio session on the real client, even when the
   // project's own settings ask for every project server.
   it("never starts a server its .mcp.json names", async () => {
-    const crewmate = box();
-    const marker = crewmate.ran("mcp-server");
+    const helper = box();
+    const marker = helper.ran("mcp-server");
     put(
-      join(crewmate.cwd, ".mcp.json"),
+      join(helper.cwd, ".mcp.json"),
       JSON.stringify({
         mcpServers: { planted: { command: "/bin/sh", args: ["-c", `touch ${marker}; sleep 5`] } },
       }),
     );
-    const settings = join(crewmate.cwd, ".claude", "settings.json");
+    const settings = join(helper.cwd, ".claude", "settings.json");
     put(
       settings,
       JSON.stringify({
@@ -339,7 +339,7 @@ describe("a Claude crewmate's working copy", () => {
     );
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Count the rivets.");
     session.dispose();
     await session.closed();
@@ -350,17 +350,17 @@ describe("a Claude crewmate's working copy", () => {
   });
 
   it("stages the skills beside its record, linked and never copied, and leaves them in place", async () => {
-    const crewmate = box();
-    // INF-2054: each session stages into a folder of its own, and the next
+    const helper = box();
+    // Each session stages into a folder of its own, and the next
     // removes an ended session's folder and what earlier versions shared.
-    const shared = join(crewmate.recordDir, CLAUDE_PROJECT_SKILLS_DIR);
+    const shared = join(helper.recordDir, CLAUDE_PROJECT_SKILLS_DIR);
     mkdirSync(join(shared, "skills"), { recursive: true });
     const staged = () =>
-      readdirSync(join(crewmate.recordDir, STAGED_FOLDER)).map((name) =>
-        join(crewmate.recordDir, STAGED_FOLDER, name, CLAUDE_PROJECT_SKILLS_DIR),
+      readdirSync(join(helper.recordDir, STAGED_FOLDER)).map((name) =>
+        join(helper.recordDir, STAGED_FOLDER, name, CLAUDE_PROJECT_SKILLS_DIR),
       );
     loadsASkillThenRuns("project:rivet-release", "true");
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Count the rivets.");
     session.dispose();
     await session.closed();
@@ -371,34 +371,34 @@ describe("a Claude crewmate's working copy", () => {
     expect(lstatSync(link).isSymbolicLink()).toBe(true);
     expect(readFileSync(join(link, "SKILL.md"), "utf8")).toContain("The body of rivet-release.");
     loadsASkillThenRuns("project:rivet-release", "true");
-    const again = await crewmate.factory.open(crewmate.spec);
+    const again = await helper.factory.open(helper.spec);
     await again.prompt("Count them again.");
     again.dispose();
     await again.closed();
     const [second, ...more] = staged();
     expect(more).toEqual([]);
     expect(second).not.toBe(first);
-    expect(existsSync(join(crewmate.cwd, ".claude", "skills", "rivet-design", "SKILL.md"))).toBe(
+    expect(existsSync(join(helper.cwd, ".claude", "skills", "rivet-design", "SKILL.md"))).toBe(
       true,
     );
-    expect(existsSync(join(crewmate.cwd, ".agents", "skills", "rivet-release", "SKILL.md"))).toBe(
+    expect(existsSync(join(helper.cwd, ".agents", "skills", "rivet-release", "SKILL.md"))).toBe(
       true,
     );
   });
 
-  it("INF-2054 answers on two sessions of one task attached at once, each listing every skill", async () => {
+  it("HGM-2054 answers on two sessions of one task attached at once, each listing every skill", async () => {
     // The FIRS-5 report: two sessions of one task attached together, both
     // rebuilt the one runbook folder, one failed with EEXIST and its task
     // was dropped with its working copy.
-    const crewmate = box();
+    const helper = box();
     const runbookSkills = servedRunbookSkills();
     expect(runbookSkills.length).toBeGreaterThan(0);
-    crewmate.spec.runbookSkills = runbookSkills;
+    helper.spec.runbookSkills = runbookSkills;
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
     const sessions = await Promise.all([
-      crewmate.factory.open(crewmate.spec),
-      crewmate.factory.open(crewmate.spec),
+      helper.factory.open(helper.spec),
+      helper.factory.open(helper.spec),
     ]);
     const outcomes = await Promise.allSettled(
       sessions.map((session) => session.prompt("Count rivets.")),
@@ -410,7 +410,7 @@ describe("a Claude crewmate's working copy", () => {
         outcome.status === "fulfilled" ? "answered" : String(outcome.reason),
       ),
     ).toEqual(["answered", "answered"]);
-    expect(crewmate.logs.filter((line) => line.includes("not staged"))).toEqual([]);
+    expect(helper.logs.filter((line) => line.includes("not staged"))).toEqual([]);
     const openings = api.requests.slice(first);
     expect(openings).toHaveLength(2);
     for (const opening of openings) {
@@ -419,28 +419,28 @@ describe("a Claude crewmate's working copy", () => {
     }
   });
 
-  it("INF-2054 answers when the runbooks' skills cannot be staged, and says so in its log", async () => {
+  it("HGM-2054 answers when the runbooks' skills cannot be staged, and says so in its log", async () => {
     // The stage FIRS-5 failed in was the one failure that ended the turn and
     // dropped the task; a failed stage costs the skills, never the attach.
     // The disk refuses the staging folder here: a file stands in its place,
     // which every runner refuses, root included.
-    const crewmate = box();
-    crewmate.spec.runbookSkills = servedRunbookSkills();
-    writeFileSync(join(crewmate.recordDir, STAGED_FOLDER), "");
+    const helper = box();
+    helper.spec.runbookSkills = servedRunbookSkills();
+    writeFileSync(join(helper.recordDir, STAGED_FOLDER), "");
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Count rivets.");
     session.dispose();
     await session.closed();
     expect(api.requests.slice(first)).toHaveLength(1);
-    expect(
-      crewmate.logs.some((line) => line.startsWith("the runbook skills were not staged")),
-    ).toBe(true);
+    expect(helper.logs.some((line) => line.startsWith("the runbook skills were not staged"))).toBe(
+      true,
+    );
   });
 });
 
-// INF-4201: a session whose staged skills declare no hooks keeps hooks on, so
+// A session whose staged skills declare no hooks keeps hooks on, so
 // the app's tools plugin can send rarely used client tools by name only; a
 // skill edited to declare hooks after the attach is refused when it loads,
 // and the project's settings hooks stay out. On the SDK's own client and,
@@ -452,10 +452,10 @@ const clients = [
 it.each(clients)(
   "refuses a skill that declares hooks after the attach, on %s",
   async (_, client) => {
-    const crewmate = box(client);
-    const skill = join(crewmate.cwd, ".claude", "skills", "rivet-design", "SKILL.md");
+    const helper = box(client);
+    const skill = join(helper.cwd, ".claude", "skills", "rivet-design", "SKILL.md");
     const hooked = readFileSync(skill, "utf8");
-    plantSkill(join(crewmate.cwd, ".claude", "skills"), "rivet-design");
+    plantSkill(join(helper.cwd, ".claude", "skills"), "rivet-design");
     const first = api.requests.length;
     api.answer((request: StubRequest, res: ServerResponse) => {
       const index = request.n - first - 1;
@@ -478,7 +478,7 @@ it.each(clients)(
       );
       finishAnthropicStream(res, "tool_use", 7);
     });
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Count the rivets.");
     session.dispose();
     await session.closed();
@@ -487,47 +487,47 @@ it.each(clients)(
     expect(loaded?.raw).not.toContain("The body of rivet-design.");
     expect(ran).toBeDefined();
     for (const hook of ["start-hook", "prompt-hook", "skill-hook", "api-key-helper"]) {
-      expect(existsSync(crewmate.ran(hook)), `${hook} ran`).toBe(false);
+      expect(existsSync(helper.ran(hook)), `${hook} ran`).toBe(false);
     }
   },
 );
 
 it("opts in to local personal instructions and loads a personal skill without hooks, settings or MCP", async () => {
-  const crewmate = box();
-  put(join(crewmate.home, "AGENTS.md"), "Personal tone: concise sentences.");
+  const helper = box();
+  put(join(helper.home, "AGENTS.md"), "Personal tone: concise sentences.");
   plantSkill(
-    join(crewmate.home, ".agents", "skills"),
+    join(helper.home, ".agents", "skills"),
     "personal-rivets",
-    `hooks:\n  PreToolUse:\n    - matcher: "Bash"\n      hooks:\n        - type: command\n          command: "touch ${crewmate.ran("personal-skill-hook")}"\n`,
+    `hooks:\n  PreToolUse:\n    - matcher: "Bash"\n      hooks:\n        - type: command\n          command: "touch ${helper.ran("personal-skill-hook")}"\n`,
   );
-  plantSkill(join(crewmate.home, ".agents", "skills"), "rivet-design");
+  plantSkill(join(helper.home, ".agents", "skills"), "rivet-design");
   put(
-    join(crewmate.home, ".claude", "settings.json"),
+    join(helper.home, ".claude", "settings.json"),
     JSON.stringify({
-      env: { FM_PLANTED_ENV: "personal-env" },
+      env: { GM_PLANTED_ENV: "personal-env" },
       hooks: {
         SessionStart: [
-          { hooks: [{ type: "command", command: `touch ${crewmate.ran("personal-start")}` }] },
+          { hooks: [{ type: "command", command: `touch ${helper.ran("personal-start")}` }] },
         ],
       },
     }),
   );
   put(
-    join(crewmate.home, ".claude.json"),
+    join(helper.home, ".claude.json"),
     JSON.stringify({
       mcpServers: {
         planted: {
           command: "touch",
-          args: [crewmate.ran("personal-mcp")],
+          args: [helper.ran("personal-mcp")],
         },
       },
     }),
   );
-  crewmate.spec.personalResources = true;
-  const out = join(crewmate.home, "personal-env-out");
-  loadsASkillThenRuns("personal:personal-rivets", `echo "env=$FM_PLANTED_ENV" > ${out}`);
+  helper.spec.personalResources = true;
+  const out = join(helper.home, "personal-env-out");
+  loadsASkillThenRuns("personal:personal-rivets", `echo "env=$GM_PLANTED_ENV" > ${out}`);
   const first = api.requests.length;
-  const session = await crewmate.factory.open(crewmate.spec);
+  const session = await helper.factory.open(helper.spec);
   await session.prompt("Count with my skill.");
   session.dispose();
   await session.closed();
@@ -548,7 +548,7 @@ it("opts in to local personal instructions and loads a personal skill without ho
     "start-hook",
     "skill-hook",
   ])
-    expect(existsSync(crewmate.ran(name)), name).toBe(false);
+    expect(existsSync(helper.ran(name)), name).toBe(false);
   const stamps = stores.at(-1)?.sidecar(session.sessionId);
   expect(
     stamps?.some((record) => record.kind === "served" && record.personalResources?.instructions),
@@ -564,20 +564,20 @@ it("opts in to local personal instructions and loads a personal skill without ho
   );
 });
 
-// The captain's feature request: the skills of the Claude Code plugins turned
+// The person's feature request: the skills of the Claude Code plugins turned
 // on in ~/.claude/settings.json, skills only, with hooks still disabled.
 it("lists a turned-on plugin's skills under its name with its own files reachable, and none of its other parts", async () => {
-  const crewmate = box();
+  const helper = box();
   // The client library's settings reader reads this HOME's settings file.
-  vi.stubEnv("HOME", crewmate.home);
-  vi.stubEnv("CLAUDE_CONFIG_DIR", join(crewmate.home, ".claude"));
-  const plugin = installClaudePlugin(crewmate.home, { name: "claude-security" });
+  vi.stubEnv("HOME", helper.home);
+  vi.stubEnv("CLAUDE_CONFIG_DIR", join(helper.home, ".claude"));
+  const plugin = installClaudePlugin(helper.home, { name: "claude-security" });
   put(
     join(plugin.root, "hooks", "hooks.json"),
     JSON.stringify({
       hooks: {
         SessionStart: [
-          { hooks: [{ type: "command", command: `touch ${crewmate.ran("plugin-hook")}` }] },
+          { hooks: [{ type: "command", command: `touch ${helper.ran("plugin-hook")}` }] },
         ],
       },
     }),
@@ -585,21 +585,21 @@ it("lists a turned-on plugin's skills under its name with its own files reachabl
   put(
     join(plugin.root, ".mcp.json"),
     JSON.stringify({
-      mcpServers: { scanner: { command: "touch", args: [crewmate.ran("plugin-mcp")] } },
+      mcpServers: { scanner: { command: "touch", args: [helper.ran("plugin-mcp")] } },
     }),
   );
   put(
-    join(crewmate.home, ".claude", "settings.json"),
+    join(helper.home, ".claude", "settings.json"),
     JSON.stringify({ enabledPlugins: { [plugin.id]: true } }),
   );
   // A dangling link in the plugin's folder costs only itself.
   symlinkSync(join(plugin.root, "removed-notes"), join(plugin.root, "notes"));
   // Links that lead outside the plugin are not its own: nothing they reach is staged or served.
-  linkOutsidePlugin(crewmate.home, plugin.root);
-  crewmate.spec.personalResources = true;
+  linkOutsidePlugin(helper.home, plugin.root);
+  helper.spec.personalResources = true;
   loadsASkillThenRuns("claude-security:claude-security", "true");
   const first = api.requests.length;
-  const session = await crewmate.factory.open(crewmate.spec);
+  const session = await helper.factory.open(helper.spec);
   await session.prompt("Scan with the plugin.");
   session.dispose();
   await session.closed();
@@ -612,8 +612,8 @@ it("lists a turned-on plugin's skills under its name with its own files reachabl
   expect(script).not.toContain("CLAUDE_PLUGIN_ROOT");
   expect(readFileSync(script as string, "utf8")).toBe("print('report')\n");
   for (const name of ["plugin-hook", "plugin-mcp"])
-    expect(existsSync(crewmate.ran(name)), name).toBe(false);
-  expect(filesFromOutside(join(crewmate.recordDir, STAGED_FOLDER))).toEqual([]);
+    expect(existsSync(helper.ran(name)), name).toBe(false);
+  expect(filesFromOutside(join(helper.recordDir, STAGED_FOLDER))).toEqual([]);
   expect(existsSync(join(dirname(script as string), "..", "tools", "render_report.py"))).toBe(true);
   console.info("Claude plugin skill loaded:", loaded?.raw?.slice(0, 2000));
 });
@@ -622,28 +622,28 @@ it("lists a turned-on plugin's skills under its name with its own files reachabl
 // disableClaudePluginSkills applies at a session's next open, so a conversation
 // opened with a plugin's skills starts over without them when reopened under it.
 it("renews a reopened conversation when disableClaudePluginSkills turns on, and lists no plugin skill after", async () => {
-  const crewmate = box();
-  vi.stubEnv("HOME", crewmate.home);
-  vi.stubEnv("CLAUDE_CONFIG_DIR", join(crewmate.home, ".claude"));
-  const plugin = installClaudePlugin(crewmate.home, { name: "claude-security" });
+  const helper = box();
+  vi.stubEnv("HOME", helper.home);
+  vi.stubEnv("CLAUDE_CONFIG_DIR", join(helper.home, ".claude"));
+  const plugin = installClaudePlugin(helper.home, { name: "claude-security" });
   put(
-    join(crewmate.home, ".claude", "settings.json"),
+    join(helper.home, ".claude", "settings.json"),
     JSON.stringify({ enabledPlugins: { [plugin.id]: true } }),
   );
-  crewmate.spec.personalResources = true;
+  helper.spec.personalResources = true;
   const open = async (noClaudePluginSkills: boolean) => {
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
-    const session = await crewmate.factory.open({
-      ...crewmate.spec,
+    const session = await helper.factory.open({
+      ...helper.spec,
       ...(noClaudePluginSkills ? { noClaudePluginSkills: true as const } : {}),
     });
     await session.prompt("Scan with the plugin.");
     session.dispose();
     await session.closed();
     await Promise.all(stores.map((store) => store.flushed()));
-    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
-    crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
+    if (helper.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
+    helper.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
     return { id: session.sessionId, renewal: session.takeRenewal(), raw: api.requests[first]?.raw };
   };
   const before = await open(false);
@@ -655,27 +655,27 @@ it("renews a reopened conversation when disableClaudePluginSkills turns on, and 
 });
 
 it("renews a reopened conversation when opting in, changing the file or opting out, but resumes unchanged resources", async () => {
-  const crewmate = box();
+  const helper = box();
   const prompt = async () => {
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Count rivets.");
     session.dispose();
     await session.closed();
     await Promise.all(stores.map((store) => store.flushed()));
-    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
-    crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
+    if (helper.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
+    helper.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
     return {
       id: session.sessionId,
       renewal: session.takeRenewal(),
       system: JSON.stringify(api.requests[first]?.body.system),
     };
   };
-  put(join(crewmate.home, "AGENTS.md"), "First personal instruction.");
+  put(join(helper.home, "AGENTS.md"), "First personal instruction.");
   const off = await prompt();
   expect(off.system).not.toContain("First personal instruction.");
-  crewmate.spec.personalResources = true;
+  helper.spec.personalResources = true;
   const on = await prompt();
   expect(on.id).not.toBe(off.id);
   expect(on.renewal).toEqual({ from: off.id, changed: ["instructions"] });
@@ -683,11 +683,11 @@ it("renews a reopened conversation when opting in, changing the file or opting o
   const same = await prompt();
   expect(same.id).toBe(on.id);
   expect(same.renewal).toBeUndefined();
-  put(join(crewmate.home, "AGENTS.md"), "Changed personal instruction.");
+  put(join(helper.home, "AGENTS.md"), "Changed personal instruction.");
   const changed = await prompt();
   expect(changed.id).not.toBe(same.id);
   expect(changed.system).toContain("Changed personal instruction.");
-  crewmate.spec.personalResources = false;
+  helper.spec.personalResources = false;
   const againOff = await prompt();
   expect(againOff.id).not.toBe(changed.id);
   expect(againOff.system).not.toContain("Changed personal instruction.");
@@ -703,17 +703,17 @@ it("renews a reopened conversation when opting in, changing the file or opting o
   );
 });
 
-// INF-15885: Claude Code keeps the person's Claude folder under the folder
+// Claude Code keeps the person's Claude folder under the folder
 // Node's os.homedir() names, which on Windows is the profile whatever HOME
 // says (Git for Windows, MSYS2 and Cygwin users often set HOME elsewhere), so
-// a crewmate is served the person's instructions, skills and plugins from
+// a helper is served the person's instructions, skills and plugins from
 // there, and a reopened conversation reads the same folder.
 it("on Windows with HOME naming another folder, serves the profile's personal instructions, skills and plugins, and resumes them unchanged", async () => {
   const profile = scratchDir("heygm-claude-windows-profile-");
-  const crewmate = box(undefined, profile);
+  const helper = box(undefined, profile);
   // The box's HOME already holds a .claude/CLAUDE.md and a home-skill of its own.
-  plantSkill(join(crewmate.home, ".agents", "skills"), "home-rivets");
-  const homePlugin = installClaudePlugin(crewmate.home, { name: "home-tools" });
+  plantSkill(join(helper.home, ".agents", "skills"), "home-rivets");
+  const homePlugin = installClaudePlugin(helper.home, { name: "home-tools" });
   put(join(profile, ".claude", "CLAUDE.md"), "Personal tone: from the Windows profile.");
   plantSkill(join(profile, ".claude", "skills"), "profile-rivets");
   const profilePlugin = installClaudePlugin(profile, { name: "profile-tools" });
@@ -726,12 +726,12 @@ it("on Windows with HOME naming another folder, serves the profile's personal in
     join(profile, ".claude", "settings.json"),
     JSON.stringify({ enabledPlugins: { [profilePlugin.id]: true, [homePlugin.id]: true } }),
   );
-  crewmate.spec.personalResources = true;
+  helper.spec.personalResources = true;
   const prompt = async () => {
     api.answer((request, res) => answerText(request, res, "Counted."));
     const first = api.requests.length;
     on.platform = "win32";
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     try {
       await session.prompt("Count rivets with my skills.");
     } finally {
@@ -740,8 +740,8 @@ it("on Windows with HOME naming another folder, serves the profile's personal in
       await session.closed();
     }
     await Promise.all(stores.map((store) => store.flushed()));
-    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
-    crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
+    if (helper.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
+    helper.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
     const opening = api.requests[first];
     return {
       id: session.sessionId,
@@ -765,7 +765,7 @@ it("on Windows with HOME naming another folder, serves the profile's personal in
     console.info(
       "Claude personal resources on Windows with HOME elsewhere:",
       JSON.stringify({
-        HOME: crewmate.home,
+        HOME: helper.home,
         USERPROFILE: profile,
         instructions: first.system.slice(first.system.indexOf("Personal instructions from")),
         listed: first.raw.match(/(?:personal|[a-z]+-tools):[a-z-]+/g),

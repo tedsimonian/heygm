@@ -21,7 +21,7 @@ export const SHORTCUT_GROUP_NAMES: Readonly<Record<ShortcutGroup, () => string>>
 const ONES: Partial<Record<AnyCommandId, ShortcutGroup>> = {
   "focus.main-message": "write",
   "focus.card-reply": "write",
-  "firstmate.reply": "write",
+  "gm.reply": "write",
   cancel: "move",
 };
 
@@ -36,12 +36,12 @@ const BY_FIRST_WORD: Readonly<Record<string, ShortcutGroup>> = {
   regions: "move",
   move: "move",
   views: "move",
-  crew: "move",
+  studio: "move",
   computers: "move",
   size: "look",
   ambient: "look",
   private: "look",
-  "crew-grouping": "look",
+  "studio-grouping": "look",
 };
 
 /** A command's part of the list; one that opens something, a panel's too, is under Find and open. */

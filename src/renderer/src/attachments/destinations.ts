@@ -12,14 +12,14 @@ import { type FileDestination, MAIN_FILES_KEY } from "./intake";
  */
 
 /**
- * Every input's words go to the Firstmate this app shows: on an app
+ * Every input's words go to the GM this app shows: on an app
  * controlling another Mac, a path on this Mac would mean nothing there.
  */
 const takesPaths = () => !isView(useShellStore.getState().thisMac);
 
 /**
  * Whether this window's messages take non-text or >5 MB files as chips:
- * always on the first mate's computer, and on a view once its home lists
+ * always on the GM's computer, and on a view once its home lists
  * `message-any-files`.
  */
 const takesFiles = () => takesAnyFiles(useShellStore.getState());
@@ -33,7 +33,7 @@ const takesReferences = () => {
   return !isView(mac) || (mac.runsWork === true && mac.fileReferences === true);
 };
 
-/** The main input: Firstmate's. Refused while it is held (`mainInputHeld`). */
+/** The main input: GM's. Refused while it is held (`mainInputHeld`). */
 export function mainDestination(
   field: () => HTMLTextAreaElement | null,
   gated: () => boolean,
@@ -90,11 +90,11 @@ export function replyDestination(
 }
 
 /**
- * A task's Crewmate tab box: its crewmate's. Its pictures and files wait where the notes on the
+ * A task's Helper tab box: its helper's. Its pictures and files wait where the notes on the
  * task's running page wait (`key`, the page's own queue), so the box's chosen pictures and the
  * pictures those notes mark share one message's pictures. Refuses while its line is leaving.
  */
-export function crewmateDestination(
+export function helperDestination(
   key: string,
   field: () => HTMLTextAreaElement | null,
   draft: { read: () => string; write: (text: string) => void },

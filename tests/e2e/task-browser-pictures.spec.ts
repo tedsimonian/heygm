@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { TASK_BROWSER_PAGE } from "../../src/shared/taskBrowser";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
@@ -19,7 +19,7 @@ ${band(BANDS.top)}${band(BANDS.middle)}${band(BANDS.bottom)}`;
 const SHOTS_AT_TOP = 5;
 const SHOTS_AFTER_SCROLL = 2;
 
-// Outside issue #1606 (reproduced by INF-13805), with #828 and #540: on Linux
+// Outside issue #1606 (reproduced by an earlier task), with #828 and #540: on Linux
 // and Windows the built-in engine's screenshots alternated, every other one
 // refused at the command's 30 second bound, and a picture after a scroll
 // came back half drawn. Each picture in a row, and each after a scroll, comes
@@ -57,7 +57,7 @@ test("several task browser pictures in a row, and after a scroll, each come back
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("no site address");
   const url = `http://127.0.0.1:${address.port}/`;
-  const evidence = resolve(process.env.FM_PICTURES_EVIDENCE ?? info.outputPath("pictures"));
+  const evidence = resolve(process.env.GM_PICTURES_EVIDENCE ?? info.outputPath("pictures"));
   const launched = await launchApp();
   type Probe = { browsers: TaskBrowsers; bound: number };
   try {
@@ -80,7 +80,7 @@ test("several task browser pictures in a row, and after a scroll, each come back
     const bound = await launched.app.evaluate(
       () => (globalThis as typeof globalThis & { __picturesProbe: Probe }).__picturesProbe.bound,
     );
-    const call = (method: keyof CrewmateBrowser, input: unknown = {}) =>
+    const call = (method: keyof HelperBrowser, input: unknown = {}) =>
       launched.app.evaluate(
         async (_electron, args) => {
           const probe = (globalThis as typeof globalThis & { __picturesProbe: Probe })

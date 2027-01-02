@@ -2,7 +2,7 @@ import { createServer } from "node:net";
 import { describe, expect, it } from "vitest";
 import { CLAIMED_PORTS, portClaims } from "./claimedPort";
 
-// INF-267: the guardrail's home must listen where no other process in the
+// The guardrail's home must listen where no other process in the
 // run can, so two workers' claimers stand in for two Playwright workers.
 describe("portClaims", () => {
   it("never hands two claimers the same port, even from the same start", async () => {

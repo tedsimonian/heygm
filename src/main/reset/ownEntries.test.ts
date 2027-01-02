@@ -1,13 +1,13 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { loginAgentFile, sessionAgentFile } from "@core/helper/runAgent";
+import { loginAgentFile, sessionAgentFile } from "@core/workMode/runAgent";
 import { runLabelOf } from "@shared/codeNames";
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bootEntryOff, forgetOwnRunEntries } from "./ownEntries";
 
-// The review of a reset asked of a first mate with no window (docs/reset.md,
-// "A first mate with no window"; the captain's answer command_home=finish):
+// The review of a reset asked of a GM with no window (docs/reset.md,
+// "A GM with no window"; the person's answer command_home=finish):
 // turning its own start-at-boot entry off through the service manager ended
 // the run before its reset mark was written.
 
@@ -47,9 +47,9 @@ describe("a run ending for good takes away what would start it again", () => {
   });
 
   function entries() {
-    const homeDir = scratchDir("inf-own-entries-home-");
+    const homeDir = scratchDir("gm-own-entries-home-");
     process.env.HOME = homeDir;
-    const dataDir = scratchDir("inf-own-entries-data-");
+    const dataDir = scratchDir("gm-own-entries-data-");
     const login = loginAgentFile({ homeDir, label: runLabelOf("dev") });
     const session = sessionAgentFile({ dataDir });
     for (const file of [login, session]) {

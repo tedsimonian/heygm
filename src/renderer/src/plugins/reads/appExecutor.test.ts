@@ -27,7 +27,7 @@ function fakeWindow() {
   const json = new Set<(board: string) => void>();
   const deltas = new Set<(delta: TaskBoardDelta) => void>();
   let jsonSubscriptions = 0;
-  const firstmate = {
+  const gm = {
     tasks: {
       onBoard: vi.fn(() => () => {}),
       onBoardJson: (listener: (board: string) => void) => {
@@ -43,9 +43,9 @@ function fakeWindow() {
     plugins: { read: vi.fn(async () => board(1)) },
     events: { on: () => () => {} },
   };
-  (globalThis as unknown as { window: unknown }).window = { heygm: firstmate };
+  (globalThis as unknown as { window: unknown }).window = { heygm: gm };
   return {
-    firstmate,
+    gm,
     pushBoard: (next: TaskBoard) => {
       const text = JSON.stringify(next);
       for (const listener of json) listener(text);
@@ -81,7 +81,7 @@ describe("the app read executor's task board", () => {
 
     expect(fake.jsonSubscriptions()).toBe(1);
     expect(fake.attached()).toBe(1);
-    expect(fake.firstmate.tasks.onBoard).not.toHaveBeenCalled();
+    expect(fake.gm.tasks.onBoard).not.toHaveBeenCalled();
     expect(seen.map((list) => list.map((value) => value.seq))).toEqual([
       [1, 2, 3],
       [1, 2, 3],
@@ -133,8 +133,8 @@ describe("the shell's shared task projection", () => {
         },
       },
     });
-    const { firstmateReadApi } = await import("./appExecutor");
-    const api = firstmateReadApi();
+    const { gmReadApi } = await import("./appExecutor");
+    const api = gmReadApi();
     const pending = api.read("projects.list", {}, {});
     await Promise.resolve();
     api.present?.("tasks.board", latest);
@@ -146,8 +146,8 @@ describe("the shell's shared task projection", () => {
   });
 });
 
-// Intent: INF-6917's goal - where a task runs reads in the reader's language
-// on the Tasks row, the Now panel and the crew summary, which read this board.
+// Intent: An earlier task's goal - where a task runs reads in the reader's language
+// on the Tasks row, the Now panel and the studio summary, which read this board.
 // A language change draws the window again, and the board it reads must be
 // worded again too, not the one presented before the change.
 describe("the board's places after a language change", () => {
@@ -156,8 +156,8 @@ describe("the board's places after a language change", () => {
     const { setCurrentLanguage } = await import("@shared/i18n/current");
     // This file resets its modules after each case, which drops the words the setup loaded.
     await (await import("@shared/i18n/load")).loadLanguage("de");
-    const { firstmateReadApi } = await import("./appExecutor");
-    const api = firstmateReadApi();
+    const { gmReadApi } = await import("./appExecutor");
+    const api = gmReadApi();
     const place: TaskPlace = {
       name: "Running as Builder",
       where: "as Builder",
@@ -179,7 +179,7 @@ describe("the board's places after a language change", () => {
   });
 });
 
-// Intent: INF-15160's goal - a task record's Cards row says how each closed
+// Intent: An earlier task's goal - a task record's Cards row says how each closed
 // card ended in the window's language, as the past card's own line does. The
 // record's frame shows the presented row's words as they are.
 describe("the task record's Cards row", () => {
@@ -188,8 +188,8 @@ describe("the task record's Cards row", () => {
     const { setCurrentLanguage } = await import("@shared/i18n/current");
     // This file resets its modules after each case, which drops the words the setup loaded.
     await (await import("@shared/i18n/load")).loadLanguage("fr");
-    const { firstmateReadApi } = await import("./appExecutor");
-    const api = firstmateReadApi();
+    const { gmReadApi } = await import("./appExecutor");
+    const api = gmReadApi();
     const row = { kind: "decision", state: "closed", at: 1 } as const;
     const raw = {
       id: "t",
@@ -348,12 +348,12 @@ describe("the project list's board", () => {
   });
 });
 
-/** INF-396: the read executor is what hands a panel the narrowed memory reading. */
+/** The read executor is what hands a panel the narrowed memory reading. */
 describe("the app read executor's computer readings", () => {
   it("hands panels the figure projection of the 11:32:53 PM MacBook reading", async () => {
     vi.stubGlobal("window", { heygm: {} });
-    const { firstmateReadApi } = await import("./appExecutor");
-    expect(firstmateReadApi().present?.("computers.resources", macBookResourcesView)).toEqual(
+    const { gmReadApi } = await import("./appExecutor");
+    expect(gmReadApi().present?.("computers.resources", macBookResourcesView)).toEqual(
       panelComputerResources(macBookResourcesView),
     );
   });
@@ -413,7 +413,7 @@ describe("the app read executor's quota reading", () => {
 });
 
 /**
- * INF-11605: a panel's feed names each Claude account without its sign-in
+ * A panel's feed names each Claude account without its sign-in
  * email while the app's own Activity keeps it, and a panel's peek at a line
  * is checked against the lines the window presented. A line the panel was
  * handed stays there to peek after the Activity presents its own.
@@ -426,8 +426,8 @@ describe("the feed lines a peek is checked against", () => {
       text: `Your GM is answering again on ${account}.`,
       at: 1_796_950_000_000,
     });
-    const { feedOnScreen, firstmateReadApi } = await import("./appExecutor");
-    const api = firstmateReadApi();
+    const { feedOnScreen, gmReadApi } = await import("./appExecutor");
+    const api = gmReadApi();
     api.present?.("feed.recent", [line("Account 2")], { panel: true });
     api.present?.("feed.recent", [line("sam@work.example.org")], {});
     expect(feedOnScreen()).toEqual(

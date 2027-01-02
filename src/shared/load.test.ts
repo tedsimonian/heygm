@@ -28,7 +28,7 @@ const words = (tag: string) =>
   ]);
 const name = "\u2068Mac mini\u2069";
 
-// Intent (INF-17794): the value under a task record's Run label "reads whole in the
+// Intent: the value under a task record's Run label "reads whole in the
 // window's language from the catalog".
 describe("a task record's Run value", () => {
   it("reads as before in English, with the computer's name isolated", () => {

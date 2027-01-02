@@ -8,7 +8,7 @@ import { useSettingSave } from "./useSettingSave";
 /**
  * The app's own cost limit (docs/usage.md, "The cost limit"): a task, and
  * everything under it, that passes this many estimated dollars stops at a
- * safe point and asks the captain. The switch turns the asking off; the
+ * safe point and asks the person. The switch turns the asking off; the
  * amount saves on Enter or when focus leaves it.
  */
 export function CostLimitRow() {

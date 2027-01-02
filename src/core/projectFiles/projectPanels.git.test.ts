@@ -1,15 +1,15 @@
 /**
  * Panels a repository's own `.heygm/panels/` folder brings, read from
  * real git by the real reader into the real `ProjectPanels`, checked by the
- * real panel check (INF-14675's approved plan, part 2; docs/project-files.md,
+ * real panel check (an approved plan, part 2; docs/project-files.md,
  * "Panels"). The plan's rules, each checked over seeded cases:
  *
- * - Only approved versions serve: the version the captain's Add it showed,
+ * - Only approved versions serve: the version the person's Add it showed,
  *   one within its grants every commit to which landed through a merge the
- *   captain clicked, or one the captain applied.
+ *   person clicked, or one the person applied.
  * - No file in the folder turns a panel on, widens its grants or serves it
  *   under another panel's id.
- * - A project panel's served grants are always within what the captain
+ * - A project panel's served grants are always within what the person
  *   agreed to on its add card.
  */
 import { execFileSync } from "node:child_process";
@@ -26,7 +26,7 @@ import { PANEL } from "../../../tests/helpers/pluginInstallerHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import type { RunbookPanelEntry } from "../personal/framedPanels";
-import type { CaptainMerge } from "./captainMerges";
+import type { PersonMerge } from "./personMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import { ProjectPanels } from "./projectPanels";
 import type { ProjectRunbookCards } from "./projectRunbooks";
@@ -49,13 +49,13 @@ function git(dir: string, ...args: string[]): string {
   ).trim();
 }
 
-/** A repository on main with one empty commit, and the merges the captain clicked in it. */
+/** A repository on main with one empty commit, and the merges the person clicked in it. */
 function repository(id: string) {
   const dir = scratchDir(`heygm-project-panels-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
-  const captainMerges: CaptainMerge[] = [];
+  const personMerges: PersonMerge[] = [];
   const write = (files: Record<string, string | null>) => {
     for (const [path, body] of Object.entries(files)) {
       const full = join(dir, path);
@@ -70,18 +70,18 @@ function repository(id: string) {
   return {
     id,
     dir,
-    captainMerges,
+    personMerges,
     head: () => git(dir, "rev-parse", "main"),
     /** A commit straight on main: an autonomy merge, a teammate's push. */
     push(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "change");
     },
-    /** A squash merge the captain clicked: one commit on main, named by its receipt. */
-    captainSquash(files: Record<string, string | null>) {
+    /** A squash merge the person clicked: one commit on main, named by its receipt. */
+    personSquash(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "squashed change");
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
   };
 }
@@ -169,7 +169,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
         .map((repo) => ({ id: repo.id, name: repo.id, path: repo.dir })),
     projectOf,
     head: async (dir) => git(dir, "rev-parse", "main"),
-    captainMerges: (repoId) => repos.find((repo) => repo.id === repoId)?.captainMerges ?? [],
+    personMerges: (repoId) => repos.find((repo) => repo.id === repoId)?.personMerges ?? [],
     notify: () => {},
     panels,
     now: () => NOW,
@@ -244,15 +244,15 @@ describe("panels from a repository's own files", () => {
     expect(w.placed).toEqual([[SHOWN, "Harbour"]]);
   });
 
-  // Plan, done-when 3: a captain-merged change within its grants draws with no click; any other waits for Apply.
-  it("takes a captain-merged change within its grants at once, and holds a pushed one for Apply", async () => {
+  // Plan, done-when 3: a person-merged change within its grants draws with no click; any other waits for Apply.
+  it("takes a person-merged change within its grants at once, and holds a pushed one for Apply", async () => {
     const repo = repository("harbour");
     repo.push(panelFiles("deploys", "v1"));
     const w = world([repo], new Map([["harbour", "Harbour"]]));
     await w.read(repo);
     w.panels.set(ID, true);
     await w.click(ID);
-    repo.captainSquash(panelFiles("deploys", "v2"));
+    repo.personSquash(panelFiles("deploys", "v2"));
     await w.read(repo);
     expect(w.served().map(versionOf)).toEqual(["v2"]);
     expect(w.view(ID)?.waiting).toBeUndefined();
@@ -272,7 +272,7 @@ describe("panels from a repository's own files", () => {
     await w.read(repo);
     w.panels.set(ID, true);
     await w.click(ID);
-    repo.captainSquash(panelFiles("deploys", "v2", ["tasks.board", "feed.recent"]));
+    repo.personSquash(panelFiles("deploys", "v2", ["tasks.board", "feed.recent"]));
     await w.read(repo);
     expect(w.served().map(versionOf)).toEqual(["v1"]);
     expect(w.served()[0]?.asksMore).toBe(true);
@@ -287,7 +287,7 @@ describe("panels from a repository's own files", () => {
     expect(w.served().map(versionOf)).toEqual(["v2"]);
     expect(w.served()[0]?.asksMore).toBeUndefined();
     expect(readsOf(w.served()[0]?.grants ?? "own")).toEqual(["feed.recent", "tasks.board"]);
-    // The first add set its project; an update leaves the captain's later choice alone.
+    // The first add set its project; an update leaves the person's later choice alone.
     expect(w.placed).toEqual([[SHOWN, "Harbour"]]);
   });
 
@@ -380,11 +380,11 @@ function readsWithin(asked: readonly string[], agreed: readonly string[]): boole
 }
 
 describe("only approved versions serve, within what was agreed", () => {
-  // Formal rules 1 and 3 (INF-14675's plan, part 2): across seeded histories of captain merges,
+  // Formal rules 1 and 3 (a plan, part 2): across seeded histories of person merges,
   // pushes, Apply, Allow and Add it, the version served is the one the rules approve, and its
-  // grants are always what the captain's last Add it agreed to.
+  // grants are always what the person's last Add it agreed to.
   it("serves exactly the approved version, with the agreed grants, across seeded histories", async () => {
-    const MOVES = ["captain", "push", "apply", "allow-add", "allow-decline"] as const;
+    const MOVES = ["person", "push", "apply", "allow-add", "allow-decline"] as const;
     for (const seed of [14683, 14684, 14685]) {
       const next = seededRandom(seed);
       const repo = repository("harbour");
@@ -398,16 +398,16 @@ describe("only approved versions serve, within what was agreed", () => {
       /** The last version read and what it asks for, since it may wait. */
       let latest = { version: "v0", reads: agreed };
       let waiting: "apply" | "more" | undefined;
-      /** Part 1's rule: whether every commit to the folder since the kept copy is a merge the captain clicked. */
+      /** Part 1's rule: whether every commit to the folder since the kept copy is a merge the person clicked. */
       let clean = true;
       for (let step = 1; step <= 12; step++) {
         const move = pickFrom(next, MOVES);
         const said = `seed ${seed}, step ${step} (${move})`;
-        if (move === "captain" || move === "push") {
+        if (move === "person" || move === "push") {
           const reads = pickFrom(next, READ_SETS);
           const version = `v${step}`;
           const files = panelFiles("deploys", version, reads);
-          if (move === "captain") repo.captainSquash(files);
+          if (move === "person") repo.personSquash(files);
           else repo.push(files);
           await w.read(repo);
           if (move === "push") clean = false;
@@ -470,7 +470,7 @@ describe("no file turns a panel on, widens its grants or borrows an id", () => {
     startsOff: [false],
     unknownKey: [true],
   };
-  // Formal rule 2 (INF-14675's plan, part 2): a manifest naming any keys, in any values, never
+  // Formal rule 2 (a plan, part 2): a manifest naming any keys, in any values, never
   // turns a panel on, never serves it under an id but its folder's and repository's, and never
   // serves it more than its add card showed.
   it("never turns a panel on, renames it or serves more than its card showed, for seeded manifests", async () => {
@@ -508,7 +508,7 @@ describe("no file turns a panel on, widens its grants or borrows an id", () => {
       await w.read(repo);
       expect(w.view(ID), said).toBeUndefined();
     }
-    // The seed reaches both sides: manifests the check refuses, and ones the captain adds.
+    // The seed reaches both sides: manifests the check refuses, and ones the person adds.
     expect(added).toBeGreaterThan(4);
     expect(added).toBeLessThan(24);
   }, 15_000);

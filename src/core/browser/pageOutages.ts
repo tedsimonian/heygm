@@ -13,13 +13,13 @@ import type { TaskBrowsersOptions } from "./taskBrowserOptions";
 /**
  * A task page's outages (docs/task-browser.md, "When nothing answers" and
  * "Starting a page again"): one per task at a time while nothing answers at
- * a loopback address its crewmate opened, named for its crewmate's one wake,
+ * a loopback address its helper opened, named for its helper's one wake,
  * and the saved start the host runs instead of waking it.
  */
 export class PageOutages {
   /**
    * The loopback address nothing answered at, per task, until it answers
-   * again: one outage, with the name its crewmate's one wake carries.
+   * again: one outage, with the name its helper's one wake carries.
    */
   private readonly outages = new Map<string, { origin: string; once: string; failed?: true }>();
   /** How many outages this run has seen: each one's name follows. */
@@ -35,9 +35,9 @@ export class PageOutages {
   /**
    * Whether anything answers at the loopback address a task's page is on
    * (docs/task-browser.md, "When nothing answers"): only an address its
-   * crewmate opened, never a project folder the host serves itself. A
+   * helper opened, never a project folder the host serves itself. A
    * refused connection starts an outage and, with `wake`, tells its
-   * crewmate's wake; an answer ends it. Any other reading changes nothing.
+   * helper's wake; an answer ends it. Any other reading changes nothing.
    */
   async checkAnswers(taskId: string, browser: Browser, options: { wake: boolean }): Promise<void> {
     const address = pageAddress(browser);
@@ -69,7 +69,7 @@ export class PageOutages {
       this.core.options.onChange?.(taskId);
     }
     if (!options.wake) return;
-    // A saved start runs first; its crewmate is woken only once it failed.
+    // A saved start runs first; its helper is woken only once it failed.
     const start = current.failed
       ? undefined
       : this.core.options.starts?.kept(taskId, target.origin);
@@ -84,10 +84,10 @@ export class PageOutages {
   }
 
   /**
-   * Run a task's saved start while the captain waits at its page
+   * Run a task's saved start while the person waits at its page
    * (docs/task-browser.md, "Starting a page again"): the page loads again
    * once its address answers; when the program exits first or its wait
-   * runs out, its crewmate gets the outage's one wake, with how it failed.
+   * runs out, its helper gets the outage's one wake, with how it failed.
    */
   private startPage(
     taskId: string,
@@ -138,7 +138,7 @@ export class PageOutages {
     return outage !== undefined && outage.origin === answerTarget(pageAddress(browser))?.origin;
   }
 
-  /** A crewmate's command moved the page: an outage ends once its address answers again. */
+  /** A helper's command moved the page: an outage ends once its address answers again. */
   answeredAgain(taskId: string): void {
     const browser = this.core.browsers.get(taskId);
     if (!browser || !this.outages.has(taskId)) return;

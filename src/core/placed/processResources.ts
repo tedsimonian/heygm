@@ -27,7 +27,7 @@ export type ProcessReading = {
    * On Windows, each larger job the app keeps that holds the program too,
    * from the innermost out, by its leader and the birth the app kept for that
    * leader: a job the app makes for a program already in a job is made inside
-   * it, as a heavy run's is inside its crewmate shell's, and no program leaves either.
+   * it, as a heavy run's is inside its helper shell's, and no program leaves either.
    */
   outerGroups?: { group: number; started: string }[];
   started: string;
@@ -435,7 +435,7 @@ export class ProcessAttribution {
     };
     for (const row of rows) {
       const owner = ownerOf(row);
-      if (owner && owner !== "firstmate") owners.set(row.pid, owner);
+      if (owner && owner !== "gm") owners.set(row.pid, owner);
     }
     this.previous = new Map(
       rows.flatMap((row) => {

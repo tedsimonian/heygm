@@ -52,7 +52,7 @@ import { askWords, directionsEverywhere, EVERYWHERE } from "../words";
  * names where focus goes and, from a row, a collection; a card's reference
  * or a task record's Knowledge used row names an entry - at an earlier
  * revision too - which the inspector opens on: answered once per time the
- * card was put up (`card.revision`). Ask about this starts the captain's
+ * card was put up (`card.revision`). Ask about this starts the person's
  * next message (`point.draft`), and sends nothing.
  *
  * Under 720px of card it is one column: opening something puts the
@@ -140,10 +140,10 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
     reads.subscribe("knowledge.collections", listener),
   );
   const listed = collections?.state === "ready" ? collections.collections : [];
-  // Facts belong to one captain-owned graph; scope is only the Directions filter.
-  const scope = "captain";
+  // Facts belong to one person-owned graph; scope is only the Directions filter.
+  const scope = "person";
   const directionScope =
-    place.scope === "captain" ||
+    place.scope === "person" ||
     place.scope === EVERYWHERE ||
     listed.some((item) => item.scope === place.scope)
       ? (place.scope ?? "all")
@@ -235,7 +235,7 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
     reads.subscribe("knowledge.entry", { id: nodeId ?? "" }, listener),
   );
   const nodeRead = place.node === inspected ? entry : nodeEntry;
-  // The tasks the inspected entry's words name, so each key in them links (FI3-1271).
+  // The tasks the inspected entry's words name, so each key in them links.
   const entryWords = useMemo(
     () => [...wordsOf(entry), ...wordsOf(directionRead)],
     [entry, directionRead],
@@ -319,7 +319,7 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
 
   // Every tab is always drawn, so the key moves focus to its tab at once: a
   // frame later can come after focus has moved on, into the tab's list, and
-  // take it back (INF-699).
+  // take it back.
   const setTab = (tab: Tab, byKey: boolean) => {
     patch({ tab, detail: false });
     if (byKey) {
@@ -433,8 +433,8 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
 
   // -- Ask about this ---------------------------------------------------------
   // The question names what is shown by its id and revision, so the message
-  // is about exactly that record; the captain finishes it, and only sending
-  // it asks Firstmate. Nothing is recorded here.
+  // is about exactly that record; the person finishes it, and only sending
+  // it asks GM. Nothing is recorded here.
   const askAbout = (): string | null => {
     const selection = place.selection;
     if (!selection) return null;
@@ -523,18 +523,18 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
   const showPane = !narrow || !place.detail;
 
   const pane = () => {
-    if (!collections) return <p className="fm-kb-quiet">{m.knowledgePanelReading()}</p>;
+    if (!collections) return <p className="gm-kb-quiet">{m.knowledgePanelReading()}</p>;
     if (collections.state === "unavailable") {
       return (
-        <p className="fm-kb-quiet" data-knowledge-unavailable="">
+        <p className="gm-kb-quiet" data-knowledge-unavailable="">
           {collections.reason}
         </p>
       );
     }
     if (place.tab === "directions") {
-      if (!directions) return <p className="fm-kb-quiet">{m.knowledgePanelReading()}</p>;
+      if (!directions) return <p className="gm-kb-quiet">{m.knowledgePanelReading()}</p>;
       if (directions.state === "unavailable")
-        return <p className="fm-kb-quiet">{directions.reason}</p>;
+        return <p className="gm-kb-quiet">{directions.reason}</p>;
       return (
         <DirectionList
           read={directions}
@@ -546,14 +546,14 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
     }
     if (empty && !query) {
       return (
-        <div className="fm-kb-empty" data-knowledge-empty="">
+        <div className="gm-kb-empty" data-knowledge-empty="">
           <p>{m.knowledgePanelBrowserEmpty()}</p>
         </div>
       );
     }
     if (place.tab === "graph") {
-      if (!graph) return <p className="fm-kb-quiet">{m.knowledgePanelReading()}</p>;
-      if (graph.state === "unavailable") return <p className="fm-kb-quiet">{graph.reason}</p>;
+      if (!graph) return <p className="gm-kb-quiet">{m.knowledgePanelReading()}</p>;
+      if (graph.state === "unavailable") return <p className="gm-kb-quiet">{graph.reason}</p>;
       const nodeConnections =
         nodeRead?.state === "ready" && nodeRead.entry.kind === "concept"
           ? nodeRead.entry.connections
@@ -581,8 +581,8 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
       );
     }
     if (place.tab === "concepts") {
-      if (!concepts) return <p className="fm-kb-quiet">{m.knowledgePanelReading()}</p>;
-      if (concepts.state === "unavailable") return <p className="fm-kb-quiet">{concepts.reason}</p>;
+      if (!concepts) return <p className="gm-kb-quiet">{m.knowledgePanelReading()}</p>;
+      if (concepts.state === "unavailable") return <p className="gm-kb-quiet">{concepts.reason}</p>;
       return (
         <ConceptList
           read={concepts}
@@ -593,8 +593,8 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
         />
       );
     }
-    if (!findings) return <p className="fm-kb-quiet">{m.knowledgePanelReading()}</p>;
-    if (findings.state === "unavailable") return <p className="fm-kb-quiet">{findings.reason}</p>;
+    if (!findings) return <p className="gm-kb-quiet">{m.knowledgePanelReading()}</p>;
+    if (findings.state === "unavailable") return <p className="gm-kb-quiet">{findings.reason}</p>;
     return (
       <FindingList
         read={findings}
@@ -611,7 +611,7 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
   return (
     <div
       ref={rootRef}
-      className="fm-kb"
+      className="gm-kb"
       data-knowledge-browser=""
       data-narrow={narrow ? "" : undefined}
       data-knowledge-scope={scope}
@@ -619,13 +619,13 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
       data-knowledge-tab-shown={place.tab}
     >
       <style>{styles}</style>
-      <div className="fm-kb-chrome">
-        <label className="fm-kb-field fm-kb-find">
+      <div className="gm-kb-chrome">
+        <label className="gm-kb-field gm-kb-find">
           <span>{m.knowledgePanelFind()}</span>
           <input
             ref={findRef}
             type="search"
-            className="fm-kb-input"
+            className="gm-kb-input"
             placeholder={
               place.tab === "directions"
                 ? m.knowledgePanelFindDirection()
@@ -642,7 +642,7 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
           />
         </label>
       </div>
-      <div className="fm-kb-tabs" role="tablist" aria-label={m.knowledgePanelViews()}>
+      <div className="gm-kb-tabs" role="tablist" aria-label={m.knowledgePanelViews()}>
         {tabs.map((tab) => (
           <button
             key={tab}
@@ -657,12 +657,12 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
             {TAB_WORDS[tab]}
           </button>
         ))}
-        <span className="fm-kb-spacer" />
+        <span className="gm-kb-spacer" />
         {place.tab === "directions" ? (
-          <label className="fm-kb-field">
+          <label className="gm-kb-field">
             <span>{m.knowledgePanelProject()}</span>
             <select
-              className="fm-kb-select"
+              className="gm-kb-select"
               data-knowledge-scope-select=""
               value={directionScope}
               disabled={listed.length === 0}
@@ -687,10 +687,10 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
           </label>
         ) : null}
       </div>
-      <div className="fm-kb-body">
+      <div className="gm-kb-body">
         {showPane ? (
           <section
-            className="fm-kb-pane"
+            className="gm-kb-pane"
             role="tabpanel"
             aria-label={TAB_WORDS[place.tab]}
             data-knowledge-pane={place.tab}
@@ -700,7 +700,7 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
         ) : null}
         {showInspector ? (
           <aside
-            className="fm-kb-inspector"
+            className="gm-kb-inspector"
             aria-label={m.knowledgePanelInspector()}
             data-knowledge-aside=""
           >
@@ -751,7 +751,7 @@ export default function KnowledgeBrowser({ card, reads, point, view }: PanelProp
           </aside>
         ) : null}
       </div>
-      <p className="fm-kb-live" role="status" data-knowledge-live="">
+      <p className="gm-kb-live" role="status" data-knowledge-live="">
         {live}
       </p>
     </div>

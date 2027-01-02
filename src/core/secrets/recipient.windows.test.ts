@@ -13,7 +13,7 @@ import {
   windowsProgramNames,
 } from "./recipient";
 
-// Intent: the captain's answer on INF-4260, "Add Secrets on Windows first, as
+// Intent: the person's answer on an earlier task, "Add Secrets on Windows first, as
 // a new piece before piece 11": an approved use runs on a Windows PC as it
 // does on a Mac or Linux computer, a script written for Git Bash included,
 // and its card never claims more than Windows gives (docs/secrets.md, "The
@@ -43,7 +43,7 @@ describe("a recipient on Windows", () => {
   });
 
   it("looks a name up in Git Bash's folders before Windows' own, so bash is never WSL's", () => {
-    // The captain's answer on the review: look in Git Bash's folders first, for scripts and typed names.
+    // The person's answer on the review: look in Git Bash's folders first, for scripts and typed names.
     const windowsPath = "C:\\Windows\\System32;C:\\Windows";
     expect(gitBashSearchPath(windowsPath, GIT).split(";")).toEqual([
       `${GIT}\\mingw64\\bin`,
@@ -55,7 +55,7 @@ describe("a recipient on Windows", () => {
   });
 
   it("starts the program with Git Bash's order as its PATH, so a script finds cat and grep", () => {
-    // Review INF-4677: Git's usr\bin\sh.exe adds no folders, so the host's PATH alone misses them.
+    // Review an earlier task: Git's usr\bin\sh.exe adds no folders, so the host's PATH alone misses them.
     const host = {
       Path: `${GIT}\\cmd;C:\\Windows\\System32`,
       SystemRoot: "C:\\Windows",

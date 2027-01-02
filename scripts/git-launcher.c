@@ -1,10 +1,10 @@
 /*
- * HeyGM's git on a crewmate's search path (git integration phase 2,
+ * HeyGM's git on a helper's search path (git integration phase 2,
  * docs/forge.md "The app's own git").
  *
  * The app puts the directory holding this program, built as `git`, first on
  * the search path of every child it starts (src/core/hostEnv.ts), so `git`
- * in a crewmate's shell, and in whatever Claude's client runs, is the app's
+ * in a helper's shell, and in whatever Claude's client runs, is the app's
  * own git, and every other program the computer has stays visible behind it.
  * HEYGM_GIT_DIR (or the older FM3000_GIT_DIR) names the app's git
  * tree. That git is built to be told where its parts are: these are the
@@ -14,7 +14,7 @@
  *
  * It is a compiled program, not a #! script: macOS 26 keeps a 1 KB kernel
  * buffer for each script started from inside a script-started process, and
- * none for a compiled one (INF-2173). scripts/build-git-launcher.ts builds
+ * none for a compiled one (HGM-2173). scripts/build-git-launcher.ts builds
  * it, for both Mac chips in one file, when `pnpm install` runs on a Mac.
  */
 #include <limits.h>

@@ -81,7 +81,7 @@ async function unknownToGit({ dir, checkout }: Marked): Promise<boolean> {
 
 /**
  * Whether the folder holds something its tool did not make: a mounted
- * volume, or a linked working copy, whose `.git` is a file and which a crew
+ * volume, or a linked working copy, whose `.git` is a file and which a studio
  * may keep in an ignored folder. A cache's own downloads are whole clones,
  * whose `.git` is a folder. A folder that cannot be read counts as holding.
  */

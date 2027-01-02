@@ -1,17 +1,17 @@
 /**
  * One wake per computer for a lost connection to the provider (docs/inbox.md,
  * "A computer that cannot reach the provider"). A computer that loses its
- * network fails every crewmate's turn there the same way, and each failure,
- * each still-down and each recovery used to wake the first mate on its own:
+ * network fails every helper's turn there the same way, and each failure,
+ * each still-down and each recovery used to wake the GM on its own:
  * one outage sent it about 250 wakes. The host reads the class from the
  * failure's words (`isConnectionFailure`) and the computer from the task's
  * placement, both facts it holds.
  *
  * The first such failure on a computer is told, naming the other open
- * crewmates there; a later one there is told to nobody, and only the teller's
+ * helpers there; a later one there is told to nobody, and only the teller's
  * lane says it is still down. The first turn there that goes through ends the
- * outage and is told once, naming every crewmate that failed during it; the
- * recoveries of those crewmates' own lanes that follow are spoken for by that
+ * outage and is told once, naming every helper that failed during it; the
+ * recoveries of those helpers' own lanes that follow are spoken for by that
  * wake and stay quiet.
  *
  * Kept in memory, as `AccountRefusals` is: after a restart the next such

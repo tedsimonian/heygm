@@ -6,7 +6,7 @@ import { type LeavesFocusTo, useLeavesFocusTo } from "../design/focus";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { callRefusal } from "./composer";
 import { NoticeStrip } from "./NoticeStrip";
-import { callFirstMate, openLiveVoiceModels } from "./shellCommands";
+import { callGm, openLiveVoiceModels } from "./shellCommands";
 import { useShellStore } from "./store";
 
 type Line = {
@@ -20,21 +20,21 @@ const OPEN_SETTINGS = { button: m.shellCallOpenSettings, press: () => openLiveVo
 
 /** What the line says of each end, and the one thing to do about it. */
 const LINES: Record<CallProblem, Line> = {
-  dropped: { words: m.shellCallDropped, button: m.shellCallAgain, press: callFirstMate },
+  dropped: { words: m.shellCallDropped, button: m.shellCallAgain, press: callGm },
   "not-started": {
     words: m.shellCallNotStarted,
     button: m.shellCallTryAgain,
-    press: callFirstMate,
+    press: callGm,
   },
   unavailable: { words: m.shellCallUnavailable, ...OPEN_SETTINGS },
-  busy: { words: m.shellCallBusy, button: m.shellCallTryAgain, press: callFirstMate },
+  busy: { words: m.shellCallBusy, button: m.shellCallTryAgain, press: callGm },
   "no-model": { words: m.cardOverlayCallNoModel, ...OPEN_SETTINGS },
   "mic-first": { words: m.cardOverlayCallMicFirst, button: null, press: () => {} },
 };
 
 /**
  * The line under the message box after a call that ended without the
- * captain, or could not start (docs/live-voice.md, "A call that ends by
+ * person, or could not start (docs/live-voice.md, "A call that ends by
  * itself"). It stays until they dismiss it, call again or send a message. In
  * the card overlay, Open settings is refused, since it would open HeyGM's
  * window behind the game (docs/live-voice/in-the-card-overlay.md).
@@ -73,7 +73,7 @@ function CallNoticeLine({
   useLeavesFocusTo(ref, leavesFocusTo);
   const line = LINES[problem];
   const off =
-    line.press === callFirstMate
+    line.press === callGm
       ? refused
       : line.button === OPEN_SETTINGS.button && isCardOverlayPage()
         ? m.cardOverlayOpensWindow()

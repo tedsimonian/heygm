@@ -18,8 +18,8 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * Port the crew scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
- * (PhoneOrbitSeatsTests): the captain asked the phone's orbits to work as the desktop's updated ones do, so the desktop's
+ * Port the studio scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
+ * (PhoneOrbitSeatsTests): the person asked the phone's orbits to work as the desktop's updated ones do, so the desktop's
  * own seat choices, recorded through arrivals and departures, are replayed through the phone's roster and scene, a read
  * of the board per step.
  */
@@ -30,19 +30,19 @@ class PhoneOrbitSeatsTest {
         val arrive = json["arrive"].list.map { it.text!! }
         val leave = json["leave"].list.map { it.text!! }
         val program = json["program"]?.takeIf { it is JsonObject }?.let { it["id"].text!! to it["parts"].list.map { p -> p.text!! } }
-        val crew: Map<String, List<Double>>? = (json["crew"] as? JsonObject)?.mapValues { (_, v) -> v.list.map { it.numeric!! } }
+        val studio: Map<String, List<Double>>? = (json["studio"] as? JsonObject)?.mapValues { (_, v) -> v.list.map { it.numeric!! } }
         val marks: Map<String, List<Double>> = (json["marks"] as? JsonObject)?.mapValues { (_, v) -> v.list.map { it.numeric!! } }.orEmpty()
         val outer = json["outer"].numeric
     }
 
     private fun steps(name: String) = SceneFixtures.readings("PhoneOrbitSeats")[name].list.map(::Step)
 
-    /** The board the phone reads after each step: the crew in arrival order, on one computer, and the program while it runs. */
+    /** The board the phone reads after each step: the studio in arrival order, on one computer, and the program while it runs. */
     private fun board(
-        crew: List<String>, arrived: Map<String, Int>, program: Pair<String, List<String>>?, device: String?, seq: Int,
+        studio: List<String>, arrived: Map<String, Int>, program: Pair<String, List<String>>?, device: String?, seq: Int,
         waits: Map<String, String> = emptyMap(), reviews: Map<String, String> = emptyMap(),
     ): SceneBoard {
-        val tasks: MutableList<Map<String, Any?>> = crew.map { id ->
+        val tasks: MutableList<Map<String, Any?>> = studio.map { id ->
             SceneBoards.task(id, createdAt = (arrived[id] ?: 0).toDouble()).apply {
                 waits[id]?.let { blocker ->
                     put("blockedBy", listOf(blocker)); put("activity", "idle")
@@ -77,13 +77,13 @@ class PhoneOrbitSeatsTest {
 
     private fun local(glyph: SceneGlyph, share: Double) = Pt((glyph.point.x - glyph.center.x) / share, (glyph.point.y - glyph.center.y) / share)
 
-    /** Each orbit's crew on its own arm, at the desktop's distances out, every one on the arm's spiral. */
+    /** Each orbit's studio on its own arm, at the desktop's distances out, every one on the arm's spiral. */
     private fun galaxy(frame: PhoneSceneMotion.Frame, computer: PhoneSceneRoster.Computer, desktop: Map<String, List<Double>>, share: Double, label: String) {
         val t = PhoneLargeFleet.tuning; val sweep = t.sweepTurns * 2 * PI; val span = t.outerRadiusPx - t.innerRadiusPx
         for (plane in CharacterCatalog.shared.planes.indices) {
             val expected = desktop.values.filter { it[0].toInt() == plane }.map { onGalaxy(Pt(it[1], it[2])).radius }.sorted()
-            val places = frame.glyphs.filter { computer.book.crew[it.taskId]?.plane == plane }.map { onGalaxy(local(it, share)) }
-            assertEquals("$label: crew on arm $plane", expected.size, places.size)
+            val places = frame.glyphs.filter { computer.book.studio[it.taskId]?.plane == plane }.map { onGalaxy(local(it, share)) }
+            assertEquals("$label: studio on arm $plane", expected.size, places.size)
             for ((phone, desk) in places.map { it.radius }.sorted().zip(expected)) assertEquals("$label: arm $plane's spacing", desk, phone, 1e-4)
             // A settled scene's galaxy has not turned, so each arm starts where the desktop's starts.
             for (place in places) {
@@ -96,7 +96,7 @@ class PhoneOrbitSeatsTest {
     private fun replay(name: String, device: String? = null) {
         val steps = steps(name)
         assertTrue(steps.isNotEmpty())
-        // The phone draws the desktop's ring at its own scale, so the eight crewmates of the captain's ask fit a phone.
+        // The phone draws the desktop's ring at its own scale, so the eight helpers of the person's ask fit a phone.
         val share = (if (device == null) 1.0 else CharacterCatalog.shared.ring["remoteShare"]!!) * PhoneSceneRoster.ringScale
         val cache = PhoneSceneRoster.Cache(); val motion = PhoneSceneMotion()
         cache.read(board(emptyList(), emptyMap(), null, device, 0), SceneBoards.studio, "Mac", true, 1, 0)
@@ -106,30 +106,30 @@ class PhoneOrbitSeatsTest {
             for (id in step.arrive) { present += id; arrived[id] = arrived.size + 1 }
             val seq = index + 1
             val roster = cache.read(board(present, arrived, step.program, device, seq), SceneBoards.studio, "Mac", true, 1, seq)
-            val crew = step.crew ?: continue
+            val studio = step.studio ?: continue
             if (present.isEmpty()) continue
             val computer = roster.computers.firstOrNull { it.id == (device ?: "home") }
             assertNotNull(computer); computer!!
             val frame = motion.frame(roster, 0.0, true)
             val label = "$name step ${index + 1}"
-            assertEquals(label, present.toSet(), computer.book.crew.keys)
-            for ((id, reading) in crew) assertEquals("$label: $id's orbit", reading[0].toInt(), computer.book.crew[id]?.plane)
+            assertEquals(label, present.toSet(), computer.book.studio.keys)
+            for ((id, reading) in studio) assertEquals("$label: $id's orbit", reading[0].toInt(), computer.book.studio[id]?.plane)
             val marks = frame.marks.filter { it.computerID == computer.id }
             assertEquals(label, step.marks.keys, marks.map { it.task.id }.toSet())
-            // Past 48 crew each orbit's crew sit along its own arm of the galaxy, where the desktop seats them.
+            // Past 48 studio each orbit's studio sit along its own arm of the galaxy, where the desktop seats them.
             if (PhoneLargeFleet.large(present.size)) {
-                galaxy(frame, computer, crew, share, label)
+                galaxy(frame, computer, studio, share, label)
             } else {
-                // Each orbit has the desktop's size, its crew and program rings evenly spaced around it. Which of several
+                // Each orbit has the desktop's size, its studio and program rings evenly spaced around it. Which of several
                 // equal gaps a newcomer takes rests on the last bit of the desktop's rounding, so the turn of the whole
                 // orbit is not compared.
                 for (plane in CharacterCatalog.shared.planes.indices) {
-                    val desktop = crew.values.filter { it[0].toInt() == plane }.map { Pt(it[1], it[2]) }
+                    val desktop = studio.values.filter { it[0].toInt() == plane }.map { Pt(it[1], it[2]) }
                     val expected = desktop.firstOrNull()?.let { polar(it, plane).radius } ?: continue
                     val parts = step.program?.second.orEmpty().toSet()
-                    val points = frame.glyphs.filter { computer.book.crew[it.taskId]?.plane == plane && it.taskId !in parts }
+                    val points = frame.glyphs.filter { computer.book.studio[it.taskId]?.plane == plane && it.taskId !in parts }
                         .map { local(it, share) }.toMutableList()
-                    assertEquals("$label: crew on orbit $plane", desktop.size, points.size)
+                    assertEquals("$label: studio on orbit $plane", desktop.size, points.size)
                     if (plane == 0) points += marks.map { Pt((it.point.x - it.center.x) / share, (it.point.y - it.center.y) / share) }
                     val places = points.map { polar(it, plane) }
                     for (place in places) assertEquals("$label: orbit $plane's size", expected, place.radius, 1e-4)
@@ -157,16 +157,16 @@ class PhoneOrbitSeatsTest {
     /** The iPhone's approved wait and review circles: only visible occupants take angular space, on both native devices. */
     @Test
     fun visibleSeatsCloseWaitAndReviewGapsAndOpenOnReturn() {
-        val ids = (1..8).map { "crew-$it" }; val arrived = (1..8).associate { "crew-$it" to it }
+        val ids = (1..8).map { "studio-$it" }; val arrived = (1..8).associate { "studio-$it" to it }
         for (device in listOf(null, "studio")) {
             val cache = PhoneSceneRoster.Cache(); val motion = PhoneSceneMotion()
-            fun read(seq: Int, waits: Map<String, String> = emptyMap(), reviews: Map<String, String> = emptyMap(), crew: List<String>? = null) =
-                cache.read(board(crew ?: ids, arrived, null, device, seq, waits, reviews), SceneBoards.studio, "Mac", true, 1, seq)
+            fun read(seq: Int, waits: Map<String, String> = emptyMap(), reviews: Map<String, String> = emptyMap(), studio: List<String>? = null) =
+                cache.read(board(studio ?: ids, arrived, null, device, seq, waits, reviews), SceneBoards.studio, "Mac", true, 1, seq)
             fun even(frame: PhoneSceneMotion.Frame, roster: PhoneSceneRoster, offMain: Set<String> = emptySet()) {
                 val computer = roster.computers.first { it.id == (device ?: "home") }
                 val share = computer.share * PhoneSceneRoster.ringScale
                 for (plane in CharacterCatalog.shared.planes.indices) {
-                    val glyphs = frame.glyphs.filter { computer.book.crew[it.taskId]?.plane == plane && it.taskId !in offMain }
+                    val glyphs = frame.glyphs.filter { computer.book.studio[it.taskId]?.plane == plane && it.taskId !in offMain }
                     val places = glyphs.map { polar(local(it, share), plane) }
                     val angles = places.map { it.angle }.sorted()
                     for (place in places) assertEquals(PhoneSceneRoster.desktopRadius(plane, computer.book.counts), place.radius, 1e-5)
@@ -178,68 +178,68 @@ class PhoneOrbitSeatsTest {
             }
             val ordinary = read(1)
             even(motion.frame(ordinary, 0.0, true), ordinary)
-            val waiting = read(2, waits = mapOf("crew-2" to "crew-1"))
+            val waiting = read(2, waits = mapOf("studio-2" to "studio-1"))
             val waitFrame = motion.frame(waiting, 0.0, true)
-            even(waitFrame, waiting, setOf("crew-2"))
+            even(waitFrame, waiting, setOf("studio-2"))
             assertEquals(1, waitFrame.links.size)
-            val review = read(3, reviews = mapOf("crew-2" to "crew-1"))
-            even(motion.frame(review, 0.0, true), review, setOf("crew-2"))
+            val review = read(3, reviews = mapOf("studio-2" to "studio-1"))
+            even(motion.frame(review, 0.0, true), review, setOf("studio-2"))
             val returned = read(4)
             even(motion.frame(returned, 0.0, true), returned)
-            val fallback = read(5, reviews = (2..5).associate { "crew-$it" to "crew-1" })
+            val fallback = read(5, reviews = (2..5).associate { "studio-$it" to "studio-1" })
             even(motion.frame(fallback, 0.0, true), fallback)
-            val departed = read(6, crew = ids.filter { it != "crew-2" })
+            val departed = read(6, studio = ids.filter { it != "studio-2" })
             even(motion.frame(departed, 0.0, true), departed)
             // A fresh scene at restart resolves the same seven visible seats without a prior frame.
-            even(PhoneSceneMotion().frame(waiting, 0.0, true), waiting, setOf("crew-2"))
+            even(PhoneSceneMotion().frame(waiting, 0.0, true), waiting, setOf("studio-2"))
         }
     }
 
     /**
-     * The captain's ask: no box holds a crewmate in. Through a whole turn of its blocker on a crowded home, a waiter keeps
+     * The person's ask: no box holds a helper in. Through a whole turn of its blocker on a crowded home, a waiter keeps
      * its full circle, even where the circle passes the scene's edge.
      */
     @Test
     fun waiterKeepsItsFullCircleThroughAWholeLoop() {
         for (count in listOf(19, 24)) {
-            val crew = (1..count).map { "crew-$it" }; val arrived = crew.withIndex().associate { it.value to it.index + 1 }
-            val roster = PhoneSceneRoster(board(crew, arrived, null, null, 1, waits = mapOf("crew-2" to "crew-1")), emptyList(), "Mac", true, 1)
+            val studio = (1..count).map { "studio-$it" }; val arrived = studio.withIndex().associate { it.value to it.index + 1 }
+            val roster = PhoneSceneRoster(board(studio, arrived, null, null, 1, waits = mapOf("studio-2" to "studio-1")), emptyList(), "Mac", true, 1)
             val computer = roster.computers.first { it.id == "home" }
-            val plane = computer.book.crew["crew-1"]!!.plane
+            val plane = computer.book.studio["studio-1"]!!.plane
             val full = PhoneSceneCompanions.radius(computer.share)
             assertEquals(CharacterCatalog.shared.dependency["radiusPx"]!! * PhoneSceneRoster.ringScale * computer.share, full, 0.0)
-            val cue = PhoneSceneCompanions.Cue("crew-1", 0, 1, true)
+            val cue = PhoneSceneCompanions.Cue("studio-1", 0, 1, true)
             val motion = PhoneSceneMotion(); val turn = 360 / abs(CharacterCatalog.shared.planes[plane].speedDegPerSec)
             // Settled frames seat the waiter exactly on its circle; follow its blocker through one loop.
             for (step in 0..(turn * 4).toInt()) {
                 val now = step / 4.0; val frame = motion.frame(roster, now, true)
                 val glyphs = frame.glyphs.associateBy { it.taskId }
-                val waiter = glyphs["crew-2"]!!; val blocker = glyphs["crew-1"]!!
-                val orbit = blocker.orbit; assertNotNull("$count crew at $now s", orbit)
+                val waiter = glyphs["studio-2"]!!; val blocker = glyphs["studio-1"]!!
+                val orbit = blocker.orbit; assertNotNull("$count studio at $now s", orbit)
                 val expected = PhoneSceneCompanions.offset(cue, orbit!!, now, true, full).first
-                assertEquals("$count crew at $now s", expected.x, waiter.point.x - blocker.point.x, 0.01)
-                assertEquals("$count crew at $now s", expected.y, waiter.point.y - blocker.point.y, 0.01)
+                assertEquals("$count studio at $now s", expected.x, waiter.point.x - blocker.point.x, 0.01)
+                assertEquals("$count studio at $now s", expected.y, waiter.point.y - blocker.point.y, 0.01)
             }
         }
     }
 
-    /** The captain's choice on the large fleet: in the galaxy a waiter's circle shrinks with its arm's glyphs, so it stays round its blocker as the arms fill. */
+    /** The person's choice on the large fleet: in the galaxy a waiter's circle shrinks with its arm's glyphs, so it stays round its blocker as the arms fill. */
     @Test
     fun waiterCircleShrinksWithTheGalaxysGlyphs() {
-        val count = 96; val crew = (1..count).map { "crew-$it" }; val arrived = crew.withIndex().associate { it.value to it.index + 1 }
-        val roster = PhoneSceneRoster(board(crew, arrived, null, null, 1, waits = mapOf("crew-2" to "crew-1")), emptyList(), "Mac", true, 1)
+        val count = 96; val studio = (1..count).map { "studio-$it" }; val arrived = studio.withIndex().associate { it.value to it.index + 1 }
+        val roster = PhoneSceneRoster(board(studio, arrived, null, null, 1, waits = mapOf("studio-2" to "studio-1")), emptyList(), "Mac", true, 1)
         val computer = roster.computers.first { it.id == "home" }
-        val plane = computer.book.crew["crew-1"]!!.plane
-        val seats = computer.book.crew.count { it.value.plane == plane && it.key != "crew-2" }
+        val plane = computer.book.studio["studio-1"]!!.plane
+        val seats = computer.book.studio.count { it.value.plane == plane && it.key != "studio-2" }
         val share = PhoneLargeFleet.glyphShare(seats, computer.share, SceneGlyph.px(computer.id, computer.tasks.size, false), 1.0)
-        assertTrue("$count crew fill the arm", share < 1)
+        assertTrue("$count studio fill the arm", share < 1)
         val radius = PhoneSceneCompanions.radius(computer.share) * share
-        val cue = PhoneSceneCompanions.Cue("crew-1", 0, 1, true)
+        val cue = PhoneSceneCompanions.Cue("studio-1", 0, 1, true)
         val motion = PhoneSceneMotion()
         for (step in 0..40) {
             val now = step / 4.0; val frame = motion.frame(roster, now, true)
             val glyphs = frame.glyphs.associateBy { it.taskId }
-            val waiter = glyphs["crew-2"]!!; val blocker = glyphs["crew-1"]!!
+            val waiter = glyphs["studio-2"]!!; val blocker = glyphs["studio-1"]!!
             val expected = PhoneSceneCompanions.offset(cue, blocker.orbit!!, now, true, radius).first
             assertEquals("at $now s", expected.x, waiter.point.x - blocker.point.x, 0.01)
             assertEquals("at $now s", expected.y, waiter.point.y - blocker.point.y, 0.01)
@@ -247,18 +247,18 @@ class PhoneOrbitSeatsTest {
     }
 
     /**
-     * The captain's ask: "by default 8 crewmates should all be visible on a portrait screen". Through a whole turn of the
-     * first orbit, every one of eight crewmates stays inside the narrowest portrait phone the scene is sized for, around home.
+     * The person's ask: "by default 8 helpers should all be visible on a portrait screen". Through a whole turn of the
+     * first orbit, every one of eight helpers stays inside the narrowest portrait phone the scene is sized for, around home.
      */
     @Test
-    fun eightCrewmatesFitTheNarrowestPortraitPhone() {
-        val crew = (1..8).map { "crew-$it" }; val arrived = crew.withIndex().associate { it.value to it.index + 1 }
-        val roster = PhoneSceneRoster(board(crew, arrived, null, null, 1), emptyList(), "Mac", true, 1)
+    fun eightHelpersFitTheNarrowestPortraitPhone() {
+        val studio = (1..8).map { "studio-$it" }; val arrived = studio.withIndex().associate { it.value to it.index + 1 }
+        val roster = PhoneSceneRoster(board(studio, arrived, null, null, 1), emptyList(), "Mac", true, 1)
         val motion = PhoneSceneMotion(); val half = PhoneSceneRoster.NARROWEST_PORTRAIT_WIDTH / 2
         val turn = 360 / abs(CharacterCatalog.shared.planes[0].speedDegPerSec)
         for (step in 0..(turn * 4).toInt()) {
             val frame = motion.frame(roster, step / 4.0, false)
-            assertEquals(crew.size, frame.glyphs.size)
+            assertEquals(studio.size, frame.glyphs.size)
             for (glyph in frame.glyphs) {
                 assertTrue("${glyph.taskId} at ${step / 4.0} s", abs(glyph.point.x - roster.homeX) + glyph.size / 2 <= half)
             }

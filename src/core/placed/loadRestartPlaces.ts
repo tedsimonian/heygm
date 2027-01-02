@@ -8,8 +8,8 @@ import type { Held } from "./loadRunCalls";
 export const RESTART_PLACES_FILE = "restart-places.json";
 /**
  * How long after the app opens a place an app restart ended waits for its
- * task's next claim with the same processors and memory (#2120, the captain's
- * "keep its place until its task runs it again"). A crewmate resumes after a
+ * task's next claim with the same processors and memory (#2120, the person's
+ * "keep its place until its task runs it again"). A helper resumes after a
  * restart only once its model answers, which can take hours; an away place
  * reserves nothing and ranks ahead of nothing, so waiting long holds nobody back.
  */
@@ -50,7 +50,7 @@ export class RestartPlaces {
     } catch {
       // A missing or unreadable file holds no place: every run joins where it asks, as before #2120.
     }
-    // A day after each open, so a further restart gives the resumed crewmate a day again.
+    // A day after each open, so a further restart gives the resumed helper a day again.
     this.places = saved.map((place) => ({ ...place, until: opened + RESTART_PLACE_MS }));
     this.prune(opened);
     if (saved.length) this.save();

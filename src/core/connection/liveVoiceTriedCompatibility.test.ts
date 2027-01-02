@@ -39,10 +39,10 @@ it("leaves the tried model out for an older view, which still reads the check, a
   });
   try {
     const asks = [
-      ["inf:settings:live-voice", []],
-      ["inf:settings:live-voice:set", [{ pick: refused.tried }]],
-      ["inf:live-voice:key:set", ["made-up-key"]],
-      ["inf:live-voice:key:remove", []],
+      ["gm:settings:live-voice", []],
+      ["gm:settings:live-voice:set", [{ pick: refused.tried }]],
+      ["gm:live-voice:key:set", ["made-up-key"]],
+      ["gm:live-voice:key:remove", []],
     ] as const;
     for (const [channel, args] of asks) {
       const read = await older.invoke(channel, [...args] as never);

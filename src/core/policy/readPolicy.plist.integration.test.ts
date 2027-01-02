@@ -91,7 +91,7 @@ const MIXED_LIST_PROFILE = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 /**
- * The crew's approval modes and Claude's review rules as an administrator
+ * The studio's approval modes and Claude's review rules as an administrator
  * writes them in a profile (docs/managed-policy.md, "How each source holds a
  * value"): an array of modes, one this version does not know, and a
  * dictionary of rule arrays, one under a list name it does not know.

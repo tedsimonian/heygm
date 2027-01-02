@@ -1,7 +1,7 @@
 /**
- * The page as a crewmate reads it (docs/task-browser.md, "What a crewmate
+ * The page as a helper reads it (docs/task-browser.md, "What a helper
  * reads"): the browser's own accessibility tree, folded into one short line
- * per heading, piece of text and control. Each control the crewmate can use
+ * per heading, piece of text and control. Each control the helper can use
  * carries a ref (`g3:e5`) that its commands take: it names its page's book
  * (`g3`) as well as the control (`e5`), so it is refused anywhere but on the
  * page that gave it, never used on another page's element. A line whose own
@@ -12,8 +12,8 @@
  *
  * Pure: the host reads the tree (`HostBrowserPage.nodes`), this module
  * writes the words. A password field's value never appears, and once the
- * captain has held the page neither does any text typed into it that the
- * crewmate did not type itself (`OutlineOptions.typedOnly`), nor a key in
+ * person has held the page neither does any text typed into it that the
+ * helper did not type itself (`OutlineOptions.typedOnly`), nor a key in
  * a format a service issues or words shaped like one
  * (`OutlineOptions.hideKeys`). A line shows
  * a time element's machine-readable time and a title tooltip, and a passage
@@ -23,7 +23,7 @@
  * A frame's own document, which the host reads beneath the frame's node,
  * reads under a line naming its site, by the same rules; a frame of a
  * known human check says so, and its controls' refs carry it, so the
- * crewmate's commands refuse them (docs/task-browser.md, "Frames").
+ * helper's commands refuse them (docs/task-browser.md, "Frames").
  */
 
 import { cutText } from "@shared/textCut";
@@ -102,8 +102,8 @@ export type DrawnPiece = { text: string; aside?: boolean } | { frame: number };
 export type DrawnTyped = { target: number; text: string };
 
 /**
- * What a ref names: the element, the words the crewmate read it by, and
- * the site of the human check it sits in, which only the captain answers.
+ * What a ref names: the element, the words the helper read it by, and
+ * the site of the human check it sits in, which only the person answers.
  */
 export type RefEntry = { ref: string; target: number; role: string; name: string; check?: string };
 
@@ -118,14 +118,14 @@ export function parseRef(ref: string): { book: number; control: number } | undef
 /**
  * The refs of one document: the same element keeps its ref across reads,
  * and a new address starts a new book (the caller replaces it, including
- * a move that does not load a new document, and also when the captain
+ * a move that does not load a new document, and also when the person
  * hands the page back). A book takes its number from `mint` when a read
  * first names a ref from it, and every ref it gives carries that number.
  */
 export class RefBook {
   private readonly byTarget = new Map<number, RefEntry>();
   private readonly byRef = new Map<string, RefEntry>();
-  /** What the crewmate typed into each element, in this book's time. */
+  /** What the helper typed into each element, in this book's time. */
   private readonly typed = new Map<number, string>();
   private next = 1;
   private book: number | undefined;
@@ -163,12 +163,12 @@ export class RefBook {
     return this.byRef.get(ref.trim().toLowerCase());
   }
 
-  /** The crewmate typed this into the element, replacing what it held. */
+  /** The helper typed this into the element, replacing what it held. */
   noteTyped(target: number, text: string): void {
     this.typed.set(target, text);
   }
 
-  /** Whether the element holds just what the crewmate typed into it: then it is the crewmate's to read. */
+  /** Whether the element holds just what the helper typed into it: then it is the helper's to read. */
   holdsTyped(target: number, value: string): boolean {
     const typed = this.typed.get(target);
     return typed !== undefined && squash(typed) === squash(value);
@@ -177,7 +177,7 @@ export class RefBook {
 
 /**
  * Where a ref the current page's book does not hold came from, read off
- * the browser's books: the words a crewmate reads say which, so it never
+ * the browser's books: the words a helper reads say which, so it never
  * guesses that an old ref still names something.
  */
 export type RefStanding =
@@ -189,7 +189,7 @@ export type RefStanding =
   | { kind: "other-page"; page: number; current: number }
   /** A page of this browser that has since moved to a new address or closed. */
   | { kind: "earlier-page" }
-  /** A page from before the captain last handed this browser back. */
+  /** A page from before the person last handed this browser back. */
   | { kind: "handed-back" }
   | { kind: "earlier-browser" }
   /** No book this browser's task has had. */
@@ -224,7 +224,7 @@ export function refusedRefWords(ref: string, standing: RefStanding): string {
   }
 }
 
-/** Controls a crewmate can act on; each gets a ref when the host can reach its element. */
+/** Controls a helper can act on; each gets a ref when the host can reach its element. */
 const CONTROLS = new Set([
   "button",
   "link",
@@ -281,7 +281,7 @@ export type TypedHidden = {
 
 /**
  * A page's nodes with the text someone typed kept out of every name
- * (`OutlineOptions.typedOnly`). Text the crewmate typed itself (`refs`)
+ * (`OutlineOptions.typedOnly`). Text the helper typed itself (`refs`)
  * still reads.
  *
  * The browser builds a name from a label or from content, and a field in
@@ -404,7 +404,7 @@ export function typedHidden(nodes: readonly BrowserNode[], refs?: RefBook): Type
 
 /**
  * Whether a picture of the page would show typed text that no line of its
- * outline answers for, less what the crewmate typed itself (`refs`).
+ * outline answers for, less what the helper typed itself (`refs`).
  */
 export function unreadTypedOn(
   nodes: readonly BrowserNode[],
@@ -578,9 +578,9 @@ function annotation(node: BrowserNode, marks: ReadonlyMap<string, Mark>): string
 }
 
 /**
- * One node's passage in full, for a crewmate that was shown a cut line.
- * The same protection as the outline: a password, and once the captain has
- * held the page any text the crewmate did not type itself, is never read out.
+ * One node's passage in full, for a helper that was shown a cut line.
+ * The same protection as the outline: a password, and once the person has
+ * held the page any text the helper did not type itself, is never read out.
  * `rule` is the whole page's rule for a key, since a label or a list of
  * codes elsewhere on the page decides too.
  */
@@ -590,7 +590,7 @@ export function passageOf(
   options: OutlineOptions = {},
   rule: PageKeyRule = pageKeyRule([page]),
 ): { hidden: true } | { hidden: false; text: string; omitted: number } {
-  // What the crewmate typed is matched before a key in it is hidden: hidden, it never matches.
+  // What the helper typed is matched before a key in it is hidden: hidden, it never matches.
   const typed = page.value === undefined ? "" : String(page.value);
   const own = page.target !== undefined && refs.holdsTyped(page.target, typed || page.name);
   const node = options.hideKeys ? nodeKeysHidden(page, rule).node : page;
@@ -666,22 +666,22 @@ function stateWords(node: BrowserNode): string[] {
 export type OutlineOptions = {
   /** The page's address, so a link to the same site reads as its path. */
   pageUrl?: string;
-  /** Links read without their query and fragment: the page may show the captain's account. */
+  /** Links read without their query and fragment: the page may show the person's account. */
   withholdQueries?: boolean;
   /**
    * Text typed into the page - a typed field's value, an editable part's
    * text, either one in the name of what holds it (`typedHidden`) - read out
-   * only where it is just what the crewmate typed itself
-   * (`RefBook.noteTyped`): once the captain has held the page, any other
+   * only where it is just what the helper typed itself
+   * (`RefBook.noteTyped`): once the person has held the page, any other
    * may be what he typed - a card number, a code - whether or not he sent it.
    */
   typedOnly?: boolean;
   /**
    * A key in a format a service issues (`keyFormats.ts`) reads as
-   * `[key hidden]` wherever the page's words reach the crewmate - a name,
+   * `[key hidden]` wherever the page's words reach the helper - a name,
    * a value, an address, a tooltip - and so do words shaped like a key
    * (`keyShapes.ts`) and recovery codes, though not in an address; a
-   * search or wait never finds one: once the captain has held the page, it
+   * search or wait never finds one: once the person has held the page, it
    * may show a key he just made.
    */
   hideKeys?: boolean;
@@ -735,8 +735,8 @@ function nodeKeysHidden(
 /**
  * The issuers of human checks, by the address of the frame they draw in
  * (docs/task-browser.md, "Frames"): a list of their own hosts and paths,
- * a floor and never a claim that nothing else is one. A crewmate reads
- * such a frame and never answers it; only the captain does.
+ * a floor and never a claim that nothing else is one. A helper reads
+ * such a frame and never answers it; only the person does.
  */
 const HUMAN_CHECKS: readonly { host: RegExp; path?: RegExp }[] = [
   { host: /^challenges\.cloudflare\.com$/ },
@@ -771,13 +771,13 @@ export function humanCheckOf(url: string | undefined): string | undefined {
   }
 }
 
-// i18n-exempt: served to a crewmate model, not shown to a person
+// i18n-exempt: served to a helper model, not shown to a person
 export const HUMAN_CHECK_WORDS =
   "a human check, which only the user answers; on a search engine's page, search another way instead";
 
 /** One line of the outline, and what a window needs to know of it (`window.ts`). */
 export type OutlineLine = {
-  /** The line as the crewmate reads it, indented by its depth. */
+  /** The line as the helper reads it, indented by its depth. */
   text: string;
   depth: number;
   /** The node's role; `text` for a piece of text. */
@@ -792,7 +792,7 @@ export type OutlineLine = {
 };
 
 export type Outline = {
-  /** Every line of the outline, joined: the whole page as the crewmate reads it. */
+  /** Every line of the outline, joined: the whole page as the helper reads it. */
   text: string;
   lines: OutlineLine[];
   /** Every piece of text the page shows, for a wait on some words to appear. */
@@ -808,7 +808,7 @@ export type Outline = {
 };
 
 /**
- * Fold the tree into the crewmate's outline, giving each reachable control
+ * Fold the tree into the helper's outline, giving each reachable control
  * a ref from `refs`. The root is the node no other node names as a child.
  */
 export function outlinePage(
@@ -880,7 +880,7 @@ export function outlinePage(
     const holds = typing?.around.has(node.id) === true;
     if (holds) withheld.push(line);
     if (FIELDS.has(node.role) && value) {
-      // What the crewmate typed is matched before a key in it is hidden: hidden, it never matches.
+      // What the helper typed is matched before a key in it is hidden: hidden, it never matches.
       const typed = onPage.get(node.id)?.value;
       const own =
         node.target !== undefined &&
@@ -928,7 +928,7 @@ export function outlinePage(
     return text;
   };
 
-  // `check` is the human check a node sits in, whose controls only the captain uses.
+  // `check` is the human check a node sits in, whose controls only the person uses.
   const walk = (id: string, depth: number, shown?: boolean, check?: string): void => {
     const node = byId.get(id);
     if (!node || seen.has(node.id)) return;
@@ -939,7 +939,7 @@ export function outlinePage(
       return;
     }
     // Text in an editable part of the page is what someone typed there. No
-    // ref reaches it, so the crewmate never typed it: read that it holds
+    // ref reaches it, so the helper never typed it: read that it holds
     // text, never the text.
     if (options.typedOnly && !FIELDS.has(node.role) && node.properties.editable) {
       if (fold(node.id) && lastLine() !== `${"  ".repeat(depth)}${HIDDEN_TEXT_LINE}`) {
@@ -997,7 +997,7 @@ export function outlinePage(
     }
     if (isFrame(node)) {
       // A frame's own document, which the host read beneath it, reads under
-      // a line naming its site; a human check's controls are the captain's.
+      // a line naming its site; a human check's controls are the person's.
       const host = frameHost(node.frameUrl);
       const inCheck = humanCheckOf(node.frameUrl) ?? check;
       const named = node.name ? ` ${quoted(node.name)}` : "";

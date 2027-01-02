@@ -19,7 +19,7 @@ import { exportTaskRecords, parseTaskExport } from "./taskExport";
 import { TaskService } from "./taskService";
 import { TaskTimeline } from "./taskTimeline";
 
-// INF-1296 B piece 5: the captain explicitly requires migration coverage
+// An earlier task B piece 5: the person explicitly requires migration coverage
 // protecting existing users' specifications, saved facts and history.
 describe("retiring mixed task storage", () => {
   it("declares one owner for every work-shape field and derives the basis verdict", () => {
@@ -46,10 +46,10 @@ describe("retiring mixed task storage", () => {
       status: "queued",
       intent: { goal: "The Mac check passes.", userWords: "check the practice release" },
     });
-    tasks.updateFields("goal", { goal: "Both the Mac and Windows checks pass." }, "captain");
+    tasks.updateFields("goal", { goal: "Both the Mac and Windows checks pass." }, "person");
     const revised = tasks.timeline("goal").find((event) => event.data?.specificationRevision === 2);
     expect(revised).toBeDefined();
-    tasks.updateFields("goal", { goal: "The next practice release also passes." }, "captain");
+    tasks.updateFields("goal", { goal: "The next practice release also passes." }, "person");
     const source = new TaskTimeline({ tasks }).expand("goal", `task-event:${revised?.id}`);
     expect(source).toMatchObject({
       status: "available",
@@ -127,7 +127,7 @@ describe("retiring mixed task storage", () => {
     upgraded.updateFields(
       "practice",
       { goal: "The practice release also passes on Windows." },
-      "captain",
+      "person",
     );
     expect(
       db

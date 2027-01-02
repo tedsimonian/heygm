@@ -2,12 +2,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import {
@@ -87,10 +87,10 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "another-card",
-    author: "firstmate",
+    author: "gm",
     priority: 25,
     title: OTHER,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Another question can wait here.</p>",
     actions: [],
     status: "ready",
@@ -100,8 +100,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
   let launched = await launchApp({ scenarios: [lessons], userDataDir, withMockProvider: true });
   const teacherRequests = () =>
     (launched.mockProvider?.requestBodies() ?? []).filter(
-      (body) =>
-        body.includes(LESSON_CHESS_ASK) && !servedInstructions(body).includes(FIRSTMATE_PERSONA),
+      (body) => body.includes(LESSON_CHESS_ASK) && !servedInstructions(body).includes(GM_PERSONA),
     );
   try {
     await test.step("a teach request starts one teacher, which asks the goal first", async () => {
@@ -109,7 +108,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
       // Tall enough that a whole round shows without scrolling the card.
       await resizeWindow(app, page, { width: 1280, height: 900 });
       await expect(shownCard(page, OTHER)).toBeVisible();
-      await askFirstmate(page, LESSON_CHESS_ASK);
+      await askGm(page, LESSON_CHESS_ASK);
       await expect(shownCard(page, LESSON_GOAL_TITLE)).toBeVisible({ timeout: 60_000 });
       const chess = tasksOf(userDataDir).filter((task) => task.title === LESSON_CHESS_TITLE);
       expect(chess).toHaveLength(1);
@@ -230,7 +229,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
       await choose(page, LESSON_CHOICES.stopToday);
       await expect(shownCard(page, LESSON_WELCOME_TITLE)).toBeVisible({ timeout: 60_000 });
       // The host commits the turn when it ends, after the commits of the turns
-      // before it (INF-539): the committed file is the saved one once that work is done.
+      // before it: the committed file is the saved one once that work is done.
       await expect
         .poll(() => committedFile(workspace, "lessons/chess/progress.md"), { timeout: 60_000 })
         .toBe(readFileSync(join(workspace, "lessons", "chess", "progress.md"), "utf8").trim());
@@ -260,14 +259,14 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
       const chess = tasksOf(userDataDir).find((task) => task.title === LESSON_CHESS_TITLE);
       expect(chess?.status).toBe("active");
       // A nudge the restart owed the teacher would reach it before anything
-      // the captain sends it later; the review's request below is that later
+      // the person sends it later; the review's request below is that later
       // turn, and it is the teacher's first since the restart.
       expect(teacherRequests()).toHaveLength(0);
     });
 
     await test.step("a second subject gets its own task and folder and reads the shared learner file", async () => {
       const { page } = launched;
-      await askFirstmate(page, LESSON_FRACTIONS_ASK);
+      await askGm(page, LESSON_FRACTIONS_ASK);
       await expect(shownCard(page, LESSON_FRACTIONS_GOAL_TITLE)).toBeVisible({ timeout: 60_000 });
       const taught = tasksOf(userDataDir).filter((task) => /^Teach /.test(task.title));
       expect(taught.map((task) => task.title)).toEqual([

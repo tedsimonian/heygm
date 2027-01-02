@@ -24,20 +24,20 @@ export const RELEASE_USER_DATA_FOLDER = "heygm";
 export const DEV_USER_DATA_FOLDER = "heygm-dev";
 
 /**
- * Each spelling's folders (`@shared/codeNames`): Firstmate 3000's, and
- * HeyGM's (the HeyGM rename, FI3-1780). An app whose spelling has
+ * Each spelling's folders (`@shared/codeNames`): GM 3000's, and
+ * HeyGM's (the HeyGM rename). An app whose spelling has
  * older spellings before it moves an older spelling's folder of its flavor
  * into its own once (src/core/folderMove/); release and development move
  * apart, each into its own.
  */
 export const USER_DATA_FOLDERS: Readonly<Record<Spelling, Readonly<Record<BuildFlavor, string>>>> =
   {
-    fm: { release: "firstmate-3000", dev: "firstmate-3000-dev" },
-    inf: { release: RELEASE_USER_DATA_FOLDER, dev: DEV_USER_DATA_FOLDER },
+    gm: { release: "gm-3000", dev: "gm-3000-dev" },
+    gm: { release: RELEASE_USER_DATA_FOLDER, dev: DEV_USER_DATA_FOLDER },
   };
 
 /** The spellings in the order they were named: each one's app moves the folders before it. */
-const NAMED_IN_ORDER: readonly Spelling[] = ["fm", "inf"];
+const NAMED_IN_ORDER: readonly Spelling[] = ["gm", "gm"];
 
 /**
  * The package.json key a packaged build is stamped with when it is not the
@@ -47,7 +47,7 @@ const NAMED_IN_ORDER: readonly Spelling[] = ["fm", "inf"];
  */
 export const BUILD_FLAVOR_KEY = "heygmBuildFlavor";
 /**
- * The same stamp as Firstmate 3000 named it before the HeyGM rename,
+ * The same stamp as GM 3000 named it before the HeyGM rename,
  * still read, so a development package never opens the release folder
  * whichever name stamped it.
  */
@@ -64,7 +64,7 @@ export function userDataFolderOf(spelling: Spelling, flavor: BuildFlavor): strin
 
 /**
  * The folders an app of this spelling moves into its own, newest first:
- * those of the spellings named before it, of the same flavor. Firstmate
+ * those of the spellings named before it, of the same flavor. GM
  * 3000's app has none, so its move never wakes.
  */
 export function olderUserDataFolders(spelling: Spelling, flavor: BuildFlavor): string[] {

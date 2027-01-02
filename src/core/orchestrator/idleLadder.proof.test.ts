@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 import { proofUnreadText } from "./reportWakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-6536 finding 3: recorded proof with no reader started is a fact the
-// app holds, so the report that recorded it wakes the first mate, as other
+// Recorded proof with no reader started is a fact the
+// app holds, so the report that recorded it wakes the GM, as other
 // typed waits do. An open review already reads it, so it wakes nobody then.
 describe("recorded proof that waits for a reader", () => {
   const HEAD = "4be7c1d90a2f3e5b6c7d8e9f0a1b2c3d4e5f6a7b";
@@ -23,8 +23,8 @@ describe("recorded proof that waits for a reader", () => {
   const unread = () => ({ ...noSurfaceProof(HEAD), reviews: [] });
 
   async function builderWithProof(checksRead = HEAD) {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Sort the Now panel",
       intent: intentOf("Sort the Now panel by whose turn it is"),
@@ -35,29 +35,29 @@ describe("recorded proof that waits for a reader", () => {
       validationHead: HEAD,
       liveValidation: unread(),
     });
-    return { h, crewmate, taskId };
+    return { h, helper, taskId };
   }
 
-  it("wakes the first mate with the run and version when no review is open", async () => {
-    const { h, crewmate, taskId } = await builderWithProof();
-    await reportTurn(crewmate, taskId, "Recorded the live validation run.");
+  it("wakes the GM with the run and version when no review is open", async () => {
+    const { h, helper, taskId } = await builderWithProof();
+    await reportTurn(helper, taskId, "Recorded the live validation run.");
     const wake = h.ops.filter((line) => line.includes(`reported on task ${taskId}`)).at(-1);
     expect(wake).toContain(proofUnreadText({ run: 1, head: HEAD }));
     expect(h.sorts.filter((sort) => sort.taskId === taskId).at(-1)).toMatchObject({
       rule: "proof-unread",
-      verdict: "captain",
+      verdict: "person",
     });
   });
 
   it("wakes at the proof's version when the checks last read an older push", async () => {
-    const { h, crewmate, taskId } = await builderWithProof(PUSHED);
-    await reportTurn(crewmate, taskId, "Recorded the live validation run.");
+    const { h, helper, taskId } = await builderWithProof(PUSHED);
+    await reportTurn(helper, taskId, "Recorded the live validation run.");
     const wake = h.ops.filter((line) => line.includes(`reported on task ${taskId}`)).at(-1);
     expect(wake).toContain(proofUnreadText({ run: 1, head: HEAD }));
   });
 
   it("says nothing of it while a review of the task is open", async () => {
-    const { h, crewmate, taskId } = await builderWithProof();
+    const { h, helper, taskId } = await builderWithProof();
     seedTask(h.tasks, {
       id: "review-of-sort",
       parentId: taskId,
@@ -65,7 +65,7 @@ describe("recorded proof that waits for a reader", () => {
       status: "running",
       shape: { kind: "review", kind_source: "host:review" },
     });
-    await reportTurn(crewmate, taskId, "Recorded the live validation run.");
+    await reportTurn(helper, taskId, "Recorded the live validation run.");
     expect(h.ops.join("\n")).not.toContain("waits for an independent reader");
     expect(h.sorts.filter((sort) => sort.taskId === taskId).at(-1)?.rule).not.toBe("proof-unread");
   });

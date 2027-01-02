@@ -2,10 +2,10 @@ import { proposedQuestions } from "@shared/cardQuestions";
 import { type Card, type CardAnswer, cardAnswersSchema, cardPresentation } from "@shared/cards";
 import { usageTokens } from "@shared/usage";
 import {
-  CREW_GAP_MS,
   keptRecommendation,
   longestRun,
-  PEAK_CREW_WINDOW_MS,
+  PEAK_STUDIO_WINDOW_MS,
+  STUDIO_GAP_MS,
   type UsageWrapped,
   type UsageWrappedModel,
   type UsageWrappedQuery,
@@ -16,7 +16,7 @@ import { CardStore, type ResolutionHead } from "./cardStore";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 import {
-  FIRSTMATE_USAGE_TASK_ID,
+  GM_USAGE_TASK_ID,
   localDate,
   localDates,
   localDayStart,
@@ -82,10 +82,10 @@ export function usageWrapped(
 
   const decisions = decisionsSince(db, from);
   const merged = mergedSince(db, from);
-  const crew = crewTime(db, from);
-  const crewMs = crew.reduce((sum, row) => sum + row.ms, 0);
-  const named = crew
-    .filter((row): row is CrewRow & { model: string } => row.model !== null && row.ms > 0)
+  const studio = studioTime(db, from);
+  const studioMs = studio.reduce((sum, row) => sum + row.ms, 0);
+  const named = studio
+    .filter((row): row is StudioRow & { model: string } => row.model !== null && row.ms > 0)
     .sort((a, b) => b.ms - a.ms || keyOf(a).localeCompare(keyOf(b)));
   const shares = wholeShares(named.map((row) => row.ms));
   // Named once, by nameUsageWrapped below.
@@ -98,7 +98,7 @@ export function usageWrapped(
       share: shares[index] ?? 0,
     }),
   );
-  const peak = peakCrew(db, from, FIRSTMATE_USAGE_TASK_ID);
+  const peak = peakStudio(db, from, GM_USAGE_TASK_ID);
 
   return nameUsageWrapped(
     {
@@ -114,8 +114,8 @@ export function usageWrapped(
       models,
       ...(total.counted > 0 ? { tokens: usageTokens(total) } : {}),
       ...(total.cost === null ? {} : { cost: total.cost }),
-      ...(crewMs > 0 ? { crewMs } : {}),
-      ...(peak > 0 ? { peakCrew: peak } : {}),
+      ...(studioMs > 0 ? { studioMs } : {}),
+      ...(peak > 0 ? { peakStudio: peak } : {}),
       ...(run > 0 ? { longestRunDays: run } : {}),
       days,
     },
@@ -139,15 +139,15 @@ export function nameUsageWrapped(wrapped: UsageWrapped, names: UsageNames): Usag
 }
 
 /**
- * The cards the captain answered in the period with one of the choices
+ * The cards the person answered in the period with one of the choices
  * they offered, as the closing offer showed them (`resolutionHeadsSince`),
- * each kept or changed (`keptRecommendation`). A choice the first mate, a
- * crewmate or the app made is no answer of the captain's, nor is a card put
+ * each kept or changed (`keptRecommendation`). A choice the GM, a
+ * helper or the app made is no answer of the person's, nor is a card put
  * away, read or withdrawn, even with a reason spelled like one of its
  * actions (`declaredChoice`).
  * Only a card that reads as a decision counts (`cardPresentation`): one the
  * host authored, such as a stalled task's Nudge or an approval, is an
- * attention the crew recommended nothing on.
+ * attention the studio recommended nothing on.
  */
 function decisionsSince(
   db: AppDatabase,
@@ -168,7 +168,7 @@ function decisionsSince(
       return { author: row.author };
     }
   };
-  // The body the captain answered: the closing offer's as shown, else the
+  // The body the person answered: the closing offer's as shown, else the
   // card's own. Read only for a card with a changed answer, so the heads
   // stay without words.
   const shownBody = (head: ResolutionHead): string => {
@@ -222,15 +222,15 @@ function mergedSince(db: AppDatabase, from: number | null): number {
   ).n;
 }
 
-type CrewRow = { provider: string | null; model: string | null; ms: number };
+type StudioRow = { provider: string | null; model: string | null; ms: number };
 
 /**
- * Crew time by model: for each task, the time from one model response to
- * its next, each gap counted up to `CREW_GAP_MS`, and given to the model of
+ * Studio time by model: for each task, the time from one model response to
+ * its next, each gap counted up to `STUDIO_GAP_MS`, and given to the model of
  * the response that ended it. A task's first response in the period has no
  * gap before it, so it adds nothing.
  */
-function crewTime(db: AppDatabase, from: number | null): CrewRow[] {
+function studioTime(db: AppDatabase, from: number | null): StudioRow[] {
   return prepared(
     db,
     // i18n-exempt: SQL, never shown to a person
@@ -242,27 +242,27 @@ function crewTime(db: AppDatabase, from: number | null): CrewRow[] {
      SELECT provider, model, SUM(MIN(gap, @cap)) AS ms
      FROM gaps WHERE gap IS NOT NULL
      GROUP BY provider, model`,
-  ).all({ from, cap: CREW_GAP_MS }) as CrewRow[];
+  ).all({ from, cap: STUDIO_GAP_MS }) as StudioRow[];
 }
 
 /**
- * The most tasks on the record, the first mate's own conversation aside,
- * with a model response in one `PEAK_CREW_WINDOW_MS` window.
+ * The most tasks on the record, the GM's own conversation aside,
+ * with a model response in one `PEAK_STUDIO_WINDOW_MS` window.
  */
-function peakCrew(db: AppDatabase, from: number | null, firstmate: string): number {
+function peakStudio(db: AppDatabase, from: number | null, gm: string): number {
   const row = prepared(
     db,
     // i18n-exempt: SQL, never shown to a person
     `SELECT MAX(n) AS peak FROM (
        SELECT COUNT(DISTINCT e.task_id) AS n
        FROM usage_events e JOIN tasks t ON t.id = e.task_id
-       WHERE e.task_id <> @firstmate AND (@from IS NULL OR e.at >= @from)
+       WHERE e.task_id <> @gm AND (@from IS NULL OR e.at >= @from)
        GROUP BY e.at / CAST(@window AS INTEGER)
      )`,
-  ).get({ from, firstmate, window: PEAK_CREW_WINDOW_MS }) as { peak: number | null };
+  ).get({ from, gm, window: PEAK_STUDIO_WINDOW_MS }) as { peak: number | null };
   return row.peak ?? 0;
 }
 
-function keyOf(row: CrewRow): string {
+function keyOf(row: StudioRow): string {
   return `${row.provider ?? ""}/${row.model ?? ""}`;
 }

@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -23,10 +23,10 @@ import {
 } from "./scenarios/checkRepair";
 import { completionAction, factsStrip } from "./stack";
 
-/** The message texts each request to the Firstmate carried, decoded from the provider bodies. */
-function firstmateTexts(bodies: string[]): string[] {
+/** The message texts each request to the GM carried, decoded from the provider bodies. */
+function gmTexts(bodies: string[]): string[] {
   return bodies
-    .filter((body) => body.includes(FIRSTMATE_PERSONA))
+    .filter((body) => body.includes(GM_PERSONA))
     .flatMap((body) =>
       (JSON.parse(body) as { messages: { content: unknown }[] }).messages.flatMap(({ content }) =>
         typeof content === "string"
@@ -39,7 +39,7 @@ function firstmateTexts(bodies: string[]): string[] {
 }
 
 /** Real app/forge/tool/card journey; only the model and check server are scripted. */
-test("two baseline failures and one flake request diagnosis without a captain card, even after restart", async () => {
+test("two baseline failures and one flake request diagnosis without a person card, even after restart", async () => {
   const userDataDir = scratchDir("heygm-check-repair-");
   const repo = seedRepo(userDataDir);
   const github = await startGitHubStub();
@@ -102,8 +102,8 @@ test("two baseline failures and one flake request diagnosis without a captain ca
       }
       await expect.poll(() => ledger()?.ciRepair?.diagnoses.length, { timeout: 30000 }).toBe(i + 1);
       if (i === 0) {
-        // FI3-671: nobody has started the owner the wait names, so the
-        // report wakes the Firstmate with that owner named, and it starts it.
+        // Nobody has started the owner the wait names, so the
+        // report wakes the GM with that owner named, and it starts it.
         const owner = tasks.get(CI_REPAIR_OWNER);
         await expect
           .poll(
@@ -127,8 +127,8 @@ test("two baseline failures and one flake request diagnosis without a captain ca
       expect(ledger()?.ciCapAt).toBeUndefined();
       expect(await app.page.evaluate(() => window.heygm.cards.list())).toEqual([]);
       if (i === 1) {
-        // FI3-250: the owner is underway now, so the wait's report wakes
-        // nobody - the crewmate resumes when that work closes.
+        // The owner is underway now, so the wait's report wakes
+        // nobody - the helper resumes when that work closes.
         await expect
           .poll(
             () =>
@@ -159,19 +159,19 @@ test("two baseline failures and one flake request diagnosis without a captain ca
       )
       .toBe(true);
     expect(await app.page.evaluate(() => window.heygm.cards.list())).toEqual([]);
-    // FI3-401: the refused completion card is a fact on the record, and the
-    // report wake the Firstmate is served carries it - the card and the
+    // The refused completion card is a fact on the record, and the
+    // report wake the GM is served carries it - the card and the
     // moment the record holds - beside the report's own words. The wake's
     // wording is the unit test's to own.
     const refusal = ledger()?.cardRefusal;
-    // Captain INF-1555 F12 removes the separate check-readiness prerequisite;
-    // FI3-401 now observes a malformed completion story's real shape refusal.
+    // Person an earlier task F12 removes the separate check-readiness prerequisite;
+    // an earlier task now observes a malformed completion story's real shape refusal.
     expect(refusal).toMatchObject({ title: CI_REPAIR_CARD, reason: "shape" });
     const refusedAt = new Date(refusal?.at ?? 0).toISOString();
     await expect
       .poll(
         () =>
-          firstmateTexts(app.mockProvider?.requestBodies() ?? []).some(
+          gmTexts(app.mockProvider?.requestBodies() ?? []).some(
             (text) =>
               text.includes(`reported on task ${taskId}`) &&
               text.includes("completion correctly refused") &&
@@ -208,9 +208,9 @@ test("two baseline failures and one flake request diagnosis without a captain ca
       )
       .toEqual([CI_REPAIR_CARD]);
     await expect(await completionAction(app.page, CI_REPAIR_CARD)).toBeVisible();
-    // The crewmate declared the merge alone, without a label, as it is told;
-    // the host attached its own pair in its place (FI3-249), and, at Default
-    // care, Review first with no effect of its own (INF-562).
+    // The helper declared the merge alone, without a label, as it is told;
+    // the host attached its own pair in its place, and, at Default
+    // care, Review first with no effect of its own.
     const completion = (await app.page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.title === CI_REPAIR_CARD,
     );
@@ -223,7 +223,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     );
     const frame = cardBody(app.page, CI_REPAIR_CARD);
     // In the open the checks say their one state; the counts of the reading
-    // are the state's words on rest (INF-3709's plan).
+    // are the state's words on rest (a plan).
     const reading = ledger()?.checks;
     await openAdvancedTab(app.page, "ai");
     await expect(factsStrip(frame).checks).toHaveText(
@@ -233,7 +233,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
       .poll(() => factsStrip(frame).cell("checks").getAttribute("title"))
       .toContain(currentCheckSummary(ledger() ?? {})?.words ?? "missing check reading");
     await app.page.screenshot({ path: test.info().outputPath("check-repair-completion.png") });
-    expect(await factsStrip(frame).facts()).not.toContain("crew-verdict");
+    expect(await factsStrip(frame).facts()).not.toContain("studio-verdict");
     expect(ledger()?.ci).toBe("green");
     // The completion card went up, so the refusal no longer stands.
     expect(ledger()?.cardRefusal).toBeUndefined();

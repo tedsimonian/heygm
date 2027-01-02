@@ -20,11 +20,11 @@ import com.heygm.kit.PhoneSession
 import com.heygm.kit.StandInComputer
 import kotlinx.serialization.json.Json
 
-/** A crewmate's open decision on a task, as the phone test home's `top-bar-card` fixture raises one. */
+/** A helper's open decision on a task, as the phone test home's `top-bar-card` fixture raises one. */
 internal val LAUNCH_CARD: PhoneCard = PhoneCard.read(Json.parseToJsonElement(
     """
-    {"id":"card-launch","kind":"decision","author":"crewmate","title":"Which launch window should the harbour take?",
-     "state":"open","at":1764600300000,"taskKey":"INF-42","place":"Studio",
+    {"id":"card-launch","kind":"decision","author":"helper","title":"Which launch window should the harbour take?",
+     "state":"open","at":1764600300000,"taskKey":"HGM-42","place":"Studio",
      "body":"<p>Pick the window.</p>","actions":[{"id":"go","label":"Go","default":true}]}
     """.trimIndent(),
 ))

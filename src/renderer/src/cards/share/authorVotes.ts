@@ -28,5 +28,5 @@ export function authorVoteState(input: Pick<CardLinkInput, "questions">): FrameV
       acts: [],
     };
   }
-  return { infVotes: 1, type: "state", readOnly: true, closed: false, questions };
+  return { gmVotes: 1, type: "state", readOnly: true, closed: false, questions };
 }

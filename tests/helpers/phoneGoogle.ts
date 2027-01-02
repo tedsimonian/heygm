@@ -10,13 +10,13 @@ import {
 } from "./googleStandIn";
 
 /**
- * INF-3454's phone part: the phone check's computer signs in to a stand-in
+ * An earlier task's phone part: the phone check's computer signs in to a stand-in
  * Google (docs/ios.md, "Google in Settings"). The phone asks for the
  * sign-in; its browser is the test, which approves on the stand-in's page
  * and reads the address Google sends it back to, as a person's browser
  * would end on it. The simulator shares this computer's loopback address,
  * where the sign-in itself listens, so the phone there pastes that address.
- * INF-6342: the computer names no client of its own, as a released build,
+ * The computer names no client of its own, as a released build,
  * so the phone sets up the person's own client from its file first.
  */
 export async function startPhoneGoogle(): Promise<GoogleStandIn> {
@@ -43,7 +43,7 @@ export const PHONE_GOOGLE_CLIENT_FILE = JSON.stringify({
 export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
   const pages: { url: string; id: string; port: number }[] = [];
   const stop = core.events.subscribe((channel, payload) => {
-    if (channel === "inf:app:sign-in-page") pages.push(payload as (typeof pages)[number]);
+    if (channel === "gm:app:sign-in-page") pages.push(payload as (typeof pages)[number]);
   });
   /**
    * The person approves on the newest sign-in page: the address the
@@ -75,7 +75,7 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
     withoutDrive: boolean;
     own: { file: string; id: string };
   }> => {
-    const view = await core.dispatch("inf:integrations:list", []);
+    const view = await core.dispatch("gm:integrations:list", []);
     const google = view.integrations.find((integration) => integration.kind === "google");
     const entry = view.addable.find((addable) => addable.kind === "google");
     const page = pages.at(-1);
@@ -98,11 +98,11 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
    * Google refused.
    */
   const markRefused = async (refused: boolean): Promise<{ refused: string | null }> => {
-    const listed = await core.dispatch("inf:integrations:list", []);
+    const listed = await core.dispatch("gm:integrations:list", []);
     const row = listed.integrations.find((integration) => integration.kind === "google");
     if (!row) throw new Error("The computer is not signed in to Google");
     stand.knobs.agentRefused = refused;
-    const view = await core.dispatch("inf:integrations:check", [row.id]);
+    const view = await core.dispatch("gm:integrations:check", [row.id]);
     const google = view.integrations.find((integration) => integration.id === row.id);
     return { refused: google?.client?.mcp?.refused ?? null };
   };
@@ -113,11 +113,11 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
    * it, as when Google applies Enable a while after the person returns.
    */
   const calendarOff = async (): Promise<{ off: string[] }> => {
-    const listed = await core.dispatch("inf:integrations:list", []);
+    const listed = await core.dispatch("gm:integrations:list", []);
     const row = listed.integrations.find((integration) => integration.kind === "google");
     if (!row) throw new Error("The computer is not signed in to Google");
     stand.knobs.off.add("calendar");
-    const view = await core.dispatch("inf:integrations:check", [row.id]);
+    const view = await core.dispatch("gm:integrations:check", [row.id]);
     return {
       off:
         view.integrations.find((integration) => integration.id === row.id)?.client?.mcp?.off ?? [],
@@ -129,7 +129,7 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
   };
   /**
    * What the person ticks on Google's page for the next sign-in: every box
-   * but Drive (`false`), or every box (`true`), as INF-7009's row line
+   * but Drive (`false`), or every box (`true`), as an earlier task's row line
    * "Drive, Docs and Sheets not added" needs a sign-in that left Drive out.
    * The row's date a client in Testing stops outranks that line, so the
    * sign-in without Drive is made as a client in Production, which Google
@@ -143,7 +143,7 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
     return { grant: stand.knobs.consent.grant };
   };
   /**
-   * INF-14501's approved plan, part 2: a second person signs in next on
+   * An approved plan, part 2: a second person signs in next on
    * Google's page, with the Desktop client they made in their own Google
    * Cloud project, whose file the phone's person pastes.
    */

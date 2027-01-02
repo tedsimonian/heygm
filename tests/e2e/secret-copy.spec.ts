@@ -1,19 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { SECRET_COPY_WORDS } from "../../src/shared/secrets";
 import { handoverCard, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { pressKey } from "./windowKeys";
 
-// Intent: INF-6315's approved plan, with the captain's answers - copy, not
+// Intent: An approved plan, with the person's answers - copy, not
 // reveal; cleared after 90 seconds; this computer only. Copy value on a
 // secret's row puts its value on the clipboard after this computer's own
 // confirmation, the row says until when, Clear now takes it off, and no
-// saved file holds the value. The first mate's card names the secret and
-// opens its row, where the press stays the captain's.
+// saved file holds the value. The GM's card names the secret and
+// opens its row, where the press stays the person's.
 // Data: the hermetic launcher's disposable Secrets custody, one invented
 // token added through the core, and the harness's stand-in clipboard writer,
 // which never touches the computer's clipboard. The 90-second clear is
@@ -45,7 +45,7 @@ test("Copy value puts a secret on this computer's clipboard after confirmation a
         return { ...clipboard, confirmations };
       });
 
-    await askFirstmate(
+    await askGm(
       page,
       APP_CATALOG_PROMPT_MARKER +
         JSON.stringify({ action: "secrets-page", value: { secret: LABEL.toLowerCase() } }),

@@ -15,7 +15,7 @@ import type { Card } from "@shared/cards";
 import { CONNECTION_CLOSE, CONNECTION_PORT, REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { deviceJoinedLine } from "@shared/deviceJoined";
 import { PAIRING_LINK_PREFIX, parsePairingLink } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { NOTICE_ACCEPTED } from "@shared/integrations";
 import {
   HOME_CAPABILITIES,
@@ -110,12 +110,12 @@ describe("the connection serves the core to paired devices", () => {
   });
 
   const pairDevice = async (kind: "view" | "work" = "view", name = "Test Mac") => {
-    const { link } = await core.dispatch("inf:devices:invite", [
+    const { link } = await core.dispatch("gm:devices:invite", [
       { kind: kind === "view" ? "mac" : "work", at },
     ]);
     await connection.settled();
     // A computer that runs work dials loopback here, so it runs as another
-    // user than this process, as on the home's own Mac (docs/helper.md); a
+    // user than this process, as on the home's own Mac (docs/work-mode.md); a
     // view is a second app here, at its first launch.
     const user = { name: "builder", uid: (process.getuid?.() ?? 0) + 1 };
     return {
@@ -127,7 +127,7 @@ describe("the connection serves the core to paired devices", () => {
     };
   };
 
-  // A fixture panel saved into the workspace as a crewmate saves one, then read
+  // A fixture panel saved into the workspace as a helper saves one, then read
   // as the end of its turn reads the workspace. On a busy Mac the folder watch
   // can miss the save, and nothing reads the folder again until the next save,
   // so a test waiting on the watch alone waits out its limit. The watch has its
@@ -148,13 +148,13 @@ describe("the connection serves the core to paired devices", () => {
     const { grant: grantB } = await pairDevice("view", "Mac B");
     const a = await connectClient(grantA);
     const b = await connectClient(grantB);
-    expect(await a.invoke("inf:app:healthcheck", [])).toMatchObject({
+    expect(await a.invoke("gm:app:healthcheck", [])).toMatchObject({
       protocolVersion: PROTOCOL_VERSION,
       capabilities: [...HOME_CAPABILITIES],
     });
 
     const shows = (id: string) => (push: ReceivedPush) =>
-      push.channel === "inf:cards" && (push.payload as Card[]).some((card) => card.id === id);
+      push.channel === "gm:cards" && (push.payload as Card[]).some((card) => card.id === id);
     const { supervisor } = core.services;
     supervisor.cards.hostCards.addSystemNoteCard("card-connection-1", "Seen twice", "<p>One</p>");
     const [fromA, fromB] = await Promise.all([
@@ -163,12 +163,12 @@ describe("the connection serves the core to paired devices", () => {
     ]);
     expect(fromA).toEqual(fromB);
 
-    await a.invoke("inf:cards:note-done", ["card-connection-1"]);
+    await a.invoke("gm:cards:note-done", ["card-connection-1"]);
     await b.push(
       (push) =>
-        push.seq > fromB.seq && push.channel === "inf:cards" && !shows("card-connection-1")(push),
+        push.seq > fromB.seq && push.channel === "gm:cards" && !shows("card-connection-1")(push),
     );
-    expect((await b.invoke("inf:cards:list", [])).map((card) => card.id)).not.toContain(
+    expect((await b.invoke("gm:cards:list", [])).map((card) => card.id)).not.toContain(
       "card-connection-1",
     );
 
@@ -195,8 +195,8 @@ describe("the connection serves the core to paired devices", () => {
     expect(missed.some(shows("card-connection-2"))).toBe(true);
     expect(missed.some(shows("card-connection-3"))).toBe(true);
 
-    await core.dispatch("inf:devices:remove", [grantA.deviceId]);
-    await core.dispatch("inf:devices:remove", [grantB.deviceId]);
+    await core.dispatch("gm:devices:remove", [grantA.deviceId]);
+    await core.dispatch("gm:devices:remove", [grantB.deviceId]);
     expect(await Promise.all([a.closed, back.closed])).toEqual([
       CONNECTION_CLOSE.unpaired,
       CONNECTION_CLOSE.unpaired,
@@ -205,15 +205,15 @@ describe("the connection serves the core to paired devices", () => {
     expect(connection.listening()).toEqual([]);
   });
 
-  // INF-2553 (the captain: "closing a card on the ios would not immediately take effect, but seems to rely on server
+  // An earlier task (the person: "closing a card on the ios would not immediately take effect, but seems to rely on server
   // response"): a view shows a close at the tap and settles it on the next cards snapshot, so the home sends the
   // snapshot without the card before it answers the close, never a coalescing window after it.
-  // INF-2794: a note closes on its own button; the corner only puts it aside.
+  // A note closes on its own button; the corner only puts it aside.
   it("sends a view the cards without a closed card before it answers the close", async () => {
     const { grant } = await pairDevice("view", "Phone");
     const view = await connectClient(grant);
     const holds = (id: string) => (push: ReceivedPush) =>
-      push.channel === "inf:cards" && (push.payload as Card[]).some((card) => card.id === id);
+      push.channel === "gm:cards" && (push.payload as Card[]).some((card) => card.id === id);
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
       "card-close-first",
       "Closed from the phone",
@@ -221,31 +221,27 @@ describe("the connection serves the core to paired devices", () => {
     );
     const shown = await view.push(holds("card-close-first"));
 
-    await view.invoke("inf:cards:note-done", ["card-close-first"]);
-    const after = view.pushes.filter(
-      (push) => push.seq > shown.seq && push.channel === "inf:cards",
-    );
+    await view.invoke("gm:cards:note-done", ["card-close-first"]);
+    const after = view.pushes.filter((push) => push.seq > shown.seq && push.channel === "gm:cards");
     expect(after.at(-1)).toBeDefined();
     expect(holds("card-close-first")(after.at(-1)!)).toBe(false);
 
     await view.close();
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
     await connection.settled();
   });
 
-  it("says in Devices while a Mac that controls this Firstmate is connected, and since when it is out of reach", async () => {
+  it("says in Devices while a Mac that controls this GM is connected, and since when it is out of reach", async () => {
     // The shell attaches the connection to the core's devices, as the app does.
     const unreach = core.services.workDevices.attach(connection);
     const pushed: unknown[] = [];
     const off = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:devices") pushed.push(payload);
+      if (channel === "gm:devices") pushed.push(payload);
     });
     try {
       const { grant } = await pairDevice("view", "MacBook Air");
       const listed = async () =>
-        (await core.dispatch("inf:devices:list", [])).find(
-          (device) => device.id === grant.deviceId,
-        );
+        (await core.dispatch("gm:devices:list", [])).find((device) => device.id === grant.deviceId);
       // Never connected yet: out of reach, never seen.
       expect(await listed()).toEqual({
         id: grant.deviceId,
@@ -259,7 +255,7 @@ describe("the connection serves the core to paired devices", () => {
         abilities: { control: { on: true }, work: { on: false, fixed: "same-computer" } },
       });
 
-      // Firstmate opens there: in reach and controlling, pushed to the window.
+      // GM opens there: in reach and controlling, pushed to the window.
       const view = await connectClient(grant);
       await expect
         .poll(listed)
@@ -276,8 +272,8 @@ describe("the connection serves the core to paired devices", () => {
       expect(core.services.devices.lastSeen(grant.deviceId)).toBe(away?.seenAt);
       expect(pushed.at(-1)).toEqual([away]);
 
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
-      expect(await core.dispatch("inf:devices:list", [])).toEqual([]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
+      expect(await core.dispatch("gm:devices:list", [])).toEqual([]);
     } finally {
       off();
       unreach();
@@ -294,29 +290,29 @@ describe("the connection serves the core to paired devices", () => {
         invokeContract[channel].effect === "read" &&
         invokeContract[channel].request.safeParse([]).success,
     );
-    expect(reads).toContain("inf:tasks:board");
+    expect(reads).toContain("gm:tasks:board");
     for (const channel of reads) await view.invoke(channel, []);
 
-    // INF-1352's plan, piece 2 (the captain's one_rule=every-view): a paired
-    // view lists, links and removes the first mate's devices, as the captain
+    // A plan, piece 2 (the person's one_rule=every-view): a paired
+    // view lists, links and removes the GM's devices, as the person
     // at another computer, while this computer's own voice stays here.
-    expect((await view.invoke("inf:devices:list", [])).map((device) => device.id)).toContain(
+    expect((await view.invoke("gm:devices:list", [])).map((device) => device.id)).toContain(
       grant.deviceId,
     );
-    const invite = await view.invoke("inf:devices:invite", [{ kind: "mac" }]);
+    const invite = await view.invoke("gm:devices:invite", [{ kind: "mac" }]);
     expect(invite.link.startsWith(PAIRING_LINK_PREFIX)).toBe(true);
-    await view.invoke("inf:devices:stop", [invite.id]);
-    await expect(view.invoke("inf:voice:status", [])).rejects.toThrow(
+    await view.invoke("gm:devices:stop", [invite.id]);
+    await expect(view.invoke("gm:voice:status", [])).rejects.toThrow(
       "answered only on the computer where your GM lives",
     );
-    await expect(view.invoke("inf:app:choose-folder", [])).rejects.toThrow(
+    await expect(view.invoke("gm:app:choose-folder", [])).rejects.toThrow(
       "not a request this home answers",
     );
-    await expect(view.invoke("inf:cards:act", ["only-one-argument"])).rejects.toThrow(
+    await expect(view.invoke("gm:cards:act", ["only-one-argument"])).rejects.toThrow(
       "malformed request",
     );
     // Removing the view itself from there cuts it off, as Remove here does, before it answers.
-    const removing = view.invoke("inf:devices:remove", [grant.deviceId]).catch(() => null);
+    const removing = view.invoke("gm:devices:remove", [grant.deviceId]).catch(() => null);
     expect(await view.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(core.services.devices.list().map((device) => device.id)).not.toContain(grant.deviceId);
     void removing;
@@ -328,99 +324,99 @@ describe("the connection serves the core to paired devices", () => {
     // The home's own copy, where the card picture host keeps it.
     const name = `task-pic-${"a".repeat(32)}.png`;
     const bytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
-    mkdirSync(join(core.paths.crewmatesDir, "task-pic", "cards"), { recursive: true });
-    writeFileSync(join(core.paths.crewmatesDir, "task-pic", "cards", name), bytes);
-    expect(await view.invoke("inf:cards:picture", [name])).toEqual({
+    mkdirSync(join(core.paths.helpersDir, "task-pic", "cards"), { recursive: true });
+    writeFileSync(join(core.paths.helpersDir, "task-pic", "cards", name), bytes);
+    expect(await view.invoke("gm:cards:picture", [name])).toEqual({
       contentType: "image/png",
       data: bytes.toString("base64"),
     });
     // Only a minted name, and never a path.
     for (const asked of ["../task-pic/cards/x.png", `task-pic-${"b".repeat(32)}.png`])
-      await expect(view.invoke("inf:cards:picture", [asked])).rejects.toThrow(/card picture/);
+      await expect(view.invoke("gm:cards:picture", [asked])).rejects.toThrow(/card picture/);
     const recording = `task-pic-${"c".repeat(32)}.mp4`;
     const recorded = Buffer.from(Array.from({ length: 40 }, (_, at) => at));
-    writeFileSync(join(core.paths.crewmatesDir, "task-pic", "cards", recording), recorded);
-    expect(await view.invoke("inf:cards:media", [recording, 10, 5])).toEqual({
+    writeFileSync(join(core.paths.helpersDir, "task-pic", "cards", recording), recorded);
+    expect(await view.invoke("gm:cards:media", [recording, 10, 5])).toEqual({
       contentType: "video/mp4",
       size: 40,
       data: recorded.subarray(10, 15).toString("base64"),
     });
-    expect(await view.invoke("inf:cards:media", [recording, 38, 5])).toMatchObject({
+    expect(await view.invoke("gm:cards:media", [recording, 38, 5])).toMatchObject({
       size: 40,
       data: recorded.subarray(38).toString("base64"),
     });
-    expect(await view.invoke("inf:cards:media", [recording, 0, 0])).toMatchObject({
+    expect(await view.invoke("gm:cards:media", [recording, 0, 0])).toMatchObject({
       size: 40,
       data: "",
     });
     for (const asked of [name, `task-pic-${"d".repeat(32)}.mp4`])
-      await expect(view.invoke("inf:cards:media", [asked, 0, 1])).rejects.toThrow(/recording/);
-    // A project font a preview names (INF-128), whole, by its minted name alone.
+      await expect(view.invoke("gm:cards:media", [asked, 0, 1])).rejects.toThrow(/recording/);
+    // A project font a preview names, whole, by its minted name alone.
     const typeface = `task-pic-${"e".repeat(32)}.woff2`;
     const font = projectFontBytes();
-    writeFileSync(join(core.paths.crewmatesDir, "task-pic", "cards", typeface), font);
-    expect(await view.invoke("inf:cards:typeface", [typeface])).toEqual({
+    writeFileSync(join(core.paths.helpersDir, "task-pic", "cards", typeface), font);
+    expect(await view.invoke("gm:cards:typeface", [typeface])).toEqual({
       contentType: "font/woff2",
       data: font.toString("base64"),
     });
     for (const asked of [name, `task-pic-${"f".repeat(32)}.woff2`, "../task-pic/cards/x.woff2"])
-      await expect(view.invoke("inf:cards:typeface", [asked])).rejects.toThrow(/card('s)? font/);
-    // A card's data file, the map's data a card's script reads (INF-3989), as text by its minted name alone.
+      await expect(view.invoke("gm:cards:typeface", [asked])).rejects.toThrow(/card('s)? font/);
+    // A card's data file, the map's data a card's script reads, as text by its minted name alone.
     const dataFile = `task-pic-${"9".repeat(32)}.json`;
     const mapJson = JSON.stringify(MAP_DATA);
-    writeFileSync(join(core.paths.crewmatesDir, "task-pic", "cards", dataFile), mapJson);
-    expect(await view.invoke("inf:cards:data", [dataFile])).toEqual({
+    writeFileSync(join(core.paths.helpersDir, "task-pic", "cards", dataFile), mapJson);
+    expect(await view.invoke("gm:cards:data", [dataFile])).toEqual({
       contentType: "application/json",
       data: mapJson,
     });
     for (const asked of [typeface, `task-pic-${"8".repeat(32)}.json`, "../task-pic/cards/x.json"])
-      await expect(view.invoke("inf:cards:data", [asked])).rejects.toThrow(/data file/);
-    // A card's own library and engine (INF-17658's plan, section 3), a piece at a time by their minted names alone.
+      await expect(view.invoke("gm:cards:data", [asked])).rejects.toThrow(/data file/);
+    // A card's own library and engine (a plan, section 3), a piece at a time by their minted names alone.
     for (const kind of ["js", "bin"] as const) {
       const library = `task-pic-${"7".repeat(32)}.${kind}`;
-      writeFileSync(join(core.paths.crewmatesDir, "task-pic", "cards", library), recorded);
-      expect(await view.invoke("inf:cards:library", [library, 38, 5])).toEqual({
+      writeFileSync(join(core.paths.helpersDir, "task-pic", "cards", library), recorded);
+      expect(await view.invoke("gm:cards:library", [library, 38, 5])).toEqual({
         size: 40,
         data: recorded.subarray(38).toString("base64"),
       });
     }
     for (const asked of [dataFile, `task-pic-${"6".repeat(32)}.bin`, "../task-pic/cards/x.js"])
-      await expect(view.invoke("inf:cards:library", [asked, 0, 1])).rejects.toThrow(
+      await expect(view.invoke("gm:cards:library", [asked, 0, 1])).rejects.toThrow(
         /card('s)? library/,
       );
 
     view.sendRaw(JSON.stringify({ t: "leave" }));
     expect(await view.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(core.services.devices.list().map((device) => device.id)).not.toContain(grant.deviceId);
-    const feed = await core.dispatch("inf:feed:recent", []);
+    const feed = await core.dispatch("gm:feed:recent", []);
     expect(feed.map((line) => line.text)).toContain("Mac D left.");
   });
 
-  // INF-3660's plan, the captain's answer panels=every-window: "the first
-  // mate would send each panel's built files over the window's connection,
+  // A plan, the person's answer panels=every-window: "the
+  // GM would send each panel's built files over the window's connection,
   // instead of naming a folder".
   it("answers a view a panel's built files as it answers its own window, and keeps only its own window's word on where one is drawn", async () => {
     const { grant } = await pairDevice("view", "Mac P");
     const view = await connectClient(grant);
     await savePanel("shaky");
     const listed = async () =>
-      (await view.invoke("inf:plugins:personal:list", [])).extensions.find(
+      (await view.invoke("gm:plugins:personal:list", [])).extensions.find(
         (extension) => extension.id === "shaky",
       )?.frame?.version;
     await expect.poll(listed, { timeout: 30_000 }).toBeTruthy();
     const version = (await listed()) as string;
 
     const asked = { source: "yours", id: "shaky", version } as const;
-    const there = await view.invoke("inf:plugins:files", [asked]);
-    expect(there?.builtFor).toBe((await core.dispatch("inf:app:healthcheck", [])).version);
+    const there = await view.invoke("gm:plugins:files", [asked]);
+    expect(there?.builtFor).toBe((await core.dispatch("gm:app:healthcheck", [])).version);
     expect(there?.files.map((file) => file.path)).toContain("panel.mjs");
     // The same bytes its own computer's window is answered: no folder is named to either.
-    expect(there).toEqual(await core.dispatch("inf:plugins:files", [asked]));
+    expect(there).toEqual(await core.dispatch("gm:plugins:files", [asked]));
     expect(
-      await view.invoke("inf:plugins:files", [{ ...asked, version: "0123456789abcdef" }]),
+      await view.invoke("gm:plugins:files", [{ ...asked, version: "0123456789abcdef" }]),
     ).toBeNull();
 
-    // Where a view drew the panel is its own: the first mate keeps its own window's word.
+    // Where a view drew the panel is its own: the GM keeps its own window's word.
     const drawn = {
       id: "shaky",
       kind: "personal",
@@ -429,45 +425,45 @@ describe("the connection serves the core to paired devices", () => {
       rail: "left",
       why: null,
     } as const;
-    await view.invoke("inf:plugins:personal:mounts", [{ panels: [drawn] }]);
+    await view.invoke("gm:plugins:personal:mounts", [{ panels: [drawn] }]);
     expect(core.services.panelMounts.of("shaky", "personal")).toBeUndefined();
-    await core.dispatch("inf:plugins:personal:mounts", [{ panels: [drawn] }]);
+    await core.dispatch("gm:plugins:personal:mounts", [{ panels: [drawn] }]);
     expect(core.services.panelMounts.of("shaky", "personal")?.state).toBe("drawn");
-    // Removed, as each test here leaves the first mate with no device.
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
+    // Removed, as each test here leaves the GM with no device.
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
     expect(await view.closed).toBe(CONNECTION_CLOSE.unpaired);
   });
 
-  // INF-3830's plan, piece 1 (the captain's answer entry=tab): "the computer
+  // A plan, piece 1 (the person's answer entry=tab): "the computer
   // serves panels to a phone: the panel list and its changes, the panel
   // library by version, any listed panel's files at any phone version, data,
   // usage queries and presses answered as to a desktop window".
   it("serves a phone on another version its panels: the list, the files, the library they import, data and presses", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" }, appVersion: "1.4.0" });
-    const home = (await core.dispatch("inf:app:healthcheck", [])).version;
+    const home = (await core.dispatch("gm:app:healthcheck", [])).version;
     expect(home).not.toBe("1.4.0");
 
     // The list and its changes: a panel saved now reaches the phone as a push.
     const pushed = phone.push(
       (push) =>
-        push.channel === "inf:plugins:personal" &&
+        push.channel === "gm:plugins:personal" &&
         (push.payload as PersonalSnapshot).extensions.some(
           (extension) => extension.id === "open-items" && extension.frame,
         ),
     );
     await savePanel("open-items");
     await pushed;
-    const listed = (await phone.invoke("inf:plugins:personal:list", [])).extensions.find(
+    const listed = (await phone.invoke("gm:plugins:personal:list", [])).extensions.find(
       (extension) => extension.id === "open-items",
     );
     const version = listed?.frame?.version as string;
     expect(version).toBeTruthy();
 
     // Its files, whatever the phone's own version, built for the home's.
-    const files = await phone.invoke("inf:plugins:files", [
+    const files = await phone.invoke("gm:plugins:files", [
       { source: "yours", id: "open-items", version },
     ]);
     expect(files?.builtFor).toBe(home);
@@ -480,11 +476,11 @@ describe("the connection serves the core to paired devices", () => {
     const chunk = join(lib.dir, "chunks", "react-e5f6a7b8.mjs");
     const built = readFileSync(chunk);
     writeFileSync(chunk, "export const createElement = () => fetch('https://example.com');\n");
-    await expect(phone.invoke("inf:plugins:library", [{ version: home }])).rejects.toThrow(
+    await expect(phone.invoke("gm:plugins:library", [{ version: home }])).rejects.toThrow(
       /not the file this build made/,
     );
     writeFileSync(chunk, built);
-    const library = await phone.invoke("inf:plugins:library", [{ version: home }]);
+    const library = await phone.invoke("gm:plugins:library", [{ version: home }]);
     expect(library?.version).toBe(home);
     expect(library?.files.map((file) => file.path)).toEqual(
       Object.keys(lib.pins)
@@ -497,42 +493,40 @@ describe("the connection serves the core to paired devices", () => {
       expect(file.integrity).toBe(lib.pins[file.path]);
     }
     // Another version's library is the phone's to keep: this home answers none.
-    expect(await phone.invoke("inf:plugins:library", [{ version: "1.4.0" }])).toBeNull();
+    expect(await phone.invoke("gm:plugins:library", [{ version: "1.4.0" }])).toBeNull();
 
     // A press runs on the home, and the data it writes reaches the phone.
     const changed = phone.push(
       (push) =>
-        push.channel === "inf:plugins:db" &&
+        push.channel === "gm:plugins:db" &&
         (push.payload as { extensionId: string; key: string }).extensionId === "open-items",
     );
-    expect(await phone.invoke("inf:plugins:invoke", ["open-items", "fill", ["milk"]])).toEqual({
+    expect(await phone.invoke("gm:plugins:invoke", ["open-items", "fill", ["milk"]])).toEqual({
       ok: true,
       result: { filled: 1, host: "string" },
     });
     await changed;
     expect(
-      await phone.invoke("inf:plugins:db", [
-        { op: "get", extensionId: "open-items", key: "items" },
-      ]),
+      await phone.invoke("gm:plugins:db", [{ op: "get", extensionId: "open-items", key: "items" }]),
     ).toEqual({ value: ["milk"] });
 
-    // Removed, as each test here leaves the first mate with no device.
+    // Removed, as each test here leaves the GM with no device.
     rmSync(join(core.paths.personalWorkspaceDir, "open-items"), { recursive: true, force: true });
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
     expect(await phone.closed).toBe(CONNECTION_CLOSE.unpaired);
   });
 
-  // The captain, on INF-6295: "we should show the built-in panels as custom
+  // The person, on an earlier task: "we should show the built-in panels as custom
   // panels in the panels tab as well, unless there's a dedicated native tab
   // for it". The computer names every app panel it shows; the phone leaves
   // out the ones it draws as tabs of its own.
   it("serves a phone the app's own panels it shows, their files by version, and a push when one comes or goes", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" }, appVersion: "1.4.0" });
     expect(phone.welcome.changes).toContain("app-panels-on-the-phone");
-    const home = (await core.dispatch("inf:app:healthcheck", [])).version;
+    const home = (await core.dispatch("gm:app:healthcheck", [])).version;
     const ids = (answer: AppPanels) => answer.panels.map((panel) => panel.id);
     // The next list pushed from now on that the test accepts: `phone.push`
     // also matches a push already received.
@@ -542,7 +536,7 @@ describe("the connection serves the core to paired devices", () => {
         .push(
           (push) =>
             phone.pushes.indexOf(push) >= from &&
-            push.channel === "inf:plugins:app-panels" &&
+            push.channel === "gm:plugins:app-panels" &&
             accept(ids(push.payload as AppPanels)),
         )
         .then((push) => push.payload as AppPanels);
@@ -550,12 +544,12 @@ describe("the connection serves the core to paired devices", () => {
 
     // With no rule saved, Automation's gate is shut, and a panel this build
     // made no files for is never offered.
-    const before = await phone.invoke("inf:plugins:app-panels", []);
+    const before = await phone.invoke("gm:plugins:app-panels", []);
     expect(ids(before)).toEqual(["activity"]);
 
     // A rule saved opens Automation's gate, and the phone hears of it.
     const opened = nextList((shown) => shown.includes("automation"));
-    const rule = await core.dispatch("inf:automation:save", [
+    const rule = await core.dispatch("gm:automation:save", [
       {
         name: "Morning summary",
         spec: { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
@@ -566,14 +560,12 @@ describe("the connection serves the core to paired devices", () => {
     const shown = await opened;
     const automation = shown.panels.find((panel) => panel.id === "automation");
     expect(automation).toMatchObject({ title: "Automatic jobs", ownPresence: true });
-    expect(await phone.invoke("inf:plugins:app-panels", [])).toEqual(shown);
+    expect(await phone.invoke("gm:plugins:app-panels", [])).toEqual(shown);
 
     // Its files, by the version listed, each with the pin the build gave it.
     const lib = frameLib as { dir: string; pins: Record<string, string> };
     const version = automation?.frame.version as string;
-    const files = await phone.invoke("inf:plugins:app-panel-files", [
-      { id: "automation", version },
-    ]);
+    const files = await phone.invoke("gm:plugins:app-panel-files", [{ id: "automation", version }]);
     expect(files?.builtFor).toBe(home);
     expect(files?.files.map((file) => file.path)).toEqual(["cards.mjs", "panel.mjs"]);
     for (const file of files?.files ?? []) {
@@ -583,31 +575,31 @@ describe("the connection serves the core to paired devices", () => {
     }
     // Another version, or a panel not shown, answers nothing.
     expect(
-      await phone.invoke("inf:plugins:app-panel-files", [
+      await phone.invoke("gm:plugins:app-panel-files", [
         { id: "automation", version: "0000000000000000" },
       ]),
     ).toBeNull();
     expect(
-      await phone.invoke("inf:plugins:app-panel-files", [{ id: "knowledge", version }]),
+      await phone.invoke("gm:plugins:app-panel-files", [{ id: "knowledge", version }]),
     ).toBeNull();
     // A file that is no longer the one the build made is never served.
     const panel = join(lib.dir, "builtin", "automation", "panel.mjs");
     const built = readFileSync(panel);
     writeFileSync(panel, "fetch('https://example.com');\n");
     await expect(
-      phone.invoke("inf:plugins:app-panel-files", [{ id: "automation", version }]),
+      phone.invoke("gm:plugins:app-panel-files", [{ id: "automation", version }]),
     ).rejects.toThrow(/not the file this build made/);
     writeFileSync(panel, built);
 
     // The rule gone shuts the gate again.
     const shut = nextList((shown) => !shown.includes("automation"));
-    await core.dispatch("inf:automation:delete", [rule.id]);
+    await core.dispatch("gm:automation:delete", [rule.id]);
     expect(ids(await shut)).toEqual(["activity"]);
 
     // A job a close kept running opens it too, though the close records the
     // job after its own events: the record's change is heard.
     const kept = (core.services.placed as unknown as { keptJobs: KeptJobs }).keptJobs;
-    const folder = join(keptRoot(core.services.paths.crewmatesDir), "task-9-s1");
+    const folder = join(keptRoot(core.services.paths.helpersDir), "task-9-s1");
     const keptOpens = nextList((shown) => shown.includes("automation"));
     kept.record(
       [
@@ -617,10 +609,10 @@ describe("the connection serves the core to paired devices", () => {
           check: "true",
           remove: "true",
           folder,
-          account: "captain",
+          account: "person",
         },
       ],
-      { computer: null, task: "task-9", key: "INF-9" },
+      { computer: null, task: "task-9", key: "HGM-9" },
     );
     await keptOpens;
     const keptShuts = nextList((shown) => !shown.includes("automation"));
@@ -629,56 +621,56 @@ describe("the connection serves the core to paired devices", () => {
 
     // The Batches panel shows while its runbook is on, with its own files.
     const batchesOn = nextList((shown) => shown.includes("batches-panel"));
-    await core.dispatch("inf:settings:runbooks:set", ["batches", true]);
+    await core.dispatch("gm:settings:runbooks:set", ["batches", true]);
     const batches = (await batchesOn).panels.find((panel) => panel.id === "batches-panel");
     expect(batches?.title).toBe("Batches");
-    const batchFiles = await phone.invoke("inf:plugins:app-panel-files", [
+    const batchFiles = await phone.invoke("gm:plugins:app-panel-files", [
       { id: "batches-panel", version: batches?.frame.version as string },
     ]);
     expect(batchFiles?.files.map((file) => file.path)).toEqual(["panel.mjs"]);
     const batchesOff = nextList((shown) => !shown.includes("batches-panel"));
-    await core.dispatch("inf:settings:runbooks:set", ["batches", false]);
+    await core.dispatch("gm:settings:runbooks:set", ["batches", false]);
     await batchesOff;
 
     // Knowledge shows once some is kept: a write's own event is heard.
     const knowledgeOn = nextList((shown) => shown.includes("knowledge"));
-    const { direction } = await core.dispatch("inf:knowledge:direction:set", [
-      { op: "add", text: "Keep invoices in euros.", scope: "captain", reason: "test" },
+    const { direction } = await core.dispatch("gm:knowledge:direction:set", [
+      { op: "add", text: "Keep invoices in euros.", scope: "person", reason: "test" },
     ]);
     const knowledge = (await knowledgeOn).panels.find((panel) => panel.id === "knowledge");
     expect(knowledge?.title).toBe("Knowledge");
-    const knowledgeFiles = await phone.invoke("inf:plugins:app-panel-files", [
+    const knowledgeFiles = await phone.invoke("gm:plugins:app-panel-files", [
       { id: "knowledge", version: knowledge?.frame.version as string },
     ]);
     expect(knowledgeFiles?.files.map((file) => file.path)).toEqual(["panel.mjs"]);
     for (const file of knowledgeFiles?.files ?? [])
       expect(file.integrity).toBe(lib.pins[`builtin/knowledge/${file.path}`]);
     const knowledgeOff = nextList((shown) => !shown.includes("knowledge"));
-    await core.dispatch("inf:knowledge:direction:set", [
+    await core.dispatch("gm:knowledge:direction:set", [
       { op: "retire", id: direction.id, expectedRevision: direction.revision, reason: "test" },
     ]);
     await knowledgeOff;
 
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
     expect(await phone.closed).toBe(CONNECTION_CLOSE.unpaired);
   });
 
-  it("makes a link only for the captain's own window, and keeps it out of everything saved", async () => {
-    let wake: "captain" | "other" = "captain";
+  it("makes a link only for the person's own window, and keeps it out of everything saved", async () => {
+    let wake: "person" | "other" = "person";
     const offered: { target: string; offer: HandoverOffer }[] = [];
-    const firstmate = createAppTools({
+    const gm = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake }),
+      actor: () => ({ kind: "gm", wake }),
       handover: (target, offer) => {
         offered.push({ target, offer });
         return `offered ${offer.cardId}`;
       },
     });
-    const change = firstmate.find((tool) => tool.name === "app_change");
-    const state = firstmate.find((tool) => tool.name === "app_state");
+    const change = gm.find((tool) => tool.name === "app_change");
+    const state = gm.find((tool) => tool.name === "app_state");
     if (!change || !state) throw new Error("Missing catalog tools");
 
-    // The Firstmate cannot make a link, whatever the captain said: it can
+    // The GM cannot make a link, whatever the person said: it can
     // only offer the card whose button makes one in Settings -> Devices.
     const asked = await change.run({
       action: "device-invite",
@@ -710,12 +702,12 @@ describe("the connection serves the core to paired devices", () => {
       (await change.run({ action: "device-invite", value: {}, evidence: "a report" })).text,
     ).toContain("stays with the user");
     expect(offered).toHaveLength(1);
-    wake = "captain";
+    wake = "person";
 
-    // The captain's own window can; the feed says a link was made, and who
+    // The person's own window can; the feed says a link was made, and who
     // joined, never what the link is.
     const { link, grant } = await pairDevice("work", "Mini");
-    const recent = await core.dispatch("inf:feed:recent", []);
+    const recent = await core.dispatch("gm:feed:recent", []);
     expect(
       recent.some((line) => line.text === "You · made a ten-minute link to add a device"),
     ).toBe(true);
@@ -727,7 +719,7 @@ describe("the connection serves the core to paired devices", () => {
       ),
     ).toBe(true);
     expect(recent.some((line) => line.text.includes(parsePairingLink(link).code))).toBe(false);
-    expect(await core.dispatch("inf:devices:list", [])).toEqual([
+    expect(await core.dispatch("gm:devices:list", [])).toEqual([
       {
         id: grant.deviceId,
         kind: "work",
@@ -754,8 +746,8 @@ describe("the connection serves the core to paired devices", () => {
       devices: [{ id: grant.deviceId, kind: "work", name: "Mini" }],
     });
 
-    // Removing stays the captain's too: words typed on a paired view reach
-    // the Firstmate as the captain's, so it cannot remove a device either.
+    // Removing stays the person's too: words typed on a paired view reach
+    // the GM as the person's, so it cannot remove a device either.
     // It offers the card, which the host writes from the list itself.
     const work = await connectClient(grant);
     const handed = await change.run({
@@ -784,14 +776,14 @@ describe("the connection serves the core to paired devices", () => {
       ).text,
     ).toContain("No device with that id");
     expect(core.services.devices.list()).toHaveLength(1);
-    // Out of reach of the core's computers, it is removed now, as the captain chose.
-    await expect(core.dispatch("inf:devices:remove", [grant.deviceId])).rejects.toThrow(
+    // Out of reach of the core's computers, it is removed now, as the person chose.
+    await expect(core.dispatch("gm:devices:remove", [grant.deviceId])).rejects.toThrow(
       "out of reach",
     );
-    await core.dispatch("inf:devices:remove", [grant.deviceId, "now"]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId, "now"]);
     expect(await work.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(
-      (await core.dispatch("inf:feed:recent", [])).some(
+      (await core.dispatch("gm:feed:recent", [])).some(
         (line) => line.text === "You · Removed Running as Builder.",
       ),
     ).toBe(true);
@@ -821,12 +813,12 @@ describe("the connection serves the core to paired devices", () => {
  * as the app wires it; a packaged build ignores it.
  */
 /**
- * INF-1228, the captain's answer control=all: a first mate started by a
+ * The person's answer control=all: a GM started by a
  * command has no window, so the computer that controls it does everything
  * that window would, its sign-ins included, and a page it would open in a
  * browser opens there (docs/run.md, "Control from another computer").
  */
-describe("a first mate started by a command, controlled from another computer", () => {
+describe("a GM started by a command, controlled from another computer", () => {
   let userDataDir: string;
   let core: Core;
   let shell: ReturnType<typeof fakeHost>;
@@ -848,23 +840,23 @@ describe("a first mate started by a command, controlled from another computer", 
   });
 
   it("answers the controlling computer's Settings and opens a page there, never on its own computer", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const view = await connectClient(
       await claimLink(link, { ...AT_FIRST_LAUNCH, name: "MacBook Air" }),
     );
-    expect(await view.invoke("inf:accounts:list", [])).toEqual(
-      await core.dispatch("inf:accounts:list", []),
+    expect(await view.invoke("gm:accounts:list", [])).toEqual(
+      await core.dispatch("gm:accounts:list", []),
     );
 
-    await core.dispatch("inf:update:open-release", []);
-    const page = await view.push((push) => push.channel === "inf:app:open-page");
+    await core.dispatch("gm:update:open-release", []);
+    const page = await view.push((push) => push.channel === "gm:app:open-page");
     expect((page.payload as { url: string }).url).toMatch(/^https:\/\//);
     expect(shell.opened).toEqual([]);
   });
 
   /**
-   * This computer's window as that first mate knows it: one connection that
+   * This computer's window as that GM knows it: one connection that
    * said it is the window, answering what it is asked from its own program.
    * `leave` drops that connection.
    */
@@ -873,17 +865,17 @@ describe("a first mate started by a command, controlled from another computer", 
     const viewer: BrowserViewer = { show: () => {}, onGone: (listener) => gone.push(listener) };
     const desktop = { startAtLogin: false, asked: [] as OwnWindowAsked["ask"][] };
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel !== "inf:own-window:ask") return;
+      if (channel !== "gm:own-window:ask") return;
       const { id, ask } = payload as OwnWindowAsked;
       desktop.asked.push(ask);
       if (ask.kind !== "start-at-login") return;
       if (ask.set !== undefined) desktop.startAtLogin = ask.set;
-      void core.dispatch("inf:own-window:answer", [
+      void core.dispatch("gm:own-window:answer", [
         id,
         { kind: "start-at-login", enabled: desktop.startAtLogin },
       ]);
     });
-    await core.dispatch("inf:own-window:here", [], { kind: "captain" }, viewer);
+    await core.dispatch("gm:own-window:here", [], { kind: "person" }, viewer);
     return {
       desktop,
       leave: () => {
@@ -893,25 +885,25 @@ describe("a first mate started by a command, controlled from another computer", 
     };
   };
 
-  // The captain's answer on the plan for the window opened beside a first
-  // mate a command started (dock=split): "The first mate keeps Show in Dock
+  // The person's answer on the plan for the window opened beside a
+  // GM a command started (dock=split): "The GM keeps Show in Dock
   // and this window applies it; this window changes Start at login itself",
-  // and with no window open the first mate says plainly it cannot.
+  // and with no window open the GM says plainly it cannot.
   it("keeps Show in Dock itself, and reads and changes Start at login only through this computer's window", async () => {
     const dock: unknown[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:presence:dock") dock.push(payload);
+      if (channel === "gm:presence:dock") dock.push(payload);
     });
-    const before = await core.dispatch("inf:presence:get", []);
+    const before = await core.dispatch("gm:presence:get", []);
     expect(before.startAtLogin).toBe(false);
 
-    // No window is open: a Dock change is the first mate's own to keep and
+    // No window is open: a Dock change is the GM's own to keep and
     // push, and a Start at login change has nobody to make it.
     await expect(
-      core.dispatch("inf:presence:set", [{ startAtLogin: true, showInDock: before.showInDock }]),
+      core.dispatch("gm:presence:set", [{ startAtLogin: true, showInDock: before.showInDock }]),
     ).rejects.toThrow(OWN_WINDOW_WORDS.noWindowForLogin);
     expect(
-      await core.dispatch("inf:presence:set", [
+      await core.dispatch("gm:presence:set", [
         { startAtLogin: false, showInDock: !before.showInDock },
       ]),
     ).toEqual({ startAtLogin: false, showInDock: !before.showInDock });
@@ -920,99 +912,97 @@ describe("a first mate started by a command, controlled from another computer", 
     // The window opens: it is asked, and answers from its own program.
     const window = await ownWindow();
     expect(
-      await core.dispatch("inf:presence:set", [
+      await core.dispatch("gm:presence:set", [
         { startAtLogin: true, showInDock: !before.showInDock },
       ]),
     ).toEqual({ startAtLogin: true, showInDock: !before.showInDock });
     expect(window.desktop.startAtLogin).toBe(true);
-    expect((await core.dispatch("inf:presence:get", [])).startAtLogin).toBe(true);
-    // The first mate's own program, which the system starts by its entry, is never the one set.
+    expect((await core.dispatch("gm:presence:get", [])).startAtLogin).toBe(true);
+    // The GM's own program, which the system starts by its entry, is never the one set.
     expect(shell.loginItem()).toBe(false);
 
-    // The window closes: the first mate answers what the window last said, and still cannot change it.
+    // The window closes: the GM answers what the window last said, and still cannot change it.
     window.leave();
-    expect((await core.dispatch("inf:presence:get", [])).startAtLogin).toBe(true);
+    expect((await core.dispatch("gm:presence:get", [])).startAtLogin).toBe(true);
     await expect(
-      core.dispatch("inf:presence:set", [{ startAtLogin: false, showInDock: before.showInDock }]),
+      core.dispatch("gm:presence:set", [{ startAtLogin: false, showInDock: before.showInDock }]),
     ).rejects.toThrow(OWN_WINDOW_WORDS.noWindowForLogin);
-    await core.dispatch("inf:presence:set", [
-      { startAtLogin: true, showInDock: before.showInDock },
-    ]);
+    await core.dispatch("gm:presence:set", [{ startAtLogin: true, showInDock: before.showInDock }]);
     detach();
   });
 
   // The plan's assumption for these requests: only this computer's own
   // window asks them, on its own connection, and no paired computer does.
   it("takes the window's own requests only from this computer's window", async () => {
-    await expect(core.dispatch("inf:own-window:here", [])).rejects.toThrow(
+    await expect(core.dispatch("gm:own-window:here", [])).rejects.toThrow(
       "Only this computer's own window",
     );
-    await expect(core.dispatch("inf:update:hold", ["status"])).rejects.toThrow(
+    await expect(core.dispatch("gm:update:hold", ["status"])).rejects.toThrow(
       "Only this computer's own window",
     );
     // Outside issue #873: a Copy value's value goes to the window asked to write it, alone.
-    await expect(core.dispatch("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
+    await expect(core.dispatch("gm:own-window:secret-copy", ["token-1"])).rejects.toThrow(
       "Only this computer's own window",
     );
     const stranger: BrowserViewer = { show: () => {}, onGone: () => {} };
     await expect(
-      core.dispatch("inf:own-window:secret-copy", ["token-1"], { kind: "captain" }, stranger),
+      core.dispatch("gm:own-window:secret-copy", ["token-1"], { kind: "person" }, stranger),
     ).rejects.toThrow("No copy waits for this window.");
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const view = await connectClient(
       await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Mac mini" }),
     );
     for (const channel of [
-      "inf:own-window:here",
-      "inf:own-window:focused",
-      "inf:settings:keys:get",
-      "inf:voice:primed",
+      "gm:own-window:here",
+      "gm:own-window:focused",
+      "gm:settings:keys:get",
+      "gm:voice:primed",
     ] as const)
       await expect(view.invoke(channel, [])).rejects.toThrow(
         "answered only on the computer where your GM lives",
       );
-    await expect(view.invoke("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
+    await expect(view.invoke("gm:own-window:secret-copy", ["token-1"])).rejects.toThrow(
       "answered only on the computer where your GM lives",
     );
   });
 
-  // The captain's answers look_here=follow and extras=same-piece: the first
-  // mate keeps the keys its window follows, hands that window its runbook
+  // The person's answers look_here=follow and extras=same-piece: the
+  // GM keeps the keys its window follows, hands that window its runbook
   // folder, and hears from it that dictation's microphone step is done.
   it("keeps the keys for its window, names the runbook folder to it, and hears its microphone step", async () => {
     const keymap: SavedKeymap = {
       ...presetKeymap("emacs"),
       keys: { "settings.open": [{ key: "KeyD", meta: true }] },
     };
-    expect((await core.dispatch("inf:settings:keys:get", [])).saved).not.toEqual(keymap);
-    await core.dispatch("inf:settings:keys:set", [keymap]);
-    expect(await core.dispatch("inf:settings:keys:get", [])).toEqual({
+    expect((await core.dispatch("gm:settings:keys:get", [])).saved).not.toEqual(keymap);
+    await core.dispatch("gm:settings:keys:set", [keymap]);
+    expect(await core.dispatch("gm:settings:keys:get", [])).toEqual({
       saved: keymap,
       unreadable: false,
     });
 
-    const folder = await core.dispatch("inf:runbooks:folder", [{ kind: "personal" }]);
+    const folder = await core.dispatch("gm:runbooks:folder", [{ kind: "personal" }]);
     expect(folder.startsWith(userDataDir)).toBe(true);
     expect(existsSync(folder)).toBe(true);
 
     // The step counts only while dictation is on, as the window's own does.
-    const dictation = await core.dispatch("inf:settings:dictation:get", []);
-    await core.dispatch("inf:settings:dictation:set", [{ ...dictation, enabled: false }]);
-    await core.dispatch("inf:voice:primed", []);
-    expect((await core.dispatch("inf:voice:status", [])).firstUse).toBe(true);
-    await core.dispatch("inf:settings:dictation:set", [{ ...dictation, enabled: true }]);
-    await core.dispatch("inf:voice:primed", []);
-    expect((await core.dispatch("inf:voice:status", [])).firstUse).toBe(false);
-    await core.dispatch("inf:settings:dictation:set", [dictation]);
+    const dictation = await core.dispatch("gm:settings:dictation:get", []);
+    await core.dispatch("gm:settings:dictation:set", [{ ...dictation, enabled: false }]);
+    await core.dispatch("gm:voice:primed", []);
+    expect((await core.dispatch("gm:voice:status", [])).firstUse).toBe(true);
+    await core.dispatch("gm:settings:dictation:set", [{ ...dictation, enabled: true }]);
+    await core.dispatch("gm:voice:primed", []);
+    expect((await core.dispatch("gm:voice:status", [])).firstUse).toBe(false);
+    await core.dispatch("gm:settings:dictation:set", [dictation]);
   });
 
-  // The captain's answer notifications=window: "This computer's window,
+  // The person's answer notifications=window: "This computer's window,
   // while HeyGM is running; the run never posts".
   it("posts no notification from its own program", async () => {
     const cardPushes: Card[][] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards") cardPushes.push(payload as Card[]);
+      if (channel === "gm:cards") cardPushes.push(payload as Card[]);
     });
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
       "card-command-note",
@@ -1027,8 +1017,8 @@ describe("a first mate started by a command, controlled from another computer", 
   });
 });
 
-describe("a first mate with its window, asked from another computer", () => {
-  // INF-1352's plan, the captain's answer one_rule=every-view: a page the first mate opens for
+describe("a GM with its window, asked from another computer", () => {
+  // A plan, the person's answer one_rule=every-view: a page the GM opens for
   // a view opens where the person is, and one its own window asks opens on its own computer.
   let userDataDir: string;
   let core: Core;
@@ -1051,33 +1041,33 @@ describe("a first mate with its window, asked from another computer", () => {
   });
 
   it("opens a page a view asks there, and one its window asks on its own computer", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const view = await connectClient(
       await claimLink(link, { ...AT_FIRST_LAUNCH, name: "MacBook Air" }),
     );
-    expect(await view.invoke("inf:accounts:list", [])).toEqual(
-      await core.dispatch("inf:accounts:list", []),
+    expect(await view.invoke("gm:accounts:list", [])).toEqual(
+      await core.dispatch("gm:accounts:list", []),
     );
 
-    await core.dispatch("inf:update:open-release", [], { kind: "captain", view: "air" });
-    const page = await view.push((push) => push.channel === "inf:app:open-page");
+    await core.dispatch("gm:update:open-release", [], { kind: "person", view: "air" });
+    const page = await view.push((push) => push.channel === "gm:app:open-page");
     expect((page.payload as { url: string }).url).toMatch(/^https:\/\//);
     expect(shell.opened).toEqual([]);
 
-    await core.dispatch("inf:update:open-release", []);
+    await core.dispatch("gm:update:open-release", []);
     expect(shell.opened).toHaveLength(1);
   });
 
   // A phone reads a slow upload from the time between two of these (docs/live-voice/phone-speech.md). A step of the wall
   // clock between them would read as speech heard late.
   it("tells a view when it heard each piece of a call's speech, on a clock that only runs forward", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const view = await connectClient(await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Phone" }));
     const hear = async () =>
-      invokeContract["inf:call:audio"].response.parse(
-        await view.invoke("inf:call:audio", ["call-1", "AAAA"]),
+      invokeContract["gm:call:audio"].response.parse(
+        await view.invoke("gm:call:audio", ["call-1", "AAAA"]),
       ).heardAt ?? Number.NaN;
     const began = performance.now();
     const first = await hear();
@@ -1094,7 +1084,7 @@ describe("a first mate with its window, asked from another computer", () => {
 });
 
 describe("a Google sign-in asked from another computer", () => {
-  // INF-3454's plan, the captain's answer direction=catch-here: the computer the person is at
+  // A plan, the person's answer direction=catch-here: the computer the person is at
   // gets Google's page with its port, catches the browser's return and hands it back; a
   // computer without the change is named before any page opens.
   let userDataDir: string;
@@ -1137,7 +1127,7 @@ describe("a Google sign-in asked from another computer", () => {
     name: string,
     hello: { protocolVersion?: string; viewFloor?: number; changes?: readonly string[] } = {},
   ) => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     return connectClient(await claimLink(link, { ...AT_FIRST_LAUNCH, name }), hello);
   };
@@ -1146,16 +1136,16 @@ describe("a Google sign-in asked from another computer", () => {
     // Major 16 folded `sign-in-return` in and kept views: a view on major 15 has it only by its name.
     const older = await join("MacBook Air", { protocolVersion: "15.0.0", viewFloor: 15 });
     await expect(
-      older.invoke("inf:integrations:sign-in", ["google", NOTICE_ACCEPTED]),
+      older.invoke("gm:integrations:sign-in", ["google", NOTICE_ACCEPTED]),
     ).rejects.toThrow(SIGN_IN_RETURN_WORDS.updateHere);
-    expect(older.pushes.some((push) => push.channel === "inf:app:sign-in-page")).toBe(false);
+    expect(older.pushes.some((push) => push.channel === "gm:app:sign-in-page")).toBe(false);
 
     // A view on this major has it by its version: its page opens with no name listed, and it cancels from there.
     const current = await join("Mac Studio");
-    const started = current.invoke("inf:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
+    const started = current.invoke("gm:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
     started.catch(() => {});
-    await current.push((push) => push.channel === "inf:app:sign-in-page");
-    await current.invoke("inf:integrations:sign-in-cancel", []);
+    await current.push((push) => push.channel === "gm:app:sign-in-page");
+    await current.invoke("gm:integrations:sign-in-cancel", []);
     await expect(started).rejects.toThrow();
 
     const newer = await join("MacBook Pro", {
@@ -1163,67 +1153,67 @@ describe("a Google sign-in asked from another computer", () => {
       viewFloor: 15,
       changes: ["sign-in-return"],
     });
-    const signedIn = newer.invoke("inf:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
+    const signedIn = newer.invoke("gm:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
     signedIn.catch(() => {});
     const page = signInPageSchema.parse(
-      (await newer.push((push) => push.channel === "inf:app:sign-in-page")).payload,
+      (await newer.push((push) => push.channel === "gm:app:sign-in-page")).payload,
     );
     expect(page.url.startsWith(`${google.base}/o/oauth2/v2/auth?`)).toBe(true);
     // The computer the person is at follows Google's page back to its own loopback address.
     const consent = await fetch(page.url, { redirect: "manual" });
     const back = new URL(consent.headers.get("location") ?? "");
     expect(back.port).toBe(String(page.port));
-    const answer = await newer.invoke("inf:integrations:sign-in-return", [
+    const answer = await newer.invoke("gm:integrations:sign-in-return", [
       { id: page.id, address: `${back.pathname}${back.search}` },
     ]);
     expect(answer).toMatchObject({ status: 200 });
     expect((answer as { page: string }).page).toContain("Signed in to Google");
     await signedIn;
-    const ended = await newer.push((push) => push.channel === "inf:app:sign-in-ended");
+    const ended = await newer.push((push) => push.channel === "gm:app:sign-in-ended");
     expect(ended.payload).toEqual({ id: page.id });
-    const row = (await core.dispatch("inf:integrations:list", [])).integrations.find(
+    const row = (await core.dispatch("gm:integrations:list", [])).integrations.find(
       (integration) => integration.kind === "google",
     );
     expect(row?.account).toBe(STAND_IN_ACCOUNT);
-    // Once: the same return is not handed on again, and nothing opened on the first mate's computer.
+    // Once: the same return is not handed on again, and nothing opened on the GM's computer.
     await expect(
-      newer.invoke("inf:integrations:sign-in-return", [{ id: page.id, address: back.href }]),
+      newer.invoke("gm:integrations:sign-in-return", [{ id: page.id, address: back.href }]),
     ).rejects.toThrow(SIGN_IN_RETURN_WORDS.gone);
     expect(shell.opened).toEqual([]);
 
-    // The first mate's own window signs in as before: its page opens on its own computer.
-    const atHome = core.dispatch("inf:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
+    // The GM's own window signs in as before: its page opens on its own computer.
+    const atHome = core.dispatch("gm:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
     atHome.catch(() => {});
     await waitFor(() => shell.opened.length === 1, 10_000);
     expect(shell.opened[0]?.startsWith(`${google.base}/o/oauth2/v2/auth?`)).toBe(true);
-    expect(newer.pushes.filter((push) => push.channel === "inf:app:sign-in-page")).toHaveLength(1);
-    await core.dispatch("inf:integrations:sign-in-cancel", []);
+    expect(newer.pushes.filter((push) => push.channel === "gm:app:sign-in-page")).toHaveLength(1);
+    await core.dispatch("gm:integrations:sign-in-cancel", []);
     await expect(atHome).rejects.toThrow();
   });
 
   it("says the sign-in ended only once the new sign-in is kept", async () => {
     // A phone whose own sign-in answer was lost, as one that went out of reach while the browser
-    // was open, reads the computer's connections as `inf:app:sign-in-ended` reaches it (docs/ios.md,
+    // was open, reads the computer's connections as `gm:app:sign-in-ended` reaches it (docs/ios.md,
     // "Google in Settings"), so a read made as that push goes out names the new sign-in.
-    const earlier = (await core.dispatch("inf:integrations:list", [])).integrations.find(
+    const earlier = (await core.dispatch("gm:integrations:list", [])).integrations.find(
       (integration) => integration.kind === "google",
     );
-    if (earlier) await core.dispatch("inf:integrations:remove", [earlier.id]);
+    if (earlier) await core.dispatch("gm:integrations:remove", [earlier.id]);
     const readAtEnd: Promise<{ integrations: { kind: string; account?: string | null }[] }>[] = [];
     const stop = core.events.subscribe((channel) => {
-      if (channel === "inf:app:sign-in-ended")
-        readAtEnd.push(core.dispatch("inf:integrations:list", []));
+      if (channel === "gm:app:sign-in-ended")
+        readAtEnd.push(core.dispatch("gm:integrations:list", []));
     });
     try {
       const view = await join("Mac mini");
-      const signedIn = view.invoke("inf:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
+      const signedIn = view.invoke("gm:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
       signedIn.catch(() => {});
       const page = signInPageSchema.parse(
-        (await view.push((push) => push.channel === "inf:app:sign-in-page")).payload,
+        (await view.push((push) => push.channel === "gm:app:sign-in-page")).payload,
       );
       const consent = await fetch(page.url, { redirect: "manual" });
       const back = consent.headers.get("location") ?? "";
-      await view.invoke("inf:integrations:sign-in-return", [{ id: page.id, address: back }]);
+      await view.invoke("gm:integrations:sign-in-return", [{ id: page.id, address: back }]);
       await signedIn;
     } finally {
       stop();
@@ -1236,9 +1226,9 @@ describe("a Google sign-in asked from another computer", () => {
   });
 });
 
-describe("words typed on a paired Mac are the captain's own words", () => {
-  // The captain's pick on FI3-709: a paired view is the captain at another
-  // Mac, so what he types there may ask the Firstmate for an own-words change.
+describe("words typed on a paired Mac are the person's own words", () => {
+  // The person's pick on an earlier task: a paired view is the person at another
+  // Mac, so what he types there may ask the GM for an own-words change.
   let userDataDir: string;
   let core: Core;
   let mock: MockProviderServer;
@@ -1284,25 +1274,25 @@ describe("words typed on a paired Mac are the captain's own words", () => {
     const folder = scratchDir("heygm-paired-words-repo-");
     const projects = scratchDir("heygm-paired-words-projects-");
     writeFileSync(join(folder, "keep.txt"), "mine\n");
-    const events: FmEvent[] = [];
+    const events: GmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "gm:event") events.push(event as GmEvent);
     });
-    const { repo } = await core.dispatch("inf:repos:setup", [{ kind: "adopt", path: folder }]);
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { repo } = await core.dispatch("gm:repos:setup", [{ kind: "adopt", path: folder }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "MacBook Air" });
     const view = await connectClient(grant);
-    const cardId = core.services.supervisor.addFirstmateCard({
+    const cardId = core.services.supervisor.addGmCard({
       id: "paired-mac-projects-folder",
       title: "Where new projects go",
       body: "<p>New projects go in the default folder.</p>",
       actions: [],
     });
     try {
-      // The input: inf:converse, as the view's window sends it.
+      // The input: gm:converse, as the view's window sends it.
       const removed = await turnFrom(() =>
-        view.invoke("inf:converse", [
+        view.invoke("gm:converse", [
           APP_CATALOG_PROMPT_MARKER +
             JSON.stringify({ action: "project-remove", value: { repoId: repo.id } }),
         ]),
@@ -1311,25 +1301,25 @@ describe("words typed on a paired Mac are the captain's own words", () => {
       expect(core.services.repos.get(repo.id)).toBeUndefined();
       expect(existsSync(join(folder, "keep.txt"))).toBe(true);
       expect(events.filter((e) => e.type === "repo_unregistered")).toMatchObject([
-        { actor: "firstmate", repoId: repo.id, name: repo.name },
+        { actor: "gm", repoId: repo.id, name: repo.name },
       ]);
       expect(core.services.tasks.get(removed.taskId ?? "")?.title).toBe(
         `Removed project ${repo.name}`,
       );
 
       const moved = await turnFrom(() =>
-        view.invoke("inf:cards:reply", [
+        view.invoke("gm:cards:reply", [
           cardId,
           APP_CATALOG_PROMPT_MARKER +
             JSON.stringify({ action: "projects-folder", value: { path: projects } }),
         ]),
       );
       expect(moved.attachedVia).toBe("tool:app_change");
-      expect((await core.dispatch("inf:repos:folder", [])).path).toBe(projects);
+      expect((await core.dispatch("gm:repos:folder", [])).path).toBe(projects);
     } finally {
       off();
-      await core.dispatch("inf:repos:folder:set", [null]);
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:repos:folder:set", [null]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
       await view.closed;
       rmSync(folder, { recursive: true, force: true });
       rmSync(projects, { recursive: true, force: true });
@@ -1371,19 +1361,19 @@ describe("a development run keeps the connection to loopback at its own port", (
       address: () => booted.services.devices.listenHosts(),
       port: booted.services.devices.port,
     });
-    expect(await booted.dispatch("inf:devices:addresses", [])).toEqual({
+    expect(await booted.dispatch("gm:devices:addresses", [])).toEqual({
       addresses: [],
       chosen: null,
       current: null,
     });
-    const { link } = await booted.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+    const { link } = await booted.dispatch("gm:devices:invite", [{ kind: "mac" }]);
     expect(parsePairingLink(link).at).toBe(`127.0.0.1:${port}`);
     await connection.settled();
     expect(connection.listening()).toEqual([`127.0.0.1:${port}`]);
     const device = await connectClient(
       await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Test Mac" }),
     );
-    expect(await device.invoke("inf:app:healthcheck", [])).toMatchObject({
+    expect(await device.invoke("gm:app:healthcheck", [])).toMatchObject({
       protocolVersion: PROTOCOL_VERSION,
     });
     await device.close();
@@ -1397,7 +1387,7 @@ describe("a development run keeps the connection to loopback at its own port", (
 });
 
 /**
- * INF-8869's finding from INF-14373: a unit run set no HEYGM_DNS_SD, so a
+ * An earlier task's finding from an earlier task: a unit run set no HEYGM_DNS_SD, so a
  * core with an open link announced itself with macOS's own /usr/bin/dns-sd on
  * the network the run's computer is on, and one such announcement outlived the
  * run. Every unit run now hands its cores a stand-in (tests/helpers/vitestGlobalSetup.ts).
@@ -1420,7 +1410,7 @@ describe("a core a unit test boots announces only to the run's own dns-sd stand-
     process.env.PI_OFFLINE = "1";
     process.env.HEYGM_CONNECTION_LOOPBACK_PORT = String(port);
     core = await startCore(fakeHost(userDataDir).host);
-    await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+    await core.dispatch("gm:devices:invite", [{ kind: "mac" }]);
     const dnsSd = process.env.HEYGM_DNS_SD;
     expect(dnsSd, "the unit run names no dns-sd stand-in").toBeDefined();
     expect(dnsSd?.startsWith(`${process.env[RUN_ROOT_ENV]}/`)).toBe(true);

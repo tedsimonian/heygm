@@ -27,8 +27,8 @@ type Part =
 /** The Pi session format version the header names (Pi's `CURRENT_SESSION_VERSION`). */
 const PI_SESSION_VERSION = 3;
 
-/** The Pi session's contract stamp entry (`FIRSTMATE_CONTRACT_ENTRY`, src/core/pi/session.ts). */
-const CONTRACT_ENTRY = "fm-contract";
+/** The Pi session's contract stamp entry (`GM_CONTRACT_ENTRY`, src/core/pi/session.ts). */
+const CONTRACT_ENTRY = "gm-contract";
 
 export type RecordModel = { provider: string; id: string };
 

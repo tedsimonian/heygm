@@ -1,20 +1,20 @@
-import { crewShellOf } from "./loopbackCaller";
+import { studioShellOf } from "./loopbackCaller";
 import { declaredGroupOwner, type ProcessReading } from "./processResources";
 import { processRoots } from "./processRoots";
 import type { ShellGroup } from "./shellGroups";
 
 /** What the heavy-run line tells whose a process group is by, beside `processRoots`. */
 export type GroupOwners = {
-  /** The crewmate shell that started a group, until its task closes (`ShellGroups.of`). */
+  /** The helper shell that started a group, until its task closes (`ShellGroups.of`). */
   shells: (group: number) => ShellGroup | undefined;
   /** The app's own process number; this process unless named. */
   app?: number;
 };
 
-// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+// i18n-exempt: a refusal the helper's command reads, served to a model in English
 export const NOT_THE_TASKS =
   "This process group is not shown to be this task's: no shell or program the app started for this task leads to it. It took no place in the line and nothing started. Run the program with heygm-load-axi run from this task's own shell; a session that left that shell, such as tmux or setsid, is outside it.";
-// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+// i18n-exempt: a refusal the helper's command reads, served to a model in English
 export const NOT_SIGNALLED =
   "Its process group is not shown to be this task's, so nothing was stopped and no signal was sent. Leave it: it leaves this computer's line by itself.";
 // i18n-exempt: a journal line for reading later, never shown in the window
@@ -44,7 +44,7 @@ export function appGroupsOf(
 /**
  * The task a program is running for, or undefined when nothing shows one:
  * the nearest program, itself first and then each one above it, that the app
- * started for a task, that is in a crewmate shell's group or that is in a run
+ * started for a task, that is in a helper shell's group or that is in a run
  * already in the line. A program that left all three, as under tmux, reads the
  * same as one of the person's own, so neither is a task's.
  */
@@ -59,7 +59,7 @@ export function taskOfProgram(
   for (const row of above(pid, byPid)) {
     const owner =
       roots.get(row.pid) ??
-      crewShellOf(row, byPid, owners.shells)?.owner ??
+      studioShellOf(row, byPid, owners.shells)?.owner ??
       declaredGroupOwner(row, byPid, groups);
     if (owner) return owner;
   }

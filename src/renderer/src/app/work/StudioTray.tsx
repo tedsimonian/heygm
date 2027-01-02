@@ -30,8 +30,8 @@ export function OpenRow({
   end?: string | undefined;
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "title">) {
   return (
-    <button {...rest} type="button" className="fm-work-row" data-open-row="">
-      <i className="fm-lamp" data-tone={tone} aria-hidden="true" />
+    <button {...rest} type="button" className="gm-work-row" data-open-row="">
+      <i className="gm-lamp" data-tone={tone} aria-hidden="true" />
       <span>
         <b>{title}</b>
         {small && <small>{small}</small>}
@@ -60,7 +60,7 @@ export function Tray({
     const opener = document.activeElement;
     const inside = box.current;
     const every = (what: string) => [...(inside?.querySelectorAll<HTMLElement>(what) ?? [])];
-    (every(".fm-work-row")[0] ?? every("button")[0])?.focus();
+    (every(".gm-work-row")[0] ?? every("button")[0])?.focus();
     const key = (event: KeyboardEvent) => {
       if (event.isComposing) return;
       // Tab goes round inside the list, as in every dialog; the arrows walk its rows.
@@ -73,7 +73,7 @@ export function Tray({
         (event.shiftKey ? buttons.at(-1) : buttons[0])?.focus();
         return;
       }
-      const rows = every(".fm-work-row");
+      const rows = every(".gm-work-row");
       const at = held ? rows.indexOf(held) : -1;
       const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: rows.length - 1 }[event.key];
       if (at !== -1 && to !== undefined) {
@@ -96,11 +96,11 @@ export function Tray({
   }, []);
   return (
     <div
-      className="fm-tray-room"
+      className="gm-tray-room"
       onPointerDown={(event) => event.target === event.currentTarget && openTray(null)}
     >
-      <div ref={box} role="dialog" aria-label={title} className="fm-tray" data-studio-tray={name}>
-        <div className="fm-tray-head">
+      <div ref={box} role="dialog" aria-label={title} className="gm-tray" data-studio-tray={name}>
+        <div className="gm-tray-head">
           <h2>{title}</h2>
           {close ?? (
             <IconButton label={m.shellVoiceClose()} onClick={() => openTray(null)}>
@@ -163,10 +163,10 @@ export function StudioTray({
   );
   return (
     <Tray name={tray} title={title}>
-      <div className="fm-tray-rows">
+      <div className="gm-tray-rows">
         {cards.map((card) => cardRow(card, tray))}
         {tray === "finished" && finished.length === 0 && (
-          <p className="fm-work-soft">{m.shellFinishedEmpty()}</p>
+          <p className="gm-work-soft">{m.shellFinishedEmpty()}</p>
         )}
         {tray === "finished" &&
           finished.map(({ card, task, at }) =>
@@ -213,7 +213,7 @@ export function StudioTray({
               )))}
         {notes.map((card) => cardRow(card, "rest"))}
       </div>
-      <div className="fm-work-acts">
+      <div className="gm-work-acts">
         <Button variant="secondary" onClick={() => openWork()}>
           {m.shellWorkOpenAll()}
         </Button>

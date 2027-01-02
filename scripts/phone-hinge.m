@@ -1,4 +1,4 @@
-// The phone check's hinge helper (INF-4241 piece 8, the captain's "Keep a small helper of our own in the project that
+// The phone check's hinge helper (HGM-4241 piece 8, the person's "Keep a small helper of our own in the project that
 // opens the hinge through the undocumented interface"). scripts/phone-hinge.ts builds it for the iOS simulator and runs
 // it inside a simulated iPhone Duo with `simctl spawn`; its `key` also runs on any simulator, for a part marked `keys`:
 //
@@ -15,7 +15,7 @@
 // the open Duo's inner screen too. This helper posts the same events, and reads the angle back from CoreMotion's private angle manager, the source UIKit's hinge reads. Both are
 // undocumented and can change with Xcode; a failure here names itself and the phone check fails the part.
 //
-// INF-5183: XCTest's typeKey gives its key a keyboard bound to one display, and while the Duo is open the simulator's
+// HGM-5183: XCTest's typeKey gives its key a keyboard bound to one display, and while the Duo is open the simulator's
 // event router finds that key no destination, so the app never receives it. An attached keyboard names no display, and
 // its key goes to whichever app holds keyboard focus. `key` posts that keyboard event, usage page 7, down then up. On
 // any device XCTest's typist sends no event for Escape, so a part marked `keys` presses it here too.

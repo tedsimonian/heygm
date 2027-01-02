@@ -105,7 +105,7 @@ describe("which remotes a move carries", () => {
 });
 
 /**
- * INF-16265 and INF-16274. One rule, checked across seeded cases so every
+ * One rule, checked across seeded cases so every
  * run tries the same ones: a project folder's config, once a move's list of
  * files or a takeover's crossing carried it and the new clone took it, holds
  * each remote's `pushurl` lines and the contribution push the app set, with
@@ -141,7 +141,7 @@ const asJson = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
 const CROSSINGS = {
   // The move's list of files.
   move: (project: MovedProject) => movedProjectSchema.parse(asJson(project)).remotes,
-  // What the home tells a copy (`inf:standby:home`), which its keeper keeps, then the list of
+  // What the home tells a copy (`gm:standby:home`), which its keeper keeps, then the list of
   // files the takeover lays out from it.
   takeover: (project: MovedProject) =>
     movedProjectSchema.parse(

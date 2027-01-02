@@ -15,7 +15,7 @@ import { route } from "./routingEngine";
 
 /**
  * What a computer that runs work can serve a task, from what it said of its
- * own sign-ins (docs/helper.md, "Its own sign-ins"): only the providers it
+ * own sign-ins (docs/work-mode.md, "Its own sign-ins"): only the providers it
  * holds an account that serves, each with the account there, and the
  * allowance as read there.
  */
@@ -143,8 +143,8 @@ describe("computerPool", () => {
     }
     // The Dec 8 session audit, finding 4: a spent allowance keeps the sign-in's models, each
     // read as spent until the hold's reset, so a start there names the spent allowance rather
-    // than a missing sign-in. INF-11370 (INF-11366's plan, one wait-or-fail rule): it is no
-    // sign-in wait; the start routes and stops on INF-11308's run-out card instead.
+    // than a missing sign-in. An earlier task (a plan, one wait-or-fail rule): it is no
+    // sign-in wait; the start routes and stops on an earlier task's run-out card instead.
     const held = said([
       account("acct_claude", "anthropic-claude", {
         cutOff: { class: "no_headroom", since: NOW - 60_000, resetsAt: NOW + 3_600_000 },
@@ -194,7 +194,7 @@ describe("computerPool", () => {
     expect(pool.accounts.get("xai")).toBe("acct_grok_a");
   });
 
-  // INF-8204, the captain's claude-moves answer: a computer that runs work ranks its Claude
+  // The person's claude-moves answer: a computer that runs work ranks its Claude
   // accounts as this Mac ranks its own, by the pin, then the allowance band of its own reading.
   it("ranks a computer's Claude accounts by the pin, then the room each has there", () => {
     const reading = (accountId: string, percentRemaining: number) => ({
@@ -307,7 +307,7 @@ describe("computerPool", () => {
     }
   });
 
-  // INF-8853: on a computer that runs work, every Claude sign-in sat at or under 10% of
+  // On a computer that runs work, every Claude sign-in sat at or under 10% of
   // its weekly allowance, so all shared the near-floor band, and the spent one (0%,
   // resetting soonest) had the highest spend priority. Opus was bound to it, read as
   // spent, and a review that asked for Opus found "no serveable catalog model".
@@ -391,7 +391,7 @@ describe("computerPool", () => {
     expect(grok?.effectivePercentRemaining).toBeUndefined();
   });
 
-  // INF-5438 round 9 finding 8: the account a computer bound must have its
+  // An earlier task round 9 finding 8: the account a computer bound must have its
   // own allowance left there, not only list the model.
   it("reads a bound account whose allowance there is spent as serving nothing now", () => {
     const reading = (accountId: string, percentRemaining: number) => ({
@@ -426,7 +426,7 @@ describe("computerPool", () => {
 
   it("adds a computer's checked custom models, and not an unchecked one", () => {
     const signIns = said([
-      account("acct_custom", "fm-custom-0123456789abcdef", { kind: "api_key" }),
+      account("acct_custom", "gm-custom-0123456789abcdef", { kind: "api_key" }),
     ]);
     signIns.custom = [
       {
@@ -448,17 +448,17 @@ describe("computerPool", () => {
       },
     ];
     const pool = computerPool("Mac mini", signIns, CATALOG, NOW);
-    expect(pool.available).toEqual([{ provider: "fm-custom-0123456789abcdef", id: "qwen" }]);
-    expect(pool.accounts.get("fm-custom-0123456789abcdef")).toBe("acct_custom");
+    expect(pool.available).toEqual([{ provider: "gm-custom-0123456789abcdef", id: "qwen" }]);
+    expect(pool.accounts.get("gm-custom-0123456789abcdef")).toBe("acct_custom");
     expect(
       route({
         catalog: pool.catalog,
         available: pool.available,
-        slotted: [{ provider: "fm-custom-0123456789abcdef", id: "qwen", slot: "medium" }],
+        slotted: [{ provider: "gm-custom-0123456789abcdef", id: "qwen", slot: "medium" }],
         pins: [],
         bucket: "medium",
       }).choice,
-    ).toEqual({ provider: "fm-custom-0123456789abcdef", id: "qwen" });
+    ).toEqual({ provider: "gm-custom-0123456789abcdef", id: "qwen" });
     expect(
       route({
         catalog: pool.catalog,
@@ -474,7 +474,7 @@ describe("computerPool", () => {
   // "An allowance reader"): routing reads the room that computer's reader read,
   // and a connection with no reading, or a reader that read nothing, stays unknown, never 0%.
   it("ranks a computer's custom connection by the reading its allowance reader took there, and leaves one with no reading or a failed reader unknown", () => {
-    const provider = "fm-custom-0123456789abcdef";
+    const provider = "gm-custom-0123456789abcdef";
     const hub = account("acct_hub", provider, { kind: "api_key" });
     const view = {
       accountId: "acct_hub",
@@ -596,7 +596,7 @@ it("carries the executing computer's backend reasoning choices without inventing
         name: "Other Mac",
         onThisMac: false,
         reach: "in-reach",
-        user: "captain",
+        user: "person",
         signIns: {
           accounts: [account("other", "xai")],
           providers: [],
@@ -615,7 +615,7 @@ it("carries the executing computer's backend reasoning choices without inventing
   expect(rows[0]?.models[0]?.reasoningCapabilities).toEqual(capabilities);
 });
 
-// INF-13274's approved plan, part 2, step 3: under "replies", the Models
+// An approved plan, part 2, step 3: under "replies", the Models
 // board shows the speed a Grok reply last served, newest across accounts,
 // including a work computer's account for a model this Mac also offers.
 it("reads a work computer's fresh served speed, whether or not this Mac offers the model", () => {
@@ -625,7 +625,7 @@ it("reads a work computer's fresh served speed, whether or not this Mac offers t
     name: "Other Mac",
     onThisMac: false,
     reach: "in-reach" as const,
-    user: "captain",
+    user: "person",
     signIns: {
       accounts: [account("other", "xai")],
       providers: [],

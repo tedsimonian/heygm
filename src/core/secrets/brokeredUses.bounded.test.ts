@@ -7,7 +7,7 @@ import { ProtectedSecrets } from "./protected";
 import { SecretRequests } from "./requests";
 import { SecretVault } from "./vault";
 
-// Intent: INF-16725's approved fix 1, its formal verification: "a prepared
+// Intent: Its formal verification: "a prepared
 // service use ends when one of its own secrets is written or removed; another
 // secret's write leaves it" (docs/secrets.md, "The vault").
 // A bounded check on the real owner, vault files, journal and requests.

@@ -55,7 +55,7 @@ class CardRowDepartureTest : PhoneScreenFixture() {
     /** The computer's stack as it changes, held until the session has it; the row composes only as the test's clock says. */
     private fun restack(computer: StandInComputer, session: PhoneSession, cards: List<JsonElement>) {
         val ids = cards.map { it["id"].text }
-        computer.frame("t" to "push", "seq" to ++seq, "channel" to "inf:cards", "payload" to JsonArray(cards))
+        computer.frame("t" to "push", "seq" to ++seq, "channel" to "gm:cards", "payload" to JsonArray(cards))
         until { computer.answer(JsonArray(cards)); session.cards.value.map { it.id } == ids }
     }
 

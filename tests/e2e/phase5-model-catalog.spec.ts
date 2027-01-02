@@ -359,10 +359,10 @@ test("dragging a model moves it, ⌥ keeps both levels, and Not in use takes it 
   await expect(modelPill(models, "off", key)).toHaveCount(0);
 });
 
-// INF-910 direction A: actual catalog names keep one muted provider in both themes.
+// Actual catalog names keep one muted provider in both themes.
 // Real signed-in Claude/Grok catalogs; completion is computed type/color and unchanged names.
 // Uses the hermetic desktop launcher only, with no shared account or device state.
-test("crew chip providers use muted UI type without renaming their models", async () => {
+test("studio chip providers use muted UI type without renaming their models", async () => {
   const { page } = launched;
   const models = await openModels(page);
   const catalog = await page.evaluate(() => window.heygm.models.slots());

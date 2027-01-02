@@ -7,7 +7,7 @@ import { cloneProject } from "./clone";
 import { APP_GIT_IDENTITY, git } from "./git";
 
 /**
- * The one clone both computers make of a project (docs/helper.md, "One
+ * The one clone both computers make of a project (docs/work-mode.md, "One
  * rule on every computer"): what each kind of clone holds, and the one
  * answer an empty remote gets. Real git against a bare
  * repository on disk; nothing reaches the network.

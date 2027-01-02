@@ -2,7 +2,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, utimesSync, writeFileSy
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { freshDatabase as openInMemoryDatabase } from "../../../tests/helpers/database";
-import { runbookGuidesRead } from "../../../tests/helpers/firstmateGuides";
+import { runbookGuidesRead } from "../../../tests/helpers/gmGuides";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { Runbooks } from "../runbooks/runbooks";
 import { SettingsStore } from "../storage/settingsStore";
@@ -45,7 +45,7 @@ describe("packaged plan steps", () => {
     expect(planStepAttached([{ kind: "read-only" }])).toBe(false);
   });
 
-  it("recognizes the whole ideation plan paragraph, relayed on one line as the Firstmate does", () => {
+  it("recognizes the whole ideation plan paragraph, relayed on one line as the GM does", () => {
     const from = SEQUENCES_SEED.indexOf("- plan: a read-only step.") + "- ".length;
     const written = SEQUENCES_SEED.slice(from, SEQUENCES_SEED.indexOf("\n- ", from));
     expect(written.split("\n").length).toBeGreaterThan(1);
@@ -56,7 +56,7 @@ describe("packaged plan steps", () => {
   });
 });
 
-// INF-1177 intentionally moves the boot-owned guide to a switchable runbook.
+// An earlier task intentionally moves the boot-owned guide to a switchable runbook.
 // Preserve seed/refresh/git assertions at that owner, and prove the old skill cannot leak back in.
 describe("Common workflows replaces the workspace's second guide", () => {
   const books = () =>
@@ -95,7 +95,7 @@ describe("Common workflows replaces the workspace's second guide", () => {
       "-m",
       "Previous app guide",
     ]);
-    const before = books().firstmate();
+    const before = books().gm();
     const logs: string[] = [];
     const result = await seedPersonalWorkspace({
       dir,
@@ -105,13 +105,13 @@ describe("Common workflows replaces the workspace's second guide", () => {
     expect(result.healed).toContain(join(".claude", "skills", "sequences"));
     expect(existsSync(path)).toBe(false);
     expect(readFileSync(join(dir, "notes.md"), "utf8")).toBe("My project notes.\n");
-    expect(books().firstmate()).toEqual(before);
+    expect(books().gm()).toEqual(before);
     expect(logs).not.toEqual(expect.arrayContaining([expect.stringContaining("could not commit")]));
     expect((await git(dir, ["log", "--format=%s"])).split("\n")[0]).toBe("refresh managed files");
     expect(await git(dir, ["status", "--porcelain"])).toBe("");
     await seedPersonalWorkspace({ dir, skillsSourceDir: process.cwd() });
     expect(existsSync(path)).toBe(false);
-    expect(books().firstmate()).toEqual(before);
+    expect(books().gm()).toEqual(before);
   });
 });
 

@@ -14,8 +14,8 @@ import { boardPage, boardView, boardViewTab, focusedTileKey } from "./taskBoard"
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * The key reminder (INF-4555's accepted plan, direction A, done items 1, 6
- * and 9; docs/keyboard.md, "The key reminder"; the captain's picks: "it stops
+ * The key reminder (an accepted plan, direction A, done items 1, 6
+ * and 9; docs/keyboard.md, "The key reminder"; the person's picks: "it stops
  * once the person has pressed that action's key", "it shows the tooltip's
  * key", "on for everyone, with the switch to turn them off"). On Vim keys, a
  * mouse click on Put aside names the key its label shows, Q, "when not
@@ -24,7 +24,7 @@ import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * control's still shows. Keyboard settings' switch, reached by Tab and
  * switched by Space, turns every reminder off. A control inside a panel's
  * own page, such as the task board's Backlog, does the same through its page
- * (INF-4555's second piece): its page tells the window of the click.
+ * (an earlier task's second piece): its page tells the window of the click.
  */
 
 const TITLE = "Choose the launch window";
@@ -37,8 +37,8 @@ test("a mouse click names its action's key until that key is pressed, and the sw
   try {
     new CardStore(db).upsert({
       id: "key-reminder-choice",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: TITLE,
       priority: 20,
       status: "ready",

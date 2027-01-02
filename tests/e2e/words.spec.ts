@@ -8,7 +8,7 @@ import { wordName, wordText } from "../../src/shared/heygmWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody, cardBodySelector, panelBody } from "./frames";
-import { askFirstmate, conversation, mateBubble } from "./lastTurn";
+import { askGm, conversation, gmBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, settled } from "./layout";
 import type { Scenario } from "./mockProvider";
@@ -35,8 +35,8 @@ const shots = process.env.HEYGM_WORDS_SHOTS;
 
 const handsOver: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) =>
-    isFirstmate && wantsStream && latestUserTail.includes(ASK) && !hasToolResults
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) =>
+    isGm && wantsStream && latestUserTail.includes(ASK) && !hasToolResults
       ? { text: `${REPLY}\n${emoteMark("salute")}` }
       : undefined;
 
@@ -50,9 +50,9 @@ const HERO_BODY =
 function seedCard(userDataDir: string, body = HERO_BODY): void {
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
-    id: "card-fm-hero",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-hero",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: CARD,
     body,
@@ -68,7 +68,7 @@ type Line = { text: string; x: number; y: number };
 /** The words with a line under them, and the middle of each, in the page `root` stands in. */
 function lines(root: Locator): Promise<Line[]> {
   return root.evaluate(() =>
-    [...(CSS.highlights.get("inf-word") ?? [])].map((held) => {
+    [...(CSS.highlights.get("gm-word") ?? [])].map((held) => {
       const range = held as Range;
       const box = range.getBoundingClientRect();
       return { text: range.toString(), x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -105,7 +105,7 @@ for (const theme of ["dark", "light"] as const) {
     const card = page.locator("[data-word-card]");
     const reply = quiet
       ? page.locator("[data-side-chat] [data-conversation-round]").last()
-      : mateBubble(page);
+      : gmBubble(page);
     const body = page.locator("body");
     const away = () => page.mouse.move(2, 2);
     try {
@@ -116,7 +116,7 @@ for (const theme of ["dark", "light"] as const) {
         await expect(panelBody(page, "activity").getByText("Nothing here yet.")).toBeVisible();
         await page.locator('[data-side-tab="chat"]').click();
       }
-      await askFirstmate(page, ASK);
+      await askGm(page, ASK);
 
       // A card's page: the first of each, no word a game has too, none in a button.
       const page_ = cardBody(page, CARD).locator("body");
@@ -160,9 +160,9 @@ for (const theme of ["dark", "light"] as const) {
         await expect(conversation(page)).toBeVisible();
         await expect.poll(() => words(conversation(page))).toContain("coding guy");
         await expect(card).toHaveCount(0);
-        await runFromSearch(app, page, "firstmate.reply");
+        await runFromSearch(app, page, "gm.reply");
         await page.keyboard.press("Escape");
-        await expect(mateBubble(page)).toBeVisible();
+        await expect(gmBubble(page)).toBeVisible();
       }
 
       // Settings underlines the words a game has too.
@@ -225,7 +225,7 @@ test("a card with explained words still sends every answer", async () => {
   seedCard(
     userDataDir,
     "<p>The art guy draws in a working copy.</p>" +
-      "<fieldset data-inf-options-only><legend>Look</legend>" +
+      "<fieldset data-gm-options-only><legend>Look</legend>" +
       '<label><input type="radio" name="look" value="pixel"> Pixel art</label>' +
       '<label><input type="radio" name="look" value="ink"> Ink lines</label></fieldset>' +
       '<label><input type="checkbox" name="sound" value="yes"> Ask the sound guy too</label>' +
@@ -253,7 +253,7 @@ test("a card with explained words still sends every answer", async () => {
       readSavedData(
         userDataDir,
         (db) =>
-          db.prepare("SELECT answers_json FROM cards WHERE id = 'card-fm-hero'").pluck().get() as
+          db.prepare("SELECT answers_json FROM cards WHERE id = 'card-gm-hero'").pluck().get() as
             | string
             | null,
       );

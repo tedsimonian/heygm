@@ -5,16 +5,16 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { title: string };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", ["figures-pause-1"]]];
+export const asked: HomeRead[] = [["gm:cards:thread", ["figures-pause-1"]]];
 
-/** One ordinary note from the first mate, which the test brings onto the stage. */
+/** One ordinary note from the GM, which the test brings onto the stage. */
 export default function seed(userDataDir: string, { title }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({
       id: "figures-pause-1",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 50,
       title,
       body: "<p>The nightly backup finished.</p>",

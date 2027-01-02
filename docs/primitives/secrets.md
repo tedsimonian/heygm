@@ -19,20 +19,20 @@ Secrets does not claim to sandbox arbitrary programs.
 Use this contract for owned persistent credentials, explicit adapters to vendor custody, non-exportable keys and temporary capabilities.
 Do not copy platform root keys into the store they unlock.
 Do not use task names, project labels, working directories, process names or task-channel bearer files as authenticated secret authority.
-The captain selected program-and-exact-operation authority in INF-1093; ordinary task shells remain unrestricted and there is no cross-task isolation guarantee.
-INF-7339 added one task-sized yes,
+The person selected program-and-exact-operation authority in an earlier task; ordinary task shells remain unrestricted and there is no cross-task isolation guarantee.
+An earlier task added one task-sized yes,
 Allow for this task:
 exactly these secrets for one task,
 any arguments or script and,
-since INF-15946's plan,
+since a plan,
 part 2,
 any program in that task,
 kept sealed by the protected owner until the task closes,
 through restarts,
-and confirmed by the person in the first mate's computer's own window;
+and confirmed by the person in the GM's computer's own window;
 it covers runs on that computer,
 or,
-since INF-10598's plan,
+since a plan,
 on the one computer that runs work the program ran on,
 whose build binds the next run in place ([`../docs/secrets.md`](../secrets.md),
 "Allow for this task").
@@ -58,7 +58,7 @@ execution and disposal.
 It keeps its brokered uses in `BrokeredUses` ([`../src/core/secrets/brokeredUses.ts`](../../src/core/secrets/brokeredUses.ts)) and the archives it seals for a backup,
 a copy or a move in `RecoverySealing` ([`../src/core/secrets/recoverySealing.ts`](../../src/core/secrets/recoverySealing.ts)),
 each behind its own methods.
-The crew's pre-check is in `UseChecks` ([`../src/core/secrets/useChecks.ts`](../../src/core/secrets/useChecks.ts)).
+The studio's pre-check is in `UseChecks` ([`../src/core/secrets/useChecks.ts`](../../src/core/secrets/useChecks.ts)).
 This computer's confirmations of waiting uses are in `UseConfirmations` ([`../src/core/secrets/useConfirmations.ts`](../../src/core/secrets/useConfirmations.ts)).
 The host supplies custody (`SecretCustody`),
 fresh authentication (`FreshAuthentication`) and the clipboard writer behind the person's Copy value (`SecretClipboard`) through the adapters in `src/main/host/`.
@@ -70,7 +70,7 @@ and the copy is journaled before the value moves ([`../docs/secrets.md`](../secr
 "Copying a value").
 For a copy or move,
 values leave sealed to the other computer’s own lock:
-to a copy's lock the captain confirmed on that computer,
+to a copy's lock the person confirmed on that computer,
 or,
 at a move,
 to the destination's lock through a one-use pass that this computer's own fresh confirmation gives the owner (`confirmMove`,
@@ -87,19 +87,19 @@ The agent facade contains only metadata/receipt reads,
 `cancel`,
 `give`,
 `bring` and `ask`,
-which asks the captain to keep a secret by name,
+which asks the person to keep a secret by name,
 place and reason and never carries a value;
 HeyGM draws the field,
 and only `SecretsSettings.keep`,
 called by the window's own request,
 writes what was typed ([`../docs/secrets.md`](../secrets.md),
 "Asking to keep a secret").
-`bring` asks the captain to bring secrets from another tool,
-or a key a page in the task's browser hides from the crewmate ([`../docs/secrets.md`](../secrets.md),
+`bring` asks the person to bring secrets from another tool,
+or a key a page in the task's browser hides from the helper ([`../docs/secrets.md`](../secrets.md),
 "Bringing a key a website shows"):
 HeyGM binds the program or file by real path and digest,
 raises its own card,
-and on the captain's press runs or reads it itself,
+and on the person's press runs or reads it itself,
 sealing each ticked value with no agent ever holding one;
 a file or tool is read only as such an approved bring,
 never by an automatic scan ([`../docs/secrets.md`](../secrets.md),
@@ -110,7 +110,7 @@ every value a `lines` source holds for Read it.
 A named JSON read only returns selected string fields to the protected owner;
 a run that names kept keys needs fresh approval and the same recipient and version checks as `inject`,
 and the result still contains no value.
-`give` asks the captain to hand a kept secret to a connection that runs a program:
+`give` asks the person to hand a kept secret to a connection that runs a program:
 a brokered use whose one Allow keeps a hidden copy for that connection and variable,
 tried by starting the program before anything is saved ([`../docs/secrets.md`](../secrets.md),
 "Handing a kept secret to a connection").
@@ -120,7 +120,7 @@ The channel organizes replies, not security principals.
 
 ## Operations and lifecycle
 
-Discovery is global: it returns the metadata of every secret the captain added and made visible, never a value, and listing grants no use; system credentials are not general-purpose agent secrets.
+Discovery is global: it returns the metadata of every secret the person added and made visible, never a value, and listing grants no use; system credentials are not general-purpose agent secrets.
 A task on another computer discovers the same catalog through the home's metadata-only work request;
 where that computer's app takes them,
 its command also asks the home for uses and asks it to keep a secret,
@@ -155,7 +155,7 @@ with its head in custody,
 and are saved with fresh local confirmation or a signed decision from an enrolled approving computer for the exact use or revision;
 an Allow rule always names one operation.
 New operations begin at Ask and human Allow requires fresh system authentication, except an app sign-in's own brokered use ("App sign-ins").
-A task's ask waits for the captain until it is answered, withdrawn, a bound fact changes or its task closes; any other use, such as an app service's, ends after 300 seconds.
+A task's ask waits for the person until it is answered, withdrawn, a bound fact changes or its task closes; any other use, such as an app service's, ends after 300 seconds.
 Each confirmation, local or a phone's, binds a fresh 300-second window from when it is asked, and the click still re-checks every bound fact.
 A waiting program use binds only its own facts:
 its program and files,
@@ -173,7 +173,7 @@ the same key names a run inside a task's copy on a computer that runs work,
 so it follows the project to every computer where the run is identical,
 while a decision saved before for one computer keeps matching there.
 Existing explicit service permissions retain only their original purpose and recipient; an agent cannot impersonate an app service using context labels.
-The captain selected unchanged lock behavior: approval cards wait for the captain to return, without a new global pause rule.
+The person selected unchanged lock behavior: approval cards wait for the person to return, without a new global pause rule.
 Custody unavailability must still be reported honestly, never bypassed by approval.
 The first protected rollout covers both macOS and Linux.
 Linux's Secret Service does not require app-specific access control;
@@ -251,7 +251,7 @@ withholds direct and encoded output,
 and checks status,
 cancellation,
 the working directory,
-the crew's pre-check,
+the studio's pre-check,
 the failed check an unavailable inject names,
 and a word before `--` refused before Secrets hears it.
 [`../src/core/axi/secretsCommands.test.ts`](../../src/core/axi/secretsCommands.test.ts) runs every argument list up to a bound through `check` and `inject`:
@@ -267,7 +267,7 @@ saved reviewed scripts,
 a crash reconciled as unknown,
 a headless start with one signed remote decision,
 indistinguishable unavailable references,
-the crew's pre-check naming each failed check while recording nothing,
+the studio's pre-check naming each failed check while recording nothing,
 and a copy confirmed,
 journaled before it is written and refused when it cannot be.
 The vault,

@@ -8,7 +8,7 @@ import { HOUSEKEEPING_INDEXES_MIGRATION_VERSION, openDatabase } from "./db";
 import { addCardAppNote } from "./migration-steps/card-app-note";
 import { TaskEventStore } from "./taskEventStore";
 
-// INF-1348's accepted pass fix: seek a task's cards and feed-worthy events,
+// An earlier task's accepted pass fix: seek a task's cards and feed-worthy events,
 // without decoding unrelated historical bodies. Exercise the migrated file,
 // actual store results and SQLite's chosen access paths, not source strings.
 it("upgrades existing saved data with card/feed seeks and keeps their results", () => {
@@ -23,8 +23,8 @@ it("upgrades existing saved data with card/feed seeks and keeps their results", 
   });
   tasks.note(task.id, "The release notes are ready for review.", { news: true, feed: true });
   tasks.note(task.id, "Compared the notes with the changes.", { news: false });
-  // Today's card writer names INF-1610's later `answering`, INF-1670's
-  // `answered_by`, INF-2796's `after_merge_json` and the later `files_json`
+  // Today's card writer names an earlier task's later `answering`, an earlier task's
+  // `answered_by`, an earlier task's `after_merge_json` and the later `files_json`
   // and `live_reads_json` columns, lent to the older schema here; their own
   // migrations leave a column already there.
   before.exec("ALTER TABLE cards ADD COLUMN answering INTEGER");
@@ -37,10 +37,10 @@ it("upgrades existing saved data with card/feed seeks and keeps their results", 
   new CardStore(before).upsert({
     id: "review-card",
     taskId: task.id,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "Release notes are ready",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>The release notes match the changes.</p>",
     actions: [],
     status: "ready",

@@ -8,7 +8,7 @@ import {
 } from "./helpers/phoneStacks";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1066: the captain requested a stack at this actual PR-run UIKit timeout,
+// The person requested a stack at this actual PR-run UIKit timeout,
 // with the photo-selection/tap order unchanged. This is the retained iPad reading.
 const fault =
   "2026-10-24 16:41:17.302 F  HeyGM[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
@@ -96,7 +96,7 @@ describe("the requested fault-time stack capture", () => {
   });
 });
 
-// INF-2767: XCTest's own line from the iPhone talk-tasks part on main whose app stopped right after the turn to landscape
+// XCTest's own line from the iPhone talk-tasks part on main whose app stopped right after the turn to landscape
 // (run 43649590939). That gate kept no host reading of the processes a turn waits on, so the simulator's processes are a
 // later talk-tasks part's (run 44164570607): its recorded owner, and the app, peers and WebContent with their PIDs and
 // first lines in its simulator log.
@@ -258,7 +258,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.status()).toContain("Sample ended for HeyGM PID 7221.");
   });
 
-  // INF-6750: the merge card part's app froze for minutes right after its three cards were replaced (run 45597233424).
+  // The merge card part's app froze for minutes right after its three cards were replaced (run 45597233424).
   // The runner never said the app missed going idle: the app logged this line 30 seconds in, the runner a UI query
   // timeout a minute later, and no stack was kept.
   it("samples the app once when an XCTest query finds its main thread busy", async () => {
@@ -274,7 +274,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.status()).toContain("Capture completed.");
   });
 
-  // INF-11490: run 48521035203's iPhone address part, whose app froze 30 seconds after its WebKit processes started while
+  // Run 48521035203's iPhone address part, whose app froze 30 seconds after its WebKit processes started while
   // backboardd waited on SimRenderServer. The owned processes are that part's host reading, which its kept capture
   // sampled; CoreSimulatorService and its rendering services are the same Mac's, from the part's spindump.
   it("samples CoreSimulator's rendering services on this Mac beside the stalled app", async () => {

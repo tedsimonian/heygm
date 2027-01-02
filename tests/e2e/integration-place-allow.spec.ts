@@ -36,11 +36,11 @@ async function approval(page: Page, title: string) {
   return shownCard(page, title);
 }
 
-// INF-7339 piece 1, the captain's picks "Adds and changes inside the same
-// place; removals ask separately" and "Answer in the footer": a crewmate's
+// The person's picks "Adds and changes inside the same
+// place; removals ask separately" and "Answer in the footer": a helper's
 // task yes on one change in a GitHub repository runs its later adds and
 // changes there without a card, and a removal there still asks.
-test("a crewmate's task yes on GitHub covers its later adds and changes in that project, and a removal still asks", async () => {
+test("a helper's task yes on GitHub covers its later adds and changes in that project, and a removal still asks", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-place-allow-");
   seedGitHubSignIn(userDataDir);
@@ -60,20 +60,20 @@ test("a crewmate's task yes on GitHub covers its later adds and changes in that 
   const changeTitle = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
   const card = await approval(page, changeTitle);
   const body = cardBody(page, changeTitle);
-  await expect(body.locator("[data-inf-ask-facts]")).toContainText("octo/meterlab");
-  await expect(body.locator("[data-inf-ask-facts]")).toContainText(
+  await expect(body.locator("[data-gm-ask-facts]")).toContainText("octo/meterlab");
+  await expect(body.locator("[data-gm-ask-facts]")).toContainText(
     INTEGRATION_ASK_WORDS.addOrChange("issues"),
   );
-  await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_PLACE_REASON);
+  await expect(body.locator("[data-gm-ask-facts]")).toContainText(GITHUB_PLACE_REASON);
   const rest = await openCardRest(page);
-  await expect(rest.locator("[data-inf-ask-reach]")).toContainText(
+  await expect(rest.locator("[data-gm-ask-reach]")).toContainText(
     INTEGRATION_ASK_WORDS.taskChanges,
   );
-  await expect(rest.locator("[data-inf-ask-still]")).toHaveText(
+  await expect(rest.locator("[data-gm-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillRemovals} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
-  // The exact request waits in its fold until the captain opens it.
-  const call = body.locator("[data-inf-ask-whole] [data-inf-call]");
+  // The exact request waits in its fold until the person opens it.
+  const call = body.locator("[data-gm-ask-whole] [data-gm-call]");
   await expect(call).toBeHidden();
   const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
@@ -83,7 +83,7 @@ test("a crewmate's task yes on GitHub covers its later adds and changes in that 
     await regionShot(card, join(evidenceDir, "change-card-after.png"));
     await heroShot(app, page, { region: card, name: "integration-task-yes-covers-project" });
   }
-  await pressKey(body.locator("[data-inf-ask-whole] summary"), "Enter");
+  await pressKey(body.locator("[data-gm-ask-whole] summary"), "Enter");
   await expect(call).toBeVisible();
   await expect(call).toContainText(GITHUB_PLACE_CALLS[0].path);
   if (evidenceDir) await regionShot(card, join(evidenceDir, "change-card-fold-after.png"));
@@ -102,10 +102,10 @@ test("a crewmate's task yes on GitHub covers its later adds and changes in that 
   );
   expect(await titles(page)).not.toContain(changeTitle);
   const removalBody = cardBody(page, removalTitle);
-  await expect(removalBody.locator("[data-inf-ask-facts]")).toContainText(
+  await expect(removalBody.locator("[data-gm-ask-facts]")).toContainText(
     INTEGRATION_ASK_WORDS.remove("issues/comments/1"),
   );
-  await expect((await openCardRest(page)).locator("[data-inf-ask-still]")).toHaveText(
+  await expect((await openCardRest(page)).locator("[data-gm-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillChanges} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   if (evidenceDir) await regionShot(removal, join(evidenceDir, "removal-card-after.png"));

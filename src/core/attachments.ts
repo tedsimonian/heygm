@@ -30,14 +30,14 @@ import type { MessageFile } from "./overflow";
 import { LOCAL_MACHINE_ID } from "./session/session";
 
 /**
- * The one owner of the files a captain's message carries
+ * The one owner of the files a person's message carries
  * (`docs/composer.md`, "Files"; `docs/inbox.md`).
  *
  * - An ACCEPTED message's pictures get message-owned copies here, outside
  *   every project, so a queued, parked or retried message still has its
  *   bytes after a restart (`keepImages`, `loadImages`). Nothing is copied
  *   before acceptance: an unsent draft is session memory only.
- * - A file the captain CHOSE through the system picker is read here
+ * - A file the person CHOSE through the system picker is read here
  *   (`importChosenFile`): regular files only, never through a symlink,
  *   bounded while reading; files over 25 MB up to 1 GB are stream-hashed in
  *   chunks and returned as references without copying.
@@ -320,7 +320,7 @@ export async function inspectPath(path: string): Promise<DroppedPath> {
 }
 
 /**
- * Read one file the captain chose in the picker. A regular file only, opened
+ * Read one file the person chose in the picker. A regular file only, opened
  * without following a link; the head says what it is, and any file within its
  * cap is read on into an image, UTF-8 text, kept file chip, or (>25 MB up to
  * 1 GB) a reference chip hashed in a stream without copying.

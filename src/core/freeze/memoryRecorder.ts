@@ -8,16 +8,16 @@ import { type SystemMemory, systemMemorySchema } from "./systemMemory";
 
 /**
  * The freeze recorder's memory reading (docs/freeze-recorder.md, "The memory
- * reading"; INF-2392's plan). Every `MEMORY_READING_MS` the main thread reads
+ * reading"; a plan). Every `MEMORY_READING_MS` the main thread reads
  * its own memory, split between what the JavaScript heap holds and what lies
- * outside it, and appends one line to a bounded local record. INF-2392 found
+ * outside it, and appends one line to a bounded local record. An earlier task found
  * the main process holding 9 GB, most of it native and cold, and could not
  * tell from outside the app which kind it was; a line here tells the two
  * apart in the affected process itself.
  */
 
 /**
- * How often the main thread reads its memory. The growth INF-2392 measured
+ * How often the main thread reads its memory. The growth an earlier task measured
  * was about 80 to 190 MB an hour, so a reading every five minutes shows its
  * slope within the hour while costing the main thread nothing it feels.
  */
@@ -26,7 +26,7 @@ export const MEMORY_READING_MS = 5 * 60_000;
  * How long a reading waits for the footprint, which the system answers in
  * milliseconds, and again for the largest programs when it names them. One
  * that never answered stopped every later reading, and a run that crashed out
- * of memory had none for its last 26 minutes (INF-17458).
+ * of memory had none for its last 26 minutes.
  */
 export const FOOTPRINT_WAIT_MS = 10_000;
 /** The record keeps the newest week of readings; older ones drop, so it never grows past this. */

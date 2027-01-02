@@ -11,7 +11,7 @@ const HOLD_WORDS = { app: "HeyGM", reason: "Your helpers are working on this com
 type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonitor">;
 
 /**
- * This computer's own way to stay awake (docs/helper.md, "Staying awake
+ * This computer's own way to stay awake (docs/work-mode.md, "Staying awake
  * while it works"), for the app and for work mode alike.
  *
  * On a Mac and a Windows PC it is Electron's `prevent-app-suspension`

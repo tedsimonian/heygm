@@ -70,12 +70,12 @@ export type RunbookFacts = {
   /** The files the change under review touches; absent outside a review's brief. */
   changes?: readonly string[];
 };
-/** One crew section: a text file, served when the task's facts match its selector. */
+/** One studio section: a text file, served when the task's facts match its selector. */
 export const runbookSectionSchema = z.strictObject({
   file: z.string(),
   when: runbookMatchSchema.optional(),
   /**
-   * The card sections every story of a crewmate served this section gives
+   * The card sections every story of a helper served this section gives
    * (docs/runbooks.md, "Card sections"): once a conversation was served it,
    * the host refuses a story without one, so the ask is kept as a fact and
    * never parsed from the section's words.
@@ -128,14 +128,14 @@ export const runbookManifestSchema = z.strictObject({
   author: z.string().min(1).optional(),
   version: z.string().min(1).optional(),
   panels: z.array(z.string()).optional(),
-  firstmate: z.string().optional(),
+  gm: z.string().optional(),
   /**
-   * The moment the first mate reads its first-mate guide, as the one line
+   * The moment the GM reads its gm guide, as the one line
    * the guide index serves in its place (docs/runbooks.md, "Serving and
    * switches"); absent, the description stands in.
    */
-  firstmateWhen: z.string().min(1).optional(),
-  crew: z.union([runbookSectionSchema, z.array(runbookSectionSchema)]).optional(),
+  gmWhen: z.string().min(1).optional(),
+  studio: z.union([runbookSectionSchema, z.array(runbookSectionSchema)]).optional(),
   skills: z.string().optional(),
   parts: z.string().optional(),
   /**
@@ -146,7 +146,7 @@ export const runbookManifestSchema = z.strictObject({
   tools: z.array(runbookToolSchema).max(RUNBOOK_TOOLS_MAX).optional(),
   projects: z.array(z.string()).optional(),
   /**
-   * Patterns of file names: the crew sections and skills reach only a task
+   * Patterns of file names: the studio sections and skills reach only a task
    * whose project tracks a match, or is new (`projectHoldsFile`,
    * docs/runbooks.md, "Reach by file names").
    */
@@ -174,7 +174,7 @@ export const runbookManifestSchema = z.strictObject({
   cardSections: z.array(cardSectionDeclarationSchema).max(8).optional(),
   /**
    * The kinds of task an unsafe data reader may propose from an open issue,
-   * with the choices its row gives the captain (docs/runbooks.md, "Reader offers").
+   * with the choices its row gives the person (docs/runbooks.md, "Reader offers").
    */
   readerOffers: z.array(readerOfferDeclarationSchema).max(8).optional(),
 });
@@ -184,11 +184,11 @@ export function projectRunbookCardId(id: string): string {
   return `card-plugin-project-${id.replace("@", "-")}`;
 }
 /**
- * The list as the first mate reads it: a project runbook's waiting change
- * names its files and leaves out their text, which the captain has not
+ * The list as the GM reads it: a project runbook's waiting change
+ * names its files and leaves out their text, which the person has not
  * agreed to serve.
  */
-export function runbooksForFirstmate(books: readonly RunbookView[]): RunbookView[] {
+export function runbooksForGm(books: readonly RunbookView[]): RunbookView[] {
   return books.map((book) =>
     book.project?.waiting
       ? {
@@ -218,7 +218,7 @@ function projectRunbookViewSchema() {
     folder: z.string(),
     /** The commit it serves, once added, or the one its folder was last read at. */
     commit: z.string().optional(),
-    /** Its add card is up, waiting for the captain's Add it. */
+    /** Its add card is up, waiting for the person's Add it. */
     asking: z.literal(true).optional(),
     /**
      * An administrator's `disableRepositorySkills` keeps it from serving
@@ -230,7 +230,7 @@ function projectRunbookViewSchema() {
     /** The panel folders its manifest lists, each shown while it is on (docs/project-files.md, "Panels"). */
     panels: z.array(z.string()).optional(),
     /**
-     * A change to its folder the captain did not merge, or one that asks a
+     * A change to its folder the person did not merge, or one that asks a
      * panel for more, waiting while the version added keeps serving.
      */
     waiting: projectFolderWaitingSchema().optional(),
@@ -242,7 +242,7 @@ function projectRunbookViewSchema() {
  * version added keeps serving (docs/project-files.md, "Which text runs"):
  * each changed file with its text Before and After where it is text, or
  * the folder's removal. `more`: the change asks a panel for more than the
- * captain agreed to, so only the add card, never Apply or a merge, takes it.
+ * person agreed to, so only the add card, never Apply or a merge, takes it.
  */
 export function projectFolderWaitingSchema() {
   return z.strictObject({
@@ -302,13 +302,13 @@ export const runbookViewSchema = z.strictObject({
    * A runbook from a repository's own `.heygm/runbooks/` folder
    * (docs/project-files.md, "Runbooks"), which carries no `source`, so a
    * side from before lists it with yours: the project it serves, the
-   * repository and commit it comes from, and what waits on the captain.
+   * repository and commit it comes from, and what waits on the person.
    */
   project: projectRunbookViewSchema().optional(),
 });
 export type RunbookView = z.infer<typeof runbookViewSchema>;
 /**
- * What came of adding what a person typed in Settings (`inf:settings:runbooks:add`):
+ * What came of adding what a person typed in Settings (`gm:settings:runbooks:add`):
  * its card is up, a panel already added took a version that asks for
  * nothing new, or nothing was added and why, in the installer's English,
  * or the text names no place to add from.
@@ -326,7 +326,7 @@ export const runbookStateSchema = z.record(z.string(), z.boolean());
 /**
  * A runbook panel's id (docs/runbooks.md, "Panels"): its runbook's and its
  * folder's names. A runbook that replaces a built-in names it by the
- * built-in's id, so a copy keeps the captain's place for the built-in's panel.
+ * built-in's id, so a copy keeps the person's place for the built-in's panel.
  */
 export function runbookPanelId(
   manifest: Pick<RunbookManifest, "id" | "replaces">,
@@ -350,9 +350,9 @@ export function runbookPanelSlice(runbookId: string, folder: string): string {
   return `${runbookId}:${folder}`;
 }
 
-export function crewSectionsOf(manifest: Pick<RunbookManifest, "crew">): RunbookSection[] {
-  if (!manifest.crew) return [];
-  return Array.isArray(manifest.crew) ? manifest.crew : [manifest.crew];
+export function studioSectionsOf(manifest: Pick<RunbookManifest, "studio">): RunbookSection[] {
+  if (!manifest.studio) return [];
+  return Array.isArray(manifest.studio) ? manifest.studio : [manifest.studio];
 }
 
 /** An absent selector is unrestricted; an empty selector deliberately matches nothing. */
@@ -380,7 +380,7 @@ export const runbookSkillFilesSchema = z.strictObject({
 export type RunbookSkillFiles = z.infer<typeof runbookSkillFilesSchema>;
 
 /**
- * A runbook the home served a crew session, by id and where it came from,
+ * A runbook the home served a studio session, by id and where it came from,
  * so the computer that runs the session can hold it to its own policy's
  * `runbooks` locks and `disablePersonalResources` (`sessionPolicy`).
  */

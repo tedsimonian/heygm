@@ -11,7 +11,7 @@ import { boardEntry, boardTile, boardViewTab, openBoardButton, pressInBoard } fr
 import { focusOn } from "./windowKeys";
 
 /**
- * The Tasks filter reaches earlier work (FI3-579 piece 3): typed text also
+ * The Tasks filter reaches earlier work: typed text also
  * finds closed work older than the board's seven days and dropped work, in an
  * `earlier` group, and a result opens its record. Nothing earlier is listed
  * until text is typed, and the normal groups stay as they were.

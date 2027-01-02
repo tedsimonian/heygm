@@ -47,7 +47,7 @@ const FILE_FOLLOWER = `
     console.log('appended');
   });`;
 
-// INF-7973: a paused task writer survives a service restart and only the task's close ends it.
+// A paused task writer survives a service restart and only the task's close ends it.
 test.skipIf(!runsHere)(
   "pauses only a corroborated native writer, rearms after continuation, and closes through TERM",
   async () => {
@@ -239,7 +239,7 @@ test.skipIf(!runsHere)(
   35_000,
 );
 
-// INF-7973: descriptor checks run on 15-second deadlines, not 15 seconds after discovery finishes.
+// Descriptor checks run on 15-second deadlines, not 15 seconds after discovery finishes.
 test("brake deadlines do not drift with discovery latency", async () => {
   const dir = scratchDir("heygm-disk-brake-clock-");
   // A computer with no task active here and no pause to reconcile reads nothing for a scan.
@@ -301,7 +301,7 @@ const reading = async (pid: number) => (await readProcesses())?.find((row) => ro
 const signalsTo = (pid: number, sent: { mock: { calls: readonly (readonly unknown[])[] } }) =>
   sent.mock.calls.filter(([target]) => target === pid).map(([, signal]) => signal);
 
-// INF-7973: close checks a recorded writer's birth before it signals.
+// Close checks a recorded writer's birth before it signals.
 test.skipIf(!runsHere)(
   "close leaves alone a program that holds a paused writer's process number",
   async () => {
@@ -342,7 +342,7 @@ test.skipIf(!runsHere)(
   },
 );
 
-// INF-7973: a writer the close cannot verify is reported with the leftovers, and its record stays.
+// A writer the close cannot verify is reported with the leftovers, and its record stays.
 test.skipIf(!runsHere)(
   "a paused writer the close cannot verify is reported and stays recorded",
   async () => {
@@ -394,7 +394,7 @@ test.skipIf(!runsHere)(
 );
 
 /**
- * INF-9163: the reported self-feeding log, held open by a load wrapper, its
+ * The reported self-feeding log, held open by a load wrapper, its
  * supervisor, the payload shell and a follower. The follower writes one MiB to
  * its standard output, the log, per line on its input; with `reads` it relays
  * the log's own start, as `tail -f` relayed the reported log into itself.
@@ -410,7 +410,7 @@ const SHARED_WRITER = `
     fs.writeSync(1, bytes);
     fs.fsyncSync(1);
   });`;
-// The model client's stand-in runs the command as a crewmate's shell tool does: in zsh.
+// The model client's stand-in runs the command as a helper's shell tool does: in zsh.
 const CLIENT = `
   const shell = require('node:child_process').spawn('/bin/zsh', ['-c', process.env.SHARED_COMMAND], {
     stdio: 'inherit',

@@ -141,7 +141,7 @@ export class BitbucketContributions implements ForgeContributions {
       "POST",
       `${this.path()}/forks`,
       { workspace: { slug: workspace } },
-      // i18n-exempt: names the request in an error served to the crewmate
+      // i18n-exempt: names the request in an error served to the helper
       "making your fork",
     );
     return this.identity(made.body as Repository | null);

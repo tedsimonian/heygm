@@ -46,11 +46,11 @@ export function slackEffect(tool: string): IntegrationEffect {
 }
 
 /**
- * The conversation a send or a file share names, which one yes covers (INF-8274's part 1:
+ * The conversation a send or a file share names, which one yes covers (an earlier task:
  * Allow for this task and Always allow here cover one channel). Slack names
  * it `channel_id`; a call that names it as `channel` reaches the same place.
  * A call that names no conversation in either is covered only as exactly
- * that call, so a yes never stretches past what the captain read. So is a
+ * that call, so a yes never stretches past what the person read. So is a
  * call that names `channels`, the list Slack's file share takes beside
  * `channel_id`: a yes for one conversation must not run a share to others.
  */
@@ -58,7 +58,7 @@ export function slackChannelScope(input: unknown): IntegrationScope {
   const fields = (input ?? {}) as Record<string, unknown>;
   if (fields.channels !== undefined) {
     const exact = JSON.stringify(input);
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+    // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
     return {
       key: `exact ${exact}`,
       words: `exactly this call, which names a list of conversations`,
@@ -67,11 +67,11 @@ export function slackChannelScope(input: unknown): IntegrationScope {
   const named = fields.channel_id ?? fields.channel;
   if (typeof named === "string" && named.trim() !== "") {
     const channel = named.trim();
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+    // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
     return { key: `channel ${channel}`, words: `messages in the Slack conversation ${channel}` };
   }
   const exact = JSON.stringify(input ?? null);
-  // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+  // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
   return { key: `exact ${exact}`, words: `exactly this call, which names no conversation` };
 }
 
@@ -81,11 +81,11 @@ export function slackScoped(tool: string): boolean {
 }
 
 /**
- * What the crew reads about a Slack row before its actions: how a link a
+ * What the studio reads about a Slack row before its actions: how a link a
  * person pastes names its conversation and message, which tool reads it,
  * and that every action acts as the person who signed in.
  */
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export const SLACK_ABOUT =
   "Slack, through the team's own Slack app: every action acts in Slack as the person who signed in. " +
   "A Slack message link, https://<workspace>.slack.com/archives/<conversation>/p<16 digits>, names the conversation id (C… a channel, G… a private one, D… a direct message) and the message's timestamp: put a dot before the last six digits (p1712345678123456 is 1712345678.123456). " +
@@ -137,7 +137,7 @@ export function rateWaits(now: () => number, service: string) {
       return undefined;
     }
     return {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       text: `${service} asked ${tool} to wait: it runs again after ${new Date(at).toISOString()}. Nothing ran; call it again after then.`,
       refused: "refused",
     };

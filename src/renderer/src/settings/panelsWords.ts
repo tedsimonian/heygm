@@ -4,7 +4,7 @@ import type { RailSide, RailY, SidePanelPlacement } from "@shared/plugins/manife
 import type { PanelArrangement } from "@shared/preferences";
 
 /**
- * Settings → Panels' words and rows (INF-2344; design skill
+ * Settings → Panels' words and rows (design skill
  * `components/core/PanelsSettings.prompt.md`): where each panel sits on the
  * rails, in order, and whether it shows.
  */
@@ -123,7 +123,7 @@ export function stateWords(state: PanelRowState, focusName: string | undefined):
 }
 
 export type PanelRowFacts = {
-  /** Kept off the rails by the captain's Hide. */
+  /** Kept off the rails by the person's Hide. */
   hidden: boolean;
   /** Off its rail because the window is focused on a project it is not set to. */
   offInFocus?: boolean;
@@ -140,7 +140,7 @@ export type PanelRowFacts = {
 };
 
 /**
- * A row's state, the captain's Hide first, then why the rail does not show
+ * A row's state, the person's Hide first, then why the rail does not show
  * it - a gate it waits on, the window's project focus, its own code, room -
  * then its collapse.
  */

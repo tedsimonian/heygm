@@ -1,13 +1,13 @@
 /**
- * Starting a task on Automatic (`CrewStarts`; docs/helper.md, "Runs
- * on"): a task started on the model the captain named while its computer is
+ * Starting a task on Automatic (`StudioStarts`; docs/work-mode.md, "Runs
+ * on"): a task started on the model the person named while its computer is
  * chosen, and the wait Activity shows while Automatic finds a computer.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  * The cases drive real git.
  */
 import { execFileSync } from "node:child_process";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { inLanguage } from "@shared/i18n/current";
 import { wordSaid } from "@shared/i18n/said";
 import {
@@ -21,18 +21,18 @@ import {
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
-import type { CrewMachines } from "../placed/crewMachines";
-import { FIRSTMATE_RECIPIENT, INBOX_DEDUPE_WINDOW_MS } from "../storage/inboxStore";
+import type { StudioMachines } from "../placed/studioMachines";
+import { GM_RECIPIENT, INBOX_DEDUPE_WINDOW_MS } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { queueWaitOf } from "../tasks/queueWait";
 import { seedTask } from "../tasks/seedTask";
@@ -45,10 +45,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the task graph (R1)", () => {
-  it("starts an Automatic task on a model the captain named while its computers were compared (INF-83)", async () => {
+  it("starts an Automatic task on a model the person named while its computers were compared", async () => {
     const dir = scratchDir("heygm-automatic-named-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
@@ -61,7 +61,7 @@ describe("the task graph (R1)", () => {
       release = resolve;
     });
     const asked: WorkShape[] = [];
-    const { supervisor, repos, tasks, sessionSpecs, events } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, sessionSpecs, events } = setup(fakeHelper(), {
       automatic: {
         choose: async (record, _repo, _prompt, shape) => {
           asked.push(shape);
@@ -75,7 +75,7 @@ describe("the task graph (R1)", () => {
           const model = shape.override_model_id ?? "mock-1";
           return {
             computerId: null,
-            routed: { choice: { provider: "fm-mock", id: model }, bucket: "high", rule: "R8" },
+            routed: { choice: { provider: "gm-mock", id: model }, bucket: "high", rule: "R8" },
           };
         },
       },
@@ -91,24 +91,24 @@ describe("the task graph (R1)", () => {
     });
     const starting = supervisor.starts.startQueuedNow(task.id);
     await comparing;
-    tasks.updateFields(task.id, { model: "mock-2" }, "firstmate");
+    tasks.updateFields(task.id, { model: "mock-2" }, "gm");
     release();
     expect(await starting).toContain("is starting.");
     await tick();
     expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
-    // Compared again on the model named, and started on it: the captain's
+    // Compared again on the model named, and started on it: the person's
     // Start is not turned into a wait for room.
     expect(asked.map((shape) => shape.override_model_id)).toEqual([undefined, "mock-2"]);
-    expect(sessionSpecs[0]?.model).toEqual({ provider: "fm-mock", id: "mock-2" });
+    expect(sessionSpecs[0]?.model).toEqual({ provider: "gm-mock", id: "mock-2" });
     expect(tasks.get(task.id)?.status).toBe("active");
-    expect(
-      events.some((event) => event.type === "firstmate_note" && event.taskId === task.id),
-    ).toBe(false);
+    expect(events.some((event) => event.type === "gm_note" && event.taskId === task.id)).toBe(
+      false,
+    );
   });
 
-  // Intent: INF-409's goal - a task whose Runs on changes while its start
+  // Intent: An earlier task's goal - a task whose Runs on changes while its start
   // waits on a computer starts where it now runs, routed there.
-  it("starts an Automatic task here, routed here, when the captain runs it on this computer while its computers were compared (INF-409)", async () => {
+  it("starts an Automatic task here, routed here, when the person runs it on this computer while its computers were compared", async () => {
     const dir = scratchDir("heygm-automatic-moved-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
@@ -121,9 +121,9 @@ describe("the task graph (R1)", () => {
       release = resolve;
     });
     let asked = 0;
-    const { supervisor, repos, tasks, sessionSpecs, events } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, sessionSpecs, events } = setup(fakeHelper(), {
       // This Mac's own routing, which a start here asks.
-      routedModel: { provider: "fm-mock", id: "mock-here" },
+      routedModel: { provider: "gm-mock", id: "mock-here" },
       automatic: {
         choose: async (record) => {
           asked += 1;
@@ -134,7 +134,7 @@ describe("the task graph (R1)", () => {
             return undefined;
           return {
             computerId: null,
-            routed: { choice: { provider: "fm-mock", id: "mock-1" }, bucket: "high", rule: "R8" },
+            routed: { choice: { provider: "gm-mock", id: "mock-1" }, bucket: "high", rule: "R8" },
           };
         },
       },
@@ -155,29 +155,29 @@ describe("the task graph (R1)", () => {
     tasks.updateFields(
       task.id,
       { runsOn: { ask: RUNS_ON_THIS_MAC, words: "This computer (This task)" } },
-      "firstmate",
+      "gm",
     );
     supervisor.placement.runsOnChanged(task.id);
     release();
     expect(await starting).toBe(
-      `${tasks.get(task.id)?.key} "Fix the ledger footer" is starting. Its tile shows any wait, such as for room on its computer; you hear an [fm-op] if it cannot start or waits for something its tile does not name.`,
+      `${tasks.get(task.id)?.key} "Fix the ledger footer" is starting. Its tile shows any wait, such as for room on its computer; you hear an [gm-op] if it cannot start or waits for something its tile does not name.`,
     );
     await tick();
     expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
     // It no longer runs on Automatic: never compared again, never told to
     // wait for room, and routed among this Mac's own subscriptions.
     expect(asked).toBe(1);
-    expect(sessionSpecs[0]?.model).toEqual({ provider: "fm-mock", id: "mock-here" });
+    expect(sessionSpecs[0]?.model).toEqual({ provider: "gm-mock", id: "mock-here" });
     expect(tasks.get(task.id)).toMatchObject({ status: "active", deviceId: null });
     expect(tasks.get(task.id)?.shape?.placement_wait).toBeUndefined();
-    expect(
-      events.some((event) => event.type === "firstmate_note" && event.taskId === task.id),
-    ).toBe(false);
+    expect(events.some((event) => event.type === "gm_note" && event.taskId === task.id)).toBe(
+      false,
+    );
   });
 });
 
 /**
- * INF-67's F1 (decided: no spam in Activity): an Automatic wait's words come
+ * An earlier task's F1 (decided: no spam in Activity): an Automatic wait's words come
  * from each comparison's live readings, so they change from one sweep to the
  * next, and every line about a task is a row in its Activity. A wait says so
  * once, and again only when its kind changes; Details keep the latest words.
@@ -202,7 +202,7 @@ describe("an Automatic wait in Activity", () => {
       }),
     ];
     let next = 0;
-    const { supervisor, repos, tasks, events, ops } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, events, ops } = setup(fakeHelper(), {
       // A later comparison reads as the last one did.
       automatic: {
         choose: async () => ({ wait: waits[Math.min(next++, waits.length - 1)] as PlacementWait }),
@@ -219,7 +219,7 @@ describe("an Automatic wait in Activity", () => {
     });
     const lines = () =>
       events.flatMap((event) =>
-        event.type === "firstmate_note" && event.taskId === task.id ? [event.text] : [],
+        event.type === "gm_note" && event.taskId === task.id ? [event.text] : [],
       );
     const details = () => supervisor.placement.runsOnFact(tasks.get(task.id) as TaskRecord)?.reason;
     const [stale, unknown, busy, held] = waits as [
@@ -257,7 +257,7 @@ describe("an Automatic wait in Activity", () => {
     expect(lines()).toHaveLength(2);
     expect(details()).toBe(held.words);
     // Start now answers at once; the task's tile reads the latest words, so
-    // the first mate hears no wake, and Activity says nothing new (INF-3060).
+    // the GM hears no wake, and Activity says nothing new.
     expect(await supervisor.starts.startQueuedNow(task.id)).toContain("is starting.");
     await tick();
     expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
@@ -266,7 +266,7 @@ describe("an Automatic wait in Activity", () => {
     expect(lines()).toHaveLength(2);
   });
 
-  // INF-3075's review of INF-3060 (F7): the captain's pick, "the wait shows
+  // A review of an earlier task (F7): the person's pick, "the wait shows
   // on the task" - a spawn answered before its start finds no room on any
   // computer, and its tile, not a wake, says so.
   it("shows a room wait on the tile of a spawn whose start ran behind the answer", async () => {
@@ -278,7 +278,7 @@ describe("an Automatic wait in Activity", () => {
       capacity: { cpu: 0.2, memoryBytes: 1024 ** 3 },
     });
     expect(room.kind).toBe("room");
-    const { supervisor, repos, tasks, ops } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, ops } = setup(fakeHelper(), {
       automatic: { choose: async () => ({ wait: room }) },
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
@@ -289,7 +289,7 @@ describe("an Automatic wait in Activity", () => {
       intent: intentOf("fix the ledger footer"),
       repoId: repo.id,
     });
-    expect(handle.crewmate).toBe("starting");
+    expect(handle.helper).toBe("starting");
     await handle.started;
     const record = tasks.get(handle.taskId) as TaskRecord;
     expect(record.status).not.toBe("active");
@@ -298,7 +298,7 @@ describe("an Automatic wait in Activity", () => {
     expect(ops.some((line) => line.includes("has not started yet"))).toBe(false);
   });
 
-  // INF-7765: a room wait read in English on the tile, in Activity, on the
+  // A room wait read in English on the tile, in Activity, on the
   // timeline and in Details, whatever language the person chose; so did
   // the line for a task that waits for the computer Automatic chose.
   it("reads a wait in the person's chosen language on the tile, in Activity, on the timeline and in Details", async () => {
@@ -311,7 +311,7 @@ describe("an Automatic wait in Activity", () => {
     });
     const stale = compared({ rejections: ["resources-stale"] });
     let wait = room;
-    const { supervisor, repos, tasks, events } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, events } = setup(fakeHelper(), {
       automatic: { choose: async () => ({ wait }) },
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
@@ -325,7 +325,7 @@ describe("an Automatic wait in Activity", () => {
     });
     const notes = () =>
       events.flatMap((event) =>
-        event.type === "firstmate_note" && event.taskId === task.id ? [event] : [],
+        event.type === "gm_note" && event.taskId === task.id ? [event] : [],
       );
     const fact = { m: "placeSpareCpuMemoryWait" };
     const german =
@@ -358,7 +358,7 @@ describe("an Automatic wait in Activity", () => {
         physicalComputerId: "a".repeat(64),
         orderId: "order-1",
         demand: STANDARD,
-        model: { provider: "fm-mock", id: "mock-1" },
+        model: { provider: "gm-mock", id: "mock-1" },
         acceptedFallback: false,
         requirements: { tools: [] },
         candidateCount: 1,
@@ -376,7 +376,7 @@ describe("an Automatic wait in Activity", () => {
     );
   });
 
-  // INF-67's R1: under load the quarter-second processor reading flickers,
+  // Under load the quarter-second processor reading flickers,
   // so one sweep reads processing capacity short and the next only memory.
   it("says a wait for room once while memory stays short and the processor reading flickers", async () => {
     const dir = scratchDir("heygm-automatic-room-");
@@ -397,7 +397,7 @@ describe("an Automatic wait in Activity", () => {
       compared({ rejections: ["memory-busy"], capacity: { cpu: 4.9, memoryBytes: 3 * GIB } }),
     ];
     let next = 0;
-    const { supervisor, repos, tasks, events } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, events } = setup(fakeHelper(), {
       automatic: { choose: async () => ({ wait: waits[next++] as PlacementWait }) },
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
@@ -411,7 +411,7 @@ describe("an Automatic wait in Activity", () => {
     });
     const lines = () =>
       events.flatMap((event) =>
-        event.type === "firstmate_note" && event.taskId === task.id ? [event.text] : [],
+        event.type === "gm_note" && event.taskId === task.id ? [event.text] : [],
       );
     const details = () => supervisor.placement.runsOnFact(tasks.get(task.id) as TaskRecord)?.reason;
     expect(new Set(waits.map((wait) => wait.words)).size).toBe(3);
@@ -422,7 +422,7 @@ describe("an Automatic wait in Activity", () => {
     expect(lines()).toEqual([`"Fix the ledger totals": ${waits[0]?.words}`]);
   });
 
-  // INF-416 piece F (T5): the words lived in supervisor memory, so a restart
+  // An earlier task (T5): the words lived in supervisor memory, so a restart
   // forgot them and said the line again. They are not the could-not-start notice.
   it("keeps one line and its words across a restart", async () => {
     const dir = scratchDir("heygm-automatic-restart-");
@@ -432,7 +432,7 @@ describe("an Automatic wait in Activity", () => {
       rejections: ["cpu-busy"],
       capacity: { cpu: 0.2, memoryBytes: 5 * 1024 ** 3 },
     });
-    const { supervisor, repos, tasks, events, db, paths, workspace } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, events, db, paths, workspace } = setup(fakeHelper(), {
       automatic: { choose: async () => ({ wait }) },
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
@@ -446,7 +446,7 @@ describe("an Automatic wait in Activity", () => {
     });
     const lines = () =>
       events.flatMap((event) =>
-        event.type === "firstmate_note" && event.taskId === task.id ? [event.text] : [],
+        event.type === "gm_note" && event.taskId === task.id ? [event.text] : [],
       );
     await supervisor.starts.dispatchQueuedTask(task.id);
     expect(lines()).toEqual([`"Fix the ledger header": ${wait.words}`]);
@@ -455,15 +455,15 @@ describe("an Automatic wait in Activity", () => {
     expect(savedWait).toEqual({ ...wait, since: expect.any(Number) });
 
     await supervisor.disposeAll();
-    const restartedEvents: FmEvent[] = [];
+    const restartedEvents: GmEvent[] = [];
     const restartedTasks = new TaskService({ db, strict: true });
-    const restarted = reboot({ paths, db, workspace }, async () => fakeCrewmate(), {
+    const restarted = reboot({ paths, db, workspace }, async () => fakeHelper(), {
       tasks: restartedTasks,
       broadcastEvent: (event) => {
         restartedEvents.push(event);
       },
       automaticPlacement: { choose: async () => ({ wait }) } as unknown as AutomaticPlacement,
-      machines: {} as CrewMachines,
+      machines: {} as StudioMachines,
       router: {} as unknown as import("../routing/router").Router,
     });
     const restartedRecord = restartedTasks.get(task.id);
@@ -473,7 +473,7 @@ describe("an Automatic wait in Activity", () => {
     expect(restarted.placement.runsOnFact(restartedRecord)?.reason).toBe(wait.words);
     await restarted.starts.dispatchQueuedTask(task.id);
     expect(
-      restartedEvents.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : [])),
+      restartedEvents.flatMap((event) => (event.type === "gm_note" ? [event.text] : [])),
     ).toEqual([]);
     expect(restartedTasks.get(task.id)?.shape?.placement_wait).toEqual(savedWait);
     expect(restarted.placement.runsOnFact(restartedTasks.get(task.id) as TaskRecord)?.reason).toBe(
@@ -483,11 +483,11 @@ describe("an Automatic wait in Activity", () => {
     await restarted.disposeAll();
   });
 
-  // INF-720, the captain's Fix 4: INF-653 and INF-665 waited 219 and 115
+  // The person's Fix 4: Earlier tasks waited 219 and 115
   // minutes on "different required system", since no paired computer runs
-  // Linux, until the first mate happened to look. It hears that at once, and
+  // Linux, until the GM happened to look. It hears that at once, and
   // once, though every sweep compares the same computers again.
-  it("tells the first mate at once, and once, that no computer runs the system a task requires", async () => {
+  it("tells the GM at once, and once, that no computer runs the system a task requires", async () => {
     const dir = scratchDir("heygm-automatic-system-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
@@ -506,13 +506,13 @@ describe("an Automatic wait in Activity", () => {
       ],
     };
     let hostNow = Date.parse("2026-10-20T19:24:00Z");
-    const { supervisor, repos, tasks, inbox } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, inbox } = setup(fakeHelper(), {
       now: () => hostNow,
       automatic: { choose: async () => ({ wait, unserved }) },
     });
-    // The first mate's lane, filled as its own seam fills it (`FirstmateAgent.notifyOp`).
-    supervisor.setFirstmateHooks({
-      notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
+    // The GM's lane, filled as its own seam fills it (`GmAgent.notifyOp`).
+    supervisor.setGmHooks({
+      notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
       retryConverse: vi.fn(),
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
@@ -525,7 +525,7 @@ describe("an Automatic wait in Activity", () => {
       startPolicy: "when-ready",
     });
     const key = task.key || task.id;
-    const heard = () => inbox.allFor(FIRSTMATE_RECIPIENT);
+    const heard = () => inbox.allFor(GM_RECIPIENT);
 
     await supervisor.starts.dispatchQueuedTask(task.id);
     expect(heard().map((row) => [row.ref, row.facts])).toEqual([
@@ -540,7 +540,7 @@ describe("an Automatic wait in Activity", () => {
     ]);
     expect(heard().map(renderWake)[0]).toContain(`${task.id} ${key} "${task.title}"`);
 
-    // The first mate's turn read it, and the ready sweep compares the same
+    // The GM's turn read it, and the ready sweep compares the same
     // computers again, a minute at a time, long after a repeat would be new.
     inbox.ack(heard().map((row) => row.id));
     hostNow += INBOX_DEDUPE_WINDOW_MS + 60_000;
@@ -551,11 +551,11 @@ describe("an Automatic wait in Activity", () => {
     expect(tasks.get(task.id)?.status).toBe("open");
   });
 
-  // INF-1389: the captain named Fable for a task, and it started on another
+  // The person named Fable for a task, and it started on another
   // model on a computer without a Fable sign-in, with only one line in a
   // reply saying so. When no computer serves the model named, the task waits
-  // and the first mate hears it at once, and once, to ask the captain.
-  it("tells the first mate once that no computer serves the model the captain named", async () => {
+  // and the GM hears it at once, and once, to ask the person.
+  it("tells the GM once that no computer serves the model the person named", async () => {
     const dir = scratchDir("heygm-automatic-named-wait-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
@@ -569,25 +569,25 @@ describe("an Automatic wait in Activity", () => {
       fable,
     );
     let hostNow = Date.parse("2026-10-25T20:40:00Z");
-    const { supervisor, repos, tasks, inbox } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, inbox } = setup(fakeHelper(), {
       now: () => hostNow,
       automatic: { choose: async () => ({ wait, namedUnserved: fable }) },
     });
-    supervisor.setFirstmateHooks({
-      notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
+    supervisor.setGmHooks({
+      notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
       retryConverse: vi.fn(),
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
     repos.setRunsOn(repo.id, AUTOMATIC_COMPUTER);
     const task = seedTask(tasks, {
       id: "phone",
-      title: "Why Mac mini crew state is missing on the phone",
+      title: "Why Mac mini studio state is missing on the phone",
       repoId: repo.id,
       status: "queued",
       startPolicy: "when-ready",
     });
     const key = task.key || task.id;
-    const heard = () => inbox.allFor(FIRSTMATE_RECIPIENT);
+    const heard = () => inbox.allFor(GM_RECIPIENT);
 
     await supervisor.starts.dispatchQueuedTask(task.id);
     expect(heard().map((row) => [row.ref, row.facts])).toEqual([
@@ -605,7 +605,7 @@ describe("an Automatic wait in Activity", () => {
     expect(tasks.get(task.id)?.status).toBe("open");
   });
 
-  it("names the captain's model, not preparation, when the computer it chose stops serving it", async () => {
+  it("names the person's model, not preparation, when the computer it chose stops serving it", async () => {
     const dir = scratchDir("heygm-automatic-named-recheck-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
@@ -626,14 +626,14 @@ describe("an Automatic wait in Activity", () => {
       candidateCount: 1,
       candidates: [],
     });
-    const { supervisor, repos, tasks, events } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, events } = setup(fakeHelper(), {
       automatic: { choose: async () => ({ wait, namedUnserved: fable }) },
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
     repos.setRunsOn(repo.id, AUTOMATIC_COMPUTER);
     const task = seedTask(tasks, {
       id: "phone",
-      title: "Why Mac mini crew state is missing on the phone",
+      title: "Why Mac mini studio state is missing on the phone",
       repoId: repo.id,
       status: "queued",
       startPolicy: "when-ready",
@@ -644,17 +644,17 @@ describe("an Automatic wait in Activity", () => {
     await supervisor.starts.dispatchQueuedTask(task.id);
     expect(
       events.flatMap((event) =>
-        event.type === "firstmate_note" && event.taskId === task.id ? [event.text] : [],
+        event.type === "gm_note" && event.taskId === task.id ? [event.text] : [],
       ),
     ).toEqual([`"${task.title}": ${wait.words}`]);
   });
 
-  // INF-1456: a person added an Intel Mac mini and expected Automatic to use
+  // A person added an Intel Mac mini and expected Automatic to use
   // it, and every task of their project that declared no chip started on the
-  // MacBook with nothing said. The first mate hears it once per project and
+  // MacBook with nothing said. The GM hears it once per project and
   // computer, though this computer took the task and the next task of the
   // same project leaves the mini out again.
-  it("tells the first mate once that Automatic left the Intel Mac mini out of a project, with the change that lets it in", async () => {
+  it("tells the GM once that Automatic left the Intel Mac mini out of a project, with the change that lets it in", async () => {
     const dir = scratchDir("heygm-automatic-left-out-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", [
@@ -683,11 +683,11 @@ describe("an Automatic wait in Activity", () => {
         widened: { chips: ["arm64" as const, "x64" as const] },
       },
     ];
-    const { supervisor, repos, tasks, inbox } = setup(fakeCrewmate(), {
+    const { supervisor, repos, tasks, inbox } = setup(fakeHelper(), {
       automatic: { choose: async () => ({ computerId: null, leftOut }) },
     });
-    supervisor.setFirstmateHooks({
-      notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
+    supervisor.setGmHooks({
+      notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
       retryConverse: vi.fn(),
     });
     const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "Scheduler" });
@@ -696,7 +696,7 @@ describe("an Automatic wait in Activity", () => {
       seedTask(tasks, { id, title, repoId: repo.id, status: "queued", startPolicy: "when-ready" });
     const rotate = queued("rotate", "Remove and rotate scheduler mail credentials");
     const heard = () =>
-      inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.facts?.kind === "computer-left-out");
+      inbox.allFor(GM_RECIPIENT).filter((row) => row.facts?.kind === "computer-left-out");
 
     await supervisor.starts.dispatchQueuedTask(rotate.id);
     expect(heard().map((row) => row.facts)).toEqual([

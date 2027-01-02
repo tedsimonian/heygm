@@ -10,7 +10,7 @@ import {
 } from "../../tests/helpers/fontFixture";
 import { readFont } from "./fontFormat";
 
-// INF-128's plan, approved by the captain: the host checks a project font's
+// A plan, approved by the person: the host checks a project font's
 // own structure before it keeps one, and refuses a damaged one with the fix.
 
 function reason(bytes: Buffer): string {

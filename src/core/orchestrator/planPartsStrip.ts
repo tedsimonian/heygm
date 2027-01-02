@@ -17,7 +17,7 @@ import { TaskGraph } from "../tasks/taskGraph";
 import { blockerCleared } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { escapeCardText } from "./cardText";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /**
  * When each part and step of a plan starts, drawn by the host as a chart in
@@ -32,18 +32,18 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
  * need (`TaskGraph.approvedBase`). A part's or step's outside event
  * (`waits_for`) is one more wait, read in its `why` words, and so is its tag
  * wait (`moment` tag), after which no approval starts the part. A step's card shows
- * once every task it waits on is done and its event came (`captainActionReady`). Each line is a saved fact
+ * once every task it waits on is done and its event came (`personActionReady`). Each line is a saved fact
  * (`saidMark`), so the Mac and the phone word it in their own language. A
- * plan whose every part and step starts at the captain's approval gets its
+ * plan whose every part and step starts at the person's approval gets its
  * rows as a plain list instead of the chart (`rowList`). A card that declares
  * no parts gets no strip: the empty string.
  *
  * On every card with a part that ships a change, one included, each such
  * part's row also carries its careful review tick, one checkbox named `careful` whose value
  * is the part's id, so careful review is asked apart from every question's
- * options and beside the condition that builds the part (INF-7994, the
- * captain's "careful review vs not is an orthogonal choice"), and a plan of
- * one part can still be built carefully (INF-9056). An answer part's row
+ * options and beside the condition that builds the part (the
+ * person's "careful review vs not is an orthogonal choice"), and a plan of
+ * one part can still be built carefully. An answer part's row
  * says it finds the answer and changes nothing, and takes no tick, since an
  * answer ships nothing to review (#401). A part whose planner gave a
  * `review` reason arrives ticked and marked recommended, its reason under
@@ -83,14 +83,14 @@ export function planPartsStrip(
   // What clears a wait on an existing task, read as the graph reads it.
   const taskDone = (ref: string): { said: SaidPart; change?: TaskRecord } => {
     const task = tasks.resolve(ref) as TaskRecord;
-    if (task.delivery?.captainAction)
+    if (task.delivery?.personAction)
       return { said: saidPart("planNeedStepDone", { title: task.title }) };
     const words = { key: task.key || ref, title: task.title };
     if (!tasks.policiesOf(task)) return { said: saidPart("planNeedTaskDone", words) };
     return { said: saidPart("planNeedTaskMerged", words), change: task };
   };
   // The work a need starts its part at the approval of on batched pull
-  // requests: a part or an existing task whose merge the captain approves,
+  // requests: a part or an existing task whose merge the person approves,
   // in the part's own project, unless the need waits for its merge.
   const approvalOf = (need: PlanNeed, from: PlanPart): Approval | undefined => {
     if (steps.has(need.on)) return undefined;
@@ -100,7 +100,7 @@ export function planPartsStrip(
         ? { key: `part:${other.id}`, part: other }
         : undefined;
     const task = tasks.resolve(need.on) as TaskRecord;
-    return !task.delivery?.captainAction &&
+    return !task.delivery?.personAction &&
       tasks.policiesOf(task) &&
       !needWaitsForMerge(need, task.repoId ?? undefined, repoOf(from))
       ? { key: `task:${task.id}`, task }
@@ -375,14 +375,14 @@ export function planPartsStrip(
     ? // i18n-exempt: element attributes; the words inside come from the catalog
       `${saidMark(said("planPartsCareful"), "span", `id="${CAREFUL_PROMPT_ID}" hidden`)}<div role="group" aria-labelledby="${CAREFUL_PROMPT_ID}">${drawn}</div>`
     : drawn;
-  return `<section class="inf-plan-parts" data-inf-plan-parts>${saidMark(said("planPartsLead"), "div", 'class="inf-plan-parts-k"')}${shown}${paced ? paceQuestion(built.length, paced.on) : ""}</section>`;
+  return `<section class="gm-plan-parts" data-gm-plan-parts>${saidMark(said("planPartsLead"), "div", 'class="gm-plan-parts-k"')}${shown}${paced ? paceQuestion(built.length, paced.on) : ""}</section>`;
 }
 
 /** How a game's parts are built: the person plays each one, or they follow each other (docs/game-path.md, "Keep building"). */
 function paceQuestion(count: number, on: boolean): string {
   const option = (value: string, checked: boolean, name: Said, why: Said) =>
-    `<label><input type="radio" name="${BUILD_PACE_NAME}" value="${value}"${checked ? " checked data-inf-recommended" : ""}> <strong>${saidMark(name)}</strong> <br>${saidMark(why)}</label>`;
-  return `<fieldset data-inf-options-only><legend>${saidMark(said("planPaceAsk", { count }))}</legend>${option(
+    `<label><input type="radio" name="${BUILD_PACE_NAME}" value="${value}"${checked ? " checked data-gm-recommended" : ""}> <strong>${saidMark(name)}</strong> <br>${saidMark(why)}</label>`;
+  return `<fieldset data-gm-options-only><legend>${saidMark(said("planPaceAsk", { count }))}</legend>${option(
     BUILD_PACES.withMe,
     !on,
     said("planPaceWithMe"),
@@ -391,7 +391,7 @@ function paceQuestion(count: number, on: boolean): string {
 }
 
 type PlanStripOptions = Pick<
-  CrewSupervisorOptions,
+  StudioSupervisorOptions,
   "tasks" | "repos" | "gameNotebook" | "keepBuilding"
 >;
 
@@ -428,8 +428,8 @@ type ChartRow = {
 
 /**
  * The plan's parts and steps as a chart drawn in markup alone, so the Mac and
- * the phone draw it alike inside the card's body with no script (INF-7986's
- * plan, the captain's pick "A Gantt chart, each part a bar across moments"):
+ * the phone draw it alike inside the card's body with no script (an earlier task's
+ * plan, the person's pick "A Gantt chart, each part a bar across moments"):
  * each row's words beside a track, a bar where the part or step starts, and
  * each wait a dashed line from where it clears to the bar it starts. A line
  * is drawn row by row, leaving its source's track, passing whole through the
@@ -469,40 +469,40 @@ function chart(unsorted: ChartRow[]): string {
           ? pct(wait.at)
           : `max(calc(${pct(source.start)} + 2px), calc(${pct(wait.at)} + ${px}px))`;
       const v = (end: string) =>
-        `<i class="inf-gantt-v${end}" style="inset-inline-start: ${lane}"></i>`;
-      tracks[from]?.push(v(" inf-gantt-from"));
+        `<i class="gm-gantt-v${end}" style="inset-inline-start: ${lane}"></i>`;
+      tracks[from]?.push(v(" gm-gantt-from"));
       for (let between = from + 1; between < to; between++) tracks[between]?.push(v(""));
-      tracks[to]?.push(v(" inf-gantt-to"));
+      tracks[to]?.push(v(" gm-gantt-to"));
       // The lane is never past the bar it starts, so this runs forward to it.
       if (row.start > wait.at || px < 0)
         tracks[to]?.push(
-          `<i class="inf-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(${pct(row.start)} - ${lane})"></i>`,
+          `<i class="gm-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(${pct(row.start)} - ${lane})"></i>`,
         );
     }
   });
   const items = sorted.map((row, at) => {
     const bar =
       row.id === undefined
-        ? `<i class="inf-gantt-mark" style="inset-inline-start: ${pct(row.start)}"></i>`
-        : `<i class="inf-gantt-bar${row.step ? " inf-gantt-step" : ""}${row.onlyIf ? " inf-gantt-if" : ""}" style="inset-inline-start: ${pct(row.start)}; inline-size: calc(${pct(1)} - 3px)"></i>${
+        ? `<i class="gm-gantt-mark" style="inset-inline-start: ${pct(row.start)}"></i>`
+        : `<i class="gm-gantt-bar${row.step ? " gm-gantt-step" : ""}${row.onlyIf ? " gm-gantt-if" : ""}" style="inset-inline-start: ${pct(row.start)}; inline-size: calc(${pct(1)} - 3px)"></i>${
             row.tick
-              ? `<i class="inf-gantt-tick" style="inset-inline-start: ${pct(row.start + APPROVED_AT)}"></i>`
+              ? `<i class="gm-gantt-tick" style="inset-inline-start: ${pct(row.start + APPROVED_AT)}"></i>`
               : ""
           }`;
     const axis =
-      at === 0 ? saidMark(said("planPartsApproveAxis"), "span", 'class="inf-gantt-axis"') : "";
-    const track = `<span class="inf-gantt" aria-hidden="true">${axis}${(tracks[at] ?? []).join("")}${bar}</span>`;
+      at === 0 ? saidMark(said("planPartsApproveAxis"), "span", 'class="gm-gantt-axis"') : "";
+    const track = `<span class="gm-gantt" aria-hidden="true">${axis}${(tracks[at] ?? []).join("")}${bar}</span>`;
     if (row.id === undefined)
-      return `<li data-inf-plan-outside><span class="inf-plan-part-n"></span><div class="inf-plan-part-out">${row.label}</div>${track}</li>`;
+      return `<li data-gm-plan-outside><span class="gm-plan-part-n"></span><div class="gm-plan-part-out">${row.label}</div>${track}</li>`;
     return rowItem(row, track);
   });
-  // The key names only the marks this chart draws (INF-7986's plan: the
+  // The key names only the marks this chart draws (a plan: the
   // chart's legend words in every language), each beside a small copy of it.
   const key = [
-    [sorted.some((row) => row.waits.length), "inf-gantt-key-wait", "planPartsKeyWait"],
-    [sorted.some((row) => row.tick), "inf-gantt-key-tick", "planPartsKeyTick"],
-    [sorted.some((row) => row.onlyIf), "inf-gantt-key-if", "planPartsKeyIf"],
-    [sorted.some((row) => row.id === undefined), "inf-gantt-key-outside", "planPartsKeyOutside"],
+    [sorted.some((row) => row.waits.length), "gm-gantt-key-wait", "planPartsKeyWait"],
+    [sorted.some((row) => row.tick), "gm-gantt-key-tick", "planPartsKeyTick"],
+    [sorted.some((row) => row.onlyIf), "gm-gantt-key-if", "planPartsKeyIf"],
+    [sorted.some((row) => row.id === undefined), "gm-gantt-key-outside", "planPartsKeyOutside"],
   ] as const;
   const shown = key
     .filter(([drawn]) => drawn)
@@ -511,13 +511,13 @@ function chart(unsorted: ChartRow[]): string {
         `<span><i class="${mark}" aria-hidden="true"></i>${saidMark(said(words))}</span>`,
     )
     .join("");
-  const legend = shown ? `<p class="inf-gantt-key">${shown}</p>` : "";
-  return `<ol class="inf-gantt-rows">${items.join("")}</ol>${legend}${saidMark(said("planPartsBarsNote"), "p", 'class="inf-gantt-note"')}`;
+  const legend = shown ? `<p class="gm-gantt-key">${shown}</p>` : "";
+  return `<ol class="gm-gantt-rows">${items.join("")}</ol>${legend}${saidMark(said("planPartsBarsNote"), "p", 'class="gm-gantt-note"')}`;
 }
 
 /**
  * The plan's parts and steps as a plain numbered list, for a plan whose every
- * part and step starts when the captain approves it: there every bar would
+ * part and step starts when the person approves it: there every bar would
  * start at the same place, so the chart says nothing the rows' words do not.
  * An outside wait's row goes with the chart: only a task already done clears
  * that soon, and the waiting part's own words name it.
@@ -543,25 +543,25 @@ function onlyIf(
         .join(" / "),
     }),
     "p",
-    "data-inf-plan-only-if",
+    "data-gm-plan-only-if",
   );
 }
 
 /** A part's or step's row: its number, its words, and the chart's track beside them when drawn. */
 function rowItem(row: ChartRow, track: string): string {
-  return `<li data-inf-plan-part="${escapeCardText(row.id ?? "")}"${row.step ? " data-inf-plan-step" : ""}><span class="inf-plan-part-n">${row.number}</span><div>${row.label}${row.lines}</div>${track}</li>`;
+  return `<li data-gm-plan-part="${escapeCardText(row.id ?? "")}"${row.step ? " data-gm-plan-step" : ""}><span class="gm-plan-part-n">${row.number}</span><div>${row.label}${row.lines}</div>${track}</li>`;
 }
 
 /**
- * A plan card's body as the host shows it (INF-7986's plan): the author's
+ * A plan card's body as the host shows it (a plan): the author's
  * words and questions, then when each part and step starts, then on a card
- * that merges nothing the steps only the captain can do, then the author's
+ * that merges nothing the steps only the person can do, then the author's
  * folded sections. A card that declares no parts draws its steps the same
  * way when it keeps them for the plan's approval (`answer`), when one is
  * filed now (`stepsNow`), or when one carries a `when`, a `waits_for`, a
- * tag wait or `at_merge`, so the captain reads under the body when each asks them, in the
- * words the chart's step row uses (INF-13003, finding 3: a step kept for
- * approval drew only its title at the top, and the captain asked where its
+ * tag wait or `at_merge`, so the person reads under the body when each asks them, in the
+ * words the chart's step row uses (a step kept for
+ * approval drew only its title at the top, and the person asked where its
  * command was). Any other card that declares no parts keeps its body as
  * written.
  */
@@ -597,8 +597,8 @@ export function planCardBody(
  * the plan's words and questions, before the trailing run of top-level
  * folded sections that ends the body (whitespace and comments between them
  * skipped), or at the end when the body ends in anything else, so the
- * captain reads what the plan is before what its approval starts (INF-7986's
- * plan, the captain's pick "After the plan's questions, before its folded
+ * person reads what the plan is before what its approval starts (an earlier task's
+ * plan, the person's pick "After the plan's questions, before its folded
  * sections"). It reads only where elements sit and splices the author's own
  * text, never writing it out again.
  */
@@ -618,17 +618,17 @@ export function placePlanStrips(body: string, strips: string): string {
 }
 
 /**
- * A plan card's steps only the captain can do, drawn by the host beside when
- * each part starts rather than at the top of the body (INF-7986's plan, the
- * captain's pick "Move it down beside the list, after your questions"): the
+ * A plan card's steps only the person can do, drawn by the host beside when
+ * each part starts rather than at the top of the body (a plan, the
+ * person's pick "Move it down beside the list, after your questions"): the
  * lead and lines the Mac's and the phone's after-merge strip draw, which skip
- * their own lead for a body holding this one (`data-inf-plan-steps`). A
+ * their own lead for a body holding this one (`data-gm-plan-steps`). A
  * step's `when` reads in the words of the body's options it names. With
  * `events`, on a card with no parts and so no chart, a step's outside event
  * (`waits_for`) and tag wait read here as its chart row would read them, and
  * a step kept for the plan's approval (`kept`) says when it asks. A step
  * filed now (`now`) says where its own card stands (`nowSteps`). A step that runs in the
- * captain's terminal shows its command under a fold, so what it would run is
+ * person's terminal shows its command under a fold, so what it would run is
  * never hidden; Copy and Run in Terminal stay on its own card.
  */
 export function planStepsPanel(
@@ -654,7 +654,7 @@ export function planStepsPanel(
   };
   const command = (step: RequiredAction): string =>
     step.terminal
-      ? `<details><summary>${saidMark(said("planStepCommand"))}</summary><pre class="inf-mono">${escapeCardText(step.terminal.command)}</pre></details>`
+      ? `<details><summary>${saidMark(said("planStepCommand"))}</summary><pre class="gm-mono">${escapeCardText(step.terminal.command)}</pre></details>`
       : "";
   const items = steps
     .map(
@@ -662,7 +662,7 @@ export function planStepsPanel(
         `<li><span>${escapeCardText(`${step.title} · ${step.target}`)}</span><p>${escapeCardText(step.consequence)}</p>${step.whyOnlyYou ? saidMark(said("cardWhyOnlyYou", { reason: step.whyOnlyYou }), "p") : ""}${asks(step)}${onlyIf(step.when, labels)}${command(step)}</li>`,
     )
     .join("");
-  return `<section class="inf-plan-steps" data-inf-plan-steps>${saidMark(said("cardCaptainStepsLead"), "p", 'class="inf-plan-steps-k"')}<ul>${items}</ul></section>`;
+  return `<section class="gm-plan-steps" data-gm-plan-steps>${saidMark(said("cardPersonStepsLead"), "p", 'class="gm-plan-steps-k"')}<ul>${items}</ul></section>`;
 }
 
 /** Where a step filed now stands, as the card that declared it says. */
@@ -692,7 +692,7 @@ function nowSteps(
   for (const step of steps) {
     if (!stepsNow.includes(step.id)) continue;
     const rows = held.filter((row) =>
-      row.delivery?.captainAction?.requirements.some(
+      row.delivery?.personAction?.requirements.some(
         (requirement) => requirement.source === sourceId && requirement.action.id === step.id,
       ),
     );
@@ -734,19 +734,19 @@ function stepWaitsLine(step: RequiredAction): string {
 }
 
 /** The hidden words the ticks' group is labelled by: the question's prompt. */
-const CAREFUL_PROMPT_ID = "inf-plan-careful-prompt";
+const CAREFUL_PROMPT_ID = "gm-plan-careful-prompt";
 
 function carefulTick(part: PlanPart, number: string): string {
-  const recommended = part.review ? " checked data-inf-recommended" : "";
+  const recommended = part.review ? " checked data-gm-recommended" : "";
   const why = part.review
-    ? `<p class="inf-plan-careful-why">${escapeCardText(part.review)}</p>`
+    ? `<p class="gm-plan-careful-why">${escapeCardText(part.review)}</p>`
     : "";
-  return `<label class="inf-plan-careful"><input type="checkbox" name="${CAREFUL_TICKS_NAME}" value="${escapeCardText(part.id)}"${recommended}> ${saidMark(said("planPartCareful", { part: number }))}</label>${why}`;
+  return `<label class="gm-plan-careful"><input type="checkbox" name="${CAREFUL_TICKS_NAME}" value="${escapeCardText(part.id)}"${recommended}> ${saidMark(said("planPartCareful", { part: number }))}</label>${why}`;
 }
 
 /**
  * Why a plan card's own words ask careful review where the app now asks it
- * itself (INF-7994): a part declaring `when.careful`, which offers careful
+ * itself: a part declaring `when.careful`, which offers careful
  * review as one more option of its question, or on a card that declares
  * parts, a part or step whose `when` names the ticks' answer where the card
  * draws them (`drawsCarefulTicks`), a body control named as the app's ticks,
@@ -784,7 +784,7 @@ export function carefulAskRefusal(
         boxes.set(CAREFUL_TICKS_NAME, [""]);
       if (attrs.name === BUILD_PACE_NAME) paceAsked = true;
       if (tag === "input" && attrs.type?.toLowerCase() === "checkbox" && attrs.name)
-        if (!("data-inf-write-in" in attrs))
+        if (!("data-gm-write-in" in attrs))
           boxes.set(attrs.name, [...(boxes.get(attrs.name) ?? []), attrs.value ?? "on"]);
       walk(node.children ?? []);
     }
@@ -812,7 +812,7 @@ type LabelNode = DomNode & { attribs?: Record<string, string>; parent?: LabelNod
 /**
  * Each choice option's words in a body, by its control name and value: the
  * label it sits in or that names its id, or a select option's own words, so
- * a part's condition reads as the captain's option rather than its value.
+ * a part's condition reads as the person's option rather than its value.
  */
 function choiceLabels(body: string): Map<string, string> {
   const document = parseDocument(body, { decodeEntities: true });

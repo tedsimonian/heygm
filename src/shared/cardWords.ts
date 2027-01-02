@@ -87,7 +87,7 @@ function pieces(
 /**
  * A card body's words, for a place that shows text rather than the card -
  * the task record, where a standalone answer is kept as its note card's
- * body (FI3-904). Paragraphs, headings, lists and figures stand apart, a
+ * body. Paragraphs, headings, lists and figures stand apart, a
  * list item opens its own line with a dash (or its number), and a drawing,
  * a picture or a hidden element says nothing: the card itself keeps them.
  */

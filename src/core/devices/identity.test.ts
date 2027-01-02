@@ -15,7 +15,7 @@ describe("the home's key", () => {
     expect(key.asymmetricKeyDetails?.namedCurve).toBe("prime256v1");
     expect(certificate.checkPrivateKey(key)).toBe(true);
     expect(certificate.verify(certificate.publicKey)).toBe(true);
-    expect(certificate.subject).toBe("CN=Firstmate home");
+    expect(certificate.subject).toBe("CN=GM home");
     expect(identity.pin).toBe(keyPin(certificate.publicKey));
     expect(identity.pin).toMatch(/^[A-Za-z0-9_-]{43}$/);
   });

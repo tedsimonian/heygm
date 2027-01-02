@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * The first mate reads an upgraded task's record by key (INF-1296 piece 1):
+ * The GM reads an upgraded task's record by key:
  * asked with `UPGRADED_TASK_PROMPT` and the task's key, it pages the record's
  * history fields from their first character, one tool call each, in `UPGRADED_TASK_FIELDS` order, and
  * then answers. The journey reads what each call returned.
@@ -13,8 +13,8 @@ const ANSWER = "I read the task's reports, result, decisions and brief.";
 
 export const upgradedTaskRead: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (!isFirstmate || !wantsStream || !latestUserTail.includes(UPGRADED_TASK_PROMPT)) {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (!isGm || !wantsStream || !latestUserTail.includes(UPGRADED_TASK_PROMPT)) {
       return undefined;
     }
     const key = latestUserTail.match(/history: ([A-Za-z0-9]+-[0-9]+)/)?.[1];

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checked: the facts the story's author observed outside any live validation scenario",
-  "description": "The host gives this data from the story's own checked facts when it draws the card or the pull request; the crewmate gives those facts as the story's checked field, never as this section's data.",
+  "description": "The host gives this data from the story's own checked facts when it draws the card or the pull request; the helper gives those facts as the story's checked field, never as this section's data.",
   "type": "object",
   "required": ["facts"],
   "properties": {

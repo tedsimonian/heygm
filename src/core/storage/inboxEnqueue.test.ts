@@ -3,10 +3,10 @@ import { type AppDatabase, openInMemoryDatabase } from "./db";
 import { type InboxRow, InboxStore } from "./inboxStore";
 
 /**
- * Intent: the approved correction plan needs new persisted captain input to
+ * Intent: the approved correction plan needs new persisted person input to
  * schedule independent work before original delivery, without historical
  * scans or a failed observer rejecting that delivery. These tests exercise
- * the existing inbox with disposable, ordinary Crewmate-tab messages; no
+ * the existing inbox with disposable, ordinary Helper-tab messages; no
  * model judgment or provider behavior is simulated here.
  */
 const databases: AppDatabase[] = [];
@@ -30,12 +30,12 @@ describe("accepted inbox row observation", () => {
       seen.push(row);
     });
     const words = "For the remaining reviews, show the exact wording before keeping it.";
-    const id = inbox.enqueue("task-review", { facts: { kind: "crewmate-tab-line", words } });
+    const id = inbox.enqueue("task-review", { facts: { kind: "helper-tab-line", words } });
     expect(seen).toHaveLength(1);
     expect(seen[0]).toMatchObject({
       id,
       recipient: "task-review",
-      facts: { kind: "crewmate-tab-line", words },
+      facts: { kind: "helper-tab-line", words },
       deliveredAt: null,
     });
     inbox.pending("task-review");
@@ -43,7 +43,7 @@ describe("accepted inbox row observation", () => {
     inbox.release([id]);
     expect(seen).toHaveLength(1);
     stop();
-    inbox.enqueue("task-review", { facts: { kind: "crewmate-tab-line", words } });
+    inbox.enqueue("task-review", { facts: { kind: "helper-tab-line", words } });
     expect(seen).toHaveLength(1);
   });
 
@@ -55,7 +55,7 @@ describe("accepted inbox row observation", () => {
     expect(() =>
       inbox.transaction(() => {
         inbox.enqueue("task-review", {
-          facts: { kind: "crewmate-tab-line", words: "Keep the proposed scope unchanged." },
+          facts: { kind: "helper-tab-line", words: "Keep the proposed scope unchanged." },
         });
         throw new Error("The original operation did not commit");
       }),
@@ -64,7 +64,7 @@ describe("accepted inbox row observation", () => {
     expect(inbox.allFor("ancillary")).toEqual([]);
     inbox.transaction(() => {
       inbox.enqueue("task-review", {
-        facts: { kind: "crewmate-tab-line", words: "Keep the proposed scope unchanged." },
+        facts: { kind: "helper-tab-line", words: "Keep the proposed scope unchanged." },
       });
     });
     expect(inbox.allFor("task-review")).toHaveLength(1);
@@ -85,7 +85,7 @@ describe("accepted inbox row observation", () => {
     });
     const id = inbox.transaction(() =>
       inbox.enqueue("task-review", {
-        facts: { kind: "crewmate-tab-line", words: "Keep the proposed scope unchanged." },
+        facts: { kind: "helper-tab-line", words: "Keep the proposed scope unchanged." },
       }),
     );
     expect(inbox.get(id)).toBeDefined();

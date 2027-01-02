@@ -6,20 +6,20 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
 
 /**
- * Formal verification, bounded check (INF-15545 and INF-15546, parts
- * voice-picks-buttons and voice-held-presses of INF-15533's approved plan):
+ * Formal verification, bounded check (parts
+ * voice-picks-buttons and voice-held-presses of an approved plan):
  * "It runs only on the card in front at its version", and a button held for
- * the captain's click runs only after the captain's spoken yes, except the
+ * the person's click runs only after the person's spoken yes, except the
  * click-only kinds, which never run by voice. The rule: a call's voice press
  * reaches a card's choice only for the card in front of the window holding
  * the call, at the version the voice read, on a button that version shows;
  * a button carrying an effect, a care level, a marked yes (allows) or a
  * put-off (until), any button of a card a live validation request waits on,
- * and the Decline of a step only the captain can do (a required action) only
+ * and the Decline of a step only the person can do (a required action) only
  * get ready (armed) until the call confirms the yes; and a click-only button
  * (here an Open Settings effect no window receives) is refused even
  * confirmed. The call's own order rule for that confirm is in
- * heldPress.bounded.test.ts. On a phone's call (INF-15547, part
+ * heldPress.bounded.test.ts. On a phone's call (part
  * voice-phone-calls), the voice never presses a button the phone's own tap
  * leaves to the computer, a task's browser hand-off and a Secrets decision
  * here, even confirmed.
@@ -119,7 +119,7 @@ const VERSIONS: Record<CardId, Version[]> = {
 
 /**
  * The buttons that pass for a voice press, typed from the actions above and
- * the plan's held set: the merge card is a step only the captain can do, so
+ * the plan's held set: the merge card is a step only the person can do, so
  * its Decline is held, and the check card waits on a validation request, so
  * none of its buttons pass. Passes, critique and a draft-bound send are held
  * by the code too, beyond the plan's list.
@@ -134,7 +134,7 @@ const PRESSABLE: Record<string, readonly string[]> = {
 };
 
 /**
- * The buttons a voice press only arms until the call confirms the captain's
+ * The buttons a voice press only arms until the call confirms the person's
  * yes: every held button of each version above that is not click-only.
  */
 const ARMABLE: Record<string, readonly string[]> = {
@@ -152,7 +152,7 @@ const ARMABLE: Record<string, readonly string[]> = {
  */
 const ON_THE_COMPUTER: readonly string[] = ["browser", "secret"];
 
-/** The release card's task keeps a marked yes on Allow; the merge card's task waits on a step only the captain can do; the check card's on a validation request. */
+/** The release card's task keeps a marked yes on Allow; the merge card's task waits on a step only the person can do; the check card's on a validation request. */
 const DELIVERIES: Record<CardId, TaskRecord["delivery"]> = {
   "card-release": {
     allowanceOffers: [
@@ -160,7 +160,7 @@ const DELIVERIES: Record<CardId, TaskRecord["delivery"]> = {
     ],
   } as unknown as TaskRecord["delivery"],
   "card-merge": {
-    captainAction: {
+    personAction: {
       requirements: [],
       generation: 1,
       state: "ready",
@@ -187,7 +187,7 @@ function cardAt(id: CardId, version: Version): Card {
     taskId: `task-${id}`,
     title: id,
     body: "<p>The change is ready.</p>",
-    author: "crewmate",
+    author: "helper",
     meta: "Release",
     priority: 1,
     status: "ready",

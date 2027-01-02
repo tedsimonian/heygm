@@ -56,15 +56,15 @@ afterAll(async () => {
 
 /** A home nobody has worked in: its first screen is the one a new person sees, with no list open. */
 function isNew({ plain }: FreshHomeAnswers): boolean {
-  const cards = (plain as Answers)["inf:cards:list"];
-  const board = (plain as Answers)["inf:tasks:board"] as { tasks?: unknown[] } | undefined;
+  const cards = (plain as Answers)["gm:cards:list"];
+  const board = (plain as Answers)["gm:tasks:board"] as { tasks?: unknown[] } | undefined;
   return Array.isArray(cards) && cards.length === 0 && board?.tasks?.length === 0;
 }
 
 const asNewPerson = (read: FreshHomeAnswers): Answers => ({
   ...homeAnswers(read),
-  "inf:shell:preferences":
-    ((read.plain as Answers)["inf:shell:preferences"] as ShellPreferences | undefined) ??
+  "gm:shell:preferences":
+    ((read.plain as Answers)["gm:shell:preferences"] as ShellPreferences | undefined) ??
     DEFAULT_SHELL_PREFERENCES,
 });
 
@@ -75,8 +75,8 @@ const asNewPerson = (read: FreshHomeAnswers): Answers => ({
  * fresh home keeps no protected storage.
  */
 export function offeredSettingsSections(home: Answers) {
-  const secrets = home["inf:secrets:shown"];
-  const sites = home["inf:browser:sign-ins"];
+  const secrets = home["gm:secrets:shown"];
+  const sites = home["gm:browser:sign-ins"];
   const secretsOffered =
     (typeof secrets === "object" && secrets.shown) ||
     (typeof sites === "object" && sites.available);
@@ -98,16 +98,16 @@ export function offeredInners(home: Answers): SettingsInnerId[] {
  * closed and the message box is open.
  */
 export function subscribed(home: Answers): Answers {
-  const firstRun = home["inf:app:first-run"];
+  const firstRun = home["gm:app:first-run"];
   if (!firstRun || typeof firstRun === "function") throw new Error("The home answers no first run");
-  return { ...home, "inf:app:first-run": { ...firstRun, gateOpen: false } };
+  return { ...home, "gm:app:first-run": { ...firstRun, gateOpen: false } };
 }
 
 /**
  * `saved` as a person who keeps Activity and Tasks open and has finished work
  * come forward as cards leaves it, as `launchApp` opens a journey's window
  * (tests/e2e/launch.ts, `lists`). A story about the window a new person sees
- * answers `inf:shell:preferences` with its own layout.
+ * answers `gm:shell:preferences` with its own layout.
  */
 function listsOpen(saved: ShellPreferences = DEFAULT_SHELL_PREFERENCES): ShellPreferences {
   return {
@@ -135,7 +135,7 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   });
   let mounts = 0;
   const drafts = draftStandIn(
-    ((plain as Answers)["inf:cards:drafts"] as CardDraft[] | undefined) ?? [],
+    ((plain as Answers)["gm:cards:drafts"] as CardDraft[] | undefined) ?? [],
   );
   const askedAnswers = Object.fromEntries(
     Object.entries(asked).map(([channel, byRequest]) => [
@@ -153,32 +153,32 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   return {
     ...(plain as Answers),
     ...(askedAnswers as Answers),
-    "inf:shell:preferences": listsOpen(
-      (plain as Answers)["inf:shell:preferences"] as ShellPreferences | undefined,
+    "gm:shell:preferences": listsOpen(
+      (plain as Answers)["gm:shell:preferences"] as ShellPreferences | undefined,
     ),
-    "inf:keyboard:keymap": () => keymap.current(),
-    "inf:keyboard:panels": (panels) => keymap.setPanels(panels),
+    "gm:keyboard:keymap": () => keymap.current(),
+    "gm:keyboard:panels": (panels) => keymap.setPanels(panels),
     // A new profile's key reminders (src/main/keyReminders.ts reads its missing file as this).
-    "inf:keyboard:reminders": DEFAULT_KEY_REMINDERS,
+    "gm:keyboard:reminders": DEFAULT_KEY_REMINDERS,
     // A Mac that never turned the card overlay on (src/main/cardOverlay.ts): the switch off,
     // the default key, and nothing wrong with it.
-    "inf:overlay:settings": { ...DEFAULT_CARD_OVERLAY, problem: null },
+    "gm:overlay:settings": { ...DEFAULT_CARD_OVERLAY, problem: null },
     // No card overlay went with words no window took (src/main/overlayDraft.ts): none kept.
-    "inf:composer:take-kept": null,
+    "gm:composer:take-kept": null,
     // No model client is being installed on any computer, and none is a WSL one.
-    "inf:auth:client-setups": [],
-    "inf:auth:has-wsl": false,
-    "inf:composer:keep": { ok: true },
+    "gm:auth:client-setups": [],
+    "gm:auth:has-wsl": false,
+    "gm:composer:keep": { ok: true },
     // A merge card asks whether there is something to play: this home has no game to open.
-    "inf:game:playable": false,
+    "gm:game:playable": false,
     // No call is on in another page of this program (src/main/callShare.ts): none to draw.
-    "inf:call:shared": null,
-    "inf:call:share": { ok: true },
-    "inf:call:ask": { ok: true },
-    "inf:devices:this-mac": { role: "home", left: null },
-    // A Mac's first launch reads itself for Set up from your first mate's computer
+    "gm:call:shared": null,
+    "gm:call:share": { ok: true },
+    "gm:call:ask": { ok: true },
+    "gm:devices:this-mac": { role: "home", left: null },
+    // A Mac's first launch reads itself for Set up from your GM's computer
     // (src/core/devices/setUpHere.ts): a Mac on a private network with Remote Login on.
-    "inf:devices:set-up-here": {
+    "gm:devices:set-up-here": {
       offered: true,
       user: "sam",
       privateAddress: "100.86.12.40",
@@ -188,18 +188,18 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
       lineAt: "100.86.12.40",
       opensSharing: true,
     },
-    // Nobody added this computer meanwhile, so the first launch stays as it is; its own first
-    // mate would follow along once added, and both other ways join from here.
-    "inf:devices:follow-added": {
+    // Nobody added this computer meanwhile, so the first launch stays as it is; its own
+    // GM would follow along once added, and both other ways join from here.
+    "gm:devices:follow-added": {
       followed: false,
       follows: true,
       joins: true,
       pastes: true,
       outside: false,
     },
-    // A home keeps only its own first mate (src/main/shell.ts, firstMatesView), so the
+    // A home keeps only its own GM (src/main/shell.ts, gmsView), so the
     // window draws no switcher; at a first launch a join replaces it, as joining always has.
-    "inf:devices:first-mates": {
+    "gm:devices:gms": {
       shown: "own",
       rows: [
         {
@@ -215,25 +215,25 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
       keeps: false,
     },
     // A Mac opens its Sharing settings (src/main/ipc/index.ts).
-    "inf:devices:open-sharing": { ok: true },
-    "inf:voice:recognizer": { where: "window" },
+    "gm:devices:open-sharing": { ok: true },
+    "gm:voice:recognizer": { where: "window" },
     // Someone is at this computer, which cannot tell, as main answers on a
     // Linux desktop (src/main/presence.ts).
-    "inf:window:presence": { away: false, watched: false },
+    "gm:window:presence": { away: false, watched: false },
     // The card a notification's click asked the window to open: none, as nothing was clicked.
-    "inf:cards:take-notified": { cardId: null },
+    "gm:cards:take-notified": { cardId: null },
     // A frame's document is served over the shell's own scheme, which a page
     // cannot load: the frame mounts and stays empty, as a frame that is still loading.
-    "inf:frames:mount": () => {
+    "gm:frames:mount": () => {
       mounts += 1;
       const mountId = `browser-${mounts}`;
       return { mountId, url: frameMountUrl(mountId) };
     },
-    "inf:frames:unmount": { ok: true },
+    "gm:frames:unmount": { ok: true },
     // What the window tells the core at startup, accepted as the core accepts it.
-    "inf:plugins:personal:mounts": { ok: true },
+    "gm:plugins:personal:mounts": { ok: true },
     // A card's unsent draft (docs/card-authoring.md, "Unsent picks follow
     // you"), kept as the core keeps it (`draftStandIn`).
-    "inf:cards:draft": drafts.change,
+    "gm:cards:draft": drafts.change,
   };
 }

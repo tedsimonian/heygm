@@ -12,7 +12,7 @@ import type { Held } from "./loadRunCalls";
 export const KEPT_PLACE_MS = 2 * 60_000;
 /**
  * How long a place given back after its task's move ended waits for the task's
- * claim (docs/heavy-runs.md, "A task that moves"). The crewmate is woken as the
+ * claim (docs/heavy-runs.md, "A task that moves"). The helper is woken as the
  * move ends and asks again in its next turn, which may first wait for its
  * conversation to open and its dependencies to install on another computer.
  * In memory only.
@@ -127,7 +127,7 @@ export class LoadPlaces {
   }
 
   /**
-   * The task began `stay` on this computer (docs/helper.md, "A task's
+   * The task began `stay` on this computer (docs/work-mode.md, "A task's
    * stay"): the places kept for its ended stays go, and a place the home
    * gives back for one of them later is never taken.
    */

@@ -1,5 +1,5 @@
 /**
- * INF-5608's approved plan: a window viewing a home that does not list the
+ * An approved plan: a window viewing a home that does not list the
  * `choice-attachments` change keeps today's hold, since that home refuses a
  * press that carries the field's notes, files or pictures.
  */

@@ -6,16 +6,16 @@ import { describe, expect, it } from "vitest";
 import { panelConsentBody } from "./consentWords";
 
 /**
- * The record's views 1.5 (docs/ui-plugins.md): a panel that reads the captain's cards, answers,
+ * The record's views 1.5 (docs/ui-plugins.md): a panel that reads the person's cards, answers,
  * threads or messages asks first, and its consent card names them in the
- * captain's words, in every language the catalog ships.
+ * person's words, in every language the catalog ships.
  */
 const SOURCE = { author: "Acme", spec: "/panels/choices", folder: true };
 const CARD_VIEWS = {
   v_cards_v1: m.panelViewCards,
   v_card_answers_v1: m.panelViewCardAnswers,
   v_card_threads_v1: m.panelViewCardThreads,
-  v_captain_messages_v1: m.panelViewCaptainMessages,
+  v_person_messages_v1: m.panelViewPersonMessages,
 } as const;
 
 function consentFor(language: string): string {
@@ -28,7 +28,7 @@ function consentFor(language: string): string {
 }
 
 describe("a panel's consent card for the card views", () => {
-  it("names your cards, answers, threads and messages to the first mate in English", () => {
+  it("names your cards, answers, threads and messages to the GM in English", () => {
     const body = consentFor("en");
     expect(body).toContain(
       "Your cards and what you chose on them, your answers on cards, the threads under your cards and your messages to the GM",

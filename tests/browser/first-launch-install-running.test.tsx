@@ -24,10 +24,10 @@ const WITHOUT_CLIENT: ProviderView = {
 test("A page opened during an install shows it, without WSL's note on a computer with none", async () => {
   const bridge = fakeBridge({
     ...freshHome(),
-    "inf:auth:providers": [WITHOUT_CLIENT],
-    "inf:auth:missing-clients": ["claude"],
-    "inf:auth:has-wsl": false,
-    "inf:auth:client-setups": [{ client: "claude", step: "installing", running: 9_000 }],
+    "gm:auth:providers": [WITHOUT_CLIENT],
+    "gm:auth:missing-clients": ["claude"],
+    "gm:auth:has-wsl": false,
+    "gm:auth:client-setups": [{ client: "claude", step: "installing", running: 9_000 }],
   });
   await openSize();
   await openWindow(bridge);
@@ -37,6 +37,6 @@ test("A page opened during an install shows it, without WSL's note on a computer
   // The other AIs stay one press away, and Claude's row there starts no second install.
   await chooseAtWelcome("here");
   await shown('[data-install-client="claude"]:disabled');
-  await expect.poll(() => bridge.requests("inf:auth:has-wsl").length).toBe(1);
+  await expect.poll(() => bridge.requests("gm:auth:has-wsl").length).toBe(1);
   expect(document.querySelector("[data-connect-wsl]")).toBeNull();
 });

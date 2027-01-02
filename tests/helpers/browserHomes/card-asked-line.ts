@@ -4,13 +4,13 @@ import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
 import type { HomeRead } from "../browserFreshHome";
 
-/** One of the captain's messages and the title of the first mate's note answering it. */
+/** One of the person's messages and the title of the GM's note answering it. */
 type Answered = { ask: string; title: string };
 
 /**
  * What the card-asked-line test's story reads back: a short message, then a
  * long one, then work an automation filed, work filed from a click, and work
- * that came from a task nobody asked for in words (INF-2326).
+ * that came from a task nobody asked for in words.
  */
 type Input = {
   short: Answered;
@@ -23,21 +23,21 @@ type Input = {
 
 /** Each note's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["asked-short"]],
-  ["inf:cards:thread", ["asked-long"]],
-  ["inf:cards:thread", ["asked-automation"]],
-  ["inf:cards:thread", ["asked-click"]],
-  ["inf:cards:thread", ["asked-reply"]],
-  ["inf:cards:thread", ["asked-from"]],
-  ["inf:cards:thread", ["card-draft"]],
-  ["inf:cards:past", ["card-plan"]],
+  ["gm:cards:thread", ["asked-short"]],
+  ["gm:cards:thread", ["asked-long"]],
+  ["gm:cards:thread", ["asked-automation"]],
+  ["gm:cards:thread", ["asked-click"]],
+  ["gm:cards:thread", ["asked-reply"]],
+  ["gm:cards:thread", ["asked-from"]],
+  ["gm:cards:thread", ["card-draft"]],
+  ["gm:cards:past", ["card-plan"]],
 ];
 
 /**
- * Two messages of the captain's, each answered on the first mate's own note
- * through the question record filed for it, which the message attached to
- * (INF-1610, INF-2714), the short one on top. The other three notes are
- * each raised on the work whose origin they show: a first mate card reads
+ * Two messages of the person's, each answered on the GM's own note
+ * through the question record filed for it, which the message attached to,
+ * the short one on top. The other three notes are
+ * each raised on the work whose origin they show: a GM card reads
  * its line from its own record, never from a task it only names.
  */
 export default function seed(
@@ -63,8 +63,8 @@ export default function seed(
       tasks.capture.closeAsk(`ask-${name}`, "closed");
       cards.upsert({
         id: `asked-${name}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority,
         title: answered.title,
         body: "<p>The stack now keeps a card you replied under in its place while its author answers.</p>",
@@ -81,8 +81,8 @@ export default function seed(
     });
     cards.upsert({
       id: "card-plan",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 10,
       title: click.card,
       body: "<p>Pick the improvements you want filed.</p>",
@@ -103,8 +103,8 @@ export default function seed(
 
     cards.upsert({
       id: "card-draft",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 10,
       title: reply.card,
       body: "<p>Review the release notes draft and reply with any edits.</p>",
@@ -114,7 +114,7 @@ export default function seed(
     });
     const replyLine = cards.appendMessage({
       cardId: "card-draft",
-      who: "captain",
+      who: "person",
       text: reply.words,
       at: Date.now() - 60_000,
     });
@@ -125,7 +125,7 @@ export default function seed(
       text: reply.words,
       typedUnder: { cardId: "card-draft", line: replyLine.id },
     });
-    tasks.capture.attachAsk("ask-reply", "asked-reply-task", "tool:spawn_crewmate", true);
+    tasks.capture.attachAsk("ask-reply", "asked-reply-task", "tool:spawn_helper", true);
     tasks.capture.closeAsk("ask-reply", "closed");
     tasks.capture.recordStartedFromCard("asked-reply-task", {
       cardId: "card-draft",
@@ -152,8 +152,8 @@ export default function seed(
       });
       cards.upsert({
         id: `asked-${name}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority,
         title,
         body: "<p>I checked it and nothing else needs your attention.</p>",

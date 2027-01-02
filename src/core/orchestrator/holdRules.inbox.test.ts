@@ -1,10 +1,10 @@
 /**
- * A started task's hold that a connected source's event ends (INF-5145
+ * A started task's hold that a connected source's event ends (an earlier task
  * part 2; docs/automation.md "A rule that ends a hold"), through the real
  * inbox integration and IntegrationsService: the hold is confirmed only
  * once the rule's first look answered and saved its place, so the first
  * event after the confirmation ends it even on a polling cadence; a rule
- * that cannot take its place refuses the hold; the crewmate reads what
+ * that cannot take its place refuses the hold; the helper reads what
  * arrived fenced as outside words, the task's timeline keeps a note in
  * their place, and the outside-data sweep replaces them in every place they
  * were saved once their days are past.
@@ -16,25 +16,25 @@ import { join, resolve } from "node:path";
 import { fencedSpans } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { describe, expect, it, vi } from "vitest";
-import { endTurn, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { idleLadderHarness, minutes, settle } from "../../../tests/helpers/idleLadderHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { endTurn, fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { HEYGM_COMMAND } from "../integrations/commandWords";
 import { IntegrationSettingsStore, IntegrationsService } from "../integrations/index";
-import { FIRSTMATE_READER, OutsideReads } from "../integrations/outsideReads";
+import { GM_READER, OutsideReads } from "../integrations/outsideReads";
 import { INBOX_EVENT, INBOX_FENCE, INBOX_ID, Inbox } from "../integrations/providers/inbox";
 import { SavedOutsideData } from "../integrations/savedOutsideData";
 import { MESSAGE_EXCERPT_LIMIT } from "../overflow";
-import { appPathsFor, crewmateSessionsDir } from "../paths";
+import { appPathsFor, helperSessionsDir } from "../paths";
 import { createTaskTools } from "../pi/taskTools";
 import { piToolsOf } from "../pi/toolSpec";
 import { ScheduleStore } from "../storage/scheduleStore";
-import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
+import { type GmTaskToolsHost, gmTaskTools } from "./gmTaskTools";
 import { Scheduler, type SchedulerEvents } from "./scheduler";
 import { integrationEvents, withTaskEvents } from "./taskEvents";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const BIN_DIR = resolve(__dirname, "../../../resources/axi-bin");
 /** A polling source's cadence, in ticks: the rule's own looks come this often. */
@@ -46,12 +46,12 @@ const POLL_EVERY = 5;
 const KEPT = { days: 30, what: "notes dropped in the inbox" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
+describe("a hold a connected source's event ends", () => {
   const { clock, stopped } = idleLadderHarness();
   const reason = "the Windows run installing the alpha";
 
   /**
-   * A stopped crewmate, the inbox signed in as a polling source whose next
+   * A stopped helper, the inbox signed in as a polling source whose next
    * look can be held back until the test answers it, or fail, and
    * Automation bound as at home.
    */
@@ -117,18 +117,18 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     });
     supervisor.holdRules.bindRules(scheduler);
     const note = (text: string) => inbox.door.note({ text, source: "windows-pc" });
-    const delegate = firstmateTaskTools({
+    const delegate = gmTaskTools({
       options: { supervisor, tasks },
-      turn: { replyFacts: {}, origin: "captain-turn" },
+      turn: { replyFacts: {}, origin: "person-turn" },
       asks: { attach: () => {} },
       noteDelivery: () => {},
-    } as unknown as FirstmateTaskToolsHost);
+    } as unknown as GmTaskToolsHost);
     const update = piToolsOf(createTaskTools(delegate)).find(
       (entry) => entry.name === "update_task",
     ) as unknown as {
       execute(id: string, params: unknown): Promise<{ content: { text: string }[] }>;
     };
-    /** The first mate's hold, on the inbox's note unless `onEvent` is false, answered once update_task answers. */
+    /** The GM's hold, on the inbox's note unless `onEvent` is false, answered once update_task answers. */
     const hold = (holdReason = reason, onEvent = true) => {
       let text: string | undefined;
       const answer = update
@@ -159,7 +159,7 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
       kept: () => integrations.kept(),
       legacy: () => integrations.legacyCalls(),
       claudeConfigDirs: () => [join(root, "claude")],
-      firstmateClaudeSessions: () => [],
+      gmClaudeSessions: () => [],
       conversations: { busy: () => false, release: async () => true, held: () => false },
       placed: async () => "gone",
       runs: { rewrite: (scrub) => store.rewriteRuns(scrub) },
@@ -194,18 +194,18 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     expect(held.now()).toBeUndefined();
     expect(h.tasks.get(h.taskId)?.gate).toBeNull();
     // A change to the task meanwhile leaves the rule taking its place alone.
-    h.tasks.setPinned(h.taskId, true, { actor: "captain" });
+    h.tasks.setPinned(h.taskId, true, { actor: "person" });
     answerLook();
     expect(await held.answer).toContain("ends it sooner");
     expect(h.tasks.get(h.taskId)?.gate).toMatchObject({ kind: "at-time", reason });
 
     // The first event after the confirmation, before the source's next poll.
     h.note("The Windows alpha finished installing; the app opened.");
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     await h.poll();
 
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    const steer = h.crewmate.promptCalls.at(-1) ?? "";
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    const steer = h.helper.promptCalls.at(-1) ?? "";
     expect(steer).toContain(`The event this task was waiting for came (${reason}):`);
     expect(fencedSpans(steer).map((span) => span.label)).toEqual([INBOX_FENCE]);
     expect(steer).toContain("The Windows alpha finished installing; the app opened.");
@@ -213,14 +213,12 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     expect(h.tasks.get(h.taskId)?.gate).toBeNull();
     expect(h.notify).not.toHaveBeenCalled();
     // The task's conversation holds the words, and Automation's history a copy.
-    expect(h.reads.due(Number.MAX_SAFE_INTEGER).sort()).toEqual(
-      [FIRSTMATE_READER, h.taskId].sort(),
-    );
+    expect(h.reads.due(Number.MAX_SAFE_INTEGER).sort()).toEqual([GM_READER, h.taskId].sort());
 
     // The rule ran once: a later event ends nothing.
     h.note("The Windows alpha was uninstalled.");
     await h.poll();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
     h.dispose();
   });
 
@@ -251,10 +249,10 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     expect(h.tasks.get(h.taskId)?.gate).toEqual(onEvent);
     expect(waiting().map((entry) => entry.id)).toEqual([rule?.id]);
     h.note("The Windows alpha finished installing; the app opened.");
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     await h.poll();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    expect(h.crewmate.promptCalls.at(-1)).toContain(
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls.at(-1)).toContain(
       `The event this task was waiting for came (${reason}):`,
     );
     expect(h.tasks.get(h.taskId)?.gate).toBeNull();
@@ -278,9 +276,9 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
         expect(await h.hold("the second run's logs", false).answer).toContain("Held");
       else if (move === "lift") await h.update({ task: h.taskId, hold: null });
       else {
-        await h.supervisor.steer.steerCrewmate(h.taskId, "the run printed a warning; look at it");
+        await h.supervisor.steer.steerHelper(h.taskId, "the run printed a warning; look at it");
         await settle();
-        await endTurn(h.crewmate, h.taskId, "The warning is harmless.");
+        await endTurn(h.helper, h.taskId, "The warning is harmless.");
       }
       const after = h.tasks.get(h.taskId)?.gate ?? null;
       answerLook();
@@ -307,10 +305,10 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     h.dispose();
   });
 
-  it("keeps a long event's words out of the first mate's notice when the held task is in the backlog", async () => {
+  it("keeps a long event's words out of the GM's notice when the held task is in the backlog", async () => {
     const h = await inboxHold();
     expect(await h.hold().answer).toContain("ends it sooner");
-    h.tasks.starts.setQueued(h.taskId, "unqueue-task", { actor: "captain" });
+    h.tasks.starts.setQueued(h.taskId, "unqueue-task", { actor: "person" });
     expect(h.tasks.get(h.taskId)?.backlogSince).not.toBeNull();
     const marker = "installer-log-line";
     const words = Array.from({ length: 800 }, (_, n) => `${marker}-${n}`).join(" ");
@@ -319,7 +317,7 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     h.note(words);
     await h.poll();
 
-    // The crewmate's steer waits on its lane with the words; the first mate hears of it without them.
+    // The helper's steer waits on its lane with the words; the GM hears of it without them.
     const notices = h.ops
       .slice(ops)
       .filter((line) => line.includes(h.tasks.get(h.taskId)?.title ?? h.taskId));
@@ -338,10 +336,10 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
     const words = "The Windows alpha finished installing; the app opened.";
     h.note(words);
     await h.poll();
-    const steer = h.crewmate.promptCalls.at(-1) ?? "";
+    const steer = h.helper.promptCalls.at(-1) ?? "";
     expect(steer).toContain(words);
-    // The crewmate's conversation saves the steer as its session writes it.
-    const sessions = crewmateSessionsDir(h.paths, h.taskId);
+    // The helper's conversation saves the steer as its session writes it.
+    const sessions = helperSessionsDir(h.paths, h.taskId);
     mkdirSync(sessions, { recursive: true });
     const session = join(sessions, "session.jsonl");
     writeFileSync(

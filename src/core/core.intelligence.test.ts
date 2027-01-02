@@ -49,7 +49,7 @@ describe("the core, driven with no Electron in the process", () => {
   it("runs Intelligence catalog actions through real settings and disposable accounts", async () => {
     const tools = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake: "captain" }),
+      actor: () => ({ kind: "gm", wake: "person" }),
     });
     const change = tools.find((t) => t.name === "app_change");
     const state = tools.find((t) => t.name === "app_state");
@@ -78,12 +78,12 @@ describe("the core, driven with no Electron in the process", () => {
       (await run("account-prefer", { provider: "xai", accountId: account.id })).accounts,
     ).toContainEqual({ id: account.id, provider: "xai", preferred: true });
     await run("account-prefer", { provider: "xai", accountId: null });
-    // The captain's account Use on ask: the first mate limits an account to
+    // The person's account Use on ask: the GM limits an account to
     // some projects and back to All projects, which reads as null.
     expect(
       (await run("account-use-on", { accountId: account.id, projects: ["proj-acme"] })).accounts,
     ).toContainEqual({ id: account.id, useOn: ["proj-acme"] });
-    // An asked action: without the captain's words it is refused and nothing is saved.
+    // An asked action: without the person's words it is refused and nothing is saved.
     expect(
       (
         await change.run({
@@ -97,18 +97,18 @@ describe("the core, driven with no Electron in the process", () => {
     expect(
       (await run("account-use-on", { accountId: account.id, projects: null })).accounts,
     ).toContainEqual({ id: account.id, useOn: null });
-    // Firstmate's own account is its own action, apart from crew work's
+    // GM's own account is its own action, apart from studio work's
     // preference, and its line names the account by label, never by id.
-    const seatBefore = core.services.settings.getFirstmateAccount();
-    const modelBefore = core.services.settings.getFirstmateModel();
-    // An account of another provider than Firstmate's model is refused in
+    const seatBefore = core.services.settings.getGmAccount();
+    const modelBefore = core.services.settings.getGmModel();
+    // An account of another provider than GM's model is refused in
     // words that point at the model, and nothing is saved or written.
-    core.services.settings.setFirstmateModel({ provider: "openai-codex", id: "gpt-5.5" });
+    core.services.settings.setGmModel({ provider: "openai-codex", id: "gpt-5.5" });
     const linesBefore = core.services.tasks.list().filter((t) => t.kind === "operation").length;
     expect(
       (
         await change.run({
-          action: "firstmate-account",
+          action: "gm-account",
           value: { accountId: account.id },
           evidence: "user asked",
         })
@@ -116,65 +116,65 @@ describe("the core, driven with no Electron in the process", () => {
     ).toBe(
       "Work is a Grok account, and your GM answers with Codex. Choose a Grok model for your GM first.",
     );
-    expect(core.services.settings.getFirstmateAccount()).toBe(seatBefore);
+    expect(core.services.settings.getGmAccount()).toBe(seatBefore);
     expect(core.services.tasks.list().filter((t) => t.kind === "operation")).toHaveLength(
       linesBefore,
     );
     // The seat starts on Auto: on a fresh profile the welcome's readiness
     // check has already saved the only account as Auto's pick, and a pick
     // that changes nothing files no line.
-    core.services.settings.setFirstmateBinding({ provider: "xai", id: "grok-4" }, null);
-    expect(await run("firstmate-account", { accountId: account.id })).toEqual({
+    core.services.settings.setGmBinding({ provider: "xai", id: "grok-4" }, null);
+    expect(await run("gm-account", { accountId: account.id })).toEqual({
       accountId: account.id,
     });
-    expect(core.services.settings.getFirstmateAccount()).toBe(account.id);
+    expect(core.services.settings.getGmAccount()).toBe(account.id);
     expect(
-      (await core.dispatch("inf:accounts:list", [])).find((entry) => entry.id === account.id)
+      (await core.dispatch("gm:accounts:list", [])).find((entry) => entry.id === account.id)
         ?.pinned,
     ).toBe(false);
     const seatLines = core.services.tasks
       .list()
       .filter((t) => t.kind === "operation" && t.title.startsWith("GM account"));
     expect(seatLines.map((t) => t.title)).toEqual(["GM account Work"]);
-    core.services.settings.setFirstmateBinding(modelBefore, seatBefore);
-    const routing = await core.dispatch("inf:settings:routing:get", []);
+    core.services.settings.setGmBinding(modelBefore, seatBefore);
+    const routing = await core.dispatch("gm:settings:routing:get", []);
     await run("model-pins", { pins: [{ provider: "xai", id: "grok-4" }] });
-    await core.dispatch("inf:settings:routing:set", [{ ...routing, dynamicRouting: false }]);
-    expect(await core.dispatch("inf:settings:routing:get", [])).toEqual({
+    await core.dispatch("gm:settings:routing:set", [{ ...routing, dynamicRouting: false }]);
+    expect(await core.dispatch("gm:settings:routing:get", [])).toEqual({
       dynamicRouting: true,
       pins: [{ provider: "xai", id: "grok-4" }],
     });
     await expect(
       core.dispatch(
-        "inf:settings:routing:set",
+        "gm:settings:routing:set",
         [{ dynamicRouting: routing.dynamicRouting, pins: [] }],
-        { kind: "firstmate", wake: "captain", action: "routing" as never, evidence: "asked" },
+        { kind: "gm", wake: "person", action: "routing" as never, evidence: "asked" },
       ),
     ).rejects.toThrow("outside its action catalog");
-    await run("crew-slots", { key: "xai/grok-4", slot: "high", on: true });
-    await run("crew-slots", { key: "xai/grok-4", slot: "high", on: false });
-    await run("crew-slots-reset", { provider: "xai" });
-    const decisions = await core.dispatch("inf:settings:decisions", []);
+    await run("studio-slots", { key: "xai/grok-4", slot: "high", on: true });
+    await run("studio-slots", { key: "xai/grok-4", slot: "high", on: false });
+    await run("studio-slots-reset", { provider: "xai" });
+    const decisions = await core.dispatch("gm:settings:decisions", []);
     const answerer = { kind: "adapted", offering: "xai/grok-4" };
     expect(await run("decision-model", { answerer })).toEqual({ answerer });
-    expect((await core.dispatch("inf:settings:decisions", [])).settings.egress).toEqual(
+    expect((await core.dispatch("gm:settings:decisions", [])).settings.egress).toEqual(
       decisions.settings.egress,
     );
     await expect(
       core.dispatch(
-        "inf:settings:decisions:set",
+        "gm:settings:decisions:set",
         [{ ...decisions.settings, egress: { jev: { enabled: true } } }],
-        { kind: "firstmate", wake: "captain", action: "decision-model", evidence: "asked" },
+        { kind: "gm", wake: "person", action: "decision-model", evidence: "asked" },
       ),
     ).rejects.toThrow("outbound consent");
     const refusal = await change.run({
-      action: "firstmate-model",
+      action: "gm-model",
       value: { model: { provider: "cursor", id: "missing" } },
       evidence: "asked",
     });
     expect(refusal.text).toMatch(/cannot run|not connected/);
     // Before attachment, the saved seat is protected too.
-    core.services.settings.setFirstmateAccount(account.id);
+    core.services.settings.setGmAccount(account.id);
     expect(
       (
         await change.run({
@@ -184,10 +184,8 @@ describe("the core, driven with no Electron in the process", () => {
         })
       ).text,
     ).toContain("account it is running on");
-    core.services.settings.setFirstmateAccount(null);
-    const attachment = vi
-      .spyOn(core.services.firstmate, "boundAccount")
-      .mockReturnValue(account.id);
+    core.services.settings.setGmAccount(null);
+    const attachment = vi.spyOn(core.services.gm, "boundAccount").mockReturnValue(account.id);
     try {
       expect(
         (
@@ -201,17 +199,17 @@ describe("the core, driven with no Electron in the process", () => {
     } finally {
       attachment.mockRestore();
     }
-    await run("firstmate-model", { model: null });
+    await run("gm-model", { model: null });
     const priorRefresh = core.services.tasks.list().filter((t) => t.kind === "operation").length;
     await run("refresh-usage", {});
     await run("refresh-usage", {});
     expect(core.services.tasks.list().filter((t) => t.kind === "operation")).toHaveLength(
       priorRefresh + 2,
     );
-    // INF-751: his typed words in a schedule he set disconnect on its wake.
+    // His typed words in a schedule he set disconnect on its wake.
     const scheduled = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake: "scheduled" }),
+      actor: () => ({ kind: "gm", wake: "scheduled" }),
     }).find((t) => t.name === "app_change");
     if (!scheduled) throw new Error("Missing change tool");
     expect(
@@ -225,7 +223,7 @@ describe("the core, driven with no Electron in the process", () => {
         ).text,
       ).action,
     ).toBe("account-disconnect");
-    expect(await core.dispatch("inf:accounts:list", [])).not.toContainEqual(
+    expect(await core.dispatch("gm:accounts:list", [])).not.toContainEqual(
       expect.objectContaining({ id: account.id }),
     );
     const lines = JSON.parse((await state.run({ area: "intelligence" })).text);
@@ -234,9 +232,9 @@ describe("the core, driven with no Electron in the process", () => {
     );
     expect(
       lines.every(
-        (l: { action: keyof typeof ACTIONS; captainAllowed: boolean; firstmateAllowed: boolean }) =>
-          l.captainAllowed &&
-          l.firstmateAllowed ===
+        (l: { action: keyof typeof ACTIONS; personAllowed: boolean; gmAllowed: boolean }) =>
+          l.personAllowed &&
+          l.gmAllowed ===
             (["asked", "own-words", "judgment"].includes(ACTIONS[l.action].tier) ||
               ACTIONS[l.action].proposes === true),
       ),
@@ -244,7 +242,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(core.services.tasks.list().filter((t) => t.kind === "operation").length).toBeGreaterThan(
       before,
     );
-    await core.dispatch("inf:settings:routing:set", [routing]);
-    await core.dispatch("inf:settings:decisions:set", [decisions.settings]);
+    await core.dispatch("gm:settings:routing:set", [routing]);
+    await core.dispatch("gm:settings:decisions:set", [decisions.settings]);
   });
 });

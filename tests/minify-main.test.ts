@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
  * The main build is minified so each process holds less script source, and
- * keeps what the captain listed with it (INF-14715's plan): function and class
+ * keeps what the person listed with it (a plan): function and class
  * names in stack traces, and the Latin-1 rule (docs/architecture.md, "Loading
  * the main code"). Built through Vite with a Node target, as the main build
  * is, since Vite's own last pass prints each chunk again.

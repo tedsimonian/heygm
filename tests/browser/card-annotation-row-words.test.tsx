@@ -69,7 +69,7 @@ test("a note on a table row names the row's cells apart in the editor, the threa
 
   const queued = Object.values(useShellStore.getState().replyNotes).flat();
   expect(queued.map((note) => note.excerpt)).toEqual([ROW_WORDS]);
-  expect(pointedAtLines(withNoteWhere({ body: BODY, author: "firstmate" }, queued))).toEqual([
+  expect(pointedAtLines(withNoteWhere({ body: BODY, author: "gm" }, queued))).toEqual([
     "Pointed at:",
     `- table row "${ROW_WORDS}", body line 1, under heading "Last run", the user wrote: "${COMMENT}"`,
   ]);

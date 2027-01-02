@@ -8,7 +8,7 @@ import { measured, PERF_TAG } from "./perf";
 import { expandDock, nowFrame, nowRowGroup, openGroup } from "./rails";
 
 /**
- * INF-2105, on INF-2078's accepted plan ("every row stays in the page; only
+ * On an accepted plan ("every row stays in the page; only
  * the redraw and the measuring are narrowed to what changed"): a board
  * change reaching a Tasks list of many rows paints only the rows the change
  * touched and measures only the rows a dependency edge needs, with every
@@ -28,7 +28,7 @@ const PAIRS = 5;
  * Queued and back.
  */
 const MOVED = ROWS - 1;
-/** One paint of the groups after a change: INF-2078's bar for a list redraw. */
+/** One paint of the groups after a change: An earlier task's bar for a list redraw. */
 const CHANGE_RENDER_BUDGET_MS = 4;
 
 type Paint = { duration: number; rows: number };

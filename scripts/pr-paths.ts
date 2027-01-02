@@ -4,12 +4,12 @@ import { fileURLToPath } from "node:url";
 
 /**
  * What a pull request version's build check runs beyond its code checks
- * (INF-2915's plan, the captain's direction B with the light profile): the
+ * (a plan, the person's direction B with the light profile): the
  * build and the critical path run unless every changed path is a test, docs,
  * the website, a release note or a phone app, and every browser test runs only when a
  * path is the renderer or its browser tests; otherwise the reader step runs
  * the browser tests that read a changed file (scripts/unit-repeats.ts
- * --reach, INF-2999). The desktop sweep in a batch runs all three before it reaches main (docs/testing.md, "What a pull request runs").
+ * --reach). The desktop sweep in a batch runs all three before it reaches main (docs/testing.md, "What a pull request runs").
  *
  *   node scripts/pr-paths.ts --base <ref>   (ci.yml's browser-tests and build jobs)
  *

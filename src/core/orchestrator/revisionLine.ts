@@ -9,7 +9,7 @@ const NAMED_AREAS = 3;
 type Version = Pick<Card, "title" | "body" | "actions" | "pictures">;
 
 /**
- * The thread line a revision writes (INF-11335): what the revision changed -
+ * The thread line a revision writes: what the revision changed -
  * the title, the question, the text under no heading, each section by its
  * heading, the choices - and, when it left what a decision asks alone
  * (`asksTheSame`), that the question and its choices are unchanged. It is

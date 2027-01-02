@@ -12,7 +12,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * A fetch the app makes in a project where a stopped git left an empty lock
- * beside a branch, on real repositories (INF-14130: "an empty lock file a
+ * beside a branch, on real repositories ("an empty lock file a
  * stopped git left beside a branch no longer makes every app fetch that
  * writes or prunes that branch fail"). While the lock stays, git fails the
  * first case's fetch with "reference already exists" and the second's with

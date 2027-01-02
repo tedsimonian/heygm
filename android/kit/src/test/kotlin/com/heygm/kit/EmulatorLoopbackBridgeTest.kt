@@ -15,7 +15,7 @@ import kotlin.concurrent.thread
 
 /**
  * The bridge that carries the emulator's loopback ports to the test home over the emulator's network instead of
- * `adb reverse`, so a journey keeps reaching its home through an adb drop (INF-16480's answer, "let journeys run through
+ * `adb reverse`, so a journey keeps reaching its home through an adb drop (an answer, "let journeys run through
  * a drop"). The computer here listens at `::1`, standing in for the emulator's 10.0.2.2, so the bridge can listen at
  * 127.0.0.1 on the same port numbers, as it does on the emulator.
  */

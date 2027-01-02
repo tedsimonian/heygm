@@ -17,7 +17,7 @@
       "id": "card-c1728401-harvest-count",
       "task_id": "c1728401",
       "title": "Count the harvest by tree or by row",
-      "body": "<p>Count each harvest by tree.</p><svg viewBox=\"0 0 750 90\" width=\"100%\"><rect width=\"700\" height=\"60\" fill=\"var(--bg-2)\"/><text x=\"20\" y=\"40\">412 trees</text></svg><p>By row is quicker to enter and loses which tree gave what.</p><fieldset><legend>When should counting start?</legend><label><input type=\"radio\" name=\"start\" value=\"now\" data-inf-recommended> This week</label><label><input type=\"radio\" name=\"start\" value=\"spring\"> In spring</label></fieldset>",
+      "body": "<p>Count each harvest by tree.</p><svg viewBox=\"0 0 750 90\" width=\"100%\"><rect width=\"700\" height=\"60\" fill=\"var(--bg-2)\"/><text x=\"20\" y=\"40\">412 trees</text></svg><p>By row is quicker to enter and loses which tree gave what.</p><fieldset><legend>When should counting start?</legend><label><input type=\"radio\" name=\"start\" value=\"now\" data-gm-recommended> This week</label><label><input type=\"radio\" name=\"start\" value=\"spring\"> In spring</label></fieldset>",
       "kind": "decision",
       "actions_json": "[{\"id\": \"tree\", \"label\": \"Count by tree\", \"default\": true}, {\"id\": \"row\", \"label\": \"Count by row\"}]",
       "created_at": 1796752836000,

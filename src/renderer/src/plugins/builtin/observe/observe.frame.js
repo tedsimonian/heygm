@@ -2,7 +2,7 @@
 /**
  * Observe's frame script: the first Tier-2 template in the app
  * (docs/ui-plugins.md, phase 1; docs/dev-observe.md for what it shows).
- * Runs inside the sandboxed frame with `window.inf` as its whole world: it
+ * Runs inside the sandboxed frame with `window.gm` as its whole world: it
  * subscribes to the three reads the built-in manifest declares and paints
  * what the host pushes. No IPC, no window.heygm, no fetch - and no
  * innerHTML: every string the sessions carry lands through textContent.
@@ -21,7 +21,7 @@
  * @typedef {import("@shared/plugins/bridge").FrameBridgeApi} Bridge
  */
 (function observe(/** @type {Bridge} */ bridge) {
-  const FIRSTMATE_SESSION_ID = "firstmate";
+  const GM_SESSION_ID = "gm";
   /** Distance from the bottom that still counts as pinned. */
   const STICK_THRESHOLD_PX = 24;
 
@@ -46,30 +46,30 @@
     none: "no session",
   };
   /**
-   * The main session carries the accent; crewmates are outlined.
+   * The main session carries the accent; helpers are outlined.
    * Labels, group headings, and the role line all say the same word, so
    * nothing depends on colour alone.
    * @type {Record<Session["kind"], string>}
    */
-  const kindLabel = { orchestrator: "main", crewmate: "helper" };
+  const kindLabel = { orchestrator: "main", helper: "helper" };
   /** @type {Record<Session["kind"], string>} */
-  const kindTone = { orchestrator: "accent", crewmate: "outline" };
+  const kindTone = { orchestrator: "accent", helper: "outline" };
   /** @type {Record<Session["kind"], string | null>} */
   const kindRole = {
     orchestrator:
       "The GM you talk to. Your messages, its cards and the helpers it starts show here.",
-    crewmate: null,
+    helper: null,
   };
   /** @type {Record<Session["kind"], string | null>} */
   const kindRoleShort = {
     orchestrator: "The session you talk to.",
-    crewmate: null,
+    helper: null,
   };
   /** @type {Record<Session["kind"], string>} */
-  const groupLabel = { orchestrator: "Main", crewmate: "Helpers" };
+  const groupLabel = { orchestrator: "Main", helper: "Helpers" };
   /**
    * The reviewers get a group of their own (delivery rigor phase 4). A
-   * review task IS a crewmate session, but it reads a change instead of
+   * review task IS a helper session, but it reads a change instead of
    * making one and its row answers a different question - what the verdict
    * was - so listing it beside the builders buried it. Observe is the one
    * surface where the words "review" and "verdict" render at all.
@@ -84,7 +84,7 @@
   let sessions = [];
   /**
    * Personal panels (talk-to-personalize Step 5): the panels the
-   * captain asked for, as the core has them right now. They are NOT
+   * person asked for, as the core has them right now. They are NOT
    * sessions - a mount has no transcript and no turns - so they are a
    * group of their own with their facts on the row, and nothing here is
    * selectable. What it is for: seeing that the host-owned switch has them
@@ -93,9 +93,9 @@
    * @type {Mount[]}
    */
   let mounts = [];
-  /** Whether the captain's own panels run at all, and why not. @type {Preferences["panels"] | null} */
+  /** Whether the person's own panels run at all, and why not. @type {Preferences["panels"] | null} */
   let panels = null;
-  let selectedId = FIRSTMATE_SESSION_ID;
+  let selectedId = GM_SESSION_ID;
   /** @type {Detail | null} */
   let detail = null;
   /** @type {Live} */
@@ -334,16 +334,14 @@
       },
       [
         el("div", { class: "row-badges" }, [
-          session.kind !== "crewmate"
-            ? badge(kindTone[session.kind], kindLabel[session.kind])
-            : null,
+          session.kind !== "helper" ? badge(kindTone[session.kind], kindLabel[session.kind]) : null,
           badge(statusTone[session.status], statusLabel[session.status], {
             dot: session.status === "streaming",
           }),
-          session.kind === "crewmate" && session.backend
+          session.kind === "helper" && session.backend
             ? badge("outline", session.backend, { mono: true })
             : null,
-          // The model is its chip on the top row (the captain's 1C), never
+          // The model is its chip on the top row (the person's 1C), never
           // a word in the identity line below.
           session.model ? modelChip(`Session model: ${session.model}`) : null,
           session.authFailure ? badge("danger", "auth", { mono: true }) : null,
@@ -440,14 +438,14 @@
         rows: sessions.filter((s) => s.kind === "orchestrator"),
       },
       {
-        id: "crewmate",
-        title: groupLabel.crewmate,
-        rows: sessions.filter((s) => s.kind === "crewmate" && !isReview(s)),
+        id: "helper",
+        title: groupLabel.helper,
+        rows: sessions.filter((s) => s.kind === "helper" && !isReview(s)),
       },
       {
         id: "review",
         title: REVIEW_GROUP_LABEL,
-        rows: sessions.filter((s) => s.kind === "crewmate" && isReview(s)),
+        rows: sessions.filter((s) => s.kind === "helper" && isReview(s)),
       },
     ];
     for (const section of sections) {
@@ -481,8 +479,8 @@
     if (!target) return;
     const ordered = [
       ...sessions.filter((s) => s.kind === "orchestrator"),
-      ...sessions.filter((s) => s.kind === "crewmate" && !s.routing?.reviewOf),
-      ...sessions.filter((s) => s.kind === "crewmate" && s.routing?.reviewOf),
+      ...sessions.filter((s) => s.kind === "helper" && !s.routing?.reviewOf),
+      ...sessions.filter((s) => s.kind === "helper" && s.routing?.reviewOf),
     ];
     const index = ordered.findIndex((s) => s.id === target.getAttribute("data-observe-session"));
     const next =
@@ -496,17 +494,13 @@
     event.preventDefault();
     groups
       .get(
-        row.kind === "orchestrator"
-          ? "orchestrator"
-          : row.routing?.reviewOf
-            ? "review"
-            : "crewmate",
+        row.kind === "orchestrator" ? "orchestrator" : row.routing?.reviewOf ? "review" : "helper",
       )
       ?.window.focus(row.id);
   });
 
   /**
-   * How this crewmate's work was routed (intelligence-bucket routing S5).
+   * How this helper's work was routed (intelligence-bucket routing S5).
    * The tier is computed from the work's shape, so the model alone does not
    * say why: the rule that chose the slot, the slot the ladder could
    * actually serve, and how the kind was established are the rest of it.
@@ -631,7 +625,7 @@
           dot: session.status === "streaming",
           mono: true,
         }),
-        session.kind === "crewmate"
+        session.kind === "helper"
           ? badge("outline", session.backend || "backend unknown", { mono: true })
           : null,
         session.model ? modelChip(`Session model: ${session.model}`) : null,
@@ -939,7 +933,7 @@
           return { value, signature, height: old?.height || estimate };
         });
         // Capture before ANY group changes DOM: a preceding group's new
-        // height must not move the crew row the reader is looking at.
+        // height must not move the studio row the reader is looking at.
         pendingAnchor = saved;
         pendingTop = viewport.scrollTop;
         schedule();
@@ -1075,4 +1069,4 @@
   });
   resubscribe();
   renderAll();
-})(/** @type {any} */ (window).inf);
+})(/** @type {any} */ (window).gm);

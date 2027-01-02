@@ -4,11 +4,10 @@ import { expect, test } from "@playwright/test";
 import { ACTIONS } from "@shared/actions";
 import Database from "better-sqlite3";
 import { KnowledgeService } from "../../src/core/knowledge/knowledgeService";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import * as panelWords from "../../src/panels/knowledge/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import {
   browserCard,
   browsersOnStage,
@@ -22,7 +21,7 @@ import {
   tab,
 } from "./knowledgeBrowser";
 import { HARBOR, seedKnowledge } from "./knowledgeSeed";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { panelCardChrome, panelHeaderButton } from "./panelCards";
@@ -44,6 +43,7 @@ import {
   relayedDirection,
 } from "./scenarios/relayedDirection";
 import { showCard, shownEntry } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 const DIRECTION = {
@@ -51,7 +51,7 @@ const DIRECTION = {
   first: "Ask me before publishing a Harbor release.",
   text: "Do not publish a Harbor release until I approve its release card.",
   evidence: "The user clarified the release approval boundary.",
-  /** The card the captain's words for its first revision were heard on. */
+  /** The card the person's words for its first revision were heard on. */
   heardOn: { from: "card", card: "card-release-review", title: "Ask before each release?" },
 } as const;
 const PERSONAL = {
@@ -59,8 +59,8 @@ const PERSONAL = {
   text: "I walk by the harbor on Sunday mornings.",
 };
 
-/** The captain requested a journey of both record types and how Firstmate receives them. */
-test("directions stay distinct from personal facts in the browser and in Firstmate's served context", async () => {
+/** The person requested a journey of both record types and how GM receives them. */
+test("directions stay distinct from personal facts in the browser and in GM's served context", async () => {
   const userDataDir = scratchDir("heygm-knowledge-directions-");
   await seedKnowledge(userDataDir);
   const knowledge = new KnowledgeService({
@@ -70,7 +70,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
       get: (id) => (id === HARBOR.id ? { ...HARBOR, path: userDataDir } : undefined),
     },
   });
-  const actor = { kind: "firstmate", origin: "captain-turn", canCreate: true } as const;
+  const actor = { kind: "gm", origin: "person-turn", canCreate: true } as const;
   let fact = "";
   let beforeHistory: unknown;
   try {
@@ -129,7 +129,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
   const app = await launchApp({ userDataDir, withMockProvider: true });
   try {
     await test.step("the Knowledge panel's header Open Knowledge puts the browser up on Directions", async () => {
-      // The captain: "when i click the expand button here, it should show the
+      // The person: "when i click the expand button here, it should show the
       // directions tab by default".
       const open = panelHeaderButton(app.page, KNOWLEDGE_PANEL, "open").locator("button");
       await expect(open).toBeVisible({ timeout: 30_000 });
@@ -153,8 +153,8 @@ test("directions stay distinct from personal facts in the browser and in Firstma
       await pressKey(row(app.page, DIRECTION.id), "Enter");
       await expect.poll(() => focusInBrowser(app.page)).toBe("section:overview");
       await expect(inspector(app.page)).toContainText(DIRECTION.text);
-      // INF-6987's approved plan, piece P: the inspector says of each revision
-      // whether the captain's own words for it were heard, and where.
+      // An approved plan, piece P: the inspector says of each revision
+      // whether the person's own words for it were heard, and where.
       const heard = (revision: string) =>
         inspector(app.page).locator(`${revision} [data-knowledge-direction-heard]`);
       await expect(heard("[data-knowledge-section-body]")).toHaveText(
@@ -170,7 +170,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
           kind: "direction",
           scope: HARBOR.id,
           authority: "instruction",
-          origin: "captain-turn",
+          origin: "person-turn",
           text: DIRECTION.text,
           revision: 2,
         },
@@ -189,20 +189,20 @@ test("directions stay distinct from personal facts in the browser and in Firstma
     });
 
     await test.step("an unrelated ask carries the full standing direction, while a personal fact is read explicitly", async () => {
-      await waitForFirstmateIdle(app.page);
+      await waitForGmIdle(app.page);
       if (!app.mockProvider) throw new Error("This journey needs its scripted provider");
       const words = "Tell me about my weekend walks.";
       const input = served({
         kind: "user",
-        origin: "captain",
-        body: renderWake(captainTurn(words, false)),
+        origin: "person",
+        body: renderWake(personTurn(words, false)),
       });
-      const answer = app.mockProvider.scriptFirstmateTurn(input, [
+      const answer = app.mockProvider.scriptGmTurn(input, [
         { name: "knowledge", args: { action: "get", ids: [fact, `d:${DIRECTION.id}`] } },
         { name: "emit_card", args: { title: PERSONAL.title, body: `<p>${PERSONAL.text}</p>` } },
       ]);
       const start = app.mockProvider.requestBodies().length;
-      await askFirstmate(app.page, words);
+      await askGm(app.page, words);
       await expect.poll(() => answer.outcome().state).toBe("closed");
       const requests = app.mockProvider.requestBodies().slice(start);
       const firstRequest = requests.find((body) => {
@@ -219,7 +219,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
         expect(context?.directions).toContain(`Standing project direction ${i}: `.padEnd(99, "x"));
       }
 
-      // INF-4008: no saved entry rides the input; the agent reads it by a tool call.
+      // No saved entry rides the input; the agent reads it by a tool call.
       expect(context?.knowledge).toBeUndefined();
       expect(firstRequest).not.toContain(PERSONAL.text);
       const results = requests
@@ -233,7 +233,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
       const evidence = process.env.HEYGM_KNOWLEDGE_EVIDENCE;
       if (evidence)
         writeFileSync(
-          join(evidence, "direction-firstmate-use.json"),
+          join(evidence, "direction-gm-use.json"),
           JSON.stringify({ context, results }, null, 2),
         );
     });
@@ -248,16 +248,16 @@ test("directions stay distinct from personal facts in the browser and in Firstma
 });
 
 /**
- * INF-638, the captain's words: "btw that was another example of rigidness
- * in our logic". On INF-626 he chose a direction on a crewmate's card; the
- * first mate, woken by that crewmate's report rather than by his words, was
+ * The person's words: "btw that was another example of rigidness
+ * in our logic". On an earlier task he chose a direction on a helper's card; the
+ * GM, woken by that helper's report rather than by his words, was
  * refused, and he had to type the rule twice more. His ruling: "why not just
- * give first mate a tool to freely read and write standing directions, and
- * then rely on the agent's judgment on when/how to do it?" The first mate
+ * give GM a tool to freely read and write standing directions, and
+ * then rely on the agent's judgment on when/how to do it?" The GM
  * saves it on that report, as his instruction, through the same app action
  * catalog as every setting: one Activity line, and its reason kept.
  */
-test("a direction the captain chose on a crewmate's card is saved without him typing it", async () => {
+test("a direction the person chose on a helper's card is saved without him typing it", async () => {
   const userDataDir = scratchDir("heygm-relayed-direction-");
   const seen: RelayedDirectionSeen = { results: [] };
   const app = await launchApp({
@@ -267,8 +267,8 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
   });
   const evidence = process.env.HEYGM_KNOWLEDGE_EVIDENCE;
   try {
-    await waitForFirstmateIdle(app.page);
-    await askFirstmate(app.page, `${SPAWN_PROMPT_MARKER} ${RELAYED_DIRECTION_MARKER}`);
+    await waitForGmIdle(app.page);
+    await askGm(app.page, `${SPAWN_PROMPT_MARKER} ${RELAYED_DIRECTION_MARKER}`);
     await expect
       .poll(
         async () =>
@@ -286,9 +286,9 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
       }),
       "Enter",
     );
-    // The crewmate relays the choice and the first mate acts on the report.
+    // The helper relays the choice and the GM acts on the report.
     await expect.poll(() => seen.results.length, { timeout: 45_000 }).toBeGreaterThan(0);
-    await waitForFirstmateIdle(app.page);
+    await waitForGmIdle(app.page);
     // One Activity line, the trail every catalog change writes.
     const kept = ACTIONS.direction.done({ op: "add", text: RELAYED_DIRECTION, heard: false });
     expect(
@@ -301,13 +301,13 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
       await app.page.screenshot({ path: join(evidence, "relayed-direction-window.png") });
     }
     const listed = await app.page.evaluate(() =>
-      window.heygm.plugins.read("knowledge.directions", { scope: "captain" }),
+      window.heygm.plugins.read("knowledge.directions", { scope: "person" }),
     );
     expect(listed.state === "ready" && listed.rows.map(({ text }) => text)).toEqual([
       RELAYED_DIRECTION,
     ]);
     const saved = listed.state === "ready" ? listed.rows[0] : undefined;
-    expect(saved).toMatchObject({ authority: "instruction", origin: "captain-turn" });
+    expect(saved).toMatchObject({ authority: "instruction", origin: "person-turn" });
     const direction = await app.page.evaluate(
       (id) => window.heygm.plugins.read("knowledge.direction", { id }),
       saved?.id ?? "",
@@ -336,12 +336,12 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
   }
 });
 
-/** The captain has eight current directions, five for this project; no archive is needed. */
+/** The person has eight current directions, five for this project; no archive is needed. */
 test("eight active directions survive carryover, stable restart, forget and purge without an old writer", async () => {
   const userDataDir = scratchDir("heygm-active-directions-");
   const seeded = await seedKnowledge(userDataDir);
   // Reconstitute the stopped pre-retirement schema. The reference family was
-  // project-owned then; one captain-owned reference must remain unchanged.
+  // project-owned then; one person-owned reference must remain unchanged.
   const prior = new Database(join(userDataDir, "knowledge", "knowledge.db"));
   const kept = prior.prepare("SELECT * FROM entries WHERE id = ?").get(seeded.website);
   prior.prepare("UPDATE entries SET scope = ? WHERE id <> ?").run(HARBOR.id, seeded.website);
@@ -354,9 +354,9 @@ test("eight active directions survive carryover, stable restart, forget and purg
   const db = openDatabase(userDataDir);
   const directions = Array.from({ length: 8 }, (_, index) => ({
     id: `current-direction-${index}`,
-    scope: index < 5 ? HARBOR.id : "captain",
+    scope: index < 5 ? HARBOR.id : "person",
     text: `Keep this current direction exactly, including its project: ${index}.`,
-    origin: index === 4 ? "agent" : "captain-turn",
+    origin: index === 4 ? "agent" : "person-turn",
   }));
   // A stopped profile still on notes. Its active records alone cross the boundary.
   for (const row of directions) {
@@ -381,7 +381,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
     version: "0.2.0",
   });
   try {
-    for (const scope of [HARBOR.id, "captain"]) {
+    for (const scope of [HARBOR.id, "person"]) {
       const listed = await read(app, scope);
       expect(listed.state).toBe("ready");
       if (listed.state !== "ready") throw new Error("Directions unavailable");
@@ -389,7 +389,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
         listed.rows.map(({ id, scope, text, origin }) => ({ id, scope, text, origin })),
       ).toEqual(directions.filter((row) => row.scope === scope));
     }
-    await test.step("old project knowledge is removed, while captain-owned knowledge stays", async () => {
+    await test.step("old project knowledge is removed, while person-owned knowledge stays", async () => {
       const oldEntry = await app.page.evaluate(
         (id) => window.heygm.plugins.read("knowledge.entry", { id }),
         seeded.pins,
@@ -447,10 +447,10 @@ test("eight active directions survive carryover, stable restart, forget and purg
     const words = "Forget current direction zero.";
     const input = served({
       kind: "user",
-      origin: "captain",
-      body: renderWake(captainTurn(words, false)),
+      origin: "person",
+      body: renderWake(personTurn(words, false)),
     });
-    const answer = again.mockProvider.scriptFirstmateTurn(input, [
+    const answer = again.mockProvider.scriptGmTurn(input, [
       {
         name: "app_change",
         args: {
@@ -464,7 +464,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
         args: { title: "Direction forgotten", body: "<p>This direction no longer applies.</p>" },
       },
     ]);
-    await askFirstmate(again.page, words);
+    await askGm(again.page, words);
     expect(answer.outcome().state).toBe("closed");
     const left = await read(again, HARBOR.id);
     expect(left.state === "ready" && left.rows.map((row) => row.id)).not.toContain(
@@ -481,7 +481,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
     version: "0.2.0",
   });
   try {
-    const kept = await read(purged, "captain");
+    const kept = await read(purged, "person");
     expect(kept.state === "ready" && kept.rows).toEqual([]);
     const gone = await purged.page.evaluate(() =>
       window.heygm.plugins.read("knowledge.direction", { id: "current-direction-0" }),

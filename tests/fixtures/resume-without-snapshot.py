@@ -1,4 +1,4 @@
-"""INF-886: release an observed stopped child even if fresh discovery cannot answer."""
+"""HGM-886: release an observed stopped child even if fresh discovery cannot answer."""
 import importlib.util
 import os
 from pathlib import Path

@@ -5,9 +5,9 @@ import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandI
 import { hostNodes } from "../../../tests/helpers/typedNamesPage";
 
 /**
- * Once the captain has held a page, no picture is taken while the page draws
+ * Once the person has held a page, no picture is taken while the page draws
  * a key as text, whether or not the outline can read it
- * (docs/task-browser.md, "A signed-in page"). INF-17778: a key hidden from
+ * (docs/task-browser.md, "A signed-in page"). A key hidden from
  * screen readers, or behind an open dialog, was photographed. The page is one
  * that shows a new key under its label, recorded from the built-in engine
  * with the key hidden from screen readers and, apart, with a dialog open over
@@ -62,7 +62,7 @@ describe('a picture of a key the outline cannot read (docs/task-browser.md, "A s
     }
   });
 
-  it("is taken of a page the captain never held", async () => {
+  it("is taken of a page the person never held", async () => {
     const { shot } = await photographed("dialog", KEY, { held: false });
     expect(shot.image).toBeDefined();
   });

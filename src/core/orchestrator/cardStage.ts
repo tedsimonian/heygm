@@ -15,20 +15,20 @@ export type StageHold = {
    * holds, never an unrelated turn of the card's own author.
    */
   writer?: string;
-  /** Kept aside until its author's turn ends, though the card no longer says aside (INF-926). */
+  /** Kept aside until its author's turn ends, though the card no longer says aside. */
   aside?: true;
-  /** Its author answered the captain and has not closed out since (INF-1623). */
+  /** Its author answered the person and has not closed out since. */
   answering?: true;
-  /** A story note held for its task's merge, not its author (INF-2533). */
+  /** A story note held for its task's merge, not its author. */
   forMerge?: true;
   /**
-   * A reworked merge card held until its new version's checks end
-   * (INF-6241): the fact that held it last. Derived again from the record
+   * A reworked merge card held until its new version's checks end:
+   * the fact that held it last. Derived again from the record
    * at every close-out, so a restart holds it the same way.
    */
   forChecks?: ReworkHold;
   /**
-   * A plan card the captain's Critique press sent away, held until its
+   * A plan card the person's Critique press sent away, held until its
    * critique is in (docs/delivery-rigor.md, "Critiquing a plan"). Derived
    * again from the planner's record (`PlanCritiqueRun.awayAt`) at every
    * close-out and recheck, so a restart derives it again (`critiqueHolds`).

@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-3830 piece 3: one of a panel's cards on the phone's Home, as the desktop's stack holds one (`PanelCardEntry`,
+/// One of a panel's cards on the phone's Home, as the desktop's stack holds one (`PanelCardEntry`,
 /// src/renderer/src/app/stack.ts): put up by the panel's `cards.emit` or a header button, drawn by the panel's own card
 /// view, held on this phone only and never saved.
 public struct PhonePanelCardEntry: Sendable, Equatable, Identifiable {
@@ -27,7 +27,7 @@ public struct PhonePanelCardEntry: Sendable, Equatable, Identifiable {
 }
 
 /// The panel cards Home holds, with the desktop's rules (`emitPanelCard` and its siblings in
-/// src/renderer/src/app/stackActions.ts): a card the captain asked for comes to the front; one put up otherwise waits
+/// src/renderer/src/app/stackActions.ts): a card the person asked for comes to the front; one put up otherwise waits
 /// behind the card being read, marked new; an open id is revised in place, keeping its place; and a panel may have
 /// `PhonePanelWords.openCardsMax` cards open at once.
 public struct PhonePanelCards: Sendable, Equatable {
@@ -67,7 +67,7 @@ public struct PhonePanelCards: Sendable, Equatable {
         return .up(id: id, show: false)
     }
 
-    /// A card a header button names, put up by the app itself on the captain's tap, so it comes to the front. Its id is
+    /// A card a header button names, put up by the app itself on the person's tap, so it comes to the front. Its id is
     /// its name, so a second press brings the same card forward; the button's data stands in for the card's own. One of
     /// the app's own panels' cards is titled in the phone's language, as the desktop words it
     /// (`PhonePanelWords.appCardTitle`), or by the computer's English for one this phone has no words for.

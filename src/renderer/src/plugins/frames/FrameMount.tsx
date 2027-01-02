@@ -39,7 +39,7 @@ import { frameStylesheet, panelStylesheet } from "./frameStylesheet";
  * The same component mounts a PANEL in the frame realm (one plugin vehicle,
  * Phase A item 4): given `panel` instead of `template`, the host serves a
  * document that boots the lib's runtime and draws that panel module - the
- * app's own Tasks or Activity, or a panel the captain added - with the
+ * app's own Tasks or Activity, or a panel the person added - with the
  * panel stylesheet rather than the card-body one. Everything after the
  * mount is the same vehicle: one controller, one bridge, the same checks.
  *
@@ -59,10 +59,10 @@ type MountSource =
 /**
  * Shown when an armed watchdog tore a wedged panel down (the card body's line,
  * for a panel): the window words it as `m.panelUnresponsiveLine()` where it
- * draws it. This English is what the window tells the crew (a stopped body's
+ * draws it. This English is what the window tells the studio (a stopped body's
  * `why`, ../panelMounts.ts), which stays English (docs/i18n.md).
  */
-export const PANEL_UNRESPONSIVE_LINE = "This panel stopped responding."; // i18n-exempt: served to the crew
+export const PANEL_UNRESPONSIVE_LINE = "This panel stopped responding."; // i18n-exempt: served to the studio
 
 /**
  * A hidden page may not answer a ping. The watchdog does not count that as
@@ -74,7 +74,7 @@ export const PANEL_UNRESPONSIVE_LINE = "This panel stopped responding."; // i18n
  */
 export function frameWatchPaused(frame: HTMLIFrameElement | null): boolean {
   if (document.hidden) return true;
-  // A crewmate's build is drawn out of sight, for its capture alone.
+  // A helper's build is drawn out of sight, for its capture alone.
   if (frame?.closest("[data-panel-draft]")) return true;
   // A populated task tab is retained but cannot draw while parked.
   if (frame?.closest('[data-stage-entry="parked"]')) return true;
@@ -104,7 +104,7 @@ function mountFailureWords(failure: MountFailure): string {
   switch (failure) {
     case "other-version":
       return m.panelMountOtherVersion();
-    case "first-mate-out-of-reach":
+    case "gm-out-of-reach":
       return m.panelMountOutOfReach();
     case "not-served-now":
       return m.panelMountNotServed();
@@ -126,7 +126,7 @@ function mountFailureWords(failure: MountFailure): string {
  */
 const RETRIED: ReadonlySet<MountFailure> = new Set([
   "unexpected",
-  "first-mate-out-of-reach",
+  "gm-out-of-reach",
   "not-served-now",
   "too-many-open",
 ]);
@@ -151,7 +151,7 @@ export type FrameMountProps = MountSource & {
   reveal?: boolean;
   /**
    * Its documents may start sound on the window's press (FRAME_ALLOW_WITH_SOUND):
-   * a panel the captain has pressed in before. From the frame's next document on.
+   * a panel the person has pressed in before. From the frame's next document on.
    */
   soundHandedDown?: boolean;
 };
@@ -456,9 +456,9 @@ export function FrameMount({
   const [drawnDocument, setDrawnDocument] = useState<string | null>(null);
   // A watchdog-armed mount that stopped answering, and the retry that
   // remounts it: a fresh document, from the same source. The first stop
-  // after each start remounts on its own; a second shows Retry (INF-936).
+  // after each start remounts on its own; a second shows Retry.
   // A start is the first mount, a Retry, and a page mounted again on its own
-  // once it has answered as many pings in a row as a stop misses (INF-3798):
+  // once it has answered as many pings in a row as a stop misses:
   // that reload worked, so a stop hours later remounts on its own again,
   // while a page that stops again at once is left to Retry.
   const [wedged, setWedged] = useState(false);
@@ -533,8 +533,8 @@ export function FrameMount({
     };
   }, [title, template, panelSource, layout, attempt, fontsDrawn]);
 
-  // A mount refused while the link to the first mate was down, or while the
-  // first mate beside this window was on another version around an update,
+  // A mount refused while the link to the GM was down, or while the
+  // GM beside this window was on another version around an update,
   // is asked again once the link comes back; a drawn frame stays as it is.
   useEffect(
     () => (failure === null ? undefined : windowReads.follow(() => setAttempt((n) => n + 1))),

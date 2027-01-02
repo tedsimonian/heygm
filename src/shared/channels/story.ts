@@ -23,28 +23,28 @@ const revision = z.number().int().min(0);
 
 /** The Story screen (docs/story.md): a project's pages, the person's approvals and the writing model. */
 export const storyChannels = {
-  "inf:story:shelf": {
+  "gm:story:shelf": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: storyShelfSchema,
   },
-  "inf:story:book": {
+  "gm:story:book": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([id]),
     response: storyBookSchema,
   },
-  "inf:story:outline:save": {
+  "gm:story:outline:save": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.object({ projectId: id, outline: storyOutlineSchema, revision })]),
     response: storySavedSchema,
   },
-  "inf:story:page:save": {
+  "gm:story:page:save": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -52,21 +52,21 @@ export const storyChannels = {
     response: storySavedSchema,
   },
   /** The person's approval of the draft at `revision`: what helpers read from now on. */
-  "inf:story:page:approve": {
+  "gm:story:page:approve": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.object({ pageId: id, revision })]),
     response: storySavedSchema,
   },
-  "inf:story:page:remove": {
+  "gm:story:page:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.object({ pageId: id, removed: z.boolean() })]),
     response: okSchema,
   },
-  "inf:story:suggestion:answer": {
+  "gm:story:suggestion:answer": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -74,7 +74,7 @@ export const storyChannels = {
     response: z.object({ pageId: id.nullable() }),
   },
   /** Asks the writing model; what it writes waits as a suggestion. */
-  "inf:story:write": {
+  "gm:story:write": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -82,7 +82,7 @@ export const storyChannels = {
     response: storyWrittenSchema,
   },
   /** Asks the writing model whether a page clashes with the approved pages it touches. */
-  "inf:story:check": {
+  "gm:story:check": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -90,7 +90,7 @@ export const storyChannels = {
     response: storyCheckedSchema,
   },
   /** Asks the writing model what a page's words hold to keep true or to find; each waits as a suggestion. */
-  "inf:story:sort": {
+  "gm:story:sort": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -98,21 +98,21 @@ export const storyChannels = {
     response: storySortedSchema,
   },
   /** Asks several models for the same short moment, so the person can pick a voice without the names. */
-  "inf:story:taste": {
+  "gm:story:taste": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([storyTasteAskSchema]),
     response: storyTastedSchema,
   },
-  "inf:story:on-purpose": {
+  "gm:story:on-purpose": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.object({ projectId: id, said: storyOnPurposeSchema })]),
     response: okSchema,
   },
-  "inf:story:writer:get": {
+  "gm:story:writer:get": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -120,7 +120,7 @@ export const storyChannels = {
     response: storyWriterViewSchema,
   },
   /** The model that writes stories, or null to let HeyGM pick. */
-  "inf:story:writer:set": {
+  "gm:story:writer:set": {
     effect: "change",
     surface: "core",
     reach: "views",

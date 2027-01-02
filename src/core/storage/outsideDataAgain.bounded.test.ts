@@ -5,8 +5,8 @@ import { JsonLineScrub } from "./outsideDataScrub";
 
 /**
  * A second delete finds nothing left in a conversation the first one cleaned
- * (INF-17560: "replaces and counts only answers that still hold Google
- * content"), and the first leaves none of Google's words (INF-952;
+ * ("replaces and counts only answers that still hold Google
+ * content"), and the first leaves none of Google's words (an earlier task;
  * docs/task-retention.md, "Words from outside").
  *
  * Bound: the answer to one call saved by each of three writers, made of up to

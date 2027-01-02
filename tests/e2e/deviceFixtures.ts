@@ -9,12 +9,12 @@ import electronPath from "electron";
 import { appPathsFor } from "../../src/core/paths";
 import type { RowAct } from "../../src/renderer/src/settings/devicesWords";
 import { COMPUTER } from "../../src/shared/deviceNames";
-import type { FirstMateRole } from "../../src/shared/firstMateRoles";
+import type { GmRole } from "../../src/shared/gmRoles";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { startSshServer } from "../helpers/sshServer";
-import { standInFirstmate } from "../helpers/standInFirstmate";
-import { type HelperRun, startHelper } from "./helperRun";
+import { standInGm } from "../helpers/standInGm";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -23,7 +23,7 @@ import { pressKey, typeInto } from "./windowKeys";
 
 /**
  * What the Devices journeys share (docs/devices.md): Settings -> Devices and
- * the first mate's cards for it, this Mac moved to another port, a computer
+ * the GM's cards for it, this Mac moved to another port, a computer
  * that runs work in the background, the other Mac over Remote Login, and
  * + A Mac by its address. `devices.spec.ts`, `devices-links.spec.ts`,
  * `devices-command.spec.ts`, `devices-address.spec.ts` and
@@ -103,7 +103,7 @@ export async function addDevice(
  */
 export async function selectDevice(page: Page, id: string) {
   await openDevicesPage(page, "list", { keys: true });
-  // Another user of the first mate's computer has its row on that computer's own page.
+  // Another user of the GM's computer has its row on that computer's own page.
   const own = await page.locator(`[data-devices-open="${id}"]`).count();
   await openDevicesPage(page, own ? id : "here", { keys: true });
   const row = page.locator(`[data-device-row="${id}"]`);
@@ -125,7 +125,7 @@ export async function showComputerAccounts(page: Page, deviceId: string): Promis
 }
 
 /**
- * Shows the first mate's computer's own tab in Settings -> Intelligence,
+ * Shows the GM's computer's own tab in Settings -> Intelligence,
  * where its accounts and custom connections sit.
  * @journey-area src/renderer/src/settings/DeviceSignIns.tsx
  */
@@ -146,7 +146,7 @@ export function reachDot(row: Locator): Locator {
  * `work`, `run` (Can run your GM) or `runs` (Runs your GM).
  * The home's own row is `this`. The row must be drawn; `selectDevice` draws it.
  */
-export function abilitySwitch(page: Page, id: string, role: FirstMateRole): Locator {
+export function abilitySwitch(page: Page, id: string, role: GmRole): Locator {
   return page
     .locator(`[data-device-abilities="${id}"] [data-ability="${role}"]`)
     .getByRole("switch");
@@ -192,9 +192,9 @@ export async function moveThisMac(app: LaunchedApp, env: Record<string, string> 
 }
 
 /** A computer that runs work, as the work mode runs it in the background, from its data folder. */
-export function workRuns(runs: HelperRun[], dataDir: string) {
+export function workRuns(runs: WorkModeRun[], dataDir: string) {
   return () => {
-    const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+    const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
     if (!started.ok) throw new Error(started.reason);
     runs.push(started.run);
     return started.run;
@@ -204,7 +204,7 @@ export function workRuns(runs: HelperRun[], dataDir: string) {
 /**
  * The other Mac, reached over Remote Login: a throwaway SSH server on
  * loopback, a user there with a home of its own and the work folder its
- * Firstmate keeps, and the Firstmate this Mac sends, a stand-in that joins at
+ * GM keeps, and the GM this Mac sends, a stand-in that joins at
  * the wire and keeps its grant, whose controller is the built app's own.
  * `env` is what this Mac's app runs with to reach it; `removed` is what
  * removing it there answers.
@@ -221,19 +221,19 @@ export async function otherMacOverSsh(
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      HEYGM_HELPER_DATA_DIR: work,
+      HEYGM_WORK_MODE_DATA_DIR: work,
       HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
   });
-  const builtApp = join(scratchDir("heygm-e2e-remote-app-"), "firstmate");
+  const builtApp = join(scratchDir("heygm-e2e-remote-app-"), "gm");
   writeFileSync(
     builtApp,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
     { mode: 0o755 },
   );
-  const bundle = standInFirstmate(record, BUILDER.uid, {
+  const bundle = standInGm(record, BUILDER.uid, {
     joined: "running",
     updated: "running",
     connect: builtApp,
@@ -283,7 +283,7 @@ export async function addByAddress(
 }
 
 /**
- * INF-2394 measure 4: a paired Mac reached from elsewhere keeps its real pairing plus its dialed address.
+ * An earlier task measure 4: a paired Mac reached from elsewhere keeps its real pairing plus its dialed address.
  * @journey-area src/core/devices/pairing.ts
  * @journey-area src/core/devices/locality.ts
  */

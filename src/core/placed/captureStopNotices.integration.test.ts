@@ -8,7 +8,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { attachComputerNotices } from "./computerNotices";
 
-// INF-17679: "the app names it and stops it at once". The watch on the Mac that
+// "the app names it and stops it at once". The watch on the Mac that
 // stopped a program sends it in that Mac's load reading; the home names it.
 const observation: Extract<ResourceObservation, { status: "sampled" }> = {
   epoch: "5e2d7a90-31c4-4b8f-a6e2-0c9d8b7f1a34",
@@ -57,7 +57,7 @@ function attach(tasks: TaskService, inbox: InboxStore) {
       steerOverAsk: () => undefined,
       steerProgram: (taskId, wake) => steered.push({ taskId, wake }),
       broadcast: (event) => {
-        if (event.type === "firstmate_note") general.push(event.text);
+        if (event.type === "gm_note") general.push(event.text);
       },
     },
   );
@@ -78,7 +78,7 @@ function attach(tasks: TaskService, inbox: InboxStore) {
   };
 }
 
-it("names a stopped program once on its task and once to its crewmate, also after a restart", () => {
+it("names a stopped program once on its task and once to its helper, also after a restart", () => {
   const db = freshDatabase();
   try {
     const tasks = new TaskService({ db, strict: true });

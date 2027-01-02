@@ -1,5 +1,5 @@
 // Intent: the outside report that reasoning levels a custom server's model list
-// names are lost on import, and the approved plan for it (INF-9029, parts 1 and 2),
+// names are lost on import, and the approved plan for it,
 // through the account owner as Save runs it: the list is read, each line is
 // checked and the connection saved.
 import { createServer } from "node:http";
@@ -68,8 +68,8 @@ async function labServer(
     let stream = raw.includes("data:image/png;base64,")
       ? customResponsesText("unknown")
       : raw.includes('"type":"function_call_output"')
-        ? customResponsesText("FIRSTMATE_CUSTOM_API_OK")
-        : customResponsesCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}');
+        ? customResponsesText("GM_CUSTOM_API_OK")
+        : customResponsesCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}');
     if (thinks && effort !== undefined && effort !== "none")
       stream = stream
         .split("\n\n")
@@ -184,7 +184,7 @@ function subset(mask: number): CustomListedLevel[] {
 // Formal verification, bounded check: every non-empty set of listed levels,
 // in each list shape in turn, on the real owner over HTTP.
 // Rule 3: a line that chose Model's own or a catalog profile, a connection file
-// line and a line from the first mate's computer keep their saved reasoning
+// line and a line from the GM's computer keep their saved reasoning
 // whatever the list names.
 describe("lines that do not find keep their reasoning, every listed set", () => {
   it("keeps Model's own, a catalog profile, a file line and a home copy as saved", async () => {

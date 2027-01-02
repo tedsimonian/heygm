@@ -20,7 +20,7 @@ import { FIREWALL, HOME_ACCOUNT, MAKE_ACCOUNT, readHomeStarted } from "./farHome
 
 /**
  * MAKE_ACCOUNT as root runs it after a root sign-in on Linux (docs/devices.md,
- * "Setting the first mate up from a first launch"), under each POSIX shell
+ * "Setting the GM up from a first launch"), under each POSIX shell
  * this computer has. The account tools are stand-ins: `su` runs the command
  * without changing user, so what it proves is which steps run and as whom
  * they are asked to run, never the system's own permission checks.
@@ -54,7 +54,7 @@ function makeAccount(shell: string, at: ReturnType<typeof computer>) {
   return new Promise<{ code: number; stdout: string }>((resolve) => {
     execFile(
       shell,
-      ["-c", MAKE_ACCOUNT, "firstmate", HOME_ACCOUNT],
+      ["-c", MAKE_ACCOUNT, "gm", HOME_ACCOUNT],
       { env: { PATH: `${at.bin}:/usr/bin:/bin`, HOME: at.root }, timeout: 10_000 },
       (error, stdout) => {
         const code = error ? (typeof error.code === "number" ? error.code : 1) : 0;

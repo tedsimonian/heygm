@@ -68,7 +68,7 @@ home_writers() {
   done < <(ps -axwwEo pid=,pgid=,stat=,command=)
 }
 
-# INF-2110, as INF-1768 in check-app-launch.sh: removing the home while
+# As an earlier task in check-app-launch.sh: removing the home while
 # anything still writes into it fails with "Directory not empty" after the
 # gate has passed. So the app is asked to quit and given its own lifecycle's
 # time, whatever is left is stopped outright and reaped, and the home is
@@ -95,9 +95,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# The core opens its database at <userData>/firstmate.db early in boot.
+# The core opens its database at <userData>/gm.db early in boot.
 for _ in $(seq 1 60); do
-  [[ -f "$APP_SUPPORT/$EXPECTED_FOLDER/firstmate.db" ]] && break
+  [[ -f "$APP_SUPPORT/$EXPECTED_FOLDER/gm.db" ]] && break
   kill -0 "$APP_PID" 2>/dev/null || fail "app exited before it opened a database"
   sleep 1
 done
@@ -105,9 +105,9 @@ done
 OPENED=()
 while IFS= read -r -d '' db; do
   OPENED+=("$(basename "$(dirname "$db")")")
-done < <(find "$APP_SUPPORT" -mindepth 2 -maxdepth 2 -name firstmate.db -print0 2>/dev/null)
+done < <(find "$APP_SUPPORT" -mindepth 2 -maxdepth 2 -name gm.db -print0 2>/dev/null)
 
-[[ "${#OPENED[@]}" -gt 0 ]] || fail "no firstmate.db under $APP_SUPPORT within 60 seconds"
+[[ "${#OPENED[@]}" -gt 0 ]] || fail "no gm.db under $APP_SUPPORT within 60 seconds"
 [[ "${#OPENED[@]}" -eq 1 && "${OPENED[0]}" == "$EXPECTED_FOLDER" ]] \
   || fail "opened userData folder(s) '${OPENED[*]}', expected only '$EXPECTED_FOLDER'"
 

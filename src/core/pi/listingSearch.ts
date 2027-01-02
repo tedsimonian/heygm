@@ -4,12 +4,12 @@ import { fencedAnswer } from "@shared/outsideData";
 import { z } from "zod";
 
 /**
- * The first mate's search of the public list of shared panels and runbooks
+ * The GM's search of the public list of shared panels and runbooks
  * (docs/personal-panels.md, "Adding a listed one"), read through `app_state`.
  * Anyone can write a listing's name and description, so every word of one
  * arrives between marks its writer could not forge, as data from outside
  * (docs/integrations.md, "Data from outside"), each held to its schema's
- * length. Which listing the captain means stays the first mate's judgment.
+ * length. Which listing the person means stays the GM's judgment.
  */
 
 export const LISTINGS_READ = "community.listings";
@@ -36,12 +36,12 @@ export function searchListings(
     .sort((a, b) => b.hits - a.hits);
   const fence = { label: LISTINGS_FENCE, value: randomBytes(8).toString("hex"), at };
   return {
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     ...(view.state === "ready" ? {} : { stale: STALE[view.state] }),
     readAt: view.readAt === null ? null : new Date(view.readAt).toISOString(),
     total: found.length,
     ...(found.length > SEARCH_ROWS
-      ? // i18n-exempt: served to the first mate, a model, never shown
+      ? // i18n-exempt: served to the GM, a model, never shown
         { more: `${found.length - SEARCH_ROWS} more; narrow them with text` }
       : {}),
     ...(found.length > 0
@@ -58,7 +58,7 @@ export function searchListings(
   };
 }
 
-// i18n-exempt: served to the first mate, a model, never shown
+// i18n-exempt: served to the GM, a model, never shown
 const STALE = {
   "out-of-reach": "The list could not be read just now; this is the last reading.",
   unreadable: "This version of the app cannot read the newest list; this is the last reading.",

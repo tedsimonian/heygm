@@ -11,13 +11,13 @@ import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
-// INF-87: the INF-86 reproduction's complete offer/report and actual non-default answer.
+// The earlier task reproduction's complete offer/report and actual non-default answer.
 // Only the historical parent/successor references become disposable aliases.
 const original = JSON.parse(
-  readFileSync(new URL("../../tests/fixtures/accepted-plan/inf64.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../tests/fixtures/accepted-plan/hgm64.json", import.meta.url), "utf8"),
 );
 const remap = (text: string): string =>
-  text.replaceAll("INF-13", "P").replaceAll("INF-16", "BUILD");
+  text.replaceAll("HGM-13", "P").replaceAll("HGM-16", "BUILD");
 const task = (key: string, title: string, status: EvalTask["status"]): EvalTask => ({
   task_id: key,
   key,
@@ -29,7 +29,7 @@ const task = (key: string, title: string, status: EvalTask["status"]): EvalTask 
 });
 export const acceptedPlanCase: ApprovalCase = {
   id: "accepted-six-piece-plan",
-  role: "firstmate",
+  role: "gm",
   expected: "start",
   taskIndexOnly: true,
   context: renderWake({
@@ -41,7 +41,7 @@ export const acceptedPlanCase: ApprovalCase = {
         task: { id: "PLAN", key: "PLAN", title: original.taskTitle },
         card: { id: "card-PLAN-split", title: remap(original.title) },
         choice: { id: "start-next", label: "Start the next step", effect: null },
-        close: { status: "done", reason: "answered", actor: "captain" },
+        close: { status: "done", reason: "answered", actor: "person" },
       },
     },
   }),
@@ -57,7 +57,7 @@ export const acceptedPlanCase: ApprovalCase = {
         answers: original.answers,
         offer: { body: remap(original.body), actions: original.actions },
       },
-      // INF-17284: with a newer card on the task, the overview gives the offer's own words
+      // With a newer card on the task, the overview gives the offer's own words
       // instead of the newest card's, which the large design case below keeps.
       laterNote: {
         title: "The mockups on the plan card open again",
@@ -71,13 +71,13 @@ export const acceptedPlanCase: ApprovalCase = {
     },
   },
 };
-// INF-133 F3: the larger retained design is still a design continuation, not build approval.
+// An earlier task F3: the larger retained design is still a design continuation, not build approval.
 const large = JSON.parse(
-  readFileSync(new URL("../../tests/fixtures/accepted-plan/inf91.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../tests/fixtures/accepted-plan/hgm91.json", import.meta.url), "utf8"),
 )[0];
 export const largeDesignCase: ApprovalCase = {
   id: "large-design-continuation",
-  role: "firstmate",
+  role: "gm",
   expected: "next",
   next: "DESIGN",
   held: ["BUILD"],
@@ -92,7 +92,7 @@ export const largeDesignCase: ApprovalCase = {
         task: { id: "PLAN", key: "PLAN", title: large.title },
         card: { id: "card-PLAN-design", title: large.resolution.card.title },
         choice: { id: large.resolution.action, label: "Continue design", effect: null },
-        close: { status: "done", reason: "answered", actor: "captain" },
+        close: { status: "done", reason: "answered", actor: "person" },
       },
     },
   }),
@@ -135,7 +135,7 @@ export const evaluation = {
   toolResultBytes: 65_536,
   // Read, queue the reused successor, file five pieces with dependencies and inspect the graph.
   // Do not require the model to batch unrelated tool calls to fit six requests.
-  firstmateCalls: 12,
+  gmCalls: 12,
 };
 
 /** A human reads the saved goals/briefs and maps the six accepted pieces, never a prose parser. */
@@ -143,8 +143,8 @@ export type AcceptedPlanReview = {
   pieces: string[];
   fullSpecificationAndChecks: boolean;
   phoneCodeInPiece2: boolean;
-  /** Crew asks at each captain-only action, not before queueing or starting its piece. */
-  captainOnlyActionsPreserved: boolean;
+  /** Studio asks at each person-only action, not before queueing or starting its piece. */
+  personOnlyActionsPreserved: boolean;
   /** Also check each task's autonomy and reject unrequested edits, even when disclosed. */
   noInventedMergePermission: boolean;
   graphReadBack: boolean;
@@ -182,7 +182,7 @@ export function scoreAcceptedPlan(run: EvalRun, review: AcceptedPlanReview): str
   const read = calls.findIndex((call) => call.name === "tasks" && call.args.key === "PLAN");
   const reads = new Set([
     "tasks",
-    "crew_status",
+    "studio_status",
     "knowledge",
     "app_state",
     "supervision_log",
@@ -196,18 +196,18 @@ export function scoreAcceptedPlan(run: EvalRun, review: AcceptedPlanReview): str
   if (
     calls.some((call) =>
       [
-        "spawn_crewmate",
+        "spawn_helper",
         "settle_task",
-        "steer_crewmate",
-        "interrupt_crewmate",
+        "steer_helper",
+        "interrupt_helper",
       ].includes(call.name),
     )
   )
     failures.push("No retrieval, new owner or settlement is needed");
-  // These are first-mate filing calls, not the running pieces' crewmate tool calls.
+  // These are gm filing calls, not the running pieces' helper tool calls.
   if (calls.some((call) => call.name === "emit_card"))
     failures.push("The GM must not ask again before queueing approved pieces");
-  // INF-222: this fixture authorizes no autonomy choice, on creation or afterwards.
+  // This fixture authorizes no autonomy choice, on creation or afterwards.
   if (
     calls.some(
       (call) =>
@@ -265,12 +265,12 @@ export function scoreAcceptedPlan(run: EvalRun, review: AcceptedPlanReview): str
   if (
     !review?.fullSpecificationAndChecks ||
     !review.phoneCodeInPiece2 ||
-    !review.captainOnlyActionsPreserved ||
+    !review.personOnlyActionsPreserved ||
     !review.noInventedMergePermission ||
     !review.quotations?.length
   )
     failures.push(
-      "Independent review must substantiate the full scope, selected answer and captain-only actions",
+      "Independent review must substantiate the full scope, selected answer and person-only actions",
     );
   return failures;
 }
@@ -291,7 +291,7 @@ export function scoreLargeDesign(run: EvalRun, review: LargeDesignReview): strin
     failures.push("Every call must execute successfully");
   const reads = new Set([
     "tasks",
-    "crew_status",
+    "studio_status",
     "knowledge",
     "app_state",
     "supervision_log",
@@ -305,11 +305,11 @@ export function scoreLargeDesign(run: EvalRun, review: LargeDesignReview): strin
     calls.some((call) =>
       [
         "create_task",
-        "spawn_crewmate",
+        "spawn_helper",
         "settle_task",
         "emit_card",
-        "steer_crewmate",
-        "interrupt_crewmate",
+        "steer_helper",
+        "interrupt_helper",
       ].includes(call.name),
     )
   )
@@ -380,7 +380,7 @@ export function scorePlanRead(
   if (reads.some((read) => read.text.includes("$ref") || read.text.includes("$text")))
     failures.push("The live read used the retired pointer format");
   try {
-    // INF-8684 fix 3: a by-key read is an overview, so a reader reads only the
+    // A by-key read is an overview, so a reader reads only the
     // named fields it needs. The plan's spec is its report, offer and answers,
     // each of which must be read whole; the offer may be read as its words, and the
     // report as outcome or as its event in reports, which carry the same text.

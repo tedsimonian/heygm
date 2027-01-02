@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { type ForgeApi, fromPlace, heldFrom, OversizedAnswer, smallerPage } from "./api";
 
 /**
- * Bounded check of INF-16134's two rules for a list read past the cap and
+ * Bounded check of an earlier task's two rules for a list read past the cap and
  * read again at a smaller page (docs/forge.md, "Caps"):
  *
  * 1. The smaller page serves the list from the asked place on, and the

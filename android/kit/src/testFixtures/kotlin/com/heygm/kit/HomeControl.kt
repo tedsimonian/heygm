@@ -7,7 +7,7 @@ import java.util.UUID
 
 /**
  * Asks a test home, or the runner's emulator control, for one of its controls. The emulator's network can drop under an
- * ask (INF-17321), which ends the connection with a reset, no answer or part of one. The ask then goes again under the
+ * ask, which ends the connection with a reset, no answer or part of one. The ask then goes again under the
  * same name, and `controlListener` (tests/helpers/phoneControlBody.ts) answers a name it has run from that run, so a
  * control runs once however often its answer is lost.
  */

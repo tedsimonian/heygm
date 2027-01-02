@@ -10,7 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The merge card's step lines on Android, as the Mac's `stepMomentLines` draws them (INF-14081's approved plan, part
+ * The merge card's step lines on Android, as the Mac's `stepMomentLines` draws them (an approved plan, part
  * step-moment: "Strips show the pick"): a step waiting for a tag or an outside event says so under it, and a step that
  * waits only for the merge adds nothing, since the lead already says it. The iPhone's `PhoneStepMomentLinesTests` reads
  * the same steps.

@@ -3,8 +3,8 @@ import type { HomeMoveProgress, HomeMoveStep } from "@shared/homeMove";
 import { LISTED_AT } from "./devicesTab";
 
 /**
- * A first mate move as the move panel's browser tests draw it
- * (docs/devices.md, "Where a move stands"): the captain's own move, 3
+ * A GM move as the move panel's browser tests draw it
+ * (docs/devices.md, "Where a move stands"): the person's own move, 3
  * started tasks, 2.3 GB of projects and a record of 154.6 GB in 1,204,311
  * files, 50 minutes in.
  */

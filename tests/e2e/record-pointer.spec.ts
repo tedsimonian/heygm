@@ -9,7 +9,7 @@ import {
 import { pressKey, untilFocused } from "./windowKeys";
 
 /**
- * INF-1140: a native pointer press still opens/closes an Activity line when
+ * A native pointer press still opens/closes an Activity line when
  * the read bridge pushes between down and up. The real stored report and
  * renderer run in isolated Electron; the stand-in bridge orders the update,
  * never the browser click. No shared resource beyond the desktop lane.
@@ -19,7 +19,7 @@ test("Activity keeps a native press across live updates, including growing folde
   try {
     const { page } = app;
     const detail = await mountPointerRecord(page);
-    // INF-2361: the fixture must run the served, composed program without
+    // The fixture must run the served, composed program without
     // relaxing its policy. A different inline program still cannot execute.
     const untrustedRan = await page.evaluate(() => {
       const marker = "__record_pointer_untrusted__";
@@ -127,7 +127,7 @@ test("Activity keeps a native press across live updates, including growing folde
   }
 });
 
-/** INF-1484 W1: a live Activity repaint must not close retained raw details.
+/** An earlier task W1: a live Activity repaint must not close retained raw details.
  * Real TaskService brief, actual Chromium/renderer/keyboard; the existing read bridge
  * only orders folded action arrivals. No provider, shared effect or device is required.
  */

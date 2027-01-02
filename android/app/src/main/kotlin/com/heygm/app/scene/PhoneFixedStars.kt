@@ -10,14 +10,14 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Fixed stars, as the desktop places them (src/renderer/src/character/crew/fixedStars.ts): a crewmate whose task the
+ * Fixed stars, as the desktop places them (src/renderer/src/character/studio/fixedStars.ts): a helper whose task the
  * Tasks list shows under Pinned leaves its orbit for a fixed place in the sky - a loose zigzag grown both ways from the
  * upper-left diagonal, then the lower right, the upper right and the lower left - joined by a hairline in pin order
  * within each corner. The numbers come from the desktop owner through PhoneSceneData.generated.json; the places are in
  * desktop scene pixels, which the scene draws at its ring scale.
  */
 object PhoneFixedStars {
-    /** One occupied orbit as the stars see it: its plane and the radius its idle crew sit at. */
+    /** One occupied orbit as the stars see it: its plane and the radius its idle studio sit at. */
     data class Orbit(val plane: Int, val radius: Double)
 
     /** The places for `count` stars in pin order, and index pairs of the neighbours joined within one corner. */
@@ -26,7 +26,7 @@ object PhoneFixedStars {
     val tuning get() = CharacterCatalog.shared.fixedStars
 
     /**
-     * The occupied orbits of a computer's crew, as the desktop's orbit hands them to the stars: each orbit with crew, at
+     * The occupied orbits of a computer's studio, as the desktop's orbit hands them to the stars: each orbit with studio, at
      * its desktop radius lifted by the idle offset. A star keeps its orbit membership, so `counts` holds it too.
      */
     fun orbits(counts: List<Int>): List<Orbit> {
@@ -46,7 +46,7 @@ object PhoneFixedStars {
     }
 
     /**
-     * The constellation's places for `count` stars over `orbits`, in desktop scene pixels from the first mate's center
+     * The constellation's places for `count` stars over `orbits`, in desktop scene pixels from the GM's center
      * (screen axes, y down): the desktop's `skyPlaces`, step for step.
      */
     fun places(count: Int, orbits: List<Orbit>): Places {
@@ -116,7 +116,7 @@ object PhoneFixedStars {
         if (settled) 0.0 else tuning.twinkle * sin(now * tuning.twinkleRate + seed * 11)
 
     /**
-     * A crewmate's own steady seed, 0..<1, from its task id: the desktop draws one at random when it spawns, and the phone
+     * A helper's own steady seed, 0..<1, from its task id: the desktop draws one at random when it spawns, and the phone
      * has none, so this keeps each star's breath its own across launches. FNV-1a over the id's UTF-8, as the iPhone hashes it.
      */
     fun seed(id: String): Double {

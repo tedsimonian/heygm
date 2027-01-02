@@ -161,7 +161,7 @@ function unlockWords(source: LiveVoiceSource, reason: LiveVoiceLock): string | u
 }
 
 /**
- * Every source as the list draws it. A first mate's computer from before
+ * Every source as the list draws it. A GM's computer from before
  * the catalog sends only the voices its sign-ins reach, so only those show.
  */
 export function catalogOf(view: LiveVoiceView): LiveVoiceCatalog[] {
@@ -218,7 +218,7 @@ export function LiveVoiceGroup({
   /**
    * Whether Decisions keeps a Gemini key. The two keys stay apart, each spent
    * only through its own broker in Secrets, so a locked Google row says so
-   * (INF-16350's plan) rather than leave that key looking like it counts.
+   * (a plan) rather than leave that key looking like it counts.
    */
   decisionsGeminiKept?: boolean;
 }) {
@@ -231,7 +231,7 @@ export function LiveVoiceGroup({
    * so the line names the tried model, never the pick.
    */
   const [checked, setChecked] = useState<LiveVoiceModel | null>(null);
-  /** A pick the first mate's computer refused, beside its row. */
+  /** A pick the GM's computer refused, beside its row. */
   const [refusal, setRefusal] = useState<{ key: string; text: string } | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** The key as it is typed, cleared once kept or the dialog closes. */
@@ -370,7 +370,7 @@ export function LiveVoiceGroup({
         ?.source;
 
   // A pick no row carries - a voice its provider no longer lists, or a provider an older
-  // first mate's computer leaves out - is still named, so the list never reads as nothing picked.
+  // GM's computer leaves out - is still named, so the list never reads as nothing picked.
   const pickDrawn =
     !view.pick ||
     catalog.some((entry) =>
@@ -389,7 +389,7 @@ export function LiveVoiceGroup({
         role="radiogroup"
         aria-label={m.settingsLiveVoiceHeading()}
         data-live-voice-list=""
-        className="fm-choices-list"
+        className="gm-choices-list"
       >
         <ChoiceRow
           checked={!view.pick}

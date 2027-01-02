@@ -3,7 +3,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 
-// INF-1083's proof for unit tests: tests/wait-window.test.ts starts this file's
+// HGM-1083's proof for unit tests: tests/wait-window.test.ts starts this file's
 // runs, freezes the whole run - vitest, its worker and the writer - once a
 // wait writes `waiting`, and lets it go once `done` appears, then reads each
 // test's result from vitest's own report. Neither wait names a window, so each

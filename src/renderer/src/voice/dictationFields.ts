@@ -1,7 +1,7 @@
 /**
  * The fields besides the main message that the dictation key can write into
  * (docs/composer.md, "Voice"): a card's reply, a note's comment and the
- * crewmate's message box offer themselves here while they are on the page,
+ * helper's message box offer themselves here while they are on the page,
  * and the one with focus takes the next recording. The voice store holds
  * whichever field that was and names none of them.
  */

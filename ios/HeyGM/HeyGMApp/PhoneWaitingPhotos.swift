@@ -27,8 +27,8 @@ struct PhonePhotoChips: View {
     var here = true
     let focusField: () -> Void
     @Environment(PhoneMessageContext.self) private var messageContext
-    /// Crew browsing owns the same keys beside the message box or a record in the panel's place, so it ends a ring too.
-    private var mayRing: Bool { here && !messageContext.crewBrowsing }
+    /// Studio browsing owns the same keys beside the message box or a record in the panel's place, so it ends a ring too.
+    private var mayRing: Bool { here && !messageContext.studioBrowsing }
 
     private static let side: CGFloat = 44
     private static let target: CGFloat = 28

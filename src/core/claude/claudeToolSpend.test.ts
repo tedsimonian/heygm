@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createNormalizerState, fmEventsFromClaudeMessage } from "./claudeEvents";
+import { createNormalizerState, gmEventsFromClaudeMessage } from "./claudeEvents";
 
 /**
  * How Claude's calls are sized (docs/usage.md, "Tools and skills"). The
@@ -23,7 +23,7 @@ const skillText = (text: string) => ({
 function ends(messages: unknown[]) {
   const state = createNormalizerState();
   return messages.map((message) =>
-    fmEventsFromClaudeMessage(message, "t", state).events.flatMap((event) =>
+    gmEventsFromClaudeMessage(message, "t", state).events.flatMap((event) =>
       event.type === "tool_end" ? [event] : [],
     ),
   );

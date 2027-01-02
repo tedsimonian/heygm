@@ -237,9 +237,9 @@ describe("Check for new models on a Codex account", () => {
     vi.unstubAllEnvs();
   });
 
-  // Intent: INF-12506's finding 1, which the captain chose to build: the
+  // Intent: Which the person chose to build: the
   // check "answers the version asked as, the catalog's date and any offered
-  // model this version cannot run"; and the captain's answer on its review,
+  // model this version cannot run"; and the person's answer on its review,
   // "Name models Pi leaves out on purpose separately": GPT-5.5 never runs
   // with a ChatGPT account, so no newer catalog brings it.
   it("names an offered model the catalog lacks apart from GPT-5.5, and never a hidden row", async () => {
@@ -273,7 +273,7 @@ describe("Check for new models on a Codex account", () => {
     expect(answer).toEqual({
       outcome: "checked",
       list: {
-        // INF-16348's approved plan, part 2: the answer names which program
+        // An approved plan, part 2: the answer names which program
         // the version belongs to, since a Claude account's now names one too.
         client: "codex",
         clientVersion: CODEX_MODELS_CLIENT_VERSION,

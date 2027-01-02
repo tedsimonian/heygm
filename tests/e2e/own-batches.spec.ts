@@ -40,7 +40,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const PASSED = [{ name: "unit-tests", status: "completed", conclusion: "success" }];
 const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }];
-// INF-5097: the journeys never ran on the held batch, so its send-back names them.
+// The journeys never ran on the held batch, so its send-back names them.
 const FAILED = [
   { name: "unit-tests", status: "completed", conclusion: "failure" },
   { name: "journeys", status: "completed", conclusion: "skipped" },
@@ -49,7 +49,7 @@ const FAILED = [
 const ORIGIN = "https://github.com/o/meterlab.git";
 
 /**
- * INF-3759 piece 1, the captain's approved plan for batches of their own:
+ * The person's approved plan for batches of their own:
  * "each change is a pushed branch with its saved story and no pull request
  * of its own. The merge click ... keeps the approval at that version and
  * puts the change in line", the app combines the line into one pull request
@@ -57,23 +57,23 @@ const ORIGIN = "https://github.com/o/meterlab.git";
  * that change's pull request does today", a failed batch holds while
  * "changes approved meanwhile wait in line", and Settings → Projects shows
  * a held batch with its pull request, Try again and Send back with a
- * reason, by keys. INF-4759, a bug being fixed: a batch whose stories
+ * reason, by keys. A bug being fixed: a batch whose stories
  * together pass GitHub's description limit still opens, with every change
  * listed and each story once, the ones past the description in the app's
- * own comments, which follow the batch as its changes change. INF-5097
- * piece 1: a change sent back keeps its approval while its crewmate reads
+ * own comments, which follow the batch as its changes change. An earlier task
+ * piece 1: a change sent back keeps its approval while its helper reads
  * why and the checks to run before showing it again; its repair, declared
  * changed work, comes back on a merge card whose Batch check says how often
- * it was sent back and why, and merges once approved. INF-7343's approved
- * plan, the captain's pick "Keep the batch's commit as written, for every
+ * it was sent back and why, and merges once approved. An earlier task's approved
+ * plan, the person's pick "Keep the batch's commit as written, for every
  * one-change batch": a batch of one merges by rebase, not squash, so the
  * host keeps the commit the app wrote and its author.
  *
- * Real git supplies five crewmates' commits and the app's own combine and
+ * Real git supplies five helpers' commits and the app's own combine and
  * push; a disposable GitHub serves a project on batched pull requests,
  * each pushed branch's passing check, the batch pull requests the app
  * opens and their checks, and records each merge, moving the project's
- * default branch as GitHub does. The crewmates' moves are scripted
+ * default branch as GitHub does. The helpers' moves are scripted
  * (`scenarios/ownBatch.ts`). One journey, in the order a day's work takes:
  * its sections share the project and each needs the batch before it.
  * Completion signals are the host's own records: the pull requests opened,
@@ -81,12 +81,12 @@ const ORIGIN = "https://github.com/o/meterlab.git";
  * Requires desktop Electron and local git; no real sign-in or shared pull
  * request.
  */
-test("approved changes of a batched project merge in batches of the captain's own, and a failed batch holds until Settings sends one change back by keys", async () => {
+test("approved changes of a batched project merge in batches of the person's own, and a failed batch holds until Settings sends one change back by keys", async () => {
   test.setTimeout(6 * 60_000);
   const userDataDir = scratchDir("heygm-own-batches-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
-  // GitHub's merge moves the default branch of its own repository, which each crewmate pushes to.
+  // GitHub's merge moves the default branch of its own repository, which each helper pushes to.
   const hosted = hostRepo(github, repoDir, ORIGIN);
   // Each change's own pushed branch passed its check; a batch pull request's
   // checks run until this journey ends them.
@@ -124,7 +124,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
     const cardTitles = async () =>
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
 
-    // Five crewmates each commit a change, save its story and put up its merge card.
+    // Five helpers each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
     await input.fill(ownBatchPrompt("meterlab", changes));
     await input.press("Enter");
@@ -149,12 +149,12 @@ test("approved changes of a batched project merge in batches of the captain's ow
     }
     expect(github.pulls()).toEqual([]);
 
-    // INF-4196: a change with no pull request of its own still has a page to open. Its
+    // A change with no pull request of its own still has a page to open. Its
     // merge card links the branch's name to its compare page on GitHub, which opens on
     // Enter, and its merge says it goes in the next batch.
     await launched.app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
@@ -183,7 +183,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
     await pressKey(link, "Enter");
     await expect
       .poll(() =>
-        launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+        launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
       )
       .toEqual([comparePage]);
 
@@ -263,19 +263,19 @@ test("approved changes of a batched project merge in batches of the captain's ow
     });
     expect(github.deletedBranches()).toEqual([first?.branch, second?.branch]);
 
-    // The third batch's checks fail: it holds, nothing merges, and the first mate hears of it.
+    // The third batch's checks fail: it holds, nothing merges, and the GM hears of it.
     await expect.poll(() => github.pulls().length, { timeout: 30_000 }).toBe(3);
     expect(github.pulls()[2]).toMatchObject({
       number: 102,
       title: batchTitle([{ title: ownBatchTitle("axis") }, { title: ownBatchTitle("grid") }]),
     });
-    // INF-4759: the two stories pass GitHub's description limit together, though each fits
+    // The two stories pass GitHub's description limit together, though each fits
     // alone. The description lists both changes, holds the first story and says one follows;
     // the second follows in the app's own comment, and each story is there once.
     const third = github.pulls()[2];
     await expect.poll(() => github.comments(102).length, { timeout: 30_000 }).toBe(1);
     const told = github.comments(102)[0]?.body ?? "";
-    // Each story sits under its change's title; INF-7476: neither carries hidden story lines.
+    // Each story sits under its change's title; an earlier task: neither carries hidden story lines.
     const storiesOf = (change: Change) =>
       [third?.body ?? "", told]
         .join("\n")
@@ -341,7 +341,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
     await typeInto(why, reason);
     await pressKey(sendBack, "Enter");
 
-    // INF-5097: the project's batch record keeps the one send-back, with the check that never ran.
+    // The project's batch record keeps the one send-back, with the check that never ran.
     await expect
       .poll(
         async () =>
@@ -349,10 +349,10 @@ test("approved changes of a batched project merge in batches of the captain's ow
         { timeout: 30_000 },
       )
       .toMatchObject([{ reason, failed: ["unit-tests"], notRun: ["journeys"] }]);
-    // Its crewmate reads the reason, that this is its first send-back, the check that never ran,
+    // Its helper reads the reason, that this is its first send-back, the check that never ran,
     // the checks to run before showing it again and how to declare the repair under the kept
     // approval. The scripted repair waits here, so the approval is read before it moves.
-    // The crewmate's first batch-sent-back message, read from the provider's user messages.
+    // The helper's first batch-sent-back message, read from the provider's user messages.
     const wake = () =>
       (launched.mockProvider?.requestBodies() ?? [])
         .flatMap((body) => providerMessages(body))
@@ -376,7 +376,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
     ]) {
       expect(sentBack).toContain(words);
     }
-    // Keep the crewmate's message as the provider received it, so a reader sees the words whole.
+    // Keep the helper's message as the provider received it, so a reader sees the words whole.
     await test.info().attach("batch-sent-back request", {
       body: sentBack ?? "",
       contentType: "text/plain",
@@ -408,8 +408,8 @@ test("approved changes of a batched project merge in batches of the captain's ow
     expect(subjects).not.toContain(ownBatchTitle("axis"));
     expect(github.pulls()).toHaveLength(3);
 
-    // INF-5097: the axis crewmate repairs its change in a new version and declares it changed
-    // work, which ends the kept approval and brings a new merge card to the captain. Its Batch
+    // The axis helper repairs its change in a new version and declares it changed
+    // work, which ends the kept approval and brings a new merge card to the person. Its Batch
     // check says the change was sent back once, and its details give the reason, by keys.
     await expect.poll(cardTitles, { timeout: 60_000 }).toContain(ownBatchTitle("axis"));
     expect(saved("axis")?.delivery?.mergeAuthorization?.status).not.toBe("standing");

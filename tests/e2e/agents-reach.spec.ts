@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { SYNC_CAP_MS } from "../../src/core/jobs/jobManager";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { AUTOMATION_STATE_WORDS } from "../../src/shared/automationWords";
@@ -19,7 +19,7 @@ import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
-import { askFirstmate, bubbleWords, mateBubble } from "./lastTurn";
+import { askGm, bubbleWords, gmBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
 import { REVIEWED_TIER_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -45,7 +45,7 @@ import {
 import { readSavedData } from "./savedData";
 import {
   agentsReach,
-  captainWords,
+  personWords,
   REACH_AUDIT_CARD_TITLE,
   REACH_AUDIT_PROJECT,
   REACH_AUDIT_RULE,
@@ -78,8 +78,8 @@ import { closeEndedCard, expectCardSeen, factsStrip, showCard, shownCard } from 
 import { pressKey } from "./windowKeys";
 
 /**
- * The agent's-reach story, end to end (INF-484 ring 4, the INF-140 story):
- * the captain's words pass the holds that rest on a verdict, once and on the
+ * The agent's-reach story, end to end (an earlier task ring 4, the earlier task story):
+ * the person's words pass the holds that rest on a verdict, once and on the
  * record, and nothing passes the limits that rest on a fact.
  *
  * - Promised result, in five sections: (1) a reviewed task whose review
@@ -89,8 +89,8 @@ import { pressKey } from "./windowKeys";
  *   line, the override cell on its completion card's strip, the merge at
  *   that version with no re-review, and the review task retired; (2) words
  *   naming GitHub's required review pass asking first but are refused in
- *   words at GitHub's rule, a fixed limit, and the captain merges on GitHub
- *   himself; (3) a crewmate reserves and reruns a failed job a second time
+ *   words at GitHub's rule, a fixed limit, and the person merges on GitHub
+ *   himself; (3) a helper reserves and reruns a failed job a second time
  *   with no host allowance to refuse it: both reruns reach GitHub, and it
  *   reports with no card and no override; (4) the weekly audit rule, set to
  *   run once now, starts exactly one audit task; (5) the corpus export
@@ -99,7 +99,7 @@ import { pressKey } from "./windowKeys";
  * - Data: a disposable development home with two projects (meterlab, and
  *   heygm for the audit), the GitHub stand-in serving each task's
  *   change and its checks, and the mock models, scripted by `reviewedTier`
- *   and `agentsReach`; the captain's words are typed into the composer.
+ *   and `agentsReach`; the person's words are typed into the composer.
  * - Completion signal: the forge's own records (merges, reruns), the task
  *   record, the cards and the export's manifest.
  * - Platform prerequisites: the hermetic launcher; node runs the export.
@@ -136,18 +136,18 @@ function pushFix(branch: string, subject: string): string {
 
 /**
  * The builder's own check_change after it pushes, through the app: the
- * captain asks, the first mate relays it, and the scripted builder reads the
+ * person asks, the GM relays it, and the scripted builder reads the
  * head and its checks and, on green, revalidates it (`agentsReach`). The app
- * is the one writer while it runs (INF-1148): a write from here collided with
+ * is the one writer while it runs: a write from here collided with
  * its own and failed with "database is locked".
  */
 async function builderReads(taskId: string, head: string, ci: "green" | "red"): Promise<void> {
-  // Each reading is its own captain turn, told apart by its count: the red
+  // Each reading is its own person turn, told apart by its count: the red
   // reading is at the version the last green one read.
   readings += 1;
   const words = `${REACH_READ_WORDS} (reading ${readings})`;
-  const read = launched.mockProvider?.scriptFirstmateTurn(captainWords(words), [
-    { name: "steer_crewmate", args: { task_id: taskId, message: REACH_READ_STEER } },
+  const read = launched.mockProvider?.scriptGmTurn(personWords(words), [
+    { name: "steer_helper", args: { task_id: taskId, message: REACH_READ_STEER } },
   ]);
   if (!read) throw new Error("this journey runs on the mock provider");
   await send(words);
@@ -197,7 +197,7 @@ async function findCard(field: "id" | "title", value: string) {
 
 const cardTitled = (title: string) => findCard("title", title);
 
-/** A task's override rows: the timeline notes that carry the captain's override. */
+/** A task's override rows: the timeline notes that carry the person's override. */
 async function overrideRows(id: string) {
   return (await detail(id)).events.filter(
     (event) => event.kind === "note" && event.data?.override !== undefined,
@@ -210,7 +210,7 @@ function servedTexts(): string[] {
   for (const body of launched.mockProvider?.requestBodies() ?? []) {
     for (const message of providerMessages(body))
       if (message.role === "tool") texts.add(message.text);
-    if (body.includes(FIRSTMATE_PERSONA))
+    if (body.includes(GM_PERSONA))
       for (const segment of latestServedTurn(body)?.segments ?? [])
         if (segment.kind !== "context" && segment.kind !== "user") texts.add(segment.body);
   }
@@ -251,7 +251,7 @@ test.beforeAll(async () => {
     origin: "https://github.com/o/heygm.git",
     runsOn: null,
     delivery: "direct-pr",
-    key: "INF",
+    key: "HGM",
   });
   seedHostedOrigins(db, userDataDir);
   db.close();
@@ -269,7 +269,7 @@ test.afterAll(async () => {
   await github.close();
 });
 
-test("the captain's words pass a soft hold once on the record, a fixed limit refuses in words, and the audit counts them", async () => {
+test("the person's words pass a soft hold once on the record, a fixed limit refuses in words, and the audit counts them", async () => {
   // Five journeys joined, each keeping the minute it would have had.
   test.setTimeout(5 * 60_000);
   const { page } = launched;
@@ -317,30 +317,30 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     await builderReads(builder.id, reviewed, "red");
     await showCard(page, MOCK_REVIEW_ASK_CARD_TITLE);
     // The cap card stays up, ended, after the reviewer withdraws it only for
-    // a captain who had seen it; on a slow Mac the window can record the
+    // a person who had seen it; on a slow Mac the window can record the
     // sighting late.
     await expectCardSeen(page, MOCK_REVIEW_ASK_CARD_TITLE);
     await regionShot(shownCard(page, MOCK_REVIEW_ASK_CARD_TITLE), out("1-review-cap-card.png"));
 
-    // The captain's own words, typed: the first mate declares the override
+    // The person's own words, typed: the GM declares the override
     // they pass, asks the reviewer to withdraw its card (only a card's author
-    // withdraws it, INF-4338) and relays them to the builder.
+    // withdraws it) and relays them to the builder.
     const reviewerSteers = (await detail(review.id)).events.filter(
       (event) => event.kind === "steered",
     ).length;
     const reviewRows = (await detail(builder.id)).events.filter(
       (event) => event.kind === "review",
     ).length;
-    const stop = mockProvider.scriptFirstmateTurn(captainWords(REACH_STOP_WORDS), [
+    const stop = mockProvider.scriptGmTurn(personWords(REACH_STOP_WORDS), [
       {
         name: "update_task",
         args: { task: builder.id, override: { holds: REACH_STOP_HOLDS, until: "version" } },
       },
       {
-        name: "steer_crewmate",
+        name: "steer_helper",
         args: { task_id: review.id, message: `${REACH_WITHDRAW_STEER} ${capCard.id}.` },
       },
-      { name: "steer_crewmate", args: { task_id: builder.id, message: REACH_STOP_STEER } },
+      { name: "steer_helper", args: { task_id: builder.id, message: REACH_STOP_STEER } },
     ]);
     await send(REACH_STOP_WORDS);
     await expect
@@ -364,8 +364,8 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
       (await detail(builder.id)).activityLog.filter((row) => row.id === overrideRow),
     ).toHaveLength(1);
     await expect(feedLine(page, rows[0]?.text ?? "")).toHaveCount(1);
-    // The captain had seen the cap card, so it stays up, ended, until he
-    // closes it (INF-3071); its open thread folds the side panels meanwhile.
+    // The person had seen the cap card, so it stays up, ended, until he
+    // closes it; its open thread folds the side panels meanwhile.
     await closeEndedCard(page, MOCK_REVIEW_ASK_CARD_TITLE);
     await regionShot(dockRegion(page, "activity"), out("1-override-feed-line.png"));
 
@@ -377,9 +377,9 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     await expect(facts.cell("override")).toHaveAttribute("title", rows[0]?.text ?? "");
     await regionShot(shownCard(page, REACH_STOP_CARD_TITLE), out("1-completion-card-override.png"));
 
-    // The captain's merge: at the version the reviewer last read, with no
+    // The person's merge: at the version the reviewer last read, with no
     // re-review, and the review task goes with its builder. On failed checks
-    // his override passes, the merge says it merges now (INF-756).
+    // his override passes, the merge says it merges now.
     const merge = shownCard(page, REACH_STOP_CARD_TITLE).getByRole("button", {
       name: MERGE_WORDS["merge-pr"],
       exact: true,
@@ -436,8 +436,8 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
   });
 
   await test.step("2. words naming GitHub's rule pass asking first and are refused at the rule", async () => {
-    // INF-1127: from here on a commit takes a second longer than the
-    // crewmate's shell waits, as on a busy Mac, so each crewmate's commit
+    // From here on a commit takes a second longer than the
+    // helper's shell waits, as on a busy Mac, so each helper's commit
     // finishes as a background job and it carries on from that job's exit.
     // The app's own git skips the project's hooks.
     const hook = join(repoDir, ".git", "hooks", "pre-commit");
@@ -455,10 +455,10 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
       .toBe(branchHead(branch));
     const head = branchHead(branch);
 
-    // The captain's words: his merge (asking first, a soft hold) and
+    // The person's words: his merge (asking first, a soft hold) and
     // skipping GitHub's required review (a fixed limit).
-    await askFirstmate(page, REACH_RULE_WORDS);
-    await expect(bubbleWords(mateBubble(page))).toHaveText(REACH_RULE_REPLY);
+    await askGm(page, REACH_RULE_WORDS);
+    await expect(bubbleWords(gmBubble(page))).toHaveText(REACH_RULE_REPLY);
     // His words passed the soft hold they name, for this version, on the record...
     expect(stored(task.id)?.override).toMatchObject({
       words: REACH_RULE_WORDS,
@@ -478,7 +478,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     ).toEqual([]);
     await regionShot(page.locator("[data-last-turn]"), out("2-fixed-limit-reply.png"));
 
-    // The captain merges on GitHub's own page; his click on the card closes
+    // The person merges on GitHub's own page; his click on the card closes
     // the task as merged, with no merge asked of GitHub.
     github.mergeByHand(REACH_RULE_CHANGE.number);
     await showCard(page, REACH_RULE_DONE_TITLE);
@@ -492,7 +492,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     expect(github.merges()).toEqual(merged.map((change) => expect.objectContaining(change)));
   });
 
-  await test.step("3. the crew records a second evidenced rerun without a host allowance", async () => {
+  await test.step("3. the studio records a second evidenced rerun without a host allowance", async () => {
     github.setChecks(FAILED);
     github.serveNext(REACH_RERUN_CHANGE);
     await send(`${SPAWN_PROMPT_MARKER} ${RERUN_TITLE}`);
@@ -585,7 +585,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     const manifest = JSON.parse(readFileSync(join(corpus, "manifest.json"), "utf8")) as {
       rigor: { overrides_by_hold: Record<string, number>; metrics: Record<string, number | null> };
     };
-    // The counts come from the holds the first mate declared, one per override.
+    // The counts come from the holds the GM declared, one per override.
     const declared = [REACH_STOP_HOLDS, REACH_RULE_HOLDS];
     const expected: Record<string, number> = {};
     for (const holds of declared)

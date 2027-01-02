@@ -1,7 +1,7 @@
 /**
- * INF-64 piece 3 / INF-80: versioned TestFlight delivery. Apple reads never mutate account
- * state; the one Apple writer only adds a build Apple confirmed to external testing (INF-1784),
- * and the one GitHub writer only tags that build's source (INF-7716's plan, part 4).
+ * Versioned TestFlight delivery. Apple reads never mutate account
+ * state; the one Apple writer only adds a build Apple confirmed to external testing,
+ * and the one GitHub writer only tags that build's source (a plan, part 4).
  */
 import { createPrivateKey, sign } from "node:crypto";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";

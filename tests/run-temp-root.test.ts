@@ -416,7 +416,7 @@ describe("the run's private temp root", () => {
     const killedUnit = join(shared, "heygm-runs", `unit-${exited.pid}-KILLED`);
     const killedE2e = join(shared, "heygm-runs", `e2e-${exited.pid}-KILLED`);
     const live = join(shared, "heygm-runs", `e2e-${process.pid}-LIVE00`);
-    mkdirSync(join(killedUnit, "heygm-crew-abcdef"), { recursive: true });
+    mkdirSync(join(killedUnit, "heygm-studio-abcdef"), { recursive: true });
     mkdirSync(join(killedE2e, "heygm-home-abcdef"), { recursive: true });
     mkdirSync(live, { recursive: true });
 
@@ -452,7 +452,7 @@ describe("shared-code process-state guard", () => {
     120_000,
   );
 
-  // INF-13412: a shared unit file that loaded electron-builder's icon converter
+  // A shared unit file that loaded electron-builder's icon converter
   // left source-map-support's stack formatter in its worker, and a later file's
   // statement census named a compiled line; the guard fails the file that loads it.
   it("refuses a file that replaces the worker's stack formatter", () => {
@@ -467,7 +467,7 @@ describe("shared-code process-state guard", () => {
 
   // A shared unit file that autospied node:fs left ReadStream's open spied, and
   // later files in its worker hung on a file hash whose read stream never
-  // opened (replyFiles.restart and crewSteer.pictures on Linux); the guard
+  // opened (replyFiles.restart and studioSteer.pictures on Linux); the guard
   // fails the file that leaves the spies.
   it("refuses a file that leaves Vitest spies on node:fs's own objects", () => {
     const run = runFixture(
@@ -480,8 +480,8 @@ describe("shared-code process-state guard", () => {
     expect(run.output).toContain('"fs.ReadStream.prototype.open"');
   }, 120_000);
 
-  // A crew computer's shell already holds the value the Claude SDK writes on import
-  // (INF-9787, fix 8): the guard still refuses the write there, as it does on CI.
+  // A studio computer's shell already holds the value the Claude SDK writes on import:
+  // the guard still refuses the write there, as it does on CI.
   it("refuses the Claude SDK's directory write when the shell already holds it", () => {
     const run = runFixture(
       scratchDir("heygm-shared-code-"),

@@ -1,39 +1,39 @@
 /**
- * Every failed start reaches the first mate (INF-13490, from INF-13480's
- * answer, which the captain chose to build): the inbox drops a wake that
+ * Every failed start reaches the GM (from an earlier task's
+ * answer, which the person chose to build): the inbox drops a wake that
  * repeats its lane's last one for five minutes (docs/inbox.md, "Dedupe by
  * what a wake says"), and a retry that failed as the start before it did
  * was dropped as one, so a restarted task sat unheard for two hours. So
- * does every start the first mate asks for that ends in a wait its tile
- * does not name (INF-14123): start_now's answer promised it that wake. Each
- * case drives a real CrewSupervisor through the crew harness and puts its
- * wakes through the first mate's real inbox.
+ * does every start the GM asks for that ends in a wait its tile
+ * does not name: start_now's answer promised it that wake. Each
+ * case drives a real StudioSupervisor through the studio harness and puts its
+ * wakes through the GM's real inbox.
  */
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   type SetupExtras,
   setup,
   workComputer,
-} from "../../../tests/helpers/crewHarness";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+} from "../../../tests/helpers/studioHarness";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** How many events follow the first failed start in each order checked; each one more is eight times the orders. */
 const EVENTS_AFTER = 3;
 
-/** What the start that stalled the captain's task said. */
+/** What the start that stalled the person's task said. */
 const NO_REF = "The starting ref could not be bundled.";
 
 /**
- * Every order of `EVENTS_AFTER` of `events`, in which the first mate reads
+ * Every order of `EVENTS_AFTER` of `events`, in which the GM reads
  * each wake as it comes, and every order of one event fewer, in which it
  * reads none.
  */
@@ -50,34 +50,32 @@ function runsOf<Event>(events: readonly Event[]): { order: Event[]; reads: boole
 
 /** `kind` names the wakes `read` and `unread` count; a restart keeps the computers `extras` name. */
 function world(extras: SetupExtras = {}, kind = "queued-start-failed") {
-  const harness = setup(fakeCrewmate(), extras);
+  const harness = setup(fakeHelper(), extras);
   const { inbox, workspace, tasks } = harness;
   const wired = (supervisor: typeof harness.supervisor) => {
-    supervisor.setFirstmateHooks({
+    supervisor.setGmHooks({
       notifyOp: (wake, origin, ref) =>
-        inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref) ?? undefined,
-      notifyCaptainChoice: () => {},
+        inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref) ?? undefined,
+      notifyPersonChoice: () => {},
       retryConverse: () => {},
     });
     return supervisor;
   };
   let supervisor = wired(harness.supervisor);
   const wakes = (taskId: string) =>
-    inbox
-      .allFor(FIRSTMATE_RECIPIENT)
-      .filter((row) => row.ref === taskId && row.facts?.kind === kind);
+    inbox.allFor(GM_RECIPIENT).filter((row) => row.ref === taskId && row.facts?.kind === kind);
   return {
     tasks,
     workspace,
     supervisor: () => supervisor,
-    /** The first mate's turn on its lane: it reads every wake there, and each is acked. */
+    /** The GM's turn on its lane: it reads every wake there, and each is acked. */
     read: (taskId: string) => {
       const rows = wakes(taskId);
       inbox.ack(rows.map((row) => row.id));
       return rows.map((row) => renderWake(row));
     },
     unread: (taskId: string) => wakes(taskId).length,
-    /** The first mate's start_now, through the end of the start it asked for. */
+    /** The GM's start_now, through the end of the start it asked for. */
     startNow: async (taskId: string) => {
       await supervisor.starts.startQueuedNow(taskId);
       await supervisor.starts.startingBehind(taskId);
@@ -88,7 +86,7 @@ function world(extras: SetupExtras = {}, kind = "queued-start-failed") {
       supervisor = wired(
         reboot(
           { ...harness, workspace: harness.realWorkspace ?? (workspace as never) },
-          async () => fakeCrewmate(),
+          async () => fakeHelper(),
           extras.machines ? { machines: extras.machines } : {},
         ),
       );
@@ -97,7 +95,7 @@ function world(extras: SetupExtras = {}, kind = "queued-start-failed") {
 }
 
 describe("a failed start's wake", () => {
-  it("reaches the first mate again when its retry fails the same way seconds later", async () => {
+  it("reaches the GM again when its retry fails the same way seconds later", async () => {
     const { supervisor, workspace, read, startNow } = world();
     vi.mocked(workspace.createTaskWorktree).mockRejectedValue(new Error(NO_REF));
     const { taskId, started } = await supervisor().intake.commission({
@@ -106,18 +104,18 @@ describe("a failed start's wake", () => {
     });
     await started;
     expect(read(taskId)).toEqual([
-      `[fm-op] task ${taskId} "Redraft", which you started, could not start: The starting ref could not be bundled. It is still open with nothing running, so spawn no replacement: update_task start_now tries it again, or update_task drop removes it.`,
+      `[gm-op] task ${taskId} "Redraft", which you started, could not start: The starting ref could not be bundled. It is still open with nothing running, so spawn no replacement: update_task start_now tries it again, or update_task drop removes it.`,
     ]);
     await vi.advanceTimersByTimeAsync(6_000);
     await startNow(taskId);
     expect(read(taskId)).toEqual([
-      `[fm-op] task ${taskId} "Redraft", which you started, could not start again, for the same reason as its last failed start: The starting ref could not be bundled. It is still open with nothing running, so spawn no replacement: change what stopped it before update_task start_now tries it again, or update_task drop removes it.`,
+      `[gm-op] task ${taskId} "Redraft", which you started, could not start again, for the same reason as its last failed start: The starting ref could not be bundled. It is still open with nothing running, so spawn no replacement: change what stopped it before update_task start_now tries it again, or update_task drop removes it.`,
     ]);
   });
 
   /**
    * The rule, over every order of `EVENTS_AFTER` events after a first
-   * failed start whose wake the first mate reads as it comes, and of one
+   * failed start whose wake the GM reads as it comes, and of one
    * event fewer when it reads none: a failed start someone asked for is one
    * wake of its own, and the app's own tries of a task still in line are
    * one wake until a start someone asked for, or a restart, comes between.
@@ -127,7 +125,7 @@ describe("a failed start's wake", () => {
       "asked",
       "early",
       "sign-in",
-      "captain",
+      "person",
       "waits",
       "own",
       "own-stops",
@@ -153,9 +151,9 @@ describe("a failed start's wake", () => {
         refuse(signIn);
         await startNow(taskId);
       },
-      captain: async (taskId) => {
+      person: async (taskId) => {
         refuse(new Error(NO_REF));
-        await supervisor().starts.startQueuedNow(taskId, { audience: "captain" });
+        await supervisor().starts.startQueuedNow(taskId, { audience: "person" });
       },
       waits: async (taskId) => {
         vi.spyOn(supervisor().placement, "placeForStart").mockImplementationOnce(() => {
@@ -169,7 +167,7 @@ describe("a failed start's wake", () => {
           refuse(signIn);
           return supervisor().resumeForgeSignInTasks("github.com");
         }
-        tasks.updateFields(taskId, { startPolicy: "when-ready" }, "captain");
+        tasks.updateFields(taskId, { startPolicy: "when-ready" }, "person");
         routeFails();
         await supervisor().watch.sweepGates(Date.now());
       },
@@ -178,7 +176,7 @@ describe("a failed start's wake", () => {
         // in the very words of a try before its claim, as a full disk would.
         vi.spyOn(supervisor().starts, "startTask").mockRejectedValueOnce(new Error(NO_REF));
         tasks.placement.setGate(taskId, null, "lifted");
-        tasks.updateFields(taskId, { startPolicy: "when-ready" }, "captain");
+        tasks.updateFields(taskId, { startPolicy: "when-ready" }, "person");
         await supervisor().watch.sweepGates(Date.now());
       },
       restart,
@@ -230,8 +228,8 @@ describe("a failed start's wake", () => {
 describe("an asked start's wait wake", () => {
   /**
    * The rule, over every order of `EVENTS_AFTER` events after a first
-   * start_now that waits, whose wakes the first mate reads as they come,
-   * and of one event fewer when it reads none: every start the first mate
+   * start_now that waits, whose wakes the GM reads as they come,
+   * and of one event fewer when it reads none: every start the GM
    * asks for that ends in a wait its task's tile does not name is one
    * asked-start-waits wake of its own, and one whose wait the tile names,
    * or that fails, is none, whatever came before it.

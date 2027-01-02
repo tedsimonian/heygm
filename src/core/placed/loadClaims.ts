@@ -18,14 +18,14 @@ import { WaitAnswers } from "./waitAnswers";
 /** The operating system's first process adopts a wrapper whose caller ended. */
 const ADOPTER_PID = 1;
 export const CALLER_GONE = "The run's caller has ended, so the run left the line; nothing started.";
-// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+// i18n-exempt: a refusal the helper's command reads, served to a model in English
 export const MOVING_KEEPS_PLACE =
   "It keeps its place in line until the move ends, and you will be woken then.";
-/** What a run that leaves for its task's move prints through its wrapper; the crewmate reads it. */
-// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+/** What a run that leaves for its task's move prints through its wrapper; the helper reads it. */
+// i18n-exempt: a refusal the helper's command reads, served to a model in English
 export const MOVING_REFUSAL = `This task is moving to another computer, so this run left the line before it started; nothing ran. ${MOVING_KEEPS_PLACE} End this turn; once woken, run the same command with the same processors and memory, and it rejoins at its place on the computer where the task continues.`;
 /** What a run of a closed or closing task prints through its wrapper. */
-// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+// i18n-exempt: a refusal the helper's command reads, served to a model in English
 export const CLOSED_REFUSAL =
   "This task has closed or is closing, so this run left the line before it started; nothing ran, and it keeps no place. Run it again only if the task goes on.";
 // i18n-exempt: a journal line for reading later, never shown in the window
@@ -35,7 +35,7 @@ const CLOSED_WHY = "its task closed or is closing";
 const MIB = 1024 ** 2;
 /**
  * How long the line keeps a waiting run's repeated claim before answering it
- * unchanged (INF-8835). Waiting runs asked every two seconds, and each answer
+ * unchanged. Waiting runs asked every two seconds, and each answer
  * cost a command process and a process listing: 34 waiting runs spent about
  * four processors, which the measured room then lacked. A held claim answers
  * at once when its run starts or leaves the line, and in turn when its run only
@@ -53,14 +53,14 @@ export type LoadClaim = { pid: number; demand: LoadDemand; parent?: string; call
 /**
  * A claim's answer: its run, or, when the process table could not be read
  * and the caller holds no verified place, a wait with no hold that the
- * wrapper answers by asking again (INF-3192). It grants nothing.
+ * wrapper answers by asking again. It grants nothing.
  */
 export type LoadClaimAnswer =
   | (LoadRun & { large?: LoadLarge })
   | { id?: undefined; state: "waiting"; ahead: number; reason: "unavailable" };
 /**
  * A waiting run whose ask is more than half of what this computer gives one
- * run with nothing else running (INF-10863): that room, for each amount the
+ * run with nothing else running: that room, for each amount the
  * ask takes over half of. Such a run starts only when the line is nearly
  * empty, and once its passing window ends nothing starts behind it, so its
  * wrapper warns the caller, who alone knows whether the run can use less.
@@ -82,7 +82,7 @@ export type LoadListener = (read: () => LoadSnapshot) => void;
 export type LoadClaimHost = {
   options: Pick<
     ConstructorParameters<typeof LoadLine>[0],
-    "claimHoldMs" | "closing" | "crewCeiling" | "moving" | "overridden" | "owners"
+    "claimHoldMs" | "closing" | "studioCeiling" | "moving" | "overridden" | "owners"
   >;
   check: () => void;
   now: () => number;
@@ -144,10 +144,10 @@ export class LoadClaims {
         );
       const { answer, verified } = await this.claimOnce(taskId, input);
       if (!hold || !repeated || !answer.id || answer.state !== "waiting") return this.told(answer);
-      // A caller no readable table checked asks again on the reading cadence (INF-3192).
+      // A caller no readable table checked asks again on the reading cadence.
       // A checked caller waiting for readings to return is kept like any other wait, so
       // it hears its admission from the reading that makes it; an at-once answer leaves
-      // its wrapper asleep for the cadence, up to two seconds past its start (INF-15592).
+      // its wrapper asleep for the cadence, up to two seconds past its start.
       if (!verified) return this.told(answer);
       await this.changeOf(answer.id, shown(answer), hold.signal);
       if (hold.signal?.aborted) return answer;
@@ -248,7 +248,7 @@ export class LoadClaims {
         };
       // An unreadable table proves nothing about a new caller either: it asks
       // again on the next reading, and nothing is held or started until a
-      // readable table checks its identity (INF-3192).
+      // readable table checks its identity.
       if (rows === null) {
         this.host.journal({ event: "unread", taskId, demand });
         return { answer: { state: "waiting", ahead: 0, reason: "unavailable" }, verified: false };
@@ -262,7 +262,7 @@ export class LoadClaims {
       if (parent?.state !== "running" || row.group !== parent.pid)
         throw new Error("The inherited hold does not belong to this running process group.");
       if (demand.cpu > parent.demand.cpu || demand.memoryBytes > parent.demand.memoryBytes) {
-        // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+        // i18n-exempt: a refusal the helper's command reads, served to a model in English
         const declared = (cpu: number, bytes: number) =>
           `${cpu} processors and ${Math.ceil(bytes / MIB)} MiB`;
         throw new Error(
@@ -277,7 +277,7 @@ export class LoadClaims {
     const most = this.host.scheduled() ? this.host.most() : undefined;
     if (most !== undefined && demand.memoryBytes > most && !this.host.options.overridden?.(taskId))
       throw new Error(
-        `This run declares ${Math.ceil(demand.memoryBytes / MIB)} MiB of memory, more than this computer can ever give one run. Declare at most ${Math.floor(most / MIB)} MiB, ${most === this.host.options.crewCeiling?.() ? "the memory ceiling every task's programs share here" : "its installed memory less the margin"}; nothing started.`,
+        `This run declares ${Math.ceil(demand.memoryBytes / MIB)} MiB of memory, more than this computer can ever give one run. Declare at most ${Math.floor(most / MIB)} MiB, ${most === this.host.options.studioCeiling?.() ? "the memory ceiling every task's programs share here" : "its installed memory less the margin"}; nothing started.`,
       );
     const existing = this.host
       .held()
@@ -385,7 +385,7 @@ export class LoadClaims {
 
   /**
    * Refuses a moving, closing or closed task's claim, unless this group holds
-   * a run its wrapper may have been told to start. The crewmate reads the words
+   * a run its wrapper may have been told to start. The helper reads the words
    * through the wrapper: its move waits for this command to end.
    */
   private refuseLeaving(taskId: string, pid: number, started?: string): void {

@@ -3,7 +3,7 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, providerMessages } from "../providerRequest";
 
 /**
- * A crewmate on a Mac with no git of its own on the search path (git
+ * A helper on a Mac with no git of its own on the search path (git
  * integration phase 2, app-git e2e): a brief carrying this marker runs
  * `git --version` and `git status` in its working copy, then reports the
  * version and the branch line that came back, verbatim.
@@ -13,11 +13,11 @@ export const MOCK_GIT_REPORT_PREFIX = "The working copy's git answers";
 
 export const gitStatus: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
     // The assignment starts at the brief that asked; Claude's client sends
     // each tool result as the latest user message, and the host's ask while
-    // a job runs is one too, so neither is a new assignment (INF-1436).
+    // a job runs is one too, so neither is a new assignment.
     const messages = providerMessages(body);
     const assignment = messages.findLastIndex(
       (message) => message.role === "user" && message.text.includes(GIT_STATUS_PROMPT_MARKER),
@@ -28,7 +28,7 @@ export const gitStatus: Scenario =
     }
     // A git past the Pi shell's limit answers with its job's receipt, and its
     // output comes later as the job's exit wake. The receipt is no answer:
-    // end the turn without words while the job runs (INF-1141's rule).
+    // end the turn without words while the job runs (an earlier task's rule).
     const { readings, pending } = browserShellMessages(messages);
     if (pending) return { text: "" };
     // Only what came back from the shell, never the request's tools section.

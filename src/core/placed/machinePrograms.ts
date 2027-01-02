@@ -4,7 +4,7 @@ import { procOpenFiles, readLsof } from "./openFiles";
 
 /**
  * The programs that run a guest system, by their program name as the system
- * lists it, and the files each holds open (docs/helper.md, "A task's
+ * lists it, and the files each holds open (docs/work-mode.md, "A task's
  * machines"). A Mac lists a name cut at 31 characters, and Linux at 15, so
  * each is matched from its start. Apple's container tool runs each container
  * as one Virtualization machine beside one runtime program; tart, Lima and UTM

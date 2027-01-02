@@ -66,7 +66,7 @@ export function lineDiskVolume(
 /**
  * The heavy-run line's newest disk reading (`LoadLine.observeDisk`): while the volume
  * holding a task's work reads under the disk floor (`DISK_BRAKE_FLOOR_BYTES`, the
- * captain's 10 GiB pause floor), that volume takes one heavy run at a time, so a small
+ * person's 10 GiB pause floor), that volume takes one heavy run at a time, so a small
  * disk that never reads more still runs work, one run after another.
  */
 export class DiskHold {

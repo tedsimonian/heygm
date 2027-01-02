@@ -3,7 +3,7 @@ import { BOARD_RECENT_MS, taskViewSchema } from "./tasks";
 
 /**
  * Your asks (docs/task-board.md, "Your asks"): each followed message of the
- * captain's whose own work holds a task the board lists, with that work's
+ * person's whose own work holds a task the board lists, with that work's
  * ids and, for merged or landed work, where it stands in a release.
  */
 
@@ -12,13 +12,13 @@ export const ASK_WORDS = 280;
 
 /**
  * The most asks one read carries, newest first: a remote board of 1,350
- * tasks flooded a phone's view once (INF-14840), so the read is bounded.
+ * tasks flooded a phone's view once, so the read is bounded.
  */
 export const ASKS_LISTED = 200;
 
 /**
  * How long an ask stays once its work is closed and in effect: the board's
- * seven days, counted from the later of the two (the captain's keep answer
+ * seven days, counted from the later of the two (the person's keep answer
  * on the Your asks plan, "Until seven days after its work is closed and in
  * effect").
  */

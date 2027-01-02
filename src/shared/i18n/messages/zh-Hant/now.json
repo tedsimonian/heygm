@@ -166,8 +166,8 @@
     "plural": "count",
     "other": "{count} 項無法啟動"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "發現於 {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "暫緩",
   "nowPanelRowMaintainers": "維護者",
   "nowPanelRowNewCount": {

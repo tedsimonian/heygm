@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import electronPath from "electron";
 import { joinCommand, shellWord } from "../../src/core/devices/joinCommand";
-import { readInstalled } from "../../src/core/helper/background";
-import { helperWords } from "../../src/core/helper/words";
+import { readInstalled } from "../../src/core/workMode/background";
+import { workModeWords } from "../../src/core/workMode/words";
 import { macRelease } from "../helpers/macRelease";
 import { scratchDir } from "../helpers/scratchDirs";
 import { builtAppDir } from "./launch";
@@ -22,7 +22,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * A computer a command joined, updated by its home over the connection
- * (docs/helper.md): the copy kept there gets the home's HeyGM, or
+ * (docs/work-mode.md): the copy kept there gets the home's HeyGM, or
  * downloads the published version itself, keeps it in its place, and ends
  * for its background to start it again.
  */
@@ -31,7 +31,7 @@ test.afterEach(endRunWork);
 
 /**
  * The environment a command for another Mac runs in as if on a Mac: on any
- * other system its script stops at once, since it gets a Mac's Firstmate
+ * other system its script stops at once, since it gets a Mac's GM
  * (src/core/devices/joinCommand.ts), so a stand-in `uname` says Darwin, as
  * the bundle the home sends here stands in a Mac's app.
  */
@@ -43,13 +43,13 @@ function onAMac(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return { ...env, PATH: `${bin}:${env.PATH ?? ""}` };
 }
 
-test("updated over the connection: the copy a command kept gets the home's Firstmate with its own key, keeps it, and ends for its background to start it again", async () => {
+test("updated over the connection: the copy a command kept gets the home's GM with its own key, keeps it, and ends for its background to start it again", async () => {
   // The home sends a bundle whose program starts the built app, as an
-  // installed Firstmate's own program is the app itself.
-  const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
+  // installed GM's own program is the app itself.
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
-  const program = join(bundle, "Contents", "MacOS", "Firstmate 3000");
+  const program = join(bundle, "Contents", "MacOS", "GM 3000");
   writeFileSync(
     program,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -67,28 +67,24 @@ test("updated over the connection: the copy a command kept gets the home's First
   });
   expect(await terminal(command, onAMac(me.env), "yes\n").exited).toBe(0);
   const [device] = at.pairing.list();
-  const kept = join(me.dataDir, "app", "Firstmate 3000.app");
+  const kept = join(me.dataDir, "app", "GM 3000.app");
   const marker = () => readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8").trim();
   expect(marker()).toBe("the copy the command got");
 
-  // The home's Firstmate moves on; the background starts the copy kept there.
+  // The home's GM moves on; the background starts the copy kept there.
   writeFileSync(join(bundle, "Contents", "Resources", "marker"), "the home's newer copy\n");
   const started = () =>
-    terminal(
-      `${shellWord(join(kept, "Contents", "MacOS", "Firstmate 3000"))} work run`,
-      me.env,
-      "",
-    );
+    terminal(`${shellWord(join(kept, "Contents", "MacOS", "GM 3000"))} work run`, me.env, "");
   const before = started();
-  const inReach = helperWords.inReach(THIS_MAC, "MacBook Pro")[0];
+  const inReach = workModeWords.inReach(THIS_MAC, "MacBook Pro")[0];
   await expect.poll(before.lines, { timeout: RUN_START_TIMEOUT_MS }).toContain(inReach);
 
   expect(
-    await at.connection().ask(device?.id ?? "", "fm:firstmate:update", [], { anyVersion: true }),
+    await at.connection().ask(device?.id ?? "", "gm:gm:update", [], { anyVersion: true }),
   ).toEqual({ restarts: true });
   expect(await before.exited).toBe(0);
   expect(before.lines()).toEqual(
-    expect.arrayContaining(helperWords.updated(THIS_MAC, "MacBook Pro", true)),
+    expect.arrayContaining(workModeWords.updated(THIS_MAC, "MacBook Pro", true)),
   );
   expect(marker()).toBe("the home's newer copy");
   expect(readInstalled(me.dataDir).app).toBe(kept);
@@ -99,7 +95,7 @@ test("updated over the connection: the copy a command kept gets the home's First
 });
 
 /**
- * INF-322 direction B, Update over the connection (INF-330). Promise: the
+ * Update over the connection. Promise: the
  * built app's work mode, asked the download order, downloads the published
  * version itself, says how far it got, keeps it in place of its copy and
  * ends for its background to start it again; asked again with a download
@@ -113,9 +109,9 @@ test("updated over the connection, the copy a command kept downloads the publish
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.skip(process.platform !== "darwin", "a Mac downloads a Mac's app");
-  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "Firstmate 3000");
+  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "GM 3000");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
+    const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(
@@ -139,7 +135,7 @@ test("updated over the connection, the copy a command kept downloads the publish
     });
     expect(await terminal(command, onAMac(me.env), "yes\n").exited).toBe(0);
     const [device] = at.pairing.list();
-    const kept = join(me.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(me.dataDir, "app", "GM 3000.app");
     const marker = () => readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8").trim();
     const env = {
       ...me.env,
@@ -147,7 +143,7 @@ test("updated over the connection, the copy a command kept downloads the publish
       HEYGM_CODESIGN: release.programs["/usr/bin/codesign"] ?? "",
     };
     const started = () => terminal(`${shellWord(program(kept))} work run`, env, "");
-    const inReach = helperWords.inReach(THIS_MAC, "MacBook Pro")[0];
+    const inReach = workModeWords.inReach(THIS_MAC, "MacBook Pro")[0];
     const ask = (channel: string, args: unknown) =>
       at.connection().ask(device?.id ?? "", channel, args, { anyVersion: true });
     const download = {
@@ -158,27 +154,27 @@ test("updated over the connection, the copy a command kept downloads the publish
     const first = started();
     await expect.poll(first.lines, { timeout: RUN_START_TIMEOUT_MS }).toContain(inReach);
     release.mode("corrupt");
-    expect(await ask("fm:firstmate:update-download", [download])).toEqual({
+    expect(await ask("gm:gm:update-download", [download])).toEqual({
       fallback: "mismatch",
       received: release.size,
       total: release.size,
     });
     expect(marker()).toBe("the copy the command got");
-    expect(await ask("fm:firstmate:update-progress", [])).toEqual({
+    expect(await ask("gm:gm:update-progress", [])).toEqual({
       received: release.size,
       total: release.size,
       state: "mismatch",
     });
 
     release.mode("success");
-    expect(await ask("fm:firstmate:update-download", [download])).toEqual({
+    expect(await ask("gm:gm:update-download", [download])).toEqual({
       restarts: true,
       received: release.size,
       total: release.size,
     });
     expect(await first.exited).toBe(0);
     expect(first.lines()).toEqual(
-      expect.arrayContaining(helperWords.updated(THIS_MAC, "MacBook Pro", true)),
+      expect.arrayContaining(workModeWords.updated(THIS_MAC, "MacBook Pro", true)),
     );
     expect(marker()).toBe("the published copy");
     expect(readInstalled(me.dataDir).app).toBe(kept);

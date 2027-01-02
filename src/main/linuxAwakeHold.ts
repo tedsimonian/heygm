@@ -10,7 +10,7 @@ import type { DesktopInhibitHold, DesktopInhibitor } from "./host/desktopSleepIn
 export const LINUX_HOLD_LOOK_MS = 60_000;
 
 /**
- * Staying awake on Linux (docs/helper.md, "Staying awake while it works").
+ * Staying awake on Linux (docs/work-mode.md, "Staying awake while it works").
  *
  * A desktop's idle sleep obeys only the blocks its own session service
  * keeps, so that service is asked first. Where none answers, as on a

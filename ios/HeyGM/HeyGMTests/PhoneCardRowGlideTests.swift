@@ -1,7 +1,7 @@
 import XCTest
 @testable import HeyGM
 
-/// INF-3460, the captain's plan for the card row's release ("the transition feels sudden"): the row carries on from the
+/// The person's plan for the card row's release ("the transition feels sudden"): the row carries on from the
 /// finger's speed on a spring with no bounce that settles over the page time, and never passes its target, since the
 /// design forbids a bounce. The places are an iPhone 16's: a 361-point card, one step of 369 points with its gap.
 final class PhoneCardRowGlideTests: XCTestCase {

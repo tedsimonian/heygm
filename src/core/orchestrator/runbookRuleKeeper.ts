@@ -12,7 +12,7 @@ import { computeNextFire, specKey } from "./scheduleTimes";
  * brought it, by its name, owns it (docs/automation.md, "Rules a runbook brings").
  */
 export function broughtRuleRefusal(runbook: string): string {
-  // i18n-exempt: served to the first mate's schedule tools; Settings offers no edit or delete for this rule
+  // i18n-exempt: served to the GM's schedule tools; Settings offers no edit or delete for this rule
   return `This automation comes with the ${runbook} runbook, so it cannot be edited or deleted. Pause it, or turn the runbook off in Settings, GM and helpers.`;
 }
 
@@ -68,7 +68,7 @@ export class RunbookRuleKeeper {
    * Keep the rules the runbooks bring and tie (docs/automation.md, "Rules a
    * runbook brings"), at start, on every switch and on each tick: each rule
    * a serving runbook's folder brings is there, turned on and stamped as the
-   * captain's when it arrives, since only a runbook the app ships or one the
+   * person's when it arrives, since only a runbook the app ships or one the
    * person had written may bring rules (docs/runbooks.md, "Rules a runbook
    * brings"), and follows its file after; a rule already there keeps its
    * state, so a paused one stays paused, until its file names a new
@@ -108,7 +108,7 @@ export class RunbookRuleKeeper {
         prompt: rule.prompt,
         nextFire: spec.kind === "once" ? spec.at : computeNextFire(spec, now),
         createdAt: now,
-        captainRequested: true,
+        personRequested: true,
         name: rule.name,
         state: passed ? "completed" : "enabled",
         revision: 1,
@@ -162,7 +162,7 @@ export class RunbookRuleKeeper {
       if (id === given.trim() || name.toLowerCase() === wanted) return id;
     const names = [...serving].map(([id, { name }]) => `${name} (${id})`).join(", ");
     throw new Error(
-      // i18n-exempt: served to the first mate's schedule tools in English
+      // i18n-exempt: served to the GM's schedule tools in English
       `No runbook "${given}" is on to tie this automation to. Runbooks that are on and may keep automations: ${names || "none"}.`,
     );
   }

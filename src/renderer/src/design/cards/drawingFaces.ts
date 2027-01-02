@@ -1,7 +1,7 @@
 /**
  * The app's own copies of the card's typefaces, by file name: a diagram the
  * viewer shows names the faces the card drew it with (`withDrawingFaces`,
- * INF-3107), and a picture loads nothing, so each face goes inside it as the
+ * an earlier task), and a picture loads nothing, so each face goes inside it as the
  * file itself. They are the very files the app's stylesheet loads.
  */
 const FACE_URLS = import.meta.glob<string>("../assets/fonts/*.woff2", {

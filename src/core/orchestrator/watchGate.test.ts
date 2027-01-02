@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { WATCH_SLOW_MS, WatchGate } from "./watchGate";
 
 /**
- * Outside request #422 (INF-16089): with under a fifth of its hourly calls
+ * Outside request #422: with under a fifth of its hourly calls
  * left, a sign-in's watches look every 15 minutes. Bitbucket Cloud names no
  * count left; it says NearLimit under 20% (`HostReading.low`).
  */

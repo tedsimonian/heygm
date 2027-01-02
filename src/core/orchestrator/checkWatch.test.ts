@@ -32,7 +32,7 @@ import { renderWake, type TypedWake } from "./wakes";
  * The check watch's own clock and outcomes (docs/forge.md, "The check
  * watch"), over the real task record and inbox with a scripted read. The
  * whole path - check_change, the supervisor's tick and steer, a restart -
- * is `crewWatch.git.test.ts` ("the host's check watch").
+ * is `studioWatch.git.test.ts` ("the host's check watch").
  */
 
 const HEAD = "cafe0001feedbeef";
@@ -44,7 +44,7 @@ function setup(extra: Partial<CheckWatcherHost> = {}) {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true, now: clock });
   const inbox = new InboxStore(db, { now: clock });
-  seedTask(tasks, { id: "t1", title: "Ship it", status: "completed", branch: "fm/task-t1" });
+  seedTask(tasks, { id: "t1", title: "Ship it", status: "completed", branch: "heygm/task-t1" });
   const start = now;
   seedDelivery(tasks, "t1", { ciWatch: armWatch(undefined, HEAD, start) });
   /** What the next read answers; a function reads the moment it is asked. */
@@ -91,7 +91,7 @@ function setup(extra: Partial<CheckWatcherHost> = {}) {
 }
 
 describe("CheckWatcher", () => {
-  // INF-1555 F21: a refused reading ends or reports through the existing unreadable path, never a running timeout.
+  // An earlier task F21: a refused reading ends or reports through the existing unreadable path, never a running timeout.
   it.each([true, false])(
     "reports a refusal once without a running watch (already watched: %s)",
     async (watched) => {
@@ -120,7 +120,7 @@ describe("CheckWatcher", () => {
     },
   );
 
-  it("forwards an unacknowledged observation once across restart, without deciding readiness (INF-1177 piece 0)", async () => {
+  it("forwards an unacknowledged observation once across restart, without deciding readiness", async () => {
     const { tasks, inbox, at, start, answer, steers } = setup();
     seedDelivery(tasks, "t1", {
       ciWatch: undefined,
@@ -166,7 +166,7 @@ describe("CheckWatcher", () => {
     expect(steers).toHaveLength(1);
   });
 
-  it("does not repeat a watched finish as a quiet-refresh notice after a restart (INF-1177 piece 0)", async () => {
+  it("does not repeat a watched finish as a quiet-refresh notice after a restart", async () => {
     const { tasks, inbox, at, start, answer, steers } = setup();
     seedDelivery(tasks, "t1", {
       ci: "pending",
@@ -213,13 +213,13 @@ describe("CheckWatcher", () => {
     await at(minutes(10));
     expect(reads).toEqual([minutes(5), minutes(10)]);
     expect(steers).toEqual([]);
-    tasks.close("t1", { status: "dropped", reason: "discarded", actor: "captain", text: "gone" });
+    tasks.close("t1", { status: "dropped", reason: "discarded", actor: "person", text: "gone" });
     await at(minutes(20));
     expect(reads).toHaveLength(2);
   });
 
   // Outside request #1748's plan: a watch on a conflicting pull request ends at its first read, so
-  // one armed at a recorded version would wake the crewmate again after each of its answers.
+  // one armed at a recorded version would wake the helper again after each of its answers.
   it("arms no watch on checks running at a recorded version that conflicts with its base", async () => {
     const { tasks, start, answer, at, steers, watch } = setup();
     seedDelivery(tasks, "t1", {
@@ -322,7 +322,7 @@ describe("CheckWatcher", () => {
     const { tasks, steers, answer, at, watch, start } = setup();
     const newer = armWatch(undefined, "beadbeef00000002", start + minutes(1));
     answer(() => {
-      // The crewmate pushed and read the new head while the host was asking.
+      // The helper pushed and read the new head while the host was asking.
       seedDelivery(tasks, "t1", { ciWatch: newer });
       return {
         kind: "finished",
@@ -339,7 +339,7 @@ describe("CheckWatcher", () => {
   it("never wakes a task that closed while its read was out", async () => {
     const { tasks, steers, answer, at } = setup();
     answer(() => {
-      tasks.close("t1", { status: "dropped", reason: "discarded", actor: "captain", text: "gone" });
+      tasks.close("t1", { status: "dropped", reason: "discarded", actor: "person", text: "gone" });
       return {
         kind: "finished",
         head: HEAD,
@@ -372,15 +372,15 @@ describe("CheckWatcher", () => {
 });
 
 /**
- * INF-4018: the batch check passed a version the captain had already
- * approved, and the watch's "offer its merge when ready" sent the crewmate
+ * The batch check passed a version the person had already
+ * approved, and the watch's "offer its merge when ready" sent the helper
  * to raise a repeat card that ended the click. A version the standing
  * approval covers gets no such wake.
  */
-// INF-6241: a project that merges in batches has no pull request per task,
-// so the app learned a push from the crewmate's shell only when the crewmate
+// an earlier task: a project that merges in batches has no pull request per task,
+// so the app learned a push from the helper's shell only when the helper
 // said so, and a reworked merge card came back on its first version.
-describe("CheckWatcher on a branch-only change (INF-6241)", () => {
+describe("CheckWatcher on a branch-only change", () => {
   const PUSHED = "beef0002cafef00d";
 
   function branchOnly(awaited = false) {
@@ -403,7 +403,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
         return {
           kind: "finished",
           head,
-          change: "fm/task-t1",
+          change: "heygm/task-t1",
           checks: [{ name: "linux", state: "success" }],
         };
       };
@@ -486,7 +486,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
       return {
         kind: "pending",
         head: PUSHED,
-        change: "fm/task-t1",
+        change: "heygm/task-t1",
         ...reading,
         pending: [...reading.pending],
       };
@@ -496,8 +496,8 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
     expect(at.watch() !== undefined).toBe(arms);
   });
 
-  // INF-18094: checks first seen running at a version already on the record were read once, so
-  // INF-17001 heard nothing for seven hours after they passed.
+  // Checks first seen running at a version already on the record were read once, so
+  // an earlier task heard nothing for seven hours after they passed.
   it("reads its checks running at a version already recorded until they end, and wakes once", async () => {
     const at = branchOnly();
     at.answer(() => {
@@ -505,7 +505,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
       return {
         kind: "pending",
         head: HEAD,
-        change: "fm/task-t1",
+        change: "heygm/task-t1",
         branch: true,
         pending: [{ name: "linux", state: "pending" }],
       };
@@ -521,7 +521,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
     expect(at.watch()).toBeUndefined();
   });
 
-  // INF-18094: the app's batch check stays pending for as long as an approved version waits in
+  // The app's batch check stays pending for as long as an approved version waits in
   // line, so a watch on it alone would only run to its bound.
   it("arms no watch at a recorded version whose only pending check is the app's batch check", async () => {
     const at = branchOnly();
@@ -530,7 +530,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
       return {
         kind: "pending",
         head: HEAD,
-        change: "fm/task-t1",
+        change: "heygm/task-t1",
         branch: true,
         someFinished: true,
         pending: [{ name: "heygm/queue", state: "pending" }],
@@ -543,7 +543,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
   });
 });
 
-describe("CheckWatcher at a version the captain's approval covers (INF-4018)", () => {
+describe("CheckWatcher at a version the person's approval covers", () => {
   function approve(tasks: TaskService) {
     seedDelivery(tasks, "t1", {
       prNumber: 7,
@@ -552,7 +552,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
         version: 1,
         id: "kept-1",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "card-t1-merge", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -561,7 +561,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
           owner: "octo",
           name: "meter",
           prNumber: 7,
-          branch: "fm/task-t1",
+          branch: "heygm/task-t1",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -616,7 +616,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
     expect(kept).toEqual([]);
   });
 
-  // INF-3208 (docs/forge.md, "A held batch"): no checks override passes a
+  // An earlier task (docs/forge.md, "A held batch"): no checks override passes a
   // batch, so a failed batch check wakes with the repair's route alone.
   it("wakes on a failed batch there with the repair's route, never Merge anyway", async () => {
     const { tasks, answer, at, steers, kept } = setup();
@@ -678,9 +678,9 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
     return watched;
   }
 
-  // Intent: INF-7279's approved plan, "If a batch is held because of the outside change's own
+  // Intent: An approved plan, "If a batch is held because of the outside change's own
   // code, the change goes back to its review task. That task shows a changes-requested reply on a
-  // card and sends it only on the captain's click" - a failed batch of one included.
+  // card and sends it only on the person's click" - a failed batch of one included.
   it("wakes a reviewed outside pull request's task on its failed batch with the reply to its author, not a repair of its own", async () => {
     const { at, steers } = outsideInBatch({
       kind: "failed",
@@ -708,7 +708,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
     expect(said).not.toContain(BATCH_SENT_BACK_WORDS.outside);
   });
 
-  // INF-4161: the pull request merged outside the app while the approval
+  // The pull request merged outside the app while the approval
   // waited on a conflict, between the pass's merge read and its check read.
   // The wake that it is no longer open asked for a repair of that merge.
   it("asks for no repair when the pull request it waits on merged outside the app", async () => {
@@ -750,7 +750,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
     expect(renderWake(steers[0]!)).toContain("offer its merge when ready");
   });
 
-  // INF-7527 part B: the watch's read of main's checks never finished, and
+  // The watch's read of main's checks never finished, and
   // the task was not read again until the app restarted twelve hours later.
   it("lets go of a read that never answers and reads the task again on a later pass", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -848,7 +848,7 @@ describe("CheckWatcher while a kept merge waits on the branch's rules (#1170)", 
         version: 1,
         id: "kept-1",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "card-t1-merge", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -857,7 +857,7 @@ describe("CheckWatcher while a kept merge waits on the branch's rules (#1170)", 
           owner: "octo",
           name: "meter",
           prNumber: 7,
-          branch: "fm/task-t1",
+          branch: "heygm/task-t1",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -973,7 +973,7 @@ describe("CheckWatcher while its run waits in its CI's queue", () => {
     expect(watch()).toBeUndefined();
   });
 
-  // The captain's choice on the review of the CI queue reading: a two-job run whose light job
+  // The person's choice on the review of the CI queue reading: a two-job run whose light job
   // passed while its heavy job waits counts as waiting, but it did start, so its wake says the
   // checks are still going and names the wait, never that they have not started.
   it("does not say checks have not started when one of the version's checks already finished", async () => {

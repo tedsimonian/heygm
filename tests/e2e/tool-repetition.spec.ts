@@ -2,22 +2,22 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { POSSIBLE_REPETITION_OPENING } from "../../src/core/orchestrator/turnWakes";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { providerMessages } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import { REPETITION_MARKER, REPETITION_TITLE, toolRepetition } from "./scenarios/toolRepetition";
 
 /**
- * Intent: accepted INF-1996 piece 2, with INF-6123's successful-repeat threshold.
+ * Intent: accepted in an earlier task, with an earlier task's successful-repeat threshold.
  * Prescribed picture rereads use the real read tool and durable session/task/inbox
- * owners. The first mate gets one notice at ten, and the task keeps reading.
+ * owners. The GM gets one notice at ten, and the task keeps reading.
  * Platform: desktop on Mac or Linux. Resources: isolated HOME/userData/provider.
  */
-test("the first mate wakes at the tenth successful read without stopping prescribed rereads", async () => {
+test("the GM wakes at the tenth successful read without stopping prescribed rereads", async () => {
   const app = await launchApp({ withMockProvider: true, scenarios: [toolRepetition] });
   try {
-    await askFirstmate(app.page, REPETITION_MARKER);
+    await askGm(app.page, REPETITION_MARKER);
     const state = () =>
       readSavedData(app.userDataDir, (db) => ({
         task: db.prepare("SELECT id, status FROM tasks WHERE title = ?").get(REPETITION_TITLE) as

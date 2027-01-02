@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { createEventSeam } from "./eventSeam";
 import { ActivityStore } from "./storage/activityStore";
@@ -9,7 +9,7 @@ import { TaskService } from "./tasks/taskService";
 /**
  * The one event seam (docs/architecture.md, "feed lines only via the
  * `broadcastEvent` seam"), held at the unit layer when the app wiring was
- * split into its owners (INF-2625's plan): where a note about a task is
+ * split into its owners (a plan): where a note about a task is
  * written, which listeners hear an event, and when a settled run's line is
  * rewritten or withdrawn (docs/orchestrator-contract.md, "Settled runs").
  * The feed reading a task's note back is core.projects.test.ts's, through the
@@ -21,16 +21,16 @@ function seam() {
   const activity = new ActivityStore(db, () => 1_000);
   const tasks = new TaskService({ db, now: () => 1_000 });
   seedTask(tasks, { id: "task-1", title: "Fix the login page", status: "queued" });
-  const emitted: FmEvent[] = [];
-  const live: FmEvent[] = [];
+  const emitted: GmEvent[] = [];
+  const live: GmEvent[] = [];
   const recorded: string[] = [];
   const built = createEventSeam({
     tasks,
     activity,
     sharing: { record: (event) => void recorded.push(event.name) },
-    crewLive: { apply: (event) => void live.push(event) },
+    studioLive: { apply: (event) => void live.push(event) },
     emit: (channel, payload) => {
-      if (channel === "inf:event") emitted.push(payload as FmEvent);
+      if (channel === "gm:event") emitted.push(payload as GmEvent);
     },
   });
   const lines = () => activity.recent().map((line) => line.text);
@@ -42,17 +42,17 @@ function seam() {
   return { ...built, activity, noted, emitted, live, recorded, lines };
 }
 
-const step = (text: string, run: { id: string; withdrawn?: boolean }): FmEvent => ({
+const step = (text: string, run: { id: string; withdrawn?: boolean }): GmEvent => ({
   type: "personalized",
   text,
-  actor: "captain",
+  actor: "person",
   run,
 });
 
 describe("createEventSeam", () => {
   it("writes a note about a known task on that task's record, not the feed", () => {
     const { broadcastEvent, noted, emitted, lines } = seam();
-    broadcastEvent({ type: "firstmate_note", text: "Its job stopped.", taskId: "task-1" });
+    broadcastEvent({ type: "gm_note", text: "Its job stopped.", taskId: "task-1" });
     expect(noted("task-1")).toEqual(["Its job stopped."]);
     expect(emitted).toEqual([]);
     expect(lines()).toEqual([]);
@@ -61,11 +61,11 @@ describe("createEventSeam", () => {
   it("keeps a note about a task it cannot find as a feed line, and tells every listener", () => {
     const { broadcastEvent, attachObserve, attachPresentation, noted, emitted, live, lines } =
       seam();
-    const observed: FmEvent[] = [];
-    const heard: FmEvent[] = [];
+    const observed: GmEvent[] = [];
+    const heard: GmEvent[] = [];
     attachObserve((event) => observed.push(event));
     attachPresentation((event) => heard.push(event));
-    const note: FmEvent = { type: "firstmate_note", text: "A job stopped.", taskId: "gone" };
+    const note: GmEvent = { type: "gm_note", text: "A job stopped.", taskId: "gone" };
     broadcastEvent(note);
     expect(noted("task-1")).toEqual([]);
     expect(lines()).toEqual(["A job stopped."]);
@@ -88,7 +88,7 @@ describe("createEventSeam", () => {
   it("starts a new line for a run once another line came after it", () => {
     const { broadcastEvent, activityRun, lines } = seam();
     broadcastEvent(step("panels moved left", { id: "run-1" }));
-    broadcastEvent({ type: "firstmate_note", text: "Something else happened." });
+    broadcastEvent({ type: "gm_note", text: "Something else happened." });
     expect(activityRun()).toBeNull();
     broadcastEvent(step("panels moved right", { id: "run-1" }));
     expect(lines()).toEqual([
@@ -108,14 +108,14 @@ describe("createEventSeam", () => {
       taskId: "task-1",
       title: "Fix the login page",
       machineId: "local",
-      crewmate: "worker",
+      helper: "worker",
     });
     expect(started).toEqual(["task-1"]);
   });
 
   it("takes a run's line away when the run came back where it started", () => {
     const { broadcastEvent, activityRun, lines } = seam();
-    broadcastEvent({ type: "firstmate_note", text: "Before the run." });
+    broadcastEvent({ type: "gm_note", text: "Before the run." });
     broadcastEvent(step("panels moved left", { id: "run-1" }));
     broadcastEvent(step("panels moved back", { id: "run-1", withdrawn: true }));
     expect(lines()).toEqual(["Before the run."]);

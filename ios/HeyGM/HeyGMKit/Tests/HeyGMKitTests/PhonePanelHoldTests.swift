@@ -53,7 +53,7 @@ struct PhonePanelHoldTests {
             case .push:
                 guard inReach else { return false }
                 computer += 1
-                let push = PhonePanelPush(channel: "inf:tasks", payload: .number(Double(computer)))
+                let push = PhonePanelPush(channel: "gm:tasks", payload: .number(Double(computer)))
                 if hears { hear(push) } else { hold.miss([push], keep: acts) }
             case .reload:
                 guard inReach else { return false }

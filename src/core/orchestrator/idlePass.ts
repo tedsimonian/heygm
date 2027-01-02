@@ -26,7 +26,7 @@ export class IdlePass {
   run(now: number): void {
     // One projection per pass: each witness re-reads its task, and each
     // read composed the whole record again, its saved delivery facts
-    // parsed anew each time (INF-3412). A write inside clears it.
+    // parsed anew each time. A write inside clears it.
     this.host.tasks.readProjection(() => {
       // Every live task: the started ones the loop reads, and the open parts,
       // their parents and the work waiting on them the next-move check reads.
@@ -41,7 +41,7 @@ export class IdlePass {
         // ahead, and the check would then read every open part again row by
         // row. A task's reconcile above may write, so the check reads ahead
         // again, which reads only what a write cleared. It runs before the
-        // clocks' commit for the same reason (INF-15995); it reads no idle
+        // clocks' commit for the same reason; it reads no idle
         // clock, so it sees the same record either way.
         this.host.tasks.readAhead(live);
         this.nextMove.reconcile(now);
@@ -52,7 +52,7 @@ export class IdlePass {
   /**
    * The boot sweep's pass: `run` a page of tasks at a time, each on a turn of
    * the main thread that `nextTurn` settles on. In one turn, the first pass over a record of 1,600 live tasks held the main thread about
-   * 0.15 s with the record in memory (INF-17647). Each page reads its tasks
+   * 0.15 s with the record in memory. Each page reads its tasks
    * as they stand on its turn, so what moved since the sweep began is read
    * as the minute's pass would read it.
    */

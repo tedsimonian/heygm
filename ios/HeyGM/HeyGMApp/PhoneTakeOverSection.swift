@@ -2,7 +2,7 @@ import HeyGMKit
 import LocalAuthentication
 import SwiftUI
 
-/// INF-4207 piece 9: Take over on Settings' Your computer page while the home is out of reach (docs/devices.md, "Taking over
+/// Take over on Settings' Your computer page while the home is out of reach (docs/devices.md, "Taking over
 /// from a phone"; design skill `components/devices/PhoneView`, "Taking over"). Each computer that keeps a copy is
 /// read live: when its copy is from, where the home stands as it hears it, and every other copy with whether it may
 /// be newer, as its own window shows them. Take over asks once in place, then Face ID or the passcode, and that
@@ -139,7 +139,7 @@ struct PhoneTakeOverSection: View {
             let answer = try await session.takeOver(standby, id: id)
             said[standby.deviceID] = answer.text
             if answer.state != .running { ask = nil }
-            // Once it started the first mate that computer keeps no copy: its answer is the last word here, and its
+            // Once it started the GM that computer keeps no copy: its answer is the last word here, and its
             // row stays taking over until the phone finds the home there.
             if answer.state == .started { return }
         } catch {

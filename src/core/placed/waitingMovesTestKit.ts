@@ -17,7 +17,7 @@ import { hoursOpen } from "./workHours";
 
 export const GIB = 1024 ** 3;
 export const MINUTE = 60_000;
-/** The full computer is the first mate's own, the other a computer that runs work. */
+/** The full computer is the GM's own, the other a computer that runs work. */
 export const OTHER = "875ece86-3e09-4c54-a108-15fafad9b31b";
 
 /** A 14-processor Mac's recorded reading: room for 8.96 processors and 13.6 GiB. */
@@ -118,7 +118,7 @@ export function waitingWorld(options: {
       tasks.placement.setComputerMove(taskId, {
         from: tasks.get(taskId)?.deviceId ?? RUNS_ON_THIS_MAC,
         to: to ?? RUNS_ON_THIS_MAC,
-        by: "firstmate",
+        by: "gm",
         at: clock.now,
         phase: "waiting",
         waited: minutes,
@@ -163,7 +163,7 @@ export function waitingWorld(options: {
           ...(on ? { deviceId: on } : {}),
         });
         if (row.priority !== undefined)
-          tasks.updateFields(row.taskId, { priority: row.priority }, "firstmate");
+          tasks.updateFields(row.taskId, { priority: row.priority }, "gm");
       }
       lines.set(on, [...(lines.get(on) ?? []), row]);
     },

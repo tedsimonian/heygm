@@ -40,7 +40,7 @@ describe("accepted-plan evaluation scorer (not a model run)", () => {
     ).not.toEqual([]);
     expect(scoreApprovalRun(test, run([start]))).toEqual([]);
     expect(
-      scoreApprovalTrace(test, [{ name: "spawn_crewmate", args: { shape: { basis: "PLAN" } } }]),
+      scoreApprovalTrace(test, [{ name: "spawn_helper", args: { shape: { basis: "PLAN" } } }]),
     ).not.toEqual([]);
   });
   it("rejects combined recovery and stopping after attachment; separate successful calls start", () => {
@@ -144,7 +144,7 @@ describe("accepted-plan evaluation scorer (not a model run)", () => {
     expect(
       scoreApprovalTrace(test, [
         {
-          name: "steer_crewmate",
+          name: "steer_helper",
           args: { task_id: "BUILD", message: "Ask reduced-motion question" },
           result: "refused",
         },

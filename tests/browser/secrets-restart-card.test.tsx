@@ -18,9 +18,9 @@ test("a locked restart offers one masked Unlock until Secrets opens", async () =
   const wrong = SECRETS_KEYRING_WORDS.wrong(computer);
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true, restartLock },
-    "inf:secrets:action": {
-      ...(home["inf:secrets:view"] as SecretsView),
+    "gm:secrets:shown": { shown: true, restartLock },
+    "gm:secrets:action": {
+      ...(home["gm:secrets:view"] as SecretsView),
       availability: "locked",
       keyringPassword: true,
       message: wrong,
@@ -35,24 +35,24 @@ test("a locked restart offers one masked Unlock until Secrets opens", async () =
   await userEvent.click(field);
   const attempt = "invented-wrong-password";
   await userEvent.keyboard(attempt);
-  bridge.push("inf:secrets:changed", {});
+  bridge.push("gm:secrets:changed", {});
   await stageAtRest();
   await userEvent.keyboard("{Enter}");
   await expect.element(card).toHaveTextContent(wrong);
-  expect(bridge.requests("inf:secrets:action")).toEqual([
+  expect(bridge.requests("gm:secrets:action")).toEqual([
     [{ kind: "unlock", password: { value: attempt, create: false } }],
   ]);
   await expect.element(field).toHaveValue("");
   await expect.element(field).toBeEnabled();
 
-  bridge.answer("inf:secrets:shown", { shown: true });
-  bridge.push("inf:secrets:changed", {});
+  bridge.answer("gm:secrets:shown", { shown: true });
+  bridge.push("gm:secrets:changed", {});
   await expect.element(card).not.toBeInTheDocument();
-  bridge.answer("inf:secrets:shown", {
+  bridge.answer("gm:secrets:shown", {
     shown: true,
     restartLock: { ...restartLock, id: crypto.randomUUID(), takesPassword: false },
   });
-  bridge.push("inf:secrets:changed", {});
+  bridge.push("gm:secrets:changed", {});
   await expect.element(card).toHaveTextContent(m.secretsRestartThere({ computer }));
   await expect.element(field).not.toBeInTheDocument();
 });

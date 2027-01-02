@@ -20,9 +20,9 @@ import { openSize, openWindow } from "./window";
  * Start my GM here again, under a computer's row in Settings ->
  * Devices (docs/devices.md, "A destination that never answers"; design skill
  * components/devices/DevicesTab, "Moving your GM"): offered only by
- * a step that says so, it starts nothing until the captain confirms under a
+ * a step that says so, it starts nothing until the person confirms under a
  * warning, and Keep waiting holds the focus there, so Enter never starts a
- * second first mate.
+ * second GM.
  */
 
 /** A computer that runs work, another user's on this Mac, the move's destination. */
@@ -40,11 +40,11 @@ const MINI: DeviceView = {
 test("Start my GM here again asks first under a warning, and Enter there keeps waiting", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:home-move:start-here", {
+  bridge.answer("gm:devices:list", [AIR, MINI]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:home-move:start-here", {
     ok: true,
     text: "Your GM starts here again.",
   });
@@ -62,13 +62,13 @@ test("Start my GM here again asks first under a warning, and Enter there keeps w
   } as const;
 
   // Section: while the destination may still answer, the move offers nothing.
-  bridge.push("inf:home-move:progress", waiting);
+  bridge.push("gm:home-move:progress", waiting);
   const aside = await shown('[data-home-move="mini"]');
   expect(aside.textContent).toContain(waiting.text);
   expect(aside.textContent).not.toContain(m.settingsDevicesMoveStartHere());
 
   // Section: the offer opens a warning, with Keep waiting focused; Enter keeps waiting.
-  bridge.push("inf:home-move:progress", { ...waiting, startHere: true });
+  bridge.push("gm:home-move:progress", { ...waiting, startHere: true });
   await expect.poll(() => aside.textContent).toContain(m.settingsDevicesMoveStartHere());
   await userEvent.click(button(aside, m.settingsDevicesMoveStartHere()));
   const sure = await shown("[data-home-move-sure]");
@@ -78,17 +78,17 @@ test("Start my GM here again asks first under a warning, and Enter there keeps w
     .toBe(m.settingsDevicesMoveKeepWaiting());
   await userEvent.keyboard("{Enter}");
   await gone("[data-home-move-sure]");
-  expect(bridge.requests("inf:home-move:start-here")).toEqual([]);
+  expect(bridge.requests("gm:home-move:start-here")).toEqual([]);
 
   // Section: the destination back in reach takes the offer away.
-  bridge.push("inf:home-move:progress", waiting);
+  bridge.push("gm:home-move:progress", waiting);
   await expect.poll(() => aside.textContent).not.toContain(m.settingsDevicesMoveStartHere());
 
   // Section: offered again, Start it here is the one click that starts it.
-  bridge.push("inf:home-move:progress", { ...waiting, startHere: true });
+  bridge.push("gm:home-move:progress", { ...waiting, startHere: true });
   await expect.poll(() => aside.textContent).toContain(m.settingsDevicesMoveStartHere());
   await userEvent.click(button(aside, m.settingsDevicesMoveStartHere()));
   await shown("[data-home-move-sure]");
   await userEvent.click(button(aside, m.settingsDevicesMoveStartHereConfirm()));
-  await expect.poll(() => bridge.requests("inf:home-move:start-here")).toEqual([[]]);
+  await expect.poll(() => bridge.requests("gm:home-move:start-here")).toEqual([[]]);
 });

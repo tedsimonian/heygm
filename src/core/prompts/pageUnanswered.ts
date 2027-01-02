@@ -4,10 +4,10 @@ import { browserCommand } from "../browser/commandWords";
 export const PAGE_UNANSWERED_OPENING = "The user opened your task's page in its browser";
 
 /**
- * Nothing answers at the page the captain opened in a task's browser, in
- * its crewmate's words (docs/task-browser.md, "When nothing answers"): what
- * was observed, with the next move left to the crewmate. Served only to the
- * crewmate, so it stays English.
+ * Nothing answers at the page the person opened in a task's browser, in
+ * its helper's words (docs/task-browser.md, "When nothing answers"): what
+ * was observed, with the next move left to the helper. Served only to the
+ * helper, so it stays English.
  */
 export function pageUnansweredWords(facts: {
   site: string;

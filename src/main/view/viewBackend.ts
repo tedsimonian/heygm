@@ -97,7 +97,6 @@ import { BrowserPicks } from "./browserPicks";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { pressInputFor } from "./cardPressInput";
-import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
 import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { HomePages } from "./homePages";
@@ -111,6 +110,7 @@ import { PairedClipboard } from "./pairedClipboard";
 import { PairedRecovery } from "./pairedRecovery";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
+import { studioTranscriptArgsFor } from "./studioTranscriptHeld";
 import { taskUseReadArgsFor } from "./taskUseReadings";
 import { FollowedLook, ViewLook } from "./viewLook";
 import type { ViewNetworkOptions } from "./viewNetworkOptions";
@@ -118,17 +118,17 @@ import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
 import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
-/** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
+/** A reset of the GM's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
 const HOME_SETTINGS = contractChange("home-settings");
 const ADMIN_STEPS = contractChange("admin-steps");
-/** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
+/** The GM takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
-/** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
+/** The GM takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
 const ANY_FILES = contractChange("message-any-files");
 /** A panel's setting change from a view (`panel-settings-from-a-view.md`). */
 const PANEL_SETTINGS = contractChange("panel-settings-from-a-view");
-/** The first mate takes >25 MB file references up to 1 GB (`message-file-references.md`). */
+/** The GM takes >25 MB file references up to 1 GB (`message-file-references.md`). */
 const FILE_REFERENCES = contractChange("message-file-references");
 const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
@@ -138,13 +138,13 @@ const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
-/** Settings -> Secrets' requests, which a first mate there answers from here only with `secrets-from-a-view`. */
+/** Settings -> Secrets' requests, which a GM there answers from here only with `secrets-from-a-view`. */
 const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:secrets:shown",
-  "inf:secrets:view",
-  "inf:secrets:entry",
-  "inf:secrets:action",
-  "inf:secrets:history",
+  "gm:secrets:shown",
+  "gm:secrets:view",
+  "gm:secrets:entry",
+  "gm:secrets:action",
+  "gm:secrets:history",
 ]);
 
 /**
@@ -153,7 +153,7 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
  * makes; this decides who answers each one.
  *
  * - The core channels a view may ask (`reach: "views"`) go to the other Mac
- *   over the connection (`HomeLink`), as the captain at another Mac, and a
+ *   over the connection (`HomeLink`), as the person at another Mac, and a
  *   page it would open for one of them opens here.
  * - This Mac's own look is answered here (`ViewLook`), and so is its own
  *   update notice: this Mac's installed app and the release page it opens.
@@ -181,45 +181,45 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
  * rest are the other Mac's own: its look, voice and panels.
  */
 export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
-  "inf:event",
-  "inf:cards",
-  "inf:cards:thread",
-  "inf:quota",
-  "inf:models:changed",
-  "inf:tasks",
-  "inf:tasks:delta",
-  "inf:auth:prompt",
-  "inf:auth:notice",
-  "inf:forges",
-  "inf:integrations",
-  "inf:sharing",
-  // Settings -> Sharing lists the first mate's card links.
-  "inf:card-links",
+  "gm:event",
+  "gm:cards",
+  "gm:cards:thread",
+  "gm:quota",
+  "gm:models:changed",
+  "gm:tasks",
+  "gm:tasks:delta",
+  "gm:auth:prompt",
+  "gm:auth:notice",
+  "gm:forges",
+  "gm:integrations",
+  "gm:sharing",
+  // Settings -> Sharing lists the GM's card links.
+  "gm:card-links",
   // A shared card's corner counts the votes and notes from its link.
-  "inf:card-link-input",
-  "inf:devices",
-  "inf:devices:addresses",
-  "inf:home-move:progress",
-  "inf:standby:views",
-  "inf:devices:tailscale",
-  // The first mate's computer's administrator policy, for Settings' rows Set by your organization.
-  "inf:policy",
-  "inf:devices:tailscale:devices",
-  "inf:devices:nearby",
-  "inf:devices:sign-ins",
-  "inf:devices:sign-in",
-  "inf:computers:presence",
-  "inf:computers:resources",
-  // Settings -> Secrets follows the first mate's Secrets (`secrets-from-a-view`); the push carries no secret.
-  "inf:secrets:changed",
+  "gm:card-link-input",
+  "gm:devices",
+  "gm:devices:addresses",
+  "gm:home-move:progress",
+  "gm:standby:views",
+  "gm:devices:tailscale",
+  // The GM's computer's administrator policy, for Settings' rows Set by your organization.
+  "gm:policy",
+  "gm:devices:tailscale:devices",
+  "gm:devices:nearby",
+  "gm:devices:sign-ins",
+  "gm:devices:sign-in",
+  "gm:computers:presence",
+  "gm:computers:resources",
+  // Settings -> Secrets follows the GM's Secrets (`secrets-from-a-view`); the push carries no secret.
+  "gm:secrets:changed",
   // The Story screen follows the home's stories.
-  "inf:story:changed",
-  // The captain's panels, drawn here from the first mate's own files.
-  "inf:plugins:personal",
-  "inf:plugins:db",
+  "gm:story:changed",
+  // The person's panels, drawn here from the GM's own files.
+  "gm:plugins:personal",
+  "gm:plugins:db",
 ]);
 
-/** A panel being built shows only in a window on the first mate's own computer. */
+/** A panel being built shows only in a window on the GM's own computer. */
 function withoutDrafts(payload: unknown): unknown {
   const snapshot = personalSnapshotSchema.safeParse(payload);
   if (!snapshot.success) return payload;
@@ -240,8 +240,8 @@ export type ViewBackendOptions = ViewNetworkOptions & {
   dictation?: (channel: WindowDictationChannel, args: unknown[]) => Promise<unknown>;
   /**
    * Where this computer's own look is kept, when not beside `joined`: one
-   * look for every first mate a computer with several keeps (docs/view.md,
-   * "Several first mates").
+   * look for every GM a computer with several keeps (docs/view.md,
+   * "Several GMs").
    */
   lookStore?: JoinedHome;
   record: Joined;
@@ -254,20 +254,20 @@ export type ViewBackendOptions = ViewNetworkOptions & {
   /** The other Mac took this one off its list. */
   onRemoved: () => void;
   /**
-   * The first mate moved to this computer (docs/devices.md, "Moving the
-   * first mate"): the window starts over as this computer's own first mate.
+   * The GM moved to this computer (docs/devices.md, "Moving the
+   * GM"): the window starts over as this computer's own GM.
    */
   onMovedHere?: () => void;
   /** This Mac's own installed app's update checker. */
   updates: UpdateChecker;
   /**
-   * Opens a page in this computer's browser: one the first mate would have
-   * opened there (`inf:app:open-page`). Absent, such a page is not opened.
+   * Opens a page in this computer's browser: one the GM would have
+   * opened there (`gm:app:open-page`). Absent, such a page is not opened.
    */
   openPage?: (url: string) => Promise<void>;
   /**
    * The loopback address this computer catches a sign-in's return on
-   * (docs/view.md, "A sign-in that returns to the first mate's computer"):
+   * (docs/view.md, "A sign-in that returns to the GM's computer"):
    * 127.0.0.1, as the provider sends the browser there; a test playing two
    * computers on one Linux PC gives another of its own addresses.
    */
@@ -318,8 +318,8 @@ export type ViewBackendOptions = ViewNetworkOptions & {
    */
   from?: ViewBackend;
   /**
-   * This Mac's own work folder, where it keeps a copy of the first mate's
-   * record when the captain named it (docs/devices.md, "Taking over"); none
+   * This Mac's own work folder, where it keeps a copy of the GM's
+   * record when the person named it (docs/devices.md, "Taking over"); none
    * for a Mac that runs no work.
    */
   workDir?: string;
@@ -332,7 +332,7 @@ export type ViewBackendOptions = ViewNetworkOptions & {
   /** The other Mac's Fix it on this Mac's row: check the work half again. */
   onSetUpWork?: () => void;
   chooseBrowserFiles?: import("@core/host").HostTaskBrowser["chooseFiles"];
-  /** This Mac's own key reminder, which the first mate there may ask this window to switch. */
+  /** This Mac's own key reminder, which the GM there may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
   /**
    * Whether nobody uses this app now (docs/view.md, "Following the home's
@@ -345,15 +345,15 @@ export type ViewBackendOptions = ViewNetworkOptions & {
    * Update app waits for too. Absent, some always may, so it never starts again.
    */
   wordsLeft?: () => boolean;
-  /** The first mate there said the captain acted on a phone (`inf:window:captain-on-phone`). */
+  /** The GM there said the person acted on a phone (`gm:window:person-on-phone`). */
   phoneActed?: () => void;
   /**
-   * A link kept to a first mate the window does not show (docs/view.md,
-   * "Several first mates"): until `showing(true)` it opens no page, catches
+   * A link kept to a GM the window does not show (docs/view.md,
+   * "Several GMs"): until `showing(true)` it opens no page, catches
    * no sign-in's return, follows no version of its own accord, writes no
    * look and answers no ask about the window but a switch, sign-out or
    * status read of this computer's own built-in Tailscale, since the window
-   * is another first mate's. Its cards still notify, and Update app pressed on
+   * is another GM's. Its cards still notify, and Update app pressed on
    * this computer's row there still catches up to that computer's version.
    */
   background?: boolean;
@@ -390,7 +390,7 @@ const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
 
 export class ViewBackend {
   readonly look: ViewLook;
-  /** The first mate's card pictures, project fonts and recordings, read from there. */
+  /** The GM's card pictures, project fonts and recordings, read from there. */
   readonly pictures: HomePictures;
   private readonly followedLook: FollowedLook;
   private readonly link: Link;
@@ -403,7 +403,7 @@ export class ViewBackend {
   private readonly joined: JoinedHome;
   private readonly record: Joined;
   /**
-   * The address Try it reached the first mate at with its key, until this
+   * The address Try it reached the GM at with its key, until this
    * window's next welcome: the window gives it to the home when that
    * connection reached the home there (docs/view.md, "Out of reach: another
    * address").
@@ -434,9 +434,9 @@ export class ViewBackend {
    */
   private readonly browsers: BrowserWatches;
   private readonly calls: CallsOverLink;
-  /** The pages the first mate opens here, and the sign-in return this computer waits for. */
+  /** The pages the GM opens here, and the sign-in return this computer waits for. */
   private readonly pages: HomePages;
-  /** Take over from the copy this Mac keeps, while the first mate is out of reach. */
+  /** Take over from the copy this Mac keeps, while the GM is out of reach. */
   private readonly taking: ViewTakeOver | null;
   /** What this Mac's own check last found of its work half (`workSetupFound`). */
   private workFound: WorkSetupReport | null = null;
@@ -444,9 +444,9 @@ export class ViewBackend {
   private workThere: { inReach: boolean; workSetup?: DeviceWorkSetup } | null = null;
   /** This app catching up with the other Mac's version (docs/view.md, "Following the home's version"). */
   private readonly follows: AppFollowsHome;
-  /** The version the first mate's computer last said it runs, kept while it is out of reach. */
+  /** The version the GM's computer last said it runs, kept while it is out of reach. */
   private homeSaid: string | null = null;
-  /** The window shows another first mate (`ViewBackendOptions.background`). */
+  /** The window shows another GM (`ViewBackendOptions.background`). */
   private background: boolean;
 
   private picks: BrowserPicks;
@@ -464,7 +464,7 @@ export class ViewBackend {
     this.background = options.background ?? false;
     this.look = new ViewLook(
       options.lookStore ?? options.joined,
-      (value) => options.broadcast("inf:shell:preferences", value),
+      (value) => options.broadcast("gm:shell:preferences", value),
       () => this.followedLook.listShared(),
       options.joined,
     );
@@ -493,7 +493,7 @@ export class ViewBackend {
     );
     this.pairedClipboard = options.secretClipboard?.concealed
       ? new PairedClipboard(options.secretClipboard, () =>
-          options.broadcast("inf:secrets:changed", {}),
+          options.broadcast("gm:secrets:changed", {}),
         )
       : undefined;
     this.approver = new MacApprover({
@@ -506,8 +506,8 @@ export class ViewBackend {
       // The window's cards follow whether this Mac approves and which waiting brings hand kept keys.
       changed: () => {
         const again = this.cardsHeard.again();
-        if (again !== undefined) options.broadcast("inf:cards", again);
-        options.broadcast("inf:secrets:changed", {});
+        if (again !== undefined) options.broadcast("gm:cards", again);
+        options.broadcast("gm:secrets:changed", {});
       },
     });
     this.recovery = new PairedRecovery(this.approver, () => this.homeName());
@@ -541,7 +541,7 @@ export class ViewBackend {
       tell: (report) => {
         const { homeVersion, homeChanges } = this.link.state();
         if (this.disposed || !homeAnswersUpdate(homeVersion, homeChanges, APP_FOLLOWS_HOME)) return;
-        this.link.invoke("inf:devices:app-follow", [report]).catch((error: unknown) => {
+        this.link.invoke("gm:devices:app-follow", [report]).catch((error: unknown) => {
           console.warn(
             `[view] could not tell the other Mac how this app catches up: ${String(error)}`,
           );
@@ -553,8 +553,8 @@ export class ViewBackend {
       hearsHomeFirst: () => listsChange(this.link.state().homeChanges, HOME_FIRST),
     });
     this.calls = new CallsOverLink(
-      (live) => options.broadcast("inf:call:live", live),
-      (callId) => this.link.invoke("inf:call:end", [callId]),
+      (live) => options.broadcast("gm:call:live", live),
+      (callId) => this.link.invoke("gm:call:end", [callId]),
     );
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
@@ -622,35 +622,35 @@ export class ViewBackend {
         if (moved.to === options.record.grant.deviceId) options.onMovedHere?.();
       },
       onPush: (channel, pushed, replayed) => {
-        // The first mate's own cards name its computer where they say this computer.
+        // The GM's own cards name its computer where they say this computer.
         const payload =
-          channel === "inf:cards"
+          channel === "gm:cards"
             ? this.cardsHeard.pushed(namedCards(pushed, () => this.homeName()))
             : pushed;
-        // A use or the captain's switch for this Mac changed there.
-        if (channel === "inf:secrets:changed") void this.approver.refresh();
-        if (channel === "inf:cards") this.notices.observe(payload);
-        if (channel === "inf:app:open-page") this.pages.openPage(payload, replayed);
-        if (channel === "inf:window:captain-on-phone" && !replayed) options.phoneActed?.();
-        if (channel === "inf:app:sign-in-page") void this.pages.openSignInPage(payload, replayed);
-        if (channel === "inf:app:sign-in-ended") this.pages.signInEnded(payload);
-        // The first mate's look stays its own; only its panels switch is heard here.
-        if (channel === "inf:shell:preferences") {
+        // A use or the person's switch for this Mac changed there.
+        if (channel === "gm:secrets:changed") void this.approver.refresh();
+        if (channel === "gm:cards") this.notices.observe(payload);
+        if (channel === "gm:app:open-page") this.pages.openPage(payload, replayed);
+        if (channel === "gm:window:person-on-phone" && !replayed) options.phoneActed?.();
+        if (channel === "gm:app:sign-in-page") void this.pages.openSignInPage(payload, replayed);
+        if (channel === "gm:app:sign-in-ended") this.pages.signInEnded(payload);
+        // The GM's look stays its own; only its panels switch is heard here.
+        if (channel === "gm:shell:preferences") {
           this.followedLook.heardPanels(payload);
           this.followedLook.heardOwnList(payload);
         }
-        if (channel === "inf:devices") this.heardDevices(payload);
+        if (channel === "gm:devices") this.heardDevices(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
-            channel === "inf:plugins:personal" ? withoutDrafts(payload) : payload,
+            channel === "gm:plugins:personal" ? withoutDrafts(payload) : payload,
           );
       },
       onLive: (channel, payload) => {
-        if (channel === "inf:browser:frame") this.browsers.show(payload);
+        if (channel === "gm:browser:frame") this.browsers.show(payload);
         // A call's state and speech: the window that started it plays it, by its call's id.
-        if (channel === "inf:call:live") this.calls.heard(payload);
-        // The first mate's computer is going to sleep: Take over says so.
+        if (channel === "gm:call:live") this.calls.heard(payload);
+        // The GM's computer is going to sleep: Take over says so.
         if (channel === HOME_GOODBYE_LIVE) this.taking?.heardGoodbye();
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.
         if (channel === APP_UPDATE_LIVE) {
@@ -664,7 +664,7 @@ export class ViewBackend {
           if (ask.success && ask.data.deviceId === options.record.grant.deviceId)
             options.onSetUpWork?.();
         }
-        // A Settings change the first mate there asked of this Mac's own window. Kept in the
+        // A Settings change the GM there asked of this Mac's own window. Kept in the
         // background, it answers only asks of this Mac's own built-in Tailscale, which its row
         // there offers live from the status this link pushes; every other ask stays unanswered.
         if (channel === WINDOW_ASK_LIVE && (!this.background || asksLocalTailscale(payload)))
@@ -678,15 +678,15 @@ export class ViewBackend {
               }
               if (isLocalTailscaleWindowChannel(asked))
                 return answerLocalTailscale(options.localTailscale, asked, args);
-              if (asked === "inf:devices:secret-recovery")
+              if (asked === "gm:devices:secret-recovery")
                 return this.recovery.answer(parseInvokeRequest(asked, args)[0]);
-              if (asked === "inf:devices:confirm-move")
+              if (asked === "gm:devices:confirm-move")
                 return this.approver.confirmMove(
                   parseInvokeRequest(asked, args)[0],
                   options.record.grant.deviceId,
                 );
-              if (asked === "inf:devices:browser-files") return this.picks.answer(args);
-              if (asked === "inf:devices:reach")
+              if (asked === "gm:devices:browser-files") return this.picks.answer(args);
+              if (asked === "gm:devices:reach")
                 return answerReachAsk(
                   args,
                   options.reachDial ?? pinnedReach,
@@ -697,15 +697,15 @@ export class ViewBackend {
                 ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
                 : this.dispatch(asked as CoreInvokeChannel, [...args]);
             },
-            (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
+            (id, answer) => this.link.invoke("gm:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
-        if (channel === "inf:event") options.broadcast("inf:event", payload);
+        if (channel === "gm:event") options.broadcast("gm:event", payload);
         // The computers' live readings, outside the numbering.
-        if (channel === "inf:computers:resources")
-          options.broadcast("inf:computers:resources", payload);
+        if (channel === "gm:computers:resources")
+          options.broadcast("gm:computers:resources", payload);
         // An open card's draft another window changed, outside the numbering.
-        if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload);
+        if (channel === "gm:cards:draft") options.broadcast("gm:cards:draft", payload);
       },
       // Counted before the state turns in reach, and said with it, so the
       // window goes from out of reach to catching up with no moment of live
@@ -726,7 +726,7 @@ export class ViewBackend {
         if (this.linkBackUntold) this.changed();
         this.giveAddress();
         this.taking?.heardAgain();
-        // The first mate there forgot it with the last connection.
+        // The GM there forgot it with the last connection.
         if (this.inFront) this.sayFront(true);
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
         this.followedLook.followLook();
@@ -782,14 +782,14 @@ export class ViewBackend {
   private sayTailscale(status: TailscaleStatus): void {
     void this.link
       .invoke(
-        "inf:view:tailscale",
+        "gm:view:tailscale",
         tailscaleReport(status, this.link.state().homeChanges, this.privateNetwork),
       )
       .catch(() => undefined);
   }
 
   /**
-   * Try it answered at `at` with the first mate's key, which this computer
+   * Try it answered at `at` with the GM's key, which this computer
    * kept: the link dials there now, and the home is given it once the
    * connection there is welcomed (docs/view.md, "Out of reach: another
    * address").
@@ -811,8 +811,8 @@ export class ViewBackend {
     this.giving = null;
     if (this.link.reachedAddress?.() !== at) return;
     if (!listsChange(this.link.state().homeChanges, HOME_ADDED_ADDRESSES)) return;
-    void this.link.invoke("inf:devices:added-address:add", [at]).catch((error: unknown) => {
-      console.warn(`[view] the first mate did not keep the address it was given: ${String(error)}`);
+    void this.link.invoke("gm:devices:added-address:add", [at]).catch((error: unknown) => {
+      console.warn(`[view] the GM did not keep the address it was given: ${String(error)}`);
     });
   }
 
@@ -909,7 +909,7 @@ export class ViewBackend {
   }
 
   /**
-   * The captain's Take over (docs/devices.md, "Taking over"), confirmed with
+   * The person's Take over (docs/devices.md, "Taking over"), confirmed with
    * Touch ID or the password, then asked of this Mac's own work.
    */
   async takeOver(): Promise<TakeOverOutcome> {
@@ -929,19 +929,19 @@ export class ViewBackend {
   ): Promise<InvokeResponse<C>> {
     if (OWN_LOOK.has(channel))
       return (await this.followedLook.ownLook(channel, rawArgs)) as InvokeResponse<C>;
-    if (channel === "inf:settings:own-list:get") return this.look.ownList() as InvokeResponse<C>;
-    if (channel === "inf:settings:own-list:remove")
+    if (channel === "gm:settings:own-list:get") return this.look.ownList() as InvokeResponse<C>;
+    if (channel === "gm:settings:own-list:remove")
       return (await this.followedLook.removeOwn(rawArgs)) as InvokeResponse<C>;
-    if (channel === "inf:settings:current")
+    if (channel === "gm:settings:current")
       return (await settingsNowWithLook(
         rawArgs,
-        (there) => this.link.invoke("inf:settings:current", [there]),
+        (there) => this.link.invoke("gm:settings:current", [there]),
         (look) => this.followedLook.ownLook(look, []),
       )) as InvokeResponse<C>;
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
-    if (channel === "inf:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
+    if (channel === "gm:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
       const input = secretActionSchema.safeParse(rawArgs[0]);
       if (input.success && input.data.kind === "clear-copy") {
         await this.pairedClipboard.clear();
@@ -952,20 +952,20 @@ export class ViewBackend {
         ) as InvokeResponse<C>;
       }
     }
-    // A first mate there without the change refuses Secrets from here: the tab
+    // A GM there without the change refuses Secrets from here: the tab
     // still shows, saying to update it there, and nothing is sent.
     if (
       SECRETS_PAGE.has(channel) &&
       !listsChange(this.link.state().homeChanges, SECRETS_FROM_A_VIEW)
     ) {
-      if (channel === "inf:secrets:shown") return { shown: true } as InvokeResponse<C>;
+      if (channel === "gm:secrets:shown") return { shown: true } as InvokeResponse<C>;
       throw new Error(m.viewSecretsUpdateThere({ mac: this.homeName() }));
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
     // An Allow on a Secrets use is this Mac's own signed answer, never a press there.
     if (
-      channel === "inf:cards:act" &&
+      channel === "gm:cards:act" &&
       typeof rawArgs[0] === "string" &&
       typeof rawArgs[1] === "string"
     ) {
@@ -979,7 +979,7 @@ export class ViewBackend {
     }
     // A bring that gives kept keys to its program goes with this Mac's own signed Allow.
     let forwarded = rawArgs;
-    if (channel === "inf:secrets:bring" && rawArgs[0] && typeof rawArgs[0] === "object") {
+    if (channel === "gm:secrets:bring" && rawArgs[0] && typeof rawArgs[0] === "object") {
       const signed = await this.approver.bring(rawArgs[0] as SecretBringInput);
       if ("answer" in signed) return signed.answer as InvokeResponse<C>;
       forwarded = [signed.input];
@@ -992,17 +992,17 @@ export class ViewBackend {
     const reading = this.cardsHeard.reading();
     try {
       const homeChanges = this.link.state().homeChanges;
-      if (channel === "inf:forges:projects-listed")
+      if (channel === "gm:forges:projects-listed")
         return namedHere(
           channel,
           await projectsListedFrom(homeChanges, rawArgs[0], {
             listed: (args) =>
               this.link.invoke(channel, args) as Promise<
-                InvokeResponse<"inf:forges:projects-listed">
+                InvokeResponse<"gm:forges:projects-listed">
               >,
             projects: (args) =>
-              this.link.invoke("inf:forges:projects", args) as Promise<
-                InvokeResponse<"inf:forges:projects">
+              this.link.invoke("gm:forges:projects", args) as Promise<
+                InvokeResponse<"gm:forges:projects">
               >,
           }),
           name,
@@ -1011,7 +1011,7 @@ export class ViewBackend {
         channel,
         taskUseReadArgsFor(
           channel,
-          crewTranscriptArgsFor(
+          studioTranscriptArgsFor(
             channel,
             skippedAnswersFor(
               channel,
@@ -1032,9 +1032,9 @@ export class ViewBackend {
       const upkeep = listsChange(homeChanges, SIGNED_SECRET_UPKEEP);
       const paired = this.record.grant.deviceId;
       let answer: unknown;
-      if ((signedRemovals || pairedCopy || upkeep) && channel === "inf:secrets:action") {
+      if ((signedRemovals || pairedCopy || upkeep) && channel === "gm:secrets:action") {
         const input = secretActionSchema.parse(args[0]);
-        const read = () => this.link.invoke("inf:secrets:view", []) as Promise<SecretsView>;
+        const read = () => this.link.invoke("gm:secrets:view", []) as Promise<SecretsView>;
         if (signedRemovals && input.kind === "answer" && !input.proof)
           answer = await this.approver.answerRemoval(input);
         if (upkeep && this.options.secretRecovery && recoveryOperation(input.kind)) {
@@ -1043,7 +1043,7 @@ export class ViewBackend {
             await read(),
             paired,
             this.options.secretRecovery,
-            async () => (await this.link.invoke("inf:secrets:action", [input])) as SecretsView,
+            async () => (await this.link.invoke("gm:secrets:action", [input])) as SecretsView,
           );
         }
         if (pairedCopy && input.kind === "copy")
@@ -1055,28 +1055,28 @@ export class ViewBackend {
           args,
           homeChanges,
           () =>
-            this.link.invoke("inf:devices:sign-ins", []) as Promise<
-              InvokeResponse<"inf:devices:sign-ins">
+            this.link.invoke("gm:devices:sign-ins", []) as Promise<
+              InvokeResponse<"gm:devices:sign-ins">
             >,
         );
         const ask = () => this.link.invoke(sent.channel, sent.args);
-        if (channel === "inf:home-move:start" && listsChange(homeChanges, MOVE_FROM_A_VIEW)) {
-          const [destination] = parseInvokeRequest("inf:home-move:start", args);
+        if (channel === "gm:home-move:start" && listsChange(homeChanges, MOVE_FROM_A_VIEW)) {
+          const [destination] = parseInvokeRequest("gm:home-move:start", args);
           answer = await this.approver.startingMove(destination, ask);
         } else
-          answer = channel === "inf:call:start" ? await this.calls.start(ask, viewer) : await ask();
+          answer = channel === "gm:call:start" ? await this.calls.start(ask, viewer) : await ask();
       }
       if (
         (signedRemovals || pairedCopy || setUp || upkeep) &&
-        (channel === "inf:secrets:action" ||
-          channel === "inf:secrets:view" ||
-          channel === "inf:secrets:entry")
+        (channel === "gm:secrets:action" ||
+          channel === "gm:secrets:view" ||
+          channel === "gm:secrets:entry")
       ) {
         let view = answer as SecretsView;
         // Add secret already had the person pick the setting. Confirm only the question
         // for that newly written key, not a question left on another row.
         if (
-          channel === "inf:secrets:entry" &&
+          channel === "gm:secrets:entry" &&
           view.saved &&
           view.question?.about.kind === "always" &&
           view.question.about.ref === view.saved.ref &&
@@ -1088,7 +1088,7 @@ export class ViewBackend {
           const input = { kind: "answer" as const, pass: question.confirm.pass };
           const changed =
             (await this.approver.answerRemoval(input)) ??
-            ((await this.link.invoke("inf:secrets:action", [input])) as SecretsView);
+            ((await this.link.invoke("gm:secrets:action", [input])) as SecretsView);
           view = {
             ...changed,
             saved,
@@ -1124,7 +1124,7 @@ export class ViewBackend {
       // The window's first drawing is shaped as a push's: a use card offers only this Mac's answers,
       // a setup card carries this Mac's code and Confirm here, a key bring card where to set it up.
       return (
-        channel === "inf:cards:list" ? this.cardsHeard.listed(named, reading) : named
+        channel === "gm:cards:list" ? this.cardsHeard.listed(named, reading) : named
       ) as InvokeResponse<C>;
     } catch (caught) {
       throw namedHereError(caught, name);
@@ -1158,7 +1158,7 @@ export class ViewBackend {
   }
 
   /**
-   * Whether the first mate there has an addition major 16 folded in: it
+   * Whether the GM there has an addition major 16 folded in: it
    * speaks that major, or it is on major 15 and lists the addition's name
    * (`hasSince16`). False before any welcome.
    */
@@ -1168,10 +1168,10 @@ export class ViewBackend {
   }
 
   /**
-   * This Mac's window came to the front or left it: a first mate there from
-   * before `inf:window:someone-here` holds a card's push to a phone while it
+   * This Mac's window came to the front or left it: a GM there from
+   * before `gm:window:someone-here` holds a card's push to a phone while it
    * is in front (docs/phone-push.md); a newer one goes by `here`. Said again
-   * at each welcome, since the first mate forgets it as the connection drops.
+   * at each welcome, since the GM forgets it as the connection drops.
    */
   front(inFront: boolean): void {
     this.inFront = inFront;
@@ -1181,9 +1181,9 @@ export class ViewBackend {
   }
 
   /**
-   * The window shows this first mate now, or another (docs/view.md, "Several
-   * first mates"): only the shown one's link follows its version unasked, so
-   * a first mate kept in the background starts this app over only when
+   * The window shows this GM now, or another (docs/view.md, "Several
+   * GMs"): only the shown one's link follows its version unasked, so
+   * a GM kept in the background starts this app over only when
    * Update app is pressed on this computer's row there.
    */
   showing(shown: boolean): void {
@@ -1192,11 +1192,11 @@ export class ViewBackend {
     if (!shown) {
       this.releasePicks();
       this.follows.stepAside();
-      // Only the shown first mate's pictures are drawn; the next showing asks again.
+      // Only the shown GM's pictures are drawn; the next showing asks again.
       this.pictures.forget();
       return;
     }
-    // Every first mate shares this computer's one look, which another may have changed meanwhile.
+    // Every GM shares this computer's one look, which another may have changed meanwhile.
     this.look.reread();
     if (this.link.state().contact !== "in-reach") return;
     this.follows.connected();
@@ -1213,7 +1213,7 @@ export class ViewBackend {
 
   /**
    * The version of HeyGM the other Mac runs, as its own update status
-   * says it (`inf:home-update:status`, asked on every major); null from a
+   * says it (`gm:home-update:status`, asked on every major); null from a
    * home too old to answer it.
    */
   private async homeAppVersion(): Promise<string | null> {
@@ -1225,7 +1225,7 @@ export class ViewBackend {
   }
 
   /**
-   * The version the first mate's computer runs, read now, or the last one it
+   * The version the GM's computer runs, read now, or the last one it
    * said while it is out of reach: this copy never goes past it.
    */
   private async homeVersionSaid(): Promise<string | null> {
@@ -1237,8 +1237,8 @@ export class ViewBackend {
   }
 
   /**
-   * Whether someone is at this Mac changed (../attendance.ts): the first
-   * mate there holds a card's push to a phone while someone is
+   * Whether someone is at this Mac changed (../attendance.ts): the
+   * GM there holds a card's push to a phone while someone is
    * (docs/phone-push.md), and forgets it when this connection drops, so the
    * next welcome says it again.
    */
@@ -1247,19 +1247,19 @@ export class ViewBackend {
     this.sayHere(someoneHere);
   }
 
-  /** A first mate from before the request is not told, and holds its phone only on the front. */
+  /** A GM from before the request is not told, and holds its phone only on the front. */
   private sayHere(someoneHere: boolean): void {
     if (this.disposed || !listsChange(this.link.state().homeChanges, SOMEONE_HERE)) return;
-    this.link.invoke("inf:window:someone-here", [someoneHere]).catch(() => {
-      // Out of reach: the first mate forgot it, and the next welcome says it again.
+    this.link.invoke("gm:window:someone-here", [someoneHere]).catch(() => {
+      // Out of reach: the GM forgot it, and the next welcome says it again.
     });
   }
 
-  /** A first mate from before the request is not told, and its phone pushes as it did. */
+  /** A GM from before the request is not told, and its phone pushes as it did. */
   private sayFront(inFront: boolean): void {
     if (this.disposed || !listsChange(this.link.state().homeChanges, WINDOW_FRONT)) return;
-    this.link.invoke("inf:window:front", [inFront]).catch(() => {
-      // Out of reach: the first mate forgot it, and the next welcome says it again.
+    this.link.invoke("gm:window:front", [inFront]).catch(() => {
+      // Out of reach: the GM forgot it, and the next welcome says it again.
     });
   }
 
@@ -1274,7 +1274,7 @@ export class ViewBackend {
     const changes = this.link.state().homeChanges;
     if (!report || !listsChange(changes, WORK_SETUP)) return;
     this.link
-      .invoke("inf:devices:work-setup", [toldHome(report, changes)])
+      .invoke("gm:devices:work-setup", [toldHome(report, changes)])
       .catch((error: unknown) => {
         console.warn(`[view] could not say what this Mac found of its work: ${String(error)}`);
       });
@@ -1307,13 +1307,13 @@ export class ViewBackend {
     this.changed();
   }
 
-  /** A first mate there that is known, from its welcome, not to have such an addition. */
+  /** A GM there that is known, from its welcome, not to have such an addition. */
   private homeLacks(name: FoldedInto16): boolean {
     return this.link.state().homeChanges !== null && !this.homeHas(name);
   }
 
   /**
-   * This Mac's own update notice, never the other Mac's: a newer Firstmate
+   * This Mac's own update notice, never the other Mac's: a newer GM
    * there asks this Mac to update, and this is where it finds how.
    */
   private ownApp(channel: CoreInvokeChannel, rawArgs: unknown[]): Promise<unknown> {
@@ -1339,7 +1339,7 @@ export class ViewBackend {
     const fold = this.options.fold;
     if (!fold || this.folded || !listsChange(state.homeChanges, DEVICES_FOLD)) return;
     this.folded = true;
-    this.link.invoke("inf:devices:fold", [fold]).catch(() => {
+    this.link.invoke("gm:devices:fold", [fold]).catch(() => {
       // Refused or out of reach: the next launch asks again.
     });
   }
@@ -1349,7 +1349,7 @@ export class ViewBackend {
     if (!this.disposed) this.options.onThisMac(this.thisMac());
   }
 }
-/** Whether the two Firstmates are too far apart for this Mac to make changes, and which is newer. */
+/** Whether the two Gms are too far apart for this Mac to make changes, and which is newer. */
 function readOnly(state: HomeLinkState): "newer-there" | "older-there" | null {
   if (!state.access || !state.homeVersion) return null;
   const side = sideToUpdate(state.access, PROTOCOL_VERSION, state.homeVersion);

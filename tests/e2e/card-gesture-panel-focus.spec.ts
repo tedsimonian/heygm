@@ -8,7 +8,6 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { type Card, SETTLE_FACTS_OPEN } from "../../src/shared/cards";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { DEMO_CARD_TITLE } from "./crewCards";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { atRest, pressPointer, resizeWindow } from "./layout";
@@ -19,6 +18,7 @@ import { promptInput } from "./prompt";
 import { expandDock, nowFrame, openAdvancedTab, openCardRest } from "./rails";
 import { DEMO_PROMPT_MARKER, demoCard } from "./scenarios/demoCard";
 import { factsStrip, showCard, shownCard } from "./stack";
+import { DEMO_CARD_TITLE } from "./studioCards";
 import { commandSearch, pressWindowKey } from "./windowKeys";
 
 /**
@@ -26,7 +26,7 @@ import { commandSearch, pressWindowKey } from "./windowKeys";
  * a merge card's pull request link did nothing after focus had been in the
  * Tasks panel. A press on a panel's header button, or command search closing
  * back into the panel, puts focus on the panel's frame by the shell's own
- * move; the captain's next click moves Chromium's focus straight into the
+ * move; the person's next click moves Chromium's focus straight into the
  * card's frame while the window's page goes on naming the panel's. A card's
  * gesture reads where Chromium keeps focus then, as a panel's does
  * (`frameHoldsFocus`; batch-panel-controls.spec.ts holds the mirror case).
@@ -67,7 +67,7 @@ test("Play and a picture on a card open on the first press after focus sat in th
     await expect(play).toBeVisible();
     // How it looked before waits in Advanced information, in a card body's frame of its own.
     const rest = await openCardRest(page);
-    const picture = rest.locator("figure:not([data-inf-demo]) img").first();
+    const picture = rest.locator("figure:not([data-gm-demo]) img").first();
     await expect(picture).toBeVisible();
     const viewer = page.locator("[data-picture-viewer]");
     // The person scrolls the card to what they will press before they use the panel. A press
@@ -124,8 +124,8 @@ function mergeCard(): Card {
   return {
     id: "card-meter-fix",
     taskId: TASK,
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title: MERGE_TITLE,
     // The host writes its fact strip where its marker stands.
@@ -150,7 +150,7 @@ test("a merge card's pull request link opens on the first press after focus sat 
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db });
-    // A finished crewmate with its working copy kept, so the app does not start it again and
+    // A finished helper with its working copy kept, so the app does not start it again and
     // move the strip's cells under the press (card-facts-link.spec.ts).
     const worktreeDir = join(userDataDir, "worktrees", TASK);
     mkdirSync(worktreeDir, { recursive: true });
@@ -181,13 +181,13 @@ test("a merge card's pull request link opens on the first press after focus sat 
     // The system browser, replaced by a recorder: nothing here opens a page.
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     await expandDock(page, "now");
     await showCard(page, MERGE_TITLE);
     await openAdvancedTab(page, "ai");

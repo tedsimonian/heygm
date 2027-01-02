@@ -1,23 +1,22 @@
 /**
- * Formal verification, property test (INF-15889's approved plan, part
+ * Formal verification, property test (an approved plan, part
  * owner-first). The rule, written from the plan before the code: no
  * standing-still card or stall card goes up while an owner other than the
- * captain holds the wait and the first mate recorded no captain outcome;
- * with no owner, the captain's card follows two unanswered wakes. The
- * captain's words: "in general, the first mate needs to try to resolve such
+ * person holds the wait and the GM recorded no person outcome;
+ * with no owner, the person's card follows two unanswered wakes. The
+ * person's words: "in general, the GM needs to try to resolve such
  * gaps by itself here, not letting a meaningless decision reach the user".
  *
  * Each case is a task graph generated from a fixed seed in the shapes real
- * records take, run on a real CrewSupervisor through the crew harness over a
- * generated run of clock passes, reading the cards and what the first mate
+ * records take, run on a real StudioSupervisor through the studio harness over a
+ * generated run of clock passes, reading the cards and what the GM
  * was served. The expected owner is worked out from the generated inputs by
  * the rule below, never by the reader under test. A property test, since the
  * graphs, gates, stops and pass times together are too many to run each.
  */
 
-import type { CrewStopOwner } from "@shared/crewStopOwners";
+import type { StudioStopOwner } from "@shared/studioStopOwners";
 import { describe, expect, it } from "vitest";
-import { endTurn, fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   idleWakes,
@@ -25,12 +24,17 @@ import {
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import {
+  endTurn,
+  fakeHelper,
+  fakeStudioTimersEachTest,
+} from "../../../tests/helpers/studioHarness";
 import type { TaskGate } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { IDLE_IGNORED_MS, STALL_WAKE_MS } from "./idleLadder";
 import { nextMoveCardId } from "./nextMove";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const SEED = 0x15900;
 const NEXT_MOVE_CASES = 160;
@@ -53,7 +57,7 @@ function random(seed: number) {
   return { pick, chance };
 }
 
-type Owner = "captain" | "others" | "firstmate" | "outside" | "none";
+type Owner = "person" | "others" | "gm" | "outside" | "none";
 
 type NextMoveCase = {
   state: "open-part" | "backlog";
@@ -61,11 +65,11 @@ type NextMoveCase = {
   chain: number;
   /** A wait on dropped work, which never clears (backlog only). */
   dead: boolean;
-  gate: "none" | "at-time" | "quota-reset" | "captain-card";
+  gate: "none" | "at-time" | "quota-reset" | "person-card";
   job: boolean;
   assigned: boolean;
-  stop: "none" | Exclude<CrewStopOwner, "task">;
-  captainStop: boolean;
+  stop: "none" | Exclude<StudioStopOwner, "task">;
+  personStop: boolean;
   paused: boolean;
   /** Minutes since the start at each pass. */
   passes: number[];
@@ -93,14 +97,14 @@ function nextMoveCases(): NextMoveCase[] {
       state,
       chain: r.chance(0.3) ? r.pick([1, 2, 3]) : 0,
       dead: state === "backlog" && r.chance(0.15),
-      gate: r.chance(0.5) ? "none" : r.pick(["at-time", "quota-reset", "captain-card"] as const),
+      gate: r.chance(0.5) ? "none" : r.pick(["at-time", "quota-reset", "person-card"] as const),
       job: r.chance(0.15),
       assigned: r.chance(0.2),
       stop:
         state === "backlog" && r.chance(0.5)
-          ? r.pick(["firstmate", "outside", "captain"] as const)
+          ? r.pick(["gm", "outside", "person"] as const)
           : "none",
-      captainStop: r.chance(0.1),
+      personStop: r.chance(0.1),
       paused: r.chance(0.15),
       passes: passTimes(r, horizon),
     };
@@ -108,15 +112,15 @@ function nextMoveCases(): NextMoveCase[] {
 }
 
 /**
- * The owner the rule names: the captain when they stopped it or a card of it
+ * The owner the rule names: the person when they stopped it or a card of it
  * asks them; another owner when a live wait (any wait on open work), a time
  * gate, a quota reset on open work (only open work's start sweep ends one)
- * or a running job holds it; then its crew stop's owner; then the first mate
- * for work assigned to it. A stop the captain ends asks them nothing until a
+ * or a running job holds it; then its studio stop's owner; then the GM
+ * for work assigned to it. A stop the person ends asks them nothing until a
  * card does, so it is no owner here.
  */
 function ownerOf(c: NextMoveCase): Owner {
-  if (c.captainStop || c.gate === "captain-card") return "captain";
+  if (c.personStop || c.gate === "person-card") return "person";
   if (
     c.chain > 0 ||
     c.job ||
@@ -124,25 +128,23 @@ function ownerOf(c: NextMoveCase): Owner {
     (c.gate === "quota-reset" && c.state === "open-part")
   )
     return "others";
-  if (c.stop === "firstmate") return "firstmate";
+  if (c.stop === "gm") return "gm";
   if (c.stop === "outside") return "outside";
-  if (c.assigned) return "firstmate";
+  if (c.assigned) return "gm";
   return "none";
 }
 
-describe("no card asks the captain about a wait another owner holds (property, INF-15889)", () => {
+describe("no card asks the person about a wait another owner holds (property, HGM-15889)", () => {
   const { clock, clockedSetup, stopped } = idleLadderHarness();
 
   async function runNextMove(c: NextMoveCase) {
     const running = new Set<string>();
     const h = wakesThroughInbox(
-      clockedSetup(fakeCrewmate(), { hasRunningJobs: (taskId) => running.has(taskId) }),
+      clockedSetup(fakeHelper(), { hasRunningJobs: (taskId) => running.has(taskId) }),
       c.paused ? "paused" : "live",
     );
     const start = clock.now;
-    const shape = c.assigned
-      ? { shape: { kind: "chore" as const, doer: "firstmate" as const } }
-      : {};
+    const shape = c.assigned ? { shape: { kind: "chore" as const, doer: "gm" as const } } : {};
     if (c.state === "open-part") {
       seedTask(h.tasks, {
         id: "main",
@@ -186,7 +188,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
         ...(link === c.chain - 1 ? {} : { startPolicy: "on-request" as const }),
         createdAt: start,
       });
-      h.tasks.graph.link(id, waiter, "blocks", "firstmate");
+      h.tasks.graph.link(id, waiter, "blocks", "gm");
       waiter = id;
     }
     if (c.dead) {
@@ -196,27 +198,27 @@ describe("no card asks the captain about a wait another owner holds (property, I
         status: "running",
         createdAt: start,
       });
-      h.tasks.graph.link("gone", "part", "blocks", "firstmate");
+      h.tasks.graph.link("gone", "part", "blocks", "gm");
       h.tasks.close("gone", { status: "dropped", reason: "superseded", actor: "host" });
     }
     if (c.state === "backlog") {
       if (c.stop === "none")
         h.supervisor.hostOps.moveToBacklog("part", {
-          actor: "firstmate",
+          actor: "gm",
           via: "tool",
           decision: null,
         });
       else
-        h.supervisor.hostOps.crewStop("part", {
-          by: "crewmate",
+        h.supervisor.hostOps.studioStop("part", {
+          by: "helper",
           why: "the release must publish first",
           until: "the release is out",
           owner: c.stop,
         });
     }
-    if (c.gate === "captain-card") {
-      // The first mate's own question on it, kept on the captain's stack.
-      const card = h.supervisor.cards.addFirstmateCard({
+    if (c.gate === "person-card") {
+      // The GM's own question on it, kept on the person's stack.
+      const card = h.supervisor.cards.addGmCard({
         taskId: "part",
         title: "The nightly build needs a decision",
         body: "<p>Should it go on?</p>",
@@ -225,8 +227,8 @@ describe("no card asks the captain about a wait another owner holds (property, I
           { id: "wait", label: "Wait" },
         ],
       });
-      h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
-      h.tasks.placement.setGate("part", { kind: "captain", ref: card });
+      h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
+      h.tasks.placement.setGate("part", { kind: "person", ref: card });
     } else if (c.gate !== "none") {
       const gate: TaskGate =
         c.gate === "at-time"
@@ -235,7 +237,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
       h.tasks.placement.setGate("part", gate);
     }
     if (c.job) running.add("part");
-    if (c.captainStop) h.tasks.starts.declareCaptainStop("part", "firstmate");
+    if (c.personStop) h.tasks.starts.declarePersonStop("part", "gm");
     await settle();
     const key = h.tasks.get("part")?.key;
     const wakes = () =>
@@ -265,9 +267,9 @@ describe("no card asks the captain about a wait another owner holds (property, I
         found.push(`${label}: card at ${run.card.at}m though ${owner} holds the wait`);
       if (owner === "none" && run.card && run.card.wakes < 2)
         found.push(`${label}: card at ${run.card.at}m after ${run.card.wakes} wake(s)`);
-      // The other side of the rule: a silent first mate is asked again, and
-      // a wait nobody owns reaches the captain once the first mate is silent.
-      if (owner === "firstmate" && !c.paused && run.wakes < 2)
+      // The other side of the rule: a silent GM is asked again, and
+      // a wait nobody owns reaches the person once the GM is silent.
+      if (owner === "gm" && !c.paused && run.wakes < 2)
         found.push(`${label}: told ${run.wakes} time(s) about a wait it owns`);
       if (owner === "none" && !c.paused && !run.card)
         found.push(`${label}: no card after ${run.wakes} unanswered wake(s)`);
@@ -281,8 +283,8 @@ describe("no card asks the captain about a wait another owner holds (property, I
     blocker: "none" | "running" | "unstarted";
     job: boolean;
     /**
-     * Its gate: a time, or its crewmate's own check-back, which a job's bound
-     * ends (INF-1244); `check-back-wait` also declares a work wait with an
+     * Its gate: a time, or its helper's own check-back, which a job's bound
+     * ends; `check-back-wait` also declares a work wait with an
      * end, so no nudge goes and the ladder's rung 3 alone reads the bound.
      */
     gate: "none" | "timed" | "check-back" | "check-back-wait";
@@ -303,11 +305,11 @@ describe("no card asks the captain about a wait another owner holds (property, I
    * Another owner holds the idle task: live work it waits on, a running job,
    * or a time. A check-back with nothing running is a job's only inside the
    * bound a job has; past it, on this started work, the task has no owner and
-   * the captain's backstop stands, nudged or not.
+   * the person's backstop stands, nudged or not.
    */
   const othersHold = (c: LadderCase) => c.blocker !== "none" || c.job || c.gate === "timed";
 
-  it(`raises the stall card only when no owner but the captain holds an idle task, in ${LADDER_CASES} generated cases (seed ${SEED + 1})`, async () => {
+  it(`raises the stall card only when no owner but the person holds an idle task, in ${LADDER_CASES} generated cases (seed ${SEED + 1})`, async () => {
     const found: string[] = [];
     for (const [index, c] of ladderCases().entries()) {
       const running = new Set<string>();
@@ -320,7 +322,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
           ...(c.blocker === "unstarted" ? { startPolicy: "on-request" as const } : {}),
           createdAt: clock.now,
         });
-        h.tasks.graph.link("blocker", h.taskId, "blocks", "firstmate");
+        h.tasks.graph.link("blocker", h.taskId, "blocks", "gm");
       }
       if (c.gate === "timed")
         h.tasks.placement.setGate(h.taskId, {
@@ -347,10 +349,10 @@ describe("no card asks the captain about a wait another owner holds (property, I
       if (c.job) running.add(h.taskId);
       let card: { at: number; wakes: number } | undefined;
       for (const pass of c.passes) {
-        const prompts = h.crewmate.promptCalls.length;
+        const prompts = h.helper.promptCalls.length;
         await h.at(minutes(pass));
-        // The nudge's own turn ends silently, as a crewmate's does.
-        if (h.crewmate.promptCalls.length > prompts) await endTurn(h.crewmate, h.taskId);
+        // The nudge's own turn ends silently, as a helper's does.
+        if (h.helper.promptCalls.length > prompts) await endTurn(h.helper, h.taskId);
         if (!card && h.cards().some((shown) => shown.id === `card-stall-${h.taskId}`))
           card = { at: pass, wakes: idleWakes(h.ops).length };
       }
@@ -360,7 +362,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
       if (!othersHold(c) && card && card.wakes < 2)
         found.push(`${label}: stall card at ${card.at}m after ${card.wakes} wake(s)`);
       // The other side: with no other owner, a check-back past a job's
-      // bound included, the captain's backstop card comes (INF-1244).
+      // bound included, the person's backstop card comes.
       if (!othersHold(c) && !card)
         found.push(`${label}: no stall card by ${c.passes.at(-1)}m though no other owner holds it`);
     }

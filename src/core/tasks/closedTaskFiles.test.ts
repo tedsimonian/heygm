@@ -14,7 +14,7 @@ import { TaskService } from "./taskService";
 
 /**
  * A closed task's leftover files (docs/task-retention.md): a week after the
- * close its evidence folder and everything else its crewmate left go, the
+ * close its evidence folder and everything else its helper left go, the
  * app's own parts stay, live work holds what it builds on, and a delete a
  * quit cut short finishes at the next start. Every case runs over a scratch
  * userData through the real task writer and the real trash.
@@ -60,7 +60,7 @@ function setup() {
 }
 
 function plantFolder(paths: AppPaths, id: string): void {
-  const folder = join(paths.crewmatesDir, id);
+  const folder = join(paths.helpersDir, id);
   for (const part of KEPT) {
     mkdirSync(join(folder, part), { recursive: true });
     writeFileSync(join(folder, part, "kept.txt"), part);
@@ -72,14 +72,14 @@ function plantFolder(paths: AppPaths, id: string): void {
   writeFileSync(join(folder, "build.log"), "z".repeat(1000));
 }
 
-const entries = (paths: AppPaths, id: string) => readdirSync(join(paths.crewmatesDir, id)).sort();
+const entries = (paths: AppPaths, id: string) => readdirSync(join(paths.helpersDir, id)).sort();
 
 const removalNotes = (tasks: TaskService, id: string) =>
   tasks.timeline(id).filter((event) => event.data?.removedFiles !== undefined);
 
 describe("the tasks live work builds on", () => {
-  // INF-3641: the pass read each held task's whole record, tens of
-  // milliseconds on the main thread on the captain's record; one statement
+  // The pass read each held task's whole record, tens of
+  // milliseconds on the main thread on the person's record; one statement
   // of ids must find the same tasks through every way a task holds another.
   it("reads in one statement exactly the tasks the record-by-record walk finds", () => {
     const { tasks, closed } = setup();
@@ -98,7 +98,7 @@ describe("the tasks live work builds on", () => {
     // How a reference names an earlier task: its id, its key, its key as a
     // person typed it, or a task that no longer exists.
     const nameOf = (task: { id: string; key: string }) =>
-      [task.id, task.key, ` ${task.key.toLowerCase()}\n`, "INF-999999"][pick(4)] as string;
+      [task.id, task.key, ` ${task.key.toLowerCase()}\n`, "HGM-999999"][pick(4)] as string;
     for (let index = 0; index < 240; index += 1) {
       const id = `closed-${index}`;
       const basis = index > 3 && pick(2) === 0 ? recent() : undefined;
@@ -191,7 +191,7 @@ describe("the tasks live work builds on", () => {
     const read = tasks.heldByLiveWork();
     for (const target of targets) expect(walked.has(target), target).toBe(true);
     console.info(
-      JSON.stringify({ intent: "INF-3641 held set", held: read.size, walked: walked.size }),
+      JSON.stringify({ intent: "HGM-3641 held set", held: read.size, walked: walked.size }),
     );
     expect([...read].sort()).toEqual([...walked].sort());
     expect(read.size).toBeGreaterThan(150);
@@ -218,7 +218,7 @@ describe("a closed task's leftover files", () => {
     build("independent", other.key);
     const unwatch = files.watch();
     const close = async (id: string) => {
-      tasks.close(id, { status: "dropped", reason: "cancelled", actor: "captain" });
+      tasks.close(id, { status: "dropped", reason: "cancelled", actor: "person" });
       await files.settled();
     };
     try {
@@ -246,7 +246,7 @@ describe("a closed task's leftover files", () => {
     }
   });
 
-  // INF-2255 / INF-2213: every live basis separately resolved and composed
+  // Every live basis separately resolved and composed
   // the same earlier task during the periodic retention pass.
   it("derives shared retention holds from one task snapshot without resolving every reference", async () => {
     const { paths, tasks, workspace, files, pass, closed } = setup();
@@ -272,17 +272,17 @@ describe("a closed task's leftover files", () => {
       expect(entries(paths, unrelated.id)).toEqual(KEPT);
       console.info(
         JSON.stringify({
-          intent: "INF-2255 retention references",
+          intent: "HGM-2255 retention references",
           builders: builders.length,
           resolveCalls: resolve.mock.calls.length,
           fullLists: list.mock.calls.length,
         }),
       );
-      // Neither the whole list (INF-3032) nor a resolve per builder (INF-2255).
+      // Neither the whole list nor a resolve per builder.
       expect(list).not.toHaveBeenCalled();
       expect(resolve).not.toHaveBeenCalled();
       for (const builder of builders)
-        tasks.close(builder.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+        tasks.close(builder.id, { status: "dropped", reason: "cancelled", actor: "person" });
       await files.sweep();
       await workspace.deletionsSettled();
       expect(entries(paths, plan.id)).toEqual(KEPT);
@@ -305,7 +305,7 @@ describe("a closed task's leftover files", () => {
     await files.sweep();
     expect(entries(paths, "done-a")).toEqual(KEPT);
     for (const part of KEPT) {
-      expect(existsSync(join(paths.crewmatesDir, "done-a", part, "kept.txt"))).toBe(true);
+      expect(existsSync(join(paths.helpersDir, "done-a", part, "kept.txt"))).toBe(true);
     }
     const [note, ...more] = removalNotes(tasks, "done-a");
     expect(more).toEqual([]);
@@ -374,21 +374,21 @@ describe("a closed task's leftover files", () => {
       expect(entries(paths, id)).toContain("evidence");
 
     // The builder closes: the plan's week counted from its own close, so it goes now.
-    tasks.close("build", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("build", { status: "dropped", reason: "cancelled", actor: "person" });
     await files.sweep();
     expect(entries(paths, "plan")).toEqual(KEPT);
     expect(entries(paths, "origin")).toContain("evidence");
     expect(entries(paths, "blocker")).toContain("evidence");
 
-    tasks.close("follow", { status: "dropped", reason: "cancelled", actor: "captain" });
-    tasks.close("waits", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("follow", { status: "dropped", reason: "cancelled", actor: "person" });
+    tasks.close("waits", { status: "dropped", reason: "cancelled", actor: "person" });
     await files.sweep();
     expect(entries(paths, "origin")).toEqual(KEPT);
     expect(entries(paths, "blocker")).toEqual(KEPT);
     unwatch();
   });
 
-  // INF-1010: a later task reads every earlier task's evidence in place, not a copied history.
+  // A later task reads every earlier task's evidence in place, not a copied history.
   it("keeps the entire evidence chain for an unstarted descendant, then releases it at the last close", async () => {
     const { paths, tasks, workspace, files, pass, closed } = setup();
     const first = closed("first");
@@ -411,9 +411,9 @@ describe("a closed task's leftover files", () => {
     }
     expect(entries(paths, unrelated.id)).toEqual(KEPT);
     // No copied history is needed in the successor's folder.
-    expect(existsSync(join(paths.crewmatesDir, later.id, "evidence"))).toBe(false);
+    expect(existsSync(join(paths.helpersDir, later.id, "evidence"))).toBe(false);
 
-    tasks.close(later.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(later.id, { status: "dropped", reason: "cancelled", actor: "person" });
     await files.sweep();
     await workspace.deletionsSettled();
     for (const id of [first.id, second.id, third.id]) {
@@ -440,19 +440,19 @@ describe("a closed task's leftover files", () => {
     await files.sweep();
     for (const id of [origin.id, follow.id, blocker.id])
       expect(entries(paths, id)).toContain("evidence");
-    tasks.close(later.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(later.id, { status: "dropped", reason: "cancelled", actor: "person" });
     await files.sweep();
     await workspace.deletionsSettled();
     for (const id of [origin.id, follow.id, blocker.id]) expect(entries(paths, id)).toEqual(KEPT);
   });
 
-  // INF-3169 piece 1: a task carrying another's work on, or retrying it on a
+  // A task carrying another's work on, or retrying it on a
   // stronger model, reads that task's evidence in place, so the week waits for it.
   it("stays while live work carries it on or retries it on a stronger model, through closed intermediates", async () => {
     const { paths, tasks, workspace, files, pass, closed } = setup();
     const earliest = closed("carry-earliest");
     const carried = closed("carried");
-    tasks.graph.link(earliest.id, carried.id, "replaced-by", "firstmate");
+    tasks.graph.link(earliest.id, carried.id, "replaced-by", "gm");
     const carrier = tasks.create({
       id: "carrier",
       title: "Carry the work on",
@@ -460,7 +460,7 @@ describe("a closed task's leftover files", () => {
       repoId: null,
       startPolicy: "on-request",
     });
-    tasks.graph.link(carried.id, carrier.id, "replaced-by", "firstmate");
+    tasks.graph.link(carried.id, carrier.id, "replaced-by", "gm");
     const rejected = closed("rejected");
     const retry = tasks.create({
       id: "retry",
@@ -494,7 +494,7 @@ describe("a closed task's leftover files", () => {
     expect(entries(paths, unrelated.id)).toEqual(KEPT);
 
     for (const live of [carrier.id, retry.id, olderRetry.id])
-      tasks.close(live, { status: "dropped", reason: "cancelled", actor: "captain" });
+      tasks.close(live, { status: "dropped", reason: "cancelled", actor: "person" });
     await files.sweep();
     await workspace.deletionsSettled();
     for (const id of [earliest.id, carried.id, rejected.id, older.id])
@@ -516,7 +516,7 @@ describe("a closed task's leftover files", () => {
       },
     });
     const unwatch = files.watch();
-    tasks.close("now", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("now", { status: "dropped", reason: "cancelled", actor: "person" });
     await files.settled();
     expect(passes).toBe(1);
     expect(entries(paths, "old")).toEqual(KEPT);
@@ -533,11 +533,11 @@ describe("a closed task's leftover files", () => {
     const outside = scratchDir("heygm-closed-files-outside-");
     writeFileSync(join(outside, "precious.txt"), "keep me");
     closed("linked");
-    symlinkSync(outside, join(paths.crewmatesDir, "linked", "evidence", "out"));
-    symlinkSync(join(outside, "precious.txt"), join(paths.crewmatesDir, "linked", "copy.txt"));
+    symlinkSync(outside, join(paths.helpersDir, "linked", "evidence", "out"));
+    symlinkSync(join(outside, "precious.txt"), join(paths.helpersDir, "linked", "copy.txt"));
     seedTask(tasks, { id: "aliased", title: "aliased", status: "cancelled" });
     mkdirSync(join(outside, "evidence"));
-    symlinkSync(outside, join(paths.crewmatesDir, "aliased"));
+    symlinkSync(outside, join(paths.helpersDir, "aliased"));
     pass(8 * DAY);
     await files.sweep();
     await workspace.deletionsSettled();
@@ -554,13 +554,13 @@ describe("a closed task's leftover files", () => {
     writeFileSync(join(skill, "SKILL.md"), "the project's own skill");
     /** One session's staged skills, linked as a session stages them, and an earlier version's shared folder. */
     const stage = (id: string) => {
-      const sessions = join(paths.crewmatesDir, id, "sessions");
+      const sessions = join(paths.helpersDir, id, "sessions");
       mkdirSync(join(sessions, "staged", "session-1", "project-skills"), { recursive: true });
       symlinkSync(skill, join(sessions, "staged", "session-1", "project-skills", "design"));
       mkdirSync(join(sessions, "runbook-files"), { recursive: true });
       writeFileSync(join(sessions, "runbook-files", "SKILL.md"), "an earlier version's runbook");
     };
-    const sessionsOf = (id: string) => readdirSync(join(paths.crewmatesDir, id, "sessions")).sort();
+    const sessionsOf = (id: string) => readdirSync(join(paths.helpersDir, id, "sessions")).sort();
     closed("ran-here");
     stage("ran-here");
     pass(CLOSED_TASK_FILES_KEPT_MS - 1);
@@ -593,13 +593,13 @@ describe("a closed task's leftover files", () => {
     await keeping.sweep();
     for (const id of ["ran-here", "ran-there"]) {
       expect(sessionsOf(id)).toEqual(["kept.txt", "staged"]);
-      expect(readdirSync(join(paths.crewmatesDir, id, "sessions", "staged"))).toEqual([]);
+      expect(readdirSync(join(paths.helpersDir, id, "sessions", "staged"))).toEqual([]);
     }
     expect(entries(paths, "ran-there")).toContain("evidence");
     expect(readdirSync(skill)).toEqual(["SKILL.md"]);
   });
 
-  // A pass reads only the closes since the last one (INF-3032), so what it could
+  // A pass reads only the closes since the last one, so what it could
   // not remove must come back at the next pass with no close to start it.
   it("tries a computer's removal again at the next pass, with no new close", async () => {
     const { paths, tasks, pass } = setup();
@@ -634,7 +634,7 @@ describe("a closed task's leftover files", () => {
     expect(removalNotes(tasks, "away").map((event) => event.data?.deviceId)).toEqual(["mini"]);
   });
 
-  // INF-4685: the home's run log held about 849 warnings, each with its
+  // The home's run log held about 849 warnings, each with its
   // trace, at every pass, one per closed task on a computer out of reach.
   // Such a task waits, unasked and unread, for that computer's contact.
   it("leaves a task on a computer out of reach unasked until that computer is back", async () => {
@@ -668,7 +668,7 @@ describe("a closed task's leftover files", () => {
       // The start's pass, then a close and the hourly pass: nothing in reach.
       await files.sweep();
       seedTask(tasks, { id: "closing", title: "closing", status: "idle" });
-      tasks.close("closing", { status: "dropped", reason: "cancelled", actor: "captain" });
+      tasks.close("closing", { status: "dropped", reason: "cancelled", actor: "person" });
       await files.settled();
       now += 60 * 60 * 1000;
       await files.sweep();
@@ -706,8 +706,8 @@ describe("a closed task's leftover files", () => {
     await quit.sweep();
     expect(entries(paths, "cut")).toEqual(KEPT);
     expect(readdirSync(paths.worktreeTrashDir)).toHaveLength(1);
-    // A file the crewmate's quit left behind after that pass.
-    writeFileSync(join(paths.crewmatesDir, "cut", "late.log"), "late");
+    // A file the helper's quit left behind after that pass.
+    writeFileSync(join(paths.helpersDir, "cut", "late.log"), "late");
 
     // The next start: the trash sweep deletes what was moved, and the pass the rest.
     const next = new WorkspaceService(paths, {

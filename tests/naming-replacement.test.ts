@@ -13,7 +13,7 @@ import { RepoRegistry } from "../src/core/workspace/repoRegistry";
 import { keptRefFor, WorkspaceService } from "../src/core/workspace/workspaceService";
 import type { RunbookFacts } from "../src/shared/runbooks";
 import { freshDatabase } from "./helpers/database";
-import { runbookGuidesRead } from "./helpers/firstmateGuides";
+import { runbookGuidesRead } from "./helpers/gmGuides";
 import { FakeForge, insertDirectPrTask, setup } from "./helpers/prCiHarness";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -45,20 +45,20 @@ const TEAM = {
 const TEAM_GUIDE =
   "Name every commit and pull request [AREA] Summary, the area in capitals. Name a task's branch team/ and its ticket, such as team/web-1234.";
 
-/** The runbooks the app reads, with the captain's own naming copy on in place of the built-in. */
+/** The runbooks the app reads, with the person's own naming copy on in place of the built-in. */
 function teamRunbooks(): Runbooks {
   const books = new Runbooks(
     BUNDLE,
     new SettingsStore(freshDatabase()),
     () => [],
-    join(scratchDir("inf-team-naming-"), "runbooks"),
+    join(scratchDir("gm-team-naming-"), "runbooks"),
   );
   books.copy("naming", "team-naming", "Team naming");
   const dir = books.list().find((book) => book.id === "team-naming")?.path;
   if (!dir) throw new Error("The copy did not return its editable folder.");
   const manifest = JSON.parse(readFileSync(join(dir, "runbook.json"), "utf8"));
   writeFileSync(join(dir, "runbook.json"), JSON.stringify({ ...manifest, naming: TEAM }));
-  writeFileSync(join(dir, manifest.crew.file), TEAM_GUIDE);
+  writeFileSync(join(dir, manifest.studio.file), TEAM_GUIDE);
   books.set("team-naming", true);
   return books;
 }
@@ -70,10 +70,10 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
     const books = teamRunbooks();
     expect(books.list().find((book) => book.id === "naming")?.enabled).toBe(false);
     expect(books.list().find((book) => book.id === "team-naming")?.enabled).toBe(true);
-    const served = books.crew(CODE).text;
+    const served = books.studio(CODE).text;
     expect(served).toContain(TEAM_GUIDE);
     expect(served).not.toContain("Name every commit subject");
-    // The first mate names each task's branch by the replacement's words (INF-4195's plan, piece 2).
+    // The GM names each task's branch by the replacement's words (a plan, piece 2).
     const builtIn = readFileSync(join(BUNDLE, "naming/guide.md"), "utf8");
     const branchWords = builtIn.slice(builtIn.indexOf("Name a task's branch")).trim();
     expect(runbookGuidesRead(books)).toContain(TEAM_GUIDE);
@@ -95,23 +95,23 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
         .toString()
         .trim();
     run("update-ref", "refs/remotes/origin/main", "HEAD");
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     writeFileSync(join(dir, "export.ts"), "export {};\n");
     run("add", "export.ts");
     run("commit", "-m", "feat: add the export");
 
     run("commit", "--amend", "-m", "APP-42 Fix login");
-    expect(books.crew(CODE).text).toContain(TEAM_GUIDE);
+    expect(books.studio(CODE).text).toContain(TEAM_GUIDE);
     expect(
       await service.publication.open("ab12cd34", {
         title: "fix: restore login",
         body: "Restore sign-in.",
       }),
     ).toContain("Opened pull request #42");
-    expect(forge.calls).toContain("openChange fm/task-ab12cd34 fix: restore login");
+    expect(forge.calls).toContain("openChange heygm/task-ab12cd34 fix: restore login");
     forge.change = {
       ...forge.opened,
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headSha: run("rev-parse", "HEAD"),
       title: "Restore sign-in",
     };
@@ -126,13 +126,13 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
   it("keeps authored subjects while bookkeeping uses plain descriptions", async () => {
     const repos = new RepoRegistry(
       freshDatabase(),
-      join(scratchDir("inf-team-fleet-"), "fleet"),
+      join(scratchDir("gm-team-fleet-"), "fleet"),
       {},
     );
     const { repo } = await repos.setup({ kind: "init", name: "meter" });
     expect(await subject(repo.path)).toBe("initialize fleet project");
 
-    const paths = appPathsFor(scratchDir("inf-team-workspace-"));
+    const paths = appPathsFor(scratchDir("gm-team-workspace-"));
     const workspace = new WorkspaceService(paths, { pool: false });
     const home = await workspace.ensureDefaultRepo();
     expect(await subject(home)).toBe("initialize default workspace");
@@ -154,13 +154,13 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
     writeFileSync(join(kept.cwd, "draft.md"), "draft\n");
     expect(await workspace.keepUnlandedWork(kept, { keepAlways: true })).not.toBeNull();
     expect(await subject(home, keptRefFor("team2222"))).toBe(
-      "keep work of task team2222 (fm/task-team2222)",
+      "keep work of task team2222 (heygm/task-team2222)",
     );
     const plain = await workspace.createTaskWorktree("team3333");
     await git(plain.cwd, ["commit", "--allow-empty", "-m", "feat: add the export"]);
     expect((await workspace.landTaskWork(plain)).mode).toBe("fast-forward");
 
-    const personal = join(scratchDir("inf-team-personal-"), "personal");
+    const personal = join(scratchDir("gm-team-personal-"), "personal");
     await seedPersonalWorkspace({ dir: personal });
     expect(await subject(personal)).toBe("seed the personal workspace");
     writeFileSync(join(personal, "clock.md"), "Tokyo\n");
@@ -183,8 +183,8 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
   it("with no naming runbook on, checks no name and gives the app's commits their plain summary", async () => {
     const books = teamRunbooks();
     books.set("team-naming", false);
-    expect(books.crew(CODE).text).not.toContain(TEAM_GUIDE);
-    const workspace = new WorkspaceService(appPathsFor(scratchDir("inf-no-naming-")), {
+    expect(books.studio(CODE).text).not.toContain(TEAM_GUIDE);
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("gm-no-naming-")), {
       pool: false,
     });
     const home = await workspace.ensureDefaultRepo();

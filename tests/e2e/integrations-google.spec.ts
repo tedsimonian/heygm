@@ -37,7 +37,6 @@ import {
   startGoogleStandIn,
 } from "../helpers/googleStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { readSavedData } from "./savedData";
 import {
@@ -48,6 +47,7 @@ import {
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import {
   focusOn,
   pickByTyping,
@@ -58,30 +58,30 @@ import {
 } from "./windowKeys";
 
 /**
- * INF-784, piece 5 of the accepted integrations plan: "a journey on
+ * Piece 5 of the accepted integrations plan: "a journey on
  * recorded answers where an arriving message fires a rule", after one
- * Google sign-in from Settings (the captain's q8: "one Google row that
+ * Google sign-in from Settings (the person's q8: "one Google row that
  * signs in once for both, asking every permission up front").
  *
  * - Promised result: the Google chip, pressed by keys, shows Google's
- *   notice (INF-949) and opens nothing until its accept; the accept, by keys,
+ *   notice and opens nothing until its accept; the accept, by keys,
  *   opens Google's consent page in the browser and says to finish there; once the browser
  *   comes back the Google row shows who it is signed in as, with its Gmail
  *   reads and changes at Google asks and its send asking; a rule listening for "A message
- *   arrives" then reaches the first mate naming the conversation that got it;
+ *   arrives" then reaches the GM naming the conversation that got it;
  *   the delete in Settings → Integrations' Data section, by keys (the
- *   captain: "maybe all data deletion stuff gets put into another "Data"
+ *   person: "maybe all data deletion stuff gets put into another "Data"
  *   section at the bottom of the integrations tab"), then puts a note where
- *   Gmail's words were in the first mate's saved conversation and the
- *   rule's run, and the conversation stays (INF-952: "A person can
+ *   Gmail's words were in the GM's saved conversation and the
+ *   rule's run, and the conversation stays ("A person can
  *   delete the Gmail and Calendar content HeyGM saved without purging
  *   every task").
  * - Data: the stand-in Google (`tests/helpers/googleStandIn.ts`), answering
  *   in Google's documented shapes, as the run's Google and its client; one
  *   message delivered to its inbox after the rule found its place.
  * - Completion signal: the recorded consent page address, then the row's
- *   account, then the rule's saved cursor, then the first mate turn the
- *   stand-in model served, then the first mate at rest, then the delete's
+ *   account, then the rule's saved cursor, then the GM turn the
+ *   stand-in model served, then the GM at rest, then the delete's
  *   answer and the saved files and run.
  * - Platform prerequisites: the hermetic launcher with disposable Secrets
  *   (`tests/e2e/secretsHarness.ts`), where the sign-in keeps its key; its stand-in
@@ -90,7 +90,7 @@ import {
  * - Shared resources: none; its own userData, HOME and stand-in Google.
  */
 
-/** Google's notice, words from their owner (INF-949). */
+/** Google's notice, words from their owner. */
 const NOTICE = (() => {
   const notice = INTEGRATION_NOTICES.google;
   if (!notice) throw new Error("Google shows a notice before its sign-in");
@@ -134,10 +134,10 @@ async function keepClientFile(setup: Locator, file: string): Promise<void> {
 }
 
 /**
- * INF-5549's plan, piece 3: "the Google row offers Set up: it opens the
+ * A plan, piece 3: "the Google row offers Set up: it opens the
  * Personal mode link, then asks Secrets to keep the client file through a
  * drop target", Google's notice and consent page then run for that client,
- * and "new sign-ins use only an own client"; INF-887's development and
+ * and "new sign-ins use only an own client"; an earlier task's development and
  * released builds both take that path, and a released build still ignores
  * development overrides.
  * Data: fresh isolated homes, no account; the own client's file as Google
@@ -249,7 +249,7 @@ test("development and released builds set up the person's own Google client by k
 });
 
 /**
- * INF-5549's plan, piece 3: the Google row's states and the switch-over. "A
+ * A plan, piece 3: the Google row's states and the switch-over. "A
  * sign-in made with HeyGM's client keeps renewing until piece 5 and
  * shows Set up your own Google connection"; "while Google's page is open, the
  * row reminds the person to sign in with the account that made the client";
@@ -389,7 +389,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
     await expect(next(m.integrationsGoogleSetUpAgain())).toBeVisible();
   });
 
-  // INF-7012's approved plan, piece 1: "a row line with a link appears when
+  // An approved plan, piece 1: "a row line with a link appears when
   // Google refuses an unmarked client or a service is off"; the row keeps its sign-in.
   await test.step("Google's refusals of an unmarked client and a service turned off say so, and open Google Cloud by keys", async () => {
     const opened = (await opening(app)).length;
@@ -408,7 +408,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
     stand.knobs.agentRefused = false;
     stand.knobs.off.add("calendar");
     await page.evaluate(() => window.heygm.integrations.check("google"));
-    // INF-7536's ask: "what does this mean? it's unclear what i need to do". The row names what to
+    // An earlier task's ask: "what does this mean? it's unclear what i need to do". The row names what to
     // turn on, what still works and what to press, and its link turns Calendar on as the sign-in's account.
     await expect(state).toHaveText(m.integrationsGoogleTurnOn({ services: "Calendar" }));
     await expect(detail).toHaveText(
@@ -425,7 +425,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
         `https://console.cloud.google.com/flows/enableapi?apiid=calendarmcp.googleapis.com&project=${STAND_IN_PROJECT}&authuser=${encodeURIComponent(STAND_IN_ACCOUNT)}`,
       ]);
 
-    // INF-7536's plan, A4 to A6: Google turns Calendar on while the person is on its page; the
+    // A plan, A4 to A6: Google turns Calendar on while the person is on its page; the
     // window's next focus checks again by itself, and the row clears with no Check now.
     stand.knobs.off.clear();
     await page.evaluate(() => window.dispatchEvent(new Event("focus")));
@@ -477,7 +477,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
   const userDataDir = scratchDir("heygm-google-");
   google = await startGoogleStandIn();
   const seen: AutomationEventsSeen = { turns: [] };
-  // The sign-in's lasting key is kept in Secrets (INF-785), here on disposable custody.
+  // The sign-in's lasting key is kept in Secrets, here on disposable custody.
   launched = await launchSecrets({
     userDataDir,
     withMockProvider: true,
@@ -495,13 +495,13 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
   // The system browser, replaced by a recorder: the test follows the page itself.
   await app.evaluate(({ shell }) => {
     const opened: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+    (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
     shell.openExternal = async (url: string) => {
       opened.push(url);
     };
   });
   const opened = () =>
-    app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+    app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
   await test.step("the chip shows Google's notice, and nothing opens until it is accepted", async () => {
     await runFromSearch(app, page, "settings.integrations");
@@ -510,7 +510,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     const notice = tab.locator('[data-integration-notice="google"]');
     await expect(notice).toBeFocused();
     await expect(notice).toHaveAccessibleName(NOTICE.title);
-    // The line that says to sign in on the first mate's computer is a view's alone.
+    // The line that says to sign in on the GM's computer is a view's alone.
     await expect(notice.locator("[data-integration-notice-there]")).toHaveCount(0);
     // What it uses and where it goes: the AI provider, other computers, saved task records.
     for (const item of NOTICE.groups.flatMap((group) => group.items))
@@ -537,7 +537,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     await expect(row).toContainText(`as ${STAND_IN_ACCOUNT}`);
     await expect(tab.locator('[data-integration-signing-in="google"]')).toHaveCount(0);
     const actions = tab.locator('[data-integration-actions="google"]');
-    // INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends":
+    // The person's answer "Reads and changes: HeyGM asks only before sends":
     // Gmail's reads and changes start at Google asks, under the line saying HeyGM does not
     // ask there, and its send stays at Asks you.
     await expect(tab.locator('[data-integration-asker-line="google"]')).toHaveText(
@@ -555,7 +555,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     ).toContainText(GMAIL_MESSAGE_EVENT.label);
   });
 
-  // INF-4096: signing in was the consent, so Secrets lists the sign-in as kept for its
+  // Signing in was the consent, so Secrets lists the sign-in as kept for its
   // service, with no Replace, Forget or saved decision, and opens Integrations by keys.
   await test.step("Secrets lists the sign-in as kept, asked nothing, and opens Integrations by keys", async () => {
     await runFromSearch(app, page, "settings.secrets");
@@ -587,7 +587,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     ).toContainText(`as ${STAND_IN_ACCOUNT}`);
   });
 
-  await test.step("a message that arrives reaches the first mate through a rule", async () => {
+  await test.step("a message that arrives reaches the GM through a rule", async () => {
     const rule = await page.evaluate(
       (event) =>
         window.heygm.automation.save({
@@ -625,8 +625,8 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     });
     // A look counts mail a minute old, which Gmail's search holds, so the turn comes a minute on.
     await expect.poll(() => seen.turns.length, { timeout: 120_000 }).toBe(1);
-    // The rule hears which conversation got mail, never the sender's words (the captain's
-    // pick on INF-7017's plan-mismatch card), fenced as data from outside (INF-951).
+    // The rule hears which conversation got mail, never the sender's words (the person's
+    // pick on a plan-mismatch card), fenced as data from outside.
     told = gmailNewMail(stand.mail.get(message)?.threadId ?? "");
     const [span] = fencedSpans(seen.turns[0] ?? "");
     expect(span).toMatchObject({ label: GOOGLE_DATA_FENCE, closed: true });
@@ -644,7 +644,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
         kind: "scheduled",
         prompt: `Sort these by urgency: ${eventsWords([{ id, summary }])}`,
         catchUp: false,
-        captainRequested: rule.captainRequested,
+        personRequested: rule.personRequested,
         events: {
           integration: INTEGRATION_KIND_NAMES.google,
           label: GMAIL_MESSAGE_EVENT.label,
@@ -657,8 +657,8 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     expect(seen.turns[0]).toContain(wake);
   });
 
-  await test.step("Privacy deletes what the first mate read, by keys, and keeps its conversation", async () => {
-    const sessions = join(userDataDir, "firstmate", "sessions");
+  await test.step("Privacy deletes what the GM read, by keys, and keeps its conversation", async () => {
+    const sessions = join(userDataDir, "gm", "sessions");
     const saved = () =>
       readdirSync(sessions, { recursive: true, encoding: "utf8" })
         .filter((name) => name.endsWith(".jsonl"))
@@ -671,13 +671,13 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
         ),
       );
     // The turn that heard of the mail has ended: its conversation is saved, and free to rewrite.
-    // The first mate is drawn outside Settings.
+    // The GM is drawn outside Settings.
     await pressKey(page.getByRole("tab", { selected: true }), "Escape");
     await expect(page.locator("[data-screen-label]")).not.toHaveAttribute(
       "data-screen-label",
       "Settings",
     );
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     expect(saved()).toContain(told);
     expect((await runs()).join("\n")).toContain(told);
 
@@ -704,7 +704,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     const after = saved();
     expect(after).not.toContain(told);
     expect(after).toContain(note);
-    // The rest of the conversation stays: the rule's own words and the first mate's answer.
+    // The rest of the conversation stays: the rule's own words and the GM's answer.
     expect(after).toContain("Sort these by urgency:");
     expect(after).toContain(AUTOMATION_EVENTS_ANSWER);
     const [prompt = ""] = await runs();
@@ -714,8 +714,8 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
 });
 
 /**
- * INF-7012's approved plan, piece 2, with the captain's answer 2a on
- * INF-6447: "Keep Gmail and Calendar; Drive waits for a new sign-in".
+ * An approved plan, piece 2, with the person's answer 2a on
+ * an earlier task: "Keep Gmail and Calendar; Drive waits for a new sign-in".
  *
  * - Promised result: a sign-in with Drive's box unticked on Google's page is
  *   kept; the row says quietly that Drive, Docs and Sheets were not added,
@@ -779,8 +779,8 @@ test("a sign-in that leaves Drive out keeps the row, says so quietly, and Sign i
     await expect(state).toHaveAttribute("data-tone", "quiet");
     await expect(detail).toHaveText(m.integrationsGoogleWithoutDriveDetail());
     const actions = tab.locator('[data-integration-actions="google"]');
-    // INF-7010: Docs' and Sheets' actions are on the row, waiting for Drive; they are reads and
-    // changes, which start at Google asks (INF-10361).
+    // Docs' and Sheets' actions are on the row, waiting for Drive; they are reads and
+    // changes, which start at Google asks.
     for (const name of [
       "search_files",
       "read_file",
@@ -815,11 +815,11 @@ test("a sign-in that leaves Drive out keeps the row, says so quietly, and Sign i
 });
 
 /**
- * INF-786 / accepted INF-775 piece 6: one Google row, Calendar actions and
+ * An earlier task / accepted in an earlier task: one Google row, Calendar actions and
  * selected-calendar changes fire Automation. The data is the stand-in
  * Calendar MCP server's answers, with one event present before listening
  * and a later revision of it. The completion signal is the persisted filter and cursor,
- * then the first mate's turn containing that revision, not a private event
+ * then the GM's turn containing that revision, not a private event
  * in another calendar. No platform prerequisite or shared resource beyond
  * the hermetic launcher with disposable Secrets: isolated HOME, data, key
  * custody and Google, no real sign-in.
@@ -831,7 +831,7 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   const shoot = shootEventAt(Date.now() + 3 * 24 * 60 * 60 * 1000);
   const existing = stand.calendar.change(STUDIO_CALENDAR, shoot);
   const seen: AutomationEventsSeen = { turns: [] };
-  // The sign-in's lasting key is kept in Secrets (INF-785), here on disposable custody.
+  // The sign-in's lasting key is kept in Secrets, here on disposable custody.
   launched = await launchSecrets({
     userDataDir,
     withMockProvider: true,
@@ -859,7 +859,7 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
     await expect(
       actions.locator(`[data-integration-action="${action.name}"] [data-integration-rule]`),
     ).toHaveText(
-      // INF-10361: Calendar's reads and changes start at Google asks.
+      // Calendar's reads and changes start at Google asks.
       action.effect === "sends"
         ? INTEGRATION_RULE_WORDS.ask
         : m.settingsIntegrationsRuleAsker({ asker: "Google" }),

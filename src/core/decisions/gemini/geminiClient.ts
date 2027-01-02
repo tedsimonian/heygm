@@ -6,7 +6,7 @@ import {
   type DecisionState,
   decisionModelRow,
 } from "@shared/decisions";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import {
   createQuotaHttp,
   isRateLimited,
@@ -63,7 +63,7 @@ function reasonOf(json: unknown): string | undefined {
   return undefined;
 }
 
-function usageOf(json: unknown): FmUsage | undefined {
+function usageOf(json: unknown): GmUsage | undefined {
   if (!isRecord(json) || !isRecord(json.usage)) return undefined;
   const tokens = json.usage.total_input_tokens;
   if (typeof tokens !== "number" || !Number.isFinite(tokens) || tokens < 0) return undefined;

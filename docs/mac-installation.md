@@ -20,7 +20,7 @@ brew install --cask tedsimonian/tap/heygm@alpha
 ```
 
 A Homebrew copy shows its cask's upgrade command with Copy command, never Update and restart.
-It reads the update targets published with that cask, including the older cask names for existing Firstmate 3000 installations.
+It reads the update targets published with that cask, including the older cask names for existing GM 3000 installations.
 Switch channels through Homebrew, not the in-app channel selector.
 Both methods keep the same saved work; the installation method belongs to the running app copy, not its shared data folder.
 
@@ -55,14 +55,14 @@ They show on the Version row and the update notice, and a followed version's rep
 Each try that failed for a reason HeyGM did not write itself leaves one line in `logs/update-failures.jsonl` in the app's data folder, the newest 200 kept and never sent (`UpdateFailureRecord`, `AppPaths.updateFailureRecordPath`): when, this copy's version and the one it tried, whether it was its own update or a followed version, the step (reading that version's manifest, downloading it, or preparing it to replace the copy), the kind above, the error's code and HTTP status when it has them, and its own words.
 Those words leave out the loopback server's address, any address's sign-in and query, where a download's signed address keeps its signature, and the home folder, then pass the redaction, one line and cap of every kept record, here 1,000 characters (`cleanUpdateError`, `keptText` in `src/core/keptRecord.ts`).
 A cancelled try, and one whose words HeyGM wrote itself, such as a copy outside Applications, leave no line, since their words already say all there is.
-A person or crewmate on that computer reads the file to learn why a try failed, and a crewmate on another of the person's computers copies it from a computer that runs work with the files command (`docs/files.md`).
+A person or helper on that computer reads the file to learn why a try failed, and a helper on another of the person's computers copies it from a computer that runs work with the files command (`docs/files.md`).
 
 ## Move from a Homebrew installation
 
 No final Homebrew upgrade is required.
-An existing HeyGM or Firstmate 3000 user can download a disk image directly.
+An existing HeyGM or GM 3000 user can download a disk image directly.
 Quit both applications before replacing the installed copy.
-The new app keeps HeyGM's saved work and uses the existing one-time Firstmate 3000 folder handover.
+The new app keeps HeyGM's saved work and uses the existing one-time GM 3000 folder handover.
 It preserves an explicit channel choice and then uses the new download source rather than the old cask's source.
 
 Copying an app does not remove Homebrew's ownership record.
@@ -72,14 +72,14 @@ If you still have Homebrew, you may remove only the cask you installed **before*
 brew uninstall --cask heygm
 # Or, only if this is the cask you installed:
 brew uninstall --cask heygm@alpha
-brew uninstall --cask firstmate-3000
-brew uninstall --cask firstmate-3000@alpha
+brew uninstall --cask gm-3000
+brew uninstall --cask gm-3000@alpha
 ```
 
 Choose the one matching your installation; do not run every command.
 Never add `--zap`: it removes saved work.
 Skip this optional cleanup if Homebrew is absent.
-After confirming HeyGM has your saved work, an old Firstmate 3000 application can be moved to Trash; do not remove its Library folders yourself.
+After confirming HeyGM has your saved work, an old GM 3000 application can be moved to Trash; do not remove its Library folders yourself.
 Keeping an old Homebrew registration means a later explicit Homebrew uninstall or upgrade can still affect that app.
 Do not manually replace a newer Alpha with an older Stable: choose Stable inside the app and wait instead.
 
@@ -93,7 +93,7 @@ Until storage is configured, releases keep publishing Homebrew and Linux through
 Partial storage configuration fails rather than silently skipping a configured download path.
 No release, hosting setup, visibility change, or remote cask removal follows merely from merging the implementation.
 Historical releases on both Homebrew repositories stay available, including downloads used by older paired computers.
-New releases continue publishing the HeyGM casks and, for activated channels, the Firstmate 3000 casks alongside direct installers.
+New releases continue publishing the HeyGM casks and, for activated channels, the GM 3000 casks alongside direct installers.
 Each path verifies its public downloads before advancing its own update metadata; neither replaces the other.
 See `docs/alpha.md` for the publication gates and isolated signed verification.
 
@@ -110,5 +110,5 @@ A missing,
 unreadable or unknown receipt permits neither native replacement nor a guessed Homebrew command;
 Settings explains that reinstalling through either supported method preserves saved work,
 and a Mac controlling that copy's computer says the same on its row instead of up to date (docs/view.md,
-"Updating the first mate's computer").
-The copy a first mate moved onto a Mac starts from, which HeyGM places in that account's `~/Applications` itself, carries the direct receipt (docs/devices.md, "The first mate's copy on a Mac").
+"Updating the GM's computer").
+The copy a GM moved onto a Mac starts from, which HeyGM places in that account's `~/Applications` itself, carries the direct receipt (docs/devices.md, "The GM's copy on a Mac").

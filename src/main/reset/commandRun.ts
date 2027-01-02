@@ -6,7 +6,7 @@ import { workContext } from "../workContext";
 import { finishResetAtStart } from "./atStart";
 import { answerResetCommand, type CommandAnswer } from "./command";
 import { freshAuthenticationFor } from "./freshAuthentication";
-import { canConfirm, resetWithoutFirstMate } from "./withoutFirstMate";
+import { canConfirm, resetWithoutGm } from "./withoutGm";
 
 /**
  * `<app> reset` as the app runs it (./command.ts): on the folder `run` would
@@ -24,7 +24,7 @@ export async function runResetCommand(input: {
   const authentication = freshAuthenticationFor(choice, platform);
   const own = choice.kind === "flavor" ? choice : null;
   const work = workContext();
-  const reset = resetWithoutFirstMate({
+  const reset = resetWithoutGm({
     authentication,
     dataDir,
     choice,

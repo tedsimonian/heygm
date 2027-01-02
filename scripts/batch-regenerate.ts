@@ -7,10 +7,10 @@ import { git } from "./review-records.ts";
 /**
  * A merge batch regenerates the phone's generated files, the app parts list,
  * the published contract, the seats' call templates, the migration order and
- * the review fingerprints itself, before its checks run (docs/testing.md, "The swept batch"; the captain's pick in the
- * daily velocity review, the app parts list since INF-6259's weekly audit
- * the seats' call templates since INF-16913's, the review
- * fingerprints since INF-17300's plan). Each approved change
+ * the review fingerprints itself, before its checks run (docs/testing.md, "The swept batch"; the person's pick in the
+ * daily velocity review, the app parts list since an earlier task's weekly audit
+ * the seats' call templates since an earlier task's, the review
+ * fingerprints since a plan). Each approved change
  * regenerated them from its own base, so changes combined in one batch can
  * leave a generated file out of step with the sources they changed together,
  * which `pnpm check` then fails. batch-checks.yml's first job runs this on

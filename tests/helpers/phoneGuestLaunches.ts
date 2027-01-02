@@ -11,7 +11,7 @@ type Launch = {
   reported?: boolean;
 };
 
-/** INF-1936: keep the prestarted samples through a delayed launch's response,
+/** Keep the prestarted samples through a delayed launch's response,
  * including a later launch after healthy ones. Creation is not a reply. Native
  * readings can arrive in either order; an absent reply remains unknown.
  */
@@ -65,7 +65,7 @@ export function phoneGuestLaunches(manager: number) {
 
 /** Stop at the observed cards part's native result, before xcodebuild's post-failure diagnostics.
  * This observes XCTest's existing result; it changes neither that result nor its wait.
- * INF-2125 split the cards part into short ones; each launches its own app, so the observer watches whichever one runs.
+ * An earlier task split the cards part into short ones; each launches its own app, so the observer watches whichever one runs.
  */
 export function phoneGuestJourneyFinished(line: string, part: string) {
   const found = PHONE_PARTS.find((candidate) => candidate.name === part);

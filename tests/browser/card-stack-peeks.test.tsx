@@ -7,7 +7,7 @@ import { openWindow } from "./window";
 
 /**
  * The stack's depth sits behind the front card (design skill CardStack:
- * "depth comes from their offset and hairline"). The captain reported the
+ * "depth comes from their offset and hairline"). The person reported the
  * top of the stack drawn wrong: each peek, the strip of a card behind,
  * overlaps the front card's top edge by one step and was painted over it,
  * hiding the front card's top border and notching its rounded corners. The

@@ -12,16 +12,16 @@ const KEPT_FOR: Record<KeptFilesLength, string> = {
 };
 
 /**
- * The catalog line for Keep a closed task's working files (INF-8658): the
- * same request Settings → General sends, on the captain's ask. Remove stays
- * the captain's (`actionCoverage.ts`): it deletes the kept files for good.
+ * The catalog line for Keep a closed task's working files: the
+ * same request Settings → General sends, on the person's ask. Remove stays
+ * the person's (`actionCoverage.ts`): it deletes the kept files for good.
  */
 export const keptFilesLines = {
   "kept-files": {
     area: "general",
     tier: "asked",
-    change: "inf:retention:kept-files:set",
-    current: "inf:retention:kept-files:get",
+    change: "gm:retention:kept-files:set",
+    current: "gm:retention:kept-files:get",
     value: z.strictObject({ length: keptFilesLengthSchema }),
     line: 'Set how long a closed task\'s working files (evidence, temporary folder, scratch) are kept after its close when asked: "week" (the default), "30-days", "90-days", "year" or "forever" (until the user removes them). A shorter length deletes at once the kept files whose time it ends; goes says how many tasks\' files each length would delete now.',
     toRequest: (v) => [v.length],

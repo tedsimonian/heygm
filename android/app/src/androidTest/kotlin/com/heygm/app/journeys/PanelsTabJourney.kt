@@ -21,9 +21,9 @@ import java.util.regex.Pattern
 import kotlin.math.abs
 
 /**
- * The `panels` part (scripts/android-test-plan.ts), what the iPhone's `testPanelsTab` checks (INF-3830 pieces 2 and 3,
- * INF-6295, INF-10410 and the Batches controls' plan): the computer's panels on a fourth tab, opened with Ctrl+4, each
- * drawn in a System WebView page under its title with no owner word on the captain's own.
+ * The `panels` part (scripts/android-test-plan.ts), what the iPhone's `testPanelsTab` checks (an earlier task,
+ * earlier tasks and the Batches controls' plan): the computer's panels on a fourth tab, opened with Ctrl+4, each
+ * drawn in a System WebView page under its title with no owner word on the person's own.
  *
  * Data: the test home's real core serves the fixture panels (tests/fixtures/phone-panels: phone-tally, phone-shy,
  * phone-desk), their built files and the panel library this checkout builds, a runbook's panel, the app's own Automation
@@ -66,14 +66,14 @@ class PanelsTabJourney : TalkJourney() {
         requireThat(pageAt("Tally 0") == null, "The panel's code did not run")
         picture("panels-could-not-open")
 
-        // With the library the build made, a fresh launch draws the panel under its title; the captain's own carries no
+        // With the library the build made, a fresh launch draws the panel under its title; the person's own carries no
         // owner word.
         home("panel-library-restore")
         relaunch()
         pressCtrl(KeyEvent.KEYCODE_4)
         val title = wordsIn(requireVisible(header("phone-tally"), "the tally's title", 20_000))
         requireThat(title.contains("TALLY"), "Its title: $title")
-        requireThat(pageParts().none { it.words.equals("yours", ignoreCase = true) }, "The captain's own panel names no owner")
+        requireThat(pageParts().none { it.words.equals("yours", ignoreCase = true) }, "The person's own panel names no owner")
         requireWordsOnPage("Tally 0", "The panel draws", 60_000)
         requireWordsOnPage("Sound refused", "A panel never tapped in starts no sound as its page loads", 20_000)
         requireSoon("The panel reads the computer's board", 20_000) { pageParts().any { it.words.endsWith(" tasks", ignoreCase = true) } }
@@ -155,7 +155,7 @@ class PanelsTabJourney : TalkJourney() {
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once its only panel says it does not show")
         home("panel-shy-remove")
 
-        // A runbook of the captain's own that is on shows its panel here too, under the runbook's name.
+        // A runbook of the person's own that is on shows its panel here too, under the runbook's name.
         home("panel-runbook-on")
         requireVisible(panelsTabSelector(), "the Panels tab for the runbook", 30_000)
         pressCtrl(KeyEvent.KEYCODE_4)
@@ -266,7 +266,7 @@ class PanelsTabJourney : TalkJourney() {
     }
 
     /**
-     * The Batches panel's controls and the desk fixture's task move, each on the captain's tap: a change the desk asks for
+     * The Batches panel's controls and the desk fixture's task move, each on the person's tap: a change the desk asks for
      * as it opens, with no tap, writes nothing; its tap queues the task and the task's record names the panel; Pause and
      * Resume change the computer's batch record.
      */
@@ -450,7 +450,7 @@ class PanelsTabJourney : TalkJourney() {
         requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed")
         requireThat(selected(panelsTabSelector()), "Open Automation left the Panels tab")
 
-        // INF-14041: the phone has no General or Devices, so the desktop's General opens About and Devices the computer's page.
+        // The phone has no General or Devices, so the desktop's General opens About and Devices the computer's page.
         pressCtrl(KeyEvent.KEYCODE_4)
         pressPage("Open General")
         requireVisible(By.res("settings-version"), "General opens About", 20_000)

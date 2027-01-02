@@ -9,13 +9,13 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { FakePage } from "../../../tests/helpers/taskBrowserStandIn";
 import { AXI_KEY_ENV } from "../axi/channel";
 import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
-import { ComputerBrowsers } from "../helper/browsers";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { SaidPolicies } from "../policy/computerPolicies";
-import { NotOpenThere } from "./crewMachines";
+import { ComputerBrowsers } from "../workMode/browsers";
 import { PlacedBrowsers } from "./placedBrowsers";
 import { PlacedLedger } from "./placedLedger";
 import { openWithBrowserPolicy, readyPlacedPrompt } from "./placedSpecs";
+import { NotOpenThere } from "./studioMachines";
 
 it("the enterprise controls plan revokes a legacy shell even when its task has not reported a page", async () => {
   const dir = scratchDir("heygm-legacy-browser-policy-");
@@ -54,13 +54,13 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
         version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: [] }),
         ask: async (_device, channel, args) => {
           if (!connected) throw new DeviceOutOfReachError();
-          if (channel === "inf:task-browser:close" && !failedInReach) {
+          if (channel === "gm:task-browser:close" && !failedInReach) {
             failedInReach = true;
             throw new Error("The first close acknowledgment was lost.");
           }
           orders.push(channel);
           const result = await worker.answer(channel, args);
-          if (channel === "inf:task-browser:stop") revoked.resolve();
+          if (channel === "gm:task-browser:stop") revoked.resolve();
           return result;
         },
         onWorkDevice: (listen) => {
@@ -94,17 +94,17 @@ it("the enterprise controls plan revokes a legacy shell even when its task has n
       expect(existsSync(shell.env[AXI_KEY_ENV] ?? "")).toBe(false);
       expect(
         orders.filter((channel) => channel.endsWith(":close") || channel.endsWith(":stop")),
-      ).toEqual(["inf:task-browser:close", "inf:task-browser:stop"]);
+      ).toEqual(["gm:task-browser:close", "gm:task-browser:stop"]);
 
       const late = worker.grant(task, { browser: true });
       expect(existsSync(late.shell.env[AXI_KEY_ENV] ?? "")).toBe(true);
       await late.browser?.navigate({ url: "http://localhost:5173/" });
-      expect(await worker.answer("inf:task-browser:take", [{ task }])).toEqual({ ok: true });
-      const facts = browserOrders["inf:task-browser:facts"].response.parse(
-        await worker.answer("inf:task-browser:facts", []),
+      expect(await worker.answer("gm:task-browser:take", [{ task }])).toEqual({ ok: true });
+      const facts = browserOrders["gm:task-browser:facts"].response.parse(
+        await worker.answer("gm:task-browser:facts", []),
       ).facts;
       const held = facts.find((entry) => entry.task === task)?.fact;
-      expect(held).toMatchObject({ state: "open", control: "captain" });
+      expect(held).toMatchObject({ state: "open", control: "person" });
       if (held?.state !== "open") throw new Error("The worker did not hold its task browser.");
       hear?.({ deviceId: "work-computer", contact: "gone" });
       hear?.({ deviceId: "work-computer", contact: "in-reach" });
@@ -141,7 +141,7 @@ it("holds a new legacy browser grant until a report without discarding the curre
       version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: ["managed-policy"] }),
       ask: async (_device, channel) => {
         orders.push(channel);
-        return channel === "inf:task-browser:facts" ? { facts: [] } : { ok: true };
+        return channel === "gm:task-browser:facts" ? { facts: [] } : { ok: true };
       },
       onWorkDevice: (listen) => {
         contact = listen;
@@ -176,13 +176,13 @@ it("holds a new legacy browser grant until a report without discarding the curre
     await home.afterOpen(device, task, true);
     await home.beforeWork(device, task);
     expect(granted).not.toHaveBeenCalled();
-    expect(orders).toEqual(["inf:task-browser:facts"]);
+    expect(orders).toEqual(["gm:task-browser:facts"]);
 
     said.heard(device, restrictive);
     await expect(pending).rejects.toThrow("disableBrowser");
     await expect(home.beforeWork(device, task, false, true)).rejects.toThrow("disableBrowser");
     await expect(home.beforeWork(device, task)).resolves.toBeUndefined();
-    expect(orders).toEqual(["inf:task-browser:facts"]);
+    expect(orders).toEqual(["gm:task-browser:facts"]);
     contact?.({ deviceId: device, contact: "gone" });
     said.disconnected(device);
     expect(said.of(device)).toEqual(restrictive);
@@ -196,7 +196,7 @@ it("holds a new legacy browser grant until a report without discarding the curre
     said.heard(device, restrictive);
     await home.afterOpen(device, task);
     await expect(home.beforeWork(device, task)).rejects.toThrow("disableBrowser");
-    expect(orders).toContain("inf:task-browser:close");
+    expect(orders).toContain("gm:task-browser:close");
   } finally {
     stop();
     home.dispose();
@@ -214,7 +214,7 @@ it("keeps a possibly revoked legacy key across restart when the close reply is l
     devices: {
       version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: [] }),
       ask: async (_id: string, channel: string) => {
-        if (channel === "inf:task-browser:facts") return { facts: [] };
+        if (channel === "gm:task-browser:facts") return { facts: [] };
         throw new Error("The worker closed the browser, but its reply was lost.");
       },
       onWorkDevice: (listen: (event: WorkDeviceContact) => void) => {
@@ -266,7 +266,7 @@ it("does not release placed work on a previous acknowledgement of the same setti
         changes: ["task-browser-policy"],
       }),
       ask: async (_id, channel) => {
-        if (channel === "inf:task-browser:facts") return { facts: [] };
+        if (channel === "gm:task-browser:facts") return { facts: [] };
         if (++sent === 2) throw new Error("The repeated policy acknowledgement was lost.");
         return { ok: true };
       },
@@ -320,7 +320,7 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
       }),
       ask: async (_id, channel, args) => {
         orders.push({ channel, args });
-        if (channel === "inf:task-browser:facts")
+        if (channel === "gm:task-browser:facts")
           return {
             facts: [
               {
@@ -356,27 +356,27 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
     contact?.({ deviceId: device, contact: "in-reach" });
     const reopen = browsers.reopen(task);
     await expect.poll(() => browsers.fact(task)?.state).toBe("open");
-    expect(orders.map(({ channel }) => channel)).toEqual(["inf:task-browser:facts"]);
+    expect(orders.map(({ channel }) => channel)).toEqual(["gm:task-browser:facts"]);
     const handle = { session: "worker-run", generation: 1 };
     const take = browsers.takeControl(task, handle);
     const back = browsers.returnControl(task, handle, { site: "example.com", automatic: true });
-    await expect(browsers.stopByCaptain(task)).resolves.toEqual({ ok: true });
+    await expect(browsers.stopByPerson(task)).resolves.toEqual({ ok: true });
     expect(orders.map(({ channel }) => channel)).toEqual([
-      "inf:task-browser:facts",
-      "inf:task-browser:stop",
+      "gm:task-browser:facts",
+      "gm:task-browser:stop",
     ]);
     sites = [];
     report = true;
     browsers.policyChanged(device);
     await expect(reopen).resolves.toEqual({ ok: true });
     expect(orders.slice(1)).toContainEqual({
-      channel: "inf:task-browser:private-sites",
+      channel: "gm:task-browser:private-sites",
       args: [{ sites: [] }],
     });
     await expect(take).resolves.toEqual({ ok: true });
     await expect(back).resolves.toEqual({ ok: true });
     expect(orders).toContainEqual({
-      channel: "inf:task-browser:return",
+      channel: "gm:task-browser:return",
       args: [{ task, handle, rule: { site: "example.com", automatic: true } }],
     });
   } finally {
@@ -395,7 +395,7 @@ it("keeps an accepted browserless shell through keyless reattach and home restar
     devices: {
       version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: [] }),
       ask: async (_device: string, channel: string) => {
-        if (channel === "inf:task-browser:facts") return { facts: [] };
+        if (channel === "gm:task-browser:facts") return { facts: [] };
         closes.push(channel);
         return { ok: true };
       },
@@ -506,8 +506,8 @@ it.each([false, true])(
     const acknowledgement = deferred<void>();
     const issued = deferred<void>();
     const ask = vi.fn(async (_id, channel) => {
-      if (channel === "inf:task-browser:facts") return { facts: [] };
-      if (channel === "inf:task-browser:policy") {
+      if (channel === "gm:task-browser:facts") return { facts: [] };
+      if (channel === "gm:task-browser:policy") {
         issued.resolve();
         await acknowledgement.promise;
       }
@@ -553,7 +553,7 @@ it.each([false, true])(
       await vi.advanceTimersByTimeAsync(0);
       expect(failed).toHaveBeenCalledExactlyOnceWith(expect.any(NotOpenThere));
       expect(returned).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ ok: false }));
-      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("inf:task-browser:reopen");
+      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("gm:task-browser:reopen");
       expect(staying).not.toHaveBeenCalled();
       reported = true;
       browsers.policyChanged(device);

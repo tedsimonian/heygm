@@ -14,30 +14,30 @@ import { taskRecordRetirementReverseSql } from "./taskRecordRetirement";
 
 export const ALL_VERSIONS = Array.from({ length: DATABASE_VERSION }, (_, index) => index + 1);
 /**
- * INF-1610 piece 2's ending of each captain message, undone, with the
- * optional query indexes over its columns (INF-2061's statement check).
+ * An earlier task's ending of each person message, undone, with the
+ * optional query indexes over its columns (an earlier task's statement check).
  */
 export const REVERSE_MIGRATION_102 =
   // Your asks' index (docs/task-board.md) reads followed and taken_back_at, so it goes before either column.
-  "DROP INDEX IF EXISTS captain_asks_followed_newest; " +
+  "DROP INDEX IF EXISTS person_asks_followed_newest; " +
   // Taking back a message (docs/task-capture.md) is newer than both historical schemas.
-  "DROP INDEX IF EXISTS captain_asks_correction_of; ALTER TABLE captain_asks DROP COLUMN correction_of; ALTER TABLE captain_asks DROP COLUMN taken_back_at; " +
+  "DROP INDEX IF EXISTS person_asks_correction_of; ALTER TABLE person_asks DROP COLUMN correction_of; ALTER TABLE person_asks DROP COLUMN taken_back_at; " +
   // Neither historical schema has the later reply attribution columns.
-  "DROP INDEX IF EXISTS captain_asks_typed; ALTER TABLE captain_asks DROP COLUMN typed_line; ALTER TABLE captain_asks DROP COLUMN typed_card_id; " +
-  // INF-3898 piece 2's command mark is newer than every captain_asks shape these tests compare.
-  "ALTER TABLE captain_asks DROP COLUMN through; " +
-  // A call's spoken mark (docs/live-voice.md) is newer than every captain_asks shape these tests compare.
-  "ALTER TABLE captain_asks DROP COLUMN spoken; " +
-  // A spoken message's call turn (docs/live-voice.md, "Turns") is newer than every captain_asks shape these tests compare.
-  "ALTER TABLE captain_asks DROP COLUMN call_turn; " +
+  "DROP INDEX IF EXISTS person_asks_typed; ALTER TABLE person_asks DROP COLUMN typed_line; ALTER TABLE person_asks DROP COLUMN typed_card_id; " +
+  // An earlier task's command mark is newer than every person_asks shape these tests compare.
+  "ALTER TABLE person_asks DROP COLUMN through; " +
+  // A call's spoken mark (docs/live-voice.md) is newer than every person_asks shape these tests compare.
+  "ALTER TABLE person_asks DROP COLUMN spoken; " +
+  // A spoken message's call turn (docs/live-voice.md, "Turns") is newer than every person_asks shape these tests compare.
+  "ALTER TABLE person_asks DROP COLUMN call_turn; " +
   // The approved correction source migration is newer than both historical schemas.
   // Undo its private ask column first, preserving the original full-shape assertions.
-  "ALTER TABLE captain_asks DROP COLUMN captain_text; DROP INDEX IF EXISTS captain_asks_continues; DROP INDEX IF EXISTS captain_asks_unanswered; ALTER TABLE captain_asks DROP COLUMN followed; ALTER TABLE captain_asks DROP COLUMN continues; ALTER TABLE captain_asks DROP COLUMN answer_card_id; ALTER TABLE captain_asks DROP COLUMN accepted_at; ALTER TABLE captain_asks DROP COLUMN answered_at; ALTER TABLE captain_asks DROP COLUMN crewmate_asked_at;\n";
-/** Migration 68's reply line, undone: the `captain_asks` column. */
-export const REVERSE_MIGRATION_68 = `${REVERSE_MIGRATION_102}ALTER TABLE captain_asks DROP COLUMN reply;\n`;
-/** INF-1288's conversation associations, removed before a pre-sessions schema comparison. */
+  "ALTER TABLE person_asks DROP COLUMN person_text; DROP INDEX IF EXISTS person_asks_continues; DROP INDEX IF EXISTS person_asks_unanswered; ALTER TABLE person_asks DROP COLUMN followed; ALTER TABLE person_asks DROP COLUMN continues; ALTER TABLE person_asks DROP COLUMN answer_card_id; ALTER TABLE person_asks DROP COLUMN accepted_at; ALTER TABLE person_asks DROP COLUMN answered_at; ALTER TABLE person_asks DROP COLUMN helper_asked_at;\n";
+/** Migration 68's reply line, undone: the `person_asks` column. */
+export const REVERSE_MIGRATION_68 = `${REVERSE_MIGRATION_102}ALTER TABLE person_asks DROP COLUMN reply;\n`;
+/** An earlier task's conversation associations, removed before a pre-sessions schema comparison. */
 export const REVERSE_TASK_SESSIONS = "DROP TABLE task_sessions;\n";
-/** INF-1296 piece 2's relationship rows, undone: each name back into its shape field. */
+/** An earlier task's relationship rows, undone: each name back into its shape field. */
 export const REVERSE_TASK_REFERENCES = [
   ["basis", "basis"],
   ["branch-source", "branch_from"],
@@ -49,7 +49,7 @@ export const REVERSE_TASK_REFERENCES = [
   )
   .join("")
   .concat("DROP TABLE task_references;\n");
-/** INF-1296 piece 3's policy rows, undone: each input back into its shape field. */
+/** An earlier task's policy rows, undone: each input back into its shape field. */
 const REVERSE_TASK_POLICIES = [
   ["delivery_ask", "p.delivery_ask"],
   ["autonomy_ask", "json(CASE p.autonomy_ask WHEN 1 THEN 'true' ELSE 'false' END)"],
@@ -62,7 +62,7 @@ const REVERSE_TASK_POLICIES = [
   })
   .join("")
   .concat("DROP TABLE task_policies;\n");
-/** INF-1296 piece 3's execution rows, undone: each value back on the task row, the turn on its delivery. */
+/** An earlier task's execution rows, undone: each value back on the task row, the turn on its delivery. */
 const REVERSE_TASK_EXECUTION = `UPDATE tasks SET session_file = x.session_file, device_id = x.device_id,
   account_id = x.account_id, placement_json = x.placement_json, idle_since = x.idle_since,
   recovery_rung = x.recovery_rung, recovery_count = x.recovery_count, recovery_at = x.recovery_at,
@@ -73,7 +73,7 @@ const REVERSE_TASK_EXECUTION = `UPDATE tasks SET session_file = x.session_file, 
 DROP TABLE task_execution;
 CREATE INDEX tasks_pending_placement ON tasks(id) WHERE json_extract(placement_json, '$.reservation') = 'pending';
 `;
-/** INF-1296 piece 4's change evidence and permission rows, undone: each field back on its delivery. */
+/** An earlier task's change evidence and permission rows, undone: each field back on its delivery. */
 const REVERSE_TASK_DELIVERY = `UPDATE tasks SET delivery_json = json_set(delivery_json, '$.mode', x.mode)
   FROM task_delivery_evidence x WHERE x.task_id = tasks.id AND x.mode IS NOT NULL;
 UPDATE tasks SET delivery_json = json_set(delivery_json, '$.headSha', x.head_sha)
@@ -94,11 +94,11 @@ UPDATE tasks SET pending_settle_json = p.pending_settle_json
 DROP TABLE task_permissions;
 DROP TABLE task_delivery_evidence;
 `;
-/** INF-1868 piece 1's change record, undone: its two tables. */
+/** An earlier task's change record, undone: its two tables. */
 const REVERSE_CHANGES = "DROP TABLE IF EXISTS change_versions; DROP TABLE IF EXISTS changes;\n";
-/** INF-2205 piece B's panel stops, undone: its one table. */
+/** An earlier task's panel stops, undone: its one table. */
 const REVERSE_PANEL_STOPS = "DROP TABLE IF EXISTS panel_stops;\n";
-/** INF-3131's cost limits and the holds they place, undone: its two tables. */
+/** An earlier task's cost limits and the holds they place, undone: its two tables. */
 export const REVERSE_COST_LIMITS =
   "DROP TABLE IF EXISTS cost_holds; DROP TABLE IF EXISTS cost_limits;\n";
 /** The task markers table, undone: its one table, which names `tasks`. */
@@ -110,7 +110,7 @@ const REVERSE_TOOL_DAYS = "DROP TABLE IF EXISTS tool_days;\n";
 /** Reverse a game's story (docs/story.md), which came with one migration. */
 const REVERSE_STORY =
   "DROP TABLE IF EXISTS story_books; DROP TABLE IF EXISTS story_pages; DROP TABLE IF EXISTS story_versions; DROP TABLE IF EXISTS story_suggestions; DROP TABLE IF EXISTS story_uses; DROP TABLE IF EXISTS story_on_purpose;\n";
-/** INF-1296 pieces 3 and 4's records, undone, newest first, after the later tables over them. */
+/** An earlier task's records, undone, newest first, after the later tables over them. */
 export const REVERSE_RUNNING_WORK =
   REVERSE_TOOL_DAYS +
   REVERSE_GAME_NOTEBOOK +
@@ -142,7 +142,7 @@ export const REVERSE_MIGRATION_71 =
 /** Migration 71's table, for a fixture that seeds an older database through the one writer. */
 export const MIGRATION_71_TABLE =
   "CREATE TABLE task_event_concerns (event_id INTEGER NOT NULL, task_id TEXT NOT NULL, relation TEXT NOT NULL, via TEXT, PRIMARY KEY (event_id, task_id));";
-/** INF-1296 piece 2's relationship rows, lent to an older schema for today's writer. */
+/** An earlier task's relationship rows, lent to an older schema for today's writer. */
 export const TASK_REFERENCES_TABLE =
   "CREATE TABLE task_references (task_id TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL, target_id TEXT, actor TEXT, recorded_at INTEGER, PRIMARY KEY (task_id, kind));";
 /** A rule's notes (docs/automation.md, "A rule's notes"), undone: its one table. */
@@ -161,7 +161,7 @@ const REVERSE_PLAN_CHAIN_TICKS = `${REVERSE_NOTES_CARRIED}DROP TABLE IF EXISTS p
 const REVERSE_RELEASE_WAITS_TO_TAGS = `${REVERSE_PLAN_CHAIN_TICKS}DROP TABLE IF EXISTS release_wait_backfill;\n`;
 /** Task tags (docs/task-tags.md), undone with the newer table: the tags tasks carry, then the projects' own. */
 const REVERSE_TASK_TAGS = `${REVERSE_RELEASE_WAITS_TO_TAGS}DROP TABLE IF EXISTS task_tags;\nDROP TABLE IF EXISTS project_tags;\n`;
-/** INF-6115's one-time thread carries, undone with the newer tables: its one table. */
+/** An earlier task's one-time thread carries, undone with the newer tables: its one table. */
 const REVERSE_ASK_THREAD_CARRIES = `${REVERSE_TASK_TAGS}DROP TABLE IF EXISTS ask_thread_carries;\n`;
 /** The card drafts migration, undone with the newer table: its two triggers on `cards`, then its table. */
 export const REVERSE_CARD_DRAFTS =
@@ -169,7 +169,7 @@ export const REVERSE_CARD_DRAFTS =
   "DROP TRIGGER IF EXISTS card_drafts_resolved;\nDROP TRIGGER IF EXISTS card_drafts_removed;\nDROP TABLE IF EXISTS card_drafts;\n";
 
 export const REVERSE_SCHEDULE_NOTES = `${REVERSE_CARD_DRAFTS}DROP TABLE IF EXISTS schedule_notes;\n`;
-/** INF-3108's record of the close controls it gave back, undone: its one table. */
+/** An earlier task's record of the close controls it gave back, undone: its one table. */
 export const REVERSE_CLOSE_CONTROL_RESTORE = "DROP TABLE IF EXISTS card_close_control_restore;\n";
 /** The mark on HeyGM's own notes (docs/saved-data/card-app-note.md), the newest card column, undone first. */
 export const REVERSE_APP_NOTE = "ALTER TABLE cards DROP COLUMN app_note;\n";
@@ -181,23 +181,23 @@ ALTER TABLE card_revisions DROP COLUMN model;
 ALTER TABLE cards DROP COLUMN model_effort;
 `;
 export const REVERSE_CARD_LIVE_READS = `${REVERSE_CARD_WRITER}ALTER TABLE cards DROP COLUMN live_reads_json;\n`;
-/** INF-3898 piece 2's command mark on a card's resolution, with the later card column undone. */
+/** An earlier task's command mark on a card's resolution, with the later card column undone. */
 export const REVERSE_RESOLVED_THROUGH = `${REVERSE_CARD_LIVE_READS}ALTER TABLE cards DROP COLUMN resolved_through;\n`;
-/** INF-3846's put-off kept on a closed card, with the later card column undone. */
+/** An earlier task's put-off kept on a closed card, with the later card column undone. */
 export const REVERSE_PUT_OFF = `${REVERSE_RESOLVED_THROUGH}ALTER TABLE schedules DROP COLUMN card_id;\nDROP INDEX cards_put_off;\nALTER TABLE cards DROP COLUMN put_off_json;\n`;
-/** The files for the captain a card holds by reference, with the later card column undone. */
+/** The files for the person a card holds by reference, with the later card column undone. */
 export const REVERSE_CARD_FILES = `${REVERSE_PUT_OFF}ALTER TABLE cards DROP COLUMN files_json;\n`;
-/** INF-3071's ended card kept on the stack, with the later card columns undone. */
+/** An earlier task's ended card kept on the stack, with the later card columns undone. */
 export const REVERSE_ENDED = `${REVERSE_CARD_FILES}DROP INDEX cards_ended;\nALTER TABLE cards DROP COLUMN ended_json;\n`;
-/** INF-2796's after-merge steps on a merge card, with the later card column undone. */
+/** An earlier task's after-merge steps on a merge card, with the later card column undone. */
 export const REVERSE_AFTER_MERGE = `${REVERSE_ENDED}ALTER TABLE cards DROP COLUMN after_merge_json;\n`;
-/** INF-1670's answerer of a card whose author cannot answer, with the later card column undone. */
+/** An answerer of a card whose author cannot answer, with the later card column undone. */
 export const REVERSE_ANSWERED_BY = `${REVERSE_AFTER_MERGE}ALTER TABLE cards DROP COLUMN answered_by;\n`;
-/** INF-1610's declaration that a card answers the captain's message, with the later card column undone. */
+/** An earlier task's declaration that a card answers the person's message, with the later card column undone. */
 export const REVERSE_MIGRATION_101 = `${REVERSE_ANSWERED_BY}ALTER TABLE cards DROP COLUMN answering;\n`;
-/** INF-1226's declaration that a card's choice is not its task's answer, with the later card column undone. */
+/** An earlier task's declaration that a card's choice is not its task's answer, with the later card column undone. */
 export const REVERSE_MIGRATION_93 = `${REVERSE_MIGRATION_101}ALTER TABLE cards DROP COLUMN continues;\n`;
-/** INF-476's saved visibility column, with the later card column undone, without deleting card rows. */
+/** An earlier task's saved visibility column, with the later card column undone, without deleting card rows. */
 export const REVERSE_MIGRATION_88 = `${REVERSE_MIGRATION_93}ALTER TABLE cards DROP COLUMN minimized;\n`;
 /** Migration 77's optional continuity declaration, with its later columns undone. */
 export const REVERSE_MIGRATION_77 = `${REVERSE_MIGRATION_88}ALTER TABLE cards DROP COLUMN review_task_id; ALTER TABLE cards DROP COLUMN required_actions_json; ALTER TABLE cards DROP COLUMN holds_place;\n`;
@@ -252,13 +252,13 @@ export const REVERSE_PROJECT_DECISION_CARDS = `${REVERSE_PROJECT_WORKING_BRANCH}
 export const REVERSE_PROJECT_REVIEW_GATE = `${REVERSE_PROJECT_DECISION_CARDS}ALTER TABLE repos DROP COLUMN review_gate_json;\n`;
 /** The settings a repository's own file applied (docs/project-files.md, "Settings"), undone after the later review rule. */
 export const REVERSE_PROJECT_FILE_SETTINGS = `${REVERSE_PROJECT_REVIEW_GATE}ALTER TABLE repos DROP COLUMN file_settings_json;\n`;
-/** A project's line saying a crewmate wrote it (docs/forge.md, "Disclosing AI assistance"), undone after the later file settings. */
+/** A project's line saying a helper wrote it (docs/forge.md, "Disclosing AI assistance"), undone after the later file settings. */
 export const REVERSE_PROJECT_CONTRIBUTOR_DISCLOSURE = `${REVERSE_PROJECT_FILE_SETTINGS}ALTER TABLE repos DROP COLUMN contributor_disclosure;\n`;
 /** A batched project's batch gap (docs/forge.md, "The batch gap"), undone after the later disclosure line. */
 export const REVERSE_PROJECT_BATCH_GAP = `${REVERSE_PROJECT_CONTRIBUTOR_DISCLOSURE}ALTER TABLE repos DROP COLUMN batch_gap_minutes;\n`;
 /** The no-checks record, undone after the later batch gap. */
 export const REVERSE_PROJECT_NO_CHECKS = `${REVERSE_PROJECT_BATCH_GAP}ALTER TABLE repos DROP COLUMN no_checks_json;\n`;
-/** Which project each repository belongs to (INF-4220), undone after the later no-checks column and before any older project column. */
+/** Which project each repository belongs to, undone after the later no-checks column and before any older project column. */
 export const REVERSE_PROJECT_MEMBERSHIP = `${REVERSE_PROJECT_NO_CHECKS}DROP INDEX repos_project; ALTER TABLE repos DROP COLUMN project_id;\n`;
 /** A project's batch of its own, undone, after the later project columns. */
 export const REVERSE_PROJECT_BATCH = `${REVERSE_PROJECT_MEMBERSHIP}ALTER TABLE repos DROP COLUMN batch_json;\n`;

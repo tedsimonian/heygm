@@ -3,9 +3,9 @@ import { answering, calledTool } from "../providerRequest";
 
 /**
  * Inline decisions (contract 4.22; tests/e2e/card-questions.spec.ts): a
- * crewmate whose card asks three questions in its body as named form
+ * helper whose card asks three questions in its body as named form
  * controls - a proposed radio, a required one with no proposal, and a free
- * note. On the captain's reply asking for a revision it revises the card,
+ * note. On the person's reply asking for a revision it revises the card,
  * renaming the required question (`writes` becomes `write-scope`) and
  * keeping the other two, so a spec can watch the other picks survive by
  * name and the renamed one start fresh.
@@ -13,7 +13,7 @@ import { answering, calledTool } from "../providerRequest";
 export const INLINE_QUESTIONS_PROMPT_MARKER = "ask the access questions inline";
 export const INLINE_QUESTIONS_TITLE = "Three calls settle the access plan";
 export const INLINE_QUESTIONS_REVISED_TITLE = "Two calls left on the access plan";
-/** The captain's reply that asks for the revision; his picks ride along. */
+/** The person's reply that asks for the revision; his picks ride along. */
 export const INLINE_QUESTIONS_REVISE_REPLY = "Settle the read scope with these answers";
 export const INLINE_QUESTIONS_LOCK_LABEL = "Lock the plan";
 export function inlineQuestionsBody(revised: boolean): string {
@@ -23,12 +23,12 @@ export function inlineQuestionsBody(revised: boolean): string {
     "<fieldset><legend>Which projects can a task read?</legend>",
     '<label><input type="radio" name="read-scope" value="registered" checked> Its registered project, and any you approve</label>',
     '<label><input type="radio" name="read-scope" value="all-visible"> Every project your sign-in can see</label>',
-    '<label><input type="radio" name="read-scope" value="other" data-inf-write-in> Something else</label>',
+    '<label><input type="radio" name="read-scope" value="other" data-gm-write-in> Something else</label>',
     "</fieldset>",
     "<fieldset><legend>Which tasks can write?</legend>",
     `<label><input type="radio" name="${writes}" value="shipping" required> Tasks that ship a change</label>`,
     `<label><input type="radio" name="${writes}" value="any" required> Any task</label>`,
-    `<label><input type="radio" name="${writes}" value="other" required data-inf-write-in> Something else</label>`,
+    `<label><input type="radio" name="${writes}" value="other" required data-gm-write-in> Something else</label>`,
     "</fieldset>",
     '<p><label>Anything else <textarea name="notes"></textarea></label></p>',
   ].join("");
@@ -36,9 +36,8 @@ export function inlineQuestionsBody(revised: boolean): string {
 
 export const inlineQuestions: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || !body.includes(INLINE_QUESTIONS_PROMPT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream || !body.includes(INLINE_QUESTIONS_PROMPT_MARKER)) return undefined;
     const revise = latestUserTail.includes(INLINE_QUESTIONS_REVISE_REPLY);
     if (!hasToolResults && (!calledTool(body, "emit_card") || revise)) {
       return {

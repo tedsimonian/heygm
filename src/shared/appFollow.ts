@@ -54,7 +54,7 @@ export const appFollowReasonSchema = z.enum([
 export type AppFollowReason = z.infer<typeof appFollowReasonSchema>;
 
 /**
- * What an app tells the home of its catching up (`inf:devices:app-follow`):
+ * What an app tells the home of its catching up (`gm:devices:app-follow`):
  * the home's version it follows, its step, and how far or why.
  */
 export const appFollowReportSchema = z.strictObject({
@@ -87,7 +87,7 @@ export type AppFollowResult =
  * words are left unsent there. An
  * app from before ignores it.
  */
-export const APP_UPDATE_LIVE = "inf:devices:update-app-now";
+export const APP_UPDATE_LIVE = "gm:devices:update-app-now";
 
 export const appUpdateAskSchema = z.strictObject({ deviceId: z.string().min(1).max(64) });
 

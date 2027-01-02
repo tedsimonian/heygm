@@ -1,7 +1,7 @@
 /**
  * The dispatch extractor's turns (`scripts/extract-dispatch-corpus.ts`):
  * the tool sets each dispatch class reads, one session's Pi-dialect text
- * back into the Firstmate turns it holds, the `[fm-op]` context block back
+ * back into the GM turns it holds, the `[gm-op]` context block back
  * into the fleet it described, and the class each turn exercised.
  */
 
@@ -12,7 +12,7 @@ import { cardWordOf } from "./cards.ts";
 
 // --------------------------------------------------------------------------
 // The contract this extractor reads (src/core/pi/piResources.ts,
-// FIRSTMATE_PROMPT_CORE "EVERY TURN, classify first"). A tool decides the
+// GM_PROMPT_CORE "EVERY TURN, classify first"). A tool decides the
 // class it belongs to; query and bookkeeping tools decide nothing.
 // --------------------------------------------------------------------------
 
@@ -28,11 +28,11 @@ export type DispatchClass =
 
 /** Precedence when a turn composes several classes (PoC-1 `inferClass` order).
  * Class 4 is "spawn or plan" since task-system P2: create_task records the
- * same new work spawn_crewmate would start, so it sorts with spawn; the
+ * same new work spawn_helper would start, so it sorts with spawn; the
  * graph edits (update_task, link_tasks) are fleet management, operate. */
-export const SPAWN_TOOLS = ["spawn_crewmate", "create_task"];
+export const SPAWN_TOOLS = ["spawn_helper", "create_task"];
 export const SETTLE_TOOLS = ["settle_task"];
-export const STEER_TOOLS = ["steer_crewmate", "interrupt_crewmate"];
+export const STEER_TOOLS = ["steer_helper", "interrupt_helper"];
 const OPERATE_TOOLS = [
   // The action catalog's one change: project setup, settings and removal,
   // theme and panels. The repo tools below are what it replaced; a session
@@ -49,15 +49,15 @@ const OPERATE_TOOLS = [
   "locate_project",
   "update_task",
   "link_tasks",
-  // Moving a started task to another computer (INF-1713) changes where it
+  // Moving a started task to another computer changes where it
   // runs, never what it does: fleet management, like the graph edits.
   "move_task",
-  // The captain's own surfaces (talk-to-personalize Step 1, contract v2.8):
+  // The person's own surfaces (talk-to-personalize Step 1, contract v2.8):
   // the personalization case of the operate move, and a panel someone else
-  // made, which the host then asks the captain about on its own card.
+  // made, which the host then asks the person about on its own card.
   "personalize",
   "install_plugin",
-  // Durable labels the captain asked for, kept like a note: a missed
+  // Durable labels the person asked for, kept like a note: a missed
   // escalation, a card that repeats another, and a fact for the knowledge.
   "flag_missed_escalation",
   "flag_duplicate",
@@ -67,17 +67,17 @@ const OPERATE_TOOLS = [
 ];
 /** Reading: it serves a class, it is never one. A turn that only read has
  * still answered the user out of what it read. `app_state` looks at the
- * action catalog and `knowledge` at what the crew learned; neither changes
- * anything. `integrations` lists what the captain connected and
+ * action catalog and `knowledge` at what the studio learned; neither changes
+ * anything. `integrations` lists what the person connected and
  * `use_integration` reads through one: a change there waits for the
- * captain's click on a card the host raises, not on the first mate's move
+ * person's click on a card the host raises, not on the GM's move
  * (docs/integrations.md). `story` is the same: it reads the approved pages,
  * and a page it suggests waits for the person's yes. `open_work` reads open messages and cards back,
  * and `read_more` the next page of a long answer another tool gave.
  * `say_on_call` speaks an answer on a live call and changes nothing, so a
  * turn that only said its answer answered. */
 const READ_TOOLS = [
-  "crew_status",
+  "studio_status",
   "supervision_log",
   "check_pr_ci",
   "tasks",
@@ -94,7 +94,7 @@ const READ_TOOLS = [
 const BOOKKEEPING_TOOLS = ["close_card"];
 /**
  * Auxiliary: the character side channel. A recorded `emote` call (the tool
- * the first mate used before its emote became a mark in its words,
+ * the GM used before its emote became a mark in its words,
  * src/core/orchestrator/emoteMarks.ts) painted a reaction and changed no
  * card, task or consult state, so it neither carries a class nor makes the
  * turn that used it unclassifiable - it drops out before the class is read,
@@ -103,9 +103,9 @@ const BOOKKEEPING_TOOLS = ["close_card"];
 const AUXILIARY_TOOLS = ["emote"];
 export const CARD_TOOL = "emit_card";
 /**
- * The first mate's asks to keep a secret and to give one to a connection
+ * The GM's asks to keep a secret and to give one to a connection
  * (src/core/pi/secretTools.ts): the host raises its own decision card for the
- * captain, so the turn asked.
+ * person, so the turn asked.
  */
 const SECRET_ASK_TOOLS = ["ask_secret", "give_secret"];
 
@@ -147,14 +147,14 @@ export type DispatchTurn = {
   /**
    * What the host actually put in front of the model this turn:
    *
-   * - `user`  the captain's words, under the injected context block;
+   * - `user`  the person's words, under the injected context block;
    * - `op`    an operational drain - the context block followed by one or
-   *           more `[fm-op]` wakes and no captain words at all;
-   * - `mixed` a captain turn that carried pending operational wakes with it
+   *           more `[gm-op]` wakes and no person words at all;
+   * - `mixed` a person turn that carried pending operational wakes with it
    *           (the wake diet, WI-13: they ride before the `[user]` line).
    *
-   * An op drain is NOT a captain turn: it wears the same context block, and
-   * reading that header as "the captain spoke" was how operational turns
+   * An op drain is NOT a person turn: it wears the same context block, and
+   * reading that header as "the person spoke" was how operational turns
    * used to leave this corpus labelled `user` with empty words.
    */
   kind: "user" | "op" | "mixed";
@@ -166,9 +166,9 @@ export type DispatchTurn = {
   model: string | null;
   /**
    * The contract revision and served-prompt sha the session recorded before
-   * this turn (contract v1.1 provenance, the rolling session's `fm-contract`
+   * this turn (contract v1.1 provenance, the rolling session's `gm-contract`
    * custom entry). Null for a turn older than the stamp: contract v1.
-   * `instructions_sha` is the sha of the captain-owned instructions served
+   * `instructions_sha` is the sha of the person-owned instructions served
    * beside the prompt (docs/sequences.md), absent on a session older than
    * them - the trainable prompt's sha never covers user text.
    */
@@ -177,7 +177,7 @@ export type DispatchTurn = {
   fleet: FleetSnapshot | null;
   user: string | null;
   /**
-   * Every unambiguous `[fm-op]` observation, in order and verbatim -
+   * Every unambiguous `[gm-op]` observation, in order and verbatim -
    * the wakes the model actually read. They used to be swallowed into the
    * context blob (or dropped with it), which is the evidence a dispatch
    * record exists to preserve.
@@ -211,23 +211,23 @@ export type FleetSnapshot = {
     delivery: string;
     autonomy: boolean;
   }[];
-  crew: { taskId: string; status: string; title: string; repoName: string; gate?: string }[];
+  studio: { taskId: string; status: string; title: string; repoName: string; gate?: string }[];
   quotaLine: string | null;
   selfSource: string | null;
 };
 
 const USER_MARKER = "\n[user]\n";
-const FM_OP_MARKER = "[fm-op]";
-const OP_SEGMENT_MARKER = "\n\n[fm-op]";
+const GM_OP_MARKER = "[gm-op]";
+const OP_SEGMENT_MARKER = "\n\n[gm-op]";
 /** The rolling session's contract stamp (src/core/pi/session.ts). */
-const FIRSTMATE_CONTRACT_ENTRY = "fm-contract";
-const CONTEXT_HEADER = "[fm-op] context";
+const GM_CONTRACT_ENTRY = "gm-contract";
+const CONTEXT_HEADER = "[gm-op] context";
 
 /**
  * One session's Pi-dialect text (a Pi file as written, or a Claude-served
- * session as the one reader hands it over) → the Firstmate turns it
- * contains. A turn opens on a user message (the captain's `context +
- * [user]` prompt, or an `[fm-op]` wake) and absorbs every assistant and
+ * session as the one reader hands it over) → the GM turns it
+ * contains. A turn opens on a user message (the person's `context +
+ * [user]` prompt, or an `[gm-op]` wake) and absorbs every assistant and
  * toolResult message until the next.
  */
 export function extractTurnsFromJsonl(
@@ -264,7 +264,7 @@ export function extractTurnsFromJsonl(
     if (type === "custom") {
       const data = entry.data as JsonRecord | undefined;
       if (
-        entry.customType === FIRSTMATE_CONTRACT_ENTRY &&
+        entry.customType === GM_CONTRACT_ENTRY &&
         typeof data?.version === "string" &&
         typeof data.prompt_sha === "string"
       ) {
@@ -349,7 +349,7 @@ export function extractTurnsFromJsonl(
   for (const turn of turns) {
     // G5: the turn closed with some assistant text. The close used to
     // mandate the exact token `done`; it now asks for one short sentence
-    // the captain reads beside their message. Empty output is still not a
+    // the person reads beside their message. Empty output is still not a
     // close (that was the 21-minute silence loop).
     const lastLine = turn.assistant.trim().split(/\n/).pop() ?? "";
     turn.doneClose = lastLine.trim().length > 0;
@@ -364,18 +364,18 @@ function type_isEntry(entry: JsonRecord): boolean {
 
 /**
  * The host's three turn shapes, told apart by what the text actually
- * contains rather than by its first line (`FirstmateAgent.converse` and
+ * contains rather than by its first line (`GmAgent.converse` and
  * `drainInbox`):
  *
- *   captain     <context>\n\n[user]\n<words>
- *   mixed       <context>\n\n<[fm-op] wake>...\n\n[user]\n<words>
- *   operational <context>\n\n<[fm-op] wake>...            (no [user] line)
+ *   person     <context>\n\n[user]\n<words>
+ *   mixed       <context>\n\n<[gm-op] wake>...\n\n[user]\n<words>
+ *   operational <context>\n\n<[gm-op] wake>...            (no [user] line)
  *
- * The context block opens with `[fm-op] context (not the user)`, so the
+ * The context block opens with `[gm-op] context (not the user)`, so the
  * header alone says nothing about who spoke - only the `[user]` line does.
  *
  * A turn served since R2 is framed (`src/shared/servedFrame.ts`): every
- * segment opens with U+2063 `FIRSTMATE_OP: v1 <kind> [<origin>]: `, so its shape is
+ * segment opens with U+2063 `GM_OP: v1 <kind> [<origin>]: `, so its shape is
  * read structurally (`kind_basis: "structural-frame"`) and none of the
  * delimiter heuristics below apply to it.
  */
@@ -415,7 +415,7 @@ export function parseTurnText(raw: string): {
   }
   const text = raw;
   if (!text.startsWith(CONTEXT_HEADER)) {
-    const operational = text.startsWith(FM_OP_MARKER);
+    const operational = text.startsWith(GM_OP_MARKER);
     return {
       kind: operational ? "op" : "user",
       kind_basis: "host-framing",
@@ -551,12 +551,12 @@ function openTurn(input: {
 }
 
 /**
- * The `[fm-op] context` block back into structure, mirroring the lines
- * `FirstmateContext.buildContextBlock` writes. Anything it cannot parse stays
+ * The `[gm-op] context` block back into structure, mirroring the lines
+ * `GmContext.buildContextBlock` writes. Anything it cannot parse stays
  * absent rather than being guessed at - the raw block rides the record too.
  */
 export function parseContextBlock(block: string): FleetSnapshot {
-  const snapshot: FleetSnapshot = { repos: [], crew: [], quotaLine: null, selfSource: null };
+  const snapshot: FleetSnapshot = { repos: [], studio: [], quotaLine: null, selfSource: null };
   const toon = parseToonContext(block);
   if (toon) {
     snapshot.repos = toon.repos
@@ -569,7 +569,7 @@ export function parseContextBlock(block: string): FleetSnapshot {
         delivery: String(repo.delivery ?? ""),
         autonomy: repo.autonomy as boolean,
       }));
-    snapshot.crew = toon.crew.map((entry) => ({
+    snapshot.studio = toon.studio.map((entry) => ({
       taskId: String(entry.task_id ?? ""),
       status: String(entry.status ?? ""),
       title: String(entry.title ?? ""),
@@ -580,14 +580,14 @@ export function parseContextBlock(block: string): FleetSnapshot {
     snapshot.selfSource = typeof toon.self_source === "string" ? toon.self_source : null;
     return snapshot;
   }
-  let section: "repos" | "crew" | "" = "";
+  let section: "repos" | "studio" | "" = "";
   for (const line of block.split("\n")) {
     if (line.startsWith("repos:")) {
       section = "repos";
       continue;
     }
-    if (line.startsWith("crew:")) {
-      section = "crew";
+    if (line.startsWith("studio:")) {
+      section = "studio";
       continue;
     }
     if (line.startsWith("quota: ")) {
@@ -620,10 +620,10 @@ export function parseContextBlock(block: string): FleetSnapshot {
       }
       continue;
     }
-    if (section === "crew") {
+    if (section === "studio") {
       const match = line.match(/^- task (\S+) (\S+) "(.*)" repo (.+?)(?: \((.+)\))?$/);
       if (match) {
-        snapshot.crew.push({
+        snapshot.studio.push({
           taskId: match[1] ?? "",
           status: match[2] ?? "",
           title: match[3] ?? "",
@@ -638,7 +638,7 @@ export function parseContextBlock(block: string): FleetSnapshot {
 
 function parseToonContext(block: string): {
   repos: Record<string, unknown>[];
-  crew: Record<string, unknown>[];
+  studio: Record<string, unknown>[];
   quota?: unknown;
   self_source?: unknown;
 } | null {
@@ -648,20 +648,20 @@ function parseToonContext(block: string): {
     const value = decode(block.slice(firstBreak + 1));
     if (!value || typeof value !== "object" || Array.isArray(value)) return null;
     const record = value as Record<string, unknown>;
-    // A context of changes (INF-1712) holds only what moved since the one
+    // A context of changes holds only what moved since the one
     // before it: its fleet is not stated, so it lists none.
     if (typeof record.delivery === "string" && record.delivery.startsWith("changes"))
-      return { ...record, repos: [], crew: [] };
-    if (!Array.isArray(record.repos) || !Array.isArray(record.crew)) return null;
+      return { ...record, repos: [], studio: [] };
+    if (!Array.isArray(record.repos) || !Array.isArray(record.studio)) return null;
     if (
       !record.repos.every((entry) => entry && typeof entry === "object" && !Array.isArray(entry)) ||
-      !record.crew.every((entry) => entry && typeof entry === "object" && !Array.isArray(entry))
+      !record.studio.every((entry) => entry && typeof entry === "object" && !Array.isArray(entry))
     ) {
       return null;
     }
     return record as {
       repos: Record<string, unknown>[];
-      crew: Record<string, unknown>[];
+      studio: Record<string, unknown>[];
       quota?: unknown;
       self_source?: unknown;
     };
@@ -699,7 +699,7 @@ export function classifyTurn(
   /**
    * What the primary class rests on. `tool` is the turn's own exercised
    * move; `card-shape` is only the shape of a card it emitted, which says
-   * how the card reads, not what the Firstmate set out to do; `fallback`
+   * how the card reads, not what the GM set out to do; `fallback`
    * is the read-only/bookkeeping reading of a turn with no move at all.
    */
   basis: "tool" | "card-shape" | "fallback";

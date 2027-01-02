@@ -3,7 +3,7 @@ import { ACTIONS } from "../../src/shared/actions";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DEFAULT_AMBIENT_STYLE, DEFAULT_AMBIENT_VOLUME } from "../../src/shared/preferences";
 import { type Point, pointsAlong, windowDragAt } from "./dragRegions";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { atRest } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
@@ -54,8 +54,8 @@ const settings = (page: Page) =>
 const sound = (page: Page) => page.locator("[data-ambient-control] > button");
 const musicSettings = (page: Page) => openSettingsPlace(page, "music");
 
-// INF-6406: the sound button joins the main screen's bar once its music has
-// played in this window, and stays there to turn it on again. It, ⌥⌘P (Ctrl+Alt+P elsewhere, INF-5053) and Settings' switch are
+// The sound button joins the main screen's bar once its music has
+// played in this window, and stays there to turn it on again. It, ⌥⌘P (Ctrl+Alt+P elsewhere) and Settings' switch are
 // one on/off, which survives closing and reopening the app.
 test("the sound button shows once its music has played and turns it on and off with Settings' switch", async () => {
   let launched = await launchApp({ withMockProvider: true });
@@ -125,9 +125,9 @@ test("the sound button shows once its music has played and turns it on and off w
   }
 });
 
-// INF-5347 as INF-6406 left it: the first mate, asked to play the music,
+// An earlier task as an earlier task left it: the GM, asked to play the music,
 // plays it after the sound button turned it off, and saves it on.
-test("the first mate plays ambient music the sound button turned off", async () => {
+test("the GM plays ambient music the sound button turned off", async () => {
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { app, page, userDataDir } = launched;
@@ -137,7 +137,7 @@ test("the first mate plays ambient music the sound button turned off", async () 
     await expect.poll(() => player(page)).toBe("off");
     await expect.poll(() => savedSound(userDataDir)).toMatchObject({ on: false });
 
-    await askFirstmate(
+    await askGm(
       page,
       APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "ambient-music", value: { on: true } }),
     );
@@ -148,9 +148,9 @@ test("the first mate plays ambient music the sound button turned off", async () 
   }
 });
 
-// INF-4911: keyboard and drag on the revealed track edit the same saved
+// Keyboard and drag on the revealed track edit the same saved
 // volume the Settings slider reads; the closed track is not a Tab stop.
-// INF-5053: the top bar drags the window, and on a Mac a pointer over a drag
+// The top bar drags the window, and on a Mac a pointer over a drag
 // point leaves the page, which closed the track on the way to it: the open
 // track is no part of the drag strip, and the closed one gives it back.
 test("the toolbar volume track shares its value with Settings", async () => {
@@ -227,7 +227,7 @@ function savedStyle(userDataDir: string) {
   });
 }
 
-// INF-5056's kept choices, with Cold sleep the default since: it plays until
+// An earlier task's kept choices, with Cold sleep the default since: it plays until
 // someone picks another style; the Style picker is the next stop after the
 // switch, a pick plays at once, and it is kept across a relaunch.
 test("the ambient music plays Cold sleep first and keeps the style picked in Settings", async () => {
@@ -277,22 +277,22 @@ function savedOwnStyles(userDataDir: string) {
   });
 }
 
-// INF-5541's approved plan: asked for music of the person's own, the first
-// mate saves it as a style and it plays in the same reply; Settings shows
+// An approved plan: asked for music of the person's own, the
+// GM saves it as a style and it plays in the same reply; Settings shows
 // it chosen under Yours with the person's words; asked to change it, the
 // same style changes; Remove, reached by keys, brings back the default; and
 // Describe your own starts the ask in the message box.
 // Data: a fresh profile and the plan's own lofi style. Completion: the
 // player's playing style and the saved row. Prerequisites: Electron and the
 // built renderer; no network.
-test("the first mate writes the person's own style, and Settings lists and removes it", async () => {
+test("the GM writes the person's own style, and Settings lists and removes it", async () => {
   const { page, close, userDataDir } = await launchApp({
     withMockProvider: true,
     scenarios: [ambientOwn],
   });
   const id = "own-late-shift";
   try {
-    await askFirstmate(page, AMBIENT_OWN_PROMPT);
+    await askGm(page, AMBIENT_OWN_PROMPT);
     await expect(
       feedLine(page, ACTIONS["ambient-own-style"].done({ saved: [LOFI_STYLE] })),
     ).toBeVisible({ timeout: 30_000 });
@@ -300,7 +300,7 @@ test("the first mate writes the person's own style, and Settings lists and remov
     await expect.poll(() => playingStyle(page), { timeout: 60_000 }).toBe(id);
     await expect.poll(() => player(page)).toBe("playing");
 
-    await askFirstmate(page, AMBIENT_SLOWER_PROMPT);
+    await askGm(page, AMBIENT_SLOWER_PROMPT);
     await expect
       .poll(() => savedOwnStyles(userDataDir))
       .toEqual([expect.objectContaining({ id, bpm: LOFI_SLOWER.bpm })]);
@@ -345,15 +345,15 @@ test("the first mate writes the person's own style, and Settings lists and remov
   }
 });
 
-// INF-5610's approved plan, the captain's "Name in the pill": the sound
+// An approved plan, the person's "Name in the pill": the sound
 // button's rest pill names the playing style, and a rest on the name drops
 // the list Settings' picker shows, own styles under Yours. A pick plays at
 // once, resumes a pause and leaves the list open; the list is reached by
 // keys and by Choose ambient music, and the pointer's way into it never
 // crosses a drag point. Outside request #632: a way that crosses the top bar
 // beside the pill keeps the list open.
-// Data: a fresh profile and the plan's own lofi style, saved by the first
-// mate. Completion: the player's playing style and the saved style row.
+// Data: a fresh profile and the plan's own lofi style, saved by the
+// GM. Completion: the player's playing style and the saved style row.
 // Prerequisites: Electron and the built renderer; no network.
 test("the sound button's list picks the ambient music by pointer and keys", async () => {
   const { app, page, close, userDataDir } = await launchApp({
@@ -366,7 +366,7 @@ test("the sound button's list picks the ambient music by pointer and keys", asyn
   const option = (style: string) => page.locator(`[data-ambient-style-option="${style}"]`);
   try {
     await page.mouse.move(12, 100);
-    await askFirstmate(page, AMBIENT_OWN_PROMPT);
+    await askGm(page, AMBIENT_OWN_PROMPT);
     await expect.poll(() => playingStyle(page), { timeout: 60_000 }).toBe(own);
 
     await sound(page).hover();
@@ -493,7 +493,7 @@ function idleReadings(app: ElectronApplication) {
   return app.evaluate(() => (globalThis as unknown as { idleReadings?: number }).idleReadings ?? 0);
 }
 
-// INF-5528's answer and the captain's choice ("As the default, with a switch
+// An answer and the person's choice ("As the default, with a switch
 // to keep playing"): the music stops while nobody is at the computer,
 // closing its player as the pause button does, never saving a pause, and
 // plays again once they are back; Keep playing in Settings keeps it going.
@@ -541,7 +541,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
   }
 });
 
-// INF-13038: the screens' wake or the screen saver's stop can fail to arrive,
+// The screens' wake or the screen saver's stop can fail to arrive,
 // which kept the app counting nobody here while the person was back; their
 // first touch or their unlock now ends it.
 test("ambient music plays again at a touch or an unlock after a screen wake the app never heard", {

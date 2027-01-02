@@ -22,7 +22,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 vi.setConfig({ testTimeout: 15_000 });
 
 /**
- * The outside request's ask (INF-15297's approved plan, part folder-elsewhere):
+ * The outside request's ask (an approved plan, part folder-elsewhere):
  * a folder that exists only on another computer, with no remote, added as a
  * project. That computer is a files reach over its own home folder, asked
  * over a link that carries JSON as the helper's does (`run.ts`).
@@ -153,7 +153,7 @@ describe("adding a folder on another computer as a project", () => {
     expect(await registry.setup(spec)).toEqual({ repo: added.repo, created: false });
   });
 
-  // The captain's answer on this change's review (path-remote): a remote that
+  // The person's answer on this change's review (path-remote): a remote that
   // is a folder on that computer stays as a second remote, and the project
   // starts with Local merge.
   it("keeps an origin that is a folder on that computer as a second remote, and starts the project with Local merge", async () => {

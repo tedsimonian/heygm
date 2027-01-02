@@ -33,7 +33,7 @@ it("leaves an X row's spent credits out for a view without the change", async ()
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return listed;
+      if (channel === "gm:integrations:list") return listed;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -53,12 +53,12 @@ it("leaves an X row's spent credits out for a view without the change", async ()
     ...listed,
     integrations: listed.integrations.map(({ outOfCredits: _spent, ...row }) => row),
   };
-  expect(olderView.parse(await older.invoke("inf:integrations:list", []))).toEqual(asOlder);
-  expect(await current.invoke("inf:integrations:list", [])).toEqual(listed);
-  at.events.emit("inf:integrations", listed);
-  const pushed = await older.push((push) => push.channel === "inf:integrations");
+  expect(olderView.parse(await older.invoke("gm:integrations:list", []))).toEqual(asOlder);
+  expect(await current.invoke("gm:integrations:list", [])).toEqual(listed);
+  at.events.emit("gm:integrations", listed);
+  const pushed = await older.push((push) => push.channel === "gm:integrations");
   expect(olderView.parse(pushed.payload)).toEqual(asOlder);
-  expect((await current.push((push) => push.channel === "inf:integrations")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "gm:integrations")).payload).toEqual(
     listed,
   );
   await older.close();

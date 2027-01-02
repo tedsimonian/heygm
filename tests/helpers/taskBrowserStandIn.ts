@@ -35,7 +35,7 @@ import { scratchDir } from "./scratchDirs";
  * (src/core/browser/taskBrowsers.*.test.ts): a page that records every effect
  * it is asked for, a cookie jar and page storage it keeps in memory, and a
  * harness that builds a TaskBrowsers over them with the notes, changes,
- * evidence folder and crewmate wakes a test reads. Every page opened in
+ * evidence folder and helper wakes a test reads. Every page opened in
  * the computer's kept profile shares one more jar and store, which outlive
  * each browser, as the kept profile's do (docs/task-browser.md, "Signed-in
  * sites"). The host's real page is the desktop's
@@ -44,7 +44,7 @@ import { scratchDir } from "./scratchDirs";
 
 export const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-/** The picture a crewmate's capture answers with: the stand-in page's PNG, as it travels. */
+/** The picture a helper's capture answers with: the stand-in page's PNG, as it travels. */
 export const PICTURE = { data: Buffer.from(PNG).toString("base64"), mimeType: "image/png" };
 
 export function formNodes(): BrowserNode[] {
@@ -315,7 +315,7 @@ export class FakePage implements HostBrowserPage {
   carried: boolean[] = [];
   /** What each input answers: set to stand in for a page that copied, or left a right click to the browser. */
   inputAnswer: HostBrowserInputAnswer = {};
-  /** Whether its sites may write the clipboard, as the captain's hold lets them until the revoke. */
+  /** Whether its sites may write the clipboard, as the person's hold lets them until the revoke. */
   copies = false;
   allowCopies = () => {
     this.copies = true;
@@ -324,7 +324,7 @@ export class FakePage implements HostBrowserPage {
     this.effects.push(`resize ${viewport.width}x${viewport.height}`);
     this.size = { ...viewport };
   };
-  /** What the captain let its sites use goes back, as the real page sets them back to refused. */
+  /** What the person let its sites use goes back, as the real page sets them back to refused. */
   revokeAsks = async () => {
     this.effects.push("revoke asks");
     this.copies = false;
@@ -381,7 +381,7 @@ export function harness(
     now?: () => number;
     workingCopy?: string;
     chooseFiles?: HostTaskBrowser["chooseFiles"];
-    /** How the host opens an app link the captain allowed; a host that cannot when absent. */
+    /** How the host opens an app link the person allowed; a host that cannot when absent. */
     openApp?: HostTaskBrowser["openApp"];
     serve?: TaskBrowsersOptions["serve"];
     privateSites?: TaskBrowsersOptions["privateSites"];

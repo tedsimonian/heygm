@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { phoneRecording } from "../scripts/phone-recording";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1066: the recording-enabled CI run stopped at spawn ffmpeg ENOENT before any journey.
+// The recording-enabled CI run stopped at spawn ffmpeg ENOENT before any journey.
 // Keep simctl's native capture on that Mac; only an explicitly encoded local demo needs FFmpeg.
 const evidence = "/evidence/iphone/character";
 const capture = { name: "conversation", raw: join(evidence, "conversation-raw.mp4") };

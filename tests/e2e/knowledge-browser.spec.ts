@@ -51,9 +51,9 @@ import {
 } from "./windowKeys";
 
 /**
- * The knowledge browser (docs/knowledge.md, "The browser"; FI3-1110's
+ * The knowledge browser (docs/knowledge.md, "The browser"; an earlier task's
  * approved design and its camera revision), in a development build, over a
- * collection two crewmates recorded through the real owner: Open Knowledge
+ * collection two helpers recorded through the real owner: Open Knowledge
  * from command search and from the Knowledge panel, the 3D graph and its
  * camera by keys and by either mouse button, a claim and its evidence, the
  * Concepts and Findings lists with Find and the filters, the inspector's
@@ -123,9 +123,9 @@ test("Open Knowledge by name, then the keys walk the graph, orbit and zoom it, o
     await test.step("Open Knowledge puts the browser up on your graph, focus on its graph", async () => {
       await runFromSearch(app, page, OPEN_KNOWLEDGE);
       await expect(browserCard(page)).toBeVisible();
-      await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "captain");
+      await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "person");
       await expect.poll(() => focusInBrowser(page)).toBe("graph");
-      // Concepts only: both projects' saved references now belong to the captain.
+      // Concepts only: both projects' saved references now belong to the person.
       await expect(browser(page).locator("[data-knowledge-node]")).toHaveCount(k.concepts.length);
       await expect(concept(page, k.website)).toBeVisible();
       await expect(browser(page).locator("[data-knowledge-connection]")).toHaveCount(6);
@@ -258,7 +258,7 @@ test("Open Knowledge by name, then the keys walk the graph, orbit and zoom it, o
     });
 
     await test.step("the arrow moves to Findings, and a frame that comes late leaves focus on the finding row it has moved to since", async () => {
-      // INF-699: a virtual Mac drew a frame the tab's key asked for after
+      // A virtual Mac drew a frame the tab's key asked for after
       // focus had moved to a finding row, and focus went back to the tab.
       const frames = await holdBrowserFrames(page);
       await pressKey(tab(page, "concepts"), "ArrowRight");
@@ -312,11 +312,11 @@ test("Open Knowledge by name, then the keys walk the graph, orbit and zoom it, o
       const use = inspector(page).locator("[data-knowledge-use]");
       await expect(use).toHaveCount(1);
       await expect(use).toContainText(k.taskKey);
-      // The task that used it is a link to that task (FI3-1271): a rest opens its summary.
+      // The task that used it is a link to that task: a rest opens its summary.
       const key = taskKeyLinks(use);
       await expect(key).toHaveText([k.taskKey]);
       await restOnTaskKey(page, key);
-      await expect(rowSummary(page).locator("[data-crew-summary-key]")).toHaveText(k.taskKey);
+      await expect(rowSummary(page).locator("[data-studio-summary-key]")).toHaveText(k.taskKey);
       await page.mouse.move(4, 400);
       await expect(rowSummary(page)).toHaveCount(0);
       await focusOn(section(page, "used"));
@@ -441,7 +441,7 @@ test("the panel’s Graph link opens the graph, the browser keeps its place whil
     await knowledgePanel(page).getByRole("button", { name: "Expand Knowledge" }).click();
     await pressKnowledgeGraph(page);
     await expect(browserCard(page)).toBeVisible();
-    await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "captain");
+    await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "person");
     await expect(concept(page, k.website)).toBeVisible();
     await expect(concept(page, k.evidence)).toBeVisible();
 
@@ -469,7 +469,7 @@ test("the panel’s Graph link opens the graph, the browser keeps its place whil
       ).toHaveCount(1);
     }
     await expect(browserCard(page)).toBeVisible();
-    await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "captain");
+    await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "person");
     await expect(tab(page, "findings")).toHaveAttribute("aria-selected", "true");
     await expect(browser(page).locator("[data-knowledge-filter]")).toHaveValue("recheck");
     await expect(inspector(page)).toHaveAttribute("data-knowledge-inspector", k.pins);
@@ -496,7 +496,7 @@ test("the panel’s Graph link opens the graph, the browser keeps its place whil
       .click();
     await expect(browsersOnStage(page)).toHaveCount(0);
     await runFromSearch(app, page, OPEN_KNOWLEDGE);
-    await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "captain");
+    await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "person");
     await expect(tab(page, "graph")).toHaveAttribute("aria-selected", "true");
     expect(await camera(page)).toEqual(HOME);
     await expect(inspector(page)).toHaveAttribute("data-knowledge-inspector", "");

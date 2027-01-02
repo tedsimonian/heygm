@@ -8,19 +8,19 @@ import {
 } from "./diagnostics";
 
 /**
- * The two switches (roadmap 1.4; captain locks F2b and F4c; Diagnostics on by default since the captain's decision
- * of 2026-09-22, and widened to the event set by the captain the same day):
+ * The two switches (roadmap 1.4; person locks F2b and F4c; Diagnostics on by default since the person's decision
+ * of 2026-09-22, and widened to the event set by the person the same day):
  * what may leave this machine FOR US. No feature is gated on either.
  *
  * - `diagnostics`: the events `src/shared/diagnostics.ts` declares - the
- *   app launching, a Firstmate turn ending or failing, and the first-run
+ *   app launching, a GM turn ending or failing, and the first-run
  *   funnel, and a paired phone's own events under its own ID - each with
  *   enum/boolean/number fields, the app version and an
  *   anonymous random install ID, and never a transcript, a prompt, code, a
  *   card body or anything else a person wrote. It is ON by default (the
  *   switch is the opt-out), and nothing goes until the person has been
  *   told: the first-launch notice or the Settings viewer painted.
- * - `contribution`: redacted records of the Firstmate's own decisions (the
+ * - `contribution`: redacted records of the GM's own decisions (the
  *   R2 `decided` events, the shapes the corpus export packages). Off by
  *   default; it has no destination until the terms are published, and the
  *   switch is absent from every build until then (`DATA_TERMS.published`).

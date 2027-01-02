@@ -1,4 +1,4 @@
-// Intent: the approved plan part level-check-time (INF-9929) for outside issue
+// Intent: the approved plan part level-check-time for outside issue
 // #352: each reasoning level gets its own 60 seconds, and a model's check never
 // runs past (levels + 1) x 60 seconds, where levels is how many reasoning
 // levels the check may test, at least one; for Find when checking, the listed

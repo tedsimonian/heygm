@@ -1,7 +1,7 @@
 /**
  * A change going into its own branch is reviewed from that branch (docs/forge.md,
- * "A task's own branch"; review INF-10247, F2 and C1): the pre-change effect
- * check and the review's changed files go through the real CrewSupervisor
+ * "A task's own branch"; review an earlier task, F2 and C1): the pre-change effect
+ * check and the review's changed files go through the real StudioSupervisor
  * on real git, with the workspace wired as the app wires it.
  */
 
@@ -10,14 +10,14 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -25,7 +25,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const git = (dir: string, ...args: string[]) =>
   execFileSync(
@@ -47,10 +47,10 @@ describe("the review of work that goes into its own branch, through the supervis
       git(repo.dir, "add", "hotfix.txt");
       git(repo.dir, "commit", "-q", "-m", "chore: hotfix's own work");
       git(repo.dir, "checkout", "-q", "main");
-      const [builder, reviewer] = [fakeCrewmate(), fakeCrewmate()];
+      const [builder, reviewer] = [fakeHelper(), fakeHelper()];
       const { supervisor, tasks, repos, specs } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -77,7 +77,7 @@ describe("the review of work that goes into its own branch, through the supervis
         action: "Post the meter's count",
         destination: "The staging dashboard",
         audience: "Only the user",
-        visibility: "captain-only" as const,
+        visibility: "person-only" as const,
         persistent: false,
         purpose: "Show the misread before the fix",
         lastingEffects: "None",
@@ -117,14 +117,14 @@ describe("the review of work that goes into its own branch, through the supervis
   });
 });
 
-// The crew lines name the branch a task goes into (docs/forge.md, "A task's own
-// branch"; review INF-10247's proof read of into-start).
-describe("the crew prompt of work that goes into its own branch", () => {
+// The studio lines name the branch a task goes into (docs/forge.md, "A task's own
+// branch"; review an earlier task's proof read of into-start).
+describe("the studio prompt of work that goes into its own branch", () => {
   it("names the task's branch, not the project's working branch, to rebase onto and never push to", async () => {
     const repo = gitRepo();
     try {
       for (const branch of ["staging", "hotfix"]) git(repo.dir, "branch", branch);
-      const { supervisor, repos, sessionSpecs } = setup(fakeCrewmate(), { realWorkspace: true });
+      const { supervisor, repos, sessionSpecs } = setup(fakeHelper(), { realWorkspace: true });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr", workingBranch: "staging" });
       const { started } = await supervisor.intake.commission({

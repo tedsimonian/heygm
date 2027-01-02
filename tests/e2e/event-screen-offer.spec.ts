@@ -19,7 +19,7 @@ import {
 } from "./windowKeys";
 
 /**
- * INF-4667 finding 1: a watch with an Only if condition woke the first mate
+ * A watch with an Only if condition woke the GM
  * for every email while Screen automation events was off, and nothing said
  * so. Saving such a watch now raises one card that explains the screen,
  * and its Turn on switches it on.

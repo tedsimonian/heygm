@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import { sha256Hex, sha256Pin } from "../ios/HeyGM/CardRuntime/sha256";
 
-// INF-17658's plan, section 3: a card's library "pins its hash as for inline scripts" on the phones too,
+// A plan, section 3: a card's library "pins its hash as for inline scripts" on the phones too,
 // where the page hashes a long library itself; a wrong hash would keep the library from ever running.
 it("hashes as the platform does, at every length around a block and for a long library's text", () => {
   for (let length = 0; length <= 130; length += 1) {

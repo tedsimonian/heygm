@@ -5,7 +5,7 @@ import { FILE_VIEW_COMMANDS, FILE_VIEW_KEYS, type FileViewCommand } from "@share
  * The file viewer's frame (docs/live-prototype-security.md, "The file
  * viewer's frame"): it draws one file - a PDF's pages with PDF.js, a
  * recording, a sound or a picture - and nothing else. Every word, button and
- * key the captain reads or presses is the window's own chrome; this frame
+ * key the person reads or presses is the window's own chrome; this frame
  * only answers its commands and tells it what it shows.
  *
  * It listens to its parent alone, and its policy lets it reach nothing but
@@ -21,7 +21,7 @@ type Config = {
 };
 
 const config = JSON.parse(
-  document.getElementById("inf-view-config")?.textContent ?? "null",
+  document.getElementById("gm-view-config")?.textContent ?? "null",
 ) as Config;
 
 function tell(message: FileViewFromFrame): void {

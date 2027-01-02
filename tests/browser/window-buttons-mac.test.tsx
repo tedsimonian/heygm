@@ -13,7 +13,7 @@ import { openWindow } from "./window";
 test("a Mac's window has HeyGM's own buttons at its right, and they work", async () => {
   document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "darwin");
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:window:control", { maximized: true });
+  bridge.answer("gm:window:control", { maximized: true });
   await page.viewport(1_200, 800);
   await openWindow(bridge);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
@@ -28,5 +28,5 @@ test("a Mac's window has HeyGM's own buttons at its right, and they work", async
   await expect.element(button("Restore")).toBeVisible();
   await userEvent.click(button("Minimize"));
   await userEvent.click(close);
-  expect(bridge.requests("inf:window:control")).toEqual([["maximize"], ["minimize"], ["close"]]);
+  expect(bridge.requests("gm:window:control")).toEqual([["maximize"], ["minimize"], ["close"]]);
 });

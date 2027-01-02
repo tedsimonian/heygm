@@ -1,6 +1,6 @@
 # App actions
 
-The app action catalog is the one door through which the captain's own controls and the first mate change an app or project setting, with the same checks, the same trail and the same refusals.
+The app action catalog is the one door through which the person's own controls and the GM change an app or project setting, with the same checks, the same trail and the same refusals.
 
 ## Intended use
 
@@ -10,10 +10,10 @@ a strict value schema,
 how to read its current value,
 its permission tier,
 the request it sends and the words its feed line uses.
-Settings, the View menu, keys, command search and the first mate's `app_change` all reach a setting through that line and the core dispatcher, so a change behaves the same whoever makes it.
-The first mate reads the catalog through `app_state` (value,
+Settings, the View menu, keys, command search and the GM's `app_change` all reach a setting through that line and the core dispatcher, so a change behaves the same whoever makes it.
+The GM reads the catalog through `app_state` (value,
 tier,
-`captainAllowed` / `firstmateAllowed`,
+`personAllowed` / `gmAllowed`,
 and `allowedNow` for the current wake) and changes it through `app_change` with an action,
 a value and evidence.
 Presentation preferences (theme, size, wash, default card size, rails and panels) are app settings like the rest, held by the core.
@@ -21,13 +21,13 @@ Presentation preferences (theme, size, wash, default card size, rails and panels
 ## When to use it, and when not
 
 Add a catalog line when a new feature has a setting or an act either actor may run; claim each field of a claimed request object with `fields`, or name it in `ACTION_FIELD_EXCEPTIONS` with its ground.
-Do not add a private IPC setter, a panel-only write path, or a first mate tool that writes one setting: that is the parallel system the catalog replaced, and the parity check refuses it.
+Do not add a private IPC setter, a panel-only write path, or a GM tool that writes one setting: that is the parallel system the catalog replaced, and the parity check refuses it.
 Do not keep a presentation preference in `localStorage` or the shell store alone:
 presentation preferences live in the core (`src/shared/preferences.ts`),
 never in `localStorage` or the shell store alone.
 Conversation,
 card clicks,
-sign-in interaction and a crewmate's own work are not settings;
+sign-in interaction and a helper's own work are not settings;
 they stay outside the table as named `ACTION_EXCEPTIONS` in `src/shared/actionCoverage.ts` (see "What stays outside the catalog").
 Task, card and panel-removal abilities keep their own execution paths ([tasks.md](tasks.md), [cards-and-consent.md](cards-and-consent.md), [panels.md](panels.md)).
 Panels and plugins gain no change ability through the catalog.
@@ -54,15 +54,15 @@ Each excuse, and each field excuse in `ACTION_FIELD_EXCEPTIONS`, names its groun
 The grounds are a credential (a sign-in,
 key,
 secret value or joining link),
-the captain's consent the app holds for their own click,
+the person's consent the app holds for their own click,
 an act that cannot be undone or ends running work (`destructive`),
 another computer's own report or act,
-a recorded captain ruling,
-a request only the crew or a panel's own code sends (`crew-only`),
-the window's own program on the computer the captain is at (`window`),
+a recorded person ruling,
+a request only the studio or a panel's own code sends (`studio-only`),
+the window's own program on the computer the person is at (`window`),
 and a report,
 view stamp or conversation nobody chooses (`not-a-setting`).
-The captain's click alone is no ground: a control with none of these is a catalog line.
+The person's click alone is no ground: a control with none of these is a catalog line.
 
 ## Owner and entry points
 
@@ -88,12 +88,12 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - The one dispatcher:
   `createCoreDispatcher` in [`src/core/dispatcher.ts`](../../src/core/dispatcher.ts),
   whose catalog change (`createCatalogDispatch` in [`src/core/dispatcher/catalogDispatch.ts`](../../src/core/dispatcher/catalogDispatch.ts)) enforces actor permissions independently of any tool and writes the trail (`SETTLE_MS`).
-- The first mate's tools: `app_state` and `app_change` in `createAppTools` ([`src/core/pi/appTools.ts`](../../src/core/pi/appTools.ts)), with `handoverOffer` for hand-over cards.
+- The GM's tools: `app_state` and `app_change` in `createAppTools` ([`src/core/pi/appTools.ts`](../../src/core/pi/appTools.ts)), with `handoverOffer` for hand-over cards.
 - Presentation preferences:
   the schemas in [`src/shared/preferences.ts`](../../src/shared/preferences.ts),
   and `ShellPreferencesService` ([`src/core/preferences/shellPreferences.ts`](../../src/core/preferences/shellPreferences.ts)) as the one writer over appearance/layout/panels,
-  pushing the whole value as `inf:shell:preferences`.
-- Project changes the first mate proposes: `ProjectChanges` ([`src/core/workspace/projectChanges.ts`](../../src/core/workspace/projectChanges.ts)).
+  pushing the whole value as `gm:shell:preferences`.
+- Project changes the GM proposes: `ProjectChanges` ([`src/core/workspace/projectChanges.ts`](../../src/core/workspace/projectChanges.ts)).
 
 ## Operations and lifecycle
 
@@ -114,29 +114,29 @@ The captain's click alone is no ground: a control with none of these is a catalo
   one line:
   a line whose value another line on the same request also shows names that line (`saidBy`),
   and when both changed only that line's trail is written,
-  so a panel's older crew labels switch and the crew labels choice never write two lines for one step.
+  so a panel's older studio labels switch and the studio labels choice never write two lines for one step.
 - Acts:
   a line whose request does something besides set a value,
   such as Check for updates or Stop keeping a copy,
   writes its trail from the request and the handler's answer (`trailOf`),
   or none when the act found nothing to do,
   and an act on one of several settings (an integration's action,
-  a computer's switch) names which one (`settlesAs`) so the captain's steps on it settle as one run;
+  a computer's switch) names which one (`settlesAs`) so the person's steps on it settle as one run;
   `app_change` answers what the handler said (`answers`) beside the value read after.
 - A line that runs only part of its request's acts names the others in `refuses`,
-  and the dispatcher refuses them for the first mate:
+  and the dispatcher refuses them for the GM:
   turning a decision model use on,
   any secret action but ending a read,
   starting to keep a copy.
 - Settle:
-  a run of the captain's own steps on one setting is one feed line and one operation,
+  a run of the person's own steps on one setting is one feed line and one operation,
   rewritten in place until `SETTLE_MS` (10 seconds) pass,
   another line enters Activity,
   or another setting changes;
   a run that returns to its start is withdrawn (`TaskService.archive.withdrawOperation`).
-- Each first mate change stays its own line and operation, so the answer check finds one action per captain message (`docs/task-capture.md`).
+- Each GM change stays its own line and operation, so the answer check finds one action per person message (`docs/task-capture.md`).
 - Propose: a `proposes` line (such as `project-setup`) changes nothing; the host puts up its own card from typed facts, and only that card's button runs the change.
-  `proposes: true` may be asked at any wake; `proposes: "when-asked"` only at a wake the captain began, for a change only the captain asks for ("A card whose press changes the setting").
+  `proposes: true` may be asked at any wake; `proposes: "when-asked"` only at a wake the person began, for a change only the person asks for ("A card whose press changes the setting").
 - A window's own setting:
   a line on a window's own request (`WINDOW_CHANNELS`,
   its look,
@@ -145,15 +145,15 @@ The captain's click alone is no ground: a control with none of these is a catalo
   and `app_change`'s `computer` names the Mac that controls this one whose window it changes;
   the core asks that window,
   which sets only the fields the request sets (`sets`,
-  for a line that owns several) and only while each still reads as the first mate read it or already as asked,
+  for a line that owns several) and only while each still reads as the GM read it or already as asked,
   answering as its own Settings would (`ViewWindows`,
   docs/view.md,
-  "What the first mate asks of a window"),
+  "What the GM asks of a window"),
   and the trail reads the window's own before and after values and names the computer.
 - `card-view` reads and changes the window's stack or list when asked, using the same appearance setting as the pager switch and its shortcut.
-  A paired window must list `card-view-follows` to take the change; only the first mate's switch leaves an Activity line, naming the computer.
-- Hand over: a `hands` line the first mate asks for becomes a host-written card (`HandoverOffer`) whose button opens the relevant Settings section; it never submits credentials.
-  The person only grants permission: a mechanical step a hand-over still leaves them is a gap in the app to fix (`docs/principles.md`, "The captain decides and the fleet does the work").
+  A paired window must list `card-view-follows` to take the change; only the GM's switch leaves an Activity line, naming the computer.
+- Hand over: a `hands` line the GM asks for becomes a host-written card (`HandoverOffer`) whose button opens the relevant Settings section; it never submits credentials.
+  The person only grants permission: a mechanical step a hand-over still leaves them is a gap in the app to fix (`docs/principles.md`, "The person decides and the fleet does the work").
 - A hand-over card opens the exact place:
   its open effect names the Settings `section` and the `item` that section shows on arrival,
   a project in Projects,
@@ -174,18 +174,18 @@ The captain's click alone is no ground: a control with none of these is a catalo
   focuses its control with the ring and marks it until focus or a press leaves it,
   beside what the section's own `item` does;
   a listed row this window does not draw opens its section with one line saying this computer has no such setting.
-- Only a card's own arrival carries an act the captain's click starts,
+- Only a card's own arrival carries an act the person's click starts,
   such as `phone` (make a phone's link) or a computer's GitHub sign-in;
   an `item` only chooses and shows,
-  so every control there stays the captain's.
-- The hand-over lines for acts that stay the captain's are `device-invite` (a computer or a phone),
+  so every control there stays the person's.
+- The hand-over lines for acts that stay the person's are `device-invite` (a computer or a phone),
   `device-change-address`,
   `home-move`,
   `device-forge-sign-in`,
   `keep-home`,
   `secrets-page` and `integration-add` (kind inbox opens the HeyGM command's switch).
 - Point:
-  `show-task` and `show-settings` are `asked` lines that open a task's record or a Settings section and item in the captain's desktop windows,
+  `show-task` and `show-settings` are `asked` lines that open a task's record or a Settings section and item in the person's desktop windows,
   as `point.openRecord` and `point.openSettings` do;
   they change nothing,
   and each leaves one feed line.
@@ -196,12 +196,12 @@ The captain's click alone is no ground: a control with none of these is a catalo
   and one it does not offer opens nothing.
   Each moves a window once, as it arrives: the same ask sent again after a connection drop moves nobody.
   HeyGM on iPhone and iPad does not follow either.
-- A hand-over card whose act Settings shows only on the first mate's own computer (moving it,
-  keeping one of two first mates,
+- A hand-over card whose act Settings shows only on the GM's own computer (moving it,
+  keeping one of two GMs,
   its Secrets) carries `fromHome`;
-  on a computer that controls the first mate its button sends nothing,
+  on a computer that controls the GM its button sends nothing,
   and the card stays up and names the computer to choose it on.
-  The first mate refuses that click from any paired window, an older one or a phone included, so the card stays up wherever it was sent from.
+  The GM refuses that click from any paired window, an older one or a phone included, so the card stays up wherever it was sent from.
   A computer card is offered only where its row shows the act, read by the row's own checks (`src/shared/deviceActs.ts`).
 - Catalog writes are ordered, so overlapping Settings calls cannot duplicate a change or attribute the next value to the previous call.
 
@@ -210,7 +210,7 @@ The captain's click alone is no ground: a control with none of these is a catalo
 Where Settings asks no review,
 typed fact,
 sign-in or device,
-the captain's press on the app's card makes the change itself,
+the person's press on the app's card makes the change itself,
 so nobody opens Settings to press again (`SettingPressCards`,
 `src/core/orchestrator/settingPressCards.ts`).
 Four lines work this way: `device-ability` (Can control and Can take work), `device-scheduler` (a computer's System resource scheduler), `standby-keep` (start keeping a copy) and `kept-job-forget`.
@@ -223,15 +223,15 @@ Four lines work this way: `device-ability` (Can control and Can take work), `dev
   what Settings asks before the change,
   such as runs waiting for the scheduler or a computer's last switch,
   is on the card.
-- It is read three times: when the first mate asks, at the press before the card closes, and in the change's own step after any wait in the catalog's line (`stillStands` on the captain's actor).
+- It is read three times: when the GM asks, at the press before the card closes, and in the change's own step after any wait in the catalog's line (`stillStands` on the person's actor).
   A press changes nothing when Settings would refuse it or ask something the card did not say; the card comes back with what stands now, or as a note saying why it cannot be changed.
 - The button is the host operation `change-setting`,
-  which `HostOps.checkSettingPress` runs only on the app's own card and only for the captain's own press:
+  which `HostOps.checkSettingPress` runs only on the app's own card and only for the person's own press:
   a card's script,
   a call's voice and a card another author wrote are refused.
-- The press dispatches the line's request as the captain, so its Activity line and operation read as a press in Settings does.
+- The press dispatches the line's request as the person, so its Activity line and operation read as a press in Settings does.
 - A computer's last switch has no such press: its card asks to remove the computer, and the button opens that question in Settings → Devices.
-- The first mate hears once how a press went (`setting-change`), and nothing for Not now.
+- The GM hears once how a press went (`setting-change`), and nothing for Not now.
 - The card is answered from any window or phone.
   A desktop window older than `setting-press` is sent it with Not now alone and a line saying where to answer it (`src/core/connection/taskAllow.ts`).
 - Acts that need a review, a typed fact, a sign-in or a device stay hand-over cards, listed above.
@@ -244,53 +244,53 @@ and add its states to `settingPressCards.test.ts`.
 
 ## Authority
 
-- The captain may run every line.
-- `asked` and `own-words` are the first mate's at any wake,
-  with the captain's ask as evidence (INF-751):
-  `asked` takes the captain's message,
-  choice on any card or a schedule the captain set;
-  `own-words` takes only the captain's typed words.
-- `judgment` is the first mate's own judgment, with its reason as evidence (INF-638); standing directions are such a line ([standing-directions.md](standing-directions.md)).
-- `hands` delegates to the captain through a hand-over card, or a card whose press makes the change; `yours` is captain-only.
-- Whether an ask is the captain's is the first mate's judgment; the host does not read the wake's words to decide it.
-- The first mate cannot run a change outside the catalog, and a shared request object may change only in the fields its named action claims ("Only the named ... action may change").
+- The person may run every line.
+- `asked` and `own-words` are the GM's at any wake,
+  with the person's ask as evidence:
+  `asked` takes the person's message,
+  choice on any card or a schedule the person set;
+  `own-words` takes only the person's typed words.
+- `judgment` is the GM's own judgment, with its reason as evidence; standing directions are such a line ([standing-directions.md](standing-directions.md)).
+- `hands` delegates to the person through a hand-over card, or a card whose press makes the change; `yours` is person-only.
+- Whether an ask is the person's is the GM's judgment; the host does not read the wake's words to decide it.
+- The GM cannot run a change outside the catalog, and a shared request object may change only in the fields its named action claims ("Only the named ... action may change").
 - Settings writes through the same action-catalog dispatcher as `app_change project-settings`, and a refused configure is a feed line, not a silent revert.
 - A project change from a click applies only on the app's exact-change card (Apply change),
   which refuses if the saved project changed since the offer ([projects-and-working-copies.md](projects-and-working-copies.md),
   `docs/fleet.md` "Changing a project").
-- Sharing switches and purge, panels consent, recovery and ask-first merge stay the captain's.
-- A panel the captain agreed may change named settings runs those lines as the captain,
-  while the captain's own click or key is in it,
+- Sharing switches and purge, panels consent, recovery and ask-first merge stay the person's.
+- A panel the person agreed may change named settings runs those lines as the person,
+  while the person's own click or key is in it,
   the same focus gate as a task move;
   the host allowlist `PANEL_CHANGES` (`src/shared/panelChanges.ts`) gives every line a yes or a grounded excuse,
   and the feed names the panel (`docs/ui-plugins.md`,
   "Changing settings");
   pressed in another computer's window,
-  a window's own line changes that window and a line whose request stays with the first mate's computer is refused (`panelChangePlace`).
+  a window's own line changes that window and a line whose request stays with the GM's computer is refused (`panelChangePlace`).
 
 ## Compositions
 
-- Settings → Projects and the first mate's `project-settings`,
+- Settings → Projects and the GM's `project-settings`,
   `project-runs-on`,
   `project-name` and `project-tags` share this path ([projects-and-working-copies.md](projects-and-working-copies.md);
   tags in `docs/task-tags.md`).
-- Settings → Automation's edits are catalog lines over `inf:automation:list` ([automation.md](automation.md)).
-- Settings → Intelligence (first mate model and account, crew slots, pins, routing, decision answerer) is catalog lines ([intelligence-buckets.md](intelligence-buckets.md)).
+- Settings → Automation's edits are catalog lines over `gm:automation:list` ([automation.md](automation.md)).
+- Settings → Intelligence (GM model and account, studio slots, pins, routing, decision answerer) is catalog lines ([intelligence-buckets.md](intelligence-buckets.md)).
 - Proposal and hand-over cards are ordinary host cards under [cards-and-consent.md](cards-and-consent.md); `show-card` brings a card forward and runs no effect.
 - Card moves:
-  `show-card` (`inf:cards:show`) and `card-aside` (`inf:cards:minimize`,
+  `show-card` (`gm:cards:show`) and `card-aside` (`gm:cards:minimize`,
   putting aside only) are `asked` lines over the requests the window's minus and its show send,
-  so the captain's own press and the first mate's move are one path (`src/shared/cardMoveActions.ts`,
+  so the person's own press and the GM's move are one path (`src/shared/cardMoveActions.ts`,
   `docs/card-threads.md`,
   "Moving a card");
   each reads every card off the stack by its place before and after,
-  and only the first mate's move leaves a feed line.
-  `card-aside` says to put a card aside only when the captain asks, never on the first mate's own judgment.
+  and only the GM's move leaves a feed line.
+  `card-aside` says to put a card aside only when the person asks, never on the GM's own judgment.
 - The trail is the task record's `operation` rows and Activity's feed lines ([tasks.md](tasks.md)).
 
 ## Failure and recovery
 
-- A refusal is returned as text naming what is missing (evidence, typed words, the captain's own Settings) and changes nothing.
+- A refusal is returned as text naming what is missing (evidence, typed words, the person's own Settings) and changes nothing.
 - A refused project configure from Settings is a feed line, never a silent revert in the window.
 - A settled run lives in memory: a restart ends it, and the record keeps what it settled.
 - Account writes are acknowledgements; the value is read back through the account view.
@@ -299,11 +299,11 @@ and add its states to `settingPressCards.test.ts`.
 
 - Settings → Projects and `app_change project-settings`, through one dispatcher.
 - The window Size picker, the size keys, the View menu and command search, all making the `window-size` change.
-- Theme, wash and panel arrangement from Settings → Appearance or the first mate (`theme`, `panel`).
+- Theme, wash and panel arrangement from Settings → Appearance or the GM (`theme`, `panel`).
 - Settings → Automation's edit, pause and delete (`automation-edit`, `automation-state`, `automation-pause-all`, `automation-delete`).
 - Settings → Automation's Remove for good and Check on a job kept running (`kept-job-remove`, `kept-job-check`).
 - Settings' undo and repair buttons,
-  run by the first mate when asked:
+  run by the GM when asked:
   Keep it,
   Cancel a move,
   Stop keeping a copy,
@@ -313,10 +313,10 @@ and add its states to `settingPressCards.test.ts`.
   End now on a read of secrets,
   Remove on a private site,
   and turning a decision model use off.
-- The first mate's `project-setup` proposal card and its hand-over cards.
-- The first mate's `show-task` and `show-settings`, beside a panel's `point.openRecord` and `point.openSettings`.
+- The GM's `project-setup` proposal card and its hand-over cards.
+- The GM's `show-task` and `show-settings`, beside a panel's `point.openRecord` and `point.openSettings`.
 - A panel's `settings.change`, for the lines its `actions` grant names (`src/core/personal/panelChange.ts`).
-- A batched project's batches by hand, `project-batch-control` (Start now, Pause, Resume, Stop), from the Batches panel or the first mate (`docs/forge.md`, "Batch controls").
+- A batched project's batches by hand, `project-batch-control` (Start now, Pause, Resume, Stop), from the Batches panel or the GM (`docs/forge.md`, "Batch controls").
 
 ## Checks
 
@@ -324,13 +324,13 @@ and add its states to `settingPressCards.test.ts`.
 - [`src/core/core.settings.test.ts`](../../src/core/core.settings.test.ts): dispatch and refusals.
 - [`src/core/core.settings.trail.test.ts`](../../src/core/core.settings.trail.test.ts): settled runs, and the one operation and Activity line each change leaves.
 - [`src/core/core.settingsParity.test.ts`](../../src/core/core.settingsParity.test.ts):
-  the first mate's Settings acts and their refusals in the whole core,
+  the GM's Settings acts and their refusals in the whole core,
   and a window's own setting changed at the named computer's window.
 - [`src/core/viewWindows.test.ts`](../../src/core/viewWindows.test.ts) and [`src/shared/windowAnswer.test.ts`](../../src/shared/windowAnswer.test.ts):
   an ask answered only by the window asked,
   and how a window answers.
 - [`tests/e2e/paired-window-settings.spec.ts`](../../tests/e2e/paired-window-settings.spec.ts):
-  the first mate changes a paired Mac's usage unit and key reminder at its window,
+  the GM changes a paired Mac's usage unit and key reminder at its window,
   and its own computer's key reminder at its own,
   in two apps.
 - [`src/core/preferences/shellPreferences.test.ts`](../../src/core/preferences/shellPreferences.test.ts): the one presentation writer.
@@ -339,7 +339,7 @@ and add its states to `settingPressCards.test.ts`.
 ## Where the detail lives
 
 - [`docs/orchestrator-contract.md`](../orchestrator-contract.md) "App action catalog (4.54, pieces 1–4)" and "Settled runs".
-- [`docs/fleet.md`](../fleet.md) "Changing a project" and "Asking the first mate to add a project".
+- [`docs/fleet.md`](../fleet.md) "Changing a project" and "Asking the GM to add a project".
 - [`docs/automation.md`](../automation.md) "One owner".
 - [`docs/keyboard.md`](../keyboard.md) "Handlers" for the size keys.
-- [`docs/principles.md`](../principles.md) "Standing product principle (captain, 2026-09-19)".
+- [`docs/principles.md`](../principles.md) "Standing product principle (person, 2026-09-19)".

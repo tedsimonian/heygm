@@ -25,7 +25,7 @@ import { pressKey, typeInto } from "./windowKeys";
 /**
  * A Mac that joins with its window sets its work up by itself, and says why
  * when it cannot (docs/view.md, "A Mac that runs work"; docs/devices.md, "A
- * Mac that has not finished setting up"). The captain's ask (INF-4835): "Set
+ * Mac that has not finished setting up"). The person's ask: "Set
  * it up again by itself, and say why when it still cannot".
  *
  * Promised result: the system refuses the background once; the joining
@@ -67,7 +67,7 @@ async function joinWithWorkRefused(scenarios?: Scenario[]) {
     env: {
       ...standIn.env,
       HEYGM_DEVICE_NAME: "MacBook Air",
-      HEYGM_HELPER_DATA_DIR: join(scratchDir("heygm-e2e-work-setup-work-"), "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(scratchDir("heygm-e2e-work-setup-work-"), "work"),
     },
   });
   opened.push(air);
@@ -117,7 +117,7 @@ test("a Mac whose background was refused says why on both computers, and Try aga
     .toBe(true);
 });
 
-// INF-4835 piece 2: watch the same blocked work transition through all three setup surfaces.
+// Watch the same blocked work transition through all three setup surfaces.
 test("setup names the work wait, and sign-in choices return after Fix it in Intelligence", async () => {
   test.setTimeout(180_000);
   let read: string | undefined;

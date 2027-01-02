@@ -84,7 +84,7 @@ export const cardLinkInputSchema = z.strictObject({
 });
 export type CardLinkInput = z.infer<typeof cardLinkInputSchema>;
 
-/** Which cards have input and how much, pushed whole as `inf:card-link-input` after each change. */
+/** Which cards have input and how much, pushed whole as `gm:card-link-input` after each change. */
 export const cardLinkInputCountsSchema = z.strictObject({
   cards: z
     .array(

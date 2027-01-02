@@ -2,10 +2,10 @@ import XCTest
 
 /// The fold part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-4241 piece 8: INF-4210's promises in the iPhone Duo's four flat sizes, with the hinge the phone check moves
+    /// An earlier task's promises in the iPhone Duo's four flat sizes, with the hinge the phone check moves
     /// (scripts/phone-hinge.ts). Closed the Duo shows the one column, upright and on its side alike, since its outer
-    /// screen keeps the app upright as it turns; open like a book the sidebar beside the stage reaching the fold. INF-4539:
-    /// the open Duo turns onto its side and back like a book, each way in turn, and Home's card, and INF-4838 the message
+    /// screen keeps the app upright as it turns; open like a book the sidebar beside the stage reaching the fold. An earlier task:
+    /// the open Duo turns onto its side and back like a book, each way in turn, and Home's card, and an earlier task the message
     /// box, come back to the same place and width each time; the hinge helper turns it, since the simulated Duo ignores XCUIDevice's turns when open.
     /// Split at the fold shows in Settings → Appearance once the Duo has opened, with no launch setting, and turned off
     /// it narrows the sidebar to the iPad's share; Settings stays Settings as the Duo closes under it. Last, open again in
@@ -56,7 +56,7 @@ extension PhoneJourney {
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: toggle, timeout: 10), .completed,
                        "A tap turns Split at the fold off")
-        // INF-4210: a keyboard notice with no height while the Duo closes leaves Settings showing.
+        // A keyboard notice with no height while the Duo closes leaves Settings showing.
         _ = try await home("hinge-closed")
         app.activate()
         foldLayout(.column, "closed with Settings open")
@@ -86,7 +86,7 @@ extension PhoneJourney {
         try await recordWayBackInArabic()
     }
 
-    /// INF-15151: in Arabic, right to left, the way back above a record in the Tasks panel's place ends in an arrow that
+    /// In Arabic, right to left, the way back above a record in the Tasks panel's place ends in an arrow that
     /// points right, toward the start of the line, as a card's back does (docs/i18n.md, "On the phone"). Split at the fold
     /// goes back on first, since a record keeps its sheet while the switch is off. The fixture task waits in Backlog,
     /// which opens folded after a relaunch.
@@ -174,7 +174,7 @@ extension PhoneJourney {
         return lean
     }
 
-    /// INF-4838: the real saved reply and the existing card stack exercise the flat Duo's card-first layout.
+    /// The real saved reply and the existing card stack exercise the flat Duo's card-first layout.
     /// The folded and shown frames distinguish the two layouts; keyboard activation must show the actual sidebar.
     private func cardFirstOnDuo(title: String) async throws {
         let toggle = app.buttons["toggle-phone-panels"]
@@ -222,7 +222,7 @@ extension PhoneJourney {
                        "Restore makes the main message box usable again")
         assertDuoPanelFolded("Restore keeps the sidebar folded")
 
-        // As in crew browsing, send one Tab and read the app's selection, not system focus.
+        // As in studio browsing, send one Tab and read the app's selection, not system focus.
         XCTAssertEqual(toggle.value as? String, "0", "Show panels starts without keyboard selection")
         try await pressKeyThroughHome("tab")
         let selected = NSPredicate(format: "value == '1'")
@@ -363,13 +363,13 @@ extension PhoneJourney {
         XCTAssertTrue(reply.waitForAbsence(timeout: 10), "The next card touch tucks it again")
     }
 
-    /// INF-4539: TestFlight 0.16.0 narrowed Home's card from 338 to 239 points and pushed it right on each turn from the
+    /// TestFlight 0.16.0 narrowed Home's card from 338 to 239 points and pushed it right on each turn from the
     /// Duo's side back to the book pose, since the column kept a fold inset read in the middle of the turn. So the open Duo
     /// turns onto its side and back four times, each side twice, and the card's frame like a book matches the first one.
-    /// INF-4838: the message box under the sidebar kept a fold inset read mid-turn and shrank to about half the sidebar
+    /// The message box under the sidebar kept a fold inset read mid-turn and shrank to about half the sidebar
     /// after every such turn, so its frame like a book matches the first one too.
     /// The test home turns it once each time and reads the inner screen back (scripts/phone-hinge.ts).
-    /// INF-4838: iOS drew a long card's words larger in the wider card on its side than like a book, beside a side panel
+    /// iOS drew a long card's words larger in the wider card on its side than like a book, beside a side panel
     /// at one size, until the card's page set `text-size-adjust`. So the card is the test home's long one, and on its
     /// side, wider, its short line keeps the width it has like a book; the line fits on one line in both, so its width
     /// reads its size.

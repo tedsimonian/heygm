@@ -10,8 +10,8 @@ export type CheckDiagnosis = {
   evidence: string;
   dependencyTask?: string;
   /**
-   * Whether the failed test's own code is added or edited by this change
-   * (INF-840): such a test is never a suspected flake, so suspected-flake
+   * Whether the failed test's own code is added or edited by this change:
+   * such a test is never a suspected flake, so suspected-flake
    * needs it declared false.
    */
   changedTest?: boolean;
@@ -31,7 +31,7 @@ export type CheckRerun = {
   evidence: string;
   /**
    * Set by the host when the reservation is for a workflow run's failed job
-   * rather than the pull request's current version (INF-688): only a rerun
+   * rather than the pull request's current version: only a rerun
    * of this run dates it.
    */
   runId?: number;
@@ -40,8 +40,8 @@ export type CheckRerun = {
 };
 
 /**
- * A workflow run as the crewmate's short read or the run watch last read it
- * (INF-688): its version, the attempt read, and that attempt's failed job
+ * A workflow run as the helper's short read or the run watch last read it:
+ * its version, the attempt read, and that attempt's failed job
  * names. A job named here is an observed failing head/check with or without
  * a pull request, and stays current until a newer reading of the run stops
  * listing it.
@@ -54,21 +54,21 @@ export type ObservedRun = {
 };
 
 /**
- * How a crewmate judges what a repair of its approved change did to that
- * work (FI3-304, guard = builder; INF-493): `none` leaves it as approved and
- * keeps the captain's merge approval, whatever the repair was; `changed-work`
- * ends it; `unknown` holds it until an independent assessment decides
- * (FI3-663). The impact is the crewmate's to declare and the host records
+ * How a helper judges what a repair of its approved change did to that
+ * work (guard = builder): `none` leaves it as approved and
+ * keeps the person's merge approval, whatever the repair was; `changed-work`
+ * ends it; `unknown` holds it until an independent assessment decides.
+ * The impact is the helper's to declare and the host records
  * it; the host never sorts the repair into a kind.
  */
 export const MERGE_REPAIR_IMPACTS = ["none", "changed-work", "unknown"] as const;
 export type MergeRepairImpact = (typeof MERGE_REPAIR_IMPACTS)[number];
 
 /**
- * `none`'s name before INF-493, which still means it wherever it arrives:
+ * `none`'s name before an earlier task, which still means it wherever it arrives:
  * the work request a computer sends its home carries it, so the published
  * contract keeps its shape and two builds understand each other, and an
- * older crewmate's tools, an assessment asked before then or a saved repair
+ * older helper's tools, an assessment asked before then or a saved repair
  * may still say it.
  */
 export const LEGACY_NO_IMPACT = "conflict-only";
@@ -88,7 +88,7 @@ export function wireRepairImpact(
 
 /**
  * How the host establishes an independent repair assessment's kind
- * (`kind_source`, FI3-663): a review-kind read of one repair of an approved
+ * (`kind_source`): a review-kind read of one repair of an approved
  * change, never a review of the change itself.
  */
 export const REPAIR_ASSESSMENT_SOURCE = "host:repair-assessment";
@@ -101,11 +101,11 @@ export function isRepairAssessment(
 
 /**
  * A repair of an approved change, declared at its new head: the transition,
- * the base it sits on, the crewmate's judgment of its impact and its
+ * the base it sits on, the helper's judgment of its impact and its
  * evidence. Any new head is a repair - bringing the change up to date, a
  * reworded commit, a fix for what refused the merge. The host checks the
  * closed facts (lineage, ancestry, the paths it touches); the judgment of
- * semantic equivalence is the crewmate's.
+ * semantic equivalence is the helper's.
  */
 export type MergeRepairDeclaration = {
   /** The head the repair started from: the approved head or the last accepted repair. */
@@ -124,15 +124,15 @@ export type MergeRepairDeclaration = {
 };
 
 /**
- * How a crewmate judges the captain's newer words while his kept merge
- * approval stands (FI3-662): `none` leaves the approved work as it was, so
+ * How a helper judges the person's newer words while his kept merge
+ * approval stands: `none` leaves the approved work as it was, so
  * the merge goes on; `changed-work` ends the approval.
  */
 export const MERGE_GUIDANCE_IMPACTS = ["none", "changed-work"] as const;
 export type MergeGuidanceImpact = (typeof MERGE_GUIDANCE_IMPACTS)[number];
 
 /**
- * The crewmate's declaration about the captain's guidance that holds a kept
+ * The helper's declaration about the person's guidance that holds a kept
  * merge: the newest mark it read (the host numbers each guidance on the
  * message it steers), its judgment, and why. Marks it never read stay held.
  */
@@ -143,8 +143,8 @@ export type MergeGuidanceDeclaration = {
 };
 
 /**
- * Evidence-backed flake and repair settlement judgments remain crew-owned.
- * So does `answered`, the crewmate's answer to the host's own merge queue
+ * Evidence-backed flake and repair settlement judgments remain studio-owned.
+ * So does `answered`, the helper's answer to the host's own merge queue
  * removing this exact version: it judged that nothing is left to change
  * there, so the kept approval sends the version to that queue once more
  * (docs/forge.md, "The host's merge queue").
@@ -162,7 +162,7 @@ export type CheckDeclaration = {
 
 /**
  * Append-only history. Saved ready/red declarations remain readable history,
- * never current authority: a merge offer itself expresses the crew's judgment.
+ * never current authority: a merge offer itself expresses the studio's judgment.
  */
 export type CheckDeclarationEntry =
   | ((CheckDeclaration | (Omit<CheckDeclaration, "verdict"> & { verdict: "ready" | "red" })) & {
@@ -176,21 +176,21 @@ export type CheckDeclarationEntry =
 /** Optional declarations on the existing check_change seam, shared by both seats. */
 export type CheckChangeInput = {
   /**
-   * The change the reading is of, by the id the task's change record carries
-   * (INF-1873). A task reads only its own change; another's id is refused.
+   * The change the reading is of, by the id the task's change record carries.
+   * A task reads only its own change; another's id is refused.
    */
   change?: string;
   declaration?: CheckDeclaration;
   diagnosis?: CheckDiagnosis;
   repair?: CheckRepair;
   rerun?: CheckRerun;
-  /** A repair of a change the captain already approved to merge (FI3-304). */
+  /** A repair of a change the person already approved to merge. */
   conflictRepair?: MergeRepairDeclaration;
-  /** What the captain's newer words do to the change his kept approval covers (FI3-662). */
-  captainGuidance?: MergeGuidanceDeclaration;
+  /** What the person's newer words do to the change his kept approval covers. */
+  personGuidance?: MergeGuidanceDeclaration;
   /**
-   * Prepare a merge review of this pull request in the task's project
-   * (FI3-1543). The answer's review id is what `request_merge` references.
+   * Prepare a merge review of this pull request in the task's project.
+   * The answer's review id is what `request_merge` references.
    * Preparing it grants no approval and merges nothing.
    */
   pull?: number;
@@ -200,9 +200,9 @@ export type CheckChangeInput = {
    */
   absentChecks?: { headSha: string; evidence: string; localGate: string; project?: boolean };
   /**
-   * Prepare `pull` as a merge past the branch rules (FI3-1571 piece 2): the
-   * version the crewmate read and the method. GitHub only; only the
-   * captain's click on its card sends it.
+   * Prepare `pull` as a merge past the branch rules: the
+   * version the helper read and the method. GitHub only; only the
+   * person's click on its card sends it.
    */
   skipRules?: { headSha: string; method: "squash" };
   /**
@@ -225,7 +225,7 @@ export type RebuildDeclaration = { branch: string; evidence: string };
 
 /**
  * The workflow run whose newest reading still lists `check` failed at
- * `headSha` (INF-688): the one whose reading changed last when several do.
+ * `headSha`: the one whose reading changed last when several do.
  * A run counts only at the change's current version, or while the task has
  * no pull request version at all, so a new version ends what an older run
  * showed, as it does for a pull request's checks.
@@ -246,19 +246,19 @@ export type CheckRepairLedger = {
   /** Pre-upgrade failed-version counts are history, not declared repair attempts. */
   legacyFailedVersions?: number;
   failures: { headSha: string; checks: string[] }[];
-  /** Workflow runs read with failed jobs, newest change last; absent before INF-688. */
+  /** Workflow runs read with failed jobs, newest change last; absent before an earlier task. */
   runs?: ObservedRun[];
-  /** `at`: when the host recorded it (absent on rows from before FI3-250). */
+  /** `at`: when the host recorded it (absent on rows from before an earlier task). */
   diagnoses: (CheckDiagnosis & { at?: number })[];
   /**
    * `superseded`: the change moved past the attempt's version before the host
-   * ran any check there, and no branch is at it for a run to start on (INF-1185),
-   * so it can never have a result and spends nothing (INF-988).
+   * ran any check there, and no branch is at it for a run to start on,
+   * so it can never have a result and spends nothing.
    * `void`: the project's host holds no commit at the declared version, as for a
    * mistyped id, so no check can ever run there; it spends nothing, and a
-   * declaration with its id replaces it (INF-1184).
+   * declaration with its id replaces it.
    * `carried`: the versions an open attempt was declared at before the
-   * crewmate carried it forward to the change's newer version (INF-1488),
+   * helper carried it forward to the change's newer version,
    * oldest first, each with the evidence declared there and when it moved:
    * its repaired check never started at any of them.
    */
@@ -270,7 +270,7 @@ export type CheckRepairLedger = {
 };
 
 /**
- * The crewmate's answer at `headSha` to the host's own merge queue removing
+ * The helper's answer at `headSha` to the host's own merge queue removing
  * that version (docs/forge.md, "The host's merge queue"): one declared after
  * the app read the removal at `removedAt`, so each answer sends the version
  * to that queue once more and a later removal there needs a new one.
@@ -292,8 +292,8 @@ export function removalAnswer(
 
 /**
  * Whether every check the reading at the current version found failed
- * carries the crewmate's diagnosis at that version (INF-1891, the captain's
- * choice: the merge card goes up once the crew diagnoses a failure, with
+ * carries the helper's diagnosis at that version (the person's
+ * choice: the merge card goes up once the studio diagnoses a failure, with
  * Merge anyway, as stable 0.6.1 did). False with no recorded failure.
  */
 export function everyFailureDiagnosed(delivery: {
@@ -309,7 +309,7 @@ export function everyFailureDiagnosed(delivery: {
   );
 }
 
-/** check_change's declarations, as the crewmate's tool takes them and the work channel carries them. */
+/** check_change's declarations, as the helper's tool takes them and the work channel carries them. */
 export const checkChangeInputSchema = z.object({
   change: z.string().optional(),
   declaration: z
@@ -360,14 +360,14 @@ export const checkChangeInputSchema = z.object({
       toHead: z.string(),
       newBase: z.string(),
       // `none` travels by its older name, so this shape is the one every
-      // build on this contract admits (`wireRepairImpact`, INF-493).
+      // build on this contract admits (`wireRepairImpact`).
       impact: z.enum([LEGACY_NO_IMPACT, "changed-work", "unknown"]),
       changedPaths: z.array(z.string()),
       evidence: z.string(),
       validation: z.string(),
     })
     .optional(),
-  captainGuidance: z
+  personGuidance: z
     .object({
       mark: z.number().int().min(1),
       impact: z.enum(MERGE_GUIDANCE_IMPACTS),

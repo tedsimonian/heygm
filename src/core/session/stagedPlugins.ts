@@ -12,11 +12,11 @@ import {
 } from "./personalSet";
 
 /**
- * Each plugin as a crewmate reads it, in its own folder under `dir`: only
+ * Each plugin as a helper reads it, in its own folder under `dir`: only
  * the files the personal set would carry, at the same paths, each copied
  * from the plugin's own regular file as it is read (`readPluginFile`'s
  * checks), one file at a time, so a link that leads outside the plugin
- * reaches no crewmate on any provider, even one an update puts there while
+ * reaches no helper on any provider, even one an update puts there while
  * it is staged, and nothing written to the copy reaches the plugin
  * (docs/personal-resources.md). A plugin larger than the set may be is
  * left out, as no computer could be sent it. Answers the plugins with their

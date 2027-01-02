@@ -3,11 +3,11 @@ import type { RequiredAction } from "@shared/requiredActions";
 import type { TerminalStepResult } from "@shared/terminalStep";
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { asAView } from "../askedFromAView";
 import { TERMINAL_STEP } from "../connection/terminalStepCompatibility";
 import { REQUIRED_ACTION_TERMINAL } from "../orchestrator/requiredActionCard";
@@ -15,21 +15,21 @@ import type { TypedWake } from "../orchestrator/wakes";
 import { seedTask } from "../tasks/seedTask";
 import { startTerminalSteps } from "./startTerminalSteps";
 
-// INF-14990, the captain's choice "every step with a command also gets 'I ran
+// The person's choice "every step with a command also gets 'I ran
 // it myself', in every window. ... With the button, the app takes their word
 // instead of the command's result" (docs/required-actions.md, "A step that
 // runs in your terminal"). The rule: however a Run in Terminal ends, and
-// whichever comes first, its end or the captain's I ran it myself, the step
+// whichever comes first, its end or the person's I ran it myself, the step
 // finishes once: on the run's exit 0 when that came first, otherwise on the
-// captain's word, which the record keeps with no run on it; its card ends
-// down, and the first mate hears a failed run only while the step was open.
+// person's word, which the record keeps with no run on it; its card ends
+// down, and the GM hears a failed run only while the step was open.
 //
 // This bounded check runs every case on the real task record, card stack and
 // Run in Terminal: both orders of the press and the run's end, and each way a
 // run ends. The press comes from the home's window, in front of none of the
 // step's computers, as a window where Run in Terminal never shows.
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const BUILD_BOX = { id: "dev-1", name: "Build box", kind: "work", system: "macos" };
 
@@ -72,14 +72,14 @@ function expected(order: Order, outcome: Outcome) {
     ran: runFirst && outcome === "exit 0",
     // The terminal-step wake: a non-zero exit or a folder that was not ready, heard while open.
     wakes: runFirst && (outcome === "exit 3" || outcome === "folder missing") ? 1 : 0,
-    // After the captain's word, a run that ended says how; one that told nothing says nothing.
+    // After the person's word, a run that ended says how; one that told nothing says nothing.
     linesAfterPress:
       runFirst || outcome === "no terminal" || outcome === "lost to a restart" ? 0 : 1,
   };
 }
 
 async function stepOnTheBuildBox() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const wakes: TypedWake[] = [];
   let finish: (result: TerminalStepResult) => void = () => {};
   const terminalSteps = () =>
@@ -103,7 +103,7 @@ async function stepOnTheBuildBox() {
     { cardId: "card-nix-1", offerId: "offer-1", actions: [REBUILD] },
     true,
   );
-  const step = h.tasks.listOpen().find((row) => row.delivery?.captainAction);
+  const step = h.tasks.listOpen().find((row) => row.delivery?.personAction);
   if (!step) throw new Error("the step filed no task");
   const card = () => h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
   const record = () => {
@@ -111,13 +111,13 @@ async function stepOnTheBuildBox() {
     if (!row) throw new Error("the step is gone");
     return row;
   };
-  const cardId = record().delivery?.captainAction?.cardId ?? "";
+  const cardId = record().delivery?.personAction?.cardId ?? "";
   const lines = () => h.cardStore.messages(cardId).length;
   const sweep = () => h.supervisor.watch.sweepGates(Date.now());
   await sweep();
   const shown = card();
   if (!shown) throw new Error("the step's card did not go up");
-  // The captain presses Run in Terminal in the window on the build box.
+  // The person presses Run in Terminal in the window on the build box.
   asAView(() => h.supervisor.cardActions.act(shown.id, REQUIRED_ACTION_TERMINAL), {
     view: BUILD_BOX.id,
   });
@@ -143,7 +143,7 @@ const CASES = ORDERS.flatMap((order) => OUTCOMES.map((outcome) => ({ order, outc
 describe("I ran it myself around a Run in Terminal (bounded check)", () => {
   it.each(CASES)("$order, with the run $outcome", async ({ order, outcome }) => {
     const f = await stepOnTheBuildBox();
-    expect(f.record().delivery?.captainAction?.opened?.computer).toBe(BUILD_BOX.id);
+    expect(f.record().delivery?.personAction?.opened?.computer).toBe(BUILD_BOX.id);
     let pressedAt = -1;
     if (order === "press, end") {
       // Show the card while the run is out, as Tasks' Show the card does.
@@ -164,7 +164,7 @@ describe("I ran it myself around a Run in Terminal (bounded check)", () => {
     }
 
     const want = expected(order, outcome);
-    const action = f.record().delivery?.captainAction;
+    const action = f.record().delivery?.personAction;
     expect(f.record().status).toBe("done");
     expect(action?.state).toBe("confirmed");
     expect(action?.ran !== undefined).toBe(want.ran);

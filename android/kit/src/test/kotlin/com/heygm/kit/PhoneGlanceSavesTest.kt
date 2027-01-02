@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * The widget's record saved off the UI thread (docs/android.md, "The home screen widget"; INF-17652's approved plan,
+ * The widget's record saved off the UI thread (docs/android.md, "The home screen widget"; an approved plan,
  * "save the widget record on a background queue, newest wins, in order with removal"), checked over every case up to a
  * small bound on the real kit code, as the iPhone's `PhoneGlanceSavesTests` does. The expected record of each case is
  * worked out from the rule's own words.
@@ -94,7 +94,7 @@ class PhoneGlanceSavesTest {
         assertEquals(3, done)
     }
 
-    // Live scenario `widget-record-order` of INF-17771, "a save the store refuses": the asker still hears that its change is
+    // Live scenario `widget-record-order` of an earlier task, "a save the store refuses": the asker still hears that its change is
     // over, nothing is drawn for it, the changes behind it are made, and the refused facts are written when asked again.
     @Test fun aRefusedSaveEndsAndTheNextOneIsMade() {
         val kept = Kept()

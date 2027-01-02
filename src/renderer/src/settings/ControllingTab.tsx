@@ -9,7 +9,7 @@ import { SECTION_GAP, SectionLabel } from "./settingRows";
 import { SteppedDownNote, TakeOverSection, TwoHomesNote } from "./TakeOverSection";
 
 /**
- * Settings -> Devices on a Mac that controls Firstmate on another (design
+ * Settings -> Devices on a Mac that controls GM on another (design
  * skill `components/devices/RemoteControl`, docs/view.md): which Mac, when
  * this one joined it and at what address, and Leave, which asks once in
  * place with Stay focused so Enter never leaves. While it is out of reach,
@@ -20,7 +20,7 @@ export function ControllingTab({
   rowHidden = false,
 }: {
   mac: ViewMac;
-  /** Your first mates lists this one with its Leave above, so only its notes show here. */
+  /** Your GMs lists this one with its Leave above, so only its notes show here. */
   rowHidden?: boolean;
 }) {
   const [asking, setAsking] = useState(false);
@@ -59,18 +59,18 @@ export function ControllingTab({
 }
 
 /**
- * The first mate's computer removed the row this window held - by a fold
- * into the row this Mac's work keeps, or the captain's Remove - while that
+ * The GM's computer removed the row this window held - by a fold
+ * into the row this Mac's work keeps, or the person's Remove - while that
  * work still runs for it, and the window carries on as that row
  * (docs/view.md, "A Mac that runs work").
  */
 function CarriedOnNote({ name }: { name: string }) {
   return (
-    <div className="fm-devices-box" data-carried-on="" style={{ marginTop: SECTION_GAP }}>
-      <div className="fm-devices-row">
-        <span className="fm-devices-dot" data-tone="ok" />
-        <span className="fm-devices-text">
-          <span className="fm-devices-question" role="status">
+    <div className="gm-devices-box" data-carried-on="" style={{ marginTop: SECTION_GAP }}>
+      <div className="gm-devices-row">
+        <span className="gm-devices-dot" data-tone="ok" />
+        <span className="gm-devices-text">
+          <span className="gm-devices-question" role="status">
             {m.settingsControllingCarriedOn({ name })}
           </span>
         </span>
@@ -100,23 +100,23 @@ export function ControllingTabView({
   return (
     <div data-controlling="">
       <SectionLabel>{m.settingsControllingLabel()}</SectionLabel>
-      <div className="fm-devices-say">{m.settingsControllingSay({ name: mac.name })}</div>
-      <div className="fm-devices-box">
+      <div className="gm-devices-say">{m.settingsControllingSay({ name: mac.name })}</div>
+      <div className="gm-devices-box">
         {asking ? (
-          <div className="fm-devices-row" data-leaving={mac.name}>
-            <span className="fm-devices-dot" data-tone={away ? undefined : "ok"} />
-            <span className="fm-devices-text">
-              <span className="fm-devices-question">
+          <div className="gm-devices-row" data-leaving={mac.name}>
+            <span className="gm-devices-dot" data-tone={away ? undefined : "ok"} />
+            <span className="gm-devices-text">
+              <span className="gm-devices-question">
                 {mac.runsWork
                   ? m.settingsControllingLeaveRunsWork({ name: mac.name })
                   : m.settingsControllingLeave({ name: mac.name })}
               </span>
               {mac.runsWork && !away && (
-                <span className="fm-devices-question">
+                <span className="gm-devices-question">
                   {m.settingsControllingWorkGoes({ name: mac.name })}
                 </span>
               )}
-              <span className="fm-devices-question">
+              <span className="gm-devices-question">
                 {away
                   ? m.settingsControllingAway({ name: mac.name })
                   : m.settingsControllingNewLink()}
@@ -142,11 +142,11 @@ export function ControllingTabView({
             </Button>
           </div>
         ) : (
-          <div className="fm-devices-row" data-controlling-row="">
-            <span className="fm-devices-dot" data-tone={away ? "warn" : "ok"} />
-            <span className="fm-devices-text">
-              <span className="fm-devices-name">{mac.name}</span>
-              <span className="fm-devices-detail">
+          <div className="gm-devices-row" data-controlling-row="">
+            <span className="gm-devices-dot" data-tone={away ? "warn" : "ok"} />
+            <span className="gm-devices-text">
+              <span className="gm-devices-name">{mac.name}</span>
+              <span className="gm-devices-detail">
                 {m.settingsControllingJoined({
                   when: joinedWhen(mac.joinedAt, now),
                   address: mac.address,

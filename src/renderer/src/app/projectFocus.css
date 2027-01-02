@@ -20,7 +20,7 @@
   position: static;
 }
 
-.fm-pf-pill {
+.gm-pf-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -39,11 +39,11 @@
     color var(--dur-fast);
 }
 
-.fm-pf-pill:hover {
+.gm-pf-pill:hover {
   background: var(--bg-3);
 }
 
-.fm-pf-name {
+.gm-pf-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -52,19 +52,19 @@
 }
 
 /* The focused pill: the one accent in the window's chrome. */
-.fm-pf-pill[aria-checked="true"],
-.fm-pf-pill[data-pf-focused] {
+.gm-pf-pill[aria-checked="true"],
+.gm-pf-pill[data-pf-focused] {
   background: var(--accent-dim);
   border-color: var(--accent);
   color: var(--fg-1);
 }
 
 /* A project with nothing waiting and nothing working reads dimmer. */
-.fm-pf-pill[data-pf-quiet] {
+.gm-pf-pill[data-pf-quiet] {
   color: var(--fg-3);
 }
 
-.fm-pf-n {
+.gm-pf-n {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -73,19 +73,19 @@
   color: var(--fg-3);
 }
 
-.fm-pf-pill[aria-checked="true"] .fm-pf-n,
-.fm-pf-pill[data-pf-focused] .fm-pf-n {
+.gm-pf-pill[aria-checked="true"] .gm-pf-n,
+.gm-pf-pill[data-pf-focused] .gm-pf-n {
   color: var(--fg-2);
 }
 
 /* The arrow points where the row opens: to the right. */
-.fm-pf-arrow {
+.gm-pf-arrow {
   display: inline-flex;
   color: var(--fg-3);
   margin-inline-end: -3px;
 }
 
-.fm-pf-tail {
+.gm-pf-tail {
   border: 0;
   background: none;
   padding: 0 2px;
@@ -95,7 +95,7 @@
   white-space: nowrap;
 }
 
-.fm-pf-tail:hover {
+.gm-pf-tail:hover {
   color: var(--fg-1);
 }
 
@@ -115,17 +115,17 @@
  * counts a beat after; closing plays it back. Zero durations (reduced
  * motion) make both a cut.
  */
-[data-project-focus="open"] .fm-pf-slide {
-  animation: fm-pf-in var(--dur-med) var(--ease-out) both;
+[data-project-focus="open"] .gm-pf-slide {
+  animation: gm-pf-in var(--dur-med) var(--ease-out) both;
   animation-delay: var(--pf-delay, 0ms);
 }
 
-[data-project-focus="open"] .fm-pf-slide .fm-pf-n {
-  animation: fm-pf-fade var(--dur-fast) var(--ease-drift) both;
+[data-project-focus="open"] .gm-pf-slide .gm-pf-n {
+  animation: gm-pf-fade var(--dur-fast) var(--ease-drift) both;
   animation-delay: calc(var(--pf-delay, 0ms) + var(--dur-fast));
 }
 
-[data-project-focus="closing"] .fm-pf-slide {
+[data-project-focus="closing"] .gm-pf-slide {
   transition:
     transform var(--dur-quick) var(--ease-out),
     opacity var(--dur-quick) var(--ease-out);
@@ -133,24 +133,24 @@
   opacity: 0;
 }
 
-[data-project-focus="closing"] .fm-pf-slide[data-pf-keep] {
+[data-project-focus="closing"] .gm-pf-slide[data-pf-keep] {
   opacity: 1;
 }
 
-@keyframes fm-pf-in {
+@keyframes gm-pf-in {
   from {
     transform: translateX(var(--pf-from, 0px));
     opacity: 0;
   }
 }
 
-@keyframes fm-pf-fade {
+@keyframes gm-pf-fade {
   from {
     opacity: 0;
   }
 }
 
-.fm-pf-menu {
+.gm-pf-menu {
   position: absolute;
   top: 44px;
   z-index: 5;
@@ -164,7 +164,7 @@
   box-shadow: var(--shadow-2, 0 8px 24px rgba(0, 0, 0, 0.4));
 }
 
-.fm-pf-item {
+.gm-pf-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,11 +181,11 @@
   text-align: start;
 }
 
-.fm-pf-item:hover {
+.gm-pf-item:hover {
   background: var(--bg-3);
 }
 
-.fm-pf-item[aria-checked="true"] {
+.gm-pf-item[aria-checked="true"] {
   background: var(--accent-dim);
   color: var(--fg-1);
 }

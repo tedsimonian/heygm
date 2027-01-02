@@ -1,6 +1,6 @@
 /**
- * INF-12506 finding 3, which the captain chose to build: on Dec 12 the
- * captain kept every task on seven move cards for the Mac mini's heavy-run
+ * Which the person chose to build: on Dec 12 the
+ * person kept every task on seven move cards for the Mac mini's heavy-run
  * line, and two tasks came back on the next card after a keep. A keep is
  * now recorded on the task (move_task's stay_from), and later waits on that
  * computer leave the kept task off the card.
@@ -8,7 +8,7 @@
 import { join } from "node:path";
 import type { ComputerResourcesView } from "@shared/resources";
 import { expect, it, vi } from "vitest";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
+import { gmSeat } from "../../../tests/helpers/gmTools";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { EVERYWHERE_SCOPE, PRIVATE_SCOPE } from "../knowledge/access";
 import type { LineWaitFacts } from "../placed/lineWait";
@@ -43,7 +43,7 @@ const reading = {
 const CARD = {
   id: "line-move-mac-mini",
   title: "Move waiting work off the Mac mini",
-  body: "<p>INF-11061 and INF-12185 have waited 30 minutes in the Mac mini's heavy-run line.</p>",
+  body: "<p>HGM-11061 and HGM-12185 have waited 30 minutes in the Mac mini's heavy-run line.</p>",
   actions: [
     { id: "move", label: "Move them to this computer" },
     { id: "keep", label: "Keep both", default: true },
@@ -51,7 +51,7 @@ const CARD = {
 };
 
 async function seat() {
-  const found = await firstmateSeat();
+  const found = await gmSeat();
   const run = async (name: string, params: Record<string, unknown>) => {
     const tool = found.tools.find((each: BoundTool) => each.name === name);
     if (!tool) throw new Error(`the GM has no ${name}`);
@@ -66,7 +66,7 @@ async function seat() {
   return { ...found, run, key: (id: string) => found.tasks.get(id)?.key ?? id };
 }
 
-it("leaves a task the captain kept on the line's card off the next card for that line", async () => {
+it("leaves a task the person kept on the line's card off the next card for that line", async () => {
   const { tasks, run, key } = await seat();
   await run("emit_card", CARD);
 
@@ -75,10 +75,10 @@ it("leaves a task the captain kept on the line's card off the next card for that
   expect(kept).toContain(`Kept ${key("0b11061a")} where it waits`);
   expect(tasks.get("0b11061a")?.shape?.line_kept).toMatchObject({
     on: MINI,
-    from: "card-fm-line-move-mac-mini",
+    from: "card-gm-line-move-mac-mini",
   });
   expect(tasks.timeline("0b11061a").at(-1)).toMatchObject({
-    actor: "firstmate",
+    actor: "gm",
     feed: true,
     text: "Stays in the heavy-run line here: you kept it, so moving it is not offered again",
   });
@@ -131,14 +131,14 @@ it("leaves a task the captain kept on the line's card off the next card for that
     });
     now += WAIT;
     watch.observe(view());
-    // INF-16813 part quiet-line-wakes: three long waits in one line make one wake, which
+    // An earlier task part quiet-line-wakes: three long waits in one line make one wake, which
     // names only what can move; the kept task stays out of it.
     await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(1));
     const [offer] = notify.mock.calls.map(([wake]) => wake.facts as LineWaitFacts);
     expect(offer?.movable?.map((each) => each.key)).toEqual([key("0b12185a"), key("0b12178a")]);
     expect(offer).not.toHaveProperty("kept");
 
-    // The captain then keeps the other two, as on Dec 12 at 6:21 PM: a later wait shows no card.
+    // The person then keeps the other two, as on Dec 12 at 6:21 PM: a later wait shows no card.
     await run("move_task", { task_id: "0b12185a", stay_from: "line-move-mac-mini" });
     await run("move_task", { task_id: "0b12178a", stay_from: "line-move-mac-mini" });
     await line.forTask("0b12185a").claim({ pid: 122, demand: big });
@@ -191,9 +191,9 @@ it("keeps a task by a standing direction that says where such work runs, quoting
   });
 });
 
-it("keeps a task by a GM only direction without quoting its words where the crew reads", async () => {
+it("keeps a task by a GM only direction without quoting its words where the studio reads", async () => {
   // The Dec 12 direction behind finding 3 is GM only: docs/knowledge.md
-  // gives that scope to how the first mate runs the work, routing included.
+  // gives that scope to how the GM runs the work, routing included.
   const { tasks, run, knowledge, key } = await seat();
   knowledge.directions.change({
     op: "add",
@@ -234,11 +234,11 @@ it("records no keep from a card or direction that does not exist, or beside a mo
   expect(tasks.get("0b11061a")?.shape?.line_kept).toBeUndefined();
 });
 
-// INF-16603's plan, part 3, lets the app move waiting work by itself "unless
-// you named or kept its computer", and a crewmate says in a report when its
-// next steps need the computer it is on, "so the first mate keeps the task
-// there" (INF-14952): that keep has no card or direction to name.
-it("keeps a task whose crewmate reported that its next steps need its computer, and none without a report", async () => {
+// A plan, part 3, lets the app move waiting work by itself "unless
+// you named or kept its computer", and a helper says in a report when its
+// next steps need the computer it is on, "so the GM keeps the task
+// there": that keep has no card or direction to name.
+it("keeps a task whose helper reported that its next steps need its computer, and none without a report", async () => {
   const { tasks, run, key } = await seat();
   expect(await run("move_task", { task_id: "0b12185a", stay_from: "report" })).toBe(
     `Not kept: ${key("0b12185a")} has no report.`,

@@ -14,15 +14,15 @@ import { shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * Outside request #372: a first mate on a Linux computer with no screen,
+ * Outside request #372: a GM on a Linux computer with no screen,
  * controlled from a Mac and later a Windows PC, could not set up its first
  * approving device. The approved plan's part B (docs/secrets.md, "Setting up
- * from a computer that controls it"): while the first mate's computer cannot
+ * from a computer that controls it"): while the GM's computer cannot
  * confirm the person, a window on a computer that controls it turns on a
  * phone's Approves secret uses, and the code card's Confirm and allow in that
- * window asks that computer's own confirmation; the first mate's computer asks
+ * window asks that computer's own confirmation; the GM's computer asks
  * none, and Activity names the computer that confirmed.
- * Data: the first mate on `launchSecrets`' disposable custody with one
+ * Data: the GM on `launchSecrets`' disposable custody with one
  * invented secret and its confirmation unavailable, a second app joined as a
  * window with its own stand-in confirmation, and a stand-in phone paired over
  * the real link with a real P-256 key.
@@ -44,7 +44,7 @@ async function toDevices(page: Page) {
   await expect(page.locator("[data-devices]")).toBeVisible();
 }
 
-test("a window on a computer that controls a first mate that cannot confirm sets up a phone with its own confirmation", async () => {
+test("a window on a computer that controls a GM that cannot confirm sets up a phone with its own confirmation", async () => {
   test.setTimeout(180_000);
   const pro = await launchSecrets({ env: { HEYGM_DEVICE_NAME: HOME } });
   let air: LaunchedApp | undefined;
@@ -97,7 +97,7 @@ test("a window on a computer that controls a first mate that cannot confirm sets
       });
     try {
       const homeAsked = await confirmations(pro);
-      await test.step("the switch is on offer in the window, and off on the first mate's own", async () => {
+      await test.step("the switch is on offer in the window, and off on the GM's own", async () => {
         await toDevices(pro.page);
         await selectDevice(pro.page, grant.deviceId);
         await expect(switchOn(pro.page)).toHaveAttribute("aria-disabled", "true");
@@ -112,13 +112,13 @@ test("a window on a computer that controls a first mate that cannot confirm sets
         await expect
           .poll(
             async () =>
-              (await phone.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked,
+              (await phone.invoke("gm:secrets:approvals", [{ device: PHONE.device }]))?.asked,
           )
           .toBe(true);
         const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
           .publicKey.export({ format: "der", type: "spki" })
           .toString("base64");
-        await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+        await phone.invoke("gm:secrets:enroll", [{ ...PHONE, key }]);
         await expect(page.locator(`[data-device-row="${grant.deviceId}"]`)).toContainText(
           SECRET_DEVICE_WORDS.comparing(PHONE.label),
         );
@@ -126,7 +126,7 @@ test("a window on a computer that controls a first mate that cannot confirm sets
 
       const title = SECRET_DEVICE_WORDS.enrollTitle(PHONE.label);
       const there = m.secretsEnrollConfirmOn({ home: HOME, computer: AIR });
-      await test.step("the first mate's own card offers only Not now and names the window's computer", async () => {
+      await test.step("the GM's own card offers only Not now and names the window's computer", async () => {
         await pro.page.keyboard.press("Escape");
         const card = shownCard(pro.page, title);
         await expect(shownCardFrame(pro.page).locator("body")).toContainText(there);
@@ -150,7 +150,7 @@ test("a window on a computer that controls a first mate that cannot confirm sets
         expect(await saved()).toEqual([]);
       });
 
-      await test.step("Confirm and allow asks the window's computer, and the first mate's records it", async () => {
+      await test.step("Confirm and allow asks the window's computer, and the GM's records it", async () => {
         await air?.app.evaluate(() => {
           (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
         });

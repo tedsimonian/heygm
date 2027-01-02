@@ -1,4 +1,0 @@
-{
-  "name": "Weekly crew review",
-  "when": { "kind": "weekly", "days": ["monday"], "times": ["06:00"] }
-}

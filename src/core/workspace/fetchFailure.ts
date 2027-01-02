@@ -19,8 +19,8 @@ export function fetchFailureKind(caught: unknown): FetchFailure["kind"] {
 }
 
 /**
- * A failed fetch as it may be kept on a task's record and served in a brief
- * (INF-14571): its kind, and git's own line, which can name the address with
+ * A failed fetch as it may be kept on a task's record and served in a brief:
+ * its kind, and git's own line, which can name the address with
  * a sign-in or a token in it, so both are taken out first. A git that said
  * nothing, as one the time limit stopped often has, keeps the kind alone.
  */
@@ -31,7 +31,7 @@ export function fetchFailure(caught: unknown): FetchFailure {
 }
 
 /**
- * How `git status` failed on a project's folder (INF-14995), kept and served
+ * How `git status` failed on a project's folder, kept and served
  * as a fetch's line is: git's own line, or why git could not start, with any
  * sign-in in an address taken out.
  */

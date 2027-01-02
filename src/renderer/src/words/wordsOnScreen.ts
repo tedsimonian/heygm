@@ -12,12 +12,12 @@ import { leaveWords, pointWord } from "./wordStore";
  */
 
 /** The highlight's name, which `words.css` draws as a line. */
-const HIGHLIGHT = "inf-word";
+const HIGHLIGHT = "gm-word";
 /** How long after a change the page is read again: words that arrive one by one are read once for many. */
 const READ_AFTER = 200;
 
 /** The GM's line above the message box is a button and still text to read. */
-const READ_ANYWAY = '[data-last-turn-bubble="firstmate"]';
+const READ_ANYWAY = '[data-last-turn-bubble="gm"]';
 /** Beside what a card's page skips: what the person wrote, their story, which has its own words, and the words' own cards. */
 const SKIPPED = `${WORDS_SKIPPED},[data-last-turn-bubble],[data-conversation-you],[data-conversation-replaced],[data-story-screen],[data-word-card]`;
 /** Where a word is underlined once: a message, a card, a Settings page, or the rest of the window. */

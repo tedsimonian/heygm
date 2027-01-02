@@ -7,7 +7,7 @@ import { CustomApiForm } from "../../src/renderer/src/accounts/CustomApiForm";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 
-// INF-7872, part 1 of its approved plan: a model whose check saw it reason with
+// Part 1 of its approved plan: a model whose check saw it reason with
 // no reasoning level sent says Reasons on its own where its line is, in the
 // Settings list and on the connection form, for as long as that check stands:
 // a change to the line or to what the check was sent through drops it, and a
@@ -53,7 +53,7 @@ function line(within: Element, id: string): Element {
 }
 
 function mounted(): { mount: HTMLDivElement; root: ReturnType<typeof createRoot> } {
-  const bridge = fakeBridge({ "inf:accounts:custom:profiles": [] });
+  const bridge = fakeBridge({ "gm:accounts:custom:profiles": [] });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
@@ -72,7 +72,7 @@ test("the form's line says Reasons on its own while its check stands", async () 
   const { mount, root } = mounted();
   root.render(<CustomApiForm original={SAVED} onClose={() => root.render(null)} />);
   try {
-    await shown(".fm-custom-body");
+    await shown(".gm-custom-body");
     expect(line(mount, "qwen3:4b").textContent).toContain("Reasons on its own");
     expect(line(mount, "plain-model").textContent).not.toContain("Reasons on its own");
 
@@ -95,7 +95,7 @@ test("a new address drops the tag the old server's check earned", async () => {
   const { mount, root } = mounted();
   root.render(<CustomApiForm original={SAVED} onClose={() => root.render(null)} />);
   try {
-    await shown(".fm-custom-body");
+    await shown(".gm-custom-body");
     expect(line(mount, "qwen3:4b").textContent).toContain("Reasons on its own");
     await userEvent.fill(field(mount, SAVED.baseUrl), "http://127.0.0.1:11435/v1");
     await expect
@@ -137,7 +137,7 @@ for (const [state, stands] of [
       />,
     );
     try {
-      await shown(".fm-custom-body");
+      await shown(".gm-custom-body");
       // plain-model's output is the home's saved 8,192, not the file's blank.
       for (const id of ["qwen3:4b", "plain-model"]) {
         expect(line(mount, id).textContent?.includes("Reasons on its own")).toBe(stands);
@@ -165,7 +165,7 @@ test("a file line whose profile the home refused shows no check of its own", asy
     />,
   );
   try {
-    await shown(".fm-custom-body");
+    await shown(".gm-custom-body");
     // The home still runs qwen3:4b with no profile; its check is not for this line.
     expect(line(mount, "qwen3:4b").textContent).not.toContain("Reasons on its own");
     expect(line(mount, "qwen3:4b").getAttribute("data-state")).toBeNull();
@@ -186,7 +186,7 @@ test("a new key on a file-defined connection drops every line's check, tag and s
     />,
   );
   try {
-    await shown(".fm-custom-body");
+    await shown(".gm-custom-body");
     expect(line(mount, "plain-model").getAttribute("data-state")).toBe("ok");
     await userEvent.fill(
       mount.querySelector<HTMLInputElement>('input[type="password"]') as HTMLInputElement,

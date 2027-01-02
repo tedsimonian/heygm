@@ -38,7 +38,7 @@ export class ManagedCheckout {
     reach: string | undefined,
   ): Promise<{ refreshed: true } | FolderRefreshRefusal> {
     // A folder that is gone is missing, and one git cannot read is
-    // unreadable: neither says where the project lives (INF-572).
+    // unreadable: neither says where the project lives.
     if (!existsSync(repoDir)) return { refreshed: false, cause: "missing" };
     const remotes = await git(repoDir, ["remote"]).catch(() => null);
     if (remotes === null) return { refreshed: false, cause: "unreadable" };
@@ -63,7 +63,7 @@ export class ManagedCheckout {
         (porcelain) => ({ porcelain }),
         (caught: unknown) => ({ failed: statusFailure(caught) }),
       );
-      // A status that failed says nothing about edits (INF-14995).
+      // A status that failed says nothing about edits.
       if ("failed" in edits) return { cause: "unreadable", status: edits.failed };
       if (edits.porcelain) return { cause: "dirty" };
       const head = await resolveCommit(repoDir, `refs/heads/${branch}`);
@@ -135,7 +135,7 @@ export class ManagedCheckout {
       refusal: { refreshed: false, cause, branch, remote },
     });
     // Whether the folder has edits, or null when git status could not read
-    // it: a folder that cannot be read, never one with edits (INF-14995).
+    // it: a folder that cannot be read, never one with edits.
     const edits = () =>
       git(repoDir, ["status", "--porcelain"]).then(
         (porcelain) => Boolean(porcelain),

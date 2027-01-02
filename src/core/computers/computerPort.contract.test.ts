@@ -21,9 +21,6 @@ import { DeviceOutOfReachError, type WorkDeviceVersion } from "../connection/con
 import { CONTRACT_CHANGES, contractChange } from "../connection/contractChanges";
 import { DeviceSignIns } from "../devices/deviceSignIns";
 import { FileReach } from "../files/fileReach";
-import type { HeldForges } from "../helper/forges";
-import { SignInHost } from "../helper/signIns";
-import { WorkingCopies } from "../helper/workingCopies";
 import { appPathsFor } from "../paths";
 import { fixture, input } from "../pi/customApiAccountsFixture";
 import { SaidPolicies } from "../policy/computerPolicies";
@@ -31,6 +28,9 @@ import { createManagedPolicy } from "../policy/managedPolicy";
 import { reportPolicy } from "../policy/reportPolicy";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
+import type { HeldForges } from "../workMode/forges";
+import { SignInHost } from "../workMode/signIns";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { git } from "../workspace/git";
 import { type TaskWorkspace, WorkspaceService } from "../workspace/workspaceService";
 import { ComputerPort } from "./computers";
@@ -57,7 +57,7 @@ async function copyProject(prefix: string) {
   writeFileSync(join(seed, "README.md"), "# website\n");
   await git(seed, ["add", "-A"]);
   await git(seed, [
-    ...["-c", "user.name=Crewmate", "-c", "user.email=crew@localhost"],
+    ...["-c", "user.name=Helper", "-c", "user.email=studio@localhost"],
     ...["commit", "-q", "-m", "chore: start the website"],
   ]);
   await git(seed, ["push", "--quiet", "origin", "HEAD:main"]);
@@ -222,7 +222,7 @@ async function homeWorld(prefix: string) {
       },
       settings,
       slots: { forgetProvider: () => {}, reconcile: () => {} },
-      firstmate: {
+      gm: {
         disconnectAccount: async () => {},
         boundAccount: () => null,
         isBusy: () => false,
@@ -312,25 +312,25 @@ computerContract("the home's own", async () => {
 });
 
 describe("the home's own computer, signing out", () => {
-  // A removed flagship un-pins, so the first mate re-derives its account (homeComputer.ts, removeHere).
-  it("clears the first mate's account when that account is removed, and says the models changed", async () => {
+  // A removed flagship un-pins, so the GM re-derives its account (homeComputer.ts, removeHere).
+  it("clears the GM's account when that account is removed, and says the models changed", async () => {
     const home = await homeWorld("heygm-computer-port-home-out-");
     try {
-      home.settings.setFirstmateAccount(home.accounts.claude);
+      home.settings.setGmAccount(home.accounts.claude);
       await home.computer.signIns.set({ kind: "remove", accountId: home.accounts.claude });
-      expect(home.settings.getFirstmateAccount()).toBeNull();
+      expect(home.settings.getGmAccount()).toBeNull();
       expect(home.told.modelsChanged).toBe(1);
     } finally {
       await home.close();
     }
   });
 
-  it("keeps the first mate's account when another account is removed", async () => {
+  it("keeps the GM's account when another account is removed", async () => {
     const home = await homeWorld("heygm-computer-port-home-other-");
     try {
-      home.settings.setFirstmateAccount(home.accounts.claude);
+      home.settings.setGmAccount(home.accounts.claude);
       await home.computer.signIns.set({ kind: "remove", accountId: home.accounts.second });
-      expect(home.settings.getFirstmateAccount()).toBe(home.accounts.claude);
+      expect(home.settings.getGmAccount()).toBe(home.accounts.claude);
     } finally {
       await home.close();
     }
@@ -380,8 +380,8 @@ async function remoteWorld(prefix: string) {
     tell: async (channel, args) => {
       if (!inReach || !signIns) throw new DeviceOutOfReachError();
       const [said] = args as [never];
-      if (channel === "inf:work:sign-ins") return signIns.changed(MINI.id, said);
-      if (channel === "inf:work:sign-in") return signIns.step(MINI.id, said);
+      if (channel === "gm:work:sign-ins") return signIns.changed(MINI.id, said);
+      if (channel === "gm:work:sign-in") return signIns.step(MINI.id, said);
       return { ok: true };
     },
     log: () => {},
@@ -403,7 +403,7 @@ async function remoteWorld(prefix: string) {
   });
   const there = signIns;
   // That computer's own policy owner, saying what it reads to the home's
-  // record of it as the helper does over inf:work:policy.
+  // record of it as the helper does over gm:work:policy.
   const policyFolder = scratchDir("heygm-computer-port-policy-there-");
   const ownPolicy = await createManagedPolicy({ standIns: { policyDir: policyFolder } });
   const policies = new SaidPolicies();

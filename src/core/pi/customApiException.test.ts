@@ -5,8 +5,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CustomApiAccountOwner } from "./customApiAccounts";
 import { CustomApiError } from "./customApiPolicy";
 
-// INF-3100: a proxy app answered opencode.ai with a 198.18.0.0/15 stand-in, and
-// the form refused it with no reason. The captain asked that the form say what
+// A proxy app answered opencode.ai with a 198.18.0.0/15 stand-in, and
+// the form refused it with no reason. The person asked that the form say what
 // DNS answered and let the person make an exception for that one address,
 // shown on the connection afterwards, the default staying refused.
 
@@ -18,7 +18,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 const address = "https://opencode.example.test/inference/v1";
-/** What a fake-IP proxy answered for opencode.ai in INF-3100's reproduction. */
+/** What a fake-IP proxy answered for opencode.ai in an earlier task's reproduction. */
 const proxied = ["198.18.0.42", "2606:4700:10::6814:2011"];
 
 function form(extra: Partial<CustomApiConnectInput> = {}): CustomApiConnectInput {

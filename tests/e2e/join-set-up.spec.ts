@@ -1,19 +1,19 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../helpers/sshServer";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { launchApp } from "./launch";
 import { focusOn } from "./windowKeys";
 
 /**
- * Set up from your first mate's computer, at first launch, from the keyboard (INF-4931's plan,
+ * Set up from your GM's computer, at first launch, from the keyboard (a plan,
  * round 3; docs/view.md, "Joining"; docs/keyboard.md, "A new feature"): on a Mac or an x64 or
  * ARM64 Linux computer the chip comes first and is reached with Tab, Enter opens its aside with
- * this computer's address and the wait for its first mate's computer, and Cancel returns to the
+ * this computer's address and the wait for its GM's computer, and Cancel returns to the
  * chips.
  * This computer's account, addresses and SSH server are disposable stand-ins, and its clipboard a
  * private one, so the journey reads nothing of the runner's own network identity or clipboard. It
- * proves the window's side alone, on this computer's own SSH server: no first mate's computer adds
+ * proves the window's side alone, on this computer's own SSH server: no GM's computer adds
  * this one, and the window following along after an add is the shell's own tests'
  * (`src/main/shell.test.ts`, `src/main/shell.beside.test.ts`).
  */
@@ -23,7 +23,7 @@ const LOCAL = "192.168.1.20";
 const PRIVATE = "100.86.12.40";
 const USER = "sam";
 
-test("set up from the first mate's computer is reached with Tab and opens this computer's address", async () => {
+test("set up from the GM's computer is reached with Tab and opens this computer's address", async () => {
   test.skip(
     process.platform === "win32",
     "only a Mac or a Linux computer can be added by its address",
@@ -50,7 +50,7 @@ async function setUpJourney(sshPort: number): Promise<void> {
   });
   try {
     const { page } = app;
-    await chooseWhereFirstMateLives(page, "running");
+    await chooseWhereGmLives(page, "running");
     const setUp = page.locator("[data-join-set-up-chip]");
     const paste = page.locator("[data-join-chip]");
     await expect(setUp).toHaveText(m.devicesJoinSetUpChip());

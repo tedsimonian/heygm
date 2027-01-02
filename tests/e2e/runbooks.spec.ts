@@ -8,7 +8,7 @@ import { ACTIONS } from "../../src/shared/actions";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
 import { RUNBOOK_VIEW_NOTE } from "../../src/shared/runbookWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { servedInstructions } from "./providerRequest";
@@ -17,10 +17,10 @@ import { settingRow } from "./settings";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { pressKey, runFromSearch } from "./windowKeys";
 
-// Intent: INF-1177's accepted six runbooks, individually switchable through Settings or the first mate.
+// Intent: An earlier task's accepted six runbooks, individually switchable through Settings or the GM.
 // A runbook that ships as an experiment starts off until its switch turns it on (the approved Advanced
 // architecture and Formal verification plans), and so does Computer cleanup on a new install (the
-// captain's "for new installs, let's turn off the computer cleanup runbook").
+// person's "for new installs, let's turn off the computer cleanup runbook").
 // Real bundle manifests, isolated HOME/userData, local scripted model, persisted IPC values and attributed feed lines.
 const root = join(process.cwd(), "resources/runbooks");
 const books = readdirSync(root).map((id) =>
@@ -32,15 +32,15 @@ const programs = books.find((book) => book.id === "programs");
 if (!programs) throw new Error("The built-in programs runbook is missing.");
 
 /**
- * The line the first mate's instructions name an on runbook's guide by, which it reads whole
- * when that guide's moment comes (INF-10098).
+ * The line the GM's instructions name an on runbook's guide by, which it reads whole
+ * when that guide's moment comes.
  */
 function guideLine(book: (typeof books)[number]): string {
-  if (!book.firstmate) throw new Error(`The ${book.id} runbook has no GM guide.`);
+  if (!book.gm) throw new Error(`The ${book.id} runbook has no GM guide.`);
   return runbookIndexEntry(book);
 }
 
-test("runbook switches persist and the first mate uses the same named switch", async () => {
+test("runbook switches persist and the GM uses the same named switch", async () => {
   let at = await launchApp({ withMockProvider: true });
   const { userDataDir, homeDir } = at;
   try {
@@ -84,11 +84,11 @@ test("runbook switches persist and the first mate uses the same named switch", a
     at = await launchApp({ withMockProvider: true, userDataDir, homeDir });
     const persisted = await at.page.evaluate(() => window.heygm.settings.getRunbooks());
     expect(persisted.find((book) => book.id === workflows.id)?.enabled).toBe(false);
-    // Each ask ends on the first mate's answer, never on the character looking idle:
+    // Each ask ends on the GM's answer, never on the character looking idle:
     // after a relaunch the character settles back to idle while the turn still waits
     // for its session, before any served request this spec reads exists.
     const ask = () =>
-      askFirstmate(
+      askGm(
         at.page,
         APP_CATALOG_PROMPT_MARKER +
           JSON.stringify({ action: "runbook", value: { id: workflows.id, enabled: true } }),
@@ -119,10 +119,10 @@ test("runbook switches persist and the first mate uses the same named switch", a
   }
 });
 
-// Intent: INF-7751's approved plan - Formal verification is off after the update that brings it,
+// Intent: An approved plan - Formal verification is off after the update that brings it,
 // and the switches an earlier version saved, which never named it, keep their choices.
 test("an update that brings an experiment keeps earlier switches and leaves the experiment off", async () => {
-  const userDataDir = scratchDir("inf-runbooks-update-");
+  const userDataDir = scratchDir("gm-runbooks-update-");
   const db = openDatabase(userDataDir);
   new SettingsStore(db).setRunbookStates({ lessons: false });
   db.close();
@@ -145,11 +145,11 @@ test("an update that brings an experiment keeps earlier switches and leaves the 
   }
 });
 
-// Intent: INF-1981/INF-1988. The captain's keyboard opens personal folders and a read-only
+// Intent: The person's keyboard opens personal folders and a read-only
 // temporary built-in, never the signed bundle. Real bundle and host IPC; system opening is
 // recorded instead of opening Finder. No accounts or shared files are used.
 test("open Runbooks and its folders by keyboard without exposing built-ins for editing", async () => {
-  const temp = scratchDir("inf-runbook-view-journey-");
+  const temp = scratchDir("gm-runbook-view-journey-");
   const at = await launchApp({ withMockProvider: true });
   const opened: string[] = [];
   try {
@@ -188,8 +188,8 @@ test("open Runbooks and its folders by keyboard without exposing built-ins for e
     if (!view) throw new Error("View must open a temporary folder.");
     expect(view.startsWith(temp)).toBe(true);
     expect(lstatSync(view).mode & 0o222).toBe(0);
-    expect(readFileSync(join(view, workflows.firstmate ?? ""), "utf8")).toBe(
-      readFileSync(join(root, workflows.id, workflows.firstmate ?? ""), "utf8"),
+    expect(readFileSync(join(view, workflows.gm ?? ""), "utf8")).toBe(
+      readFileSync(join(root, workflows.id, workflows.gm ?? ""), "utf8"),
     );
     // The main-process recorder sees the request before React clears the pending state.
     // Wait for the operation's control, not just request arrival, before moving focus.

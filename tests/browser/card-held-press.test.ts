@@ -7,7 +7,7 @@ import { commands } from "vitest/browser";
 import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
- * INF-1337: a finger's press on a card acts on its own trusted release once
+ * A finger's press on a card acts on its own trusted release once
  * it is held from WebKit's 0.12 s press moment up, on pictures, labels and
  * radios alike, because WebKit's press handling on an iPhone or iPad can
  * swallow that press's click. Each press acts exactly once: the click the
@@ -31,7 +31,7 @@ import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/pro
  * click of its own, which the card's script tells from the browser's: a
  * click the bridge makes is not trusted.
  *
- * INF-6222: in Point at, a press on a part picks it on its own release
+ * In Point at, a press on a part picks it on its own release
  * however briefly it is held. On a busy phone WebKit took a quick tap whose
  * release reached it late for a held press, which clicks nothing on words,
  * while the pointer events still timed it as quick. The card's script can
@@ -119,7 +119,7 @@ const swallowClicks = (swallows: boolean) =>
 async function caughtUp(heard: Heard[]): Promise<void> {
   const frame = document.querySelector<HTMLIFrameElement>(`iframe[name="${FRAME}"]`);
   const seq = Math.random();
-  frame?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, type: "ping", seq }, "*");
+  frame?.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, type: "ping", seq }, "*");
   await expect
     .poll(() => heard.some((message) => message.type === "pong" && message.seq === seq))
     .toBe(true);
@@ -159,7 +159,7 @@ async function movedPress(selector: string, heard: Heard[], wordAfter = 0): Prom
     await expect.poll(async () => (await cardHeard()).starts).toBe(before.starts + 1);
     await new Promise((done) => setTimeout(done, wordAfter));
     const frame = document.querySelector<HTMLIFrameElement>(`iframe[name="${FRAME}"]`);
-    frame?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, type: "press-moved" }, "*");
+    frame?.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, type: "press-moved" }, "*");
     await caughtUp(heard);
     expect((await cardHeard()).ends).toBe(before.ends);
     await longPress;
@@ -202,7 +202,7 @@ const paragraph = (start: number) => ({ start, kind: "paragraph", words: false, 
 
 const targetOf = (selector: string) =>
   inFrame(
-    (found: string) => Number(document.querySelector(found)?.getAttribute("data-inf-target")),
+    (found: string) => Number(document.querySelector(found)?.getAttribute("data-gm-target")),
     selector,
   );
 
@@ -222,7 +222,7 @@ async function mounted(pointing = false): Promise<Heard[]> {
     heard.push(data);
     if (data.type === "ready") {
       const post = (message: object) =>
-        frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+        frame.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
       post({ type: "keys", pictures: true, escape: false });
       post({ type: "initialize", document: data.document });
       if (pointing) post({ type: "annotation", document: data.document, mode: true, queued: [] });
@@ -278,7 +278,7 @@ test("a finger's press picks a choice by its words and opens a picture once, how
 });
 
 test("a held press on a drawing whose own script takes the touch opens nothing", async () => {
-  // INF-3107: a press the figure's own script took opens nothing, held or not.
+  // A press the figure's own script took opens nothing, held or not.
   const heard = await mounted();
   const { ends } = await cardHeard();
   await commands.holdTouchInFrame(FRAME, "#moving", HOLDS[2] as number);
@@ -317,7 +317,7 @@ test("a held press the phone says its own scroller took is left to the browser",
 });
 
 test("a held press is left to the browser when the phone's word comes later than a long press takes", async () => {
-  // INF-17719: a slow computer sent the word, or saw it heard, only after a
+  // A slow computer sent the word, or saw it heard, only after a
   // finger held for a fixed time had lifted.
   const heard = await mounted();
   await movedPress("#survey", heard, 2 * (HOLDS[2] as number));

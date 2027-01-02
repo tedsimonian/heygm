@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 /**
  * The quiet line under a revised card's title (design skill ResponseCard,
  * "revised line"): when the version on the stage was written, then how
- * many of its parts are new since the captain last saw the card and how
+ * many of its parts are new since the person last saw the card and how
  * many of that version's parts are gone, each only when it is not zero -
  * "Revised 14:02 · 2 parts new · 1 removed". More than half new reads
  * "Rewritten 14:02", and the body draws no bars.

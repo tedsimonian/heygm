@@ -59,7 +59,7 @@ describe("keys used when not typing", () => {
     expect(menuAccelerator("settings.open", installed)).toBeUndefined();
   });
 
-  // Captain's revised safety rule: warn about one-press answers, never block their selection.
+  // Person's revised safety rule: warn about one-press answers, never block their selection.
   it("warns without refusing a plain or function key for every close-risk command", () => {
     const closeCommands = COMMAND_IDS.filter((id) => KEYBOARD_COMMANDS[id].risk === "close");
     expect(closeCommands.length).toBeGreaterThan(0);

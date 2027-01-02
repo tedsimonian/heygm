@@ -40,7 +40,7 @@ function runningProcess(line: string) {
   };
 }
 
-/** INF-1936 investigation: sample the owned simulator while a launch is pending,
+/** An earlier task investigation: sample the owned simulator while a launch is pending,
  * not after XCTest's failure has released it. A missing log reply is not a verdict;
  * the stacks say what was actually running. No test wait or result changes.
  */

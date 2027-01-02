@@ -13,7 +13,7 @@ import { customStatedCapabilities } from "./customApiModels";
 import { generateCustomApi } from "./customApiProtocol";
 import type { CustomApiTransport } from "./customApiTransport";
 
-const token = "FIRSTMATE_CUSTOM_API_OK";
+const token = "GM_CUSTOM_API_OK";
 const levels = {
   off: null,
   minimal: null,
@@ -161,7 +161,7 @@ describe("the import check and the request fields", () => {
           return new Response("reasoning_effort is not supported", { status: 400 });
         const reply = JSON.stringify(body.messages).includes('"role":"tool"')
           ? customChatText(token)
-          : customChatCall("firstmate_echo", JSON.stringify({ text: token }), callId);
+          : customChatCall("gm_echo", JSON.stringify({ text: token }), callId);
         return new Response(chatFrame({ reasoning_content: "thinking" }) + reply, {
           headers: { "Content-Type": "text/event-stream" },
         });
@@ -195,7 +195,7 @@ describe("the import check and the request fields", () => {
     expect(replayed.every((message) => message.tool_call_id === signed)).toBe(true);
   });
 
-  it("passes a signed tool call id whose signature is 6,700 characters, as a long crewmate session returns", async () => {
+  it("passes a signed tool call id whose signature is 6,700 characters, as a long helper session returns", async () => {
     const signed = `call_1514954686452964344__thought__${"AY89a1/Ccpp30me8mb+S0Wb7Lsdt36FkK5b4otJI1p4lMsQ".repeat(139)}A=`;
     expect(signed.length - "call_1514954686452964344__thought__".length).toBeGreaterThan(6000);
     const { requests, makeTransport } = gateway(signed);

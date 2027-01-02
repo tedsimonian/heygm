@@ -3,18 +3,18 @@ import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { readsRowsOf } from "../../../tests/helpers/statementPlans";
 import { selectTasks } from "../storage/taskSelection";
-import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
+import { GM_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "./seedTask";
 import { queryTasksAsync, type TaskQueryResult } from "./taskQuery";
 import { TaskService } from "./taskService";
 import type { WindowTokens } from "./taskWindow";
 
-// INF-16678's approved plan, part review-window-reads: a window's rows carry
+// An approved plan, part review-window-reads: a window's rows carry
 // "token use and estimated cost by model from the usage ledger", a summary
-// adds "token use by project, rule, model and the first mate's own turns",
+// adds "token use by project, rule, model and the GM's own turns",
 // and "its token totals equal the ledger's for that window". The rule, in
 // one sentence: every total a window read gives - the whole window, each
-// project, rule, model, the first mate and each task - is the sum of the
+// project, rule, model, the GM and each task - is the sum of the
 // ledger rows dated inside the window that belong to it, both ends
 // included, with cost summed over the priced rows alone.
 
@@ -96,7 +96,7 @@ function world() {
   const db = freshDatabase();
   let clock = SINCE + HOUR;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
-  tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "INF");
+  tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "HGM");
   tasks.projects.ensureForRepo({ id: "nimbus", name: "nimbus-api" }, "NIM");
   const usage = new UsageStore(db);
   const read = (): Promise<TaskQueryResult> =>
@@ -115,7 +115,7 @@ function world() {
 }
 
 describe("a review window's token use", () => {
-  it("equals the ledger's own rows inside the window, by project, rule, model, first mate and task (seed 16693)", async () => {
+  it("equals the ledger's own rows inside the window, by project, rule, model, GM and task (seed 16693)", async () => {
     const next = seededRandom(16693);
     const CASES = 60;
     for (let run = 0; run < CASES; run++) {
@@ -126,11 +126,11 @@ describe("a review window's token use", () => {
         const count = 1 + Math.floor(next() * 7);
         for (let index = 0; index < count; index++) {
           const id = `t${index}`;
-          const project = pick(next, ["INF", "NIM"] as const);
+          const project = pick(next, ["HGM", "NIM"] as const);
           seedTask(tasks, {
             id,
             title: `Review the ${id} report`,
-            repoId: project === "INF" ? "heygm" : "nimbus",
+            repoId: project === "HGM" ? "heygm" : "nimbus",
             status: "idle",
           });
           projectOf.set(id, project);
@@ -145,7 +145,7 @@ describe("a review window's token use", () => {
             ruleOf.set(id, rule);
           }
         }
-        const owners = [...projectOf.keys(), FIRSTMATE_USAGE_TASK_ID, "question-about-none"];
+        const owners = [...projectOf.keys(), GM_USAGE_TASK_ID, "question-about-none"];
         const written: Written[] = [];
         const rows = Math.floor(next() * 40);
         for (let index = 0; index < rows; index++) {
@@ -201,8 +201,8 @@ describe("a review window's token use", () => {
         expect(summary, label).toBeDefined();
         if (!summary) continue;
         expect(tokensOf(summary.tokens), label).toEqual(sum(inside));
-        expect(tokensOf(summary.first_mate), label).toEqual(
-          sum(inside.filter((row) => row.taskId === FIRSTMATE_USAGE_TASK_ID)),
+        expect(tokensOf(summary.gm), label).toEqual(
+          sum(inside.filter((row) => row.taskId === GM_USAGE_TASK_ID)),
         );
         const elsewhere = inside.filter((row) => row.taskId === "question-about-none");
         expect(summary.other && tokensOf(summary.other), label).toEqual(
@@ -255,9 +255,9 @@ describe("a review window's token use", () => {
     }
   });
 
-  // INF-16678's plan names "the automation rule its work came from" on a row and token use "by
+  // A plan names "the automation rule its work came from" on a row and token use "by
   // rule" in the summary. The totals read every task's rule in one statement (`firstRunsOf`,
-  // INF-17247) and a row reads its own (`windowRuleOf`), so the two must name the same rule: a
+  // an earlier task) and a row reads its own (`windowRuleOf`), so the two must name the same rule: a
   // task's first run note's, else, for a program's part, its program's.
   it("counts each task under the rule its row names, a program's part under its program's (seed 17247)", async () => {
     const next = seededRandom(17247);
@@ -390,7 +390,7 @@ describe("a review window's token use", () => {
   });
 });
 
-// INF-17287: a window's selection and totals read every task row it touched, 82 MB of a real record in
+// A window's selection and totals read every task row it touched, 82 MB of a real record in
 // scattered pages, so with none of them cached they took up to 8.1 s of the record process's 10 s.
 describe("what a review window reads of each task it holds", () => {
   it("comes from the covering indexes, never from the tasks' own rows", () => {
@@ -419,7 +419,7 @@ describe("what a review window reads of each task it holds", () => {
       for (const project of [{}, { projectId }])
         expect(selectTasks(db, { ...window, ...project, limit: 30, skip: 0 }).ids).toEqual([id]);
       expect(usage.windowUsage({ ...window, taskIds: [id], totals: true }).totals).toMatchObject({
-        by_project: [{ project: "INF", input: 1_000 }],
+        by_project: [{ project: "HGM", input: 1_000 }],
       });
       db.prepare = prepare;
       const ofTasks = [...seen].filter((sql) => /\b(tasks|task_records)\b/.test(sql));
@@ -452,14 +452,14 @@ describe("a review window's task rows", () => {
         cardId: "plan-old",
         title: "Plan for the version bump",
         action: "Approve and build",
-        actor: "captain",
+        actor: "person",
       });
       at(SINCE + 5 * HOUR);
       tasks.capture.recordCardResolved("audit", {
         cardId: "merge",
         title: "Bump the package versions",
         action: "merge",
-        actor: "captain",
+        actor: "person",
         answers: [{ name: "release", values: ["next-alpha"], changed: true }],
       });
       const row = (await read()).rows.find((entry) => entry.task_id === "audit");

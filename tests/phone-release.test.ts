@@ -23,7 +23,7 @@ import {
 } from "../scripts/phone-release";
 import { workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-64 piece 3 / INF-80: a supplied version reaches TestFlight only after the
+// A supplied version reaches TestFlight only after the
 // phone gates; bad inputs, unreadable Apple state and failed uploads never mean delivery.
 const releaseEnv = {
   GITHUB_EVENT_NAME: "workflow_dispatch",
@@ -207,7 +207,7 @@ describe("Apple readiness and receipt readings", () => {
       await expect(checkReady(readiness(changed))).rejects.toThrow("add yourself");
   });
   it("selects exact identifiers from Apple's prefix matches and still refuses missing or ambiguous records", async () => {
-    // INF-227 F5: Apple can return extension/development identifiers before the app itself.
+    // An earlier task F5: Apple can return extension/development identifiers before the app itself.
     const otherApp = {
       ...app,
       id: "1234567891",
@@ -376,7 +376,7 @@ describe("Apple readiness and receipt readings", () => {
   });
 });
 
-// INF-1784: the captain asked that each build join the external TestFlight group
+// The person asked that each build join the external TestFlight group
 // with no manual step, and that the run say the group's review state.
 const external = {
   type: "betaGroups",
@@ -608,7 +608,7 @@ function eligible(
 }
 
 describe("the dispatched workflow's gate", () => {
-  it("runs no host signing after either unsigned device fails or is cancelled (INF-2202)", () => {
+  it("runs no host signing after either unsigned device fails or is cancelled", () => {
     const job = workflow.jobs.testflight;
     expect(job.needs).toEqual(["resolve", "phone"]);
     const upload = job.steps.find((step: { id?: string }) => step.id === "upload");
@@ -656,7 +656,7 @@ describe("the dispatched workflow's gate", () => {
     expect(job["continue-on-error"]).toBeUndefined();
     expect(upload["continue-on-error"]).toBeUndefined();
   });
-  it("checks the same resolved source in the unsigned workflow without passing signing access (INF-2202)", () => {
+  it("checks the same resolved source in the unsigned workflow without passing signing access", () => {
     const call = workflow.jobs.phone;
     expect(call.needs).toEqual(["resolve", "preflight"]);
     expect(workflow.jobs.resolve.environment).toBeUndefined();
@@ -672,7 +672,7 @@ describe("the dispatched workflow's gate", () => {
     const needs = {
       resolve: { result: "success", outputs: { mode: "release", source_commit: source } },
     };
-    // INF-4241 piece 8: one call with the resolved source and no device, so phone.yml's one job checks every device.
+    // One call with the resolved source and no device, so phone.yml's one job checks every device.
     const inputs = Object.fromEntries(
       Object.entries(call.with).map(([key, value]) => [
         key,
@@ -680,8 +680,8 @@ describe("the dispatched workflow's gate", () => {
       ]),
     );
     expect(call.strategy).toBeUndefined();
-    // INF-2410's scheme A: its jobs' names lead with the release's trigger.
-    // INF-7079's fix 4: release asks for the release phone queue (tests/phone-ci.test.ts owns where it lands).
+    // Its jobs' names lead with the release's trigger.
+    // Release asks for the release phone queue (tests/phone-ci.test.ts owns where it lands).
     expect(inputs).toEqual({
       trigger: "Requested TestFlight",
       source_commit: source,
@@ -695,7 +695,7 @@ describe("the dispatched workflow's gate", () => {
       github: { sha: source, event_name: "workflow_dispatch", ref: "refs/heads/main" },
       env: {},
       steps: {},
-      // The called workflow's one job of every device for this call (INF-4241 piece 8).
+      // The called workflow's one job of every device for this call.
       matrix: (
         workflowValue(phone.jobs["native-phone"].strategy.matrix.include, {
           inputs,
@@ -749,7 +749,7 @@ describe("the dispatched workflow's gate", () => {
     needs.testflight.result = "success";
     expect(eligible(workflow.jobs.availability.if, { needs })).toBe(true);
   });
-  it("adds the build to external testing only after Apple confirmed availability, and holds up nothing (INF-1784)", () => {
+  it("adds the build to external testing only after Apple confirmed availability, and holds up nothing", () => {
     const job = workflow.jobs.external;
     expect(job.needs).toEqual(["resolve", "availability"]);
     expect(job.environment).toBe("ios-release");
@@ -784,7 +784,7 @@ describe("the dispatched workflow's gate", () => {
   });
 });
 
-// INF-7716's plan, part 4: the release tags the source of a build Apple confirmed as
+// A plan, part 4: the release tags the source of a build Apple confirmed as
 // phone-v<version>, so work can wait on a phone tag, and the token writes nothing else.
 describe("the TestFlight tag", () => {
   it("runs only for a release whose availability passed, and is the one job that may write", () => {

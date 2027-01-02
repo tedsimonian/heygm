@@ -108,13 +108,13 @@ export const PHONE_INFO_PLIST_MESSAGES: Readonly<Record<string, string>> = {
   NSFaceIDUsageDescription: "phonePromptFaceId",
   NSLocalNetworkUsageDescription: "phonePromptLocalNetwork",
   NSMicrophoneUsageDescription: "phonePromptMicrophone",
-  // INF-7850 part 2: Share on an opened card file can save a picture or video to Photos, which asks with these words.
+  // Share on an opened card file can save a picture or video to Photos, which asks with these words.
   NSPhotoLibraryAddUsageDescription: "phonePromptPhotosAdd",
 };
 const phoneInfoPlistStrings = (tag: string) => `ios/HeyGM/HeyGMApp/${tag}.lproj/InfoPlist.strings`;
 
 /**
- * The Shortcuts actions' fixed words (INF-7418, docs/ios.md "Shortcuts"): iOS reads an action's title, description,
+ * The Shortcuts actions' fixed words (docs/ios.md "Shortcuts"): iOS reads an action's title, description,
  * parameter titles, its card type and its returned facts' names from the app's own `Localizable.strings` at the key the Swift names, which is
  * the message's name, so the compiler writes these into `HeyGMApp/<tag>.lproj/Localizable.strings`.
  */
@@ -812,7 +812,7 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
     "const NO_FILLS: Fills = {};",
     "",
     ...shared.map(([id, message]) => `${sharedFunction(id, message)}\n`),
-    // One message per line in both tables (INF-4334): the phone's card and panel hosts bundle them as written, so two
+    // One message per line in both tables: the phone's card and panel hosts bundle them as written, so two
     // changes adding different messages write different lines of a committed host, never the same long line.
     "/** Every message by its name, for words saved as a fact and worded when shown (docs/i18n.md, \"Saved facts\"). */",
     "export const MESSAGES = {",

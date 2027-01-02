@@ -1,11 +1,11 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { crewFacts, FirstRunService } from "@core/firstRun";
+import { FirstRunService, studioFacts } from "@core/firstRun";
 import { AnswerDeliveryCheck } from "@core/orchestrator/answerDeliveryCheck";
-import { CrewSupervisor } from "@core/orchestrator/crewSupervisor";
-import { FirstmateAgent } from "@core/orchestrator/firstmateAgent";
+import { GmAgent } from "@core/orchestrator/gmAgent";
 import { RuleNotes } from "@core/orchestrator/ruleNotes";
 import { Scheduler } from "@core/orchestrator/scheduler";
+import { StudioSupervisor } from "@core/orchestrator/studioSupervisor";
 import { TICK_PERIOD_MS, Ticker } from "@core/orchestrator/ticker";
 import { appPathsFor } from "@core/paths";
 import { PI_CONTROL_PROFILE } from "@core/pi/controlProfile";
@@ -29,7 +29,7 @@ import type { WorkspaceService } from "@core/workspace/workspaceService";
 import type { Card } from "@shared/cards";
 import { taskBoardDeltaSchema, taskBoardSchema } from "@shared/tasks";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { CAPTAIN_RECORD as LONG } from "./e2e/captainSizedRecord";
+import { PERSON_RECORD as LONG } from "./e2e/personSizedRecord";
 import { computerSelectors } from "./helpers/accountSelectors";
 import { freshDatabase } from "./helpers/database";
 import { fakeBinding, fakeSessionFactory } from "./helpers/fakeSession";
@@ -57,21 +57,21 @@ vi.mock("@core/workspace/gitProcess", async (importOriginal) => {
 vi.setConfig({ testTimeout: 300_000 });
 
 /**
- * The captain's record when INF-2059 was measured: 160,094 task events
- * over about 3,400 tasks (INF-940), so about 47 events a task, and 33 open
+ * The person's record when an earlier task was measured: 160,094 task events
+ * over about 3,400 tasks, so about 47 events a task, and 33 open
  * messages in 13 chains.
  */
 const CLOSED_TASKS = 3_400;
 const EVENTS_PER_TASK = 47;
 const OPEN_CHAINS = 13;
 const OPEN_MESSAGES = 33;
-/** The live work beside them: running crew, queued work and the last week's closed work. */
+/** The live work beside them: running studio, queued work and the last week's closed work. */
 const RUNNING = OPEN_CHAINS;
 const QUEUED = 20;
 const RECENTLY_CLOSED = 40;
 /**
  * Closed tasks that ran on a computer that runs work, whose folders are
- * still there: what its roster lists at each contact (INF-3040's reach turn).
+ * still there: what its roster lists at each contact (an earlier task's reach turn).
  */
 const PLACED_CLOSED = 40;
 const WORK_COMPUTER = "work-computer";
@@ -108,18 +108,18 @@ it("bounds repeated work per shown row as closed history and live work grow inde
   });
 });
 
-// INF-17854's approved part "batch tests at real size": the batch code's work grows no faster
-// than the line waiting behind a held batch, and a crewmate's write starts within one pass.
-it("keeps the batch code's work within the line's growth, with a crewmate's write one pass away", async () => {
+// An earlier task's approved part "batch tests at real size": the batch code's work grows no faster
+// than the line waiting behind a held batch, and a helper's write starts within one pass.
+it("keeps the batch code's work within the line's growth, with a helper's write one pass away", async () => {
   // Git runs as real processes, whose time limits need real timers.
   vi.useRealTimers();
   const shorter = await measureBatches(15, () => gitProcesses.started);
   const longer = await measureBatches(60, () => gitProcesses.started);
   console.info("scale batches", JSON.stringify([shorter, longer]));
   expect({
-    passesAheadOfCrewWrite: [shorter.passesAheadOfCrewWrite, longer.passesAheadOfCrewWrite],
+    passesAheadOfStudioWrite: [shorter.passesAheadOfStudioWrite, longer.passesAheadOfStudioWrite],
     growth: lineGrowth(shorter, longer),
-  }).toEqual({ passesAheadOfCrewWrite: [0, 0], growth: {} });
+  }).toEqual({ passesAheadOfStudioWrite: [0, 0], growth: {} });
 });
 
 async function sample(large: boolean, closed: number) {
@@ -190,12 +190,12 @@ async function sample(large: boolean, closed: number) {
           tasks.capture.closeAsk(askId, "closed");
           if (index % RUN_FILED_EVERY === 0)
             tasks.capture.saveOrigin(id, { kind: "automation", ruleId: rule.id, run: 2 + index });
-          // Seeding wrote about five events; the rest are the crewmate's notes.
+          // Seeding wrote about five events; the rest are the helper's notes.
           for (let event = 5; event < EVENTS_PER_TASK - 1; event += 1)
             taskEvents.insert({
               taskId: id,
               at: Date.now(),
-              actor: "crewmate",
+              actor: "helper",
               kind: "note",
               text: `Step ${event} of closed work ${index}.`,
               data: { news: false },
@@ -203,7 +203,7 @@ async function sample(large: boolean, closed: number) {
             });
           const cardId = `card-${id}`;
           cardStore.upsert(card(cardId, id, `Closed work ${index} is done`));
-          cardStore.appendMessage({ cardId, who: "captain", text: "Looks good." });
+          cardStore.appendMessage({ cardId, who: "person", text: "Looks good." });
           cardStore.resolve(cardId, "merge");
           tasks.capture.markAnswered(askId, cardId);
           tasks.close(id, { status: "done", reason: "merged", actor: "host" });
@@ -332,7 +332,7 @@ async function sample(large: boolean, closed: number) {
               taskEvents.insert({
                 taskId,
                 at: NOW,
-                actor: "crewmate",
+                actor: "helper",
                 kind: "note",
                 text: `Check ${n} of the upload retry.`,
                 data: { news: false },
@@ -345,7 +345,7 @@ async function sample(large: boolean, closed: number) {
   const meter = scaleMeter(db);
   const { measure, readings, payload } = meter;
 
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     sessions: { pi: fakeSessionFactory() },
     bind: async (accountId) => fakeBinding(accountId),
     workspace: {
@@ -363,12 +363,12 @@ async function sample(large: boolean, closed: number) {
   });
   const selfSourceDir = join(paths.userData, "self-source");
   mkdirSync(selfSourceDir, { recursive: true });
-  const agent = new FirstmateAgent({
+  const agent = new GmAgent({
     paths,
     inbox,
     settings,
     modelRuntime: {} as ModelRuntime,
-    availableModels: () => [{ provider: "fm-mock", id: "mock-1" }],
+    availableModels: () => [{ provider: "gm-mock", id: "mock-1" }],
     quotaModels: () => undefined,
     quotaLine: () => "codex 62% weekly on_pace",
     repos,
@@ -378,7 +378,7 @@ async function sample(large: boolean, closed: number) {
     selfSourceDir,
     now,
   });
-  // The answer-delivery check as the first mate builds it.
+  // The answer-delivery check as the GM builds it.
   const delivery = new AnswerDeliveryCheck({
     tasks,
     inbox,
@@ -407,14 +407,14 @@ async function sample(large: boolean, closed: number) {
     emit: (channel, data) => {
       payload(data);
       pushed =
-        channel === "inf:tasks"
+        channel === "gm:tasks"
           ? taskBoardSchema.parse(data).tasks.length
           : taskBoardDeltaSchema.parse(data).upserts.length;
     },
     now,
   });
   let releasePush = protocol.holdPushes();
-  // The minute pass as services.ts registers it: the crew's watchdog
+  // The minute pass as services.ts registers it: the studio's watchdog
   // checks and the work presentation refresh. A pass that starts async
   // work returns its promise, and the ticker runs each pass through its
   // steps, as services.ts's freeze recorder follows them (`PassSteps.run`):
@@ -446,7 +446,7 @@ async function sample(large: boolean, closed: number) {
   ticker.register("work-presentation", TICK_PERIOD_MS, () => presentation.schedule());
   // The closed-task file passes as services.ts wires them: a pass at boot,
   // then one at each close. Each close's two passes read every task record
-  // on the main thread, about 450 ms on the captain's record (INF-3032).
+  // on the main thread, about 450 ms on the person's record.
   const fileSweeps = [
     new ClosedTaskFiles({ paths, tasks, deleteInBackground: () => {}, now }),
     new TaskTempFiles({ paths, tasks, deleteInBackground: () => {}, now }),
@@ -455,7 +455,7 @@ async function sample(large: boolean, closed: number) {
     sweeps.watch();
     await sweeps.sweep();
   }
-  // The first launch's crew facts as firstLaunch.ts wires them (INF-2338). A
+  // The first launch's studio facts as firstLaunch.ts wires them. A
   // record that lacks them, as every launch of the freeze journey's freshly
   // seeded record does, decides them at boot in the startup stretch, and a
   // fact still false is read again at each task close.
@@ -464,19 +464,19 @@ async function sample(large: boolean, closed: number) {
     gateOpen: () => false,
     usable: () => true,
     hasActivity: () => true,
-    ...crewFacts(tasks),
-    createFirstCrewmateNote: () => {},
+    ...studioFacts(tasks),
+    createFirstHelperNote: () => {},
     now,
   });
 
   // A computer that runs work, as services.ts composes it, over a
   // connection that answers its roster: every contact reads what it holds
-  // against the record (PlacedSessions.reach, INF-3040).
+  // against the record (PlacedSessions.reach).
   const devices = new WorkDevices();
   let contact: (heard: { deviceId: string; contact: "in-reach" | "gone" }) => void = () => {};
   devices.attach({
     ask: async (_deviceId, channel) => {
-      if (channel !== "inf:session:roster") throw new Error(`${channel} is not asked here`);
+      if (channel !== "gm:session:roster") throw new Error(`${channel} is not asked here`);
       // A connection's answer arrives in a later event-loop turn than its ask.
       await new Promise((resolve) => setImmediate(resolve));
       return {
@@ -611,8 +611,8 @@ async function sample(large: boolean, closed: number) {
       return 1;
     });
     // A merged close whose change declared a required action: the step
-    // that files the captain's action task (INF-4224, where it read every
-    // task inside the close). The captain then does the action, so the
+    // that files the person's action task (where it read every
+    // task inside the close). The person then does the action, so the
     // next trigger does not inherit a different live set.
     const declaring = "declaring";
     seedTask(tasks, { id: declaring, title: `Declaring work ${declaring}`, status: "idle" });
@@ -628,8 +628,8 @@ async function sample(large: boolean, closed: number) {
       return 1;
     });
     for (const filed of tasks.listWithRequirementFrom(declaring, [])) {
-      const shown = tasks.delivery.presentCaptainAction(filed.id);
-      if (!shown || !tasks.delivery.completeCaptainAction(filed.id, shown.generation, "confirmed"))
+      const shown = tasks.delivery.presentPersonAction(filed.id);
+      if (!shown || !tasks.delivery.completePersonAction(filed.id, shown.generation, "confirmed"))
         throw new Error("The filed required action could not be confirmed");
     }
     await settled();
@@ -640,7 +640,7 @@ async function sample(large: boolean, closed: number) {
       await settled();
       return PLACED_CLOSED;
     });
-    // A record without the crew facts, read as each such launch reads it.
+    // A record without the studio facts, read as each such launch reads it.
     settings.setFirstRun({ welcomedAt: null, firstTurnAt: NOW, welcomeState: "skipped" });
     await measure("first-run helper facts", () => {
       firstRun.reconcile();
@@ -684,10 +684,10 @@ function card(id: string, taskId: string, title: string): Card {
   return {
     id,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title,
-    meta: "crewmate",
+    meta: "helper",
     body: `<p>${title}.</p>`,
     actions: [],
     status: "ready",

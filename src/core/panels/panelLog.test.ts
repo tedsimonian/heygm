@@ -5,9 +5,9 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appPathsFor } from "../paths";
 import { PANEL_LOG_MAX_BYTES, PanelLog, panelLogAside } from "./panelLog";
 
-// INF-2817: in the windowed app a panel's log lines went to a console nobody
+// In the windowed app a panel's log lines went to a console nobody
 // kept, so a refused save looked like GitHub had stopped answering. The
-// panels' log is a file a person or a crewmate reads; these are its bounds.
+// panels' log is a file a person or a helper reads; these are its bounds.
 
 /** A line as a panel writes one: the host's prefix, then the panel's own words. */
 const REFUSED_SAVE =

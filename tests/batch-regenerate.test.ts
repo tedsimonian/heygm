@@ -24,7 +24,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 import { SEAT_TEMPLATES_FILE } from "./helpers/seatTemplates.ts";
 
 /**
- * The captain's pick in the daily velocity review: "Have each batch
+ * The person's pick in the daily velocity review: "Have each batch
  * regenerate the phone's generated files itself, as its own commit, before
  * its checks run." A batch's first job runs the project's generators on the
  * batch's version (scripts/batch-regenerate.ts), and the job after it
@@ -95,7 +95,7 @@ it("words the commit with the trailer that keeps its own version from being rege
   expect(isRegenerated("fix(phone): mention Batch-regenerated: phone in passing")).toBe(false);
 });
 
-// INF-6259's weekly audit, the captain's pick "Batch regenerates all
+// An earlier task's weekly audit, the person's pick "Batch regenerates all
 // generated files: ... it would also rebuild the app parts list": two changes
 // in one batch left the app parts list out of step, and pnpm check held the
 // batch. The phone's card bundle carries the app's parts, so their generator
@@ -114,7 +114,7 @@ it("regenerates the app parts list before the phone's card bundle, and the proje
   expect(notGenerated(process.cwd(), written)).toEqual([]);
 });
 
-// The daily velocity review of 2026-11-24, the captain's pick "Have the
+// The daily velocity review of 2026-11-24, the person's pick "Have the
 // batch's first job regenerate the published contract file too": a stale
 // docs/contract.json stopped batch #61 for 27 minutes.
 it("regenerates the published contract, and the project marks the file it writes generated", () => {
@@ -122,7 +122,7 @@ it("regenerates the published contract, and the project marks the file it writes
   expect(notGenerated(process.cwd(), ["docs/contract.json"])).toEqual([]);
 });
 
-// INF-17300's part batch-fingerprints: the batch computes the review
+// An earlier task's part batch-fingerprints: the batch computes the review
 // fingerprints two changes both moved, so the app must take what it writes.
 it("regenerates the review fingerprints, and the project marks the files it writes generated", () => {
   expect(BATCH_GENERATORS).toContain("scripts/generate-review-fingerprints.ts");
@@ -132,7 +132,7 @@ it("regenerates the review fingerprints, and the project marks the files it writ
   ).toHaveLength(1);
 });
 
-// INF-16913: batch #2550 held 40 minutes because two of its changes each
+// Batch #2550 held 40 minutes because two of its changes each
 // rewrote the seats' call templates list from its own base, and the
 // combined file was out of step with the templates they built together.
 it("regenerates the seats' call templates list, and the project marks the file it writes generated", () => {
@@ -140,7 +140,7 @@ it("regenerates the seats' call templates list, and the project marks the file i
   expect(notGenerated(process.cwd(), [SEAT_TEMPLATES_FILE])).toEqual([]);
 });
 
-// INF-17172, the captain's pick: each change adds its migration as a file of
+// The person's pick: each change adds its migration as a file of
 // its own, so only the batch can put two of them in one order.
 it("writes the migration order, and the project marks the file it writes generated", () => {
   expect(BATCH_GENERATORS).toContain("scripts/migration-order.ts");

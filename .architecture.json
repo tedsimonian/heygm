@@ -1,6 +1,6 @@
 {
   "name": "HeyGM",
-  "about": "A desktop AI studio: a first mate and a crew of agents working on the person's own computer and subscriptions. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
+  "about": "A desktop AI studio: a GM and a studio of agents working on the person's own computer and subscriptions. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
   "groups": [
     {
       "name": "Desktop app",
@@ -12,7 +12,7 @@
     },
     {
       "name": "Bundled files",
-      "why": "Ships with the app for the crew and a crewmate's shell to read or run"
+      "why": "Ships with the app for the studio and a helper's shell to read or run"
     },
     {
       "name": "Web",
@@ -23,7 +23,7 @@
     {
       "name": "core",
       "path": "src/core",
-      "about": "Everything the app does with no window: tasks, crew, models, projects and saved state",
+      "about": "Everything the app does with no window: tasks, studio, models, projects and saved state",
       "group": "Desktop app"
     },
     {
@@ -77,7 +77,7 @@
     {
       "name": "runbooks",
       "path": "resources/runbooks",
-      "about": "Bundled guidance the crew reads",
+      "about": "Bundled guidance the studio reads",
       "group": "Bundled files"
     },
     {
@@ -89,7 +89,7 @@
     {
       "name": "task commands",
       "path": "resources/axi-bin",
-      "about": "The commands on a crewmate's search path",
+      "about": "The commands on a helper's search path",
       "group": "Bundled files"
     }
   ],
@@ -256,7 +256,7 @@
     {
       "from": "core",
       "to": "task commands",
-      "why": "puts them on a crewmate's search path"
+      "why": "puts them on a helper's search path"
     },
     {
       "from": "core",
@@ -336,7 +336,7 @@
     {
       "from": "ios",
       "to": "core",
-      "why": "reads a paired Mac over the connection, calls its first mate, and asks a computer that keeps a copy to take over"
+      "why": "reads a paired Mac over the connection, calls its GM, and asks a computer that keeps a copy to take over"
     },
     {
       "from": "ios",
@@ -386,12 +386,12 @@
     {
       "from": "core",
       "to": "Exa Free",
-      "why": "sends a crewmate's search query while Exa Free is allowed"
+      "why": "sends a helper's search query while Exa Free is allowed"
     },
     {
       "from": "core",
       "to": "search services you add",
-      "why": "sends a crewmate's search query with the person's key while that service is added and allowed"
+      "why": "sends a helper's search query with the person's key while that service is added and allowed"
     },
     {
       "from": "runbooks",

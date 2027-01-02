@@ -2,11 +2,11 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-3830 piece 3 (done when: "A panel's title-row buttons draw beside its fold and work" and "A card a panel puts up
+/// An earlier task (done when: "A panel's title-row buttons draw beside its fold and work" and "A card a panel puts up
 /// shows on Home"): the phone keeps the desktop's rules for a panel's header buttons and its cards
 /// (src/renderer/src/plugins/PanelHeaderButtons.tsx, src/renderer/src/app/stackActions.ts `emitPanelCard`).
 struct PhonePanelCardsTests {
-    /// A panel as the computer lists it (`inf:plugins:personal:list`), with the manifest keys a desk panel declares.
+    /// A panel as the computer lists it (`gm:plugins:personal:list`), with the manifest keys a desk panel declares.
     private func desk() throws -> PhonePanel {
         let snapshot = try PhoneJSON.read([
             "extensions": [[
@@ -52,7 +52,7 @@ struct PhonePanelCardsTests {
     }
 
     /// docs/i18n.md, "The app's own panels": a copy of an app panel's folder added from elsewhere reads its manifest's
-    /// words as written, so the phone words only the app's own panels, never a panel of the captain's that took one's ids.
+    /// words as written, so the phone words only the app's own panels, never a panel of the person's that took one's ids.
     @Test func aCopyOfAnAppPanelKeepsItsOwnButtonNamesAndCardTitles() throws {
         let snapshot = try PhoneJSON.read([
             "extensions": [[
@@ -72,7 +72,7 @@ struct PhonePanelCardsTests {
         #expect(cards.entries.map(\.title) == ["Notes"])
     }
 
-    @Test func aCardPutUpWithoutTheCaptainsTapWaitsMarkedNew() throws {
+    @Test func aCardPutUpWithoutThePersonsTapWaitsMarkedNew() throws {
         var cards = PhonePanelCards()
         let asked = try cards.emit(panel: "desk", card(["view": "note", "title": "Asked"]), front: true)
         #expect(asked == .up(id: "card-1", show: true))

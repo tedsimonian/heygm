@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 import { useMarkLook } from "../../src/renderer/src/design/cards/PictureMarks";
 
 /**
- * The color themes plan (INF-6888, part 2): asking again under a theme's name
+ * The color themes plan: asking again under a theme's name
  * changes that theme, and still drawings follow its colors. A person's own
  * theme saved again keeps its id, so only the window's theme sheet changes:
  * a picture's marks must be drawn again in the new accent. The accents are

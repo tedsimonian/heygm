@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-17652's approved plan, from the captain's "when something new arrives in the background ... the UI thread needs to
+ * An approved plan, from the person's "when something new arrives in the background ... the UI thread needs to
  * stay focused on user interactions": what arrives draws the workspace and a card's page again only when it changes what
  * they show (docs/android/ui-thread.md). It counts draws on the iPhone kit's own Home fixture and
  * its recorded board, and never reads a clock.
@@ -82,42 +82,42 @@ class PhoneArrivalDrawsTest : PhoneScreenFixture() {
 
     private fun thread(card: String, vararg lines: String) = PhoneJson.obj(
         "cardId" to JsonPrimitive(card),
-        "messages" to JsonArray(lines.map { PhoneJson.obj("who" to JsonPrimitive("crewmate"), "text" to JsonPrimitive(it), "at" to JsonPrimitive(1_793_984_400_000L)) }),
+        "messages" to JsonArray(lines.map { PhoneJson.obj("who" to JsonPrimitive("helper"), "text" to JsonPrimitive(it), "at" to JsonPrimitive(1_793_984_400_000L)) }),
     )
 
     private fun arrivals(swipe: Boolean) {
         val (computer, session) = joined(swipe)
-        // A task no card on Home is about moves, as at every turn the crew takes.
+        // A task no card on Home is about moves, as at every turn the studio takes.
         val moved = JsonObject(board + mapOf(
             "seq" to JsonPrimitive(90_001),
             "tasks" to JsonArray(board["tasks"].list.mapIndexed { index, task ->
                 if (index == 0) JsonObject((task as JsonObject) + ("title" to JsonPrimitive("Chart the outer reef"))) else task
             }),
         ))
-        assertEquals("a task update", emptySet<String>(), draws({ push(computer, "inf:tasks", moved) }) { session.taskBoard.value?.seq == 90_001 })
+        assertEquals("a task update", emptySet<String>(), draws({ push(computer, "gm:tasks", moved) }) { session.taskBoard.value?.seq == 90_001 })
         served[PhoneContract.feed] = JsonArray(listOf(PhoneJson.obj(
-            "kind" to JsonPrimitive("task_report"), "at" to JsonPrimitive(1_793_984_400_000L), "taskKey" to JsonPrimitive("INF-1"),
+            "kind" to JsonPrimitive("task_report"), "at" to JsonPrimitive(1_793_984_400_000L), "taskKey" to JsonPrimitive("HGM-1"),
             "text" to JsonPrimitive("Compared the pier's tide table."),
         )))
         val line = PhoneJson.obj("type" to JsonPrimitive("task_event"), "taskId" to JsonPrimitive("t-1"), "feed" to JsonPrimitive(true))
-        assertEquals("an activity line", emptySet<String>(), draws({ push(computer, "inf:event", line) }) {
+        assertEquals("an activity line", emptySet<String>(), draws({ push(computer, "gm:event", line) }) {
             computer.answer(JsonArray(home))
             session.feed.value == served[PhoneContract.feed]
         })
         val elsewhere = thread("c-elsewhere", "Read the harbour log.")
-        assertEquals("a message on another card", emptySet<String>(), draws({ push(computer, "inf:cards:thread", elsewhere) }) { "c-elsewhere" in session.threads.value })
+        assertEquals("a message on another card", emptySet<String>(), draws({ push(computer, "gm:cards:thread", elsewhere) }) { "c-elsewhere" in session.threads.value })
 
         // A new card draws the workspace, whose count it changes, and its own page at most, never the page on screen.
         val extra = card(home[1], "id" to JsonPrimitive("c-new"), "title" to JsonPrimitive("The new buoy is in"))
-        val arrived = draws({ push(computer, "inf:cards", JsonArray(home + extra)) }) { session.cards.value.any { it.id == "c-new" } }
+        val arrived = draws({ push(computer, "gm:cards", JsonArray(home + extra)) }) { session.cards.value.any { it.id == "c-new" } }
         assertTrue("the count of cards draws again", "workspace" in arrived)
         assertTrue("the card on screen drew again for another card: $arrived", shown !in arrived)
 
         // The other side of the rule: what the page shows, changed, draws it.
         val mine = thread(shown, "The chart is redrawn.")
-        assertTrue("a message on the card on screen", shown in draws({ push(computer, "inf:cards:thread", mine) }) { session.threads.value[shown] == mine })
+        assertTrue("a message on the card on screen", shown in draws({ push(computer, "gm:cards:thread", mine) }) { session.threads.value[shown] == mine })
         val changed = card(home.first(), "title" to JsonPrimitive("Chart the northern entrance again"))
-        assertTrue("the card on screen, changed", shown in draws({ push(computer, "inf:cards", JsonArray(listOf(changed) + home.drop(1) + extra)) }) {
+        assertTrue("the card on screen, changed", shown in draws({ push(computer, "gm:cards", JsonArray(listOf(changed) + home.drop(1) + extra)) }) {
             session.cards.value.first().title == "Chart the northern entrance again"
         })
     }

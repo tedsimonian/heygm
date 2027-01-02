@@ -7,11 +7,11 @@ import { backgroundJobReceipt } from "./bashWords";
  * The event-driven bash tool (R2): HeyGM-owned, replacing blocking bash.
  * A command that finishes within the 3-second cap returns its output like
  * ordinary bash; anything longer continues as a background job whose EXIT
- * wakes the owning session - the Firstmate agent through the durable inbox,
- * a Pi crewmate as its next turn. Nothing polls, and no tool call can hold
- * the agent away from the user (the captain's round-2 requirement).
+ * wakes the owning session - the GM agent through the durable inbox,
+ * a Pi helper as its next turn. Nothing polls, and no tool call can hold
+ * the agent away from the user (the person's round-2 requirement).
  *
- * Confinement is deliberately Pi-native (captain decision): the command
+ * Confinement is deliberately Pi-native (person decision): the command
  * runs from the session's own working directory with no jail or sandbox;
  * the system prompt steers use, the tool does not.
  */
@@ -20,7 +20,7 @@ const BASH_PARAMETERS = Type.Object({
   command: Type.String({ description: "The command, run with bash -c" }),
   background: Type.Optional(Type.Boolean({ description: "Start as a background job immediately" })),
   // The line the task's record shows for this call (docs/task-record.md,
-  // "A crewmate's actions"); the command does not read it.
+  // "A helper's actions"); the command does not read it.
   description: Type.Optional(
     Type.String({
       description:
@@ -29,7 +29,7 @@ const BASH_PARAMETERS = Type.Object({
   ),
 });
 
-/** The arguments the crewmate's bash takes in place of Pi's own. */
+/** The arguments the helper's bash takes in place of Pi's own. */
 export type EventBashInput = Static<typeof BASH_PARAMETERS>;
 
 /** Runs one call's command; `callId` is the harness's id for the call (`ShellCalls`). */

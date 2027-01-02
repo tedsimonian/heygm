@@ -42,9 +42,9 @@ const WORDS_MS = 1_500;
 const APPEND_BYTES = 500;
 
 /**
- * How long a result waits for the voice to answer what the captain is saying.
+ * How long a result waits for the voice to answer what the person is saying.
  * One that lands first takes that answer's place: the voice tells the result
- * and never marks the new request. Past this it still waits for the captain
+ * and never marks the new request. Past this it still waits for the person
  * to finish, so a request is never cut in two.
  */
 const ANSWER_MS = 4_000;
@@ -119,7 +119,7 @@ export async function openGptLiveVoice(input: {
   });
   // What was said so far, as the earlier text GPT-Live takes in `session.input`
   // (8,192 tokens by default, and a token is at least a byte). A last turn of
-  // the captain's would be answered again, so the history ends on the voice's.
+  // the person's would be answered again, so the history ends on the voice's.
   const retold = carry ? recentTurns(carry.said, RETOLD_BYTES) : [];
   while (retold.at(-1)?.role === "USER") retold.pop();
   const history = [
@@ -174,7 +174,7 @@ export async function openGptLiveVoice(input: {
   };
   const faster = upsampler();
   const heard = new HeardTurns();
-  if (typed) heard.add("captain", typed, 0, 0);
+  if (typed) heard.add("person", typed, 0, 0);
   const marks: { id: string; offset: number; at: number }[] = [];
   let timer: NodeJS.Timeout | undefined;
   let lastWords = 0;
@@ -191,8 +191,8 @@ export async function openGptLiveVoice(input: {
 
   const results: { id: string; result: string; speak: boolean; until: number }[] = [];
   let telling: NodeJS.Timeout | undefined;
-  // Where the captain's words and the voice's marks end on the session's timeline.
-  let captainEnd = 0;
+  // Where the person's words and the voice's marks end on the session's timeline.
+  let personEnd = 0;
   let markedAt = 0;
   let lastVoice = 0;
   const tellResults = () => {
@@ -200,14 +200,14 @@ export async function openGptLiveVoice(input: {
     for (let next = results[0]; next && !closed; next = results[0]) {
       const now = Date.now();
       const answered =
-        markedAt >= captainEnd || (heard.answered(captainEnd) && now - lastVoice >= ANSWERED_MS);
+        markedAt >= personEnd || (heard.answered(personEnd) && now - lastVoice >= ANSWERED_MS);
       if (!answered && now < Math.max(next.until, lastWords + MID_REQUEST_MS)) {
         telling = setTimeout(tellResults, 100);
         return;
       }
       // GPT-Live sometimes neither answers nor marks words said over work under
       // way, and the result would then take their place for good.
-      const request = answered ? undefined : heard.take(captainEnd);
+      const request = answered ? undefined : heard.take(personEnd);
       if (request) {
         // Unique across the call: a quiet call's next session must not reuse one.
         const id = `missed-${randomUUID()}`;
@@ -245,14 +245,14 @@ export async function openGptLiveVoice(input: {
       else append("thinking", mark.id, ALREADY_UNDER_WAY);
     }
   };
-  const words = (message: Record<string, unknown>, who: "captain" | "voice") => {
+  const words = (message: Record<string, unknown>, who: "person" | "voice") => {
     if (typeof message.delta !== "string" || !message.delta) return;
     const start = typeof message.start_ms === "number" ? message.start_ms : heard.end;
     const end = typeof message.end_ms === "number" ? message.end_ms : start;
     heard.add(who, message.delta, start, end);
-    if (who === "captain") {
+    if (who === "person") {
       lastWords = Date.now();
-      captainEnd = Math.max(captainEnd, end);
+      personEnd = Math.max(personEnd, end);
       events.heard(message.delta);
       answerMarks();
     } else {
@@ -288,7 +288,7 @@ export async function openGptLiveVoice(input: {
         break;
       }
       case "session.input_transcript.delta":
-        words(message, "captain");
+        words(message, "person");
         break;
       case "session.output_transcript.delta":
         words(message, "voice");

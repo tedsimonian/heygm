@@ -1,4 +1,4 @@
-Fix 4 of INF-7116, which the captain chose to start: a Careful task sat idle 31 hours after its report because a leftover notice in its inbox made every watcher read it as still moving, and no heartbeat listed it.
+Fix 4 of an earlier task, which the person chose to start: a Careful task sat idle 31 hours after its report because a leftover notice in its inbox made every watcher read it as still moving, and no heartbeat listed it.
 
 - The heartbeat's `standing_work` block gains a fifth row kind, `idle`: a started task, out of the backlog and with no gate, idle for at least two hours, that nothing runs, watches or ends. Its fields are the common ones (task, title, since, waited, new). The host reads only typed witnesses for it, never whether its inbox still holds a row, so a leftover row cannot hide it. The block's `note` names the new kind.
 - The Heartbeat runbook's guide, its one home, names the `idle` row beside the others and says under Act that it is work nothing will move: read its newest report and make its next move, such as the review it waits for.

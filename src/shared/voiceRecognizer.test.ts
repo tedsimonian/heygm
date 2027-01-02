@@ -33,7 +33,7 @@ const PINNED_VOCABULARY = 51_866;
 /**
  * The pinned model's four highest next-token scores after
  * <|startoftranscript|>, read on a 19 s Mandarin recording spoken by
- * macOS's Tingting voice (INF-608): every one a language, <|zh|> far ahead.
+ * macOS's Tingting voice: every one a language, <|zh|> far ahead.
  */
 const MANDARIN_READINGS = { "<|zh|>": 17.64, "<|en|>": 10.89, "<|ja|>": 9.81, "<|ko|>": 8.9 };
 
@@ -81,7 +81,7 @@ function whisperHearing(
 /**
  * The errors a card that could not hold the model gave in #1503: the
  * reporter's own text on a 2 GB NVIDIA card, and the two other first
- * commands to touch a refused buffer that its reproduction (INF-13500)
+ * commands to touch a refused buffer that its reproduction
  * read on the same load, depending on which ran first.
  */
 const OUT_OF_GRAPHICS_MEMORY = [
@@ -300,7 +300,7 @@ describe("createRecognizerHandler", () => {
     expect(log.mock.calls).toEqual([["The warm-up pass failed: shader compile failed"]]);
   });
 
-  it("decodes a recording in the language Whisper hears in it, not the library's English (INF-608)", async () => {
+  it("decodes a recording in the language Whisper hears in it, not the library's English", async () => {
     // A 40 s recording: its language comes from its first 30 s window, its words from all of it.
     const recording = new Float32Array(40 * WHISPER_SAMPLE_RATE);
     const words = vi.fn<
@@ -321,7 +321,7 @@ describe("createRecognizerHandler", () => {
       },
     ]);
     // The recording is checked by identity: toHaveBeenCalledWith compares a typed array one
-    // sample at a time even against itself, seconds for 640,000 samples on a loaded CI runner (INF-779).
+    // sample at a time even against itself, seconds for 640,000 samples on a loaded CI runner.
     expect(words).toHaveBeenCalledTimes(1);
     const [decoded, options] = words.mock.calls[0] ?? [];
     expect(decoded).toBe(recording);

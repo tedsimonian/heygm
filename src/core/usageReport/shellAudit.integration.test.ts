@@ -16,7 +16,7 @@ import {
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
 import { codingSpec } from "../../../tests/helpers/codingSession";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import {
   type Arrived,
   closeCollectors,
@@ -34,26 +34,26 @@ import { CLAUDE_MODEL_PROVIDER } from "../claude/claudeQueryCore";
 import { readClaudeCompanyReporting } from "../claude/claudeReporting";
 import { resetStoreLeasesForTest } from "../claude/claudeStoreLease";
 import { createClaudeSessionFactory } from "../claude/session";
-import { ComputerBrowsers } from "../helper/browsers";
 import { JobManager } from "../jobs/jobManager";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { PlacedBrowsers } from "../placed/placedBrowsers";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
+import { ComputerBrowsers } from "../workMode/browsers";
 import { createOrgTelemetry } from "./createOrgTelemetry";
 import type { OrgTelemetry } from "./orgTelemetry";
 
 /**
- * Each shell command a crewmate's session asks for reaches the
+ * Each shell command a helper's session asks for reaches the
  * organization's managed collector once, as Claude's client sends its own
  * (`claude_code.tool_result`), with keys hidden, the whole command only
  * where the managed setup turns on a tool's details, and never in an event
  * the session broadcasts to windows and phones (docs/audit-stream.md,
- * "Shell commands"; the captain's approved plan, part "Audit log: every
- * crew shell command", and its answer "follow" on what the stream carries).
+ * "Shell commands"; the person's approved plan, part "Audit log: every
+ * studio shell command", and its answer "follow" on what the stream carries).
  *
  * A Claude session's commands are its own client's to send: the app adds
  * none, so each reaches the collector once.
@@ -72,7 +72,7 @@ vi.setConfig({ testTimeout: 30_000 });
 
 const TOKEN = ["ghp", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e"].join("_");
 const MARK = "inventory-sync-7731";
-/** A command whose words name a key, as a crewmate's command may. */
+/** A command whose words name a key, as a helper's command may. */
 const COMMAND = `echo ${MARK} && GITHUB_TOKEN=${TOKEN} true`;
 const STAND_IN = join(import.meta.dirname, "../../../tests/helpers/agyStandIn.ts");
 
@@ -118,7 +118,7 @@ async function telemetryOn(computer: "home" | "work", settings: string) {
     computer,
     lastRunEndedUnexpectedly: false,
     policy: () => ({ sources: [], effective: {} }) as never,
-    roleOf: (owner) => (owner === "firstmate" ? "firstmate" : "crewmate"),
+    roleOf: (owner) => (owner === "gm" ? "gm" : "helper"),
     workKindOf: () => null,
     taskKeyOf: (owner) => (owner === "t1" ? "ACME-12" : null),
     names: NAMES[computer],
@@ -168,14 +168,14 @@ function scripted(api: StubApi, calls: readonly Record<string, unknown>[], tool 
 }
 
 /**
- * A crewmate's real Pi session for task t1, opened through the computer's
+ * A helper's real Pi session for task t1, opened through the computer's
  * watched factories as the app opens one, its bash run by a real JobManager.
  */
-async function piCrewmate(telemetry: OrgTelemetry, calls: readonly Record<string, unknown>[]) {
+async function piHelper(telemetry: OrgTelemetry, calls: readonly Record<string, unknown>[]) {
   const api = await startStubApi();
   apis.push(api);
   scripted(api, calls);
-  const runtime = await piStubRuntime(api.url, { provider: "stub-crew", id: "sol" });
+  const runtime = await piStubRuntime(api.url, { provider: "stub-studio", id: "sol" });
   const root = scratchDir("shell-audit-pi-");
   const cwd = join(root, "project");
   mkdirSync(cwd);
@@ -189,14 +189,14 @@ async function piCrewmate(telemetry: OrgTelemetry, calls: readonly Record<string
   });
   const paths = appPathsFor(root);
   const session = await factories.pi.open(
-    crewmateSessionSpec(
+    helperSessionSpec(
       paths,
       {
-        ...crewmateToolDelegate(),
+        ...helperToolDelegate(),
         machineId: LOCAL_MACHINE_ID,
         taskId: "t1",
         cwd,
-        model: { provider: "stub-crew", id: "sol" },
+        model: { provider: "stub-studio", id: "sol" },
       },
       { backend: "pi", runtime },
     ),
@@ -207,14 +207,14 @@ async function piCrewmate(telemetry: OrgTelemetry, calls: readonly Record<string
   return { session, events, manager };
 }
 
-describe("a Pi crewmate's commands on the audit stream", () => {
+describe("a Pi helper's commands on the audit stream", () => {
   it("sends each command once, whole with its key hidden, and no broadcast event carries it", async () => {
     const org = await collector();
     const telemetry = await telemetryOn(
       "home",
       managedSettings(org.url, { OTEL_LOG_TOOL_DETAILS: "1" }),
     );
-    const { session, events } = await piCrewmate(telemetry, [
+    const { session, events } = await piHelper(telemetry, [
       { command: COMMAND, description: "Sync the inventory" },
       { command: "exit 4" },
     ]);
@@ -231,7 +231,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
       "heygm.shell.exit_code": "0",
       "heygm.shell.folder": ".",
       "heygm.harness": "pi",
-      "heygm.role": "crewmate",
+      "heygm.role": "helper",
       "heygm.task.id": "t1",
       "heygm.task.key": "ACME-12",
       "heygm.computer": "home",
@@ -256,7 +256,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
   it("sends only the program where the setup keeps a tool's details off, and nothing where it takes no logs", async () => {
     const org = await collector();
     const telemetry = await telemetryOn("home", managedSettings(org.url));
-    const { session } = await piCrewmate(telemetry, [{ command: COMMAND }]);
+    const { session } = await piHelper(telemetry, [{ command: COMMAND }]);
     await session.prompt("Sync the inventory.");
     const [only] = await shellRecords(telemetry, org.arrived, 1);
     expect(only).toMatchObject({
@@ -272,7 +272,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
       "home",
       managedSettings(quiet.url, { OTEL_LOGS_EXPORTER: "none" }),
     );
-    const other = await piCrewmate(metricsOnly, [{ command: COMMAND }]);
+    const other = await piHelper(metricsOnly, [{ command: COMMAND }]);
     await other.session.prompt("Sync the inventory.");
     await metricsOnly.flush();
     expect(shellIn(quiet.arrived)).toEqual([]);
@@ -281,7 +281,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
   it("sends a background job's command at once and its exit code and time when it ends, and no end for a job its owner stopped", async () => {
     const org = await collector();
     const telemetry = await telemetryOn("home", managedSettings(org.url));
-    const { session, manager } = await piCrewmate(telemetry, [
+    const { session, manager } = await piHelper(telemetry, [
       { command: "sleep 1; exit 3", background: true },
       { command: "sleep 30", background: true },
     ]);
@@ -319,7 +319,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
   });
 });
 
-describe("an Antigravity crewmate's commands on the audit stream", () => {
+describe("an Antigravity helper's commands on the audit stream", () => {
   it("sends each command the program runs once, even one it asked leave for first", async () => {
     const org = await collector();
     const telemetry = await telemetryOn(
@@ -410,7 +410,7 @@ describe("an Antigravity crewmate's commands on the audit stream", () => {
   });
 });
 
-describe("a Claude crewmate's commands on the audit stream", () => {
+describe("a Claude helper's commands on the audit stream", () => {
   it("reach the collector once, as Claude's own client sends them, with none from the app", async () => {
     const org = await collector();
     const telemetry = await telemetryOn(
@@ -464,10 +464,10 @@ describe("a Claude crewmate's commands on the audit stream", () => {
       }),
     });
     const session = await factories.claude.open(
-      crewmateSessionSpec(
+      helperSessionSpec(
         appPathsFor(scratchDir("shell-audit-claude-app-")),
         {
-          ...crewmateToolDelegate(),
+          ...helperToolDelegate(),
           machineId: LOCAL_MACHINE_ID,
           taskId: "t1",
           cwd,
@@ -501,7 +501,7 @@ describe("a Claude crewmate's commands on the audit stream", () => {
   });
 });
 
-describe("a crewmate's commands on a computer that runs work", () => {
+describe("a helper's commands on a computer that runs work", () => {
   /** A real ComputerBrowsers there answering a real PlacedBrowsers at the home, as the audit stream's test wires them. */
   async function computers(options: {
     workSettings: string;
@@ -545,14 +545,14 @@ describe("a crewmate's commands on a computer that runs work", () => {
       taskFolder: (task) => join(folders, task),
       heldTasks: () => ["t1"],
       tell: async (channel, args) => {
-        if (channel !== "inf:work:browser") return;
+        if (channel !== "gm:work:browser") return;
         const [{ task, fact, unstarted }] = args as [
           { task: string; fact: TaskBrowserFact | null; unstarted?: true },
         ];
         home.heardFact("work", task, fact, unstarted);
       },
       ask: async (channel, args) => {
-        if (channel !== "inf:work:browser-event") return;
+        if (channel !== "gm:work:browser-event") return;
         const [{ task, event }] = args as [
           { task: string; event: Parameters<PlacedBrowsers["heardEvent"]>[2] },
         ];
@@ -576,7 +576,7 @@ describe("a crewmate's commands on a computer that runs work", () => {
       homeSettings: managedSettings(homeCollector.url, { OTEL_LOG_TOOL_DETAILS: "1" }),
       changes: CHANGES,
     });
-    const { session } = await piCrewmate(work, [{ command: COMMAND }]);
+    const { session } = await piHelper(work, [{ command: COMMAND }]);
     await session.prompt("Sync the inventory.");
 
     const [there] = await shellRecords(work, own.arrived, 1);
@@ -606,7 +606,7 @@ describe("a crewmate's commands on a computer that runs work", () => {
       homeSettings: managedSettings(shared.url),
       changes: CHANGES,
     });
-    const first = await piCrewmate(both.work, [{ command: COMMAND }]);
+    const first = await piHelper(both.work, [{ command: COMMAND }]);
     await first.session.prompt("Sync the inventory.");
     await shellRecords(both.work, shared.arrived, 1);
     await both.homeTelemetry.flush();
@@ -620,7 +620,7 @@ describe("a crewmate's commands on a computer that runs work", () => {
       homeSettings: managedSettings(older.url),
       changes: ["audit-events"],
     });
-    const second = await piCrewmate(before.work, [{ command: COMMAND }]);
+    const second = await piHelper(before.work, [{ command: COMMAND }]);
     await second.session.prompt("Sync the inventory.");
     await shellRecords(before.work, own.arrived, 1);
     await before.homeTelemetry.flush();

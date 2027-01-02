@@ -31,10 +31,10 @@ import {
 
 /**
  * The app's main window (docs/keyboard.md): how
- * each one is made, and what follows it once the first mate started - the app
+ * each one is made, and what follows it once the GM started - the app
  * menu, What's New and Check for Updates, the window in front, and the window
- * again where closing it kept Firstmate working. `startApp` (./app.ts) opens
- * the first one once its first mate started, and never in a run.
+ * again where closing it kept GM working. `startApp` (./app.ts) opens
+ * the first one once its GM started, and never in a run.
  */
 
 // This desktop's conventions (design skill readme, "Linux desktop
@@ -148,7 +148,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
 
 /**
  * Opens the first main window and follows it: answers what opens the window
- * again, and what follows each release note shown (the `inf:release-notes`
+ * again, and what follows each release note shown (the `gm:release-notes`
  * push), for `startApp` to call from then on.
  */
 export function openMainWindow(start: MainWindowStart): {
@@ -164,7 +164,7 @@ export function openMainWindow(start: MainWindowStart): {
   const win = createMainWindow(start);
   // Every reader of the window's keys follows each install (docs/keyboard.md):
   // the page through its push, and the app menu, built again.
-  shell.keymap.subscribe((snapshot) => broadcast("inf:keyboard:keymap", snapshot));
+  shell.keymap.subscribe((snapshot) => broadcast("gm:keyboard:keymap", snapshot));
   // A menu command never reaches the card overlay, which floats over another app.
   const focusedWindow = () => {
     const focused = BrowserWindow.getFocusedWindow();
@@ -196,13 +196,13 @@ export function openMainWindow(start: MainWindowStart): {
     rebuildMenu();
   };
   void shell
-    .dispatch("inf:release-notes:list", [])
+    .dispatch("gm:release-notes:list", [])
     .then(followReleaseNotes)
     .catch(() => {});
   // Check for Updates… is greyed out on a copy whose installation the app
   // could not confirm, which cannot check (docs/keyboard.md, "The app menu").
   void shell
-    .dispatch("inf:update:status", [])
+    .dispatch("gm:update:status", [])
     .then((status) => {
       if (updatesChecked === checksUpdates(status)) return;
       updatesChecked = checksUpdates(status);
@@ -210,7 +210,7 @@ export function openMainWindow(start: MainWindowStart): {
     })
     .catch(() => {});
   // Each window says when it comes to the front and when it leaves it:
-  // a first mate in another program pushes no card to a phone while one
+  // a GM in another program pushes no card to a phone while one
   // is in front (docs/phone-push.md).
   const followFront = (window: BrowserWindow) => {
     window.on("focus", () => {
@@ -233,7 +233,7 @@ export function openMainWindow(start: MainWindowStart): {
     }
   });
   // The window again, from the top bar's icon or a second launch, where
-  // closing it kept Firstmate working (design skill readme, "Linux
+  // closing it kept GM working (design skill readme, "Linux
   // desktop conventions"). A development run quits instead, unless
   // `pnpm dev`'s starter started it as the daily app.
   const reopen = () =>

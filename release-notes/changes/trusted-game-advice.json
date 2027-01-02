@@ -6,7 +6,7 @@
       "kind": "improvement",
       "title": "Game advice from people who ship games",
       "body": "Your helpers now learn racing games from the makers of Burnout and Mario Kart World, dialogue from the studio of 80 Days, and luck, saving and online play from the studios and researchers who worked it out. Every lesson names its source, and what is HeyGM's own judgment says so.",
-      "area": "crewmates",
+      "area": "helpers",
       "noPicture": "It changes what helpers read, not a screen.",
       "noDocsSite": "The docs site here is the original app's and is not published.",
       "provenance": {

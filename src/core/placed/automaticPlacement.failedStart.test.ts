@@ -7,7 +7,7 @@ import type { ComputerResourceFeed } from "./computerResourceFeed";
 import { memoryUsedBytes } from "./memoryUsed";
 import type { WorkDevices } from "./workDevices";
 
-// INF-16076's approved plan, part failed-start-frees-place: a start refused
+// An approved plan, part failed-start-frees-place: a start refused
 // before it prepared anything no longer binds the next start to that PC.
 describe("Automatic after a start that failed on the PC it chose", () => {
   beforeEach(() => {

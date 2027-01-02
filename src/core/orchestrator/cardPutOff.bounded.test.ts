@@ -4,27 +4,27 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { type PutOffCaller, putOffRefusal } from "./cardPutOff";
 
 /**
- * Who may put a card off without the captain's click (INF-13176's plan,
+ * Who may put a card off without the person's click (a plan,
  * part put-off-by-reply, from #1318): a bounded check over every
  * combination of the typed facts the host reads before a reply's puts_off.
  *
  * The rule, written from the plan before the code: a reply puts a card off
- * only when its writer authored the card (the first mate its own cards, a
- * crewmate its own cards while its work task is open), the line names the
- * captain's message the card waits on, the line is final and carries no
+ * only when its writer authored the card (the GM its own cards, a
+ * helper its own cards while its work task is open), the line names the
+ * person's message the card waits on, the line is final and carries no
  * other ending, and the card is neither the app's own step nor a merge the
- * app is already making on the captain's approval.
+ * app is already making on the person's approval.
  */
 
 const TASK = "t1";
 const OTHER = "t2";
 
-type CardKind = "firstmate" | "own" | "other-task" | "host" | "host-effect" | "none";
-const CARD_KINDS: CardKind[] = ["firstmate", "own", "other-task", "host", "host-effect", "none"];
+type CardKind = "gm" | "own" | "other-task" | "host" | "host-effect" | "none";
+const CARD_KINDS: CardKind[] = ["gm", "own", "other-task", "host", "host-effect", "none"];
 const CALLERS: PutOffCaller[] = [
-  { actor: "firstmate" },
-  { actor: "crewmate", taskId: TASK },
-  { actor: "crewmate", taskId: OTHER },
+  { actor: "gm" },
+  { actor: "helper", taskId: TASK },
+  { actor: "helper", taskId: OTHER },
 ];
 type RecordKind = "open-work" | "closed" | "open-answer-plan";
 const RECORDS: RecordKind[] = ["open-work", "closed", "open-answer-plan"];
@@ -34,7 +34,7 @@ const MESSAGES = [undefined, 5, 6];
 function cardOf(kind: CardKind, merge: boolean): Card | undefined {
   if (kind === "none") return undefined;
   const id = {
-    firstmate: "card-fm-1",
+    gm: "card-gm-1",
     own: `card-${TASK}-ask`,
     "other-task": `card-${OTHER}-ask`,
     host: `card-stall-${TASK}`,
@@ -51,7 +51,7 @@ function cardOf(kind: CardKind, merge: boolean): Card | undefined {
   return {
     id,
     taskId: kind === "other-task" ? OTHER : TASK,
-    author: kind === "host" ? "host" : kind === "firstmate" ? "firstmate" : "crewmate",
+    author: kind === "host" ? "host" : kind === "gm" ? "gm" : "helper",
     title: "Run the Windows check on your runner?",
     body: "<p>The check runs on your Windows runner.</p>",
     actions,
@@ -61,17 +61,17 @@ function cardOf(kind: CardKind, merge: boolean): Card | undefined {
 /** The record of the card's own task, which is what the host reads beside a card. */
 function recordOf(
   kind: RecordKind,
-  captainAction: boolean,
+  personAction: boolean,
   standing: boolean,
   taskId: string,
 ): TaskRecord {
   return {
     id: taskId,
-    key: "INF-2",
+    key: "HGM-2",
     status: kind === "closed" ? "done" : "active",
     kind: kind === "open-answer-plan" ? "plan" : "work",
     delivery: {
-      ...(captainAction ? { captainAction: { requirements: [] } } : {}),
+      ...(personAction ? { personAction: { requirements: [] } } : {}),
       ...(standing ? { mergeAuthorization: { status: "standing" } } : {}),
     },
   } as unknown as TaskRecord;
@@ -82,7 +82,7 @@ function allowed(facts: {
   caller: PutOffCaller;
   card: CardKind;
   record: RecordKind;
-  captainAction: boolean;
+  personAction: boolean;
   merge: boolean;
   standing: boolean;
   answersMessage: number | undefined;
@@ -92,12 +92,12 @@ function allowed(facts: {
   signsOff: boolean;
 }): boolean {
   const authored =
-    facts.caller.actor === "firstmate"
-      ? facts.card === "firstmate"
+    facts.caller.actor === "gm"
+      ? facts.card === "gm"
       : (facts.card === "own" || facts.card === "other-task") &&
         facts.caller.taskId === (facts.card === "other-task" ? OTHER : TASK) &&
         facts.record === "open-work";
-  const appsOwnStep = facts.card === "host" || facts.card === "host-effect" || facts.captainAction;
+  const appsOwnStep = facts.card === "host" || facts.card === "host-effect" || facts.personAction;
   return (
     authored &&
     facts.answersMessage !== undefined &&
@@ -118,7 +118,7 @@ describe("who may put a card off by a reply", () => {
     for (const caller of CALLERS)
       for (const card of CARD_KINDS)
         for (const record of RECORDS)
-          for (const captainAction of BOOLS)
+          for (const personAction of BOOLS)
             for (const merge of BOOLS)
               for (const standing of BOOLS)
                 for (const answersMessage of MESSAGES)
@@ -130,7 +130,7 @@ describe("who may put a card off by a reply", () => {
                             caller,
                             card,
                             record,
-                            captainAction,
+                            personAction,
                             merge,
                             standing,
                             answersMessage,
@@ -144,7 +144,7 @@ describe("who may put a card off by a reply", () => {
                             card: cardOf(card, merge),
                             record: recordOf(
                               record,
-                              captainAction,
+                              personAction,
                               standing,
                               card === "other-task" ? OTHER : TASK,
                             ),

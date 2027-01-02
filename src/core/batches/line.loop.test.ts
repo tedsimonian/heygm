@@ -16,7 +16,7 @@ import {
 } from "./line";
 import { type BatchesViewSources, batchesView } from "./view";
 
-// Intent: INF-12132's fix sketch, started by the captain's "Start the line fix now".
+// Intent: A fix sketch, started by the person's "Start the line fix now".
 // A carried member holds a change only while the line has that task at the version the
 // batch carried. A loop of such waits gets a left-out note naming the loop.
 // The versions are the ones the lab rebuilt from the incident, not stand-ins.
@@ -31,23 +31,23 @@ const TOLD_TERMINAL = "a9b2ab71e676eebf7615646475a03ba08914292e";
 const TOLD_GATE = "279a6960fc489381e9b67890fced9824775aa885";
 
 const GATE: BatchChange = {
-  taskId: "INF-10838",
+  taskId: "HGM-10838",
   branch: "heygm/one-action-gate-and-automatic-reviewer-for-every-7a22",
   head: GATE_HEAD,
   title: "feat(policy): one action gate and automatic reviewer for every model",
   body: "-",
   at: 1_000,
-  after: "INF-10837",
+  after: "HGM-10837",
   onBatch: {
     head: B1142_TOLD,
     members: [
-      { taskId: "INF-11400", head: TOLD_TERMINAL },
-      { taskId: "INF-11306", head: "1".repeat(40) },
+      { taskId: "HGM-11400", head: TOLD_TERMINAL },
+      { taskId: "HGM-11306", head: "1".repeat(40) },
     ],
   },
 };
 const TERMINAL: BatchChange = {
-  taskId: "INF-11400",
+  taskId: "HGM-11400",
   branch: "heygm/app-change-a-step-that-opens-in-your-terminal-f338",
   head: TERMINAL_HEAD,
   title: "feat(required-actions): run a step's command in your terminal",
@@ -56,13 +56,13 @@ const TERMINAL: BatchChange = {
   onBatch: {
     head: PRACTICE,
     members: [
-      { taskId: "INF-11679", head: SECRETS_HEAD },
-      { taskId: "INF-READINESS", head: "2".repeat(40) },
+      { taskId: "HGM-11679", head: SECRETS_HEAD },
+      { taskId: "HGM-READINESS", head: "2".repeat(40) },
     ],
   },
 };
 const SECRETS: BatchChange = {
-  taskId: "INF-11679",
+  taskId: "HGM-11679",
   branch: "heygm/keep-native-decision-model-keys-in-secrets",
   head: SECRETS_HEAD,
   title: "feat(decisions): keep native decision models' keys in Secrets",
@@ -70,11 +70,11 @@ const SECRETS: BatchChange = {
   at: 1_500,
   onBatch: {
     head: B1163_HELD,
-    members: [{ taskId: "INF-10838", head: TOLD_GATE }],
+    members: [{ taskId: "HGM-10838", head: TOLD_GATE }],
   },
 };
 const READINESS: BatchChange = {
-  taskId: "INF-READINESS",
+  taskId: "HGM-READINESS",
   branch: "heygm/share-one-readiness-rule",
   head: "2".repeat(40),
   title: "refactor(tasks): share one readiness rule between the ready query and a step's card",
@@ -88,7 +88,7 @@ function wordsOf(record: BatchRecord, taskId: string, head: string): string {
   return batchStatus(place).words;
 }
 
-const closed = (taskId: string) => taskId === "INF-10837";
+const closed = (taskId: string) => taskId === "HGM-10837";
 const incident = (): BatchRecord =>
   [SECRETS, GATE, TERMINAL, READINESS].reduce(enqueue, EMPTY_BATCH_RECORD);
 
@@ -99,19 +99,19 @@ describe("a carried member holds a change only at the version the batch carried"
     const record = incident();
     expect(record.open).toBeUndefined();
     expect(record.line.map((change) => change.taskId)).toEqual([
-      "INF-10838",
-      "INF-11679",
-      "INF-11400",
-      "INF-READINESS",
+      "HGM-10838",
+      "HGM-11679",
+      "HGM-11400",
+      "HGM-READINESS",
     ]);
-    // INF-11400's tell names INF-11679 and INF-READINESS at the versions in line, so it goes
-    // behind both. INF-10838 and INF-11679 name each other only at older versions, so neither
+    // An earlier task's tell names an earlier task and HGM-READINESS at the versions in line, so it goes
+    // behind both. Earlier tasks name each other only at older versions, so neither
     // holds the other: nothing else can go, and they go in line order.
     expect(carried(record, "none", closed).map((change) => change.taskId)).toEqual([
-      "INF-READINESS",
-      "INF-10838",
-      "INF-11679",
-      "INF-11400",
+      "HGM-READINESS",
+      "HGM-10838",
+      "HGM-11679",
+      "HGM-11400",
     ]);
     for (const change of [GATE, TERMINAL, SECRETS]) {
       expect(standing(record, change.taskId, change.head, closed)).toEqual({
@@ -124,22 +124,22 @@ describe("a carried member holds a change only at the version the batch carried"
 
   // Lab case 2: one link leaving the line still leaves the others free to go.
   it("carries the other two once one link of the incident leaves the line", () => {
-    const turn = carried(withdraw(incident(), "INF-11679"), "none", closed).map(
+    const turn = carried(withdraw(incident(), "HGM-11679"), "none", closed).map(
       (change) => change.taskId,
     );
-    // INF-11679 has left. INF-11400 still waits on INF-READINESS at the version in line, so it
-    // goes behind that one, and INF-10838 goes behind the newer INF-11400 its tell names.
-    expect(turn).toEqual(["INF-READINESS", "INF-11400", "INF-10838"]);
+    // An earlier task has left. An earlier task still waits on HGM-READINESS at the version in line, so it
+    // goes behind that one, and an earlier task goes behind the newer an earlier task its tell names.
+    expect(turn).toEqual(["HGM-READINESS", "HGM-11400", "HGM-10838"]);
   });
 
-  // The tell names INF-11400 at a9b2ab7; the line holds 483c1d4. That older version does not
-  // hold INF-10838, which still goes right behind the newer one, as on the default branch.
+  // The tell names an earlier task at a9b2ab7; the line holds 483c1d4. That older version does not
+  // hold an earlier task, which still goes right behind the newer one, as on the default branch.
   it("goes behind a newer version of a carried change, never held by it", () => {
     const newer = { ...TERMINAL, onBatch: undefined };
     const record = [GATE, newer].reduce(enqueue, EMPTY_BATCH_RECORD);
     expect(carried(record, "none", closed).map((change) => change.taskId)).toEqual([
-      "INF-11400",
-      "INF-10838",
+      "HGM-11400",
+      "HGM-10838",
     ]);
     expect(standing(record, GATE.taskId, GATE.head, closed)).toEqual({
       state: "waiting",
@@ -155,7 +155,7 @@ describe("a loop of changes that wait on each other gets a note naming the loop"
   });
 
   // Task ids unlike their keys, so a note that names ids instead of keys fails.
-  const KEYS: Record<string, string> = { "task-gate": "INF-10838", "task-terminal": "INF-11400" };
+  const KEYS: Record<string, string> = { "task-gate": "HGM-10838", "task-terminal": "HGM-11400" };
   const keyed = () => {
     const gate = { ...matched(GATE, "task-terminal", TERMINAL_HEAD), taskId: "task-gate" };
     const terminal = { ...matched(TERMINAL, "task-gate", GATE_HEAD), taskId: "task-terminal" };
@@ -163,34 +163,34 @@ describe("a loop of changes that wait on each other gets a note naming the loop"
   };
 
   it("names the two-change loop in the words the sketch gives", () => {
-    const gate = matched(GATE, "INF-11400", TERMINAL_HEAD);
-    const terminal = matched({ ...TERMINAL, at: 2_000 }, "INF-10838", GATE_HEAD);
+    const gate = matched(GATE, "HGM-11400", TERMINAL_HEAD);
+    const terminal = matched({ ...TERMINAL, at: 2_000 }, "HGM-10838", GATE_HEAD);
     const record = [gate, terminal].reduce(enqueue, EMPTY_BATCH_RECORD);
     expect(carried(record, "none", closed)).toEqual([]);
     expect(wordsOf(record, gate.taskId, gate.head)).toBe(
-      "Waits on INF-11400, which waits on this change",
+      "Waits on HGM-11400, which waits on this change",
     );
     expect(wordsOf(record, terminal.taskId, terminal.head)).toBe(
-      "Waits on INF-10838, which waits on this change",
+      "Waits on HGM-10838, which waits on this change",
     );
   });
 
   it("names the incident's three tasks when each waits on the version now in line", () => {
-    const gate = matched(GATE, "INF-11400", TERMINAL_HEAD);
-    const secrets = matched(SECRETS, "INF-10838", GATE_HEAD);
-    const terminal = matched(TERMINAL, "INF-11679", SECRETS_HEAD);
+    const gate = matched(GATE, "HGM-11400", TERMINAL_HEAD);
+    const secrets = matched(SECRETS, "HGM-10838", GATE_HEAD);
+    const terminal = matched(TERMINAL, "HGM-11679", SECRETS_HEAD);
     const record = [secrets, gate, terminal, READINESS].reduce(enqueue, EMPTY_BATCH_RECORD);
     expect(carried(record, "none", closed).map((change) => change.taskId)).toEqual([
-      "INF-READINESS",
+      "HGM-READINESS",
     ]);
-    expect(wordsOf(record, "INF-10838", GATE_HEAD)).toBe(
-      "Waits on INF-11400, which waits on INF-11679, which waits on this change",
+    expect(wordsOf(record, "HGM-10838", GATE_HEAD)).toBe(
+      "Waits on HGM-11400, which waits on HGM-11679, which waits on this change",
     );
-    expect(wordsOf(record, "INF-11400", TERMINAL_HEAD)).toBe(
-      "Waits on INF-11679, which waits on INF-10838, which waits on this change",
+    expect(wordsOf(record, "HGM-11400", TERMINAL_HEAD)).toBe(
+      "Waits on HGM-11679, which waits on HGM-10838, which waits on this change",
     );
-    expect(wordsOf(record, "INF-11679", SECRETS_HEAD)).toBe(
-      "Waits on INF-10838, which waits on INF-11400, which waits on this change",
+    expect(wordsOf(record, "HGM-11679", SECRETS_HEAD)).toBe(
+      "Waits on HGM-10838, which waits on HGM-11400, which waits on this change",
     );
   });
 
@@ -229,12 +229,12 @@ describe("a loop of changes that wait on each other gets a note naming the loop"
     expect(view.repos[0]?.line).toEqual([]);
     const leftOut = view.repos[0]?.leftOut ?? [];
     expect(leftOut.map((entry) => entry.reason)).toEqual([
-      "Waits on INF-11400, which waits on this change",
-      "Waits on INF-10838, which waits on this change",
+      "Waits on HGM-11400, which waits on this change",
+      "Waits on HGM-10838, which waits on this change",
     ]);
     expect(leftOut.map((entry) => leftOutWhy(entry))).toEqual([
-      "Waits on INF-11400, which waits on this change.",
-      "Waits on INF-10838, which waits on this change.",
+      "Waits on HGM-11400, which waits on this change.",
+      "Waits on HGM-10838, which waits on this change.",
     ]);
   });
 
@@ -247,7 +247,7 @@ describe("a loop of changes that wait on each other gets a note naming the loop"
     await home.pass();
     expect(home.record().open).toBeUndefined();
     expect(home.batches.status(REPO, gate.taskId, gate.head)?.words).toBe(
-      "Waits on INF-11400, which waits on this change",
+      "Waits on HGM-11400, which waits on this change",
     );
   });
 
@@ -265,7 +265,7 @@ describe("a loop of changes that wait on each other gets a note naming the loop"
     );
     expect(answer).toMatchObject({
       ok: false,
-      plain: "it waits on INF-11400, which waits on this change",
+      plain: "it waits on HGM-11400, which waits on this change",
       stop: "queue",
     });
   });

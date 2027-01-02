@@ -1,7 +1,7 @@
 import type { PanelStep } from "@shared/panelArrangement";
 
 /**
- * The keys that move a panel one place (INF-2344; design skill
+ * The keys that move a panel one place (design skill
  * Panel.prompt.md, "Moving a panel"): ⌥ with an arrow, on a panel's header
  * on the rails or its row in Settings → Panels. Up and down go along the
  * rail, left and right to the other rail. They are a control's own keys,

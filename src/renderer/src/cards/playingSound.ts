@@ -3,7 +3,7 @@ import { create } from "zustand";
 
 /**
  * The one sound the window plays (docs/card-authoring.md "Sound clips"): a
- * card's clip, started by the captain's press on its Listen button. Only one
+ * card's clip, started by the person's press on its Listen button. Only one
  * plays in the whole app, so a new press replaces the one before; the card's
  * strip draws it, and it stops when the strip goes - on Pause it only waits.
  */

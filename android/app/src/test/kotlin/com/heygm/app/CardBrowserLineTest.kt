@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 
 /**
- * INF-14068: once the computer is in reach, a card's browser line shows its site and who drives it, whatever order the
+ * Once the computer is in reach, a card's browser line shows its site and who drives it, whatever order the
  * computer answers the phone's first reads in. The strip draws from the first cards read, as Home draws it, while a read
  * of its task's record is refused until the computer is in reach, so a board that answered before the last read that
  * reach waits on left the line blank until the task next changed.
@@ -130,7 +130,7 @@ class CardBrowserLineTest : PhoneScreenFixture() {
         if (of.size < 2) sequenceOf(of) else of.asSequence().flatMap { first -> orders(of - first).map { listOf(first) + it } }
 
     private companion object {
-        /** The fixture's record: the browser its crewmate opened, held by nobody between its turns. */
+        /** The fixture's record: the browser its helper opened, held by nobody between its turns. */
         const val LINE = "charts.example.org · nobody is driving"
         /** Past the longest wait before the phone's second dial. */
         const val BACKOFF_MS = 5_000L

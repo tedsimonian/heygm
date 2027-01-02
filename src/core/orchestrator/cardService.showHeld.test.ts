@@ -4,9 +4,9 @@ import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedTask } from "../tasks/seedTask";
 import type { CardService } from "./cardService";
 
-// INF-8284 (chosen on its card, built in INF-8285): a crewmate raised a step
+// An earlier task (chosen on its card, built in an earlier task): a helper raised a step
 // note mid-turn and kept working, so the card waited for a close-out that
-// never came, and the first mate's show-card did nothing. Showing a card
+// never came, and the GM's show-card did nothing. Showing a card
 // brings it up.
 
 function onTheStack(cards: CardService, id: string): boolean {
@@ -14,11 +14,11 @@ function onTheStack(cards: CardService, id: string): boolean {
   return card !== undefined && onStage(card) && !card.minimized;
 }
 
-describe("show-card on a crewmate card waiting for its close-out", () => {
+describe("show-card on a helper card waiting for its close-out", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it("brings the card up while the crewmate's turn still runs", () => {
+  it("brings the card up while the helper's turn still runs", () => {
     const f = setup();
     seedTask(f.tasks, {
       id: "t1",
@@ -26,7 +26,7 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
       status: "running",
     });
     const cards = f.make();
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "t1",
       {
         id: "live-proof-steps",
@@ -52,8 +52,8 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
     cards.dispose();
   });
 
-  // The incident's crewmate revised step 1 into step 2 under the first
-  // mate's thread line while the card was held; showing it releases the
+  // The incident's helper revised step 1 into step 2 under the
+  // GM's thread line while the card was held; showing it releases the
   // revision's line with the card.
   it("releases the revision lines written while the card was held", () => {
     const f = setup();
@@ -70,9 +70,9 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
       actions: [],
       holdsPlace: true,
     };
-    const id = cards.emitCrewmateCard("t1", step, "m");
-    cards.addMessage(id, "firstmate", "Signed in on the work account; go on to step 2.");
-    cards.emitCrewmateCard(
+    const id = cards.emitHelperCard("t1", step, "m");
+    cards.addMessage(id, "gm", "Signed in on the work account; go on to step 2.");
+    cards.emitHelperCard(
       "t1",
       {
         ...step,
@@ -91,9 +91,9 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
     cards.dispose();
   });
 
-  // The captain's choice on INF-8285's review: a step card already on the
-  // stack that its crewmate revises in place mid-turn shows the new step
-  // when it is shown, without waiting for the crewmate's turn to end.
+  // The person's choice on a review: a step card already on the
+  // stack that its helper revises in place mid-turn shows the new step
+  // when it is shown, without waiting for the helper's turn to end.
   it("brings up a held edit of a card already on the stack", () => {
     const f = setup();
     seedTask(f.tasks, {
@@ -109,14 +109,14 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
       actions: [],
       holdsPlace: true,
     };
-    const id = cards.emitCrewmateCard("t1", step, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    cards.addMessage(id, "firstmate", "Signed in on the work account; go on to step 2.");
+    const id = cards.emitHelperCard("t1", step, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
+    cards.addMessage(id, "gm", "Signed in on the work account; go on to step 2.");
     const drawn = () => cards.snapshot().find((card) => card.id === id)?.body;
     expect(drawn()).toBe(step.body);
     const stepTwo = "<p>Step 2 of 5: open Settings, then Subscriptions.</p>";
-    cards.emitCrewmateCard("t1", { ...step, body: stepTwo }, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.emitHelperCard("t1", { ...step, body: stepTwo }, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     expect(drawn()).toBe(step.body);
 
     const revisionLine = () => f.cardStore.messages(id).find((message) => message.revision);
@@ -127,15 +127,15 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
     expect(drawn()).toBe(stepTwo);
     expect(revisionLine()?.revision?.released).toBe(true);
     const before = cards.snapshot().find((card) => card.id === id);
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(cards.snapshot().find((card) => card.id === id)).toEqual(before);
     cards.dispose();
   });
 
-  // INF-926 and INF-797: a card the captain replied under is already on the
-  // stage; once its crewmate answers and edits it mid-turn it waits for that
+  // A card the person replied under is already on the
+  // stage; once its helper answers and edits it mid-turn it waits for that
   // turn's end, and showing it neither ends the wait nor draws the edit early.
-  it("leaves a replied-under card waiting for its crewmate's turn end", () => {
+  it("leaves a replied-under card waiting for its helper's turn end", () => {
     const f = setup();
     seedTask(f.tasks, {
       id: "t1",
@@ -143,7 +143,7 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
       status: "running",
     });
     const cards = f.make();
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "t1",
       {
         id: "pick-account",
@@ -156,9 +156,9 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
       },
       "m",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    const question = cards.addMessage(id, "captain", "why the work account first?");
-    cards.emitCrewmateCard(
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
+    const question = cards.addMessage(id, "person", "why the work account first?");
+    cards.emitHelperCard(
       "t1",
       {
         id: "pick-account",
@@ -181,7 +181,7 @@ describe("show-card on a crewmate card waiting for its close-out", () => {
 
     expect(cards.get(id)?.awaiting).toBe("close-out");
     expect(drawn()).toBe("<p>Pick the account to sign in with first.</p>");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(cards.get(id)?.awaiting).toBeUndefined();
     expect(drawn()).toBe("<p>Pick the account that holds the subscription first.</p>");
     cards.dispose();

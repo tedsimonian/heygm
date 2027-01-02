@@ -7,10 +7,10 @@ import { describe, expect, it, vi } from "vitest";
 import { AppFollowsHome } from "./appFollowsHome";
 import type { UpdateChecker } from "./updateChecker";
 
-// INF-5372's plan, piece 2: the app on another computer updates "by itself" to "the home's
-// version" while nobody uses it, and the captain's "i think we should still provide a manual
+// A plan, piece 2: the app on another computer updates "by itself" to "the home's
+// version" while nobody uses it, and the person's "i think we should still provide a manual
 // update flow in the devices view" starts it again at once, though after the words left there
-// (the captain's "start the update now; restart after the draft is resolved").
+// (the person's "start the update now; restart after the draft is resolved").
 
 const status = (currentVersion: string, more: Partial<UpdateStatus> = {}): UpdateStatus => ({
   currentVersion,
@@ -300,7 +300,7 @@ describe("an app following the version of the computer it controls", () => {
     await a.settle();
     await a.ready({ ok: true });
     expect(a.told.at(-1)?.step).toBe("waiting");
-    // Nobody uses it now: the install starts and saves the crew's work.
+    // Nobody uses it now: the install starts and saves the studio's work.
     a.leave();
     a.follows.noticed();
     await a.settle();
@@ -358,10 +358,10 @@ describe("an app following the version of the computer it controls", () => {
     expect(a.install).not.toHaveBeenCalled();
   });
 
-  // The plan's piece 2 (docs/view.md, "Several first mates"): only the shown first mate's link
+  // The plan's piece 2 (docs/view.md, "Several GMs"): only the shown GM's link
   // follows its version, so one stepping aside lets the updater go, and ending one in the
   // background leaves alone the version the shown one's follower is getting.
-  it("lets the version go when its first mate steps aside, and leaves the updater alone when ended in the background", async () => {
+  it("lets the version go when its GM steps aside, and leaves the updater alone when ended in the background", async () => {
     const a = app();
     a.follows.connected();
     await a.settle();
@@ -380,7 +380,7 @@ describe("an app following the version of the computer it controls", () => {
     expect(a.unfollow).toHaveBeenCalledTimes(1);
   });
 
-  // INF-9801's F9: a first mate kept in the background never starts this app over.
+  // An earlier task's F9: a GM kept in the background never starts this app over.
   it("starts no fresh catching up after stepping aside, even when a connection came while its download ran", async () => {
     const a = app({ nobody: true });
     a.follows.connected();
@@ -431,7 +431,7 @@ describe("an app following the version of the computer it controls", () => {
     }
   });
 
-  // The captain's rule: the home updates first on a click, and the other computers then catch up.
+  // The person's rule: the home updates first on a click, and the other computers then catch up.
   it("asks the home to update first when its package manager would install past the home", async () => {
     const a = app({ hearsHomeFirst: true });
     a.follows.connected();
@@ -466,7 +466,7 @@ describe("an app following the version of the computer it controls", () => {
   });
 });
 
-// The captain's "why would it not go through by itself? ... we need to do a durable fix so all
+// The person's "why would it not go through by itself? ... we need to do a durable fix so all
 // users and future updates will go smoothly": the MacBook's one try failed while the Mac mini and
 // its own work were starting again on a new version, and the card went up at once.
 describe("a try that did not go through", () => {
@@ -547,7 +547,7 @@ describe("a try that did not go through", () => {
   });
 });
 
-// INF-12178's review, finding F3: the captain chose "Check again once the work keeps its copy,
+// A review, finding F3: the person chose "Check again once the work keeps its copy,
 // then follow when idle" for a Windows window that could not follow at its first update.
 describe("a Windows window whose work keeps its first copy after the window could not follow", () => {
   it("catches up again once the copy is kept, then starts again once nobody uses it", async () => {

@@ -13,7 +13,7 @@ import { stopChildTree } from "./helpers/stopChildTree";
 // app or display keeper running. Real children reproduce the shell, app,
 // detached keeper and display tree without Electron's build prerequisite.
 // The adopted keeper is the work app's update watcher, left by a run that
-// ended on its own (INF-6534): only the folder the child started in owns it.
+// ended on its own: only the folder the child started in owns it.
 it.each(["detached-keeper", "exited-shell", "adopted-keeper"])(
   "ends a %s tree, not just the direct child",
   async (mode) => {
@@ -143,7 +143,7 @@ it("waits for a killed child the system still lists after the kill window", asyn
 }, 30_000);
 
 // The update watcher starts a sleep each second, so one started after the
-// stop's first reading outlived a single pass (INF-6534). A real tree's
+// stop's first reading outlived a single pass. A real tree's
 // second sleep stands in for it: the first reading leaves it out, as one
 // that had not started yet.
 it("ends a program of the tree that only a later reading lists", async () => {

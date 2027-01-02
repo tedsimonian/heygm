@@ -27,7 +27,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // test took 2.4 s on the Mac, five times that rounded up.
 vi.setConfig({ testTimeout: 12_000 });
 
-// Intent: INF-5269's approved plan, part 3, "Follow the part under it": a part built on
+// Intent: An approved plan, part 3, "Follow the part under it": a part built on
 // another part's approved version moves its recorded base to that part's newer approved
 // version once its own version holds it, a merge card at a version that does not is
 // refused in the batch line's words, and a kept approval's repair onto that newer version
@@ -48,13 +48,13 @@ function commit(repo: string, file: string, text: string, subject: string): stri
 /**
  * A project whose first part was approved at `first`, the second part built on it at
  * `second`, and the first part then repaired onto a newer default branch at `newer`,
- * which the captain's kept approval covers: the second part replays its own commit onto
+ * which the person's kept approval covers: the second part replays its own commit onto
  * `newer` at `replayed`.
  */
 function chain() {
   const repo = scratchDir("heygm-base-follow-");
   run(repo, "init", "--initial-branch=main");
-  run(repo, "config", "user.name", "Ada Crew");
+  run(repo, "config", "user.name", "Ada Studio");
   run(repo, "config", "user.email", "ada@example.com");
   commit(repo, "readme.md", "meter\n", "chore: start the meter");
   run(repo, "checkout", "-b", "heygm/csv-export");
@@ -91,13 +91,13 @@ function setup(facts: ReturnType<typeof chain>) {
       built_on: { task: base.key, branch: "heygm/csv-export", head: facts.first },
     },
   });
-  // The captain's kept approval of the first part covers its repair onto the newer default branch.
+  // The person's kept approval of the first part covers its repair onto the newer default branch.
   seedDelivery(tasks, base.id, {
     mergeAuthorization: {
       version: 1,
       id: "approval-base",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -140,7 +140,7 @@ describe("following the part under it", () => {
     expect(tasks.get(later.id)?.shape?.built_on?.head).toBe(facts.first);
   });
 
-  // INF-7706's approved plan, piece A (INF-6854): a version rebuilt on a batch that carries the
+  // An approved plan, piece A: a version rebuilt on a batch that carries the
   // part's newest approved version, as one rewritten commit, is built on that part.
   it("takes a version rebuilt on a batch that carries the part's newest approved version", async () => {
     const facts = chain();
@@ -229,7 +229,7 @@ describe("following the part under it", () => {
     expect(unaccountedPaths(unread, [])).toEqual(["export.ts"]);
   });
 
-  // The captain's answer on the review's question: the repair's independent assessment
+  // The person's answer on the review's question: the repair's independent assessment
   // starts from the version the part was approved on.
   it("briefs a repair's assessment with the approved change read from the version the part was built on", async () => {
     const facts = chain();
@@ -257,15 +257,15 @@ describe("following the part under it", () => {
   });
 });
 
-// Intent: INF-17265's goal: "A conflict repair of a change its crewmate had built on another
+// Intent: An earlier task's goal: "A conflict repair of a change its helper had built on another
 // task's unmerged version compares only that change's own files, so the declaration need not
-// name files other changes touched." INF-17102 was approved on another task's version it had
+// name files other changes touched." an earlier task was approved on another task's version it had
 // moved onto by itself, which sat on a practice version, then rebuilt on the default branch.
 describe("a repair of a change approved on another task's version no record names", () => {
   function moved() {
     const repo = scratchDir("heygm-moved-onto-");
     run(repo, "init", "--initial-branch=main");
-    run(repo, "config", "user.name", "Ada Crew");
+    run(repo, "config", "user.name", "Ada Studio");
     run(repo, "config", "user.email", "ada@example.com");
     commit(repo, "readme.md", "meter\n", "chore: start the meter");
     run(repo, "checkout", "-b", "practice");
@@ -296,7 +296,7 @@ describe("a repair of a change approved on another task's version no record name
     });
     const declare = (toHead: string) => {
       at.forge.pushed = toHead;
-      return at.service.checkTool.checkForCrew(TASK, {
+      return at.service.checkTool.checkForStudio(TASK, {
         conflictRepair: {
           fromHead: approved,
           toHead,

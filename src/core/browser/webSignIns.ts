@@ -20,11 +20,11 @@ import type { HostCookie } from "../host";
  *
  * The sign-in itself stays where the browser engine put it, in the
  * computer's kept profile; this list holds none of it - no cookie, no page
- * storage. It holds which sites the captain signed in to there, when, the
- * captain's rule for each (`automatic`: later tasks use it without asking;
- * otherwise the captain is asked on a card each time), the sign-in pages passed through on
+ * storage. It holds which sites the person signed in to there, when, the
+ * person's rule for each (`automatic`: later tasks use it without asking;
+ * otherwise the person is asked on a card each time), the sign-in pages passed through on
  * the way (`via`), which a task allowed the site may open too, and when a
- * crewmate last said the sign-in did not sign its page in.
+ * helper last said the sign-in did not sign its page in.
  *
  * A file from before, a copy of a site's cookies and page storage (version
  * 1), retires: it is deleted unread the first time the list meets it.
@@ -32,12 +32,12 @@ import type { HostCookie } from "../host";
 
 export type SignedInSite = {
   site: string;
-  /** When the captain signed in there, last. */
+  /** When the person signed in there, last. */
   savedAt: number;
   id: string;
-  /** Later tasks use it without asking; otherwise the captain is asked each time. */
+  /** Later tasks use it without asking; otherwise the person is asked each time. */
   automatic?: boolean;
-  /** The sign-in pages the captain passed through on the way, by site. */
+  /** The sign-in pages the person passed through on the way, by site. */
   via?: string[];
   /**
    * Other names under the site that task browsers opened with this sign-in,
@@ -45,7 +45,7 @@ export type SignedInSite = {
    * kept per origin and cannot be cleared for a whole site at once.
    */
   opened?: string[];
-  /** When a crewmate last said this sign-in did not sign its page in; absent while none has. */
+  /** When a helper last said this sign-in did not sign its page in; absent while none has. */
   failedAt?: number;
 };
 
@@ -211,10 +211,10 @@ export class WebSignIns {
   }
 
   /**
-   * The captain signed in to a site in the kept profile and handed the
-   * browser back: its entry, with the captain's rule and the sign-in pages
+   * The person signed in to a site in the kept profile and handed the
+   * browser back: its entry, with the person's rule and the sign-in pages
    * passed through. An entry already there keeps its id and the pages it named;
-   * a crewmate's mark that it failed goes, since the captain signed in again.
+   * a helper's mark that it failed goes, since the person signed in again.
    * Entries for names under the site (an older `developer.apple.com` once
    * `apple.com` is kept) fold into it, their id, pages and opened names with them, so a
    * task allowed the narrower one keeps its allowance.
@@ -266,8 +266,8 @@ export class WebSignIns {
   }
 
   /**
-   * A crewmate said the sign-in it was given did not sign its page in: the
-   * entry keeps the mark, with when, until the captain signs in again.
+   * A helper said the sign-in it was given did not sign its page in: the
+   * entry keeps the mark, with when, until the person signs in again.
    * False when that entry was removed or replaced since.
    */
   markFailed(site: string, id: string): boolean {
@@ -277,7 +277,7 @@ export class WebSignIns {
     return true;
   }
 
-  /** The captain's rule for a site, bound to the entry shown in Settings. */
+  /** The person's rule for a site, bound to the entry shown in Settings. */
   allowAutomatic(site: string, id: string, automatic: boolean): boolean {
     const record = this.get(site);
     if (!record || record.id !== id) return false;

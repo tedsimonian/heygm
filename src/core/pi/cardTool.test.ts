@@ -4,7 +4,7 @@ import { RISK_WHY_MAX } from "@shared/risk";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bindTool, type DeclaredCardInput } from "../session/tools";
-import { lintCrewmateCard, lintFirstmateCard } from "./cardLint";
+import { lintGmCard, lintHelperCard } from "./cardLint";
 import {
   CLOSE_CARD_TOOL_NAME,
   createCloseCardTool,
@@ -13,9 +13,9 @@ import {
   EMIT_CARD_TOOL_DESCRIPTION,
   EMIT_CARD_TOOL_NAME,
   type EmittedCard,
-  FIRSTMATE_EMIT_CARD_TOOL_DESCRIPTION,
+  GM_EMIT_CARD_TOOL_DESCRIPTION,
   parseStableCardId,
-  resolveFirstmateCardId,
+  resolveGmCardId,
 } from "./cardTool";
 import { piToolOf } from "./toolSpec";
 
@@ -44,22 +44,22 @@ describe("parseStableCardId", () => {
   it("accepts kebab-case ids and treats empty as absent", () => {
     expect(parseStableCardId(undefined)).toBeUndefined();
     expect(parseStableCardId("")).toBeUndefined();
-    expect(parseStableCardId("  fm-feed-scroll  ")).toBe("fm-feed-scroll");
-    expect(parseStableCardId("card-fm-flagship-move")).toBe("card-fm-flagship-move");
+    expect(parseStableCardId("  gm-feed-scroll  ")).toBe("gm-feed-scroll");
+    expect(parseStableCardId("card-gm-flagship-move")).toBe("card-gm-flagship-move");
   });
 });
 
-describe("resolveFirstmateCardId", () => {
-  it("keeps routing-safe card-fm- ids and prefixes the rest", () => {
-    expect(resolveFirstmateCardId("card-fm-auth")).toBe("card-fm-auth");
-    expect(resolveFirstmateCardId("fm-feed-scroll")).toBe("card-fm-feed-scroll");
-    expect(resolveFirstmateCardId("feed-scroll")).toBe("card-fm-feed-scroll");
+describe("resolveGmCardId", () => {
+  it("keeps routing-safe card-gm- ids and prefixes the rest", () => {
+    expect(resolveGmCardId("card-gm-auth")).toBe("card-gm-auth");
+    expect(resolveGmCardId("gm-feed-scroll")).toBe("card-gm-feed-scroll");
+    expect(resolveGmCardId("feed-scroll")).toBe("card-gm-feed-scroll");
   });
 });
 
 describe("EMIT_CARD_TOOL_DESCRIPTION", () => {
   it("says every action closes the card and offers no keeps_open (contract 4.65)", () => {
-    for (const description of [EMIT_CARD_TOOL_DESCRIPTION, FIRSTMATE_EMIT_CARD_TOOL_DESCRIPTION]) {
+    for (const description of [EMIT_CARD_TOOL_DESCRIPTION, GM_EMIT_CARD_TOOL_DESCRIPTION]) {
       expect(description).toContain(
         "every action closes the card, and changes come by reply, never a revise button",
       );
@@ -74,9 +74,9 @@ describe("EMIT_CARD_TOOL_DESCRIPTION", () => {
       "default",
       "effect",
       "danger",
-      // INF-3108: the author's own way to say no, which keeps the app's Decline off.
+      // The author's own way to say no, which keeps the app's Decline off.
       "declines",
-      // INF-3846 piece 3: a choice the captain puts off until a task closes, a time, an event or their word.
+      // A choice the person puts off until a task closes, a time, an event or their word.
       "until",
     ]);
   });
@@ -84,7 +84,7 @@ describe("EMIT_CARD_TOOL_DESCRIPTION", () => {
 
 describe("createEmitCardTool", () => {
   it("carries the explicit continuity declaration on either role, and leaves ordinary cards alone", async () => {
-    for (const role of ["crewmate", "firstmate"] as const) {
+    for (const role of ["helper", "gm"] as const) {
       const onCard = vi.fn((_card: EmittedCard) => "card-example");
       const tool = piToolOf(createEmitCardTool(onCard, undefined, { role })) as unknown as AnyTool;
       await tool.execute("marked", {
@@ -104,7 +104,7 @@ describe("createEmitCardTool", () => {
 
   it("refuses tiny rendered labels before showing the card and accepts a corrected figure", async () => {
     const onCard = vi.fn(() => "card-t1-1");
-    const tool = piToolOf(createEmitCardTool(onCard, lintCrewmateCard)) as unknown as AnyTool;
+    const tool = piToolOf(createEmitCardTool(onCard, lintHelperCard)) as unknown as AnyTool;
     const body = (width: number) =>
       `<p>A diagram.</p><figure><svg viewBox="0 0 ${width} 200" width="100%"><text style="font-size:11px">Label</text></svg></figure>`;
     await expect(tool.execute("t1", { title: "Diagram", body: body(1000) })).rejects.toThrow(
@@ -114,17 +114,17 @@ describe("createEmitCardTool", () => {
     await tool.execute("t2", { title: "Diagram", body: body(750) });
     expect(onCard).toHaveBeenCalledOnce();
   });
-  it("asks the Firstmate for every label, and refuses an action no host words (FI3-249)", async () => {
-    // Only a crewmate's completion buttons are the host's to word; the
-    // Firstmate's schema still asks each action for its own.
-    const firstmate = createEmitCardTool(
-      vi.fn(() => "card-fm-1"),
+  it("asks the GM for every label, and refuses an action no host words", async () => {
+    // Only a helper's completion buttons are the host's to word; the
+    // GM's schema still asks each action for its own.
+    const gm = createEmitCardTool(
+      vi.fn(() => "card-gm-1"),
       undefined,
       {
-        role: "firstmate",
+        role: "gm",
       },
     );
-    const actions = firstmate.parameters.properties.actions as unknown as {
+    const actions = gm.parameters.properties.actions as unknown as {
       items: { required: string[] };
     };
     expect(actions.items.required).toEqual(["id", "label"]);
@@ -145,18 +145,18 @@ describe("createEmitCardTool", () => {
   });
 
   it("returns the card id from onCard so close_card can name it", async () => {
-    const onCard = vi.fn(() => "card-fm-1-abc");
+    const onCard = vi.fn(() => "card-gm-1-abc");
     const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
     expect(tool.name).toBe(EMIT_CARD_TOOL_NAME);
     const result = await tool.execute("t1", {
       title: "Stale preview",
       body: "old",
     });
-    expect(result.content[0]?.text).toBe("Card shown: Stale preview (card-fm-1-abc)");
+    expect(result.content[0]?.text).toBe("Card shown: Stale preview (card-gm-1-abc)");
   });
 
   it("forwards an optional id and mentions reuse in the description", async () => {
-    const onCard = vi.fn(() => "card-fm-feed-scroll");
+    const onCard = vi.fn(() => "card-gm-feed-scroll");
     const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
     expect(tool.description).toContain(
       "Reuse an open card's id to revise it in place when new information augments or overlaps it",
@@ -164,43 +164,43 @@ describe("createEmitCardTool", () => {
     await tool.execute("t1", {
       title: "Feed scroll",
       body: "Updated preview.",
-      id: "fm-feed-scroll",
+      id: "gm-feed-scroll",
     });
     expect(onCard).toHaveBeenCalledWith({
       title: "Feed scroll",
       body: "Updated preview.",
       actions: [],
-      id: "fm-feed-scroll",
+      id: "gm-feed-scroll",
     });
   });
 
-  it("carries task_id and related only in the Firstmate's schema (v2.0), and risk only in a crewmate's", async () => {
-    const crewTool = piToolOf(createEmitCardTool(vi.fn(() => "card-t1-1"))) as unknown as AnyTool;
-    const fmTool = piToolOf(
+  it("carries task_id and related only in the GM's schema (v2.0), and risk only in a helper's", async () => {
+    const studioTool = piToolOf(createEmitCardTool(vi.fn(() => "card-t1-1"))) as unknown as AnyTool;
+    const gmTool = piToolOf(
       createEmitCardTool(
-        vi.fn(() => "card-fm-1"),
+        vi.fn(() => "card-gm-1"),
         undefined,
         {
-          role: "firstmate",
+          role: "gm",
         },
       ),
     ) as unknown as AnyTool;
     // The runtime consumes the owned schema; only a task with a browser gets
-    // its four browser fields. INF-125 adds a typed validation request here.
-    expect(Object.keys(crewTool.parameters.properties)).toEqual(
+    // its four browser fields. An earlier task adds a typed validation request here.
+    expect(Object.keys(studioTool.parameters.properties)).toEqual(
       Object.keys(EMIT_CARD_TOOL.parameters.properties).filter(
         (key) =>
           !["browser_button", "browser_page", "browser_handoff", "browser_sign_in"].includes(key),
       ),
     );
-    expect(crewTool.parameters.properties).toHaveProperty("risk");
-    expect(crewTool.parameters.properties).not.toHaveProperty("task_id");
-    expect(crewTool.parameters.properties).not.toHaveProperty("related");
-    expect(crewTool.parameters.properties).toHaveProperty(
+    expect(studioTool.parameters.properties).toHaveProperty("risk");
+    expect(studioTool.parameters.properties).not.toHaveProperty("task_id");
+    expect(studioTool.parameters.properties).not.toHaveProperty("related");
+    expect(studioTool.parameters.properties).toHaveProperty(
       "validation_request",
       EMIT_CARD_TOOL.parameters.properties.validation_request,
     );
-    expect(Object.keys(fmTool.parameters.properties)).toEqual([
+    expect(Object.keys(gmTool.parameters.properties)).toEqual([
       "required_actions",
       "title",
       "body",
@@ -221,23 +221,23 @@ describe("createEmitCardTool", () => {
       "task_id",
       "review_task_id",
       "related",
-      // INF-16652 part 1: "your cards should be able to, like, pretty much do
-      // everything the crewmate's cards can do".
+      // "your cards should be able to, like, pretty much do
+      // everything the helper's cards can do".
       "reads",
       "sql",
       "files",
-      // INF-11899 part G: the first mate's card may ask about a task's gaps.
+      // The GM's card may ask about a task's gaps.
       "validation_request",
     ]);
-    expect(crewTool.description).toBe(EMIT_CARD_TOOL_DESCRIPTION);
-    expect(fmTool.description).toBe(FIRSTMATE_EMIT_CARD_TOOL_DESCRIPTION);
-    // A crewmate runtime that passed them anyway attaches nothing: its cards
+    expect(studioTool.description).toBe(EMIT_CARD_TOOL_DESCRIPTION);
+    expect(gmTool.description).toBe(GM_EMIT_CARD_TOOL_DESCRIPTION);
+    // A helper runtime that passed them anyway attaches nothing: its cards
     // are about its own task by construction.
     const onCard = vi.fn(() => "card-t1-2");
     const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
     await tool.execute("t1", { title: "Note", body: "x", task_id: "t9", related: ["t8"] });
     expect(onCard).toHaveBeenCalledWith({ title: "Note", body: "x", actions: [] });
-    // INF-6523 part 4: a deliberate re-ask names the earlier card and why.
+    // A deliberate re-ask names the earlier card and why.
     const again = { card: "card-t1-1", why: "The builder changed the words since." };
     await tool.execute("t1", { title: "Note", body: "x", asks_again: again });
     expect(onCard).toHaveBeenLastCalledWith({
@@ -247,7 +247,7 @@ describe("createEmitCardTool", () => {
       asksAgain: again,
     });
 
-    // INF-125: the approval names the recorded request and its exact action;
+    // The approval names the recorded request and its exact action;
     // forwarding this declaration grants nothing at the tool boundary.
     const request = { request: "shared-record", action: "approve-record" };
     const actions = [
@@ -268,10 +268,10 @@ describe("createEmitCardTool", () => {
     });
   });
 
-  // INF-1610: an author marks the card that answers the captain's message,
+  // An author marks the card that answers the person's message,
   // the outcome of their work included, on either role.
   it("carries the answering mark on either role and on a saved-story completion", async () => {
-    for (const role of ["crewmate", "firstmate"] as const) {
+    for (const role of ["helper", "gm"] as const) {
       const onCard = vi.fn((_card: EmittedCard) => "card-example");
       const tool = piToolOf(createEmitCardTool(onCard, undefined, { role })) as unknown as AnyTool;
       await tool.execute("marked", {
@@ -300,9 +300,9 @@ describe("createEmitCardTool", () => {
     );
   });
 
-  // INF-3715: the crewmate's summary of what changed since the captain's
+  // The helper's summary of what changed since the person's
   // last merge card rides beside the saved story, trimmed, for the home to draw.
-  it("hands a saved-story merge card's since_seen summary to the home, trimmed (INF-3715)", async () => {
+  it("hands a saved-story merge card's since_seen summary to the home, trimmed", async () => {
     const onCard = vi.fn(() => "card-task-story");
     const tool = piToolOf(bindTool(EMIT_CARD_TOOL, { onCard })) as unknown as AnyTool;
     await tool.execute("since", {
@@ -319,12 +319,12 @@ describe("createEmitCardTool", () => {
     );
   });
 
-  // INF-92: a saved story is resolved at the home, never reconstructed by a second tool call.
-  // INF-3060: three saved-story merge cards in a day repeated the story's
+  // A saved story is resolved at the home, never reconstructed by a second tool call.
+  // Three saved-story merge cards in a day repeated the story's
   // risk or required actions and were refused; the tool hands such a copy to
   // the home, which leaves out an exact repeat and refuses a differing one
-  // (crewmateCards.storyNote.test.ts).
-  it("hands a saved-story merge card and a copy of its risk or required actions to the home, refusing a body (INF-2744, INF-3060)", async () => {
+  // (helperCards.storyNote.test.ts).
+  it("hands a saved-story merge card and a copy of its risk or required actions to the home, refusing a body", async () => {
     const onCard = vi.fn(() => "card-task-story");
     const tool = piToolOf(bindTool(EMIT_CARD_TOOL, { onCard })) as unknown as AnyTool;
     const params = {
@@ -351,7 +351,7 @@ describe("createEmitCardTool", () => {
       requiredActions: [],
     });
     // A body is refused as before, and so is a risk that does not read;
-    // each refusal names the field it refused (INF-3717 piece 1).
+    // each refusal names the field it refused.
     for (const [competing, named] of [
       [{ body: "<p>The story.</p>" }, "Refused: body."],
       [{ body_file: "story.html" }, "Refused: body_file."],
@@ -403,13 +403,13 @@ describe("createEmitCardTool", () => {
     );
   });
 
-  // INF-961: INF-899's crewmate left presentation out and was told only to give a body.
-  it("points a merge card with neither body nor presentation at its saved story (INF-2744 words)", async () => {
+  // An earlier task's helper left presentation out and was told only to give a body.
+  it("points a merge card with neither body nor presentation at its saved story (HGM-2744 words)", async () => {
     const onCard = vi.fn(() => "card-task-story");
     const tool = piToolOf(bindTool(EMIT_CARD_TOOL, { onCard })) as unknown as AnyTool;
     await expect(
       tool.execute("t1", {
-        title: "docs(crew): guide referenced pull request merges",
+        title: "docs(studio): guide referenced pull request merges",
         actions: [{ id: "merge", default: true, effect: { kind: "merge", after: "close" } }],
       }),
     ).rejects.toThrow(
@@ -418,7 +418,7 @@ describe("createEmitCardTool", () => {
     expect(onCard).not.toHaveBeenCalled();
   });
 
-  it("takes a merge card only with its risk, and risk on no other card (FI3-1128, INF-2744)", async () => {
+  it("takes a merge card only with its risk, and risk on no other card", async () => {
     const onCard = vi.fn(() => "card-t1-9");
     const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
     const merge = [
@@ -459,10 +459,10 @@ describe("createEmitCardTool", () => {
     ).rejects.toThrow(/Card refused: risk rides only on a merge card/);
   });
 
-  it("asks the Firstmate for no risk: its merge cards carry none", async () => {
-    const onCard = vi.fn(() => "card-fm-9");
+  it("asks the GM for no risk: its merge cards carry none", async () => {
+    const onCard = vi.fn(() => "card-gm-9");
     const tool = piToolOf(
-      createEmitCardTool(onCard, undefined, { role: "firstmate" }),
+      createEmitCardTool(onCard, undefined, { role: "gm" }),
     ) as unknown as AnyTool;
     await tool.execute("t1", {
       title: "Merge the meter fix",
@@ -476,11 +476,11 @@ describe("createEmitCardTool", () => {
     expect(onCard).toHaveBeenCalledWith(expect.not.objectContaining({ riskDeclaration: RISK }));
   });
 
-  // INF-5531 piece 1 (docs/ui-plugins.md, "A card's reads"): a card takes
+  // An earlier task (docs/ui-plugins.md, "A card's reads"): a card takes
   // the reads a custom panel may name and the views the app publishes, as a
-  // panel's manifest declares them; anything else refuses it. The first
-  // mate's card takes them as a crewmate's: the captain's "your cards should
-  // be able to, like, pretty much do everything the crewmate's cards can do".
+  // panel's manifest declares them; anything else refuses it. The
+  // GM's card takes them as a helper's: the person's "your cards should
+  // be able to, like, pretty much do everything the helper's cards can do".
   it("keeps a card's declared panel reads and published views from either author, and refuses any other", async () => {
     const onCard = vi.fn(() => "card-t1-4");
     const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
@@ -496,28 +496,28 @@ describe("createEmitCardTool", () => {
       reads: ["quota.snapshot", "tasks.board"],
       sql: ["v_usage_v1"],
     });
-    await expect(tool.execute("t2", { ...card, reads: ["crew.counts"] })).rejects.toThrow(
-      /Card refused: reads names "crew\.counts", which is not a read a card may use/,
+    await expect(tool.execute("t2", { ...card, reads: ["studio.counts"] })).rejects.toThrow(
+      /Card refused: reads names "studio\.counts", which is not a read a card may use/,
     );
     await expect(tool.execute("t3", { ...card, sql: ["v_accounts_v1"] })).rejects.toThrow(
       /Card refused: sql names "v_accounts_v1", which is not a view this version publishes/,
     );
     expect(onCard).toHaveBeenCalledTimes(1);
-    const firstmate = vi.fn(() => "card-fm-4");
-    const fmTool = piToolOf(
-      createEmitCardTool(firstmate, undefined, { role: "firstmate" }),
+    const gm = vi.fn(() => "card-gm-4");
+    const gmTool = piToolOf(
+      createEmitCardTool(gm, undefined, { role: "gm" }),
     ) as unknown as AnyTool;
-    await fmTool.execute("f1", { ...card, reads: ["quota.snapshot"], sql: ["v_usage_v1"] });
-    expect(firstmate).toHaveBeenCalledWith({
+    await gmTool.execute("f1", { ...card, reads: ["quota.snapshot"], sql: ["v_usage_v1"] });
+    expect(gm).toHaveBeenCalledWith({
       ...card,
       actions: [],
       reads: ["quota.snapshot"],
       sql: ["v_usage_v1"],
     });
-    await expect(fmTool.execute("f2", { ...card, reads: ["crew.counts"] })).rejects.toThrow(
-      /Card refused: reads names "crew\.counts", which is not a read a card may use/,
+    await expect(gmTool.execute("f2", { ...card, reads: ["studio.counts"] })).rejects.toThrow(
+      /Card refused: reads names "studio\.counts", which is not a read a card may use/,
     );
-    expect(firstmate).toHaveBeenCalledTimes(1);
+    expect(gm).toHaveBeenCalledTimes(1);
   });
 
   it("forwards the author's width hint, which only names a wider card", async () => {
@@ -533,10 +533,10 @@ describe("createEmitCardTool", () => {
     });
   });
 
-  it("forwards task_id and related from the Firstmate's schema", async () => {
-    const onCard = vi.fn(() => "card-fm-2");
+  it("forwards task_id and related from the GM's schema", async () => {
+    const onCard = vi.fn(() => "card-gm-2");
     const tool = piToolOf(
-      createEmitCardTool(onCard, undefined, { role: "firstmate" }),
+      createEmitCardTool(onCard, undefined, { role: "gm" }),
     ) as unknown as AnyTool;
     await tool.execute("t1", {
       title: "Note",
@@ -551,23 +551,23 @@ describe("createEmitCardTool", () => {
       taskId: "t9",
       reviewTaskId: "review-1",
     });
-    // INF-2714: the tasks a note mentions, trimmed and named once.
+    // The tasks a note mentions, trimmed and named once.
     await tool.execute("t2", {
       title: "Note",
       body: "x",
-      related: [" INF-2711 ", "t9", "INF-2711"],
+      related: [" HGM-2711 ", "t9", "HGM-2711"],
     });
     expect(onCard).toHaveBeenLastCalledWith({
       title: "Note",
       body: "x",
       actions: [],
-      relatedTaskIds: ["INF-2711", "t9"],
+      relatedTaskIds: ["HGM-2711", "t9"],
     });
   });
 
   it("delivers a picture the body names as a served copy and a record, not a path", async () => {
-    const cwd = scratchDir("fm-card-tool-shot-");
-    const dir = join(scratchDir("fm-card-tool-copies-"), "cards");
+    const cwd = scratchDir("gm-card-tool-shot-");
+    const dir = join(scratchDir("gm-card-tool-copies-"), "cards");
     const png = Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
       "base64",
@@ -610,16 +610,16 @@ describe("createEmitCardTool", () => {
 
 describe("createCloseCardTool", () => {
   it("forwards card_id and optional reason", async () => {
-    const onClose = vi.fn(() => 'Closed card "Stale preview" (card-fm-1-abc).');
+    const onClose = vi.fn(() => 'Closed card "Stale preview" (card-gm-1-abc).');
     const tool = piToolOf(createCloseCardTool(onClose)) as unknown as AnyTool;
     expect(tool.name).toBe(CLOSE_CARD_TOOL_NAME);
     expect(tool.description).toContain("Close a decision only when the choice no longer applies");
     const result = await tool.execute("t1", {
-      card_id: "card-fm-1-abc",
+      card_id: "card-gm-1-abc",
       reason: "prototype superseded",
     });
     expect(onClose).toHaveBeenCalledWith({
-      cardId: "card-fm-1-abc",
+      cardId: "card-gm-1-abc",
       reason: "prototype superseded",
     });
     expect(result.content[0]?.text).toContain("Closed card");
@@ -637,7 +637,7 @@ describe("file-backed card bodies", () => {
           cards.push(card);
           return "card-t1-answer";
         },
-        lintCrewmateCard,
+        lintHelperCard,
         { cardBodiesDir: dir },
       ),
     ) as unknown as AnyTool;
@@ -661,7 +661,7 @@ describe("file-backed card bodies", () => {
     const path = join(dir, "diagram.html");
     const onCard = vi.fn();
     const tool = piToolOf(
-      createEmitCardTool(onCard, lintCrewmateCard, { cardBodiesDir: dir }),
+      createEmitCardTool(onCard, lintHelperCard, { cardBodiesDir: dir }),
     ) as unknown as AnyTool;
     const body = (width: number) =>
       `<p>A diagram.</p><figure><svg viewBox="0 0 ${width} 200" width="100%"><text style="font-size:11px">Label</text></svg></figure>`;
@@ -676,7 +676,7 @@ describe("file-backed card bodies", () => {
     expect(onCard).toHaveBeenCalledOnce();
   });
 
-  it("requires exactly one body source and never permits Firstmate file reads", async () => {
+  it("requires exactly one body source and never permits GM file reads", async () => {
     const onCard = vi.fn();
     const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
     for (const params of [{}, { body: "", body_file: "answer.html" }]) {
@@ -687,18 +687,18 @@ describe("file-backed card bodies", () => {
     await expect(
       tool.execute("bad", { title: "Answer", body_file: "answer.html" }),
     ).rejects.toThrow(/no card body folder/);
-    const firstmate = piToolOf(
-      createEmitCardTool(onCard, undefined, { role: "firstmate" }),
+    const gm = piToolOf(
+      createEmitCardTool(onCard, undefined, { role: "gm" }),
     ) as unknown as AnyTool;
-    expect(firstmate.parameters.properties).not.toHaveProperty("body_file");
-    await expect(
-      firstmate.execute("bad", { title: "Answer", body_file: "answer.html" }),
-    ).rejects.toThrow(/the GM's cards use inline/);
+    expect(gm.parameters.properties).not.toHaveProperty("body_file");
+    await expect(gm.execute("bad", { title: "Answer", body_file: "answer.html" })).rejects.toThrow(
+      /the GM's cards use inline/,
+    );
     expect(onCard).not.toHaveBeenCalled();
   });
 });
 
-it("binds file emission through the runtime-neutral crewmate delegate and preserves pictures", async () => {
+it("binds file emission through the runtime-neutral helper delegate and preserves pictures", async () => {
   const dir = scratchDir("body-file-bound-");
   const cwd = scratchDir("body-file-pictures-");
   const copies = scratchDir("body-file-copies-");
@@ -729,7 +729,7 @@ it("binds file emission through the runtime-neutral crewmate delegate and preser
   expect(onCard).toHaveBeenCalledOnce();
 });
 
-it("offers the browser button only to a crewmate whose task has its own browser", async () => {
+it("offers the browser button only to a helper whose task has its own browser", async () => {
   const onCard = vi.fn((_card: DeclaredCardInput) => "card-t1-try");
   const browser = {
     navigate: vi.fn(async () => ({ text: "" })),
@@ -754,11 +754,11 @@ it("offers the browser button only to a crewmate whose task has its own browser"
   expect(without.parameters.properties).not.toHaveProperty("browser_button");
   await without.run({ ...card, browser_button: "Try it" });
   expect(onCard.mock.calls[1]?.[0]).not.toHaveProperty("browserButton");
-  const firstmate = createEmitCardTool(onCard, undefined, { role: "firstmate" });
-  expect(firstmate.parameters.properties).not.toHaveProperty("browser_button");
+  const gm = createEmitCardTool(onCard, undefined, { role: "gm" });
+  expect(gm.parameters.properties).not.toHaveProperty("browser_button");
 });
 
-it('carries a crewmate\'s request that the captain take its browser over (docs/task-browser.md, "Asking for help")', async () => {
+it('carries a helper\'s request that the person take its browser over (docs/task-browser.md, "Asking for help")', async () => {
   const onCard = vi.fn((_card: DeclaredCardInput) => "card-t1-sign-in");
   const browser = {
     navigate: vi.fn(async () => ({ text: "" })),
@@ -793,7 +793,7 @@ it('carries a crewmate\'s request that the captain take its browser over (docs/t
   // Its rules ride its own top-level description, which a Claude model reads.
   expect(description).toContain('{ kind: "open", target: "browser" }');
   expect(description).toContain("never permission to buy, pay or submit");
-  // The final submission is the captain's, and the card is its review
+  // The final submission is the person's, and the card is its review
   // (docs/task-browser.md, "A final submission"); what the review names is
   // the browser's to say, held in browserCommands.test.ts.
   expect(description).toContain("is the user's to make: prepare it up to its last step");
@@ -817,7 +817,7 @@ it('carries a crewmate\'s request that the captain take its browser over (docs/t
   await without.run({ ...request, actions: [{ id: "ok", label: "Looks right", default: true }] });
   expect(onCard.mock.calls[1]?.[0]).not.toHaveProperty("browserHandoff");
   expect(
-    lintFirstmateCard(
+    lintGmCard(
       {
         title: "Sign in for the helper",
         body: "<p>The helper needs your sign-in.</p>",
@@ -837,11 +837,11 @@ it('carries a crewmate\'s request that the captain take its browser over (docs/t
   ).toContain("only that task's helper may ask the user to take over");
 });
 
-// docs/fleet.md, "A folder that is not there": the first mate's Choose folder button.
-it("carries the first mate's folder flag on an open effect to projects, and refuses it elsewhere", async () => {
-  const onCard = vi.fn((_card: EmittedCard) => "card-fm-1");
+// docs/fleet.md, "A folder that is not there": the GM's Choose folder button.
+it("carries the GM's folder flag on an open effect to projects, and refuses it elsewhere", async () => {
+  const onCard = vi.fn((_card: EmittedCard) => "card-gm-1");
   const tool = piToolOf(
-    createEmitCardTool(onCard, undefined, { role: "firstmate" }),
+    createEmitCardTool(onCard, undefined, { role: "gm" }),
   ) as unknown as AnyTool;
   const ask = (target: string) => ({
     title: "Which folder is meter?",
@@ -869,9 +869,9 @@ it("carries the first mate's folder flag on an open effect to projects, and refu
 // A user's report: a card's sign-in naming GitHub by its kind, "github", opened
 // GitHub Enterprise's key form for https://github/settings/tokens/new.
 it("sends a card's GitHub sign-in named by its kind as github.com, and refuses one that names no sign-in", async () => {
-  const onCard = vi.fn((_card: EmittedCard) => "card-fm-1");
+  const onCard = vi.fn((_card: EmittedCard) => "card-gm-1");
   const tool = piToolOf(
-    createEmitCardTool(onCard, undefined, { role: "firstmate" }),
+    createEmitCardTool(onCard, undefined, { role: "gm" }),
   ) as unknown as AnyTool;
   const ask = (signIn: string) => ({
     title: "Sign in to GitHub",
@@ -902,7 +902,7 @@ it("sends a card's GitHub sign-in named by its kind as github.com, and refuses o
   expect(onCard).toHaveBeenCalledTimes(2);
 });
 
-// INF-1849 piece 2: the crewmate's word that a saved sign-in did not sign its page in.
+// The helper's word that a saved sign-in did not sign its page in.
 it("carries saved_failed inside browser_handoff, and browser_sign_in beside it, to the declared handoff", async () => {
   const onCard = vi.fn((_card: DeclaredCardInput) => "card-1");
   const browser = {
@@ -942,7 +942,7 @@ it("carries saved_failed inside browser_handoff, and browser_sign_in beside it, 
   await tool.run(request);
   expect(onCard.mock.calls[1]?.[0]).toMatchObject({ browserHandoff: request.browser_handoff });
   expect(onCard.mock.calls[1]?.[0]?.browserHandoff).not.toHaveProperty("savedFailed");
-  // INF-4585's plan: the sign-in mark rides its own top-level field into the same handoff.
+  // A plan: the sign-in mark rides its own top-level field into the same handoff.
   await tool.run({ ...request, browser_sign_in: true });
   expect(onCard.mock.calls[2]?.[0]?.browserHandoff).toEqual({
     ...request.browser_handoff,
@@ -952,10 +952,10 @@ it("carries saved_failed inside browser_handoff, and browser_sign_in beside it, 
   expect(onCard).toHaveBeenCalledTimes(3);
 });
 
-// INF-8894's approved plan, part 3: a crewmate's card opens an account's
+// An approved plan, part 3: a helper's card opens an account's
 // allowance reader sheet filled in with the reader it wrote, and only the
-// captain's Save sets it (docs/quota.md, "Offering a reader").
-it("opens a crewmate's reader in its account's allowance reader sheet, and refuses one that names no account or another target", async () => {
+// person's Save sets it (docs/quota.md, "Offering a reader").
+it("opens a helper's reader in its account's allowance reader sheet, and refuses one that names no account or another target", async () => {
   const onCard = vi.fn((_card: EmittedCard) => "card-t1-1");
   const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
   const command = "sh ~/kept/hub-allowance.sh";
@@ -999,9 +999,9 @@ it("opens a crewmate's reader in its account's allowance reader sheet, and refus
   expect(onCard).toHaveBeenCalledOnce();
 });
 
-// Outside request #385: a crewmate's card asked for the HeyGM command switch,
+// Outside request #385: a helper's card asked for the HeyGM command switch,
 // and its Open Settings button opened Settings on General with nothing to say where.
-it("carries a Settings row on a crewmate's and the first mate's open effect, and refuses a place Settings lacks naming the ones it has", async () => {
+it("carries a Settings row on a helper's and the GM's open effect, and refuses a place Settings lacks naming the ones it has", async () => {
   const card = (effect: Record<string, unknown>) => ({
     title: "Turn on the HeyGM Inbox",
     body: "<p>I need the Inbox switch on so your scripts can send me notes.</p>",
@@ -1010,10 +1010,10 @@ it("carries a Settings row on a crewmate's and the first mate's open effect, and
       { id: "not-now", label: "Not now", declines: true },
     ],
   });
-  for (const role of ["crewmate", "firstmate"] as const) {
+  for (const role of ["helper", "gm"] as const) {
     const onCard = vi.fn((_card: EmittedCard) => "card-1");
     const tool = piToolOf(
-      createEmitCardTool(onCard, undefined, role === "firstmate" ? { role } : undefined),
+      createEmitCardTool(onCard, undefined, role === "gm" ? { role } : undefined),
     ) as unknown as AnyTool;
     await tool.execute(
       "t1",
@@ -1051,7 +1051,7 @@ it("carries a Settings row on a crewmate's and the first mate's open effect, and
   }
 });
 
-// INF-9094 part 4: oversized card body prints its measured length beside the 64 KB limit.
+// Oversized card body prints its measured length beside the 64 KB limit.
 it("prints the body's character count beside the 64 KB limit when a card body is too large", async () => {
   const onCard = vi.fn((_card: DeclaredCardInput) => "card-1");
   const tool = bindTool(EMIT_CARD_TOOL, { onCard, taskId: "t1" });

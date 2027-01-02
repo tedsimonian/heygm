@@ -11,11 +11,11 @@ import {
   MINI,
   REAL_GIT_WAIT,
 } from "../../../tests/helpers/computerMoveHome";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { deferred } from "../../../tests/helpers/deferred";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import type { TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
-import { CONTEXT_CONTINUE_TEXT } from "./crewRenewals";
+import { CONTEXT_CONTINUE_TEXT } from "./studioRenewals";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -23,11 +23,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-1713, “Moving a started task” in docs/helper.md: Moves between reachable computers wait for a safe pause and carry the working copy.
+// “Moving a started task” in docs/work-mode.md: Moves between reachable computers wait for a safe pause and carry the working copy.
 // Keep the real-Git integration budget (docs/test-cohorts.md).
-describe("a started task moves to another computer (INF-1713, real git)", {
+describe("a started task moves to another computer (HGM-1713, real git)", {
   timeout: 10_000,
 }, () => {
   const { startedHere, relaunched } = computerMoveHome();
@@ -37,7 +37,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     const asked = await h.supervisor.moves.requestComputerMove(
       h.taskId,
       "Kun's Mac mini",
-      "captain",
+      "person",
     );
     expect(asked.ok).toBe(true);
     expect(asked.text).toContain("once its helper's current turn ends");
@@ -47,25 +47,25 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         to: "Kun's Mac mini",
         state: "waiting",
         waitingFor: ["its helper's current turn ends"],
-        waitingForSaid: [{ m: "crewmateMoveTurnEnds" }],
+        waitingForSaid: [{ m: "helperMoveTurnEnds" }],
         messages: "reach",
       },
     });
     // The Mac mini goes out of reach: the turn ends on its own, and the
-    // task does not move until it is back. A waiting move holds no turn
-    // (INF-7437): a steer meanwhile starts its next turn here, and the move
+    // task does not move until it is back. A waiting move holds no turn:
+    // a steer meanwhile starts its next turn here, and the move
     // then waits for that turn too.
     h.reach.mini = false;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect(h.crewmate.promptCalls[1]).toContain("Check the header too.");
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    expect(h.helper.promptCalls[1]).toContain("Check the header too.");
     await h.supervisor.watch.sweepGates(Date.now());
     expect(h.supervisor.moves.computerMoveFacts(h.tasks.get(h.taskId) as TaskRecord)).toEqual({
       computerMove: {
@@ -74,8 +74,8 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         state: "waiting",
         waitingFor: ["its helper's current turn ends", "Kun's Mac mini is in reach"],
         waitingForSaid: [
-          { m: "crewmateMoveTurnEnds" },
-          { m: "crewmateMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
+          { m: "helperMoveTurnEnds" },
+          { m: "helperMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
         ],
         messages: "reach",
       },
@@ -83,13 +83,13 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.reach.mini = true;
     await h.supervisor.watch.sweepGates(Date.now());
     expect(h.moveIn).not.toHaveBeenCalled();
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
 
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
     }, REAL_GIT_WAIT);
-    expect(h.crewmate.promptCalls).toHaveLength(2);
+    expect(h.helper.promptCalls).toHaveLength(2);
     const work = join(h.there, "work");
     expect(await git(work, ["log", "-1", "--format=%s"])).toBe("fix: meter unit");
     expect(await git(work, ["diff", "--cached", "--name-only"])).toBe("staged.ts");
@@ -106,12 +106,12 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(h.opened[0]).toMatchObject({ machine: MINI });
     // Never the conversation it left here.
     expect(JSON.stringify(h.opened[0])).not.toContain("s1.jsonl");
-    // INF-14952 part A: it goes on there at once, told it moved, and words
+    // It goes on there at once, told it moved, and words
     // sent meanwhile reach that turn.
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
     expect(h.boot.promptCalls[0]).toContain("your task moved to Kun's Mac mini");
     expect(h.boot.promptCalls[0]).toContain(CONTEXT_CONTINUE_TEXT);
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the footer too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the footer too.")).toBe(
       "mid-turn",
     );
     await vi.waitFor(
@@ -127,39 +127,39 @@ describe("a started task moves to another computer (INF-1713, real git)", {
   });
 
   it("moves at the turn's end before a job result that came in during that turn, which reaches the new conversation", async () => {
-    // INF-7437: the move still claims the safe pause; a message waiting at
+    // The move still claims the safe pause; a message waiting at
     // that boundary never starts a new turn here ahead of it.
     const h = await startedHere();
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     h.supervisor.watch.deliverJobResult(h.taskId, {
       facts: {
         kind: "job-exit",
-        to: "crewmate",
+        to: "helper",
         jobId: "j1",
         command: "pnpm test meter",
         exitCode: 0,
         durationMs: 1000,
       },
     });
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
     }, REAL_GIT_WAIT);
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
     expect(h.boot.promptCalls[0]).toContain("pnpm test meter");
-    expect(h.crewmate.promptCalls).toHaveLength(1);
+    expect(h.helper.promptCalls).toHaveLength(1);
     await h.supervisor.disposeAll();
   });
 
-  it("moves before a job's exit reaches an idle crewmate, which hears it on the new computer", async () => {
-    // The captain's approved plan for long heavy-run line waits, part 3: a heavy run
+  it("moves before a job's exit reaches an idle helper, which hears it on the new computer", async () => {
+    // The person's approved plan for long heavy-run line waits, part 3: a heavy run
     // the line refused for the move ends its command, and that exit must not wake
-    // the crewmate to run it again on the computer it leaves.
+    // the helper to run it again on the computer it leaves.
     const jobs = { running: true };
     const h = await startedHere({ jobs });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
@@ -169,7 +169,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.supervisor.watch.deliverJobResult(h.taskId, {
       facts: {
         kind: "job-exit",
-        to: "crewmate",
+        to: "helper",
         jobId: "j1",
         command: "heygm-load-axi run --processors 6 --memory-mib 10240 -- pnpm test",
         exitCode: 1,
@@ -182,41 +182,41 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     }, REAL_GIT_WAIT);
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
     expect(h.boot.promptCalls[0]).toContain("heygm-load-axi run");
-    expect(h.crewmate.promptCalls).toHaveLength(1);
+    expect(h.helper.promptCalls).toHaveLength(1);
     await h.supervisor.disposeAll();
   });
 
   it("cancels a move that has not started crossing, and the task carries on where it is", async () => {
     const h = await startedHere();
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).toEqual({
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).toEqual({
       ok: true,
       text: `${h.tasks.get(h.taskId)?.key} "Fix the meter" stays on ${HERE.this}.`,
     });
-    h.crewmate.finishPrompt();
-    // INF-15034: the crewmate hears once, in its next turn, that the move was called off.
+    h.helper.finishPrompt();
+    // The helper hears once, in its next turn, that the move was called off.
     await vi.waitFor(
       () =>
-        expect(h.crewmate.promptCalls.at(-1)).toContain(
+        expect(h.helper.promptCalls.at(-1)).toContain(
           `Your task's move to Kun's Mac mini was called off. It stays on ${HERE.this}`,
         ),
       REAL_GIT_WAIT,
     );
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
-    expect(h.crewmate.promptCalls.at(-1)).toContain("Check the header too.");
+    expect(h.helper.promptCalls.at(-1)).toContain("Check the header too.");
     expect(h.moveIn).not.toHaveBeenCalled();
     expect(h.tasks.get(h.taskId)).toMatchObject({ deviceId: null, worktreeDir: h.cwd });
     await h.supervisor.disposeAll();
   });
 
-  // The captain's approved plan for long heavy-run line waits, part 3: the line the task
+  // The person's approved plan for long heavy-run line waits, part 3: the line the task
   // leaves hears of the move and of its cancel at once, not at its next load round.
   it("tells the line the task leaves at once when its move is asked and when it is cancelled", async () => {
     const moveChangedLine = vi.fn((_computerId: string) => ({
@@ -224,22 +224,22 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       applied: Promise.resolve(),
     }));
     const h = await startedHere({ moveChangedLine });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     expect(moveChangedLine.mock.calls).toEqual([[RUNS_ON_THIS_MAC]]);
-    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).ok).toBe(true);
     expect(moveChangedLine.mock.calls).toEqual([[RUNS_ON_THIS_MAC], [RUNS_ON_THIS_MAC]]);
     // Confirmed at once, the cancel keeps nothing waiting on the task.
     expect(h.tasks.get(h.taskId)?.shape?.move_cancel).toBeUndefined();
     expect(
       h.supervisor.moves.computerMoveFacts(h.tasks.get(h.taskId) as TaskRecord).computerMove,
     ).toBeUndefined();
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await h.supervisor.disposeAll();
   });
 
-  // The captain's choice on the review of this part: a move or its cancel counts only
+  // The person's choice on the review of this part: a move or its cancel counts only
   // once the line it leaves confirmed it; until then the answer says so, the move does
-  // not look for its pause, and what waits for the crewmate stays.
+  // not look for its pause, and what waits for the helper stays.
   it("holds a move its source line has not answered yet on every look, and moves once that line answers", async () => {
     const confirmed = deferred<boolean>();
     const applied = deferred<void>();
@@ -250,11 +250,11 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     const h = await startedHere({ moveChangedLine });
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
     const handle = `${record().key} "Fix the meter"`;
-    const asked = h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain");
+    const asked = h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person");
     // Before the line's first reply: the record already holds the move back.
     await vi.waitFor(() => expect(moveChangedLine).toHaveBeenCalled());
     expect(record().shape?.computer_move).toMatchObject({ phase: "waiting", unconfirmed: true });
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
@@ -265,7 +265,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     const view = h.supervisor.moves.computerMoveFacts(record()).computerMove;
     expect(view?.waitingFor).toEqual([`${HERE.this} confirms the move`]);
     expect(view?.waitingForSaid).toEqual([
-      { m: "crewmateMoveSourceConfirms", a: { computer: { m: "placeThisComputer" } } },
+      { m: "helperMoveSourceConfirms", a: { computer: { m: "placeThisComputer" } } },
     ]);
     confirmed.resolve(false);
     expect(await asked).toEqual({
@@ -284,8 +284,8 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       applied: new Promise<void>(() => {}),
     }));
     const h = await startedHere({ moveChangedLine: unanswered });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    h.helper.finishPrompt();
     await h.supervisor.disposeAll();
 
     const applied = deferred<void>();
@@ -306,7 +306,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     await fresh.disposeAll();
   });
 
-  it("holds what waits for the crewmate while the line it stays on has not confirmed the cancel", async () => {
+  it("holds what waits for the helper while the line it stays on has not confirmed the cancel", async () => {
     const cancelApplied = deferred<void>();
     const moveChangedLine = vi.fn((_computerId: string) =>
       moveChangedLine.mock.calls.length === 1
@@ -316,8 +316,8 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     const h = await startedHere({ moveChangedLine });
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
     const handle = `${record().key} "Fix the meter"`;
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).toEqual({
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).toEqual({
       ok: true,
       text: `Asked to cancel ${handle}'s move; ${HERE.this} has not confirmed the cancel yet, so its heavy runs there are refused and messages to it wait until ${HERE.this} answers.`,
     });
@@ -325,8 +325,8 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       h.tasks
         .timeline(h.taskId)
         .map((event) => (event.data as { said?: { m: string } } | undefined)?.said?.m);
-    expect(said()).toContain("crewmateMoveCancelAsked");
-    expect(said()).not.toContain("crewmateMoveCancelled");
+    expect(said()).toContain("helperMoveCancelAsked");
+    expect(said()).not.toContain("helperMoveCancelled");
     const view = h.supervisor.moves.computerMoveFacts(record()).computerMove;
     expect(view).toEqual({
       from: HERE.this,
@@ -337,21 +337,21 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       messages: "wait",
     });
     expect(view && computerMoveLine(view)).toBe(m.recordMoveCancelling({ computer: HERE.this }));
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "recorded-held",
     );
     await h.supervisor.watch.sweepGates(Date.now());
-    expect(h.crewmate.promptCalls).toHaveLength(1);
+    expect(h.helper.promptCalls).toHaveLength(1);
     cancelApplied.resolve();
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2));
-    expect(h.crewmate.promptCalls[1]).toContain("Check the header too.");
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2));
+    expect(h.helper.promptCalls[1]).toContain("Check the header too.");
     expect(record().shape?.move_cancel).toBeUndefined();
-    expect(said()).toContain("crewmateMoveCancelConfirmed");
+    expect(said()).toContain("helperMoveCancelConfirmed");
     expect(h.supervisor.moves.computerMoveFacts(record()).computerMove).toBeUndefined();
     expect(h.moveIn).not.toHaveBeenCalled();
     await h.supervisor.disposeAll();
@@ -372,10 +372,10 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     );
     const h = await startedHere({ moveChangedLine });
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    const cancelled = h.supervisor.moves.cancelComputerMove(h.taskId, "captain");
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    const cancelled = h.supervisor.moves.cancelComputerMove(h.taskId, "person");
     await vi.waitFor(() => expect(moveChangedLine).toHaveBeenCalledTimes(2));
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     expect(record().shape?.move_cancel).toBeUndefined();
     // The cancel's own first reply comes only now, after the move was asked again.
     cancelConfirmed.resolve(true);
@@ -384,7 +384,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       text: `${record().key} "Fix the meter"'s move was asked for again before ${HERE.this} confirmed the cancel, so that move stands.`,
     });
     const lane = vi.spyOn(h.supervisor.watch, "deliverLane");
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
@@ -402,10 +402,8 @@ describe("a started task moves to another computer (INF-1713, real git)", {
 
   it("leaves the task and its work where they were when the destination cannot take it", async () => {
     const h = await startedHere({ moveIn: "fail" });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "firstmate")).ok).toBe(
-      true,
-    );
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "gm")).ok).toBe(true);
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined(),
       REAL_GIT_WAIT,
@@ -416,33 +414,33 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContain(
       `its move to Kun's Mac mini did not finish: the Mac mini's disk is full. It stays on ${HERE.this}`,
     );
-    // INF-15034: the crewmate hears once, in its next turn, that the move did not finish.
+    // The helper hears once, in its next turn, that the move did not finish.
     await vi.waitFor(
       () =>
-        expect(h.crewmate.promptCalls.at(-1)).toContain(
+        expect(h.helper.promptCalls.at(-1)).toContain(
           "Your task's move to Kun's Mac mini did not finish: the Mac mini's disk is full.",
         ),
       REAL_GIT_WAIT,
     );
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    await h.supervisor.steer.steerCrewmate(h.taskId, "carry on");
+    await h.supervisor.steer.steerHelper(h.taskId, "carry on");
     await vi.waitFor(
-      () => expect(h.crewmate.promptCalls.at(-1)).toContain("carry on"),
+      () => expect(h.helper.promptCalls.at(-1)).toContain("carry on"),
       REAL_GIT_WAIT,
     );
     expect(h.opened).toHaveLength(0);
     await h.supervisor.disposeAll();
   });
 
-  // INF-1772 R11 added the move between two computers that run work.
+  // An earlier task added the move between two computers that run work.
   it("moves from one computer that runs work to another, and removes the copy it left", async () => {
     const h = await startedHere();
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
@@ -453,9 +451,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "firstmate")).ok).toBe(
-      true,
-    );
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "gm")).ok).toBe(true);
     await h.supervisor.watch.sweepGates(Date.now());
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(AIR);
@@ -477,7 +473,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(h.retireMoved).toHaveBeenLastCalledWith(MINI, h.taskId, expect.any(Number));
     expect(existsSync(h.thereOf(MINI))).toBe(false);
     expect(h.opened.map((spec) => spec.machine)).toEqual([MINI, AIR]);
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
     await vi.waitFor(() => expect(h.boots[1]?.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
@@ -487,22 +483,20 @@ describe("a started task moves to another computer (INF-1713, real git)", {
   });
 
   it("carries the ignored files the move names to keep", async () => {
-    // R7, the captain: "Build the planned way to name ignored files that must move".
+    // R7, the person: "Build the planned way to name ignored files that must move".
     const h = await startedHere();
     writeFileSync(join(h.cwd, ".gitignore"), ".env.local\nbuild/\n");
     writeFileSync(join(h.cwd, ".env.local"), "METER_KEY=local\n");
     mkdirSync(join(h.cwd, "build"));
     writeFileSync(join(h.cwd, "build", "meter.js"), "built\n");
     expect(
-      (await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "firstmate", [".env.local"]))
-        .ok,
+      (await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "gm", [".env.local"])).ok,
     ).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.computer_move?.keep).toEqual([".env.local"]);
     expect(
-      (await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "firstmate", ["../elsewhere"]))
-        .text,
+      (await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "gm", ["../elsewhere"])).text,
     ).toContain("is already moving");
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();

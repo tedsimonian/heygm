@@ -27,7 +27,7 @@ import { toolsFingerprint } from "../../src/core/pi/piResources.ts";
 import { createPiSessionFactory } from "../../src/core/pi/session.ts";
 import { TICK_PERIOD_MS, Ticker } from "../../src/core/orchestrator/ticker.ts";
 import { BoundsWatcher } from "../../src/core/session/bounds.ts";
-import { FIRSTMATE_MAX_OUTPUT_TOKENS } from "../../src/core/orchestrator/seat.ts";
+import { GM_MAX_OUTPUT_TOKENS } from "../../src/core/orchestrator/seat.ts";
 import type {
   ModelSession,
   SessionBinding,
@@ -67,7 +67,7 @@ export const hash = (value: unknown): string =>
   createHash("sha256")
     .update(typeof value === "string" ? value : JSON.stringify(value))
     .digest("hex");
-export type Role = "firstmate" | "builder";
+export type Role = "gm" | "builder";
 export type AccountModel = {
   accountId: string;
   accountLabel: string;
@@ -78,7 +78,7 @@ export type AccountModel = {
 export type Limits = {
   calls: number;
   inputTokens: number;
-  firstmateCalls: number;
+  gmCalls: number;
   builderCalls: number;
   requestMs: number;
   caseMs: number;
@@ -110,11 +110,11 @@ export const LIMITS: Limits = {
   // Reservations count UTF-8 bytes as tokens (`reservation`), far above what a run reads.
   // Approval handoff's full 62-call plan reserves about 11.5M at its 2026-10-03 prompt sizes.
   inputTokens: 12_000_000,
-  firstmateCalls: 6,
+  gmCalls: 6,
   builderCalls: 4,
   requestMs: 300_000,
   caseMs: 600_000,
-  outputTokens: FIRSTMATE_MAX_OUTPUT_TOKENS,
+  outputTokens: GM_MAX_OUTPUT_TOKENS,
   retries: 0,
   providerReruns: 2,
   toolResultBytes: 16_384,
@@ -125,7 +125,7 @@ export type Sheet = {
   version: string;
   sourceHash: string;
   module: string;
-  /** How the evaluated crewmates reach the app's tools (docs/account-evaluation.md, "Tools or commands"). */
+  /** How the evaluated helpers reach the app's tools (docs/account-evaluation.md, "Tools or commands"). */
   arm: ToolArm;
   roles: Record<Role, AccountModel>;
   limits: Limits;
@@ -172,14 +172,14 @@ export type WorkspaceHost = EvalHost & {
   prepare?: () => Promise<void>;
   /** Whether the case reached the point it ends at (its first accepted story). */
   finished?: () => boolean;
-  /** The captain's pictures that ride with the brief, as they rode with the real task's. */
+  /** The person's pictures that ride with the brief, as they rode with the real task's. */
   promptImages?: SessionImage[];
   /** Keep what the score reads in `keep`, then delete the working copy and scratch home. */
   cleanup?: (keep: string) => Promise<void>;
   /**
    * The next message the case's own session takes after its turn ended, such as the production
-   * words a captain's click or reply delivers, or none to end the case. Asked at most
-   * `FOLLOW_UPS` times, each on the same session, as a running crewmate takes them.
+   * words a person's click or reply delivers, or none to end the case. Asked at most
+   * `FOLLOW_UPS` times, each on the same session, as a running helper takes them.
    */
   followUp?: () => Promise<string | undefined>;
 };
@@ -192,18 +192,18 @@ export type EvaluationModule = {
   /** Reserve enough room for full native task reads; included in the approved sheet. */
   toolResultBytes?: number;
   /**
-   * The answer cap of the module's crewmate cases, in tokens. A real crewmate's session has none;
-   * the default is the first mate's own, and an answer cut at it costs the case one request for the
+   * The answer cap of the module's helper cases, in tokens. A real helper's session has none;
+   * the default is the GM's own, and an answer cut at it costs the case one request for the
    * cut and one for each smaller piece the client then asks for.
    */
   builderOutputTokens?: number;
   /** Longer filing turns retain the same global call/input ceilings. */
-  firstmateCalls?: number;
+  gmCalls?: number;
   /** Longer working turns retain the same global call/input ceilings. */
   builderCalls?: number;
   /**
    * A module whose round runs many cases on one sheet raises the run's call and input-token
-   * ceilings; the sheet states both before the captain approves it.
+   * ceilings; the sheet states both before the person approves it.
    */
   runCalls?: number;
   runInputTokens?: number;
@@ -246,7 +246,7 @@ export type Options = {
   userData?: string;
   approvedHash?: string;
   live?: boolean;
-  claudeCrewTurn?: boolean;
+  claudeStudioTurn?: boolean;
   /** Tools unless named: the arm every case's host is prepared in. */
   arm?: ToolArm;
 };
@@ -268,10 +268,10 @@ export type Deps = {
   ) => Promise<SeatConnection>;
   registryHash?: () => string;
   scratch?: () => string;
-  /** Whether the run still runs under the Claude crewmate's client (`claudeCrewClient`). */
-  crewClient?: () => boolean;
-  /** The Claude folder that client runs in (`claudeCrewFolder`). */
-  crewFolder?: string;
+  /** Whether the run still runs under the Claude helper's client (`claudeStudioClient`). */
+  studioClient?: () => boolean;
+  /** The Claude folder that client runs in (`claudeStudioFolder`). */
+  studioFolder?: string;
   boxedComparison?: { upstream: string };
   /**
    * The environment a comparison's Claude clients start from: `hostEnv()`, whose home folder holds
@@ -294,17 +294,17 @@ function processParents(): Map<number, number> {
 }
 
 /**
- * Whether this run still runs under the Claude crewmate's client it was started from. The running
+ * Whether this run still runs under the Claude helper's client it was started from. The running
  * app holds the machine's Claude store for that client's whole life, so the evaluation's own Claude
  * clients never race the app's renewal over a single-use refresh token. The client names itself to
  * every command it runs (`CLAUDE_PID`), and the app labels every client it starts with its own
  * entrypoint (`HEYGM_ENTRYPOINT`), unlike a person's terminal session or another program's
- * SDK client; a Pi crewmate's shell carries neither. A process whose parent ends is adopted by
+ * SDK client; a Pi helper's shell carries neither. A process whose parent ends is adopted by
  * another, so a run detached from the client (`nohup`, `setsid`, a shell that exited) or outliving
  * it no longer finds the client among its ancestors. A process table that cannot be read holds
  * nothing.
  */
-export function claudeCrewClient(
+export function claudeStudioClient(
   env: NodeJS.ProcessEnv = process.env,
   parents: () => Map<number, number> = processParents,
 ): () => boolean {
@@ -328,29 +328,29 @@ export function claudeCrewClient(
   };
 }
 /**
- * The Claude folder the crewmate's client runs in: the account folder the app names to it, or the
+ * The Claude folder the helper's client runs in: the account folder the app names to it, or the
  * Terminal's `~/.claude`, which the app names by leaving the variable unset (`claudeEnvFor`).
  */
-export function claudeCrewFolder(env: NodeJS.ProcessEnv = process.env): string {
+export function claudeStudioFolder(env: NodeJS.ProcessEnv = process.env): string {
   return env.CLAUDE_CONFIG_DIR?.trim() || defaultClaudeConfigDir(env);
 }
 /**
  * The named account's Claude folder: its own, or the Terminal's `~/.claude` for an account connected
  * before accounts had folders (`claudeStoreDirOf`), so the allowance spent is the account's the
- * captain approved on the sheet. The running app leases only the folder of the crewmate's client, for
+ * person approved on the sheet. The running app leases only the folder of the helper's client, for
  * that client's life, so an account whose folder is any other is refused: there the app's own renewal
  * could run beside the evaluation's clients over a single-use refresh token.
  */
 function leasedClaudeFolder(
   vault: AccountVault,
   named: Pick<AccountModel, "accountId" | "provider">,
-  crewFolder: string,
+  studioFolder: string,
 ): string {
   const account = vault.get(named.accountId);
   if (!account || !account.enabled || account.providerId !== named.provider || account.cutOff)
     throw new Error("Account no longer matches the approved run sheet");
   const folder = claudeStoreDirOf(vault, named.accountId);
-  if (folder === undefined || resolve(folder) !== resolve(crewFolder))
+  if (folder === undefined || resolve(folder) !== resolve(studioFolder))
     throw new Error("A live Claude run must name the account the Claude helper's client runs on");
   return folder;
 }
@@ -358,14 +358,14 @@ function leasedClaudeFolder(
 export function claudeRoleFolders(
   userData: string,
   roles: Record<Role, AccountModel>,
-  crewFolder: string,
+  studioFolder: string,
 ): Partial<Record<Role, string>> {
   const vault = evaluationVault(userData);
   const folders: Partial<Record<Role, string>> = {};
-  for (const role of ["firstmate", "builder"] as const) {
+  for (const role of ["gm", "builder"] as const) {
     const named = roles[role];
     if (named.backend !== "claude") continue;
-    folders[role] = leasedClaudeFolder(vault, named, crewFolder);
+    folders[role] = leasedClaudeFolder(vault, named, studioFolder);
   }
   return folders;
 }
@@ -383,7 +383,7 @@ const CASE_CUTS = new Set([
  * a turn whose request the provider refused before it began, as Claude's client reports a 503.
  */
 const PROVIDER_STOPS = new Set(["provider failure", "no observed model request"]);
-/** Why a live Claude run stopped once it no longer ran under the crewmate's client. */
+/** Why a live Claude run stopped once it no longer ran under the helper's client. */
 export const CLIENT_ENDED = "Claude helper client ended";
 
 const credentialPattern =
@@ -444,28 +444,28 @@ function evaluationVault(userData: string): AccountVault {
 }
 export function accountModels(
   userData: string,
-  firstmate?: { accountId: string; provider: string; model: string },
+  gm?: { accountId: string; provider: string; model: string },
   builder?: { accountId: string; provider: string; model: string },
 ): Record<Role, AccountModel> {
   const vault = evaluationVault(userData);
-  if (!firstmate) {
+  if (!gm) {
     // No app migrations, PRAGMAs, or writes: exactly the two permitted settings rows.
-    const db = new Database(join(userData, "firstmate.db"), {
+    const db = new Database(join(userData, "gm.db"), {
       readonly: true,
       fileMustExist: true,
     });
     try {
       const rows = db
         .prepare(
-          "SELECT key, value FROM settings WHERE key IN ('firstmate-model', 'firstmate-account')",
+          "SELECT key, value FROM settings WHERE key IN ('gm-model', 'gm-account')",
         )
         .all() as { key: string; value: string }[];
       const settings = Object.fromEntries(rows.map((row) => [row.key, JSON.parse(row.value)]));
-      const model = settings["firstmate-model"];
-      if (!model?.provider || !model?.id || typeof settings["firstmate-account"] !== "string")
+      const model = settings["gm-model"];
+      if (!model?.provider || !model?.id || typeof settings["gm-account"] !== "string")
         throw new Error("Name GM's model and account explicitly");
-      firstmate = {
-        accountId: settings["firstmate-account"],
+      gm = {
+        accountId: settings["gm-account"],
         provider: model.provider,
         model: model.id,
       };
@@ -490,7 +490,7 @@ export function accountModels(
             : "pi",
     };
   };
-  return { firstmate: choose(firstmate), builder: choose(builder) };
+  return { gm: choose(gm), builder: choose(builder) };
 }
 
 const fingerprint = toolsFingerprint;
@@ -593,7 +593,7 @@ export function planAllowances(
   limits: Limits = LIMITS,
 ): { calls: number; inputTokens: number }[] {
   const calls = cases.map((test) => {
-    const roleLimit = test.role === "builder" ? limits.builderCalls : limits.firstmateCalls;
+    const roleLimit = test.role === "builder" ? limits.builderCalls : limits.gmCalls;
     if (test.maxCalls === undefined) return roleLimit;
     if (!Number.isSafeInteger(test.maxCalls) || test.maxCalls < 1 || test.maxCalls > roleLimit)
       throw new Error("Invalid case request allowance");
@@ -623,7 +623,7 @@ export function wholeAllowanceLimits(
   limits: Limits,
 ): Limits {
   const calls = cases.map((test) =>
-    test.maxCalls ?? (test.role === "builder" ? limits.builderCalls : limits.firstmateCalls),
+    test.maxCalls ?? (test.role === "builder" ? limits.builderCalls : limits.gmCalls),
   );
   const raised = {
     ...limits,
@@ -642,7 +642,7 @@ export function wholeAllowanceLimits(
 /**
  * A whole-task sheet's plan: every case may make its full request allowance and spend its full input
  * cap, counted from usage, never reserved from prompt bytes. A sheet past the run's ceilings is
- * refused rather than shortened, so the limits the captain approves are each case's exactly.
+ * refused rather than shortened, so the limits the person approves are each case's exactly.
  */
 export function workspacePlan(cases: number, limits: Limits): { calls: number; inputTokens: number }[] {
   const workspace = limits.workspace!;
@@ -659,7 +659,7 @@ export function inputSpent(rows: readonly TokenUsage[]): { spent: number; last: 
   return { spent: totals.reduce((sum, n) => sum + n, 0), last: totals.at(-1) ?? 0 };
 }
 /**
- * A whole-task client's environment: the host's, without the variables of the crewmate's own client
+ * A whole-task client's environment: the host's, without the variables of the helper's own client
  * that runs the evaluation (its task channel, shell prefix, session and sign-in folders), which
  * would otherwise reach the evaluated builder's commands. Production sets the client's own.
  */
@@ -714,7 +714,7 @@ export function evaluationLimits(evaluation: EvaluationModule): Limits {
     calls: evaluation.runCalls ?? LIMITS.calls,
     inputTokens: evaluation.runInputTokens ?? LIMITS.inputTokens,
     toolResultBytes: evaluation.toolResultBytes ?? LIMITS.toolResultBytes,
-    firstmateCalls: evaluation.firstmateCalls ?? LIMITS.firstmateCalls,
+    gmCalls: evaluation.gmCalls ?? LIMITS.gmCalls,
     builderCalls: evaluation.builderCalls ?? LIMITS.builderCalls,
     outputTokens: evaluation.builderOutputTokens ?? LIMITS.outputTokens,
     providerReruns: evaluation.providerReruns ?? LIMITS.providerReruns,
@@ -742,10 +742,10 @@ export async function prepareHost(
       protectedDirs,
     ),
   );
-  if (test.role === "firstmate") host.spec = { ...host.spec, tools: host.spec.tools.map(withoutEffects) };
+  if (test.role === "gm") host.spec = { ...host.spec, tools: host.spec.tools.map(withoutEffects) };
   const original = host.prompt;
   const served = servedInArm(arm, test.role, host);
-  if (comparison?.seat === "firstmate") served.prompt = original;
+  if (comparison?.seat === "gm") served.prompt = original;
   const own = served.ownShell !== undefined;
   const mismatch = armMismatch(arm, test.role, served.spec.tools, served.fenced, own);
   if (mismatch) {
@@ -780,9 +780,9 @@ export async function runEvaluation(
   )
     throw new Error("Invalid tool-result reservation");
   if (
-    !Number.isSafeInteger(limits.firstmateCalls) ||
-    limits.firstmateCalls < 1 ||
-    limits.firstmateCalls > 12
+    !Number.isSafeInteger(limits.gmCalls) ||
+    limits.gmCalls < 1 ||
+    limits.gmCalls > 12
   )
     throw new Error("Invalid GM call allowance");
   if (
@@ -852,7 +852,7 @@ export async function runEvaluation(
       saved.sourceHash !== options.sourceHash)
   )
     throw new Error("Live evaluation requires the exact approved run-sheet hash");
-  const scratch = deps.scratch ?? (() => mkdtempSync(join(tmpdir(), "fm-model-eval-")));
+  const scratch = deps.scratch ?? (() => mkdtempSync(join(tmpdir(), "gm-model-eval-")));
   const measured: Omit<Sheet["cases"][number], "calls" | "inputTokens">[] = [];
   for (const [index, test] of evaluation.cases.entries()) {
     const dir = scratch();
@@ -930,12 +930,12 @@ export async function runEvaluation(
   if (options.live && (!saved || !options.approvedHash || options.approvedHash !== sheetHash))
     throw new Error("Live evaluation requires the exact approved run-sheet hash");
   const claude = Object.values(options.roles).some((role) => role.backend === "claude");
-  const underClient = deps.crewClient ?? claudeCrewClient();
-  if (options.live && claude && (!options.claudeCrewTurn || !underClient()))
+  const underClient = deps.studioClient ?? claudeStudioClient();
+  if (options.live && claude && (!options.claudeStudioTurn || !underClient()))
     throw new Error("Claude live evaluation must run under the Claude helper's own client");
   const folders =
     options.live && claude
-      ? claudeRoleFolders(userData, options.roles, deps.crewFolder ?? claudeCrewFolder())
+      ? claudeRoleFolders(userData, options.roles, deps.studioFolder ?? claudeStudioFolder())
       : {};
   if (comparison && folders.builder) refusePlainAccount(folders.builder);
   mkdirSync(out, { recursive: true });
@@ -946,7 +946,7 @@ export async function runEvaluation(
   write(out, "run-sheet.json", { ...sheet, sheetHash });
   if (!options.live) return { sheet, sheetHash };
   // One approved sheet is one run; do not silently spend it again on the same output folder.
-  // The pid lets the crewmate hold its turn until this process exits.
+  // The pid lets the helper hold its turn until this process exits.
   write(out, "run-started.json", { sheetHash, pid: process.pid });
   const registryPath = join(userData, "accounts", "registry.json");
   const registryHash = deps.registryHash ?? (() => {
@@ -965,7 +965,7 @@ export async function runEvaluation(
   let stop: string | undefined;
   let clientEnded = false;
   let cutOpenCase: (() => void) | undefined;
-  /** A Claude run that no longer runs under the crewmate's client cuts its open case and opens no other. */
+  /** A Claude run that no longer runs under the helper's client cuts its open case and opens no other. */
   const checkClient = () => {
     if (!claude || stop || underClient()) return;
     clientEnded = true;
@@ -974,7 +974,7 @@ export async function runEvaluation(
   };
   const clock = new Ticker();
   const watcher = new BoundsWatcher(clock);
-  clock.register("claude-crew-client", TICK_PERIOD_MS, checkClient);
+  clock.register("claude-studio-client", TICK_PERIOD_MS, checkClient);
   clock.start();
   const backInShell = leaveTaskShell(out);
   const meterScratch = comparison ? scratch() : undefined;
@@ -1073,12 +1073,12 @@ export async function runEvaluation(
           // The approved plan already fits the ceilings: reserve this case's whole allowance
           // (including the growing output/tool context) BEFORE a provider can start.
           const maxTurns = intended.calls;
-          // A first mate reads a verb's help before that verb's first call, so the command form
+          // A GM reads a verb's help before that verb's first call, so the command form
           // costs it a request only where that request read help and nothing else. Its allowance
           // carries each such request, up to the first-use reads its sheet reserved, and no other:
           // a refused call then costs it the request it costs a tools seat, which a flat addition
           // would have absorbed.
-          const firstUse = !comparison && test.role === "firstmate" ? (intended.firstUseReads ?? 0) : 0;
+          const firstUse = !comparison && test.role === "gm" ? (intended.firstUseReads ?? 0) : 0;
           const helpOnly = new Map<number, boolean>();
           const allowed = () =>
             maxTurns - firstUse + Math.min(firstUse, [...helpOnly.values()].filter(Boolean).length);
@@ -1245,7 +1245,7 @@ export async function runEvaluation(
                 answered?.(shell);
                 if (refusedByApp) throw new Error(text);
                 // A line the shell answered without running a tool, or whose tool refused, ends
-                // nothing: the crewmate reads the answer and goes on, as in its own shell.
+                // nothing: the helper reads the answer and goes on, as in its own shell.
                 const answeredInShell = shell !== undefined && (shell.kind !== "call" || appRefused);
                 if (result !== "success" && !answeredInShell) {
                   cut("tool refusal or failure");
@@ -1543,7 +1543,7 @@ export async function runEvaluation(
           if (phase) await phase.finish(
             elapsedTurn || (startedTurn === undefined ? 0 : Date.now() - startedTurn),
             join(out, test.id), responses[test.id]?.endedNormally === true &&
-              (compareCase?.seat !== "firstmate" || endedAtStory),
+              (compareCase?.seat !== "gm" || endedAtStory),
           );
           if (workspace && host) {
             // The client's own transcript of the evaluated session, already copied into the case file.
@@ -1602,13 +1602,13 @@ export async function runEvaluation(
 
 /**
  * The Claude account's folder, for a run that drives the client directly (the refusal replay), only
- * where the crewmate's client runs (`leasedClaudeFolder`).
+ * where the helper's client runs (`leasedClaudeFolder`).
  */
-export function claudeAccountFolder(userData: string, accountId: string, crewFolder: string): string {
+export function claudeAccountFolder(userData: string, accountId: string, studioFolder: string): string {
   return leasedClaudeFolder(
     evaluationVault(userData),
     { accountId, provider: CLAUDE_PROVIDER_ID },
-    crewFolder,
+    studioFolder,
   );
 }
 
@@ -1717,7 +1717,7 @@ function effectOf(host: EvalHost, name: string, args: unknown, output: ToolOutpu
 }
 
 /**
- * `tool`, unless it is the first mate's settle, whose every mode but the fictional answer's close is
+ * `tool`, unless it is the GM's settle, whose every mode but the fictional answer's close is
  * answered without running. It wraps the typed tool, so a command that names it is held the same way.
  */
 function withoutEffects(tool: BoundTool): BoundTool {
@@ -1734,8 +1734,8 @@ function withoutEffects(tool: BoundTool): BoundTool {
   };
 }
 
-/** The one close an evaluation runs: a done close of a fictional answer, on no words of the captain's. */
+/** The one close an evaluation runs: a done close of a fictional answer, on no words of the person's. */
 function isFictionalAnswerClose(args: unknown): boolean {
-  const { mode, why, captain_words } = args as { mode?: string; why?: string; captain_words?: string };
-  return mode === "done" && why === "answered" && captain_words === undefined;
+  const { mode, why, person_words } = args as { mode?: string; why?: string; person_words?: string };
+  return mode === "done" && why === "answered" && person_words === undefined;
 }

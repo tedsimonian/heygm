@@ -14,12 +14,12 @@ import { type CopyOptions, copyEntry } from "./copy";
  * added beside them.
  *
  * The working folders are read from the new folder itself - the folder, its
- * top-level folders and theirs (`worktrees/<task>`, `firstmate/home`,
+ * top-level folders and theirs (`worktrees/<task>`, `gm/home`,
  * `fleet/personal`), and the same of `work/`, the folder a computer that
  * runs work keeps its own working copies in (`work/worktrees/<task>`,
- * docs/helper.md) - because the encoding loses characters: matching by a
- * prefix would also take another folder's sessions (`firstmate-3000-dev`
- * starts with `firstmate-3000-`).
+ * docs/work-mode.md) - because the encoding loses characters: matching by a
+ * prefix would also take another folder's sessions (`gm-3000-dev`
+ * starts with `gm-3000-`).
  */
 
 function folders(dir: string): string[] {

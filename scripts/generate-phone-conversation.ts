@@ -6,15 +6,15 @@ import { staleGeneratedFile } from "./github-errors.ts";
 import { ANDROID_APP_FIXTURES, ANDROID_KIT_FIXTURES, keepGenerated } from "./phone-android.ts";
 
 /**
- * INF-6366: the phone's strip and Conversation read the computer's conversation (`inf:conversation:thread`) and
- * its last turn (`inf:conversation:last-turn`). This records both as the core answers them, after the captain's
+ * The phone's strip and Conversation read the computer's conversation (`gm:conversation:thread`) and
+ * its last turn (`gm:conversation:last-turn`). This records both as the core answers them, after the person's
  * acts are written by their real owners - the capture side for messages, the card service for presses and lines -
  * so the phone package's tests replay real readings (`PhoneConversationTests`). `takeBack` is a second conversation
- * where a message was replaced before any turn read it and the replacement was then taken back (INF-6763's plan,
- * part 3; `PhoneTakeBackTests`). `sent` is a third, where the captain sent a long paste with a message and pictures
- * and a paste on lines under a card (INF-7521's plan, parts 2 and 3; `PhoneSentTests`). `notePressed` is the first
- * conversation as a phone reads it on each side of the captain's Got it on a note, for the Android Conversation that
- * reads again when the strip's page changes (INF-13078; `PhoneSessionStripTest`, `PhoneScreensTest`). The journeys'
+ * where a message was replaced before any turn read it and the replacement was then taken back (a plan,
+ * part 3; `PhoneTakeBackTests`). `sent` is a third, where the person sent a long paste with a message and pictures
+ * and a paste on lines under a card (a plan, parts 2 and 3; `PhoneSentTests`). `notePressed` is the first
+ * conversation as a phone reads it on each side of the person's Got it on a note, for the Android Conversation that
+ * reads again when the strip's page changes (`PhoneSessionStripTest`, `PhoneScreensTest`). The journeys'
  * own reply-reading rounds (`seedReplyReading`), a long question and a message that sent only a picture, are a
  * fourth, which only the Android app's screen tests replay (`PhoneScreensTest`), so they are written to its test
  * resources alone.
@@ -33,7 +33,7 @@ try {
   const { initOverflowDir, withPastedFiles } = await runner.import<typeof import("../src/core/overflow.ts")>(at("src/core/overflow.ts"));
   const { initAttachmentsDir, keepImages } = await runner.import<typeof import("../src/core/attachments.ts")>(at("src/core/attachments.ts"));
   const { prepareComposerTurn } = await runner.import<typeof import("../src/core/composerTurn.ts")>(at("src/core/composerTurn.ts"));
-  const { transcriptLines } = await runner.import<typeof import("../src/core/tasks/crewTranscript.ts")>(at("src/core/tasks/crewTranscript.ts"));
+  const { transcriptLines } = await runner.import<typeof import("../src/core/tasks/studioTranscript.ts")>(at("src/core/tasks/studioTranscript.ts"));
   const { sentFilesOf } = await runner.import<typeof import("../src/shared/attachments.ts")>(at("src/shared/attachments.ts"));
   const { readConversation } = await runner.import<typeof import("../src/core/storage/conversationRead.ts")>(at("src/core/storage/conversationRead.ts"));
   const { seedReplyReading } = await runner.import<typeof import("../tests/helpers/replyReading.ts")>(at("tests/helpers/replyReading.ts"));
@@ -57,11 +57,11 @@ try {
       now: () => clock,
       tasks,
       cardStore: new CardStore(db),
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: () => {},
       broadcastThread: () => {},
@@ -71,9 +71,9 @@ try {
       tasks.capture.openAsk({ id, text, at: tick() });
       if (reply) tasks.capture.setAskReply(id, { ...reply, eligibility: "completed" });
     };
-    const crewCard = (id: string, title: string): Card => {
+    const studioCard = (id: string, title: string): Card => {
       tick();
-      const emitted = cards.emitCrewmateCard("panel", {
+      const emitted = cards.emitHelperCard("panel", {
         id,
         title,
         body: "<p>A panel that charts the backlog.</p>",
@@ -82,30 +82,30 @@ try {
           { id: "defer", label: "Save and defer" },
         ],
       }, "model");
-      cards.closeOut({ kind: "crewmate", taskId: "panel" }, "report");
+      cards.closeOut({ kind: "helper", taskId: "panel" }, "report");
       return cards.shown(emitted) as Card;
     };
 
     message("ask-1", "can a panel track my backlog?", { text: "Yes. I started a plan for it." });
-    const plan = crewCard("plan", "A panel that charts your backlog");
+    const plan = studioCard("plan", "A panel that charts your backlog");
     tick();
     cards.resolve(plan, "build", "build");
-    const asked = crewCard("asked", "Which chart reads best?");
+    const asked = studioCard("asked", "Which chart reads best?");
     tick();
-    cards.addMessage(asked.id, "captain", "use bars, not lines");
+    cards.addMessage(asked.id, "person", "use bars, not lines");
     tick();
-    cards.addMessage(asked.id, "crewmate", "Bars it is.");
-    // The next day: a line typed under the first mate's own card, saved as a message and a card line.
+    cards.addMessage(asked.id, "helper", "Bars it is.");
+    // The next day: a line typed under the GM's own card, saved as a message and a card line.
     tick(24 * 60 * 60_000);
-    const reminders = cards.addFirstmateCard({ title: "Your reminders", body: "<p>One reminder on Friday.</p>", actions: [] });
+    const reminders = cards.addGmCard({ title: "Your reminders", body: "<p>One reminder on Friday.</p>", actions: [] });
     tick();
-    const line = cards.addMessage(reminders, "captain", "move it to Monday");
+    const line = cards.addMessage(reminders, "person", "move it to Monday");
     tasks.capture.openAsk({ id: "under-card", text: "move it to Monday", at: line.at, typedUnder: { cardId: reminders, line: line.id } });
     tasks.capture.setAskReply("under-card", { text: "Moved to Monday.", eligibility: "completed" });
     tick();
-    cards.addMessage(reminders, "firstmate", "Moved to Monday at 9:00 AM.");
+    cards.addMessage(reminders, "gm", "Moved to Monday at 9:00 AM.");
     tick();
-    const note = cards.addFirstmateCard({ title: "Usage this week", body: "<p>Light so far.</p>", actions: [] });
+    const note = cards.addGmCard({ title: "Usage this week", body: "<p>Light so far.</p>", actions: [] });
     tick();
     // A phone's reads: the cards, the strip's two rounds and the sheet's page of the default size. The press sends no
     // message, so the last turn is the same on both sides.
@@ -113,8 +113,8 @@ try {
     const beforePress = { lastTurn: tasks.capture.lastTurn(), ...asPhoneReads() };
     cards.pressNote(cards.shown(note) as Card);
     const afterPress = asPhoneReads();
-    // A card still waiting on the captain: it is no round, and the Cards view lists it from the cards the phone holds.
-    crewCard("waiting", "Which project goes first?");
+    // A card still waiting on the person: it is no round, and the Cards view lists it from the cards the phone holds.
+    studioCard("waiting", "Which project goes first?");
     message("ask-2", "also remind me to check usage on friday", {
       text: "All set. I'll remind you Friday at 9:00 AM.",
       words: "All set.\nI'll remind you Friday at 9:00 AM.",
@@ -151,8 +151,8 @@ try {
     const layout = "layout";
     sentCards.upsert({
       id: layout,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title: "Which layout reads best?",
       body: "<p>One column or two.</p>",
@@ -162,9 +162,9 @@ try {
     });
     sentCards.appendMessage({
       cardId: layout,
-      who: "captain",
+      who: "person",
       text: "like this one\n[attached 2 pictures]",
-      captainText: "like this one",
+      personText: "like this one",
       attachments: keepImages("phone-fixture-line", [
         { mimeType: "image/png", data: PIXEL, name: "IMG_2041.png" },
         { mimeType: "image/png", data: PIXEL, name: "" },
@@ -174,9 +174,9 @@ try {
     const lineFiles: MessageFile[] = [];
     sentCards.appendMessage({
       cardId: layout,
-      who: "captain",
-      text: withPastedFiles("here is the build log", [{ text: log }], lineFiles, "firstmate"),
-      captainText: "here is the build log",
+      who: "person",
+      text: withPastedFiles("here is the build log", [{ text: log }], lineFiles, "gm"),
+      personText: "here is the build log",
       files: lineFiles,
       at: tick(),
     });
@@ -189,18 +189,18 @@ try {
       id: "ask-paste",
       text: pasted.text,
       ...(pasted.receipt !== undefined ? { receipt: pasted.receipt } : {}),
-      captainText: pasted.captainText,
+      personText: pasted.personText,
       messageFiles: pasted.messageFiles,
       at: tick(),
     });
-    // Two replies under a crewmate's card as its Crewmate tab reads them: one with words and a pasted log, one the log alone.
+    // Two replies under a helper's card as its Helper tab reads them: one with words and a pasted log, one the log alone.
     seedTask(sentTasks, { id: "speed", title: "Speed up the build", status: "running" });
     for (const words of ["here is the build log", ""]) {
       const steerFiles: MessageFile[] = [];
-      const text = withPastedFiles(words, [{ text: log }], steerFiles, "crewmate");
+      const text = withPastedFiles(words, [{ text: log }], steerFiles, "helper");
       sentTasks.turns.recordSteer("speed", {
         text,
-        actor: "captain",
+        actor: "person",
         outcome: "mid-turn",
         via: "thread",
         decision: null,
@@ -216,7 +216,7 @@ try {
       lastTurn: sentTasks.capture.lastTurn(),
       strip: readConversation(sentDb, { limit: 2 }),
       thread: sentCards.messages(layout),
-      crew: transcriptLines([], "", steers, [], false),
+      studio: transcriptLines([], "", steers, [], false),
     };
     rmSync(kept, { recursive: true, force: true });
     const reading = {
@@ -240,7 +240,7 @@ try {
         if (!files.has(id)) files.set(id, String(files.size + 1).padStart(8, "0"));
         return `${name}${files.get(id)}.txt`;
       })
-      .replace(/card-fm-(\d+)-[0-9a-f]{6}\b/g, (_, n) => `card-fm-${n}`)
+      .replace(/card-gm-(\d+)-[0-9a-f]{6}\b/g, (_, n) => `card-gm-${n}`)
       .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, (id) => {
         if (!stable.has(id)) stable.set(id, `00000000-0000-4000-8000-${String(stable.size + 1).padStart(12, "0")}`);
         return stable.get(id)!;

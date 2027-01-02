@@ -11,9 +11,9 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-6207's approved plan, part 2: the welcome screen's Another computer
- * sets the first mate up on that computer over SSH, driven by keys as a
- * person does. The first mate here answers each step of the setup in turn;
+ * An approved plan, part 2: the welcome screen's Another computer
+ * sets the GM up on that computer over SSH, driven by keys as a
+ * person does. The GM here answers each step of the setup in turn;
  * the steps follow its progress, a stop offers Ask again, Set it up with
  * commands and Back, and Join by its address offers to set it up from here
  * when HeyGM is not open there.
@@ -35,7 +35,7 @@ const states = () =>
     (row) => `${row.dataset.homeStep}:${row.dataset.state}`,
   );
 
-test("Another computer sets the first mate up there over SSH, step by step, from the keyboard", async () => {
+test("Another computer sets the GM up there over SSH, step by step, from the keyboard", async () => {
   let sent = (_answer: HomeAtAnswer) => {};
   const homeAt: (HomeAtAnswer | (() => Promise<HomeAtAnswer>))[] = [
     { asks: "confirm", address: "sam@studio", line: LINE },
@@ -61,10 +61,10 @@ test("Another computer sets the first mate up there over SSH, step by step, from
   ];
   const bridge = fakeBridge({
     ...freshHome(),
-    "inf:devices:home-at": inTurn(homeAt),
-    "inf:devices:join-at": inTurn(joinAt),
-    "inf:devices:join-held": { ok: false, refused: "unreachable" },
-    "inf:devices:nearby": NEARBY_OFF,
+    "gm:devices:home-at": inTurn(homeAt),
+    "gm:devices:join-at": inTurn(joinAt),
+    "gm:devices:join-held": { ok: false, refused: "unreachable" },
+    "gm:devices:nearby": NEARBY_OFF,
   });
   await openSize();
   await openWindow(bridge);
@@ -83,11 +83,11 @@ test("Another computer sets the first mate up there over SSH, step by step, from
   expect(key.querySelector("[data-home-key-line]")?.textContent).toBe(LINE);
   expect(document.activeElement).toBe(button(key, m.devicesJoinCancel()));
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}{Enter}");
-  expect(bridge.requests("inf:devices:home-at")[1]).toEqual(["sam@studio", { confirm: LINE }]);
+  expect(bridge.requests("gm:devices:home-at")[1]).toEqual(["sam@studio", { confirm: LINE }]);
 
-  // Section: the steps follow the first mate's progress, the copy's megabytes beside Send.
+  // Section: the steps follow the GM's progress, the copy's megabytes beside Send.
   await shown("[data-home-steps]");
-  bridge.push("inf:events", [
+  bridge.push("gm:events", [
     {
       type: "device_setup",
       address: "sam@studio",
@@ -126,17 +126,17 @@ test("Another computer sets the first mate up there over SSH, step by step, from
   button(stopped, m.devicesHomeCommands());
   button(stopped, m.devicesHomeBack());
 
-  // Section: asked again, it starts there, waits for the first mate there to open, then joins.
+  // Section: asked again, it starts there, waits for the GM there to open, then joins.
   await userEvent.keyboard("{Enter}");
-  // It asks again two seconds after the first mate there was not open yet.
+  // It asks again two seconds after the GM there was not open yet.
   const stop = '[data-home-steps="connect"] [data-home-stopped]';
   await expect.poll(() => document.querySelector(stop), { timeout: 5_000 }).not.toBeNull();
   const unreached = await shown(stop);
-  expect(bridge.requests("inf:devices:join-at").map(([at]) => at)).toEqual([
+  expect(bridge.requests("gm:devices:join-at").map(([at]) => at)).toEqual([
     "sam@studio",
     "sam@studio",
   ]);
-  expect(bridge.requests("inf:devices:join-held")).toEqual([["join"]]);
+  expect(bridge.requests("gm:devices:join-held")).toEqual([["join"]]);
   expect(unreached.textContent).toContain(
     m.devicesHomeUnreachable({ computer: "studio", port: String(CONNECTION_PORT) }),
   );

@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
-import { type CrewJob, checkBackOnce, type RunningJob, timedWaitOver } from "./jobWakes";
+import { checkBackOnce, type RunningJob, type StudioJob, timedWaitOver } from "./jobWakes";
 import type { TypedWake } from "./wakes";
 
 /** What the timed waits need of the ladder's host. */
@@ -11,14 +11,14 @@ export type TimedWaitsHost = {
   inbox: InboxStore;
   hasRunningJobs?: (taskId: string) => boolean;
   oldestRunningJob?: (taskId: string) => RunningJob | undefined;
-  /** The job its crewmate's words name, with its heavy run's wait (`crewJob`). */
-  crewJob?: (taskId: string, now: number) => CrewJob | undefined;
+  /** The job its helper's words name, with its heavy run's wait (`studioJob`). */
+  studioJob?: (taskId: string, now: number) => StudioJob | undefined;
   steer(taskId: string, message: TypedWake): Promise<unknown>;
 };
 
 /**
- * The end of a started task's timed wait - a crewmate's check-back or the
- * first mate's hold - and the one steer it sends. The ladder
+ * The end of a started task's timed wait - a helper's check-back or the
+ * GM's hold - and the one steer it sends. The ladder
  * (`idleLadder.ts`) calls it from its sweep and when a hold's event comes.
  */
 export class TimedWaits {
@@ -35,9 +35,9 @@ export class TimedWaits {
   ) {}
 
   /**
-   * The timed wait of a check-back whose crewmate has not heard its time
+   * The timed wait of a check-back whose helper has not heard its time
    * yet: a card held the one gate slot, and not every card's answer starts
-   * a turn on this task (the first mate's or its reviewer's starts none).
+   * a turn on this task (the GM's or its reviewer's starts none).
    */
   checkBackGate(record: TaskRecord): TaskGate | null {
     const back = record.delivery?.checkBack;
@@ -52,7 +52,7 @@ export class TimedWaits {
 
   /**
    * A timed wait on an active task is over: the gate clears and the task
-   * hears it as one steer on its own lane, a bare check-back's too (INF-7775
+   * hears it as one steer on its own lane, a bare check-back's too (an earlier task
    * part B). The wait's end opens a new idle episode, so the turn it starts
    * is the task's own, not a ladder turn.
    */
@@ -66,7 +66,7 @@ export class TimedWaits {
   }
 
   /**
-   * A check-back due while a captain gate holds the task (#1318): the gate
+   * A check-back due while a person gate holds the task (#1318): the gate
    * is one slot and the card's, so the check-back's time is read beside it
    * from `delivery.checkBack`, and its steer names the card that still
    * waits. The gate and the card stay as they are.
@@ -77,7 +77,7 @@ export class TimedWaits {
     const card = this.decisionCardsFor(taskId).find((entry) => entry.id === gate.ref);
     this.steer(taskId, { kind: "at-time", reason: back.waitingFor }, now, {
       back,
-      captainCard: card ? { title: card.title } : {},
+      personCard: card ? { title: card.title } : {},
     });
   }
 
@@ -93,7 +93,7 @@ export class TimedWaits {
     over: {
       event?: string | undefined;
       back?: { at: number };
-      captainCard?: { title?: string };
+      personCard?: { title?: string };
     },
   ): void {
     if (over.back && this.checkBackTold(taskId, over.back)) return;
@@ -101,13 +101,13 @@ export class TimedWaits {
     if (once) this.checkBacksTried.add(once);
     this.host.tasks.turns.endIdle(taskId);
     const job = this.host.hasRunningJobs?.(taskId)
-      ? (this.host.crewJob?.(taskId, now) ?? this.host.oldestRunningJob?.(taskId))
+      ? (this.host.studioJob?.(taskId, now) ?? this.host.oldestRunningJob?.(taskId))
       : undefined;
-    const wake = timedWaitOver(gate, job, now, over.event, over.captainCard);
+    const wake = timedWaitOver(gate, job, now, over.event, over.personCard);
     void this.host.steer(taskId, once ? { ...wake, once } : wake).catch((caught: unknown) => {
       // No conversation to resume. With no card up the ladder reads the task
-      // on its own clock; under one, the captain's answer moves it.
-      console.warn("[crew] timed wait's steer not delivered:", caught);
+      // on its own clock; under one, the person's answer moves it.
+      console.warn("[studio] timed wait's steer not delivered:", caught);
     });
   }
 }

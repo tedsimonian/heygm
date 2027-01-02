@@ -64,7 +64,7 @@ export function StageEntry({
   // The arrival plays when the entry first comes into sight. An unready shown
   // entry is held at inline opacity 0, which the arrival's animation would
   // override: it would fade in undrawn, vanish when the animation ends, then
-  // appear again once ready (INF-709).
+  // appear again once ready.
   const [arrived, setArrived] = useState(ready);
   if (ready && !arrived) setArrived(true);
   const [bodyDrawn, setBodyDrawn] = useState(false);

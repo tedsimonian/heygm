@@ -9,15 +9,15 @@ import {
 import { decideValidation, effectsAwaitingClearance, recordValidation } from "./liveValidation";
 
 /**
- * INF-15068's goal: "When a Careful task records an exact effect at a rebased head, route its
+ * An earlier task's goal: "When a Careful task records an exact effect at a rebased head, route its
  * required effect review even if the existing code verdict carries forward." The host routes that
  * review from `effectsAwaitingClearance`, so the rule this bounded check holds is:
  *
  *   An exact effect counts as waiting for a review at its version exactly when the gate refuses
- *   its next step - asking the captain, the captain's yes, or its start - until a review there
+ *   its next step - asking the person, the person's yes, or its start - until a review there
  *   clears it.
  *
- * Its fixture is INF-13705's Android internal upload, asked at 08be4faf03 after the passed review
+ * Its fixture is an earlier task's Android internal upload, asked at 08be4faf03 after the passed review
  * at c61f81d carried forward. Every case is built through the real record operations; one the
  * record refuses on the way is unreachable and skipped.
  */
@@ -136,7 +136,7 @@ function reviewed(state: LiveValidation, kind: Exclude<Review, "none">, at: stri
   return recordValidation(state, input, { ...ctx, head: at, reviewer: "reviewer", assignment });
 }
 
-describe("INF-15068: an exact effect waits for a review exactly when the gate holds it for one", () => {
+describe("an exact effect waits for a review exactly when the gate holds it for one", () => {
   it("agrees with the gate in every case of request, review, answer, start and lapse", () => {
     const planned = recordValidation(
       undefined,

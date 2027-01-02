@@ -2,7 +2,7 @@
   "tasks": [],
   "cards": [
     {
-      "id": "card-fm-older-0",
+      "id": "card-gm-older-0",
       "task_id": null,
       "title": "Earlier question 0",
       "body": "<p>Decide later.</p>",
@@ -13,7 +13,7 @@
       "chosen_action": "defer"
     },
     {
-      "id": "card-fm-older-1",
+      "id": "card-gm-older-1",
       "task_id": null,
       "title": "Earlier question 1",
       "body": "<p>Decide later.</p>",
@@ -39,7 +39,7 @@
     {
       "id": 1,
       "card_id": "card-8c300001-rain-outlook-plan",
-      "who": "captain",
+      "who": "person",
       "text": "Does the placement also work with the large text setting?",
       "at": 1744016490000
     }

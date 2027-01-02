@@ -18,7 +18,7 @@ export function GameMenu() {
   if (!game) return null;
   return (
     <RowMenu
-      className="fm-game-menu"
+      className="gm-game-menu"
       label={m.gameMenu({ name: game.name })}
       {...(pill ? {} : { word: game.name })}
       items={[{ id: "another", label: m.gameStartAnother(), onSelect: startAnother }]}

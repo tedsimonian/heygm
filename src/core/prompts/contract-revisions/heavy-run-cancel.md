@@ -1,8 +1,8 @@
 # Heavy-run cancel
 
-A nightly audit of crewmate sessions found five crewmates stopping their own heavy runs with `pkill` on command text, or `kill` on process numbers read from a process list, which ended 19 runs of 15 other tasks; only one of those tasks reported it. The captain chose to build the audit's proposal: a task-scoped `heygm-load-axi cancel`, a wrapper line when an outside signal ends a run, and one served sentence forbidding stops by command text.
+A nightly audit of helper sessions found five helpers stopping their own heavy runs with `pkill` on command text, or `kill` on process numbers read from a process list, which ended 19 runs of 15 other tasks; only one of those tasks reported it. The person chose to build the audit's proposal: a task-scoped `heygm-load-axi cancel`, a wrapper line when an outside signal ends a run, and one served sentence forbidding stops by command text.
 
-The one served home remains `CREWMATE_LOAD_LINE` in `src/core/pi/piResources.ts`. A crewmate is now told to stop a run only with `heygm-load-axi cancel <id>`, that the bare command lists each run's id, command and folder, and never to stop a run by its command text or a guessed or read process number. This adds about 68 tokens by the app's characters-per-four estimate on a load-enabled crewmate; the first mate's fixed prompt is unchanged.
+The one served home remains `HELPER_LOAD_LINE` in `src/core/pi/piResources.ts`. A helper is now told to stop a run only with `heygm-load-axi cancel <id>`, that the bare command lists each run's id, command and folder, and never to stop a run by its command text or a guessed or read process number. This adds about 68 tokens by the app's characters-per-four estimate on a load-enabled helper; the GM's fixed prompt is unchanged.
 
 ## Served sentence ledger
 

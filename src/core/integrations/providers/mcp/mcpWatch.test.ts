@@ -12,12 +12,12 @@ import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 
 /**
- * Outside request #422 (INF-16089): a watch on an MCP server's read-only
- * tool wakes the first mate only when the tool's answer changes. The
+ * Outside request #422: a watch on an MCP server's read-only
+ * tool wakes the GM only when the tool's answer changes. The
  * server is the notes stand-in (`tests/helpers/mcpStandIn.ts`), built on
  * the MCP SDK and run as a program over stdio the way Settings adds one,
  * so each answer is the SDK's own tool result through the real binding.
@@ -43,7 +43,7 @@ async function setup() {
   let now = Date.parse("2026-12-20T10:00:00Z");
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -65,9 +65,9 @@ async function setup() {
       true,
       "Notes",
       undefined,
-      { by: "captain" },
+      { by: "person" },
     );
-  const served_ = () => inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => renderWake(row));
+  const served_ = () => inbox.allFor(GM_RECIPIENT).map((row) => renderWake(row));
   return { id, service, served, tick, rule, told: served_ };
 }
 

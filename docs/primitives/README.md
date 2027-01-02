@@ -2,7 +2,7 @@
 
 This folder names the reusable building blocks HeyGM is made of, so a new feature arranges them instead of inventing a parallel system.
 
-The captain's principle is "Reuse the primitives you already have" ([`docs/principles.md`](../principles.md)).
+The person's principle is "Reuse the primitives you already have" ([`docs/principles.md`](../principles.md)).
 Build a new feature by arranging existing primitives.
 Its special knowledge belongs in instructions or in data an existing reader already consumes.
 When a primitive is genuinely missing, add one generic enough that later features can use it without knowing this feature's name.
@@ -29,14 +29,14 @@ Lessons, a mail integration, a guided way of working and a particular panel are 
 | [Programs](programs.md) | Compose loops, parallel task work and typed answers through a script the host runs as a task. |
 | [Decision questions](decision-questions.md) | Ask a model for a bounded, typed judgment instead of starting a worker. |
 | [Cards and consent](cards-and-consent.md) | Show an answer, gather a decision, or request one exact effect. |
-| [Standing directions](standing-directions.md) | Carry the captain's ongoing instructions into relevant work. |
-| [Knowledge graph](knowledge-graph.md) | Keep requested references and captain-stated personal facts with evidence. |
+| [Standing directions](standing-directions.md) | Carry the person's ongoing instructions into relevant work. |
+| [Knowledge graph](knowledge-graph.md) | Keep requested references and person-stated personal facts with evidence. |
 | [Automation](automation.md) | Start agent work from a time or an integration event. |
 | [Secrets](secrets.md) | Define credential custody and exact approved program/operation use; current foundation is disposable only. |
 | [Integrations](integrations.md) | Reach external services through declared connections and actions. |
 | [Task browsers](task-browsers.md) | Research, demonstrate and prepare website actions within one task. |
 | [Intelligence buckets](intelligence-buckets.md) | Route work to an appropriate model offering. |
-| [App actions](app-actions.md) | Change the app and its settings through one door for the captain's controls and agents. |
+| [App actions](app-actions.md) | Change the app and its settings through one door for the person's controls and agents. |
 | [Live reads](live-reads.md) | Expose current app facts without a second source of truth. |
 | [Panels](panels.md) | Compose persistent views of app or personal data. |
 | [Projects and working copies](projects-and-working-copies.md) | Bind work to its files and its delivery rules. |
@@ -52,7 +52,7 @@ They have no page here; the manuals linked beside each own them.
 - Durable messages: steers and wakes reach agents across turns and restarts ([`docs/inbox.md`](../inbox.md), [`docs/report-sort.md`](../report-sort.md)).
 - Work devices:
   work runs on another computer without a second fleet ([`docs/devices.md`](../devices.md),
-  [`docs/helper.md`](../helper.md),
+  [`docs/work-mode.md`](../work-mode.md),
   [`docs/view.md`](../view.md),
   [`docs/connection.md`](../connection.md)).
   A rule about what every computer keeps is written once:
@@ -61,7 +61,7 @@ They have no page here; the manuals linked beside each own them.
   through the computer port (`ComputerPort.at` in `src/core/computers/`),
   as `ComputerResources`,
   `SessionFactories` with `PlacedSessions.factories` and the work mode's ask-the-home `AxiChannel` grants already do,
-  and a second path stands only for a listed reason ([`docs/helper.md`](../helper.md),
+  and a second path stands only for a listed reason ([`docs/work-mode.md`](../work-mode.md),
   "A new feature").
   A task's stay has one holder every door asks before work is done in it (`TaskService.stays`,
   `atDoor`):
@@ -71,7 +71,7 @@ They have no page here; the manuals linked beside each own them.
   orders a working copy,
   claims a line place or closes a task names its row in `STAY_ACTORS` and passes,
   waits or is refused,
-  never with a guard of its own ([`docs/helper/stay-holder.md`](../helper/stay-holder.md)).
+  never with a guard of its own ([`docs/work-mode/stay-holder.md`](../work-mode/stay-holder.md)).
 
 ## How these pages relate to the manuals
 

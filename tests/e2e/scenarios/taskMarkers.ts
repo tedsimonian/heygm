@@ -7,7 +7,7 @@ import {
 } from "../providerRequest";
 
 /**
- * A task's markers (docs/task-record.md, "A task's markers"): the crewmate
+ * A task's markers (docs/task-record.md, "A task's markers"): the helper
  * of the task with this title files a follow-up with two markers and one
  * with a marker the app refuses, then reads the tasks tool by one marker,
  * by a prefix and by the follow-up's key. Each batch of tool answers it
@@ -18,8 +18,8 @@ export const MARKERS_FOLLOWUP_TITLE = "Count the meter's long presses once";
 
 export function taskMarkers(heard: string[][]): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-      if (!wantsStream || isFirstmate || !isTaskRequest(body, MARKERS_TASK_TITLE)) return undefined;
+    ({ body, isGm, wantsStream, hasToolResults }) => {
+      if (!wantsStream || isGm || !isTaskRequest(body, MARKERS_TASK_TITLE)) return undefined;
       const called = providerToolCalls(body).map((call) => call.name);
       const filed = called.filter((name) => name === "file_followup").length;
       const read = called.filter((name) => name === "tasks").length;
@@ -67,8 +67,8 @@ export function taskMarkers(heard: string[][]): Scenario {
 }
 
 /**
- * The same, on the commands surface a release build serves a Pi crewmate
- * (docs/axi-commands.md, "The switch"): the crewmate of the task with this
+ * The same, on the commands surface a release build serves a Pi helper
+ * (docs/axi-commands.md, "The switch"): the helper of the task with this
  * title files through `heygm-task-axi followup --markers` in its shell,
  * then lists by `--marker`, whose page is one row, and by `--marker-prefix`,
  * and reads the follow-up by `--key`.
@@ -77,8 +77,8 @@ export const MARKERS_COMMANDS_TITLE = "Sweep the hatch's open issues through its
 
 export function taskMarkerCommands(heard: string[][]): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream, hasToolResults, anthropicMessages }) => {
-      if (!wantsStream || isFirstmate || anthropicMessages) return undefined;
+    ({ body, isGm, wantsStream, hasToolResults, anthropicMessages }) => {
+      if (!wantsStream || isGm || anthropicMessages) return undefined;
       if (!isTaskRequest(body, MARKERS_COMMANDS_TITLE)) return undefined;
       const shells = providerToolCalls(body).filter((call) => call.name === "bash").length;
       if (shells === 0)
@@ -111,16 +111,16 @@ export function taskMarkerCommands(heard: string[][]): Scenario {
 }
 
 /**
- * The first mate's tool answers as the app served them, each step's results
+ * The GM's tool answers as the app served them, each step's results
  * on the log, oldest first. A scripted turn's own outcome clips each answer
  * for diagnostics, so a journey that parses a whole answer reads it here.
- * It answers nothing, and is asked first so it sees every first mate step.
+ * It answers nothing, and is asked first so it sees every GM step.
  */
-export function firstmateAnswers(log: string[][]): Scenario {
+export function gmAnswers(log: string[][]): Scenario {
   return Object.assign(
     () =>
-      ({ body, isFirstmate, hasToolResults }: Parameters<ReturnType<Scenario>>[0]) => {
-        if (isFirstmate && hasToolResults) log.push(latestServedTurn(body)?.toolResults ?? []);
+      ({ body, isGm, hasToolResults }: Parameters<ReturnType<Scenario>>[0]) => {
+        if (isGm && hasToolResults) log.push(latestServedTurn(body)?.toolResults ?? []);
         return undefined;
       },
     { answersFirst: true as const },

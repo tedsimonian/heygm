@@ -6,7 +6,7 @@ import type {
 import { describe, expect, it } from "vitest";
 import { decideValidation, earlyPublication, recordValidation } from "./liveValidation";
 
-// INF-11899's part E, approved by the captain: docs/delivery-rigor.md ties a
+// Approved by the person: docs/delivery-rigor.md ties a
 // prerequisite publication's approval to the task's project and branch, so a
 // later version of that branch publishes once the reviewer clears its code,
 // with no new request or card. Another branch, project, destination or
@@ -124,7 +124,7 @@ function published(): LiveValidation {
   return recordValidation(started, outcome("succeeded"), at(first));
 }
 
-describe("INF-11911: one prerequisite publication approval covers its branch", () => {
+describe("one prerequisite publication approval covers its branch", () => {
   it("publishes a later version of the same branch under the earlier approval once its code is cleared", () => {
     const pushed = published();
     expect(() => recordValidation(pushed, start(), at(second))).toThrow(
@@ -191,7 +191,7 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
   });
 
   it("asks for a branch the version is not published from, even when an approval covers that branch", () => {
-    // INF-10458's shape: its approvals name the narrow branch while the record
+    // An earlier task's shape: its approvals name the narrow branch while the record
     // still names the branch it started on; the covering refusal and the
     // start both read the branch the version is published from.
     const cleared = clear(published(), second);
@@ -256,10 +256,10 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
 
   // Formal verification, bounded check. The rule, from part E's goal and
   // docs/delivery-rigor.md: a prerequisite publication starts at a version
-  // only when the captain approved a publication of the project and branch
+  // only when the person approved a publication of the project and branch
   // the version is published from, the reviewer cleared the code at that
   // version, and no publication of that branch has an unknown outcome. At
-  // the version the captain was asked about, an unused approval starts and a
+  // the version the person was asked about, an unused approval starts and a
   // failed one may be retried, but a published one does not start again;
   // at a later version, an approval that was approved, published or failed
   // starts.

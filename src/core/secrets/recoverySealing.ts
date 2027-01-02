@@ -26,7 +26,7 @@ type Ready = {
 
 /**
  * The values this home seals into a recovery archive (docs/secrets.md,
- * "Recovery boundary"): the captain's backup, the copy each computer that
+ * "Recovery boundary"): the person's backup, the copy each computer that
  * keeps one holds, and a move's, with the one pass a confirmation at Move now
  * gives. The protected owner (`protected.ts`) keeps custody and runs each seal
  * in turn with its other writes.
@@ -150,7 +150,7 @@ export class RecoverySealing {
    * The values sealed for the computers that keep a copy (docs/devices.md,
    * "Secrets on a computer that keeps a copy"): a recovery archive under a
    * fresh key, handed with this home's id to `seal`, which seals that key to
-   * each computer's own lock and keeps only what it returns. The captain
+   * each computer's own lock and keeps only what it returns. The person
    * confirmed each lock on its own computer; no confirmation is asked here,
    * and the archive and key are cleared once `seal` returns.
    */
@@ -176,8 +176,8 @@ export class RecoverySealing {
   }
 
   /**
-   * The captain's fresh confirmation, where Move now was pressed, that the Secrets go
-   * with the first mate's move to another computer (docs/devices.md,
+   * The person's fresh confirmation, where Move now was pressed, that the Secrets go
+   * with the GM's move to another computer (docs/devices.md,
    * "Secrets in a move"). A yes gives one pass, bound to the move and the
    * destination's lock, which `sealForMove` spends; a later ask replaces it.
    */
@@ -209,7 +209,7 @@ export class RecoverySealing {
       return "confirmed";
     }
     if (!(await this.ready.local.available())) return "unavailable";
-    // No way to confirm here is no answer at all, never the captain's no.
+    // No way to confirm here is no answer at all, never the person's no.
     if (!(await this.host.canConfirm())) return "unavailable";
     let confirmed = false;
     try {
@@ -233,7 +233,7 @@ export class RecoverySealing {
   /**
    * The values sealed for a move (docs/devices.md, "Secrets in a move"):
    * spends the pass `confirmMove` gave, and only for its own move, handing
-   * `seal` the archive under a fresh key and the one lock the captain
+   * `seal` the archive under a fresh key and the one lock the person
    * confirmed, as `sealForStandbys` hands the copies' archive, with the
    * approving devices this home holds now, which the move may carry
    * ("Approving devices in a move"). No file or caller names that lock.

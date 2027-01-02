@@ -1,13 +1,13 @@
 /**
- * A crewmate's report that records live validation facts keeps every other
+ * A helper's report that records live validation facts keeps every other
  * declaration it makes, as the same report with no validation record does
- * (INF-16748, filed while fixing INF-16745: a report carrying a validation
+ * (filed while fixing an earlier task: a report carrying a validation
  * plan, request or effect-state record was taken as validation facts alone,
- * so its waits_on, work_wait, recovery_ways, result, captain_words_from,
+ * so its waits_on, work_wait, recovery_ways, result, person_words_from,
  * handed files and check_back were dropped with no refusal).
  *
  * A bounded check: every field the report tool declares, each alone beside
- * a validation plan, driven through the crewmate's own report tool and read
+ * a validation plan, driven through the helper's own report tool and read
  * back from the record once the turn ends. The table is typed over
  * `ReportDeclaration`, so a field added there fails the typecheck until it
  * has its case here.
@@ -16,24 +16,24 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
-import { CREWMATE_TAB_VIA } from "@shared/provenance";
+import { HELPER_TAB_VIA } from "@shared/provenance";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateHandoverDir } from "../paths";
+} from "../../../tests/helpers/studioHarness";
+import { helperHandoverDir } from "../paths";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import type { ReportDeclaration } from "../tasks/taskTurns";
 import { seedProject } from "../workspace/seedProject";
 import { unknownWaitRefusal } from "./reportIntake";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HEAD = "a".repeat(40);
 
@@ -57,8 +57,8 @@ const PLAN = {
 };
 
 async function builder() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -78,7 +78,7 @@ async function builder() {
   const reportEvent = () => h.tasks.timeline(taskId).findLast((event) => event.kind === "report");
   return {
     ...h,
-    crewmate,
+    helper,
     taskId,
     report: spec.onReport,
     followup: spec.onFollowup,
@@ -88,8 +88,8 @@ async function builder() {
 
 type Env = Awaited<ReturnType<typeof builder>>;
 
-/** What the report tool declares; `whole` and `captainWords` are the intake's own readings. */
-type Field = keyof Omit<ReportDeclaration, "validation" | "whole" | "captainWords">;
+/** What the report tool declares; `whole` and `personWords` are the intake's own readings. */
+type Field = keyof Omit<ReportDeclaration, "validation" | "whole" | "personWords">;
 
 type Case = {
   text: string;
@@ -119,11 +119,11 @@ const CASES: Record<Field, Case> = {
   responses: {
     text: "The meter's count is read from its on-screen label.",
     declare: async (env) => {
-      await env.supervisor.steer.steerCrewmate(
+      await env.supervisor.steer.steerHelper(
         env.taskId,
         "Where does the meter's count show?",
-        "firstmate",
-        { response: { mode: "expected", sourceSession: "firstmate-session" } },
+        "gm",
+        { response: { mode: "expected", sourceSession: "gm-session" } },
       );
       const request = env.inbox.pendingResponses(env.taskId)[0];
       if (!request) throw new Error("no response was requested");
@@ -147,7 +147,7 @@ const CASES: Record<Field, Case> = {
     text: "Planned the count check; the user chooses the press count first.",
     declare: async () => ({ wait: { reason: "The user chooses how many presses to count." } }),
     kept: (env) =>
-      expect(env.reportEvent()?.data?.waitingOnCaptain).toEqual({
+      expect(env.reportEvent()?.data?.waitingOnPerson).toEqual({
         reason: "The user chooses how many presses to count.",
       }),
   },
@@ -156,25 +156,25 @@ const CASES: Record<Field, Case> = {
     declare: async () => ({ finished: true }),
     kept: (env) => expect(env.reportEvent()?.data?.finished).toBe(true),
   },
-  needsFirstmate: {
+  needsGm: {
     text: "Planned the count check; the firmware task must start before it can run.",
     declare: async () => ({
-      needsFirstmate: "Start the firmware task so the count check can run.",
+      needsGm: "Start the firmware task so the count check can run.",
     }),
     kept: (env) =>
-      expect(env.reportEvent()?.data?.needsFirstmate).toBe(
+      expect(env.reportEvent()?.data?.needsGm).toBe(
         "Start the firmware task so the count check can run.",
       ),
   },
-  captainWordsFrom: {
+  personWordsFrom: {
     text: "Planned the count check the user asked for in the Helper tab.",
     declare: async (env) => {
-      await env.supervisor.steer.steerFromCrewmateTab(env.taskId, "count eight presses, not ten");
-      return { captainWordsFrom: CREWMATE_TAB_VIA };
+      await env.supervisor.steer.steerFromHelperTab(env.taskId, "count eight presses, not ten");
+      return { personWordsFrom: HELPER_TAB_VIA };
     },
     kept: (env) =>
-      expect(env.reportEvent()?.data?.captainWords).toMatchObject({
-        from: CREWMATE_TAB_VIA,
+      expect(env.reportEvent()?.data?.personWords).toMatchObject({
+        from: HELPER_TAB_VIA,
         text: "count eight presses, not ten",
       }),
   },
@@ -188,13 +188,13 @@ const CASES: Record<Field, Case> = {
     declare: async (env) => {
       const picture = join(scratchDir("heygm-handed-"), "dropped press.png");
       writeFileSync(picture, "a picture of the meter reading 7");
-      const kept = await keepHandoverFiles([picture], crewmateHandoverDir(env.paths, env.taskId));
+      const kept = await keepHandoverFiles([picture], helperHandoverDir(env.paths, env.taskId));
       return { files: kept };
     },
     kept: (env, declared) => {
       const [file] = declared.files ?? [];
       expect(env.reportEvent()?.text).toContain(
-        `Files handed on, kept for steer_crewmate files_from ${env.tasks.get(env.taskId)?.key}: ${file?.file} (${fileSizeWords(file?.size ?? 0)}).`,
+        `Files handed on, kept for steer_helper files_from ${env.tasks.get(env.taskId)?.key}: ${file?.file} (${fileSizeWords(file?.size ?? 0)}).`,
       );
     },
   },
@@ -231,9 +231,10 @@ const CASES: Record<Field, Case> = {
     }),
     kept: (env) =>
       expect(
-        env.tasks.timeline(env.taskId).findLast((event) => event.data?.crewStop)?.data?.crewStop,
+        env.tasks.timeline(env.taskId).findLast((event) => event.data?.studioStop)?.data
+          ?.studioStop,
       ).toEqual({
-        by: "crewmate",
+        by: "helper",
         why: "The project's instructions say to ask before a device check.",
         until: "The user's start.",
       }),
@@ -250,7 +251,7 @@ describe("a report that records validation facts", () => {
       expect(receipt).toContain(
         "Validation recorded at scenario revision 1 (evidence revision 0).",
       );
-      await endTurn(env.crewmate, env.taskId);
+      await endTurn(env.helper, env.taskId);
       expect(
         env.tasks.get(env.taskId)?.delivery?.liveValidation?.scenarios.map((row) => row.id),
       ).toEqual(["count-press"]);
@@ -265,10 +266,10 @@ describe("a report that records validation facts", () => {
       Promise.resolve(
         env.report("Planned the count check; it waits on the sensor's calibration.", undefined, {
           validation: PLAN,
-          waitsOn: ["INF-999999"],
+          waitsOn: ["HGM-999999"],
         }),
       ),
-    ).rejects.toThrow(unknownWaitRefusal("INF-999999"));
+    ).rejects.toThrow(unknownWaitRefusal("HGM-999999"));
     expect(env.tasks.get(env.taskId)?.delivery?.liveValidation).toBeUndefined();
 
     const receipt = await env.report("Planned the count check.", undefined, { validation: PLAN });

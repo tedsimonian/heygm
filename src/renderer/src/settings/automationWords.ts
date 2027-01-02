@@ -39,7 +39,7 @@ export const ANSWER_CHANGED = "answer_changed";
 const WATCH_WAIT_RUNS_AN_HOUR = 4;
 
 /**
- * What a rule costs in first mate turns, from its schedule alone
+ * What a rule costs in GM turns, from its schedule alone
  * (docs/automation.md, "What a rule costs"): every clock run is a turn,
  * even when nothing changed, while a watch's looks are the app's own and
  * only a change is a turn. Null for another event rule, a watch whose
@@ -305,7 +305,7 @@ export const DELIVERY_TONES: Record<AutomationDelivery, "ok" | "busy" | "warn" |
     sent: "ring",
   };
 
-/** A look whose every new event was kept from the first mate, so nothing was sent (docs/automation.md, "The event screen"). */
+/** A look whose every new event was kept from the GM, so nothing was sent (docs/automation.md, "The event screen"). */
 function sentNothing(run: AutomationRun): boolean {
   return run.events === 0 && Boolean(run.screened);
 }
@@ -346,7 +346,7 @@ function handledNote(run: AutomationRun): string {
     : m.settingsAutomationNoteHandledOn({ date: automationDateWords(at.getTime()) });
 }
 
-/** Why a delivery was taken back before Firstmate read it. */
+/** Why a delivery was taken back before GM read it. */
 export const CANCEL_WORDS: Record<AutomationCancelReason, string> = {
   get edited() {
     return m.settingsAutomationCancelEdited();
@@ -366,7 +366,7 @@ export function eventRunsWords(every: number | undefined): string {
     : m.settingsAutomationRunsEachTimeLooks({ count: every });
 }
 
-/** The review's word on a time Firstmate is not open for. */
+/** The review's word on a time GM is not open for. */
 export function reviewMissedWords(spec: AutomationSpec, where: string | null): string {
   if (spec.kind === "event")
     return where
@@ -395,14 +395,14 @@ export function weekdayToggles() {
 }
 
 /**
- * The time zone's note. `where` names the computer Firstmate lives on when
+ * The time zone's note. `where` names the computer GM lives on when
  * this one controls it, since the automation runs there.
  */
 export function zoneNote(where: string | null): string {
   return where ? m.settingsAutomationZoneNoteThere({ where }) : m.settingsAutomationZoneNote();
 }
 
-/** A daily rule made before time zones, which follows the clock where Firstmate lives. */
+/** A daily rule made before time zones, which follows the clock where GM lives. */
 export function localTimeNote(where: string | null): string {
   return where
     ? m.settingsAutomationLocalTimeNoteThere({ where })
@@ -539,7 +539,7 @@ export function ruleProjectWords(
  * The Turn on step's review as its facts, in order (docs/automation.md,
  * "Drafts"): the schedule, its zone, an event rule's filters, the project,
  * the next dates, the exact prompt, what it sends and what happens to a
- * missed time. `where` names the computer the first mate lives on when
+ * missed time. `where` names the computer the GM lives on when
  * another one shows the review. The computer's review and Preview and the
  * phone's page of a rule all draw these; `zoneNote` adds what the zone
  * means to its line, where the computer's page has no other place for it.
@@ -598,7 +598,7 @@ export function reviewFacts(
           ...(next.length > 1 ? { lines: next } : {}),
         },
     ...(spec.kind !== "event" && cost ? [{ term: m.settingsAutomationCost(), value: cost }] : []),
-    { term: m.settingsAutomationFirstMateGets(), value: review.prompt, prompt: true },
+    { term: m.settingsAutomationGmGets(), value: review.prompt, prompt: true },
     {
       term: m.settingsAutomationWhatItSends(),
       value:

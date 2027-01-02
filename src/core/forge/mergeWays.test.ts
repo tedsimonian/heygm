@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { ForgeRuleset } from "./forge";
 import { waysUnderRules } from "./mergeWays";
 
-// Intent: the captain's approved plan for batches of their own, piece 1: "the merge-way
+// Intent: the person's approved plan for batches of their own, piece 1: "the merge-way
 // choice from host facts". A batch keeps one commit for each change, so the merges a
 // project allows are read from its settings and its default branch's rules, never assumed.
 

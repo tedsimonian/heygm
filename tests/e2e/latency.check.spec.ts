@@ -1,11 +1,11 @@
-// The latency check (INF-2078's approved plan): the actual app on a record
-// the captain's size, six crewmates writing, the captain typing and then
+// The latency check (an approved plan): the actual app on a record
+// the person's size, six helpers writing, the person typing and then
 // scrolling the Tasks list, graded against the plan's bar on a perf run.
 // A second test prints, ungraded, a card picture's and a task browser
-// picture's time to reach the window (INF-1352's plan, measure=inside-pieces).
-// A third prints, ungraded, the same measures with the first mate in a
+// picture's time to reach the window (a plan, measure=inside-pieces).
+// A third prints, ungraded, the same measures with the GM in a
 // program of its own beside the window, against the window running it
-// itself, with INF-1450's fast-typing check timed to the screen.
+// itself, with an earlier task's fast-typing check timed to the screen.
 import { execFileSync } from "node:child_process";
 import { createReadStream, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -18,12 +18,11 @@ import { appPathsFor } from "../../src/core/paths";
 import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { readFreezes } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedCaptainSizedRecord } from "./captainSizedRecord";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { GRADES_BUDGETS, graded, PERF_TAG } from "./perf";
+import { seedPersonSizedRecord } from "./personSizedRecord";
 import { encodeInBrowser, WORKING_COPY_PICTURES } from "./pictureFixtures";
 import { promptInput } from "./prompt";
 import {
@@ -46,21 +45,26 @@ import {
   TASK_BROWSER_WATCH_MARKER,
   taskBrowserJourneys,
 } from "./scenarios/taskBrowserJourneys";
-import { WRITING_CREW_MARKER, WRITING_CREW_SIZE, writingCrew } from "./scenarios/writingCrew";
+import {
+  WRITING_STUDIO_MARKER,
+  WRITING_STUDIO_SIZE,
+  writingStudio,
+} from "./scenarios/writingStudio";
 import { serviceManagerStandIn } from "./serviceManagerStandIn";
 import { showCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { MAC_ONLY_TAG } from "./tags";
 import { browserView, pageSays } from "./taskBrowser";
 import { focusOn } from "./windowKeys";
 
 /**
- * INF-2078's bar, what a person feels as a responsive app (its card, "What
+ * An earlier task's bar, what a person feels as a responsive app (its card, "What
  * done looks like"): no main thread stall of 50 ms or more during typing or
  * scrolling; a key press round trip within one frame at its 95th
  * percentile; Tasks list frames within 20 ms at their 95th percentile and
  * none over 50 ms, under one in twenty dropped, while scrolling with
  * changes arriving; each list redraw within 4 ms; the core's cost per
- * change within 5 ms. INF-1359 and INF-1361 run this check on their cards
+ * change within 5 ms. Earlier tasks run this check on their cards
  * as their latency measure (docs/testing.md, "The latency check").
  */
 const FRAME_MS = 17;
@@ -73,7 +77,7 @@ const DROPPED_IN_TWENTY = 1;
 const LIST_REDRAW_MS = 4;
 const CORE_COST_MS = 5;
 
-/** What the captain types, one key at a time, as a question to the first mate. */
+/** What the person types, one key at a time, as a question to the GM. */
 const TYPED = "How is the history coming along, and what did the helpers change this afternoon?";
 /** How long the scrolling and the quiet stretch each run. */
 const STRETCH_MS = 5_000;
@@ -189,8 +193,8 @@ function tasksFrameTimes(page: Page, ms: number): Promise<number[]> {
 }
 
 /**
- * The first mate's answer reaching the window, timed by the window's own
- * clock: from the Enter that sends `text` to the first mate's reply and
+ * The GM's answer reaching the window, timed by the window's own
+ * clock: from the Enter that sends `text` to the GM's reply and
  * then its idle state heard there. Polling from the test would round the
  * time up to its next look.
  */
@@ -208,8 +212,8 @@ async function timedAsk(page: Page, text: string, timeout: number): Promise<numb
     const stop = window.heygm.events.on((event) => {
       if (!at.sent || at.answered) return;
       if (event.type === "user_turn") at.heard.push("turn");
-      else if (event.type === "firstmate_reply") at.heard.push("reply");
-      else if (event.type === "firstmate_state" && !event.busy) {
+      else if (event.type === "gm_reply") at.heard.push("reply");
+      else if (event.type === "gm_state" && !event.busy) {
         const turn = at.heard.lastIndexOf("turn");
         if (turn >= 0 && at.heard.indexOf("reply", turn) >= 0) at.answered = performance.now();
       }
@@ -267,41 +271,41 @@ function scrollTasks(page: Page, ms: number): Promise<number> {
   );
 }
 
-test("typing and scrolling on a record the captain's size, while six crewmates write, stay under the latency bar", {
+test("typing and scrolling on a record the person's size, while six helpers write, stay under the latency bar", {
   tag: [PERF_TAG, MAC_ONLY_TAG],
 }, async () => {
   // Seeding 909,810 events through the one writer takes about three minutes;
-  // commissioning six crewmates and the three measured stretches take
+  // commissioning six helpers and the three measured stretches take
   // about another.
   const userDataDir = scratchDir("heygm-latency-check-");
-  await seedCaptainSizedRecord(userDataDir);
+  await seedPersonSizedRecord(userDataDir);
   const recordPath = appPathsFor(userDataDir).freezeRecordPath;
-  // INF-1352's plan, measure=inside-pieces: the window's start, memory and
+  // A plan, measure=inside-pieces: the window's start, memory and
   // the time a request and an answer take to reach it, measured before and
-  // after it reaches its first mate over the connection, and printed, not graded.
+  // after it reaches its GM over the connection, and printed, not graded.
   const launchedAt = performance.now();
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    scenarios: [writingCrew],
+    scenarios: [writingStudio],
     env: { HEYGM_FREEZE_RECORDER: "1" },
   });
   const { app, page } = launched;
   try {
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const startMs = performance.now() - launchedAt;
-    // The Tasks list as the captain keeps it, with the landed work open
-    // too, so every change the crew writes redraws the whole list.
+    // The Tasks list as the person keeps it, with the landed work open
+    // too, so every change the studio writes redraws the whole list.
     await expandDock(page, "now");
     await openGroup(page, "landed");
     await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible();
 
-    // Six crewmates, each commissioned by the first mate, each writing
+    // Six helpers, each commissioned by the GM, each writing
     // from its first turn on and for the rest of the run.
     const answerMs: number[] = [];
-    for (let n = 1; n <= WRITING_CREW_SIZE; n += 1)
+    for (let n = 1; n <= WRITING_STUDIO_SIZE; n += 1)
       answerMs.push(
-        await timedAsk(page, `${SPAWN_PROMPT_MARKER} ${WRITING_CREW_MARKER} ${n}`, 60_000),
+        await timedAsk(page, `${SPAWN_PROMPT_MARKER} ${WRITING_STUDIO_MARKER} ${n}`, 60_000),
       );
     const writing = () =>
       page.evaluate(
@@ -309,9 +313,9 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
           (await window.heygm.tasks.board()).tasks.filter(
             (task) => task.title.includes(marker) && task.status === "active",
           ).length,
-        WRITING_CREW_MARKER,
+        WRITING_STUDIO_MARKER,
       );
-    await expect.poll(writing, { timeout: 60_000 }).toBe(WRITING_CREW_SIZE);
+    await expect.poll(writing, { timeout: 60_000 }).toBe(WRITING_STUDIO_SIZE);
     const tasksPid = await tasksProcessId(app, page);
     expect(tasksPid, "the Tasks panel's process").toBeGreaterThan(0);
 
@@ -336,13 +340,13 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     });
     const middle = (values: number[]) =>
       [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
-    console.log(`[perf] start to an idle first mate: ${Math.round(startMs)} ms`);
+    console.log(`[perf] start to an idle GM: ${Math.round(startMs)} ms`);
     console.log(
       `[perf] memory: main process ${memory.mainMiB} MiB, whole app ${memory.allMiB} MiB`,
     );
     console.log(`[perf] core request round trip, median: ${middle(requestMs).toFixed(2)} ms`);
     console.log(
-      `[perf] the first mate's answer reaching the window, median: ${Math.round(middle(answerMs))} ms`,
+      `[perf] the GM's answer reaching the window, median: ${Math.round(middle(answerMs))} ms`,
     );
 
     // 1. Typing: each key's round trip, from the press leaving the test
@@ -359,7 +363,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     typing.to = Date.now();
     await expect(input).toHaveValue(TYPED);
 
-    // 2. A quiet stretch with only the crew writing, traced: each top-level
+    // 2. A quiet stretch with only the studio writing, traced: each top-level
     // task of the Tasks panel's main thread is a list redraw, and each of
     // the app's main thread is the core's cost for a change.
     const tracePath = test.info().outputPath("quiet-stretch.trace.json");
@@ -381,7 +385,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     expect(listRedrawMs.length, "the Tasks panel's main thread ran tasks").toBeGreaterThan(0);
     expect(coreCostMs.length, "the app's main thread ran tasks").toBeGreaterThan(0);
 
-    // 3. Scrolling the Tasks list, a step every frame, while the crew's
+    // 3. Scrolling the Tasks list, a step every frame, while the studio's
     // changes keep arriving: the Tasks panel's own frames.
     const scrolling: Stretch = { from: Date.now(), to: 0 };
     const [frameMs, scrolled] = await Promise.all([
@@ -409,7 +413,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       listRedrawMs,
       coreCostMs,
       stalls: stalls.map(described),
-      writingCrew: await writing(),
+      writingStudio: await writing(),
     };
     writeFileSync(test.info().outputPath("latency.json"), JSON.stringify(report, null, 2));
 
@@ -448,8 +452,8 @@ const PAGE_COLOURS = [
 const COLOUR_SLACK = 40;
 
 /**
- * A page the crewmate keeps watching: it says it is ready only once the
- * check lets it, which keeps the crewmate's turn, and the browser, open.
+ * A page the helper keeps watching: it says it is ready only once the
+ * check lets it, which keeps the helper's turn, and the browser, open.
  */
 const WATCHED_PAGE = `<!doctype html>
 <html>
@@ -466,9 +470,9 @@ const WATCHED_PAGE = `<!doctype html>
   </body>
 </html>`;
 
-// INF-1352's plan, measure=inside-pieces: a card's picture and a task
+// A plan, measure=inside-pieces: a card's picture and a task
 // browser's picture reaching the window, measured before and after the
-// window reaches its first mate over the connection, printed, not graded.
+// window reaches its GM over the connection, printed, not graded.
 test("a card's picture and a task browser's picture reach the window", {
   tag: [PERF_TAG, MAC_ONLY_TAG],
 }, async () => {
@@ -492,9 +496,9 @@ test("a card's picture and a task browser's picture reach the window", {
   const middle = (values: number[]) =>
     [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
   try {
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
 
-    // 1. A crewmate's card naming a picture in its working copy: from the
+    // 1. A helper's card naming a picture in its working copy: from the
     // card reaching the window's stack to its picture drawn in the card.
     await encodeInBrowser(page, WORKING_COPY_PICTURES);
     const title = PICTURE_CARD_TITLES.wide;
@@ -520,7 +524,7 @@ test("a card's picture and a task browser's picture reach the window", {
       .toBe(true);
     const pictureMs = performance.now() - cardAt;
 
-    // 2. A task's browser the captain watches: each change of its page,
+    // 2. A task's browser the person watches: each change of its page,
     // from the change to its picture drawn in the window's view.
     const browserTitle = `${TASK_BROWSER_WATCH_MARKER}${watchedUrl} as Sam`;
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${browserTitle}`);
@@ -606,7 +610,7 @@ test("a card's picture and a task browser's picture reach the window", {
   }
 });
 
-/** INF-1450's check: bursts of fast typing, each this many characters, about 20 a second. */
+/** An earlier task's check: bursts of fast typing, each this many characters, about 20 a second. */
 const BURSTS = 30;
 const BURST_CHARACTERS = 50;
 const BURST_SPACING_MS = 52;
@@ -638,7 +642,7 @@ function ownRssMiB(pid: number): number {
 }
 
 /**
- * INF-1450's fast-typing check, timed to the screen: each character from
+ * An earlier task's fast-typing check, timed to the screen: each character from
  * the moment the test sends its key to the first frame the window drew
  * after the field took it, at about twenty keys a second without waiting
  * for one key before sending the next, as a person types. The window's
@@ -687,9 +691,9 @@ async function fastTyping(page: Page): Promise<{ keyMs: number[][]; feltBursts: 
 
 /**
  * The measures piece 4 printed, taken on one window: memory across every
- * process given, the time to an idle first mate, a core request's round
- * trip, the first mate's answer reaching the window, a key press's round
- * trip, and INF-1450's fast typing, with six crewmates writing.
+ * process given, the time to an idle GM, a core request's round
+ * trip, the GM's answer reaching the window, a key press's round
+ * trip, and an earlier task's fast typing, with six helpers writing.
  */
 async function measured(
   launched: LaunchedApp,
@@ -698,9 +702,9 @@ async function measured(
 ) {
   const { page } = launched;
   const answerMs: number[] = [];
-  for (let n = 1; n <= WRITING_CREW_SIZE; n += 1)
+  for (let n = 1; n <= WRITING_STUDIO_SIZE; n += 1)
     answerMs.push(
-      await timedAsk(page, `${SPAWN_PROMPT_MARKER} ${WRITING_CREW_MARKER} ${n}`, 60_000),
+      await timedAsk(page, `${SPAWN_PROMPT_MARKER} ${WRITING_STUDIO_MARKER} ${n}`, 60_000),
     );
   const writing = () =>
     page.evaluate(
@@ -708,9 +712,9 @@ async function measured(
         (await window.heygm.tasks.board()).tasks.filter(
           (task) => task.title.includes(marker) && task.status === "active",
         ).length,
-      WRITING_CREW_MARKER,
+      WRITING_STUDIO_MARKER,
     );
-  await expect.poll(writing, { timeout: 60_000 }).toBe(WRITING_CREW_SIZE);
+  await expect.poll(writing, { timeout: 60_000 }).toBe(WRITING_STUDIO_SIZE);
   const requestMs = await page.evaluate(async (count) => {
     const took: number[] = [];
     for (let n = 0; n < count; n += 1) {
@@ -735,7 +739,7 @@ async function measured(
   }
   await input.fill("");
   const typing = await fastTyping(page);
-  return { startMs, memory, answerMs, requestMs, keyMs, typing, writingCrew: await writing() };
+  return { startMs, memory, answerMs, requestMs, keyMs, typing, writingStudio: await writing() };
 }
 
 function printed(label: string, report: Awaited<ReturnType<typeof measured>>): void {
@@ -743,7 +747,7 @@ function printed(label: string, report: Awaited<ReturnType<typeof measured>>): v
   const at = (values: number[], share: number) =>
     sorted(values)[Math.min(values.length - 1, Math.floor(values.length * share))] ?? 0;
   const keys = report.typing.keyMs.flat();
-  console.log(`[perf] ${label}: start to an idle first mate ${Math.round(report.startMs)} ms`);
+  console.log(`[perf] ${label}: start to an idle GM ${Math.round(report.startMs)} ms`);
   for (const program of report.memory)
     console.log(
       `[perf] ${label}: ${program.name} main process ${program.mainMiB} MiB, with its ${program.pids.length - 1} other processes ${program.rssMiB} MiB`,
@@ -755,7 +759,7 @@ function printed(label: string, report: Awaited<ReturnType<typeof measured>>): v
     `[perf] ${label}: core request round trip, median ${at(report.requestMs, 0.5).toFixed(2)} ms`,
   );
   console.log(
-    `[perf] ${label}: the first mate's answer reaching the window, median ${Math.round(at(report.answerMs, 0.5))} ms`,
+    `[perf] ${label}: the GM's answer reaching the window, median ${Math.round(at(report.answerMs, 0.5))} ms`,
   );
   console.log(
     `[perf] ${label}: key press round trip, median ${at(report.keyMs, 0.5).toFixed(1)} ms, p95 ${at(report.keyMs, 0.95).toFixed(1)} ms`,
@@ -765,28 +769,28 @@ function printed(label: string, report: Awaited<ReturnType<typeof measured>>): v
   );
 }
 
-// INF-1352's plan, piece 7, measure=inside-pieces: "Memory and latency are measured again across
-// two programs", with INF-1450's intermittent fast-typing check verified on actual screen
-// updates. Printed, not graded: the window running the first mate itself, then the window
-// beside the command it started, each on its own copy of a record the captain's size.
-test("the window beside the first mate in its own program, against the window running it itself", {
+// A plan, piece 7, measure=inside-pieces: "Memory and latency are measured again across
+// two programs", with an earlier task's intermittent fast-typing check verified on actual screen
+// updates. Printed, not graded: the window running the GM itself, then the window
+// beside the command it started, each on its own copy of a record the person's size.
+test("the window beside the GM in its own program, against the window running it itself", {
   tag: [PERF_TAG, MAC_ONLY_TAG],
 }, async () => {
   test.setTimeout(1_200_000);
   const reports: Record<string, Awaited<ReturnType<typeof measured>>> = {};
 
-  // One program: the window runs the first mate itself.
+  // One program: the window runs the GM itself.
   {
     const userDataDir = scratchDir("heygm-latency-one-program-");
-    await seedCaptainSizedRecord(userDataDir);
+    await seedPersonSizedRecord(userDataDir);
     const launchedAt = performance.now();
     const launched = await launchApp({
       userDataDir,
       withMockProvider: true,
-      scenarios: [writingCrew],
+      scenarios: [writingStudio],
     });
     try {
-      await waitForFirstmateIdle(launched.page);
+      await waitForGmIdle(launched.page);
       const startMs = performance.now() - launchedAt;
       reports.one = await measured(launched, startMs, () => [
         { name: "the window", pid: launched.app.process().pid ?? 0 },
@@ -800,10 +804,10 @@ test("the window beside the first mate in its own program, against the window ru
   // Two programs: the window starts `<app> run` and opens beside it.
   {
     const userDataDir = scratchDir("heygm-latency-two-programs-");
-    await seedCaptainSizedRecord(userDataDir);
+    await seedPersonSizedRecord(userDataDir);
     const homeDir = scratchDir("heygm-latency-two-programs-home-");
     const standIn = serviceManagerStandIn(homeDir);
-    const provider = await startMockProvider({ scenarios: [writingCrew] });
+    const provider = await startMockProvider({ scenarios: [writingStudio] });
     try {
       const launchedAt = performance.now();
       const launched = await launchApp({
@@ -813,7 +817,7 @@ test("the window beside the first mate in its own program, against the window ru
         env: { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" },
       });
       try {
-        await waitForFirstmateIdle(launched.page);
+        await waitForGmIdle(launched.page);
         const startMs = performance.now() - launchedAt;
         const command = RunMarkerSchema.parse(
           JSON.parse(readFileSync(join(userDataDir, RUN_MARKER), "utf8")),

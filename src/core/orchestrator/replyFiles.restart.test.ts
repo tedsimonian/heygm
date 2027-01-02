@@ -1,8 +1,8 @@
 /**
- * A quit in the middle of the copies of files a card reply sent to a crewmate (docs/task-card-tabs.md,
+ * A quit in the middle of the copies of files a card reply sent to a helper (docs/task-card-tabs.md,
  * "Typing"; docs/inbox.md, "A lane behind a hand-over of files"): the reply's row keeps the files
- * still crossing, so the next launch holds its lane and copies them again before the crewmate reads
- * the reply, and the crewmate gets every file named by its path, as a steer's pictures are. Each
+ * still crossing, so the next launch holds its lane and copies them again before the helper reads
+ * the reply, and the helper gets every file named by its path, as a steer's pictures are. Each
  * case quits the real supervisor after a number of the copies arrived, builds the next launch over
  * the same database and runs its boot recovery.
  */
@@ -10,33 +10,33 @@ import { createHash } from "node:crypto";
 import { copyFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Card, withAnythingElse } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { placedTaskFolders } from "@shared/work";
 import { describe, expect, it, vi } from "vitest";
+import { solidPng } from "../../../tests/helpers/images";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { stopPoints } from "../../../tests/helpers/stopPoints";
 import {
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   setup,
   tick,
   workComputer,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import {
   copiesUntil,
   heard,
   nextLaunch,
   restartDuringCopies,
   waitingOnCards,
-} from "../../../tests/helpers/crewRestart";
-import { solidPng } from "../../../tests/helpers/images";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { stopPoints } from "../../../tests/helpers/stopPoints";
+} from "../../../tests/helpers/studioRestart";
 import { CLAUDE_CONTROL_PROFILE } from "../claude/claudeQueryCore";
 import { initOverflowDir } from "../overflow";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
-import { CAPTAIN_FILES_MISSING } from "./wakes";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
+import { PERSON_FILES_MISSING } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MINI = "mini-device";
 const WORDS = "Use these for the settings page";
@@ -57,7 +57,7 @@ function pdf(title: string): Buffer {
   );
 }
 
-// Two files the captain attached to the reply: each crosses into the task's folder as a copy.
+// Two files the person attached to the reply: each crosses into the task's folder as a copy.
 const PDFS = [
   { name: "settings-spec.pdf", bytes: pdf("Settings page spec") },
   { name: "brand-colors.pdf", bytes: pdf("Brand colors") },
@@ -104,7 +104,7 @@ const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 type Sent = { decision: Card; note: Card; h: ReturnType<typeof setup> };
 
 /**
- * Each way a card reply with attached files reaches a crewmate, sent and left running, and whether
+ * Each way a card reply with attached files reaches a helper, sent and left running, and whether
  * five pictures cross before its files.
  */
 const KINDS: [string, boolean, (sent: Sent) => void][] = [
@@ -154,13 +154,13 @@ const KINDS: [string, boolean, (sent: Sent) => void][] = [
 ];
 
 /**
- * The crewmate's read of the reply: each attached file named by the path of a copy whose bytes
+ * The helper's read of the reply: each attached file named by the path of a copy whose bytes
  * match, and, with `pictures`, four pictures riding and the other five named the same way.
  */
-function expectEveryFile(crewmate: FakeCrewmate, pictures: boolean) {
-  const read = heard(crewmate).find((request) => request.text.includes(WORDS));
+function expectEveryFile(helper: FakeHelper, pictures: boolean) {
+  const read = heard(helper).find((request) => request.text.includes(WORDS));
   if (!read) throw new Error("The helper never read the reply.");
-  expect(read.text).not.toContain(CAPTAIN_FILES_MISSING);
+  expect(read.text).not.toContain(PERSON_FILES_MISSING);
   for (const file of PDFS) {
     const path = new RegExp(
       `^Attached file ${escaped(file.name)} \\(.+\\): (/.+) \\(copy in your hand-over folder\\)\\.$`,
@@ -181,7 +181,7 @@ function expectEveryFile(crewmate: FakeCrewmate, pictures: boolean) {
 
 /** Each pasted text file named in `read` by the path of its whole copy in `folder`. */
 function expectEveryNote(read: string, folder: string) {
-  expect(read).not.toContain(CAPTAIN_FILES_MISSING);
+  expect(read).not.toContain(PERSON_FILES_MISSING);
   for (const note of NOTES) {
     const path = new RegExp(
       `\\[attached file: ${escaped(note.name)}\\][\\s\\S]*?full text: ([^\\]]+)\\]`,
@@ -214,16 +214,16 @@ const copyInto =
   };
 
 /**
- * A task on the computer that runs work, its crewmate waiting on its cards, sent a card reply
+ * A task on the computer that runs work, its helper waiting on its cards, sent a card reply
  * with two pasted text files whose copies stop after `arrived`; then the app quits.
  */
 async function quitWhileNotesCross(arrived: number) {
   initOverflowDir(scratchDir("heygm-reply-notes-"));
   const mini = scratchDir("heygm-mini-handover-");
   const first = copiesUntil(arrived, copyInto(mini));
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, { machines: studio(mini, first.copy) });
-  const { taskId, decision } = await waitingOnCards(h, crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper, { machines: studio(mini, first.copy) });
+  const { taskId, decision } = await waitingOnCards(h, helper);
   h.tasks.placement.setDevice(taskId, MINI);
   h.supervisor.cardActions.replyToCard(decision.id, WORDS, undefined, undefined, undefined, NOTES);
   await vi.waitFor(() => expect(first.started()).toBe(arrived + 1));
@@ -232,21 +232,21 @@ async function quitWhileNotesCross(arrived: number) {
   return { h, taskId, decision, mini };
 }
 
-/** The next launch's crew, whose sessions on the computer that runs work open as `crewmate`. */
+/** The next launch's studio, whose sessions on the computer that runs work open as `helper`. */
 function relaunchOn(
   h: ReturnType<typeof setup>,
-  crewmate: FakeCrewmate,
-  machines: CrewSupervisorOptions["machines"],
-  more: Partial<CrewSupervisorOptions> = {},
+  helper: FakeHelper,
+  machines: StudioSupervisorOptions["machines"],
+  more: Partial<StudioSupervisorOptions> = {},
 ) {
   const factory = {
     backend: "claude" as const,
     controlProfile: CLAUDE_CONTROL_PROFILE,
-    open: async () => crewmate,
+    open: async () => helper,
   };
   const factories = () => ({ claude: factory, pi: { ...factory, backend: "pi" as const } });
-  return nextLaunch(h, crewmate, {
-    machines: { ...machines, factories } as CrewSupervisorOptions["machines"],
+  return nextLaunch(h, helper, {
+    machines: { ...machines, factories } as StudioSupervisorOptions["machines"],
     ...more,
   });
 }
@@ -284,7 +284,7 @@ describe("a quit while a card reply's text files cross to a task on another comp
 
       let reachable = here;
       const second = copiesUntil(0, copyInto(mini));
-      const next = fakeCrewmate();
+      const next = fakeHelper();
       const { fresh, boot } = relaunchOn(
         h,
         next,
@@ -294,7 +294,7 @@ describe("a quit while a card reply's text files cross to a task on another comp
       await tick();
       if (!here) expect(second.started()).toBe(0);
       reachable = true;
-      await fresh.steer.steerFromCrewmateTab(taskId, LATER);
+      await fresh.steer.steerFromHelperTab(taskId, LATER);
       fresh.placedCaughtUp([taskId]);
       await vi.waitFor(() => expect(second.started()).toBeGreaterThan(0));
       await tick();
@@ -317,17 +317,17 @@ describe("a quit while a card reply's text files cross to a task on another comp
 });
 
 describe("a quit while a card reply's text files cross, whose copies fail at the next launch", () => {
-  it("lets the crewmate read the reply saying they did not arrive, and says so in the feed", async () => {
+  it("lets the helper read the reply saying they did not arrive, and says so in the feed", async () => {
     const { h, mini } = await quitWhileNotesCross(0);
 
     const feed: string[] = [];
     const refused = vi.fn(async () => {
       throw new Error("The work computer went out of reach.");
     });
-    const next = fakeCrewmate();
+    const next = fakeHelper();
     const { fresh, boot } = relaunchOn(h, next, studio(mini, refused), {
-      broadcastEvent: (event: FmEvent) => {
-        if (event.type === "firstmate_note") feed.push(event.text);
+      broadcastEvent: (event: GmEvent) => {
+        if (event.type === "gm_note") feed.push(event.text);
       },
     });
     boot();
@@ -335,7 +335,7 @@ describe("a quit while a card reply's text files cross, whose copies fail at the
       expect(heard(next).some((read) => read.text.includes(WORDS))).toBe(true),
     );
     const read = heard(next).find((request) => request.text.includes(WORDS));
-    expect(read?.text).toContain(CAPTAIN_FILES_MISSING);
+    expect(read?.text).toContain(PERSON_FILES_MISSING);
     expect(refused).toHaveBeenCalled();
     expect(feed).toContain(
       'Could not deliver the reply on "Which layout should the settings page use": The work computer went out of reach.',

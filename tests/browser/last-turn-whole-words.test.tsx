@@ -5,10 +5,10 @@ import { seededHome, subscribed } from "./freshHome";
 import { APP_WINDOW, openSize, openWindow } from "./window";
 
 /**
- * Intent: the captain's report that the last turn's lines "can get cut off
+ * Intent: the person's report that the last turn's lines "can get cut off
  * mid word", and their ask: "i think we should preserve full words"
  * (docs/composer.md "The last turn"). Fixture: the conversation in the
- * captain's picture, its message and reply too long for one line. Failure: a
+ * person's picture, its message and reply too long for one line. Failure: a
  * line whose ellipsis follows part of a word, a bubble wider than the words
  * it shows, or a cut that stays put as the width changes.
  */
@@ -21,7 +21,7 @@ const ROUND = {
 
 const BREAKING_SPACE = /[^\S   ]/;
 
-function words(who: "you" | "firstmate"): HTMLElement {
+function words(who: "you" | "gm"): HTMLElement {
   const found = document.querySelector<HTMLElement>(
     `[data-last-turn] [data-last-turn-bubble="${who}"] [data-last-turn-words]`,
   );
@@ -79,9 +79,7 @@ test("each cut line ends on a whole word at every width, and its bubble holds on
   const bridge = fakeBridge(subscribed(home));
   await openSize();
   await openWindow(bridge);
-  await expect
-    .poll(() => document.querySelector("[data-last-turn-bubble='firstmate']"))
-    .not.toBeNull();
+  await expect.poll(() => document.querySelector("[data-last-turn-bubble='gm']")).not.toBeNull();
 
   // The page from the app's window down to a third of it, as rails beside
   // the input and a larger Size narrow it; each width without a new draw.
@@ -89,7 +87,7 @@ test("each cut line ends on a whole word at every width, and its bubble holds on
   for (let width = APP_WINDOW.width; width >= APP_WINDOW.width / 3; width -= 20) {
     await page.viewport(width, APP_WINDOW.height);
     await expect.poll(() => window.innerWidth).toBe(width);
-    for (const who of ["you", "firstmate"] as const) {
+    for (const who of ["you", "gm"] as const) {
       const node = words(who);
       const said = who === "you" ? ROUND.ask : ROUND.reply;
       await expect

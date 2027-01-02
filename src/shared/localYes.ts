@@ -12,15 +12,15 @@ import * as m from "./i18n/messages.generated";
 
 /**
  * What another device asks to do here:
- * - `session`: open a crew conversation here, or give one words (a prompt or a steer);
+ * - `session`: open a studio conversation here, or give one words (a prompt or a steer);
  * - `files`: list a folder here or set a file aside to copy it off;
  * - `update`: replace HeyGM here, by the home's copy, a download, a build or a package;
- * - `control`: a window or a phone controlling this computer's first mate.
+ * - `control`: a window or a phone controlling this computer's GM.
  */
 export const localYesKindSchema = z.enum(["session", "files", "update", "control"]);
 export type LocalYesKind = z.infer<typeof localYesKindSchema>;
 
-/** How long one yes lets its device drive this computer: the captain's pick, 8 hours. */
+/** How long one yes lets its device drive this computer: the person's pick, 8 hours. */
 export const LOCAL_YES_MS = 8 * 60 * 60_000;
 
 /**
@@ -151,7 +151,7 @@ export type LocalYesDoor = z.infer<typeof localYesDoorSchema>;
 
 /**
  * What this computer's window reads of the yes of the work it runs for
- * another first mate: that run's state, or null when no run here keeps a
+ * another GM: that run's state, or null when no run here keeps a
  * door; `failed` when the door did not take the last answer.
  */
 export const localYesWorkStateSchema = z.object({

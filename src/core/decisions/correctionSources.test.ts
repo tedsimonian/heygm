@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { initOverflowDir } from "../overflow";
 import {
   CORRECTION_CARD_BYTE_LIMIT,
@@ -12,9 +12,9 @@ import {
  * context and known scope, but no attachment contents or later revisions.
  * Real card/choice owners produce these readings; the enqueue spy observes
  * a data boundary and never simulates classifier quality. */
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 function fixture() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const enqueue = vi.fn();
   let allowed = true;
   const sources = new CorrectionSources({
@@ -24,13 +24,13 @@ function fixture() {
     task: (id) => h.tasks.get(id),
     project: () => undefined,
   });
-  h.supervisor.setFirstmateHooks({
+  h.supervisor.setGmHooks({
     notifyOp: vi.fn(),
     retryConverse: vi.fn(),
     converseAboutCard: vi.fn(),
   });
-  h.cardStore.onCaptainInteraction((id) => {
-    const input = h.cardStore.captainInput(id);
+  h.cardStore.onPersonInteraction((id) => {
+    const input = h.cardStore.personInput(id);
     if (input) sources.card(input);
   });
   return {
@@ -47,13 +47,13 @@ describe("bounded correction source assembly", () => {
   it("uses the actual shown offer and exact caption, not attachments or a later body", () => {
     initOverflowDir(scratchDir("correction-source-files-"));
     const h = fixture();
-    const id = h.supervisor.cards.addFirstmateCard({
+    const id = h.supervisor.cards.addGmCard({
       id: "source-preview",
       title: "The shown proposal",
       body: "<p>The proposal uses three reviews.</p>",
       actions: [{ id: "continue", label: "Continue", default: true }],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const shown = h.supervisor.cards.shown(id);
     if (!shown) throw new Error("The source fixture was not shown.");
     const caption = "For the next 3 reviews, keep that exact scope.";
@@ -73,11 +73,11 @@ describe("bounded correction source assembly", () => {
     expect(h.enqueue).toHaveBeenCalledTimes(1);
     const observation = h.cardStore
       .observations(id)
-      .findLast((entry) => entry.kind === "message_ref" && entry.actor === "captain");
+      .findLast((entry) => entry.kind === "message_ref" && entry.actor === "person");
     if (!observation) throw new Error("The actual source has no message reference.");
-    const original = h.cardStore.captainInput(observation.id);
+    const original = h.cardStore.personInput(observation.id);
     if (!original) throw new Error("The actual source has no original caption.");
-    h.supervisor.cards.addFirstmateCard({
+    h.supervisor.cards.addGmCard({
       id,
       title: "A later proposal",
       body: "<p>The later version must not become earlier context.</p>",
@@ -89,7 +89,7 @@ describe("bounded correction source assembly", () => {
     h.sources.card(original);
     const [source, state] = h.enqueue.mock.calls[0] ?? [];
     expect(source).toMatchObject({ kind: "card", cardId: id });
-    expect(state.facts.latest_captain_reply).toBe(caption);
+    expect(state.facts.latest_person_reply).toBe(caption);
     expect(JSON.parse(state.facts.addressed_card)).toEqual({
       title: shown.title,
       text: "The proposal uses three reviews.",
@@ -112,13 +112,13 @@ describe("bounded correction source assembly", () => {
   it("marks omitted figures and excerpts, and sends nothing while permission is off", () => {
     const h = fixture();
     const body = `<p>${"A published proposal. ".repeat(CORRECTION_CARD_BYTE_LIMIT)}</p><svg viewBox="0 0 50 50"><text>Drawing</text></svg>`;
-    const id = h.supervisor.cards.addFirstmateCard({
+    const id = h.supervisor.cards.addGmCard({
       id: "long-card",
       title: "Review the drawing",
       body,
       actions: [{ id: "continue", label: "Continue", default: true }],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const shown = h.supervisor.cards.shown(id);
     if (!shown) throw new Error("The long card was not shown.");
     h.supervisor.cardActions.replyToCard(

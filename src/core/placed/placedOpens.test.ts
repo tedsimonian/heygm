@@ -1,11 +1,11 @@
-import type { SpeedSelection } from "@shared/crewSpeed";
+import type { SpeedSelection } from "@shared/studioSpeed";
 import { describe, expect, it } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
 import { DeviceOutOfReachError } from "../connection/connection";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
 import { seatSessionSpec } from "../orchestrator/seat";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { SessionSpec } from "../session/session";
@@ -54,9 +54,9 @@ function factoryThere() {
 }
 
 describe("a computer's factory", () => {
-  // docs/helper.md, "The home's side", "Factories": each refuses anything but
-  // a crewmate's rolling coding conversation.
-  it("refuses the first mate's seat, a rolling conversation without the coding set, asking that computer nothing", async () => {
+  // docs/work-mode.md, "The home's side", "Factories": each refuses anything but
+  // a helper's rolling coding conversation.
+  it("refuses the GM's seat, a rolling conversation without the coding set, asking that computer nothing", async () => {
     const there = factoryThere();
     const seat = {
       ...seatSessionSpec({ paths: there.paths, binding: fakeBinding(), model: MODEL, tools: [] }),
@@ -70,11 +70,11 @@ describe("a computer's factory", () => {
 
   // docs/agents-reach.md, "An unsafe data reader": a fenced spec waits for
   // its computer like any other, and is refused as behind only once that
-  // computer is in reach and lists no `fenced-reader` (INF-11366's plan,
+  // computer is in reach and lists no `fenced-reader` (a plan,
   // part 3; the refusal itself is `askedSpec`'s, in sessionCrossing.test.ts).
-  it("holds a fenced crewmate for a computer out of reach as out of reach, asking it nothing", async () => {
+  it("holds a fenced helper for a computer out of reach as out of reach, asking it nothing", async () => {
     const there = factoryThere();
-    const fenced = crewmateSessionSpec(
+    const fenced = helperSessionSpec(
       there.paths,
       { taskId: "t-reader", machineId: THERE, cwd: "/there/t-reader", model: MODEL, fenced: true },
       fakeBinding(),
@@ -84,15 +84,15 @@ describe("a computer's factory", () => {
   });
 });
 
-// INF-13274's approved plan, part 2, step 8: a computer that takes crew speed
-// but lacks Grok's (`grok-crew-speed`) keeps Grok at Standard and the home
+// An approved plan, part 2, step 8: a computer that takes studio speed
+// but lacks Grok's (`grok-studio-speed`) keeps Grok at Standard and the home
 // says that computer needs an update; Codex there keeps its speed.
-describe("crew speed on a computer from before Grok's", () => {
+describe("studio speed on a computer from before Grok's", () => {
   async function openAt(model: { provider: string; id: string }) {
     const paths = appPathsFor("/nowhere/heygm-placed-opens");
     const notes: { model: { provider: string; id: string }; reason?: string; sent: string }[] = [];
     const spec = {
-      ...crewmateSessionSpec(
+      ...helperSessionSpec(
         paths,
         { taskId: "t-speed", machineId: THERE, cwd: "/there/t-speed", model },
         fakeBinding(),

@@ -12,7 +12,7 @@ import {
   type TrackedFile,
 } from "../scripts/windows-update-builds.ts";
 
-// The captain's pick on INF-5395's velocity review: "Let the Windows update
+// The person's pick on an earlier task's velocity review: "Let the Windows update
 // check reuse its four built test versions of the app when a run changes no
 // app code."
 
@@ -90,7 +90,7 @@ describe("the inputs the update check's test installers are built from", () => {
   });
 });
 
-// The captain's pick on INF-7512's velocity review: "Let a Windows check
+// The person's pick on an earlier task's velocity review: "Let a Windows check
 // request run only the journeys it names, on an installer kept from an
 // earlier run with the same build files."
 describe("the inputs the check's installer is built from", () => {

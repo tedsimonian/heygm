@@ -112,7 +112,7 @@ export const MERGE_RETRY_DELAYS_MS = [300, 900];
 
 /**
  * The gaps between reads of a pull request while GitHub has not decided
- * whether it can merge (INF-457): after the captain's click on a pull
+ * whether it can merge: after the person's click on a pull
  * request the task did not open, and before a merge GitHub refused because
  * the main branch moved is sent again. GitHub answers `mergeable: null`
  * while a check it has just started works out a test merge, often just
@@ -169,7 +169,7 @@ export function atDispatch(
 ): (() => void) | undefined {
   const run = () => {
     if (!guard && forge.mergeNamesNoVersion)
-      // i18n-exempt: served to the first mate in the merge answer, stays English
+      // i18n-exempt: served to the GM in the merge answer, stays English
       throw new MergeWithdrawn(
         `${forge.place} ${MERGE_HOLD_REFUSAL.namesNoVersion}, so the app sends it only under the user's merge approval from the merge card, or the app's under autonomy, which reads back a merge whose outcome is unknown before sending again`,
       );
@@ -193,11 +193,11 @@ export const BATCH_MERGE_WORDS = {
     "Cannot merge yet: this project merges approved changes together, as one batch pull request. A change joins the batch from its merge card at its current version: its helper puts the card up, and the user's click on it, his own words recorded as passing asking first while it is up at that version, or the task's autonomy approves that version.",
 } as const;
 
-/** A merge's refusal on the saved story names the soft hold the captain's words pass (INF-1365). */
+/** A merge's refusal on the saved story names the soft hold the person's words pass. */
 /** The merge's answer when the host reads its pull request as conflicting. */
 function conflictStop(forge: Forge, checksText: string): PrOutcome {
   const { stop, plain, plainSaid } = readinessStops(forge.place ?? "GitHub").conflict;
-  // i18n-exempt: tool text the first mate reads, never shown to a person
+  // i18n-exempt: tool text the GM reads, never shown to a person
   return { ok: false, text: `Cannot merge yet - ${plain}. ${checksText}`, plain, plainSaid, stop };
 }
 
@@ -210,12 +210,12 @@ function greenApartFromConflict(delivery: Parameters<typeof currentCheckStatus>[
 
 function storyHeld(caught: unknown): never {
   const message = caught instanceof Error ? caught.message : String(caught);
-  throw new Error(`${message} ${seatWords(softHoldWords("story", "firstmate"))}`);
+  throw new Error(`${message} ${seatWords(softHoldWords("story", "gm"))}`);
 }
 
 /**
  * The task's change merged, or closed, where the project lives: with this
- * person's batch where the project is batched, under the captain's kept
+ * person's batch where the project is batched, under the person's kept
  * approval when the host runs it.
  */
 export class ChangeMerge {
@@ -243,7 +243,7 @@ export class ChangeMerge {
    * until the host has decided, and sends only where it says the change may
    * merge. A durable refusal (checks actually failed, a stale head, branch
    * protection, a conflict) is never retried here: it returns straight away
-   * so the captain's own retry - after fixing whatever is wrong - is the one
+   * so the person's own retry - after fixing whatever is wrong - is the one
    * that runs next.
    */
   async merge(taskId: string, guard?: MergeGuard, boundary?: MergeBoundary): Promise<PrOutcome> {
@@ -268,7 +268,7 @@ export class ChangeMerge {
       settle ||= attempt.baseMoved === true;
       if (attempt.dispatched && attempt.transient) sent = attempt.dispatched;
       // A request that went out and whose answer never came may have merged:
-      // read the pull request back before anything is sent again (FI3-304).
+      // read the pull request back before anything is sent again.
       if (guard && attempt.dispatched && attempt.transient) {
         const after = await this.readBack(taskId, guard, sent);
         if (after.merged) return after.merged;
@@ -296,7 +296,7 @@ export class ChangeMerge {
   /**
    * One try. `settle` follows a refusal because the main branch moved: the
    * pull request is read until the host decides, and only a change it says
-   * may merge is sent, the captain's own click included.
+   * may merge is sent, the person's own click included.
    */
   private async mergeOnce(
     taskId: string,
@@ -335,7 +335,7 @@ export class ChangeMerge {
       };
     }
     // The pull request the task names was merged outside the app: nothing
-    // is sent, and the merge is the one already made (FI3-213).
+    // is sent, and the merge is the one already made.
     const merged = status.merged;
     const previousAttempt = () => ({
       ...guardedSend(guard, previousSend),
@@ -368,7 +368,7 @@ export class ChangeMerge {
         };
       }
     }
-    // Every merge reads it, an unapproved one sent on the captain's words included.
+    // Every merge reads it, an unapproved one sent on the person's words included.
     const unpushed =
       checked && (await this.unpushedPast(taskId, guard?.head ?? checked.change.headSha, guard));
     if (unpushed) return unpushed;
@@ -386,7 +386,7 @@ export class ChangeMerge {
       if (
         !h.draft &&
         approval?.status === "standing" &&
-        approval.issuer === "captain" &&
+        approval.issuer === "person" &&
         approval.target.prNumber === h.number &&
         guard?.approval === approval.id &&
         approval.afterDraft === h.round
@@ -396,7 +396,7 @@ export class ChangeMerge {
     };
     const heldDraft = draftHold();
     if (heldDraft) return { ok: false, stop: "draft", text: heldDraft };
-    // The crew's review draft goes for review first, whatever its checks
+    // The studio's review draft goes for review first, whatever its checks
     // read: checks that skip drafts start only once it is ready, so the
     // merge reads them again from the top rather than pass on this reading.
     // It cannot loop: the second pass finds the draft sent under this approval.
@@ -413,7 +413,7 @@ export class ChangeMerge {
         : undefined;
     if (sent === "sent") return this.mergeOnce(taskId, guard, boundary, settle, previousSend);
     if (sent) return sent;
-    // Actual check results are a soft hold: the captain's override on
+    // Actual check results are a soft hold: the person's override on
     // the checks passes them at the version it covers. GitHub's own rules
     // still decide whether it merges.
     const unfinished = reading?.overall === "red" || reading?.overall === "pending";
@@ -433,7 +433,7 @@ export class ChangeMerge {
     // sends (the kept approval's unattended merge, a settle, a host whose
     // merge names no version) whatever its checks read or an override passes:
     // the host would refuse it, and on GitHub the checks it lacks never start
-    // while it conflicts (#544). The captain's own click with checks
+    // while it conflicts (#544). The person's own click with checks
     // otherwise passed still goes to the host, whose refusal names the
     // conflict in its own words.
     if (
@@ -459,7 +459,7 @@ export class ChangeMerge {
       const reason = englishOf(plainSaid);
       return {
         ok: false,
-        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
+        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "gm"))}` : ""}`,
         notGreen: true,
         ...(guard ? { stop: "checks" as const } : {}),
         plain: reason,
@@ -476,7 +476,7 @@ export class ChangeMerge {
       // branch can use its working copy to verify the range.
       const own = !fork && change.branch === record?.branch;
       if (own && record && !record.delivery?.presentation) await this.context.branchHome(record);
-      // Another change is read in the project it is in (INF-2510).
+      // Another change is read in the project it is in.
       const elsewhere =
         !own && record && change.number !== undefined
           ? this.projectOfNumber(record, change.number)
@@ -505,13 +505,13 @@ export class ChangeMerge {
           read: taskChangeReader(this.options, fresh),
         });
       }
-      // A merge the host runs on the captain's kept approval goes only where
+      // A merge the host runs on the person's kept approval goes only where
       // the host itself says the change may merge now: the app never leans on
-      // a sign-in that could bypass the branch's rules (FI3-304 section 4).
+      // a sign-in that could bypass the branch's rules (an earlier task section 4).
       // Guidance is read after the carry, so a newer word during that wait
       // still stops the merge.
       // A host whose merge names no version is read this way on every merge,
-      // the captain's own click included: its merge would not hold to the
+      // the person's own click included: its merge would not hold to the
       // version or, for an owner's sign-in, to the branch's rules.
       if (
         hasChangeRequests(forge.kind) &&
@@ -541,12 +541,12 @@ export class ChangeMerge {
       // The review this merge's own checks read just now, not the one the card
       // showed: Activity names it as skipped only while that read still holds
       // it, so an approval since, or a read the host could not answer, gives
-      // the plain line (INF-8780 f18).
+      // the plain line (an earlier task f18).
       const skippedReview =
         reviewHolds(checked.review) && checked.review?.signInMaySkip ? checked.review : undefined;
       // The change's saved story, the same way a continuing merge reads it.
       // A saved-story card names no review: its ordinary merge still reads
-      // the selected fork by number and uses the crew's title, not the
+      // the selected fork by number and uses the studio's title, not the
       // contributor's title or a same-named project branch.
       const storyForge = fork ? this.context.contributorForge(taskId, forge, fork, repo) : forge;
       const storied = await this.withPublishedStory(taskId, storyForge, change, guard);
@@ -639,7 +639,7 @@ export class ChangeMerge {
       if (caught.stop === "outcome")
         return {
           ok: false,
-          // i18n-exempt: served to the crewmate in the merge answer, stays English
+          // i18n-exempt: served to the helper in the merge answer, stays English
           text: `Cannot merge yet: ${caught.message}.`,
           plainSaid: saidPart("settleHoldEarlierMerge"),
           stop: "outcome",
@@ -668,7 +668,7 @@ export class ChangeMerge {
 
   /**
    * The version a merge would send, when the task's working copy holds
-   * commits past it that were never pushed (INF-7438): a merge would leave
+   * commits past it that were never pushed: a merge would leave
    * them out, so it stops, under an approval as a moved version does, so a
    * kept approval waits for the push. Read fresh here, since a click that
    * waits for the turn's end, a kept approval and an autonomy merge all
@@ -692,7 +692,7 @@ export class ChangeMerge {
         : `${count} commit${count === 1 ? "" : "s"}`;
     return {
       ok: false,
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       text: guard
         ? `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version ${mergeApprover(guard.issuer)} approved, up to ${unpushed.head}, that were never pushed. Push them; a repair of the approved change is declared with ${appTool("check_change")} conflictRepair.`
         : `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version the pull request is at, up to ${unpushed.head}, that were never pushed. Its helper pushes them first, and the merge is of the version that push makes.`,
@@ -782,7 +782,7 @@ export class ChangeMerge {
       const reason = englishOf(plainSaid);
       return {
         ok: false,
-        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
+        text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "gm"))}` : ""}`,
         notGreen: true,
         stop: "checks",
         plain: reason,
@@ -857,12 +857,12 @@ export class ChangeMerge {
       // A part built on an earlier part's approved version waits in line
       // behind it until that work is in (docs/task-graph.md, "A part that
       // starts at approval"), and keeps naming it once it merged, so the
-      // combine carries only the part's own difference from it (INF-6854).
+      // combine carries only the part's own difference from it.
       const builtOn = stacked ? undefined : this.options.tasks.graph.startedOn(fresh);
       const held = guard.held?.();
       if (held) return guidanceOutcome(held);
       // The settle's own last look follows the approval's, as before a merge
-      // request, so the decisions hold stops a merge the captain did not
+      // request, so the decisions hold stops a merge the person did not
       // click before its change goes in line.
       const withdrawn =
         guard.beforeDispatch(change.headSha, true) ??
@@ -894,7 +894,7 @@ export class ChangeMerge {
         ...(heldBase ? { heldBase } : {}),
       });
       // The reading now carries the change's place in the batch, so the
-      // check watch follows it and wakes its crewmate if the batch fails it.
+      // check watch follows it and wakes its helper if the batch fails it.
       await this.checks.run(taskId).catch(() => {});
       // A version already in a batch, left out, as one a merged batch's rebuild still holds out,
       // or merged says so rather than that it waits for the next batch.
@@ -902,7 +902,7 @@ export class ChangeMerge {
       if (place?.state === "waiting" && place.place === "batch")
         return {
           ok: false,
-          // i18n-exempt: served to the crewmate in the merge answer, stays English
+          // i18n-exempt: served to the helper in the merge answer, stays English
           text: `Approved and in ${place.number === undefined ? "the batch being opened" : `batch ${numberLabel(forge, place.number)}`}: ${BATCH_WAITING_WORDS.toLowerCase()}. The change merges with that batch once its checks pass, as one commit of its own.`,
           ...reasonOf(saidPart("settleHoldBatchWaiting")),
           stop: "queue",
@@ -912,7 +912,7 @@ export class ChangeMerge {
           ? undefined
           : batchPlaceAttempt(forge, place, { head: change.headSha });
       if (elsewhere) return elsewhere;
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       const inLine = heldInLine(
         place,
         "The change",
@@ -972,19 +972,19 @@ export class ChangeMerge {
       : undefined;
     return {
       ...placed,
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       text: `${placed.text} ${change} still reads open at ${pull.headSha}: its author pushed after the batch took the approved version ${guard.head}, so that newer version needs a new review with ${appTool("check_change")} pull and a new merge card. The task's merge line tells the user.`,
       ...(lineSaid ? { line: englishOf(lineSaid), lineSaid } : {}),
     };
   }
 
   /**
-   * The captain's click on an outside pull request that joins the next batch
+   * The person's click on an outside pull request that joins the next batch
    * (docs/forge.md, "An outside pull request in a batch"), once every gate a
    * merge alone passes has passed: the project's rules are read again, the
    * last look before anything goes out runs, then one approving review goes
    * to the pull request at the approved version and the version goes in
-   * line, carrying the crew's story words. Nothing is merged now. Undefined
+   * line, carrying the studio's story words. Nothing is merged now. Undefined
    * when the project no longer allows a merge commit: it merges alone.
    */
   async outsideInLine(
@@ -1024,10 +1024,10 @@ export class ChangeMerge {
       fork: review.headRepo ?? "",
     });
     // As for a change of the person's own: the reading now carries its place in the batch, so
-    // the check watch follows it and wakes the review's crewmate if the batch fails it.
+    // the check watch follows it and wakes the review's helper if the batch fails it.
     await this.checks.run(taskId).catch(() => {});
     const place = batches.standing(repo.id, taskId, change.headSha);
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
+    // i18n-exempt: served to the helper in the merge answer, stays English
     const inLine = heldInLine(
       place,
       numberLabel(forge, review.number),
@@ -1036,7 +1036,7 @@ export class ChangeMerge {
     if (inLine) return inLine;
     return {
       ok: false,
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       text: `Approved and in line: ${BATCH_WAITING_WORDS.toLowerCase()}. ${numberLabel(forge, review.number)} merges with this project's next batch, which carries its author's own commits unchanged under a merge commit.`,
       ...reasonOf(saidPart("settleHoldBatchWaiting")),
       stop: "queue",
@@ -1045,16 +1045,16 @@ export class ChangeMerge {
 
   /**
    * The pull request as it merges with its change's saved story - each
-   * change keeps its own (INF-2490) - for both merges, the finishing one and
+   * change keeps its own - for both merges, the finishing one and
    * a continuing one: the published story at this version, or the
-   * description's own words under the captain's override on the story
-   * (INF-1365). A pull request with no story of this task merges as it is.
-   * On the captain's kept approval of a merge card's offer the newest story
-   * merges, even one revised after the click: approval follows the code
-   * (INF-3623). A pull request that moved past the published version
-   * has the story republished at its version first, words unchanged
-   * (INF-2509): on a kept approval only at the version it covers, and a
-   * repair the host accepted keeps its own words (FI3-304). The captain's
+   * description's own words under the person's override on the story.
+   * A pull request with no story of this task merges as it is.
+   * On the person's kept approval of a merge card's offer the newest story
+   * merges, even one revised after the click: approval follows the code.
+   * A pull request that moved past the published version
+   * has the story republished at its version first, words unchanged:
+   * on a kept approval only at the version it covers, and a
+   * repair the host accepted keeps its own words. The person's
    * guidance that holds the merge is answered instead, read before that
    * refresh.
    */
@@ -1089,7 +1089,7 @@ export class ChangeMerge {
     )
       throw new Error("The current story cannot be checked for complete evidence.");
     const record = this.options.tasks.get(taskId);
-    // INF-1365: the captain's override on the saved story passes its publication at this
+    // The person's override on the saved story passes its publication at this
     // version: nothing is marked published, uploaded or refreshed, and the squash carries the
     // description's own words, not an older story's. It is read after the last wait before the
     // send, so a withdrawn override holds this merge.
@@ -1098,7 +1098,7 @@ export class ChangeMerge {
     if (overridePasses(record?.delivery, "story", change.headSha))
       return { change: { ...read, squashMessage } };
     const authorization = guard ? standingAuthorization(record?.delivery) : undefined;
-    // Approval follows the code, never the story's words (INF-3623): a story
+    // Approval follows the code, never the story's words: a story
     // revised after the click merges as the newest one, noted once.
     if (authorization && !authorization.review) {
       const offered = record?.delivery?.completionOffers?.find(
@@ -1130,7 +1130,7 @@ export class ChangeMerge {
       (publishedHead === authorization.approvedHead ||
         authorization.lineage.some((step) => step.toHead === publishedHead));
     if (moved) {
-      // INF-2509: any other move past the published story republishes it
+      // Any other move past the published story republishes it
       // too, words unchanged; a newer story its author prepared stays theirs.
       if (repaired)
         await this.options.presentations.refreshConflictOnly(
@@ -1197,7 +1197,7 @@ export class ChangeMerge {
   }
 
   /**
-   * The pinned pull request read by its number (FI3-304): what a kept
+   * The pinned pull request read by its number: what a kept
    * approval's reconcile asks after a restart or an answer that never came.
    * Undefined where the host has no pull requests or the task no change.
    */
@@ -1221,7 +1221,7 @@ export class ChangeMerge {
     // Reading a named pull request needs the project's saved host identity,
     // not a local branch or folder (nor an in-reach work computer): the
     // task's own project, or the other managed one the task opened that
-    // number in (INF-2510).
+    // number in.
     const elsewhere = pinned ? undefined : this.projectOfNumber(record, prNumber);
     if (elsewhere === null) return undefined;
     const own = pinned ?? elsewhere ?? (repo ? publicationRepo(record, repo) : undefined);
@@ -1243,7 +1243,7 @@ export class ChangeMerge {
 
   /**
    * The merge card a pull request read merged outside the app can show, or
-   * why it has none (INF-3799), from the project `pullState` read it in: the
+   * why it has none, from the project `pullState` read it in: the
    * verdict check_change and the merge card read, for the merge's wake.
    */
   mergedStory(taskId: string, pull: ForgePull): MergedStory | undefined {
@@ -1262,8 +1262,8 @@ export class ChangeMerge {
   }
 
   /**
-   * The other managed project a pull request number of this task is in
-   * (INF-2510): the one its current change, its approved review, a kept
+   * The other managed project a pull request number of this task is in:
+   * the one its current change, its approved review, a kept
    * review or a change record names for that number, in that order.
    * Undefined for the task's own project; null when that project is no
    * longer managed.
@@ -1310,7 +1310,7 @@ export class ChangeMerge {
    * (docs/forge.md, "The host's merge queue"), read where it stands before
    * anything is sent: still queued waits on; merged is the merge; out of
    * the queue and open, the host removed it, and it is sent again only on
-   * its crewmate's answer to that removal or the captain's own click.
+   * its helper's answer to that removal or the person's own click.
    * Undefined when nothing was handed over, or it is to be sent again.
    */
   async handedOver(
@@ -1443,7 +1443,7 @@ export class ChangeMerge {
       };
     }
     this.checks.endNoChecks({ forge, change, ...project }, checks.items);
-    // Captain F4: final results precede both bypass preparation and sending.
+    // Person F4: final results precede both bypass preparation and sending.
     if (checks.problem)
       return { ok: false, text: `The checks cannot be read. ${checks.problem}`, stop: "checks" };
     const record = this.options.tasks.get(taskId);
@@ -1511,7 +1511,7 @@ export class ChangeMerge {
 
   /**
    * A guarded merge stopped for GitHub's branch rules, a required review
-   * among them, carries whether this sign-in may skip them (INF-4360,
+   * among them, carries whether this sign-in may skip them (an earlier task,
    * `PrOutcome.skip`); every other outcome
    * comes back as it is. `on` locates the pull request the guard names.
    */
@@ -1533,7 +1533,7 @@ export class ChangeMerge {
 
   /**
    * Whether this sign-in may skip what holds pull request `number` at
-   * `head` (INF-4360): the reading `skipState` makes for a merge past the
+   * `head`: the reading `skipState` makes for a merge past the
    * rules. Undefined when it cannot tell - not GitHub, the pull request past
    * that version, unfinished checks, or a failed read.
    */
@@ -1615,7 +1615,7 @@ export class ChangeMerge {
    * ("Merged #N on GitHub"), a pushed branch by the task's title and the
    * host's name - the provider's name is the person's word, a host's
    * address is the thing itself. Only the result carries the change's
-   * address; the line sits beside the task's key (INF-1845).
+   * address; the line sits beside the task's key.
    */
   private putInText(
     taskId: string,
@@ -1630,7 +1630,7 @@ export class ChangeMerge {
     const place = forge.place;
     if (change.number !== undefined) {
       const label = forge.label(change);
-      // The merge went past a review the host let this sign-in skip (INF-8780 f1).
+      // The merge went past a review the host let this sign-in skip (an earlier task f1).
       const skippedWho = skippedReview ? reviewWho(skippedReview) : undefined;
       const lineSaid =
         place && newer

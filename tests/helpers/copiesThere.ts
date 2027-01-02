@@ -1,13 +1,13 @@
 import { CONTRACT_CHANGES } from "../../src/core/connection/contractChanges";
-import { PlacedTasks } from "../../src/core/helper/placedTasks";
-import type { WorkingCopies } from "../../src/core/helper/workingCopies";
-import {
-  type CopyingConversation,
-  workingCopyOrder,
-} from "../../src/core/helper/workingCopyOrders";
 import { appPathsFor } from "../../src/core/paths";
 import { PlacedCopies } from "../../src/core/placed/placedCopies";
 import type { TaskRecord } from "../../src/core/storage/taskRecords";
+import { PlacedTasks } from "../../src/core/workMode/placedTasks";
+import type { WorkingCopies } from "../../src/core/workMode/workingCopies";
+import {
+  type CopyingConversation,
+  workingCopyOrder,
+} from "../../src/core/workMode/workingCopyOrders";
 import type { WorkOrderChannel } from "../../src/shared/work";
 import { scratchDir } from "./scratchDirs";
 

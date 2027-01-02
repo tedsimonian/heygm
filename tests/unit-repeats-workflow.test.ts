@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows.ts";
 
-// INF-16142's fix 3: a call of windows.yml that names tests runs those files
+// A call of windows.yml that names tests runs those files
 // alone (scripts/unit-repeats.ts --windows lists the ones a change reaches),
 // and every other call and request builds the app and runs every listed test.
 describe("windows.yml's named tests", () => {

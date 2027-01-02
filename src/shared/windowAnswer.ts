@@ -22,7 +22,7 @@ export function answerKeyReminders(
   args: readonly unknown[],
 ): KeyReminders {
   if (!reminders) throw new Error("This window keeps no key reminder yet. Ask again in a moment.");
-  if (channel === "inf:keyboard:reminders:set")
+  if (channel === "gm:keyboard:reminders:set")
     return reminders.change(parseInvokeRequest(channel, args)[0]);
   return reminders.current();
 }
@@ -36,9 +36,9 @@ export type WindowLocalTailscale = {
 
 export function isLocalTailscaleWindowChannel(channel: WindowChannel): boolean {
   return (
-    channel === "inf:devices:local-tailscale:get" ||
-    channel === "inf:devices:local-tailscale:set" ||
-    channel === "inf:devices:local-tailscale:logout"
+    channel === "gm:devices:local-tailscale:get" ||
+    channel === "gm:devices:local-tailscale:set" ||
+    channel === "gm:devices:local-tailscale:logout"
   );
 }
 
@@ -56,11 +56,11 @@ export async function answerLocalTailscale(
 ): Promise<TailscaleStatus> {
   if (!tailscale)
     throw new Error("Built-in Tailscale is not available on this computer right now.");
-  if (channel === "inf:devices:local-tailscale:set") {
+  if (channel === "gm:devices:local-tailscale:set") {
     const [{ enabled }] = parseInvokeRequest(channel, args);
     return tailscale.setEnabled(enabled);
   }
-  if (channel === "inf:devices:local-tailscale:logout") return tailscale.logout();
+  if (channel === "gm:devices:local-tailscale:logout") return tailscale.logout();
   return tailscale.status();
 }
 
@@ -81,8 +81,8 @@ function sameJson(a: unknown, b: unknown): boolean {
 }
 
 /**
- * One ask the first mate sent this window (`inf:view:ask`, docs/view.md,
- * "What the first mate asks of a window"): an ask for another window is not
+ * One ask the GM sent this window (`gm:view:ask`, docs/view.md,
+ * "What the GM asks of a window"): an ask for another window is not
  * this one's; this window answers its own request as its own Settings would,
  * and says what it answered, or why it could not.
  */
@@ -100,7 +100,7 @@ export async function answerWindowAsk(
     const wholeRead = WINDOW_VALUE_OF[channel];
     if (changes && wholeRead) {
       // A change to a shared value sets only the fields it names. Each
-      // must still read as the first mate read it, or already as it asks;
+      // must still read as the GM read it, or already as it asks;
       // one this window's own Settings moved elsewhere since refuses it, so
       // an edit made here is never undone. It answers its own value from
       // just before, for the line that says what changed.
@@ -119,10 +119,10 @@ export async function answerWindowAsk(
     } else said = { ok: true, result: await answer(channel, args) };
   } catch (error) {
     const message = (error instanceof Error ? error.message : String(error)).slice(0, 400);
-    // i18n-exempt: the window's answer to the first mate, served to a model
+    // i18n-exempt: the window's answer to the GM, served to a model
     said = { ok: false, message: message || "The window could not do it." };
   }
   await send(asked.data.id, said).catch((error: unknown) =>
-    console.warn(`[window] could not answer the first mate: ${String(error)}`),
+    console.warn(`[window] could not answer the GM: ${String(error)}`),
   );
 }

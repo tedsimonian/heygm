@@ -22,7 +22,7 @@ import { cardHandle, cardInFront, resultOf, seedGrokSubscription } from "../help
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry } from "./accountFixtures";
 import { voiceSettled } from "./dictation";
-import { bubbleWords, mateBubble } from "./lastTurn";
+import { bubbleWords, gmBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { recordTab } from "./rails";
 import { readSavedData } from "./savedData";
@@ -30,11 +30,11 @@ import { cardScroller, cardThread, shownCard, stagePrepared } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-15533's approved plan, part voice-card-moves, from the captain's words:
- * "let the first mate directly handle common UI-only operations like putting
+ * An approved plan, part voice-card-moves, from the person's words:
+ * "let the GM directly handle common UI-only operations like putting
  * a card aside, moving to the next card, and other card navigation, without
- * going through the first mate agent, while keeping all task and persistent
- * state changes going through the first mate." INF-15559's approved plan adds
+ * going through the GM agent, while keeping all task and persistent
+ * state changes going through the GM." an approved plan adds
  * that going to a card put aside brings it forward and the voice names where
  * it was.
  *
@@ -56,8 +56,8 @@ const BUDGET = "Approve the harbour budget";
 
 const card = (id: string, title: string, priority: number, body?: string): Card => ({
   id,
-  author: "firstmate",
-  meta: "firstmate",
+  author: "gm",
+  meta: "gm",
   priority,
   title,
   body: body ?? `<p>${title}, whenever it suits you.</p>`,
@@ -99,17 +99,17 @@ const minimizedOf = (userDataDir: string, id: string) =>
 const spokenMessages = (userDataDir: string) =>
   readSavedData(
     userDataDir,
-    (db) => (db.prepare("SELECT COUNT(*) AS n FROM captain_asks").get() as { n: number }).n,
+    (db) => (db.prepare("SELECT COUNT(*) AS n FROM person_asks").get() as { n: number }).n,
   );
 
-/** Keeps the first mate on the stand-in model: the seeded Grok sign-in would otherwise take it. */
-async function keepFirstmateOnStandIn(page: Page): Promise<void> {
+/** Keeps the GM on the stand-in model: the seeded Grok sign-in would otherwise take it. */
+async function keepGmOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
   );
 }
 
-test("a call's voice moves through the cards, puts one aside and brings it back, with no first mate turn", async () => {
+test("a call's voice moves through the cards, puts one aside and brings it back, with no GM turn", async () => {
   test.setTimeout(180_000);
   standIn = new VoiceStandIn();
   const voice = standIn;
@@ -128,8 +128,8 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     cards.upsert(card("card-second", NAME, 20));
     cards.upsert(card("card-third", PICTURE, 10));
     cards.upsert(card("card-long", LONG, 5, CHECKLIST));
-    cards.appendMessage({ cardId: "card-long", who: "captain", text: "Who owns step 12?" });
-    cards.appendMessage({ cardId: "card-long", who: "firstmate", text: "The release crew does." });
+    cards.appendMessage({ cardId: "card-long", who: "person", text: "Who owns step 12?" });
+    cards.appendMessage({ cardId: "card-long", who: "gm", text: "The release studio does." });
     const tasks = new TaskService({ db, strict: true });
     seedTask(tasks, {
       id: "harbour",
@@ -149,7 +149,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { page, app } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   await voiceSettled(page);
   const box = page.locator("[data-prompt-dock]");
   const call = box.getByRole("button", { name: m.uiCallStart() });
@@ -172,7 +172,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     await expect.poll(() => resultOf(voice, press)).toBe(movedResult("cards.minimize", NAME));
     await expect.poll(() => voice.instructions()).toContain(cardInFront(NAME));
     // The stand-in speaks the result as given, where a real voice says it in its own words.
-    await expect(bubbleWords(mateBubble(page))).toContainText(movedResult("cards.minimize", NAME));
+    await expect(bubbleWords(gmBubble(page))).toContainText(movedResult("cards.minimize", NAME));
     await stagePrepared(page);
     await picture("after-call-stack-aside.png");
   });
@@ -241,7 +241,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     await expect.poll(() => resultOf(voice, restore)).toBeDefined();
   });
 
-  await test.step("a press that names no move moves nothing, and nothing reached the first mate", async () => {
+  await test.step("a press that names no move moves nothing, and nothing reached the GM", async () => {
     const press = voice.press("cards.done");
     await expect.poll(() => resultOf(voice, press)).toBe(NOT_A_MOVE_RESULT);
     await expect(shownCard(page, LONG)).toBeVisible();
@@ -300,14 +300,14 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
 });
 
 /**
- * INF-15566's goal, from the captain's ask to "move the cards either from put
+ * An earlier task's goal, from the person's ask to "move the cards either from put
  * aside to in front of the user or the other way": a move on a row moves its
  * automation card, from every surface, the call's voice included. The voice
  * goes to the row by its own handle, puts the automation card in front aside,
  * and brings it forward again by the row's handle, saying where it was.
  *
- * - Data: one automation run's crew task with one question, which the rule's
- *   card draws as its row, beside a first mate's card in front.
+ * - Data: one automation run's studio task with one question, which the rule's
+ *   card draws as its row, beside a GM's card in front.
  * - Signal: the window's card in front, every card's place as the home reads
  *   it, and the result each press gave the voice.
  */
@@ -348,8 +348,8 @@ test("a call's voice goes to a row by its handle, bringing the automation card t
     cards.upsert({
       ...card(row, "Send this week's reach export?", 30),
       taskId: "export",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
     });
   } finally {
     db.close();
@@ -360,7 +360,7 @@ test("a call's voice goes to a row by its handle, bringing the automation card t
     env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { page } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   await voiceSettled(page);
   const placeOf = async (id: string) =>
     (await page.evaluate(() => window.heygm.cards.places())).places.find((entry) => entry.id === id)

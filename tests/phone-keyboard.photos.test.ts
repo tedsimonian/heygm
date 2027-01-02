@@ -28,7 +28,7 @@ afterEach(() => {
   spawn.mockReset();
 });
 
-// INF-1477 (the captain's choice "Allow one more photo tap"): phone run 40486884004's iPhone talk part, at the
+// An earlier task (the person's choice "Allow one more photo tap"): phone run 40486884004's iPhone talk part, at the
 // compact log's millisecond times in that virtual Mac's UTC. The iPhone delivered the second photo tap, but its lift
 // reached the photo picker 1.65 seconds late: the picker opened the photo's preview, then logged its context menu
 // line as it handled the lift, and chose nothing.
@@ -41,7 +41,7 @@ const pickerPreviewOpened = {
 // When testmanagerd began synthesizing that photo tap, and when the runner asked for the next tap's outcome.
 const nextTapBegan = phoneLogMilliseconds("2026-10-27 11:07:28.133000+0000");
 
-// INF-2305: main run 41429548461's rest iPhone logged this real Photos response in simulator-live.log
+// Main run 41429548461's rest iPhone logged this real Photos response in simulator-live.log
 // (line 405931), but its narrow registration stream omitted it. The test home recorded this press's start.
 const restPhotoPress = Date.parse("2026-11-02T13:28:54.217Z");
 const restPickerHeld = {
@@ -50,7 +50,7 @@ const restPickerHeld = {
   eventMessage: "performAllAnimations for animator: <_UIContextMenuAnimator: 0x1107ff1b0>",
 };
 
-describe("a photo tap the picker read as a press-and-hold (INF-1477)", () => {
+describe("a photo tap the picker read as a press-and-hold", () => {
   it("proves the press-and-hold only by the picker's context menu line after the tap began", async () => {
     vi.useFakeTimers();
     const previews = new PhonePickerPreviews();
@@ -95,13 +95,13 @@ describe("a photo tap the picker read as a press-and-hold (INF-1477)", () => {
   });
 });
 
-// INF-2305: run 41545873258's iPad rest, simulator-live.log line 526342, and the home's press start.
+// Run 41545873258's iPad rest, simulator-live.log line 526342, and the home's press start.
 // The narrow stream and the later kept log both omitted this response. The virtual Mac used UTC.
 const broadPickerHeld =
   "2026-11-03 01:09:25.552 Df PhotosPicker[15243:18b70] [com.apple.UIKit:UICMILifecycle] performAllAnimations for animator: <_UIContextMenuAnimator: 0x111cc4090>";
 const broadPhotoPress = Date.parse("2026-11-03T01:09:23.235Z");
 
-describe("the existing broad log's Photos witness (INF-2305)", () => {
+describe("the existing broad log's Photos witness", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("delivers the real broad-only response through onLine while the other sources have none", async () => {
@@ -194,7 +194,7 @@ describe("the existing broad log's Photos witness (INF-2305)", () => {
   });
 });
 
-describe("a real Photos preview omitted by the live observer (INF-2305)", () => {
+describe("a real Photos preview omitted by the live observer", () => {
   it("reads the same timestamped Photos witness once from the kept log", async () => {
     vi.useFakeTimers();
     const recover = vi.fn(async (_since: number, _signal: AbortSignal) => [restPickerHeld]);
@@ -322,7 +322,7 @@ describe("a real Photos preview omitted by the live observer (INF-2305)", () => 
   });
 });
 
-// INF-2444: main run 41627462640's iPhone rest, the press PhoneJourney.swift:759 asked about. The test home's answer
+// Main run 41627462640's iPhone rest, the press PhoneJourney.swift:759 asked about. The test home's answer
 // named the press's start; the narrow stream held no Photos record; the virtual Mac's kept log (17-xcrun.log) held the
 // response and its two completions only as unreadable records. These are those compact lines and their ndjson form,
 // which `log show --style ndjson` writes for an unreadable shared-cache message with its process, subsystem and
@@ -351,7 +351,7 @@ function keptRecord(line: string) {
 }
 const unreadableResponse = keptRecord(unreadableLines[0] ?? "");
 
-describe("a Photos response the kept log holds without its words (INF-2444)", () => {
+describe("a Photos response the kept log holds without its words", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("answers the press from the kept log's first unreadable context menu record after it", async () => {

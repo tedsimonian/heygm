@@ -1,7 +1,7 @@
 import { PROGRESS_TOOL_NAMES, UNSTATED_TURN_ERROR } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import {
-  fmEventsFromPiEvent,
+  gmEventsFromPiEvent,
   type ObservedRequest,
   type PiSessionShared,
   piSessionEvents,
@@ -9,16 +9,16 @@ import {
   usageFromMessage,
 } from "./piEvents";
 
-describe("fmEventsFromPiEvent", () => {
+describe("gmEventsFromPiEvent", () => {
   it("maps tool execution start and end", () => {
     expect(
-      fmEventsFromPiEvent(
+      gmEventsFromPiEvent(
         { type: "tool_execution_start", toolCallId: "c1", toolName: "bash", args: {} },
         "t1",
       ),
     ).toEqual([{ type: "tool_start", taskId: "t1", callId: "c1", toolName: "bash" }]);
     expect(
-      fmEventsFromPiEvent(
+      gmEventsFromPiEvent(
         { type: "tool_execution_end", toolCallId: "c1", toolName: "bash", isError: true },
         "t1",
       ),
@@ -26,7 +26,7 @@ describe("fmEventsFromPiEvent", () => {
   });
 
   // A model writing one long tool call is at work, so the quiet check does not
-  // count it as silence (INF-7440, failure A).
+  // count it as silence (failure A).
   it("reads a tool call's arguments streaming in as the model at work, without the arguments", () => {
     const delta = {
       type: "message_update",
@@ -37,13 +37,13 @@ describe("fmEventsFromPiEvent", () => {
         partial: {},
       },
     };
-    expect(fmEventsFromPiEvent(delta, "review")).toEqual([
+    expect(gmEventsFromPiEvent(delta, "review")).toEqual([
       { type: "thinking_delta", taskId: "review", text: "" },
     ]);
   });
 
   it("extracts usage on turn end for burn tracking", () => {
-    const events = fmEventsFromPiEvent(
+    const events = gmEventsFromPiEvent(
       {
         type: "turn_end",
         message: {
@@ -69,7 +69,7 @@ describe("fmEventsFromPiEvent", () => {
   });
 
   it("keeps the estimate by category where the model's listed prices split it", () => {
-    const [event] = fmEventsFromPiEvent(
+    const [event] = gmEventsFromPiEvent(
       {
         type: "turn_end",
         message: {
@@ -94,7 +94,7 @@ describe("fmEventsFromPiEvent", () => {
   });
 
   it("records no cost for a model with no listed prices, rather than calling its tokens free", () => {
-    const [event] = fmEventsFromPiEvent(
+    const [event] = gmEventsFromPiEvent(
       {
         type: "turn_end",
         message: {
@@ -117,7 +117,7 @@ describe("fmEventsFromPiEvent", () => {
   });
 
   it("surfaces a provider-failed turn as turn_failed beside turn_end", () => {
-    const events = fmEventsFromPiEvent(
+    const events = gmEventsFromPiEvent(
       {
         type: "turn_end",
         message: {
@@ -138,7 +138,7 @@ describe("fmEventsFromPiEvent", () => {
     ]);
   });
 
-  // INF-443 piece 1: xAI's refusal for spent credits is a typed cut-off the
+  // xAI's refusal for spent credits is a typed cut-off the
   // host holds the sign-in on; the same words from another provider are not.
   it("types xAI's 402 as a spent allowance with no reset, and no other provider's", () => {
     const refused = {
@@ -150,14 +150,14 @@ describe("fmEventsFromPiEvent", () => {
           "xai API error (402): Your team has either used all available credits or reached its monthly spending limit.",
       },
     };
-    expect(fmEventsFromPiEvent(refused, "t1", "xai")[0]).toEqual({
+    expect(gmEventsFromPiEvent(refused, "t1", "xai")[0]).toEqual({
       type: "turn_failed",
       taskId: "t1",
       error: expect.stringContaining("(402)"),
       cutOff: { class: "no_headroom" },
     });
-    expect(fmEventsFromPiEvent(refused, "t1", "openrouter")[0]).not.toHaveProperty("cutOff");
-    expect(fmEventsFromPiEvent(refused, "t1")[0]).not.toHaveProperty("cutOff");
+    expect(gmEventsFromPiEvent(refused, "t1", "openrouter")[0]).not.toHaveProperty("cutOff");
+    expect(gmEventsFromPiEvent(refused, "t1")[0]).not.toHaveProperty("cutOff");
     // The session path reads the provider when the turn ends.
     const translate = piSessionEvents("t1", () => "xai");
     expect(translate(refused)[0]).toMatchObject({ cutOff: { class: "no_headroom" } });
@@ -174,7 +174,7 @@ describe("fmEventsFromPiEvent", () => {
         errorMessage: "WebSocket closed 1009 message too big",
       },
     };
-    expect(fmEventsFromPiEvent(tooBig, "t1", "openai-codex")[0]).toEqual({
+    expect(gmEventsFromPiEvent(tooBig, "t1", "openai-codex")[0]).toEqual({
       type: "turn_failed",
       taskId: "t1",
       error: "WebSocket closed 1009 message too big",
@@ -184,10 +184,10 @@ describe("fmEventsFromPiEvent", () => {
 
   it("does not fabricate turn_failed for clean or aborted turns", () => {
     expect(
-      fmEventsFromPiEvent({ type: "turn_end", message: { stopReason: "stop" } }, "t1"),
+      gmEventsFromPiEvent({ type: "turn_end", message: { stopReason: "stop" } }, "t1"),
     ).toEqual([{ type: "turn_end", taskId: "t1" }]);
     expect(
-      fmEventsFromPiEvent(
+      gmEventsFromPiEvent(
         {
           type: "turn_end",
           message: { stopReason: "aborted", errorMessage: "Request was aborted" },
@@ -198,7 +198,7 @@ describe("fmEventsFromPiEvent", () => {
   });
 
   it("gives a message-less provider error a fallback text", () => {
-    const events = fmEventsFromPiEvent(
+    const events = gmEventsFromPiEvent(
       { type: "turn_end", message: { stopReason: "error" } },
       "t1",
     );
@@ -210,21 +210,21 @@ describe("fmEventsFromPiEvent", () => {
   });
 
   it("surfaces compaction and retry as pseudo-tools", () => {
-    expect(fmEventsFromPiEvent({ type: "compaction_start", reason: "auto" }, "t1")).toEqual([
+    expect(gmEventsFromPiEvent({ type: "compaction_start", reason: "auto" }, "t1")).toEqual([
       { type: "tool_start", taskId: "t1", callId: "t1:compaction", toolName: "compact_context" },
     ]);
     expect(
-      fmEventsFromPiEvent({ type: "auto_retry_end", attempt: 2, success: false }, "t1"),
+      gmEventsFromPiEvent({ type: "auto_retry_end", attempt: 2, success: false }, "t1"),
     ).toEqual([
       { type: "tool_end", taskId: "t1", callId: "t1:retry:2", toolName: "retry", isError: true },
     ]);
   });
 
   it("drops garbage and unknown events", () => {
-    expect(fmEventsFromPiEvent(null, "t1")).toEqual([]);
-    expect(fmEventsFromPiEvent("nope", "t1")).toEqual([]);
-    expect(fmEventsFromPiEvent({ type: 42 }, "t1")).toEqual([]);
-    expect(fmEventsFromPiEvent({ type: "agent_start" }, "t1")).toEqual([]);
+    expect(gmEventsFromPiEvent(null, "t1")).toEqual([]);
+    expect(gmEventsFromPiEvent("nope", "t1")).toEqual([]);
+    expect(gmEventsFromPiEvent({ type: 42 }, "t1")).toEqual([]);
+    expect(gmEventsFromPiEvent({ type: "agent_start" }, "t1")).toEqual([]);
   });
 });
 
@@ -232,12 +232,12 @@ describe("usageFromMessage", () => {
   it("retains custom requests with unknown counts without manufacturing zeroes", () => {
     for (const stopReason of ["stop", "toolUse", "error", "aborted"]) {
       const message = {
-        provider: "fm-custom-0123456789abcdef",
+        provider: "gm-custom-0123456789abcdef",
         stopReason,
         usage: { input: Number.NaN, output: Number.NaN, cost: { total: Number.NaN } },
       };
       expect(usageFromMessage(message)).toEqual({});
-      expect(fmEventsFromPiEvent({ type: "turn_end", message }, "task")).toContainEqual({
+      expect(gmEventsFromPiEvent({ type: "turn_end", message }, "task")).toContainEqual({
         type: "turn_end",
         taskId: "task",
         usage: {},
@@ -245,7 +245,7 @@ describe("usageFromMessage", () => {
     }
     expect(
       usageFromMessage({
-        provider: "fm-custom-0123456789abcdef",
+        provider: "gm-custom-0123456789abcdef",
         usage: { input: 0, output: 0, cost: { total: Number.NaN } },
       }),
     ).toEqual({});
@@ -253,24 +253,21 @@ describe("usageFromMessage", () => {
   });
 });
 
-describe("INF-1117: compaction invalidates context-scoped facts", () => {
+describe("compaction invalidates context-scoped facts", () => {
   it("reports successful compaction, not cancellation or failure", () => {
-    expect(
-      seatEventsFromPiEvent({ type: "compaction_end", aborted: false }, "firstmate"),
-    ).toContainEqual({ type: "context_compacted" });
+    expect(seatEventsFromPiEvent({ type: "compaction_end", aborted: false }, "gm")).toContainEqual({
+      type: "context_compacted",
+    });
     // Overflow recovery retries the request: the turn goes on after the fold,
     // and the fold says it is a retry, which a steered fold line must not
     // renew without end (#1509).
     expect(
-      seatEventsFromPiEvent(
-        { type: "compaction_end", aborted: false, willRetry: true },
-        "firstmate",
-      ),
+      seatEventsFromPiEvent({ type: "compaction_end", aborted: false, willRetry: true }, "gm"),
     ).toContainEqual({ type: "context_compacted", turn: "goes-on", retry: true });
     for (const end of [{ aborted: true }, { errorMessage: "Summary failed" }]) {
-      expect(
-        seatEventsFromPiEvent({ type: "compaction_end", ...end }, "firstmate"),
-      ).not.toContainEqual({ type: "context_compacted" });
+      expect(seatEventsFromPiEvent({ type: "compaction_end", ...end }, "gm")).not.toContainEqual({
+        type: "context_compacted",
+      });
     }
   });
 });
@@ -288,11 +285,11 @@ describe("seatEventsFromPiEvent (the Pi side of the seat seam)", () => {
             content: [{ type: "text", text: "partial" }],
           },
         },
-        "firstmate",
+        "gm",
       ),
     ).toEqual([
-      { type: "turn_failed", taskId: "firstmate", error: "429 rate limited" },
-      { type: "turn_end", taskId: "firstmate" },
+      { type: "turn_failed", taskId: "gm", error: "429 rate limited" },
+      { type: "turn_end", taskId: "gm" },
       { type: "turn_closed", text: "partial" },
     ]);
   });
@@ -301,11 +298,11 @@ describe("seatEventsFromPiEvent (the Pi side of the seat seam)", () => {
     expect(
       seatEventsFromPiEvent(
         { type: "turn_end", message: { stopReason: "error", errorMessage: "", content: [] } },
-        "firstmate",
+        "gm",
       ),
     ).toEqual([
-      { type: "turn_failed", taskId: "firstmate", error: UNSTATED_TURN_ERROR },
-      { type: "turn_end", taskId: "firstmate" },
+      { type: "turn_failed", taskId: "gm", error: UNSTATED_TURN_ERROR },
+      { type: "turn_end", taskId: "gm" },
       { type: "turn_closed" },
     ]);
   });
@@ -327,50 +324,49 @@ describe("seatEventsFromPiEvent (the Pi side of the seat seam)", () => {
             ],
           },
         },
-        "firstmate",
+        "gm",
       ),
     ).toEqual([
-      { type: "turn_end", taskId: "firstmate", usage: { input: 10, output: 2 } },
+      { type: "turn_end", taskId: "gm", usage: { input: 10, output: 2 } },
       { type: "turn_closed", text: "Done.\nTwo tasks queued." },
     ]);
   });
 
   it("says a model request started when the model's reply begins, or a compaction asks for its summary", () => {
     expect(
-      seatEventsFromPiEvent({ type: "message_start", message: { role: "assistant" } }, "firstmate"),
+      seatEventsFromPiEvent({ type: "message_start", message: { role: "assistant" } }, "gm"),
     ).toEqual([{ type: "request_started" }]);
-    expect(
-      seatEventsFromPiEvent({ type: "compaction_start", reason: "threshold" }, "firstmate"),
-    ).toEqual([
+    expect(seatEventsFromPiEvent({ type: "compaction_start", reason: "threshold" }, "gm")).toEqual([
       { type: "request_started" },
       {
         type: "tool_start",
-        taskId: "firstmate",
-        callId: "firstmate:compaction",
+        taskId: "gm",
+        callId: "gm:compaction",
         toolName: PROGRESS_TOOL_NAMES[0],
       },
     ]);
     // A user message (the prompt, or a steer taken in) is not a model request.
     expect(
-      seatEventsFromPiEvent({ type: "message_start", message: { role: "user" } }, "firstmate"),
+      seatEventsFromPiEvent({ type: "message_start", message: { role: "user" } }, "gm"),
     ).toEqual([]);
   });
 
   it("closes a turn that said nothing with no text", () => {
-    expect(
-      seatEventsFromPiEvent({ type: "turn_end", message: { content: [] } }, "firstmate"),
-    ).toEqual([{ type: "turn_end", taskId: "firstmate" }, { type: "turn_closed" }]);
+    expect(seatEventsFromPiEvent({ type: "turn_end", message: { content: [] } }, "gm")).toEqual([
+      { type: "turn_end", taskId: "gm" },
+      { type: "turn_closed" },
+    ]);
   });
 
   it("adds nothing to events that close no turn", () => {
     expect(
       seatEventsFromPiEvent(
         { type: "message_update", assistantMessageEvent: { type: "text_delta", delta: "hi" } },
-        "firstmate",
+        "gm",
       ),
-    ).toEqual([{ type: "assistant_delta", taskId: "firstmate", text: "hi" }]);
-    expect(seatEventsFromPiEvent({ type: "agent_start" }, "firstmate")).toEqual([]);
-    expect(seatEventsFromPiEvent(null, "firstmate")).toEqual([]);
+    ).toEqual([{ type: "assistant_delta", taskId: "gm", text: "hi" }]);
+    expect(seatEventsFromPiEvent({ type: "agent_start" }, "gm")).toEqual([]);
+    expect(seatEventsFromPiEvent(null, "gm")).toEqual([]);
   });
 });
 
@@ -439,7 +435,7 @@ describe("completed context shortening usage", () => {
 });
 
 /**
- * The captain's ask: long crewmate sessions pay again to re-read their
+ * The person's ask: long helper sessions pay again to re-read their
  * conversation. The usage ledger marks each Pi request as a turn or a
  * summary, and a turn as a re-read after a pause when its cache read covers
  * under half its prompt and the conversation's previous request ended more
@@ -459,7 +455,7 @@ describe("what each Pi request was", () => {
     ...counts,
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
   });
-  // A long crewmate conversation of about 150,000 tokens.
+  // A long helper conversation of about 150,000 tokens.
   const warm = pi({ input: 1_800, output: 640, cacheRead: 148_200 });
   const cold = pi({ input: 150_000, output: 610, cacheRead: 0 });
 
@@ -730,7 +726,7 @@ describe("what each Pi request was", () => {
       usage: { input: 150_000, output: 600, cacheRead: 0, cacheWrite: 0 },
     };
     first({ type: "message_start", message: { role: "assistant", timestamp: at } });
-    // As a disposed crewmate hands over while the reply's tool runs: the closing listener takes the turn's end.
+    // As a disposed helper hands over while the reply's tool runs: the closing listener takes the turn's end.
     const closing = piSessionEvents("task", () => "openai-codex", clock);
     closing({ type: "message_end", message: cold });
     const ended = closing({ type: "turn_end", message: cold, toolResults: [] });

@@ -35,7 +35,7 @@ export function readingBasesOf(
  * (`readChangeReading`): from the recorded batch and practice versions the
  * task's versions may be built on (`readingBatchBases`), in the folder named,
  * and for a placed task whose version that folder lacks, on the computer
- * holding it, measured the same way there (INF-8988).
+ * holding it, measured the same way there.
  */
 export function taskChangeReader(
   host: {
@@ -90,7 +90,7 @@ export function taskChangeReader(
 }
 
 /**
- * The change reading stored with `head` (INF-416 G): on the approval, on
+ * The change reading stored with `head` (an earlier task G): on the approval, on
  * the repair that produced it, or from a version seen before either.
  * A missing reading is not a mismatch.
  */
@@ -122,14 +122,14 @@ function readingOf(delivery: TaskDelivery | null | undefined, head: string): str
   );
 }
 
-/** The same-files rule over the tree ids and readings this task stored (INF-7520). */
+/** The same-files rule over the tree ids and readings this task stored. */
 export function sameFilesOf(delivery: TaskDelivery | null | undefined): SameFiles {
   return sameFilesIn(delivery?.versionTrees, (head) => readingOf(delivery, head));
 }
 
 /**
  * Whether the task's live validation holds only what its reviews recorded, on
- * a change the captain's Review first sent to one review and nothing more
+ * a change the person's Review first sent to one review and nothing more
  * (docs/delivery-rigor.md, "A high-risk change is reviewed first"). Every
  * review writes that record, so on such a change it asks for no proof; a
  * planned scenario, a run or an asked permission does.
@@ -145,7 +145,7 @@ export function reviewOnlyAsked(delivery: TaskDelivery | null | undefined): bool
   );
 }
 
-/** The live validation a change shows and waits for: none where one review was all the captain asked. */
+/** The live validation a change shows and waits for: none where one review was all the person asked. */
 export function askedValidation(delivery: TaskDelivery | null | undefined) {
   return reviewOnlyAsked(delivery) ? undefined : delivery?.liveValidation;
 }
@@ -182,7 +182,7 @@ export function proofAwaitingReaderOf(
 
 /**
  * Whether a passed review read another version whose files are the same
- * as this head's (INF-7520): only commit messages, order or squashing
+ * as this head's: only commit messages, order or squashing
  * differ, so the review and the proof it accepted cover this head.
  */
 export function reviewSameFilesAt(
@@ -194,9 +194,9 @@ export function reviewSameFilesAt(
 }
 
 /**
- * Whether a passed review covers this head (INF-148). Exact head, a carry
- * recorded before the reading was stored with the version, the same files
- * (INF-7520), or a stored change reading that matches the review's. A
+ * Whether a passed review covers this head. Exact head, a carry
+ * recorded before the reading was stored with the version, the same files,
+ * or a stored change reading that matches the review's. A
  * missing head, a verdict that is not a pass, or no stored match does not
  * cover it.
  */
@@ -214,7 +214,7 @@ export function reviewCoversHead(
 
 /**
  * Whether a pass that does not cover `offered` read one of the commits the
- * task's working copy holds past it, never pushed (INF-7438): a newer
+ * task's working copy holds past it, never pushed: a newer
  * version than the one on offer, never an earlier one.
  */
 export function reviewPassesUnpushed(
@@ -227,7 +227,7 @@ export function reviewPassesUnpushed(
 }
 
 /**
- * A pass that does not cover the version now on offer (INF-3141): the
+ * A pass that does not cover the version now on offer: the
  * version it read and the one offered, so a report wake never reads an
  * earlier review as covering later work.
  */
@@ -241,12 +241,12 @@ export function earlierPassOf(
 
 /**
  * Record that a passed review covers `head` when its change reading matches,
- * or when its files are the same (INF-7520). Compares stored readings. A
+ * or when its files are the same. Compares stored readings. A
  * version with none yet is read once and the reading is stored, a differing
  * one too - never a second carried-to head. Unreadable versions record
  * nothing and carry nothing. A placed task's versions are read like any
  * other's, through `read` (`taskChangeReader`), so a review its computer
- * read no reading for is read now (INF-8988).
+ * read no reading for is read now.
  */
 export async function carryPassedReview(options: {
   tasks: TaskService;
@@ -295,7 +295,7 @@ export async function carryPassedReview(options: {
 }
 
 /**
- * Store a version's tree id that the review read gave (INF-7520), where the
+ * Store a version's tree id that the review read gave, where the
  * builder's own computer read it, so a later version read in another folder
  * can still be compared with the reviewed one. A missing id stores nothing.
  */
@@ -313,7 +313,7 @@ export function storeFilesTree(
 /**
  * Store the tree ids of the offered version and of the versions its review
  * and latest proof run read, and the change readings of the offered and
- * latest-run versions, where this folder holds them (INF-7520), so the
+ * latest-run versions, where this folder holds them, so the
  * gates can tell a version with the same files from an edited one or one
  * set on a moved default branch. The offered version's reading is stored
  * even when it differs, so every gate reads the mismatch. A fact already

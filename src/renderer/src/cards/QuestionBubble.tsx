@@ -13,10 +13,10 @@ function selectionEnds(): unknown[] {
 }
 
 /**
- * The captain's question, without its caller's label or time. The caller keeps
+ * The person's question, without its caller's label or time. The caller keeps
  * expansion state; this component owns measurement and activation. A cut bubble
  * is its own button (click, Enter or Space), never a separate Show all link.
- * INF-1963: "remove the 'show all' link and instead make the bubble expand on click".
+ * "remove the 'show all' link and instead make the bubble expand on click".
  */
 export function QuestionBubble({
   text,

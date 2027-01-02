@@ -11,7 +11,7 @@ import {
   scriptOrder,
 } from "./fonts";
 
-// The approved font plan (INF-3982): direction B, any installed font for the
+// The approved font plan: direction B, any installed font for the
 // app, reading and code, and text in another script taking its letters in
 // the order of the computer's own languages.
 

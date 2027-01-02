@@ -5,7 +5,6 @@ import { readPicture } from "../../src/core/pictureFormat";
 import { readDemoVideo } from "../../src/core/videoFormat";
 import { RECORDING_UNPLAYABLE } from "../../src/renderer/src/design/cards/pictureViewerWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { DEMO_CARD_TITLE } from "./crewCards";
 import { DEMO_TARGET, startDemo } from "./demo";
 import { DEMO_CAPTION, DEMO_POSTER, DEMO_RECORDING } from "./demoFixtures";
 import { bodyIn, cardBody } from "./frames";
@@ -22,15 +21,16 @@ import {
   showCard,
   shownCard,
 } from "./stack";
+import { DEMO_CARD_TITLE } from "./studioCards";
 import { pressKey } from "./windowKeys";
 
 /**
  * A demo recording on a card (docs/card-authoring.md "Demo recordings"). A
- * crewmate writes a real H.264 recording and its poster into its working
+ * helper writes a real H.264 recording and its poster into its working
  * copy and names them in its completion decision as
- * `<figure data-inf-demo="<recording>"><img src="<poster>">` - the real card
+ * `<figure data-gm-demo="<recording>"><img src="<poster>">` - the real card
  * path. The host plays a recording in its own decoder before the card goes
- * up, so the crewmate's first recording, whose boxes are sound and whose
+ * up, so the helper's first recording, whose boxes are sound and whose
  * pictures are filler, is refused, and its second is kept and served. In
  * the card the person sees the poster and a Play button; the recording
  * plays only in the viewer, only on a press. This journey reads what the
@@ -110,15 +110,15 @@ test("the host keeps only a recording it could play, and the card shows its post
     durationMs: DEMO_RECORDING.durationMs,
     bytes: DEMO_RECORDING.bytes.length,
   });
-  // The task keeps the very bytes the crewmate wrote, under its own folder.
-  const dir = join(userDataDir, "crewmates", card.taskId, "cards");
+  // The task keeps the very bytes the helper wrote, under its own folder.
+  const dir = join(userDataDir, "helpers", card.taskId, "cards");
   const kept = (await readdir(dir)).filter((name) => name.endsWith(".mp4"));
   expect(kept).toEqual([`${poster?.demo?.id}.mp4`]);
   expect(await readFile(join(dir, kept[0] ?? ""))).toEqual(DEMO_RECORDING.bytes);
 
   const frame = body(page);
-  const figure = frame.locator("figure[data-inf-demo]");
-  await expect(figure).toHaveAttribute("data-inf-demo", SERVED);
+  const figure = frame.locator("figure[data-gm-demo]");
+  await expect(figure).toHaveAttribute("data-gm-demo", SERVED);
   await expect(figure.getByRole("img", { name: DEMO_POSTER.alt })).toBeVisible();
   await expect(figure.getByRole("button", { name: "Play the demo, 3 seconds" })).toBeVisible();
   await expect(figure.locator("figcaption")).toHaveText(DEMO_CAPTION);
@@ -156,9 +156,7 @@ test("the Play button plays the demo once in the viewer, Replay plays it again, 
   await expect(page.locator("video")).toHaveCount(0);
   // Back on the Play button inside the card that opened it.
   await expect
-    .poll(() =>
-      cardBody(page, DEMO_CARD_TITLE).locator(":focus").getAttribute("data-inf-demo-play"),
-    )
+    .poll(() => cardBody(page, DEMO_CARD_TITLE).locator(":focus").getAttribute("data-gm-demo-play"))
     .toBe("");
 });
 
@@ -268,11 +266,11 @@ test("the demo plays again after the app restarts and from the card once it is c
     if (!card) throw new Error("the demo card did not come back");
     await playFrom(page, body(page));
 
-    // INF-1879: ask its author to withdraw the offer; putting it away would keep it open.
+    // Ask its author to withdraw the offer; putting it away would keep it open.
     await expectCardSeen(page, DEMO_CARD_TITLE);
     await cardReply(page).field.fill(DEMO_WITHDRAW_MARKER);
     await cardReply(page).send.click();
-    // The captain had seen it, so it stays ended until they close it (INF-3071).
+    // The person had seen it, so it stays ended until they close it.
     await closeEndedCard(page, DEMO_CARD_TITLE, { timeout: 30_000 });
     await expect
       .poll(async () => (await page.evaluate(() => window.heygm.cards.list())).length)
@@ -286,7 +284,7 @@ test("the demo plays again after the app restarts and from the card once it is c
     app = undefined;
 
     // A recording that is gone leaves its poster and says so, with nothing to press.
-    const dir = join(userDataDir, "crewmates", card.taskId ?? "", "cards");
+    const dir = join(userDataDir, "helpers", card.taskId ?? "", "cards");
     // e2e-fixture: mutation -- remove the saved demo to prove a missing recording is reported
     for (const name of await readdir(dir)) if (name.endsWith(".mp4")) await rm(join(dir, name));
     app = await launchApp({ reuseMockProvider: mockProvider, userDataDir });

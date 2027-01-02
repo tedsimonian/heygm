@@ -154,7 +154,7 @@ export function RunbooksTab() {
   const row = (book: RunbookView) => {
     const name = runbookName(book);
     // A runbook the organization's policy names shows the state it comes to
-    // here, which the first mate's computer works out, in place of its switch;
+    // here, which the GM's computer works out, in place of its switch;
     // a personal runbook the policy turns off with all the person's own says
     // only that, as off wins over a lock that keeps it on.
     const locked = book.policyLocked === true;

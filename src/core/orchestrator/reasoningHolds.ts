@@ -3,8 +3,8 @@ import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import { liveGates } from "../tasks/taskHolds";
-import type { CrewCore } from "./crewCore";
 import { reasoningWaitGate } from "./intake";
+import type { StudioCore } from "./studioCore";
 
 /**
  * The waits a start holds on its reasoning level (docs/routing.md): the
@@ -12,7 +12,7 @@ import { reasoningWaitGate } from "./intake";
  * and the read of a task held on its own level.
  */
 export class ReasoningHolds {
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
   /**
    * A queued premium ask or escalation rung that nothing can serve waits on
@@ -65,7 +65,7 @@ export class ReasoningHolds {
    * The ask-first wake (P7 + R1; cards/tasks/agents P0, WI-3): the user
    * explicitly asked for a reasoning class no model can serve right now.
    * The row already waits on that class's quota reset - the safe default -
-   * and the Firstmate may start it lower with update_task start_now, or
+   * and the GM may start it lower with update_task start_now, or
    * drop it. With no model in that class at all there is no reset to wait
    * for, and the wake says the wait ends when one is placed there.
    * Deduped by content on the task's ref.

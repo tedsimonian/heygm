@@ -31,7 +31,7 @@
 // configures; a person who set LFS up has their own on the search path,
 // and the app's git still finds it there.
 //
-// It also builds the launcher a crewmate's shell runs that git through,
+// It also builds the launcher a helper's shell runs that git through,
 // vendor/git-bin/git (scripts/build-git-launcher.ts).
 //
 // Elsewhere than macOS this does nothing: a Linux package requires the
@@ -67,7 +67,7 @@ export type Arch = (typeof ARCHES)[number];
 /** One platform's archive in dugite's manifest. */
 export type ManifestEntry = { name: string; url: string; checksum: string };
 const STAMP = ".heygm-source";
-/** The stamp Firstmate 3000's tooling wrote before the rename: a tree it placed still counts. */
+/** The stamp GM 3000's tooling wrote before the rename: a tree it placed still counts. */
 const OLDER_STAMP = ".fm3000-source";
 
 export function manifestEntry(arch: Arch, cwd: string = root): ManifestEntry {

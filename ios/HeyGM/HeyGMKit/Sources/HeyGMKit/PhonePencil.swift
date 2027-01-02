@@ -1,6 +1,6 @@
 import Foundation
 
-/// The captain's Approve and build on comfortable Apple Pencil input: writing at the iPad's foot leaves the palm off the
+/// The person's Approve and build on comfortable Apple Pencil input: writing at the iPad's foot leaves the palm off the
 /// glass, so with a Pencil in hand the message box moves under the top bar with four lines of room. Move the message box
 /// for Apple Pencil, under Settings → Appearance, is this device's own off switch, on by default, saved beside its Theme
 /// and never sent to the computer or another device, so a phone joined to the same computer keeps its box at the foot.

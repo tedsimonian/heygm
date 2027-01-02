@@ -14,7 +14,7 @@ const modelId = "installer-verification";
 /** The phase the fixture reaches once the app has taken its active-work message. */
 export const RUNNING_WORK_ACCEPTED = "Active-work message accepted";
 
-/** INF-640: a real streamed turn must stop before native replacement, retaining the captain's message. */
+/** HGM-640: a real streamed turn must stop before native replacement, retaining the person's message. */
 export async function runningWorkFixture(
   installedVersion: () => string,
   note: (phase: string) => void = () => {},
@@ -33,8 +33,8 @@ export async function runningWorkFixture(
       sendCustomStream(
         response,
         raw.includes('"role":"tool"')
-          ? customChatText("FIRSTMATE_CUSTOM_API_OK")
-          : customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}'),
+          ? customChatText("GM_CUSTOM_API_OK")
+          : customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}'),
       );
       return;
     }
@@ -107,9 +107,9 @@ export async function runningWorkFixture(
           const model = (await api.models.available()).find((model) => model.id === modelId);
           if (!model) throw new Error("The isolated model is not available.");
           await checkpoint("Choosing the local model");
-          await api.settings.setFirstmateModel(model);
+          await api.settings.setGmModel(model);
           await checkpoint("Choosing the local account");
-          await api.settings.setFirstmateAccount(saved.accountId);
+          await api.settings.setGmAccount(saved.accountId);
           await checkpoint("Submitting the active-work message");
           await api.conversation.send(prompt);
           await checkpoint(accepted);
@@ -125,7 +125,7 @@ export async function runningWorkFixture(
     messageSurvived(root: string): boolean {
       return Boolean(
         readSavedData(root, (db) =>
-          db.prepare("SELECT id FROM captain_asks WHERE text = ?").get(prompt),
+          db.prepare("SELECT id FROM person_asks WHERE text = ?").get(prompt),
         ),
       );
     },

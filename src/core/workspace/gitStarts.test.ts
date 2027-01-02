@@ -1,8 +1,8 @@
 /**
- * Work started in turns: the app's own gits (INF-15658: a pass that starts
+ * Work started in turns: the app's own gits (a pass that starts
  * many at once, such as the tag look's first look, must not hold the main
- * thread past the freeze recorder's 50 ms) and the crew's conversations
- * opening again, one a turn (INF-17249). The real `TurnStarts`, with the
+ * thread past the freeze recorder's 50 ms) and the studio's conversations
+ * opening again, one a turn. The real `TurnStarts`, with the
  * test playing the event loop's turns and the clock, which moves only while
  * a start runs, by what that start costs.
  *
@@ -98,13 +98,13 @@ describe("work started in turns", () => {
     expect(started).toBe(true);
   });
 
-  // INF-17249: a merge's outcome and the words telling its crewmate stay in one turn.
+  // A merge's outcome and the words telling its helper stay in one turn.
   it("runs every step of a conversation that opens alone in the turn that asks for it", () => {
     const { begun } = play([{ count: 1, costMs: 9, steps: 3 }], 0);
     expect(begun.map(({ turn }) => turn)).toEqual([1, 1, 1]);
   });
 
-  // INF-15076's burst: 156 starts asked in one turn, about 1 ms each on a Mac.
+  // An earlier task's burst: 156 starts asked in one turn, about 1 ms each on a Mac.
   it("spreads the tag look's 156 starts at 1 ms each over 20 turns of 8", () => {
     const { begun, stillWaiting } = play([{ count: 156, costMs: 1 }]);
     expect(startsByTurn(begun).map((turn) => turn.length)).toEqual([

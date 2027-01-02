@@ -3,7 +3,7 @@ import { delimiter, isAbsolute, resolve } from "node:path";
 
 /**
  * The settings file a run names (`<app> run --settings <file>`, docs/run.md;
- * INF-1228's approved plan, piece 4): one JSON object whose `path` lists the
+ * an approved plan, piece 4): one JSON object whose `path` lists the
  * folders where programs are, in the order they are searched. With it, the
  * run asks no login shell where programs are - nobody may be logged in to
  * answer - and every child the core starts searches these folders first

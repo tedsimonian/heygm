@@ -10,7 +10,7 @@ import type { PersonalStore } from "./personalStore";
  * docs/task-retention.md, "Words from outside"). A kind that keeps its
  * words for a while (`IntegrationBinding.kept`, Google's 30 days) holds a
  * panel to the same days: once a panel has read words of that kind, every
- * key of its store not rewritten within those days goes, and the captain's
+ * key of its store not rewritten within those days goes, and the person's
  * delete of words from outside empties its store. The app cannot tell which
  * of a panel's keys hold those words, so it judges by when each was written.
  *
@@ -86,7 +86,7 @@ export class PanelOutsideData {
     return removed;
   }
 
-  /** The captain's delete: every panel that read a kept kind has its store emptied. */
+  /** The person's delete: every panel that read a kept kind has its store emptied. */
   deleteAll(): number {
     const panels = Object.keys(this.reads);
     for (const panel of panels) this.store.clearExtension(sliceOf(panel));

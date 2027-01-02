@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { INBOX_WORDS } from "@shared/integrations";
 import type { DecisionModels } from "../decisions/decisionModel";
 import { EventScreenOffer } from "../decisions/eventScreenOffer";
@@ -6,7 +6,7 @@ import { eventScreen } from "../decisions/homeDecisions";
 import { INBOX_EVENT, INBOX_ID } from "../integrations";
 import type { Inbox } from "../integrations/providers/inbox";
 import type { IntegrationsService } from "../integrations/service";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import { ProjectFileRules, type ProjectFileRulesOptions } from "../projectFiles/projectFileRules";
 import type { Runbooks } from "../runbooks/runbooks";
 import { ChangeStore } from "../storage/changeStore";
@@ -17,25 +17,25 @@ import { UsageStore } from "../storage/usageStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { localTimeZone } from "./calendar";
-import type { CrewSupervisor } from "./crewSupervisor";
 import { heartbeatBeat } from "./heartbeat";
 import type { OfferAnswers } from "./offerAnswers";
 import { waitThroughAutomation } from "./putOffs";
 import { Scheduler, type SchedulerOptions } from "./scheduler";
+import type { StudioSupervisor } from "./studioSupervisor";
 import { integrationEvents, withTaskEvents } from "./taskEvents";
 
 /**
  * Home wiring for Automation (docs/automation.md): the one scheduler over
- * its store, the event screen's offer, the crew's put-off cards and rule
+ * its store, the event screen's offer, the studio's put-off cards and rule
  * notes, and the inbox's drops and its rule (docs/integrations.md, "The
- * inbox"). The scheduler starts on the ticker once the first mate exists.
+ * inbox"). The scheduler starts on the ticker once the GM exists.
  */
 export function startHomeAutomation({
   db,
   decisions,
   supervisor,
   broadcastEvent,
-  notifyFirstmate,
+  notifyGm,
   inbox,
   now,
   tasks,
@@ -52,12 +52,12 @@ export function startHomeAutomation({
   db: AppDatabase;
   decisions: DecisionModels;
   supervisor: Pick<
-    CrewSupervisor,
+    StudioSupervisor,
     "askEnding" | "cards" | "hostOps" | "bindRuleNotes" | "holdRules" | "waits" | "inPlaceWork"
   >;
-  broadcastEvent: (event: FmEvent) => void;
-  /** Late-bound: the first mate is built after Automation. */
-  notifyFirstmate: SchedulerOptions["notify"];
+  broadcastEvent: (event: GmEvent) => void;
+  /** Late-bound: the GM is built after Automation. */
+  notifyGm: SchedulerOptions["notify"];
   inbox: InboxStore;
   now: () => number;
   tasks: TaskService;
@@ -87,7 +87,7 @@ export function startHomeAutomation({
   const eventScreenOffer = new EventScreenOffer({
     decisions,
     cards: supervisor.cards.hostCards,
-    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    note: (text) => broadcastEvent({ type: "gm_note", text }),
     offerAnswers,
   });
   supervisor.hostOps.setEventScreen((arg) => eventScreenOffer.turnOn(arg));
@@ -95,7 +95,7 @@ export function startHomeAutomation({
   let projectFiles: ProjectFileRules | undefined;
   const scheduler = new Scheduler({
     store: scheduleStore,
-    notify: (wake, origin) => notifyFirstmate(wake, origin),
+    notify: (wake, origin) => notifyGm(wake, origin),
     inbox,
     broadcastEvent,
     now,
@@ -147,8 +147,8 @@ export function startHomeAutomation({
     repositories: () => repos.list().filter((repo) => repo.kind !== "personal"),
     projectOf: (repoId) => repos.projectOf(repoId),
     head: defaultBranchHead,
-    captainMerges: (repoId) => captainMergeCommits(changes.list(), repoId),
-    notify: (wake) => notifyFirstmate(wake, "scheduled"),
+    personMerges: (repoId) => personMergeCommits(changes.list(), repoId),
+    notify: (wake) => notifyGm(wake, "scheduled"),
     ...(projectRunbooks ? { runbooks: projectRunbooks } : {}),
     ...(projectPanels ? { panels: projectPanels } : {}),
     now,
@@ -164,14 +164,14 @@ export function startHomeAutomation({
   });
   waitThroughAutomation(supervisor.cards.putOffs, scheduler, tasks);
   supervisor.holdRules.bindRules(scheduler);
-  // A crewmate a rule's run started is handed the rule's notes as a file (docs/automation.md, "A rule's notes").
+  // A helper a rule's run started is handed the rule's notes as a file (docs/automation.md, "A rule's notes").
   supervisor.bindRuleNotes(scheduler);
   supervisor.cards.runs.bindFiredAt((runId) => scheduleStore.runFiredAt(runId));
   // A drop is looked at once, not at the next minute (docs/integrations.md, "The inbox").
   integrationInbox.wakeThrough({
     dropped: () => scheduler.lookNow(INBOX_ID),
     listening: () => scheduler.listeners(INBOX_ID),
-    // The captain's word on INF-1214: adding the inbox turns its rule on
+    // The person's word on an earlier task: adding the inbox turns its rule on
     // too. A rule kept from before it was last turned off listens to this
     // inbox again, its edits and its state kept.
     added: (say) => {

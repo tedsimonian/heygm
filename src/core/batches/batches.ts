@@ -170,12 +170,12 @@ export type BatchesOptions = {
   forgeFor: (repo: RepoView) => Forge;
   now: () => number;
   /**
-   * The crewmate request running now, if any (`currentRequest`): a write asked inside one names
-   * what it waits behind as the request's step, and a crewmate's write leaves the queue unrun
+   * The helper request running now, if any (`currentRequest`): a write asked inside one names
+   * what it waits behind as the request's step, and a helper's write leaves the queue unrun
    * once it has waited too long (`BatchTurns`). Absent, no write is asked inside one.
    */
   request?: () => TurnRequest | undefined;
-  /** A cancellable timer for a crewmate write's wait, for deterministic checks; absent, `setTimeout`. */
+  /** A cancellable timer for a helper write's wait, for deterministic checks; absent, `setTimeout`. */
   schedule?: (ms: number, run: () => void) => () => void;
   /** Whether a task's approval still stands at this version: only approved work merges. */
   approved: (
@@ -201,9 +201,9 @@ export type BatchesOptions = {
    */
   approvalsRead?: () => Promise<void> | undefined;
   /**
-   * Whether the approval covering a task's version holds the captain's newer words its crewmate
-   * has not yet answered (FI3-662): the batch keeps it, and its last look sends no merge while
-   * one does (docs/forge.md, "Words to a change's crewmate"). Absent, no words hold a batch.
+   * Whether the approval covering a task's version holds the person's newer words its helper
+   * has not yet answered: the batch keeps it, and its last look sends no merge while
+   * one does (docs/forge.md, "Words to a change's helper"). Absent, no words hold a batch.
    */
   guidanceHolds?: (taskId: string, head: string, repo: RepoView) => boolean;
   /** A task as the batch's words name it, its key; absent or unknown, its change's title. */
@@ -261,20 +261,20 @@ export type BatchesOptions = {
    */
   settle: (taskIds: string[]) => void;
   /**
-   * A change was sent back with a reason (`sent`): its crewmate hears why,
+   * A change was sent back with a reason (`sent`): its helper hears why,
    * with every earlier send-back of the same change, oldest first.
    */
   sentBack: (change: BatchMember, sent: BatchSendBack, earlier: BatchSendBack[]) => void;
   /**
    * A change leaves the line because its approval or its batch belongs to
    * the project's former address: unlike a send-back, its approval ends and
-   * its crewmate hears why, to ask for fresh approval at the new address.
+   * its helper hears why, to ask for fresh approval at the new address.
    */
   addressMoved: (change: BatchChange, reason: string) => void;
   /**
    * A task's change is leaving the line, its open batch or its left-out
    * place because no approval covers it any more (`place`, read before it
-   * leaves): the owner tells its crewmate and the first mate once when the
+   * leaves): the owner tells its helper and the GM once when the
    * approval ended, and nothing when a newer approval stands. Absent,
    * nobody hears it.
    */
@@ -282,12 +282,12 @@ export type BatchesOptions = {
   /**
    * A left-out change's clash with a change ahead ended because that change
    * merged with its batch, and no rebuild it was told stands: the owner
-   * wakes its crewmate to bring it up to date when no approval runs its
+   * wakes its helper to bring it up to date when no approval runs its
    * kept merge. Absent, nobody hears it.
    */
   clashMerged?: (ended: EndedClash) => void;
   /**
-   * A change that clashes (`reason`), and its crewmate rebuilds it now: on
+   * A change that clashes (`reason`), and its helper rebuilds it now: on
    * the open batch's version when it clashes with that batch, left out of
    * it or waiting in line (docs/forge.md, "A change rebuilt on an open
    * batch"), or, while it waits in line, on a practice version of the next
@@ -306,7 +306,7 @@ export type BatchesOptions = {
     carries: { taskId: string; title: string }[];
     /**
      * The batch it was told to rebuild on merged while it still sat at the
-     * version told (`BatchRebuilds.wakeStanding`): its crewmate hears it even
+     * version told (`BatchRebuilds.wakeStanding`): its helper hears it even
      * with no approval covering that version, and then needs a new merge card.
      */
     merged?: true;
@@ -314,34 +314,34 @@ export type BatchesOptions = {
   }) => void;
   /**
    * Whether passes practice the next batch's combine while changes wait in
-   * line, and tell each clashing change's crewmate to rebuild it now
+   * line, and tell each clashing change's helper to rebuild it now
    * (docs/forge.md, "A change rebuilt while it waits"). It needs `rebuild`.
    */
   practice?: boolean;
-  /** A batch of several is held: the first mate hears it once. */
+  /** A batch of several is held: the GM hears it once. */
   held: (held: BatchHeld) => void;
   /**
    * The open batch's version has had no check started for `BATCH_NO_CHECKS_WAKE_MS`
    * since its push, and nothing counts its empty reading as no checks: the owner tells the
-   * first mate once for that version. Called on each such pass. Absent, nobody hears it.
+   * GM once for that version. Called on each such pass. Absent, nobody hears it.
    */
   noneStarted?: (facts: { repo: RepoView; open: OpenBatch; waitedMs: number }) => void;
   /**
    * The open batch's checks passed at its version `BATCH_UNMERGED_WAKE_MS` ago or more with
-   * nothing holding it, and it has not merged (#1941): the owner tells the first mate once for
+   * nothing holding it, and it has not merged (#1941): the owner tells the GM once for
    * that version. Called on each such pass. Absent, nobody hears it.
    */
   unmerged?: (facts: BatchUnmerged) => void;
   /**
    * A held batch's early run with its declared fix failed (`repairSet.fixes[].trial`): the fix's
-   * crewmate and the batch's repair hear it once. Absent, nobody hears it.
+   * helper and the batch's repair hear it once. Absent, nobody hears it.
    */
   trialFailed?: (failed: { repo: RepoView; open: OpenBatch; trial: BatchTrial }) => void;
   /**
    * A held batch's early run did not start once its declared fix's story was confirmed: the
    * combine left nothing out, yet could not carry every held member with the fix last as its
    * own difference from the version that held (`startTrial`). Nothing was pushed, and the fix's
-   * crewmate and the batch's repair hear why once for each version and reason. Absent, nobody
+   * helper and the batch's repair hear why once for each version and reason. Absent, nobody
    * hears it.
    */
   trialNotStarted?: (notStarted: {
@@ -352,8 +352,8 @@ export type BatchesOptions = {
     reason: string;
   }) => void;
   /**
-   * A held batch's declared fix or member could not be carried by a combine or early run
-   * (INF-5323): nothing was pushed, the batch stays held, and the change's crewmate and the
+   * A held batch's declared fix or member could not be carried by a combine or early run:
+   * nothing was pushed, the batch stays held, and the change's helper and the
    * batch's repair hear it once. Absent, nobody hears it.
    */
   repairRefused?: (refused: {
@@ -368,11 +368,11 @@ export type BatchesOptions = {
     trial?: true;
     /**
      * Only the batch's repair hears it: a repair recorded after the refusal, which the change's
-     * crewmate already heard (`tellLaterRepair`).
+     * helper already heard (`tellLaterRepair`).
      */
     repairOnly?: true;
   }) => void;
-  /** A Start now the first mate asked for started no batch: it hears why. Absent, nobody hears it. */
+  /** A Start now the GM asked for started no batch: it hears why. Absent, nobody hears it. */
   startFailed?: (facts: { repo: RepoView; reason: string; at: number }) => void;
   /** A line for the Activity feed, as a fact so it follows the language. */
   note: (fact: Said) => void;
@@ -412,7 +412,7 @@ export type BatchesOptions = {
  * An approved change is a pushed branch with no pull request of its own.
  * When the line holds a change and no batch of this home's is open, the
  * whole line is combined at home, one commit per change, pushed to a
- * branch the app owns and opened as one pull request with the captain's
+ * branch the app owns and opened as one pull request with the person's
  * sign-in. The host's own reading decides what happens next: checks passed
  * and mergeable merges it; behind or conflicting combines it again; failed
  * checks hold it until a change is sent back, a declared fix is approved,
@@ -600,7 +600,7 @@ export class Batches {
     const record = this.record(repoId);
     const inLine = place.state === "waiting" && place.place === "line";
     const repo = this.options.repos.get(repoId);
-    // In line while the captain paused new batches, a batch open or not: no time, since none
+    // In line while the person paused new batches, a batch open or not: no time, since none
     // forms until they say.
     if (inLine && pauseAfter(record, repo?.batchAsks))
       return { kind: "waiting", words: BATCH_STATUS_WORDS.paused };
@@ -608,7 +608,7 @@ export class Batches {
     if (next !== undefined && next > this.options.now())
       return { kind: "waiting", words: waitingUntilWords(next, "served"), startsAt: next };
     const status = batchStatus(place);
-    // Its batch is ready to merge and waits for a member's answer to the captain's newer words.
+    // Its batch is ready to merge and waits for a member's answer to the person's newer words.
     const wait = record.open?.waits?.[0];
     return status.kind === "in-batch" && wait
       ? {
@@ -720,7 +720,8 @@ export class Batches {
       if (member) this.stories.described.delete(repoId);
       return JSON.stringify(next) === JSON.stringify(record) ? record : next;
     };
-    const changed = !nothingToRevise && (await this.write(repoId, "crew", change.taskId, revised));
+    const changed =
+      !nothingToRevise && (await this.write(repoId, "studio", change.taskId, revised));
     // Check before kicking off `startTrial` whether this confirm will restart an already-passed
     // early run with the same files, sharing `trialStartTarget` so eligibility cannot drift.
     const { branch } = change;
@@ -790,8 +791,8 @@ export class Batches {
       repo: (repoId) => this.options.repos.get(repoId),
       record: (repoId) => this.record(repoId),
       save: (repoId, record) => this.save(repoId, record),
-      write: (repoId, taskId, change) => this.write(repoId, "crew", taskId, change),
-      serial: (repoId, taskId, run) => this.serial(repoId, "crew", run, taskId),
+      write: (repoId, taskId, change) => this.write(repoId, "studio", taskId, change),
+      serial: (repoId, taskId, run) => this.serial(repoId, "studio", run, taskId),
       pass: (repoId) => this.pass(repoId),
       forgeFor: (repo) => this.options.forgeFor(repo),
       now: () => this.options.now(),
@@ -842,7 +843,7 @@ export class Batches {
 
   /**
    * The task repairing the project's held batch (`OpenBatch.repair`): the
-   * one the first mate started with the `repairs_batch` mark, or one whose
+   * one the GM started with the `repairs_batch` mark, or one whose
    * batch declaration answered the hold. It stays recorded while that task
    * is open and the batch is, and the Batches panel and Settings name it.
    * Refused in words when no batch of this project is held.
@@ -881,7 +882,7 @@ export class Batches {
   /**
    * A by-hand answer to a held batch, or Try again on a batch waiting on a
    * merge its host still reads as running (`mergeWait`), from Settings, the
-   * Batches panel, the first mate or a repair.
+   * Batches panel, the GM or a repair.
    */
   async answer(
     repoId: string,
@@ -895,7 +896,7 @@ export class Batches {
     return refused === undefined || typeof refused === "string" ? refused : englishOf(refused);
   }
 
-  /** The same answer for Settings, where a refusal fails the request with its words, in the captain's language where it has them. */
+  /** The same answer for Settings, where a refusal fails the request with its words, in the person's language where it has them. */
   async answerOrThrow(repoId: string, answer: BatchAnswer): Promise<{ ok: true }> {
     const refused = await answerHeldBatch(this.heldAnswers, repoId, answer);
     if (refused)
@@ -905,12 +906,12 @@ export class Batches {
     return { ok: true };
   }
 
-  /** The captain's control of a project's batches, answered as `BatchControls.control` says. */
+  /** The person's control of a project's batches, answered as `BatchControls.control` says. */
   control(repoId: string, control: BatchControl, wake = false): Promise<Said | undefined> {
     return this.controls.control(repoId, control, wake);
   }
 
-  /** The same control for a request, where a refusal fails it with its words in the captain's language. */
+  /** The same control for a request, where a refusal fails it with its words in the person's language. */
   async controlOrThrow(repoId: string, control: BatchControl, wake = false): Promise<{ ok: true }> {
     const refused = await this.control(repoId, control, wake);
     if (refused) throw new Error(wordSaid(refused) ?? englishOf(refused));
@@ -951,13 +952,13 @@ export class Batches {
 
   /**
    * One change to a project's record, in turn with its passes (`BatchTurns`), and ahead of
-   * those waiting. `crew` marks a write a crewmate's request asked for, which may leave the
+   * those waiting. `studio` marks a write a helper's request asked for, which may leave the
    * queue unrun and reject with why. `taskId` is the task it may put in the record
    * (`BatchTurns.take`). Answers whether the record changed.
    */
   private write(
     repoId: string,
-    kind: "write" | "crew",
+    kind: "write" | "studio",
     taskId: string | undefined,
     change: (record: BatchRecord) => BatchRecord,
   ): Promise<boolean> {
@@ -1097,7 +1098,7 @@ export class Batches {
     if (ended.length === 0) return;
     this.save(repoId, record);
     for (const entry of ended) {
-      // Its crewmate was told to rebuild on the batch that merged, and that rebuild stands.
+      // Its helper was told to rebuild on the batch that merged, and that rebuild stands.
       if (entry.how === "merged" && entry.rebuilt) continue;
       this.options.taskNote(
         entry.taskId,
@@ -1136,7 +1137,7 @@ export class Batches {
     const sent = open.unconfirmed?.head === open.head;
     // Every member left: the line takes the batch's branch and pull request, or it ends,
     // unless the batch waits for its repair's fix, which it takes the same way once approved.
-    // While the captain paused new batches the line keeps waiting and the batch ends.
+    // While the person paused new batches the line keeps waiting and the batch ends.
     if (
       open.members.length === 0 &&
       !sent &&
@@ -1460,7 +1461,7 @@ export class Batches {
     const everHeld = Boolean(
       record.open && (record.open.hold !== undefined || record.open.holds !== undefined),
     );
-    // Stop rule (INF-5323): a held batch with an unapproved member pushes nothing even on retry;
+    // Stop rule: a held batch with an unapproved member pushes nothing even on retry;
     // an automatic pass also stops on a combine refusal (member or joined fix) so it does not spin.
     if (
       wasHeld &&
@@ -1499,7 +1500,7 @@ export class Batches {
       at,
       ...(retry && retryHead ? { excludeHeads: [retry.head, retryHead, ...held] } : {}),
     });
-    // Stop rule (INF-5323): a combine of a held batch that cannot carry a held member,
+    // Stop rule: a combine of a held batch that cannot carry a held member,
     // or a combine of a batch that is or was held that cannot carry a declared fix, pushes nothing,
     // holds the batch at its version, records the refusal and wakes once.
     if ((wasHeld || (everHeld && fixTasks.size > 0)) && record.open) {
@@ -1577,7 +1578,7 @@ export class Batches {
         this.practice.tellStackMain(repo, left.change, left.reason, left.stackMain);
         continue;
       }
-      // A clash while a batch stays open is answered now: its crewmate rebuilds on that batch.
+      // A clash while a batch stays open is answered now: its helper rebuilds on that batch.
       if (left.clash && next.open && this.options.rebuild) {
         this.rebuilds.tellRebuild(repo.id, left.change, left.reason);
         continue;
@@ -1718,7 +1719,7 @@ export class Batches {
     if (ways && !keepsCommits(ways)) throw new Error(SQUASH_ONLY_WORDS);
   }
 
-  /** A fresh hold of failed checks: its one change's own crewmate, or the first mate once. */
+  /** A fresh hold of failed checks: its one change's own helper, or the GM once. */
   private heldNow(repo: RepoView, record: BatchRecord): void {
     const open = record.open as OpenBatch;
     this.options.note(BATCH_WORDS.held(repo.name, this.label(repo, open), open.hold?.checks ?? []));

@@ -9,10 +9,10 @@ import { settingsTab } from "./settingsPlaces";
 /**
  * The window opens ready to type (docs/keyboard.md, "Where focus lands";
  * docs/composer.md, "At launch"): on a cold launch, where the window starts
- * the first mate's command itself and the first mate is not ready yet, the
+ * the GM's command itself and the GM is not ready yet, the
  * main message is enabled and holds the keys as soon as the window is there,
  * with no click, under a new profile's Vim keys; letters typed then are
- * words, never a command, and a send pressed before the first mate is ready
+ * words, never a command, and a send pressed before the GM is ready
  * goes once it is. Completion is the screen: the field's state and words,
  * and the sent message drawn above the input.
  */
@@ -43,7 +43,7 @@ async function typeAtWindow(app: ElectronApplication, keys: readonly string[]): 
   }
 }
 
-test("a cold launch takes the first letters in the main message, and sends them once the first mate is ready", async () => {
+test("a cold launch takes the first letters in the main message, and sends them once the GM is ready", async () => {
   const homeDir = scratchDir("heygm-type-at-launch-home-");
   standIn = serviceManagerStandIn(homeDir);
   launched = await launchApp({
@@ -57,8 +57,8 @@ test("a cold launch takes the first letters in the main message, and sends them 
   const prompt = promptInput(page);
 
   await test.step("the main message is enabled and focused the moment the window is there", async () => {
-    // Read once, never waited for: a field that opens only once the first
-    // mate answers, or that takes focus later, is the failure.
+    // Read once, never waited for: a field that opens only once the
+    // GM answers, or that takes focus later, is the failure.
     const state = await prompt.evaluate((field: HTMLTextAreaElement) => ({
       enabled: !field.disabled,
       focused: field.ownerDocument.activeElement === field,
@@ -66,7 +66,7 @@ test("a cold launch takes the first letters in the main message, and sends them 
     expect(state).toEqual({ enabled: true, focused: true });
   });
 
-  await test.step("g and s typed at once are words, and Enter sends them once the first mate is ready", async () => {
+  await test.step("g and s typed at once are words, and Enter sends them once the GM is ready", async () => {
     await typeAtWindow(app, ["g", "s"]);
     await expect(prompt).toHaveValue("gs");
     await expect(settingsTab(page, "basics")).toHaveCount(0);

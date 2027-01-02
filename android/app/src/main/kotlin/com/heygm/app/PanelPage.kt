@@ -51,7 +51,7 @@ import java.io.ByteArrayInputStream
 import java.security.SecureRandom
 
 /**
- * One of the captain's panels, drawn on the phone (docs/android.md, "Panels"), the iPhone's `PanelWebHost`. A System
+ * One of the person's panels, drawn on the phone (docs/android.md, "Panels"), the iPhone's `PanelWebHost`. A System
  * WebView holds a trusted parent page (`PanelHost.generated.js`, built from ios/HeyGM/CardRuntime/panelHost.ts),
  * which frames the panel's own code in a sandboxed frame at its own host. Native code serves that frame only the panel's
  * own files and the library they were built for, each pinned in its import map, and passes the parent page's asks to the
@@ -133,7 +133,7 @@ class PanelPage(
         private set
     /** The granted settings its page was mounted with; a change of grant mounts it again. Null before its first load. */
     private var granted: List<String>? = null
-    /** The captain's tap went to the computer as the panel's press, once a page; a send that failed lets the next tap send it. */
+    /** The person's tap went to the computer as the panel's press, once a page; a send that failed lets the next tap send it. */
     private var pressSent = false
 
     /** The panel's one view for this generation: made the first time it is asked for, then the same view. */
@@ -146,7 +146,7 @@ class PanelPage(
         val served = Assets(context, mount)
         assets = served
         val web = PressWebView(context, ownLayer = true)
-        // A panel the captain has pressed in before may start sound on its page with no tap, as the desktop hands such a
+        // A panel the person has pressed in before may start sound on its page with no tap, as the desktop hands such a
         // panel's frame the window's press (docs/live-prototype-security.md, "Sound"). The rule is set only as the view is
         // made, as on the iPhone, whose WebKit reads it only then: a press counts from the panel's next page on.
         web.settings.mediaPlaybackRequiresUserGesture = !panel.playsUntapped(card != null)
@@ -301,8 +301,8 @@ class PanelPage(
     }
 
     /**
-     * The captain tapped the panel's page: the panel's first tap goes to the computer, which keeps it as the panel's press
-     * (`inf:plugins:pressed`) and serves it on the panel's entry, so its later pages are drawn with sound.
+     * The person tapped the panel's page: the panel's first tap goes to the computer, which keeps it as the panel's press
+     * (`gm:plugins:pressed`) and serves it on the panel's entry, so its later pages are drawn with sound.
      */
     private fun tapped() {
         if (stand != Stand.Drawn || pressSent || !panel.sendsPress(card != null, session.keepsPanelPresses)) return
@@ -476,7 +476,7 @@ class PanelPage(
             }
             "point" -> answer(JsonPrimitive(onPoint?.invoke(payload ?: JsonNull) ?: false))
             "files" -> {
-                // The page asks only after the captain's own tap; native code reads the file, so no byte reaches the page.
+                // The page asks only after the person's own tap; native code reads the file, so no byte reaches the page.
                 val fileId = payload["id"].text
                 if (payload["op"].text != "show" || fileId == null || panel.filesSource != "yours" || panel.server == null) {
                     return answer(JsonPrimitive(false))

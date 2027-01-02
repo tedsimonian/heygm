@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildCrewmateSystemPrompt } from "./piResources";
+import { buildHelperSystemPrompt } from "./piResources";
 
-// The crew is told to rebase onto the working branch when one is set, and
+// The studio is told to rebase onto the working branch when one is set, and
 // onto the default branch when it is not.
-describe("buildCrewmateSystemPrompt working branch", () => {
+describe("buildHelperSystemPrompt working branch", () => {
   it("names staging when set and the default branch when unset", () => {
-    const unset = buildCrewmateSystemPrompt();
+    const unset = buildHelperSystemPrompt();
     expect(unset).toContain("git rebase onto the default branch");
     expect(unset).not.toContain("working branch");
-    const set = buildCrewmateSystemPrompt(
+    const set = buildHelperSystemPrompt(
       undefined,
       undefined,
       undefined,

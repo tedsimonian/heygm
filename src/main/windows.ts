@@ -43,8 +43,8 @@ const startingOver = new WeakSet<WebContents>();
 
 /**
  * Starts every app window over on a new page, as the window becomes another
- * first mate's (docs/view.md). The page it leaves runs until the new one
- * commits, and a push in that gap would come from the first mate it now
+ * GM's (docs/view.md). The page it leaves runs until the new one
+ * commits, and a push in that gap would come from the GM it now
  * shows: the leaving page would draw it, such as a view's "in reach" line,
  * and whatever reads that page reads one about to go. So until the new page
  * commits, or the start-over ends without one, the window hears no push
@@ -80,7 +80,7 @@ export function pushWindows(): BrowserWindow[] {
 
 const mainWindows = new WeakSet<BrowserWindow>();
 
-/** Marks the app's main window, the one that shows the crew, Settings and its Keyboard settings. */
+/** Marks the app's main window, the one that shows the studio, Settings and its Keyboard settings. */
 export function markMainWindow(win: BrowserWindow): void {
   mainWindows.add(win);
 }
@@ -137,7 +137,7 @@ export function confirmationWindow(): Buffer | undefined {
 }
 
 /**
- * That window for the prompt of the first mate a command started beside this
+ * That window for the prompt of the GM a command started beside this
  * one, with the front let go for it, or null where none is on screen.
  */
 export function lentConfirmationWindow(): number | null {

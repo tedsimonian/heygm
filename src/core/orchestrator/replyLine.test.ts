@@ -2,11 +2,11 @@ import { AUTOMATIC_EMOTE_WORDS } from "@shared/emotes";
 import { describe, expect, it } from "vitest";
 import { replyLine, replyWords, startedReply } from "./replyLine";
 
-// INF-772's plan, the captain's Approve and build: the closing words first,
+// A plan, the person's Approve and build: the closing words first,
 // today's typed line as the fallback, and no line when nothing took effect.
-// INF-4453, the captain's words: "any turn ending reply should count as the
+// The person's words: "any turn ending reply should count as the
 // line and show up", so closing words are the line even when nothing else did.
-describe("the reply line beside the captain's last message", () => {
+describe("the reply line beside the person's last message", () => {
   it("is the turn's closing words whenever something took effect", () => {
     const closing = "Started the alpha release.";
     for (const facts of [
@@ -20,8 +20,8 @@ describe("the reply line beside the captain's last message", () => {
   });
 
   it("keeps the closing words on one line, cutting none of them", () => {
-    expect(replyLine({ closing: "  Filed INF-9.\n\nStarted it. ", acted: true })).toBe(
-      "Filed INF-9. Started it.",
+    expect(replyLine({ closing: "  Filed HGM-9.\n\nStarted it. ", acted: true })).toBe(
+      "Filed HGM-9. Started it.",
     );
   });
 
@@ -46,8 +46,8 @@ describe("the reply line beside the captain's last message", () => {
   });
 });
 
-// INF-1103, the captain's Approve and build on INF-1102's plan: the reply
-// is shown "As the first mate wrote them, with their line breaks", now in
+// The person's Approve and build on a plan: the reply
+// is shown "As the GM wrote them, with their line breaks", now in
 // the conversation.
 describe("the reply's words as written, for the conversation", () => {
   it("keeps the closing words' line breaks when they are the line", () => {
@@ -61,7 +61,7 @@ describe("the reply's words as written, for the conversation", () => {
   });
 
   it("keeps nothing when the line already says it, or the line is not the closing words", () => {
-    expect(replyWords({ closing: " Filed INF-9. ", acted: true })).toBeUndefined();
+    expect(replyWords({ closing: " Filed HGM-9. ", acted: true })).toBeUndefined();
     expect(replyWords({ closing: " \n ", latest: "Cut the alpha?", acted: true })).toBeUndefined();
     expect(replyWords({ closing: " \n " })).toBeUndefined();
   });

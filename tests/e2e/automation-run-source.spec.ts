@@ -2,39 +2,39 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { Scheduler } from "../../src/core/orchestrator/scheduler";
-import { CAPTAIN_TURN_REF, captainTurn } from "../../src/core/orchestrator/wakes";
+import { PERSON_TURN_REF, personTurn } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import {
   RUN_BESIDE_MESSAGE,
-  runBesideMessageFirstmate,
+  runBesideMessageGm,
   runBesideMessageRound,
   runStartAnswered,
 } from "./scenarios/runBesideMessage";
 
 /**
- * Work a rule's run starts keeps that run as its source when the captain's
- * parked words on another subject reach the first mate in the same turn
- * (INF-8162: an Outside intake round filed in such a turn was saved as the
- * captain's message's answer, so it lost its rule's notes, standing answers
+ * Work a rule's run starts keeps that run as its source when the person's
+ * parked words on another subject reach the GM in the same turn
+ * (an Outside intake round filed in such a turn was saved as the
+ * person's message's answer, so it lost its rule's notes, standing answers
  * and one card per run; docs/task-capture.md, docs/automation.md).
  *
- * - Promised result: the first mate's start that names neither the message
+ * - Promised result: the GM's start that names neither the message
  *   nor the run is refused, naming both, and files nothing; its retry naming
  *   the run files one task that keeps the rule and run as its origin, is not
- *   the message's answer, and whose crewmate is briefed as the rule's.
+ *   the message's answer, and whose helper is briefed as the rule's.
  * - Data: one daily rule saved through the core's own `Scheduler`, the
- *   captain's words parked in the inbox as a busy first mate leaves them, and
+ *   person's words parked in the inbox as a busy GM leaves them, and
  *   the rule's run fired after them through the scheduler's own tick, so the
  *   launch's first drain serves both in one turn.
- * - Completion signal: the retried start's result in the first mate's next
+ * - Completion signal: the retried start's result in the GM's next
  *   request, after which the round's saved origin and the message's attached
- *   tasks are read from the task record; the refusal in the first mate's
- *   request; the crewmate's brief, as the stand-in model received it.
+ *   tasks are read from the task record; the refusal in the GM's
+ *   request; the helper's brief, as the stand-in model received it.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
@@ -46,7 +46,7 @@ const REFUSED = inBody(
   `message ${RUN_BESIDE_MESSAGE.ask} and an automation's run: name the one this work answers`,
 );
 
-test("a rule's run read beside the captain's parked words keeps its round when the start names the run", async () => {
+test("a rule's run read beside the person's parked words keeps its round when the start names the run", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("heygm-automation-run-source-");
   const db = openDatabase(userDataDir);
@@ -56,7 +56,7 @@ test("a rule's run read beside the captain's parked words keeps its round when t
   const store = new ScheduleStore(db);
   const scheduler = new Scheduler({
     store,
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     broadcastEvent: () => {},
   });
   const rule = scheduler.create(
@@ -67,10 +67,10 @@ test("a rule's run read beside the captain's parked words keeps its round when t
   );
   const ask = tasks.capture.openAsk({ id: RUN_BESIDE_MESSAGE.ask, text: RUN_BESIDE_MESSAGE.words });
   inbox.enqueue(
-    FIRSTMATE_RECIPIENT,
-    captainTurn(RUN_BESIDE_MESSAGE.words, false, undefined, ask.id),
-    CAPTAIN_TURN_REF,
-    "captain",
+    GM_RECIPIENT,
+    personTurn(RUN_BESIDE_MESSAGE.words, false, undefined, ask.id),
+    PERSON_TURN_REF,
+    "person",
   );
   store.setNextFire(rule.id, Date.now() - 60_000);
   scheduler.tick(Date.now());
@@ -80,7 +80,7 @@ test("a rule's run read beside the captain's parked words keeps its round when t
   const app = await launchApp({
     withMockProvider: true,
     userDataDir,
-    scenarios: [runBesideMessageFirstmate, runBesideMessageRound],
+    scenarios: [runBesideMessageGm, runBesideMessageRound],
   });
   try {
     const rounds = () => tasks.list().filter((task) => task.title === RUN_BESIDE_MESSAGE.title);

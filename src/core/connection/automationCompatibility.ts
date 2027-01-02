@@ -27,10 +27,10 @@ export const AUTOMATION_STOPPED_BY = contractChange("integration-use-on");
 
 /** The answers that carry rules: the list, and the one rule a save, a state change or an Apply answers. */
 const RULE_ANSWERS = new Set([
-  "inf:automation:list",
-  "inf:automation:save",
-  "inf:automation:state",
-  "inf:automation:apply",
+  "gm:automation:list",
+  "gm:automation:save",
+  "gm:automation:state",
+  "gm:automation:apply",
 ]);
 
 type Listed = { rules?: readonly { id?: unknown; spec?: object; source?: unknown }[] };
@@ -58,7 +58,7 @@ export function automationFor(
         ? { ...list, rules: list.rules.map(withoutStoppedBy) }
         : withoutStoppedBy(value);
   }
-  if (channel !== "inf:automation:list") return value;
+  if (channel !== "gm:automation:list") return value;
   const times = listsChange(changes, AUTOMATION_SEVERAL_TIMES);
   const files = listsChange(changes, AUTOMATION_PROJECT_FILES);
   if (times && files) return value;
@@ -75,10 +75,10 @@ export function automationFor(
 
 /** The changes that name an existing rule by its id, first in their request. */
 const RULE_CHANGES = new Set([
-  "inf:automation:save",
-  "inf:automation:state",
-  "inf:automation:delete",
-  "inf:automation:notes-save",
+  "gm:automation:save",
+  "gm:automation:state",
+  "gm:automation:delete",
+  "gm:automation:notes-save",
 ]);
 
 /**
@@ -93,7 +93,7 @@ export function keepSeveralTimes(
   actor: ActionActor,
   saved: (id: string) => { spec: AutomationSpec; source?: unknown } | undefined,
 ): void {
-  if (!RULE_CHANGES.has(channel) || actor.kind !== "captain" || !actor.view) return;
+  if (!RULE_CHANGES.has(channel) || actor.kind !== "person" || !actor.view) return;
   const times = listsChange(actor.viewChanges, AUTOMATION_SEVERAL_TIMES);
   const files = listsChange(actor.viewChanges, AUTOMATION_PROJECT_FILES);
   if (times && files) return;
@@ -120,7 +120,7 @@ export function previewArgsFor(
   args: unknown[],
   homeChanges: readonly string[] | null | undefined,
 ): unknown[] {
-  if (channel !== "inf:automation:preview" || listsChange(homeChanges, AUTOMATION_PREVIEW_RULE))
+  if (channel !== "gm:automation:preview" || listsChange(homeChanges, AUTOMATION_PREVIEW_RULE))
     return args;
   return args.slice(0, 1);
 }

@@ -2,11 +2,11 @@ import HeyGMKit
 import SwiftUI
 
 /// The accepted phone Settings plan: the desktop's section names and order, each opening in this same sheet.
-/// INF-2820 piece 1: Your computer leads the list, the computer's own page with Leave and Forget (`PhoneComputerPage`);
+/// Your computer leads the list, the computer's own page with Leave and Forget (`PhoneComputerPage`);
 /// Theme and approvals keep their existing owners.
-/// INF-3563: Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages in the computer's
+/// Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages in the computer's
 /// words (docs/ios.md, "Settings pages in the computer's words"); signing in stays on the computer.
-/// INF-14041, the captain's picks: a switch at the top shows one side at a time, First mate (the computer's rows) and
+/// The person's picks: a switch at the top shows one side at a time, GM (the computer's rows) and
 /// This phone or This iPad (this device's own), so each setting has one place and General and Devices are gone.
 struct PhoneSettingsSheet: View {
     let session: ReadOnlySession
@@ -44,7 +44,7 @@ struct PhoneSettingsSheet: View {
     /// The page last read for, so a page reads at once as it opens and a burst of changes reads once.
     @State private var followed: Place?
 
-    /// Whose settings the list shows: the computer's, under the switch's First mate, or this device's own.
+    /// Whose settings the list shows: the computer's, under the switch's GM, or this device's own.
     private enum Side: Hashable { case computer, phone }
 
     private enum Section: String, CaseIterable {
@@ -146,7 +146,7 @@ struct PhoneSettingsSheet: View {
             Button(PhoneMessages.phoneCommonSettings()) { arrive(PhoneSettingsRequest(place: .list)) }
                 .keyboardShortcut(",", modifiers: .command).hidden()
         }
-        // INF-3454: Integrations shows once the computer answered its connections; one that cannot hides it.
+        // Integrations shows once the computer answered its connections; one that cannot hides it.
         .task { await session.follow { await google?.refresh() } }
         .task(id: watch) { await follow() }
         // A page the computer stopped answering leaves the list, and the sheet with it.
@@ -183,7 +183,7 @@ struct PhoneSettingsSheet: View {
         switch section {
         case .computer:
             PhoneComputerPage(session: session, model: model, leave: leave, forget: forget, add: add)
-            // INF-14041: what this phone may do on the computer, then HeyGM on the computer and its update where it
+            // What this phone may do on the computer, then HeyGM on the computer and its update where it
             // answers them, then Tailscale in this app, which exists only to reach the computer. The sample has neither.
             VStack(alignment: .leading, spacing: PhoneTheme.space2) {
                 Text(capability).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("this-phone-capability")
@@ -234,7 +234,7 @@ struct PhoneSettingsSheet: View {
         case .appearance:
             if let appearance { theme(appearance) }
         case .integrations:
-            // INF-3454's phone part: Google's row, under Integrations as on the computer.
+            // An earlier task's phone part: Google's row, under Integrations as on the computer.
             if let google { PhoneGoogleSection(session: session, google: google) }
         case .notifications:
             if let pushes { PhonePushSection(session: session, pushes: pushes) }
@@ -389,10 +389,10 @@ struct PhoneSettingsSheet: View {
         }
     }
 
-    /// The switch at the top: First mate, the computer's settings, and This phone or This iPad. The captain named the
-    /// computer's side First mate rather than the computer's own name.
+    /// The switch at the top: GM, the computer's settings, and This phone or This iPad. The person named the
+    /// computer's side GM rather than the computer's own name.
     private var sideSwitch: some View {
-        PhoneSegmentedControl(name: PhoneMessages.phoneSettingsSides(), choices: [PhoneMessages.phoneSettingsSideFirstMate(), device],
+        PhoneSegmentedControl(name: PhoneMessages.phoneSettingsSides(), choices: [PhoneMessages.phoneSettingsSideGm(), device],
                               selected: side == .computer ? 0 : 1) { show($0 == 0 ? .computer : .phone) }
             .accessibilityIdentifier("phone-settings-sides")
     }
@@ -506,7 +506,7 @@ struct PhoneSettingsSheet: View {
         section.live != nil ? settings?.read != true : section == .integrations && google?.read != true
     }
 
-    /// Shows the list, Your computer, or the section and page a panel named, as the captain's own taps there would.
+    /// Shows the list, Your computer, or the section and page a panel named, as the person's own taps there would.
     private func arrive(_ request: PhoneSettingsRequest) {
         settings?.problem = nil
         if !path.isEmpty { path = []; settings?.closeRule() }
@@ -539,8 +539,8 @@ struct PhoneSettingsSheet: View {
         }
     }
 
-    /// The captain's Approve and build: this device's own Theme, as tiles like the computer's, offering Device, Dark,
-    /// Light and each built-in color theme (INF-6888's part 3). The computer's Theme is never read or changed.
+    /// The person's Approve and build: this device's own Theme, as tiles like the computer's, offering Device, Dark,
+    /// Light and each built-in color theme. The computer's Theme is never read or changed.
     private func theme(_ appearance: PhoneAppearance) -> some View {
         @Bindable var appearance = appearance
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
@@ -560,50 +560,50 @@ struct PhoneSettingsSheet: View {
             swipeToDecide(appearance)
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
-            if groupingShown { crewGrouping(appearance) }
+            if groupingShown { studioGrouping(appearance) }
         }
     }
 
-    /// Group crew animation is this device's own choice (docs/ios.md, "Grouping the crew"), shown as the computer
+    /// Group studio animation is this device's own choice (docs/ios.md, "Grouping the studio"), shown as the computer
     /// shows its own: once the computer answers its grouping and two projects of the person's own are on its board, or
     /// a second computer runs work, or the choice is other than By computer. Tab reaches it; the arrows move the choice.
     private var groupingShown: Bool {
-        guard session.homeGroupsCrew, let appearance else { return false }
-        let drawn = PhoneCrewGrouping.drawn(saved: appearance.crewGrouping, heard: session.crewGrouping, homeGroupsCrew: true)
+        guard session.homeGroupsStudio, let appearance else { return false }
+        let drawn = PhoneStudioGrouping.drawn(saved: appearance.studioGrouping, heard: session.studioGrouping, homeGroupsStudio: true)
         return drawn != "computer" || !session.computers.isEmpty
-            || (session.board?.projects.filter { $0.archived != true && !PhoneCrewGroups.builtIn($0) }.count ?? 0) >= 2
+            || (session.board?.projects.filter { $0.archived != true && !PhoneStudioGroups.builtIn($0) }.count ?? 0) >= 2
     }
 
     private static var groupingChoices: [PhoneChoice] {
-        [PhoneChoice(value: "computer", label: PhoneMessages.settingsAppearanceCrewGroupingComputer()),
-         PhoneChoice(value: "project", label: PhoneMessages.settingsAppearanceCrewGroupingProject()),
-         PhoneChoice(value: "none", label: PhoneMessages.settingsAppearanceCrewGroupingNone())]
+        [PhoneChoice(value: "computer", label: PhoneMessages.settingsAppearanceStudioGroupingComputer()),
+         PhoneChoice(value: "project", label: PhoneMessages.settingsAppearanceStudioGroupingProject()),
+         PhoneChoice(value: "none", label: PhoneMessages.settingsAppearanceStudioGroupingNone())]
     }
 
-    private func crewGrouping(_ appearance: PhoneAppearance) -> some View {
-        let value = PhoneCrewGrouping.drawn(saved: appearance.crewGrouping, heard: session.crewGrouping, homeGroupsCrew: true)
+    private func studioGrouping(_ appearance: PhoneAppearance) -> some View {
+        let value = PhoneStudioGrouping.drawn(saved: appearance.studioGrouping, heard: session.studioGrouping, homeGroupsStudio: true)
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            Text(PhoneMessages.phoneSettingsCrewGrouping()).font(PhoneFont.headline)
+            Text(PhoneMessages.phoneSettingsStudioGrouping()).font(PhoneFont.headline)
                 .padding(.top, PhoneTheme.space3)
-            PhonePills(name: PhoneMessages.phoneSettingsCrewGrouping(), choices: Self.groupingChoices, value: value) {
-                appearance.crewGrouping = $0
+            PhonePills(name: PhoneMessages.phoneSettingsStudioGrouping(), choices: Self.groupingChoices, value: value) {
+                appearance.studioGrouping = $0
             }
             .focusable().focused($groupingFocused)
             .onKeyPress(.leftArrow) { stepGrouping(appearance, from: value, by: -1); return .handled }
             .onKeyPress(.rightArrow) { stepGrouping(appearance, from: value, by: 1); return .handled }
             .overlay { if groupingFocused { RoundedRectangle(cornerRadius: 10).strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
-            .accessibilityIdentifier("phone-crew-grouping")
-            Text(PhoneMessages.phoneSettingsCrewGroupingScope(device: label))
+            .accessibilityIdentifier("phone-studio-grouping")
+            Text(PhoneMessages.phoneSettingsStudioGroupingScope(device: label))
                 .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("phone-crew-grouping-scope")
+                .accessibilityIdentifier("phone-studio-grouping-scope")
         }
     }
 
     private func stepGrouping(_ appearance: PhoneAppearance, from value: String, by offset: Int) {
-        if let next = PhonePills.step(Self.groupingChoices, from: value, by: offset) { appearance.crewGrouping = next }
+        if let next = PhonePills.step(Self.groupingChoices, from: value, by: offset) { appearance.studioGrouping = next }
     }
 
-    /// The captain's Approve and build (INF-4713): HeyGM, cards and panels included, follows the device's own Text
+    /// The person's Approve and build: HeyGM, cards and panels included, follows the device's own Text
     /// Size, so Appearance names where it is set rather than offering a size of its own (docs/ios.md, "Text size").
     private var textSize: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
@@ -615,7 +615,7 @@ struct PhoneSettingsSheet: View {
         .padding(.top, PhoneTheme.space3)
     }
 
-    /// The captain, on an iPhone Duo open like a book: "is there a way for the user to not split the view, but instead
+    /// The person, on an iPhone Duo open like a book: "is there a way for the user to not split the view, but instead
     /// see what an ipad would see?" Split at the fold is this device's own switch (`PhoneFoldSplit`), on by default and
     /// shown once the device has shown a fold. Tab, or the down arrow from Language, reaches it; Return or Space turns it,
     /// and the up arrow goes back to Language.
@@ -644,7 +644,7 @@ struct PhoneSettingsSheet: View {
         }
     }
 
-    /// The captain's Approve and build on comfortable Apple Pencil input, with its off switch: Move the message box for
+    /// The person's Approve and build on comfortable Apple Pencil input, with its off switch: Move the message box for
     /// Apple Pencil is this device's own switch (`PhonePencilTop`), on by default, shown once the device has seen a Pencil
     /// and never sent to the computer or another device. Tab, or the down arrow from the row above, reaches it; Return or
     /// Space turns it, and the up arrow goes back to the row above.
@@ -672,7 +672,7 @@ struct PhoneSettingsSheet: View {
         }
     }
 
-    /// The captain's Approve and build (the phone's languages, piece 4): the phone speaks its own language, which iOS
+    /// The person's Approve and build (the phone's languages, piece 4): the phone speaks its own language, which iOS
     /// sets on HeyGM's page in its Settings, so the row names it and opens that page, as Theme is this device's own.
     /// Tab, or the down arrow from Theme, reaches it; Return or Space opens it, and the up arrow goes back to Theme.
     private var language: some View {
@@ -699,7 +699,7 @@ struct PhoneSettingsSheet: View {
         }
     }
 
-    /// INF-9611: Swipe to decide is this device's own switch (`PhoneSwipeToDecide`), off by default, saved beside
+    /// Swipe to decide is this device's own switch (`PhoneSwipeToDecide`), off by default, saved beside
     /// Theme and never sent to the computer. Tab or the down arrow from Language reaches it; Return or Space flips it.
     private func swipeToDecide(_ appearance: PhoneAppearance) -> some View {
         @Bindable var appearance = appearance
@@ -732,15 +732,15 @@ struct PhoneSettingsSheet: View {
         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
     }
 
-    /// INF-1109's phone approvals (docs/secrets.md, "Remote decisions"): only while the computer offers Secrets, on
+    /// An earlier task's phone approvals (docs/secrets.md, "Remote decisions"): only while the computer offers Secrets, on
     /// their own page under This phone, titled Secrets approvals.
-    /// INF-1690 piece 4: one switch, Approves secret uses, the same one Settings → Devices shows beside this phone on
+    /// One switch, Approves secret uses, the same one Settings → Devices shows beside this phone on
     /// the computer. Turning it on offers this phone's key, and the computer's code comparison stays the one
     /// confirmation. Turning it off is the computer's, which confirms that too, so here it says where.
     private func approvals(_ secrets: PhoneSecrets) -> some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if secrets.standing == .damaged {
-                // INF-1109: a record this phone reads but cannot decode. Only this choice replaces it, under a new
+                // A record this phone reads but cannot decode. Only this choice replaces it, under a new
                 // device name, so the computer confirms the new key like a first one and keeps any earlier one.
                 // Short enough that the button stays in view at the sheet's medium height on an iPad.
                 Text(PhoneMessages.phoneSettingsApprovalDamaged(computer: session.mac.name, device: device))

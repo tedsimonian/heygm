@@ -3,14 +3,14 @@ import { describe, expect, it } from "vitest";
 import { failed, passed, REPO, setup } from "../../../tests/helpers/batchesHarness";
 import { BATCH_WORDS } from "./batches";
 
-// Intent: the captain's ask that the Batches panel show a held batch's actual state
-// without implying the captain must answer it: the task the first mate starts to repair
+// Intent: the person's ask that the Batches panel show a held batch's actual state
+// without implying the person must answer it: the task the GM starts to repair
 // the hold is recorded, and only while a batch is held. The project and its host are
 // `batchesHarness.ts`.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -18,7 +18,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",

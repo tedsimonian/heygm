@@ -1,9 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { mockSpawnGoal } from "./mockProvider";
@@ -11,20 +10,21 @@ import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import {
-  firstmateAnswers,
+  gmAnswers,
   MARKERS_COMMANDS_TITLE,
   MARKERS_TASK_TITLE,
   taskMarkerCommands,
   taskMarkers,
 } from "./scenarios/taskMarkers";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * A task's markers (INF-16593's approved plan, part task-markers;
+ * A task's markers (an approved plan, part task-markers;
  * docs/task-record.md, "A task's markers"): short strings a task's filer
- * gives it so later work finds it. In the running app a crewmate files a
+ * gives it so later work finds it. In the running app a helper files a
  * follow-up with markers and finds it by one marker, by a prefix and by its
- * key; the first mate files a task with markers, sets its list exactly, and
+ * key; the GM files a task with markers, sets its list exactly, and
  * drops the follow-up into it with replaced_by, after which the live task is
  * found by the follow-up's markers, each naming the key it came from. Its
  * data is one disposable project in the launcher's private home.
@@ -45,8 +45,8 @@ function rowsOf(answer: string | undefined): Row[] {
 }
 
 /**
- * The served answers a scripted turn's clipped results came from: the first
- * mate step whose results open with each clipped answer's text.
+ * The served answers a scripted turn's clipped results came from: the
+ * GM step whose results open with each clipped answer's text.
  */
 function wholeAnswers(steps: string[][], clippedAnswers: string[]): string[] {
   const opening = clippedAnswers.map((answer) => answer.replace(/\.\.\.$/, ""));
@@ -61,9 +61,9 @@ function wholeAnswers(steps: string[][], clippedAnswers: string[]): string[] {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -77,7 +77,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
   return answer.outcome().results;
 }
 
-test("a crewmate's and the first mate's markers find their tasks, carried on through replaced_by", async () => {
+test("a helper's and the GM's markers find their tasks, carried on through replaced_by", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-task-markers-");
   const { repoDir } = seedRepo(userDataDir);
@@ -90,14 +90,14 @@ test("a crewmate's and the first mate's markers find their tasks, carried on thr
   const launched = await launchApp({
     withMockProvider: true,
     userDataDir,
-    scenarios: [taskMarkers(heard), firstmateAnswers(steps)],
+    scenarios: [taskMarkers(heard), gmAnswers(steps)],
   });
   try {
     let followupKey = "";
-    await test.step("a crewmate's follow-up is found by its marker, its prefix and its key, and a bad marker files nothing", async () => {
+    await test.step("a helper's follow-up is found by its marker, its prefix and its key, and a bad marker files nothing", async () => {
       await ask(launched, `Start ${MARKERS_TASK_TITLE}.`, [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: MARKERS_TASK_TITLE,
             goal: mockSpawnGoal(MARKERS_TASK_TITLE),
@@ -129,7 +129,7 @@ test("a crewmate's and the first mate's markers find their tasks, carried on thr
       ]);
     });
 
-    await test.step("the first mate's exact list and a drop through replaced_by carry the follow-up's markers on", async () => {
+    await test.step("the GM's exact list and a drop through replaced_by carry the follow-up's markers on", async () => {
       const [created] = await ask(launched, "File the wider press count.", [
         {
           name: "create_task",
@@ -187,7 +187,7 @@ test("a crewmate's and the first mate's markers find their tasks, carried on thr
   }
 });
 
-test("a crewmate's markers file and find through its shell commands, a one-row marker list kept as a list", async () => {
+test("a helper's markers file and find through its shell commands, a one-row marker list kept as a list", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-task-marker-commands-");
   const { repoDir } = seedRepo(userDataDir);
@@ -196,7 +196,7 @@ test("a crewmate's markers file and find through its shell commands, a one-row m
   db.close();
 
   const heard: string[][] = [];
-  // The empty setting replaces the hermetic start's `none`, so the crewmate is served commands.
+  // The empty setting replaces the hermetic start's `none`, so the helper is served commands.
   const launched = await launchApp({
     withMockProvider: true,
     userDataDir,
@@ -206,7 +206,7 @@ test("a crewmate's markers file and find through its shell commands, a one-row m
   try {
     await ask(launched, `Start ${MARKERS_COMMANDS_TITLE}.`, [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: MARKERS_COMMANDS_TITLE,
           goal: mockSpawnGoal(MARKERS_COMMANDS_TITLE),

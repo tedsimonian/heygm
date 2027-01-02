@@ -13,7 +13,7 @@ import type {
 
 /**
  * The cards a panel puts up on the main card stack, and the header buttons
- * and commands that put them up (FI3-1014 piece 1, built by FI3-1015;
+ * and commands that put them up (built by an earlier task;
  * docs/ui-plugins.md "A panel's cards"). One shape for every panel,
  * whoever made it: a folder's `manifest.json` names the cards its header
  * buttons and commands put up (`cards`), the buttons (`header`) and the
@@ -59,7 +59,7 @@ export const PANEL_COMMANDS_MAX = 16;
 export const PANEL_CARD_VIEWS_MAX = 16;
 /**
  * How many of one panel's cards may be open on the stack at once: a guard,
- * so a panel cannot bury the captain's own cards (the plan's assumption).
+ * so a panel cannot bury the person's own cards (the plan's assumption).
  */
 export const PANEL_OPEN_CARDS_MAX = 50;
 /**

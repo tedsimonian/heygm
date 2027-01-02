@@ -16,7 +16,7 @@ import { CardLinks } from "./cardLinks";
 import { ShareServiceClient } from "./shareService";
 
 /**
- * Cards shared as links, on the first mate's side (INF-14427's plan, part 3), against the share service's stand-in
+ * Cards shared as links, on the GM's side (a plan, part 3), against the share service's stand-in
  * over real HTTP: what leaves holds no hidden word, path or key; Reset ends every open link and Purge the links of the
  * cards it removed; answering a card closes voting and tells the page what was chosen only when the switch is on.
  */
@@ -28,17 +28,17 @@ const KEY = [
 ].join("-");
 const CLIENT = "Northwind";
 
-/** A crewmate's decision as a report would raise it: a file path, a key it pasted, a client's name. */
+/** A helper's decision as a report would raise it: a file path, a key it pasted, a client's name. */
 function card(id: string, title: string): Card {
   return cardSchema.parse({
     id,
     status: "ready",
-    author: "crewmate",
+    author: "helper",
     priority: 10,
     title,
-    meta: "crewmate",
-    body: `<p>The checkout for ${CLIENT} rounds tax twice. The cause is in <code class="inf-mono">${PATH}</code>, where the cart total is rounded before the tax is added.</p>
-<p>I tested with the staging key <code class="inf-mono">${KEY}</code>, which the run printed.</p>
+    meta: "helper",
+    body: `<p>The checkout for ${CLIENT} rounds tax twice. The cause is in <code class="gm-mono">${PATH}</code>, where the cart total is rounded before the tax is added.</p>
+<p>I tested with the staging key <code class="gm-mono">${KEY}</code>, which the run printed.</p>
 <p>Round once, at the end, or keep both and show the rounding line?</p>`,
     actions: [
       { id: "once", label: "Round once at the end" },
@@ -79,7 +79,7 @@ afterAll(async () => {
 });
 
 beforeEach(() => {
-  keys = mkdtempSync(join(tmpdir(), "inf-card-links-"));
+  keys = mkdtempSync(join(tmpdir(), "gm-card-links-"));
   db = openInMemoryDatabase();
 });
 
@@ -373,7 +373,7 @@ describe("cards shared as links", () => {
     expect(creates).toHaveLength(1);
   });
 
-  // INF-16627, the captain's choice "Yes: a Diagnostics event per share, under its install ID": one card_link_created
+  // The person's choice "Yes: a Diagnostics event per share, under its install ID": one card_link_created
   // per link Create link makes, whichever window or phone pressed it, since every one reaches this create.
   it("counts one share for each link Create link makes, and none for a refusal, a card's second press or Update link", async () => {
     const cards = new Map([["card-tax", card("card-tax", "Checkout rounds tax twice")]]);

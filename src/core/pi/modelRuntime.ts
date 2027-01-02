@@ -20,10 +20,10 @@ import { storedKeyOnly } from "./storedKeyOnly";
  * pi-ai shipped (that is how grok-4.6 went missing). It adds one
  * unauthenticated, ETag-revalidated GET per signed-in provider per 4h, and
  * one more per press of an account's Check for new models, which forces it
- * inside that window (captain-approved 2026-12-03; docs/architecture.md §1
+ * inside that window (person-approved 2026-12-03; docs/architecture.md §1
  * egress list).
  *
- * Captain's hard requirements: a failing pi.dev must never be visible, and
+ * Person's hard requirements: a failing pi.dev must never be visible, and
  * nothing the person does may wait on a catalog read (lean model lists,
  * 2026-09-23, docs/model-lists.md). So the runtime is created OFFLINE - the
  * bundled catalog plus the overlay this store last fetched - and returned
@@ -101,7 +101,7 @@ export type ModelRuntimeOptions = {
  * `{ off: null, minimal: null }` on the openai-responses api, where Pi
  * treats every ABSENT key as pass-through and the provider 400s the whole
  * turn - "Model grok-build-0.1 does not support parameter reasoningEffort"
- * (captain dogfood 2026-09-01, twice, zero tokens served). A map with any
+ * (person dogfood 2026-09-01, twice, zero tokens served). A map with any
  * concrete token (grok-4.6's low/medium/high/xhigh) and a def with no map
  * at all (the widely working pass-through default) stay untouched. The
  * asymmetry is deliberate: wrongly suppressing an optional effort knob costs
@@ -284,7 +284,7 @@ export function onlyComputerKeyServed(runtime: ModelRuntime, id: string): boolea
  * Every provider Pi builds in takes its key from the account's own store
  * alone (`storedKeyOnly`), the ones HeyGM does not offer included: a key
  * such as OPENAI_API_KEY set on the computer would otherwise put OpenAI's
- * models in every account's list and in the first mate's automatic pick,
+ * models in every account's list and in the GM's automatic pick,
  * billed to a key the person never gave the app. Pi keeps its own
  * registration of a provider that does not change, such as Codex in an
  * installed app. Amazon Bedrock is left out: its account runtime registers
@@ -386,7 +386,7 @@ type ModelDef = NonNullable<ReturnType<ModelRuntime["getModel"]>>;
  * rebuilds the provider's whole catalog to find one model, so calling it
  * once per listed model costs the square of the catalog size; with
  * OpenRouter's 401 models that blocked the main process for seconds right
- * after a key sign-in (INF-803). This lists each provider's catalog once
+ * after a key sign-in. This lists each provider's catalog once
  * and answers every lookup from it, with the same defs `getModel` serves:
  * the first match by id, corrected by withHonestReasoning, and nothing for
  * a provider a connection-owned runtime does not serve. Make one per read,

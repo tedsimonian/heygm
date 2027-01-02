@@ -83,8 +83,8 @@ function viewOf(state: () => HomeLinkState, invoke: (...args: never[]) => unknow
   return view;
 }
 
-// INF-14651's plan, the captain's "doesn't even allow manual checking for update": the split a
-// new major makes is when the first mate's computer most needs to lead, and that home lists none
+// A plan, the person's "doesn't even allow manual checking for update": the split a
+// new major makes is when the GM's computer most needs to lead, and that home lists none
 // of the names its major folded in (src/shared/contract-changes/README.md).
 it("checks for updates on a home whose major folded the names in and lists none", () => {
   let homeVersion: HomeLinkState["homeVersion"] = "16.0.0";
@@ -110,7 +110,7 @@ it("checks for updates on a home whose major folded the names in and lists none"
   expect(view.thisMac()).toMatchObject({ homeUpdates: true, homeUpdateChecks: true });
 });
 
-// Accepted token-command plan forbids silent fixed-key fallback; INF-3508 found
+// Accepted token-command plan forbids silent fixed-key fallback; an earlier task found
 // optional-field stripping at an older home, on both local and work-account routes.
 it("refuses command settings before forwarding to an old or unknown home, without changing fixed-key calls", async () => {
   let changes: HomeLinkState["homeChanges"] = null;
@@ -145,9 +145,9 @@ it("refuses command settings before forwarding to an old or unknown home, withou
   });
   const { tokenCommand: _command, ...fixed } = command;
   fixed.key = "disposable-fixed-key";
-  for (const channel of ["inf:accounts:custom:connect", "inf:devices:custom:connect"] as const) {
+  for (const channel of ["gm:accounts:custom:connect", "gm:devices:custom:connect"] as const) {
     const args = (input: unknown) =>
-      channel === "inf:accounts:custom:connect" ? [input] : ["work", input];
+      channel === "gm:accounts:custom:connect" ? [input] : ["work", input];
     // Before the home's welcome, and a home on major 15 that does not name the token command.
     for (const unsupported of [
       { version: null, changes: null },
@@ -178,7 +178,7 @@ it("refuses command settings before forwarding to an old or unknown home, withou
   }
 });
 
-// INF-8894's approved plan, part 2: an older home would drop a custom
+// An approved plan, part 2: an older home would drop a custom
 // connection's allowance reader and save the connection without it.
 it("refuses an allowance reader before forwarding to a home that does not list it, without changing calls that carry none", async () => {
   let changes: HomeLinkState["homeChanges"] = null;
@@ -211,9 +211,9 @@ it("refuses an allowance reader before forwarding to a home that does not list i
     storageApproved: false,
   });
   const { allowanceReader: _reader, ...without } = withReader;
-  for (const channel of ["inf:accounts:custom:connect", "inf:devices:custom:connect"] as const) {
+  for (const channel of ["gm:accounts:custom:connect", "gm:devices:custom:connect"] as const) {
     const args = (input: unknown) =>
-      channel === "inf:accounts:custom:connect" ? [input] : ["work", input];
+      channel === "gm:accounts:custom:connect" ? [input] : ["work", input];
     for (const older of [null, [], ["custom-token-command"]]) {
       changes = older;
       invoke.mockClear();
@@ -231,11 +231,11 @@ it("refuses an allowance reader before forwarding to a home that does not list i
   }
 });
 
-// INF-7970's approved plan, part 1: Settings -> Secrets shows on a window of a first mate
+// An approved plan, part 1: Settings -> Secrets shows on a window of a GM
 // without `secrets-from-a-view` with one line saying to update it there, and sends nothing.
-it("keeps Secrets' requests from a first mate there without the change, and sends them to one with it", async () => {
+it("keeps Secrets' requests from a GM there without the change, and sends them to one with it", async () => {
   let changes: HomeLinkState["homeChanges"] = [];
-  const invoke = vi.fn(async () => ({ shown: true, crewOff: false }));
+  const invoke = vi.fn(async () => ({ shown: true, studioOff: false }));
   const state: HomeLinkState = {
     contact: "in-reach",
     access: "full",
@@ -249,11 +249,11 @@ it("keeps Secrets' requests from a first mate there without the change, and send
   };
   const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
   expect(view.thisMac()).toMatchObject({ secretsNeedUpdateThere: true });
-  await expect(view.dispatch("inf:secrets:shown", [])).resolves.toEqual({ shown: true });
+  await expect(view.dispatch("gm:secrets:shown", [])).resolves.toEqual({ shown: true });
   for (const [channel, args] of [
-    ["inf:secrets:view", []],
+    ["gm:secrets:view", []],
     [
-      "inf:secrets:entry",
+      "gm:secrets:entry",
       [
         {
           label: "Sentry DSN",
@@ -264,8 +264,8 @@ it("keeps Secrets' requests from a first mate there without the change, and send
         },
       ],
     ],
-    ["inf:secrets:action", [{ kind: "delete-history" }]],
-    ["inf:secrets:history", []],
+    ["gm:secrets:action", [{ kind: "delete-history" }]],
+    ["gm:secrets:history", []],
   ] as const)
     await expect(view.dispatch(channel, args as never)).rejects.toThrow(
       m.viewSecretsUpdateThere({ mac: "MacBook Pro" }),
@@ -274,15 +274,15 @@ it("keeps Secrets' requests from a first mate there without the change, and send
 
   changes = ["secrets-from-a-view"];
   expect(view.thisMac()).not.toHaveProperty("secretsNeedUpdateThere");
-  await expect(view.dispatch("inf:secrets:shown", [])).resolves.toEqual({
+  await expect(view.dispatch("gm:secrets:shown", [])).resolves.toEqual({
     shown: true,
-    crewOff: false,
+    studioOff: false,
   });
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:secrets:shown", []);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:secrets:shown", []);
 });
 
-// INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
-// window's crewmate transcript and Observe read them as events, as they did numbered. INF-3851's piece 3 sends the
+// The home sends streamed reply pieces and tool starts and ends as `live` frames, and the
+// window's helper transcript and Observe read them as events, as they did numbered. An earlier task sends the
 // computers' readings live too, and the window's computer screens and panels read them as they did numbered.
 it("hands a streamed reply piece and a computers' reading the home sent live to this Mac's windows", () => {
   const sent: [string, unknown][] = [];
@@ -335,16 +335,16 @@ it("hands a streamed reply piece and a computers' reading the home sent live to 
     taskId: "t1",
     text: "The harbour opens at six.",
   } as const;
-  hear?.("inf:event", piece);
+  hear?.("gm:event", piece);
   const reading = {
     computers: [
       { computerId: null, label: "Mac mini", reading: { status: "unknown", reason: "missing" } },
     ],
   };
-  hear?.("inf:computers:resources", reading);
+  hear?.("gm:computers:resources", reading);
   expect(sent).toEqual([
-    ["inf:event", piece],
-    ["inf:computers:resources", reading],
+    ["gm:event", piece],
+    ["gm:computers:resources", reading],
   ]);
 });
 
@@ -385,8 +385,8 @@ function viewWithHeldLook() {
       joinedAt: 1,
     },
     broadcast: (channel, payload) => {
-      if (channel === "inf:shell:preferences") sent.push(payload as ShellPreferences);
-      if (channel === "inf:plugins:personal") panels.push(payload);
+      if (channel === "gm:shell:preferences") sent.push(payload as ShellPreferences);
+      if (channel === "gm:plugins:personal") panels.push(payload);
     },
     notifications: { supported: () => false, focused: () => true, show: () => {} },
     onThisMac: () => {},
@@ -409,7 +409,7 @@ function viewWithHeldLook() {
           removed: false,
         }),
         invoke: (async (channel: string) => {
-          if (channel !== "inf:shell:preferences") throw new Error(`Unasked ${channel}`);
+          if (channel !== "gm:shell:preferences") throw new Error(`Unasked ${channel}`);
           await looked;
           return saved;
         }) as never,
@@ -425,15 +425,15 @@ function viewWithHeldLook() {
     saved,
     answerLook,
     /** The other Mac's panels switch, pushed as it changes there. */
-    hearPanels: () => hear("inf:shell:preferences", saved, false),
+    hearPanels: () => hear("gm:shell:preferences", saved, false),
     panels,
     /** The other Mac's panel snapshot, pushed live or replayed on reconnecting. */
     hearSnapshot: (snapshot: PersonalSnapshot, replayed: boolean) =>
-      hear("inf:plugins:personal", snapshot, replayed),
+      hear("gm:plugins:personal", snapshot, replayed),
   };
 }
 
-// docs/runbooks.md, "Panels": a runbook's panel the first mate left off is listed in this Mac's
+// docs/runbooks.md, "Panels": a runbook's panel the GM left off is listed in this Mac's
 // window too, while a panel being built there still shows only on its own computer.
 it("passes the other Mac's refused runbook panels to this window and keeps its drafts back", () => {
   const { panels, hearSnapshot } = viewWithHeldLook();
@@ -471,7 +471,7 @@ it("tells no waiting panels switch once the view is closed", async () => {
   expect(sent).toEqual([]);
 });
 
-// INF-5355's review, the captain's skip-replayed-navigation: the first mate pointing the captain's
+// A review, the person's skip-replayed-navigation: the GM pointing the person's
 // window at a task's record or a place in Settings moves the window as it arrives; the same ask a
 // welcome sends again after a drop is old and moves nobody, while the rest it sends again still
 // reaches the window. A real home's connection numbers and replays them to the view's real link.
@@ -486,7 +486,7 @@ it("passes a pointing event on live, and drops one a welcome sends again after a
     onConnected: connected,
     record: { version: 1, grant, name: null, joinedAt: 1 },
     broadcast: (channel, payload) => {
-      if (channel === "inf:event") events.push(payload);
+      if (channel === "gm:event") events.push(payload);
     },
     notifications: { supported: () => false, focused: () => true, show: () => {} },
     onThisMac: () => {},
@@ -507,18 +507,18 @@ it("passes a pointing event on live, and drops one a welcome sends again after a
     expect.poll(() => events.length, { timeout: 4_000, interval: 10 }).toBe(count);
   // A TLS socket can exist before the home handles the hello and starts sending pushes.
   await expect.poll(() => connected.mock.calls.length, { timeout: 4_000, interval: 10 }).toBe(1);
-  at.events.emit("inf:event", changed);
+  at.events.emit("gm:event", changed);
   await heard(1);
   // The view's own socket goes; the home numbers what it misses, and the welcome sends it again.
   sockets.at(-1)?.terminate();
-  at.events.emit("inf:event", settings);
-  at.events.emit("inf:event", record);
-  at.events.emit("inf:event", changed);
+  at.events.emit("gm:event", settings);
+  at.events.emit("gm:event", record);
+  at.events.emit("gm:event", changed);
   await heard(2);
   expect(events).toEqual([changed, changed]);
   // Asked again while in reach, each moves the window as it arrives.
-  at.events.emit("inf:event", settings);
-  at.events.emit("inf:event", record);
+  at.events.emit("gm:event", settings);
+  at.events.emit("gm:event", record);
   await heard(4);
   expect(events).toEqual([changed, changed, settings, record]);
 });
@@ -594,7 +594,7 @@ function pressView(
   return view;
 }
 
-// INF-4175: a choice's record names what pressed its button. An older home
+// A choice's record names what pressed its button. An older home
 // reads the press's submission strictly and would take one naming its input
 // as unreadable, so a view leaves the input out there and sends it to a home
 // that lists the change.
@@ -612,24 +612,24 @@ it("sends what pressed a card's button only to a home that reads it", async () =
   ]) {
     changes = older;
     invoke.mockClear();
-    await view.dispatch("inf:cards:act", act({ ...pressed, input }) as never);
-    await view.dispatch("inf:cards:note-done", noteDone({ ...pressed, input }) as never);
+    await view.dispatch("gm:cards:act", act({ ...pressed, input }) as never);
+    await view.dispatch("gm:cards:note-done", noteDone({ ...pressed, input }) as never);
     expect(invoke.mock.calls).toEqual([
-      ["inf:cards:act", act(pressed)],
-      ["inf:cards:note-done", noteDone(pressed)],
+      ["gm:cards:act", act(pressed)],
+      ["gm:cards:note-done", noteDone(pressed)],
     ]);
   }
   changes = [...CONTRACT_CHANGES.names];
   invoke.mockClear();
-  await view.dispatch("inf:cards:act", act({ ...pressed, input }) as never);
-  await view.dispatch("inf:cards:note-done", noteDone({ ...pressed, input }) as never);
+  await view.dispatch("gm:cards:act", act({ ...pressed, input }) as never);
+  await view.dispatch("gm:cards:note-done", noteDone({ ...pressed, input }) as never);
   expect(invoke.mock.calls).toEqual([
-    ["inf:cards:act", act({ ...pressed, input })],
-    ["inf:cards:note-done", noteDone({ ...pressed, input })],
+    ["gm:cards:act", act({ ...pressed, input })],
+    ["gm:cards:note-done", noteDone({ ...pressed, input })],
   ]);
 });
 
-// INF-4439: a note's press carries the words left in the card's field. An
+// A note's press carries the words left in the card's field. An
 // older home refuses that whole request, so a view refuses it first in plain
 // words and the field keeps them; it never strips them, which would drop them.
 it("refuses a note's press with words before an older home, and sends it to one that reads them", async () => {
@@ -642,18 +642,18 @@ it("refuses a note's press with words before an older home, and sends it to one 
     changes = older;
     invoke.mockClear();
     await expect(
-      view.dispatch("inf:cards:note-done", ["card-1", pressed, words] as never),
+      view.dispatch("gm:cards:note-done", ["card-1", pressed, words] as never),
     ).rejects.toThrow("Send them with Chat first");
-    await view.dispatch("inf:cards:note-done", ["card-1", pressed] as never);
-    expect(invoke.mock.calls).toEqual([["inf:cards:note-done", ["card-1", pressed]]]);
+    await view.dispatch("gm:cards:note-done", ["card-1", pressed] as never);
+    expect(invoke.mock.calls).toEqual([["gm:cards:note-done", ["card-1", pressed]]]);
   }
   changes = [...CONTRACT_CHANGES.names];
   invoke.mockClear();
-  await view.dispatch("inf:cards:note-done", ["card-1", pressed, words] as never);
-  expect(invoke.mock.calls).toEqual([["inf:cards:note-done", ["card-1", pressed, words]]]);
+  await view.dispatch("gm:cards:note-done", ["card-1", pressed, words] as never);
+  expect(invoke.mock.calls).toEqual([["gm:cards:note-done", ["card-1", pressed, words]]]);
 });
 
-// INF-5192: Add project's listing says when it stopped early. A view lists
+// Add project's listing says when it stopped early. A view lists
 // through the request that says so only on a home that answers it, and a
 // home that does keeps its own refusals - a 401 is never read again through
 // the older request.
@@ -667,7 +667,7 @@ it("lists a host's projects through the older request only on a home without the
     private: true,
   };
   const invoke = vi.fn(async (channel: string) =>
-    channel === "inf:forges:projects" ? [project] : { projects: [project], complete: false },
+    channel === "gm:forges:projects" ? [project] : { projects: [project], complete: false },
   );
   const view = pressView("view-projects-listed-", () => changes, invoke);
   for (const older of [
@@ -676,27 +676,27 @@ it("lists a host's projects through the older request only on a home without the
   ]) {
     changes = older;
     invoke.mockClear();
-    expect(await view.dispatch("inf:forges:projects-listed", ["bitbucket.org"])).toEqual({
+    expect(await view.dispatch("gm:forges:projects-listed", ["bitbucket.org"])).toEqual({
       projects: [project],
       complete: true,
     });
-    expect(invoke.mock.calls).toEqual([["inf:forges:projects", ["bitbucket.org"]]]);
+    expect(invoke.mock.calls).toEqual([["gm:forges:projects", ["bitbucket.org"]]]);
   }
   changes = [...CONTRACT_CHANGES.names];
   invoke.mockClear();
-  expect(await view.dispatch("inf:forges:projects-listed", ["bitbucket.org"])).toEqual({
+  expect(await view.dispatch("gm:forges:projects-listed", ["bitbucket.org"])).toEqual({
     projects: [project],
     complete: false,
   });
   invoke.mockClear();
   invoke.mockRejectedValueOnce(new Error("Bitbucket answered 401"));
-  await expect(view.dispatch("inf:forges:projects-listed", ["bitbucket.org"])).rejects.toThrow(
+  await expect(view.dispatch("gm:forges:projects-listed", ["bitbucket.org"])).rejects.toThrow(
     "401",
   );
-  expect(invoke.mock.calls).toEqual([["inf:forges:projects-listed", ["bitbucket.org"]]]);
+  expect(invoke.mock.calls).toEqual([["gm:forges:projects-listed", ["bitbucket.org"]]]);
 });
 
-// INF-4207 piece 2: a window says it is catching up while a replay's missed pushes arrive, and live after.
+// A window says it is catching up while a replay's missed pushes arrive, and live after.
 it("tells the window it replays from the welcome until the replay's last push, and a reload raises its count", () => {
   let link: HomeLinkOptions | undefined;
   const said: { replaying: boolean; caughtUp: number }[] = [];
@@ -768,7 +768,7 @@ it("tells the window it replays from the welcome until the replay's last push, a
   expect(said.at(-1)).toEqual({ replaying: false, caughtUp: 1 });
 });
 
-// INF-5446's review: a card's unsent draft goes by live frames, which no welcome
+// A review: a card's unsent draft goes by live frames, which no welcome
 // replays, so the window reads drafts again at every return of the link - even
 // one inside the link's grace, which changes no state.
 it("tells the window each return of the link, replayed or not, even one that changes no state", () => {
@@ -834,7 +834,7 @@ it("tells the window each return of the link, replayed or not, even one that cha
   expect(said.slice(told)).toEqual([2]);
 });
 
-// INF-10325's plan, part health-checks-once: a view's cards read what the home takes from
+// A plan, part health-checks-once: a view's cards read what the home takes from
 // `ThisMac`, so each welcome says it again, since a home that comes back may be another version.
 it("tells the window the card requests its home takes at each welcome, and drops them when an older home comes back", () => {
   let link: HomeLinkOptions | undefined;
@@ -888,7 +888,7 @@ it("tells the window the card requests its home takes at each welcome, and drops
           cardAnnotations: mac.cardAnnotations,
           notePlaces: mac.notePlaces,
           choiceAttachments: mac.choiceAttachments,
-          crewmateFiles: mac.crewmateFiles,
+          helperFiles: mac.helperFiles,
           seenUpdates: mac.seenUpdates,
           cardDrafts: mac.cardDrafts,
         }
@@ -898,7 +898,7 @@ it("tells the window the card requests its home takes at each welcome, and drops
     cardAnnotations: true,
     notePlaces: true,
     choiceAttachments: true,
-    crewmateFiles: true,
+    helperFiles: true,
     seenUpdates: true,
     cardDrafts: true,
   });
@@ -909,13 +909,13 @@ it("tells the window the card requests its home takes at each welcome, and drops
     cardAnnotations: undefined,
     notePlaces: undefined,
     choiceAttachments: undefined,
-    crewmateFiles: undefined,
+    helperFiles: undefined,
     seenUpdates: undefined,
     cardDrafts: undefined,
   });
 });
 
-// INF-4835 piece 3 (captain: "Fold them into one row by itself, keeping the one
+// An earlier task (person: "Fold them into one row by itself, keeping the one
 // that runs work"): a Mac's window asks its home to fold its row once, and only
 // of a home that has the fold.
 it("asks the fold once, at the first welcome from a home that lists it", () => {
@@ -966,20 +966,20 @@ it("asks the fold once, at the first welcome from a home that lists it", () => {
     },
   });
   views.push(view);
-  const folds = () => invoke.mock.calls.filter(([channel]) => channel === "inf:devices:fold");
+  const folds = () => invoke.mock.calls.filter(([channel]) => channel === "gm:devices:fold");
   link?.onState?.({ ...state, homeChanges: [] });
   expect(folds()).toEqual([]);
   link?.onState?.({ ...state, homeChanges: [...CONTRACT_CHANGES.names] });
   link?.onState?.({ ...state, contact: "lost", homeChanges: [...CONTRACT_CHANGES.names] });
   link?.onState?.({ ...state, homeChanges: [...CONTRACT_CHANGES.names] });
-  expect(folds()).toEqual([["inf:devices:fold", [fold]]]);
+  expect(folds()).toEqual([["gm:devices:fold", [fold]]]);
 });
 
-// The captain's words: "when i'm literally working actively on my desktop app, my phone still
+// The person's words: "when i'm literally working actively on my desktop app, my phone still
 // gets push notification". A view on another Mac says when its window is in front and when it
-// leaves, again at each welcome since the first mate there forgets it as the connection drops,
-// and never to a first mate that does not list the request.
-it("tells the first mate there when this Mac's window is in front and when it leaves, again at each welcome", async () => {
+// leaves, again at each welcome since the GM there forgets it as the connection drops,
+// and never to a GM that does not list the request.
+it("tells the GM there when this Mac's window is in front and when it leaves, again at each welcome", async () => {
   let changes: HomeLinkState["homeChanges"] = null;
   let caughtUp: HomeLinkOptions["onCaughtUp"];
   const invoke = vi.fn(async (_channel: string, _args: unknown[]) => ({ ok: true }));
@@ -1026,7 +1026,7 @@ it("tells the first mate there when this Mac's window is in front and when it le
   });
   views.push(view);
   const said = () =>
-    invoke.mock.calls.filter(([channel]) => channel === "inf:window:front").map(([, args]) => args);
+    invoke.mock.calls.filter(([channel]) => channel === "gm:window:front").map(([, args]) => args);
 
   // Before the first welcome there is nobody to tell; the welcome says it.
   view.front(true);
@@ -1036,7 +1036,7 @@ it("tells the first mate there when this Mac's window is in front and when it le
   expect(said()).toEqual([[true]]);
   view.front(false);
   expect(said()).toEqual([[true], [false]]);
-  // Out of the front, a welcome says nothing: a first mate that forgot the window counts it out.
+  // Out of the front, a welcome says nothing: a GM that forgot the window counts it out.
   caughtUp?.("replay");
   expect(said()).toEqual([[true], [false]]);
   view.front(true);
@@ -1049,11 +1049,11 @@ it("tells the first mate there when this Mac's window is in front and when it le
   expect(said()).toEqual([[true], [false], [true], [true]]);
 });
 
-// INF-7038's approved plan, Part 2, with the captain's answers: the phone stays quiet while
-// someone is at a computer showing the first mate, and acting on the phone counts as having left
+// An approved plan, Part 2, with the person's answers: the phone stays quiet while
+// someone is at a computer showing the GM, and acting on the phone counts as having left
 // it. A view says whether someone is at this Mac at each change and again at each welcome, never
-// to a first mate that does not list the request, and hears when the captain acted on a phone.
-it("tells the first mate there whether someone is at this Mac, again at each welcome, and hears when the captain acted on a phone", async () => {
+// to a GM that does not list the request, and hears when the person acted on a phone.
+it("tells the GM there whether someone is at this Mac, again at each welcome, and hears when the person acted on a phone", async () => {
   let changes: HomeLinkState["homeChanges"] = null;
   let caughtUp: HomeLinkOptions["onCaughtUp"];
   let pushed: HomeLinkOptions["onPush"] | undefined;
@@ -1107,7 +1107,7 @@ it("tells the first mate there whether someone is at this Mac, again at each wel
   views.push(view);
   const said = () =>
     invoke.mock.calls
-      .filter(([channel]) => channel === "inf:window:someone-here")
+      .filter(([channel]) => channel === "gm:window:someone-here")
       .map(([, args]) => args);
 
   // Before the first welcome there is nobody to tell; the welcome says it.
@@ -1121,22 +1121,22 @@ it("tells the first mate there whether someone is at this Mac, again at each wel
   caughtUp?.("replay");
   expect(said()).toEqual([[true], [false], [false]]);
 
-  pushed?.("inf:window:captain-on-phone", {}, false);
+  pushed?.("gm:window:person-on-phone", {}, false);
   expect(phoneActs).toBe(1);
   // A push heard again on a catch-up is not a new act.
-  pushed?.("inf:window:captain-on-phone", {}, true);
+  pushed?.("gm:window:person-on-phone", {}, true);
   expect(phoneActs).toBe(1);
 
-  // A first mate from before the request is not asked.
+  // A GM from before the request is not asked.
   changes = CONTRACT_CHANGES.names.filter((name) => name !== "someone-here");
   view.here(true);
   caughtUp?.("reload");
   expect(said()).toEqual([[true], [false], [false]]);
 });
 
-// INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): Settings ->
-// Secrets on a window follows a change made at the first mate's computer or in another window.
-it("hands a Secrets change the first mate pushed to this Mac's windows", () => {
+// A plan, part 1 (docs/secrets.md, "From a window on another computer"): Settings ->
+// Secrets on a window follows a change made at the GM's computer or in another window.
+it("hands a Secrets change the GM pushed to this Mac's windows", () => {
   const sent: string[] = [];
   let pushed: HomeLinkOptions["onPush"] | undefined;
   const view = new ViewBackend({
@@ -1181,11 +1181,11 @@ it("hands a Secrets change the first mate pushed to this Mac's windows", () => {
     },
   });
   views.push(view);
-  pushed?.("inf:secrets:changed", {}, false);
-  expect(sent).toContain("inf:secrets:changed");
+  pushed?.("gm:secrets:changed", {}, false);
+  expect(sent).toContain("gm:secrets:changed");
 });
 
-// INF-5326's piece 4 review: a panel in this Mac's window reads this Mac's own
+// An earlier task review: a panel in this Mac's window reads this Mac's own
 // look (docs/view.md, "The switch and the layout"), which a change here never
 // sends to the other Mac, and only the settings the other Mac holds are asked
 // of it. The look's change is told to this Mac's windows, which refreshes the read.
@@ -1209,7 +1209,7 @@ it("answers a panel's settings read from this Mac's own look, asking the other M
       joinedAt: 1,
     },
     broadcast: (channel, payload) => {
-      if (channel === "inf:shell:preferences") told.push(payload as ShellPreferences);
+      if (channel === "gm:shell:preferences") told.push(payload as ShellPreferences);
     },
     notifications: { supported: () => false, focused: () => true, show: () => {} },
     onThisMac: () => {},
@@ -1230,8 +1230,8 @@ it("answers a panel's settings read from this Mac's own look, asking the other M
       }),
       invoke: (async (channel: string, args: unknown[]) => {
         asked.push([channel, args]);
-        if (channel === "inf:shell:preferences") return homeLook;
-        if (channel === "inf:settings:current") return { notifications: { enabled: true } };
+        if (channel === "gm:shell:preferences") return homeLook;
+        if (channel === "gm:settings:current") return { notifications: { enabled: true } };
         throw new Error(`Unasked ${channel}`);
       }) as never,
       leave: async () => true,
@@ -1246,25 +1246,25 @@ it("answers a panel's settings read from this Mac's own look, asking the other M
     ambientStyle: "quiet-cove" as const,
     ambientVolume: 25,
   };
-  await view.dispatch("inf:settings:appearance:set", [own]);
+  await view.dispatch("gm:settings:appearance:set", [own]);
   expect(told.at(-1)?.appearance).toEqual(own);
   asked.length = 0;
   expect(
-    await view.dispatch("inf:settings:current", [["theme", "ambient-music", "notifications"]]),
+    await view.dispatch("gm:settings:current", [["theme", "ambient-music", "notifications"]]),
   ).toEqual({
     theme: { theme: "light" },
     "ambient-music": { on: true, paused: false, style: "quiet-cove", volume: 25 },
     notifications: { enabled: true },
   });
-  expect(asked).toEqual([["inf:settings:current", [["notifications"]]]]);
+  expect(asked).toEqual([["gm:settings:current", [["notifications"]]]]);
   asked.length = 0;
-  expect(await view.dispatch("inf:settings:current", [["theme"]])).toEqual({
+  expect(await view.dispatch("gm:settings:current", [["theme"]])).toEqual({
     theme: { theme: "light" },
   });
   expect(asked).toEqual([]);
 });
 
-// The captain's choice for older devices (`automation-several-times`): a Mac controlling a home
+// The person's choice for older devices (`automation-several-times`): a Mac controlling a home
 // from before further times of day says to update that home before it previews or saves them,
 // and sends a one-time schedule to any home as before.
 it("says to update an older home before sending further times, and sends one time as before", async () => {
@@ -1290,20 +1290,20 @@ it("says to update an older home before sending further times, and sends one tim
   for (const older of [null, [], ["paired-project-edits"]]) {
     changes = older;
     for (const [channel, args] of [
-      ["inf:automation:preview", [several]],
-      ["inf:automation:save", [save(several)]],
+      ["gm:automation:preview", [several]],
+      ["gm:automation:save", [save(several)]],
     ] as const)
       await expect(view.dispatch(channel, [...args] as never)).rejects.toThrow(
         "Update HeyGM on the computer where your GM lives before giving an automatic job several times a day.",
       );
   }
   expect(invoke).not.toHaveBeenCalled();
-  await view.dispatch("inf:automation:save", [save(once)] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:automation:save", [save(once)]);
+  await view.dispatch("gm:automation:save", [save(once)] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:automation:save", [save(once)]);
   changes = ["automation-several-times"];
   invoke.mockClear();
-  await view.dispatch("inf:automation:preview", [several] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:automation:preview", [several]);
+  await view.dispatch("gm:automation:preview", [several] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:automation:preview", [several]);
 });
 
 // Review of the typed address (`browser-typed-address`): a home without the change refuses a
@@ -1329,7 +1329,7 @@ it("says to update an older home before a typed address goes there, and sends it
   const typed = ["t-1", { kind: "open", url: "example.com" }] as const;
   for (const older of [null, [], ["paired-project-edits"]]) {
     changes = older;
-    const answer = await view.dispatch("inf:browser:input", [...typed] as never);
+    const answer = await view.dispatch("gm:browser:input", [...typed] as never);
     expect(answer).toMatchObject({ ok: false });
     expect((answer as { text: string }).text).toMatch(
       /^Update HeyGM on .+ before typing an address here\.$/,
@@ -1340,15 +1340,15 @@ it("says to update an older home before a typed address goes there, and sends it
     "t-1",
     { kind: "key", type: "down", key: "Enter", code: "Enter", keyCode: 13, modifiers: 0 },
   ] as const;
-  await view.dispatch("inf:browser:input", [...key] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:browser:input", [...key]);
+  await view.dispatch("gm:browser:input", [...key] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:browser:input", [...key]);
   changes = ["browser-typed-address"];
   invoke.mockClear();
-  expect(await view.dispatch("inf:browser:input", [...typed] as never)).toEqual({ ok: true });
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:browser:input", [...typed]);
+  expect(await view.dispatch("gm:browser:input", [...typed] as never)).toEqual({ ok: true });
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:browser:input", [...typed]);
 });
 
-// The captain's approved Open over http (INF-8676, part 2; `browser-open-over-http`): a home
+// The person's approved Open over http (`browser-open-over-http`): a home
 // without the change refuses the input as malformed, so a window controlling it answers with an
 // update line and sends nothing, while a home that has the change gets it.
 it("says to update an older home before Open over http goes there, and sends it to a home that has the change", async () => {
@@ -1371,7 +1371,7 @@ it("says to update an older home before Open over http goes there, and sends it 
   const overHttp = ["t-1", { kind: "http", url: "neverssl.com" }] as const;
   for (const older of [null, [], ["browser-typed-address"]]) {
     changes = older;
-    const answer = await view.dispatch("inf:browser:input", [...overHttp] as never);
+    const answer = await view.dispatch("gm:browser:input", [...overHttp] as never);
     expect(answer).toMatchObject({ ok: false });
     expect((answer as { text: string }).text).toMatch(
       /^Update HeyGM on .+ before opening a site over http here\.$/,
@@ -1379,11 +1379,11 @@ it("says to update an older home before Open over http goes there, and sends it 
   }
   expect(invoke).not.toHaveBeenCalled();
   changes = ["browser-typed-address", "browser-open-over-http"];
-  expect(await view.dispatch("inf:browser:input", [...overHttp] as never)).toEqual({ ok: true });
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:browser:input", [...overHttp]);
+  expect(await view.dispatch("gm:browser:input", [...overHttp] as never)).toEqual({ ok: true });
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:browser:input", [...overHttp]);
 });
 
-// INF-6679: a project's Name and Tags box, changed on a computer that controls the first mate,
+// A project's Name and Tags box, changed on a computer that controls the GM,
 // are answered there (docs/view.md, "Settings on a view"); a home without `paired-project-edits`
 // refuses both from a view, so the press says to update it instead of sending.
 it("sends a project's rename and tag change to a home that has the change, and says to update an older one", async () => {
@@ -1404,8 +1404,8 @@ it("sends a project's rename and tag change to a home that has the change, and s
     invoke,
   );
   const asks = [
-    ["inf:projects:rename", ["p-1", "Website"]],
-    ["inf:projects:tags", [{ op: "add", projectId: "p-1", name: "bug", description: "Broken." }]],
+    ["gm:projects:rename", ["p-1", "Website"]],
+    ["gm:projects:tags", [{ op: "add", projectId: "p-1", name: "bug", description: "Broken." }]],
   ] as const;
   for (const older of [null, [], ["tag-check"]]) {
     changes = older;
@@ -1438,21 +1438,21 @@ it("tells the window a whole set of pictures may go only while the home's welcom
   expect(view.thisMac()).not.toHaveProperty("pictureSets");
 });
 
-/** A real first mate's look and settings, with the own list as it keeps it, behind a stand-in link. */
+/** A real GM's look and settings, with the own list as it keeps it, behind a stand-in link. */
 function homeKeeping(list: OwnList) {
   const settings = new SettingsStore(openInMemoryDatabase());
   let hear: HomeLinkOptions["onPush"] = () => {};
   const service = new ShellPreferencesService(settings, (channel, payload) => {
-    if (channel === "inf:shell:preferences") hear(channel, payload, false);
+    if (channel === "gm:shell:preferences") hear(channel, payload, false);
   });
   service.setOwnList(list);
   const asked: string[] = [];
   const invoke = async (channel: string, args: unknown[]) => {
     asked.push(channel);
-    if (channel === "inf:shell:preferences") return service.get();
-    if (channel === "inf:settings:own-list:get") return service.ownList();
-    if (channel === "inf:settings:own-list:join") return service.joinOwnList(args[0] as OwnList);
-    if (channel === "inf:settings:own-list:remove")
+    if (channel === "gm:shell:preferences") return service.get();
+    if (channel === "gm:settings:own-list:get") return service.ownList();
+    if (channel === "gm:settings:own-list:join") return service.joinOwnList(args[0] as OwnList);
+    if (channel === "gm:settings:own-list:remove")
       return service.removeOwn(args[0] as OwnListRemoval);
     return null;
   };
@@ -1461,7 +1461,7 @@ function homeKeeping(list: OwnList) {
 
 /**
  * A view on a computer whose own look already holds `own`, joined to `home`;
- * with `lookDir`, the look is that folder's, which every first mate it keeps shares.
+ * with `lookDir`, the look is that folder's, which every GM it keeps shares.
  */
 function viewKeeping(
   own: ShellPreferences["appearance"],
@@ -1520,7 +1520,7 @@ function viewKeeping(
   });
   views.push(view);
   const look = async () =>
-    (await view.dispatch("inf:settings:appearance:get", [])) as ShellPreferences["appearance"];
+    (await view.dispatch("gm:settings:appearance:get", [])) as ShellPreferences["appearance"];
   return { view, joined, dir, look, welcome: () => caughtUp?.("reload") };
 }
 
@@ -1534,7 +1534,7 @@ const MOSS = {
     accent: "#7fe08f",
     hot: "#ffd23d",
     danger: "#ff5a4d",
-    captain: "#c79bff",
+    person: "#c79bff",
   },
 };
 const DUSK = {
@@ -1546,7 +1546,7 @@ const DUSK = {
     accent: "#ff9ad5",
     hot: "#ffd23d",
     danger: "#ff5a4d",
-    captain: "#7fd6ff",
+    person: "#7fd6ff",
   },
 };
 const RAIN = {
@@ -1557,8 +1557,8 @@ const RAIN = {
   bpm: 72,
 };
 
-// INF-9312's approved plan, part 2: on a computer's first connect after the
-// update, its own styles and themes join the one list its first mate keeps,
+// An approved plan, part 2: on a computer's first connect after the
+// update, its own styles and themes join the one list its GM keeps,
 // one with a taken name but different content under a new name, nothing
 // dropped; the computer keeps playing and wearing what it did, by id.
 it("joins this computer's own styles and themes to the one list once, renaming a taken name it wears", async () => {
@@ -1612,31 +1612,31 @@ it("follows the list's changes there, and Remove here takes one off every comput
   welcome();
   await vi.waitFor(async () => expect((await look()).ownColorThemes).toEqual([MOSS]));
 
-  // The first mate saves a theme there: this computer's copy follows the look's push.
+  // The GM saves a theme there: this computer's copy follows the look's push.
   home.service.setOwnList({ themes: [MOSS, DUSK] });
   expect((await look()).ownColorThemes).toEqual([MOSS, DUSK]);
   // A window's save carrying an older copy of the list keeps the one heard.
-  await view.dispatch("inf:settings:appearance:set", [{ ...(await look()), ownColorThemes: [] }]);
+  await view.dispatch("gm:settings:appearance:set", [{ ...(await look()), ownColorThemes: [] }]);
   expect((await look()).ownColorThemes).toEqual([MOSS, DUSK]);
 
   expect(
-    await view.dispatch("inf:settings:own-list:remove", [{ kind: "theme", id: "own-moss" }]),
+    await view.dispatch("gm:settings:own-list:remove", [{ kind: "theme", id: "own-moss" }]),
   ).toEqual({ styles: [RAIN], themes: [DUSK] });
   expect(home.service.ownList().themes).toEqual([DUSK]);
   const after = await look();
   expect(after.theme).toBe("dark");
   expect(after.colorTheme).toBeUndefined();
-  await view.dispatch("inf:settings:own-list:remove", [{ kind: "style", id: "own-rain" }]);
+  await view.dispatch("gm:settings:own-list:remove", [{ kind: "style", id: "own-rain" }]);
   expect((await look()).ambientStyle).toBe(DEFAULT_AMBIENT_STYLE);
   expect(home.service.ownList()).toEqual({ styles: [], themes: [DUSK] });
 
-  // The copy stays on this computer for when the first mate is out of reach.
+  // The copy stays on this computer for when the GM is out of reach.
   expect(new JoinedHome(dir).look()?.appearance.ownColorThemes).toEqual([DUSK]);
 });
 
-// INF-9845, from review INF-9815's S3: on a computer that keeps several first mates, a switch to
+// From review an earlier task's S3: on a computer that keeps several GMs, a switch to
 // one whose list lacked the own theme it wore and the style it played dropped them for good.
-it("keeps what it wears and plays through a switch to a first mate whose list lacks it", async () => {
+it("keeps what it wears and plays through a switch to a GM whose list lacks it", async () => {
   const studio = homeKeeping({ styles: [], themes: [DUSK] });
   const pro = homeKeeping({ styles: [RAIN], themes: [MOSS] });
   const top = scratchDir("view-several-");
@@ -1656,7 +1656,7 @@ it("keeps what it wears and plays through a switch to a first mate whose list la
   await show(studio, top);
   const onPro = await show(pro, join(top, "kept", "pro"));
   const wearing = { ...(await onPro.look()), colorTheme: "own-moss", ambientStyle: "own-rain" };
-  await onPro.view.dispatch("inf:settings:appearance:set", [wearing]);
+  await onPro.view.dispatch("gm:settings:appearance:set", [wearing]);
 
   const onStudio = await show(studio, top);
   expect(await onStudio.look()).toMatchObject({
@@ -1665,7 +1665,7 @@ it("keeps what it wears and plays through a switch to a first mate whose list la
     ambientStyle: "own-rain",
   });
   // A save from Settings on Studio sends the whole look it was served, picks and all.
-  await onStudio.view.dispatch("inf:settings:appearance:set", [
+  await onStudio.view.dispatch("gm:settings:appearance:set", [
     { ...(await onStudio.look()), size: 110 },
   ]);
   const back = await show(pro, join(top, "kept", "pro"));
@@ -1680,8 +1680,8 @@ it("keeps what it wears and plays through a switch to a first mate whose list la
   expect(removed.ambientStyle).toBe(DEFAULT_AMBIENT_STYLE);
 });
 
-// The plan, part 2: a view or first mate from before the change keeps its own list.
-it("keeps its own list facing a first mate from before the one list, and removes only here", async () => {
+// The plan, part 2: a view or GM from before the change keeps its own list.
+it("keeps its own list facing a GM from before the one list, and removes only here", async () => {
   const home = homeKeeping({ styles: [], themes: [MOSS] });
   const { view, joined, look, welcome } = viewKeeping(
     {
@@ -1697,19 +1697,19 @@ it("keeps its own list facing a first mate from before the one list, and removes
   await new Promise<void>((resolve) => setImmediate(resolve));
   expect(joined.ownListJoined()).toBe(false);
   expect(home.asked.filter((channel) => channel.includes("own-list"))).toEqual([]);
-  await view.dispatch("inf:settings:appearance:set", [
+  await view.dispatch("gm:settings:appearance:set", [
     { ...(await look()), ownColorThemes: [DUSK, MOSS] },
   ]);
   expect((await look()).ownColorThemes).toEqual([DUSK, MOSS]);
   expect(
-    await view.dispatch("inf:settings:own-list:remove", [{ kind: "theme", id: "own-dusk" }]),
+    await view.dispatch("gm:settings:own-list:remove", [{ kind: "theme", id: "own-dusk" }]),
   ).toEqual({ styles: [], themes: [MOSS] });
   expect((await look()).colorTheme).toBeUndefined();
   expect(home.asked.filter((channel) => channel.includes("own-list"))).toEqual([]);
   expect(home.service.ownList().themes).toEqual([MOSS]);
 });
 
-// INF-8893 part 2: a view attaches non-text or >5 MB files as chips only while the home's
+// A view attaches non-text or >5 MB files as chips only while the home's
 // welcome lists `message-any-files`; an older home omits `anyFiles` and keeps `file-other-mac`.
 it("tells the window any file may go as a chip only while the home's welcome lists message-any-files", () => {
   let changes: HomeLinkState["homeChanges"] = null;
@@ -1744,20 +1744,20 @@ it("says to update an older home before a work computer signs in with another ac
     invoke,
   );
   const another = ["acct-agy", { another: true, deviceId: "mini" }] as const;
-  await expect(view.dispatch("inf:accounts:sign-in", [...another] as never)).rejects.toThrow(
+  await expect(view.dispatch("gm:accounts:sign-in", [...another] as never)).rejects.toThrow(
     /^Update HeyGM on .+ to switch another computer's Google account from here\.$/,
   );
   expect(invoke).not.toHaveBeenCalled();
   changes = ["computer-sign-in-channels", "computer-sign-in-another"];
-  await view.dispatch("inf:accounts:sign-in", [...another] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:accounts:sign-in", [...another]);
+  await view.dispatch("gm:accounts:sign-in", [...another] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("gm:accounts:sign-in", [...another]);
 });
 
-// INF-12012: a Linux package app viewing a home elsewhere installs its own update, and the tick
+// A Linux package app viewing a home elsewhere installs its own update, and the tick
 // beside its password-prompt Install is the yes to updates with no password there too.
 it("hands this computer's own install the window's yes to updates with no password", async () => {
   const install = vi.fn(async () => ({ ok: true as const }));
-  await answerOwnApp({ ...unusedUpdates, install } as UpdateChecker, "inf:update:install", [
+  await answerOwnApp({ ...unusedUpdates, install } as UpdateChecker, "gm:update:install", [
     { allowPasswordFree: true },
   ]);
   expect(install.mock.calls).toEqual([[{ allowPasswordFree: true }]]);

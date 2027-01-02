@@ -10,7 +10,7 @@ import {
   secretsNamed,
 } from "../../src/shared/secrets";
 import type { LaunchedApp } from "./launch";
-import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import { launchSecrets, type SecretsJourneyGlobal, secretsArea, studioUse } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
@@ -22,9 +22,9 @@ const CALENDAR = "Planning calendar";
 const UNTOUCHED = "Release calendar";
 const PHONE = "Planning iPhone";
 
-// INF-7970 part 2: an enrolled Mac's own confirmation removes saved authority even
-// when the first mate cannot confirm, while a decline changes nothing. Since
-// INF-15946's plan, part 1, the card's Always allow sets each secret to Always
+// An enrolled Mac's own confirmation removes saved authority even
+// when the GM cannot confirm, while a decline changes nothing. Since
+// a plan, part 1, the card's Always allow sets each secret to Always
 // allowed, and the Mac's signed removal turns exactly one of them back to Asks you. Two isolated
 // apps use disposable custody and a stand-in system confirmation; enrollment, the
 // P-256 signer, pairing and sealed authority persistence are real. The two windows'
@@ -133,7 +133,7 @@ for (const fromHome of [false, true])
         await pressKey(summary, "Enter");
       };
       await opened(page, "planning-calendar");
-      const remove = crewUse(row(page), "ask");
+      const remove = studioUse(row(page), "ask");
       await expect(remove).toBeDisabled();
 
       await pro.page.evaluate(
@@ -217,19 +217,19 @@ for (const fromHome of [false, true])
       };
       const startRule = () =>
         request(
-          crewUse(row(fromHome ? pro.page : page), "ask"),
+          studioUse(row(fromHome ? pro.page : page), "ask"),
           m.settingsSecretsAlwaysOffAnswer(),
         );
       if (fromHome) {
         const sibling = keyRow(page, "release-calendar");
-        await pressKey(crewUse(sibling, "ask"), "Space");
+        await pressKey(studioUse(sibling, "ask"), "Space");
         const keepSibling = sibling.getByRole("button", {
           name: m.settingsSecretsAlwaysOffKeep(),
           exact: true,
         });
         await expect(keepSibling).toBeFocused();
         await request(
-          crewUse(row(pro.page), "ask"),
+          studioUse(row(pro.page), "ask"),
           m.settingsSecretsAlwaysOffAnswer(),
           m.settingsSecretsRemovalMacBusy({ mac: AIR }),
         );
@@ -255,7 +255,7 @@ for (const fromHome of [false, true])
       await startRule();
       await pressKey(question, "Enter");
       // The signed removal drops exactly that one secret; the other stays Always allowed.
-      await expect(crewUse(row(page), "ask")).toBeChecked();
+      await expect(studioUse(row(page), "ask")).toBeChecked();
       expect((await homeView()).alwaysAllowed).toEqual(["release-calendar"]);
       expect(await remoteConfirmations()).toBe(2);
 

@@ -5,7 +5,7 @@
       "kind": "feature",
       "title": "HeyGM picks a coding language that fits your game",
       "body": "HeyGM now knows which coding languages can reach the places you want to release your game, picks one for you and says why in one sentence. You or your studio can always choose differently.",
-      "area": "crewmates",
+      "area": "helpers",
       "noPicture": "It changes how the crew picks a coding language, not a view.",
       "noDocsSite": "The docs site's pages belong to the website's own work.",
       "provenance": { "origin": "change" }

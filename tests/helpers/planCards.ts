@@ -3,13 +3,13 @@
  * path, shared by the plan-chain tests beside the orchestrator.
  */
 import type { RequiredAction } from "@shared/requiredActions";
-import type { CrewmateSpec } from "../../src/core/orchestrator/crewSession";
+import type { HelperSpec } from "../../src/core/orchestrator/studioSession";
 import { EMIT_CARD_TOOL } from "../../src/core/pi/cardTool";
 import { bindTool } from "../../src/core/session/tools";
 import type { StartedPlan } from "../../src/core/tasks/planChain";
-import { fakeCrewmate, intentOf, setup, tick } from "./crewHarness";
+import { fakeHelper, intentOf, setup, tick } from "./studioHarness";
 
-/** INF-7139's part 2, the captain's own request to Google, as its plan would declare it. */
+/** The person's own request to Google, as its plan would declare it. */
 export const GOOGLE_REQUEST = {
   id: "google-request",
   target: "Google Cloud",
@@ -47,7 +47,7 @@ export const SIGN_IN = {
     { on: "guard", moment: "merged", why: "a release that holds the guard" },
   ],
 };
-/** Waits on the privacy page's merge, which every step that waits on work names (INF-14081's plan, part step-moment). */
+/** Waits on the privacy page's merge, which every step that waits on work names (a plan, part step-moment). */
 export const PRIVACY_REQUEST = {
   ...GOOGLE_REQUEST,
   prerequisites: ["privacy-page"],
@@ -63,7 +63,7 @@ export function stepsOf(started: StartedPlan | { refused: string }) {
 
 /** The English of each saved fact in a card body, in order. */
 export const lines = (body: string) =>
-  [...body.matchAll(/<(?:p|span|div)[^>]*data-inf-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
+  [...body.matchAll(/<(?:p|span|div)[^>]*data-gm-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
     (hit[1] ?? "").replaceAll("&quot;", '"'),
   );
 
@@ -74,18 +74,18 @@ export const lines = (body: string) =>
  * list drawn without a chart; its careful ticks, which one test owns, left out.
  */
 export const strip = (body: string) => {
-  const start = body.indexOf('<section class="inf-plan-parts"');
+  const start = body.indexOf('<section class="gm-plan-parts"');
   if (start < 0) return "";
   const section = body.slice(start, body.indexOf("</section>", start));
-  const lead = section.match(/<div class="inf-plan-parts-k"[^>]*>[^<]*<\/div>/)?.[0] ?? "";
+  const lead = section.match(/<div class="gm-plan-parts-k"[^>]*>[^<]*<\/div>/)?.[0] ?? "";
   const rows = [
     ...section.matchAll(
-      /<li data-inf-plan-part="[^"]*"[^>]*><span class="inf-plan-part-n">(.*?)<\/span>(<div>.*?<\/div>)(?:<span class="inf-gantt"|<\/li>)/g,
+      /<li data-gm-plan-part="[^"]*"[^>]*><span class="gm-plan-part-n">(.*?)<\/span>(<div>.*?<\/div>)(?:<span class="gm-gantt"|<\/li>)/g,
     ),
   ].map((row) => ({
     number: Number(row[1]) || Number.POSITIVE_INFINITY,
     words: (row[2] ?? "").replace(
-      /<label class="inf-plan-careful">[\s\S]*?<\/label>(<p class="inf-plan-careful-why">[^<]*<\/p>)?/g,
+      /<label class="gm-plan-careful">[\s\S]*?<\/label>(<p class="gm-plan-careful-why">[^<]*<\/p>)?/g,
       "",
     ),
   }));
@@ -106,8 +106,8 @@ export async function plannerWithPlanCard(
     h: ReturnType<typeof setup>,
   ) => Record<string, unknown> | undefined | Promise<Record<string, unknown> | undefined>,
 ) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, {
+  const helper = fakeHelper();
+  const h = setup(helper, {
     classifier: {
       classify: async () =>
         ({ kind: "research", source: "classifier:test", version: "kc1" }) as const,
@@ -122,7 +122,7 @@ export async function plannerWithPlanCard(
     },
   });
   await tick();
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
   const planCard = (fields: Record<string, unknown>) =>
     emitCard.run({
       id: "gemini-plan",
@@ -136,11 +136,11 @@ export async function plannerWithPlanCard(
       ...fields,
     } as never);
   await planCard(declared);
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
+  helper.emit({ type: "turn_end", taskId });
+  helper.finishPrompt();
   await tick();
   const plan = h.cardStore.listOpen().find((card) => card.taskId === taskId);
   if (!plan) throw new Error("the plan card is not up");
-  const steps = () => h.tasks.list().filter((row) => row.delivery?.captainAction);
-  return { ...h, crewmate, taskId, plan, steps, planCard };
+  const steps = () => h.tasks.list().filter((row) => row.delivery?.personAction);
+  return { ...h, helper, taskId, plan, steps, planCard };
 }

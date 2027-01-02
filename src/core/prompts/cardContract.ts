@@ -15,7 +15,7 @@ export function ordinaryNoteReadGuidance(mode?: AppToolWordsMode): string {
 export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
 
 /**
- * The card contract, re-homed BY KIND (orchestrator contract v3.6, captain
+ * The card contract, re-homed BY KIND (orchestrator contract v3.6, person
  * lock 1 of 2026-09-19 on the visual-density audit
  * `fm3000-card-visual-density-audit-s1`, section 6.1). Until v3.5 one 5.3 KB
  * blob in the `emit_card` description carried four different kinds of
@@ -25,8 +25,8 @@ export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
  * - `CARD_AUTHORING` - what a card IS and how it should look: orient first,
  *   then the answer and the next step, draw it, one figure per part, `<details>` for evidence, the
  *   design-system vocabulary, the voice rules. It lives in ONE constant every
- *   persona renders exactly once for its reader (`buildCrewmateSystemPrompt` on Pi and
- *   Claude; `buildFirstmateSystemPrompt`), because the system prompt is
+ *   persona renders exactly once for its reader (`buildHelperSystemPrompt` on Pi and
+ *   Claude; `buildGmSystemPrompt`), because the system prompt is
  *   the only channel that arrives whole on every backend and it is where the
  *   deliverable is already defined.
  * - `CARD_MECHANICS` - how to CALL the tool: the card's two shapes, actions,
@@ -37,24 +37,24 @@ export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
  *   (`renderAnswerShapeSection` in `orchestrator/intentBrief.ts`).
  *
  * The visual intent is stated as a FACT about the card, not a question handed
- * to the author (captain lock 2): the audit found every concrete rule obeyed
+ * to the author (person lock 2): the audit found every concrete rule obeyed
  * at or near 100% by every model family that received it, while the one
  * sentence written as the author's judgment call - "explain visually wherever
  * a picture carries a point better than prose" - scored 0 of 11 on the family
  * most work routes to. Keep the factual mood of "a decision marks exactly one
  * default"; never phrase an authoring rule as a condition the author resolves.
  *
- * The figure vocabulary is written in place (the captain's call: "why not
+ * The figure vocabulary is written in place (the person's call: "why not
  * directly in CARD_CONTRACT?"). The design skill owns the token values it
  * names and points at `CARD_AUTHORING` instead of restating it. It prescribes
  * no figure SHAPE (v2.5): it teaches the design system - the theme tokens,
  * accent as the lit element, ok/warn/danger as real state - and leaves the
  * drawing to the explanation, because the audit that forced it found every
  * recent card carrying the same one figure. Never reintroduce a recipe list.
- * The accent budget is scoped PER FIGURE (v2.6, the captain's call reversing
+ * The accent budget is scoped PER FIGURE (v2.6, the person's call reversing
  * v2.5's whole-card reading). At v2.7 the settle facts the host appends are
- * the fact strip (`.inf-facts`, `SettleFacts.strip`), a status line since
- * INF-3709's plan, so no prompt asks an agent to type out a fact the host
+ * the fact strip (`.gm-facts`, `SettleFacts.strip`), a status line since
+ * a plan, so no prompt asks an agent to type out a fact the host
  * holds.
  */
 
@@ -62,24 +62,24 @@ export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
  * The card authoring and hand-over texts each have ONE source, filtered by
  * reader: a reader's part is served once, no descriptor repeats a sentence
  * of it, and no persona writes its own version; `piResources.test.ts` pins
- * both directions. The captain approved keeping crew-only passages out of
- * the first mate (FI3-566).
+ * both directions. The person approved keeping studio-only passages out of
+ * the GM.
  *
  * Who reads a part: the two system prompts, or one of two brief sections a
- * crewmate is served only when its task needs them - the answer-shape
+ * helper is served only when its task needs them - the answer-shape
  * section of an answer task (`renderAnswerShapeSection`) and the basis
  * section of a change built on an answer (`basisSectionParts`). A plain
  * string is both prompts' and no brief's. Rendered with no reader, the
  * parts are the full approved source the digests in `piResources.test.ts`
  * hold, so moving a part between readers never rewrites it.
  */
-type InstructionReader = "firstmate" | "crewmate" | "answer" | "basis" | FirstmateGuideReader;
+type InstructionReader = "gm" | "helper" | "answer" | "basis" | GmGuideReader;
 /**
- * A first mate guide a part is read in instead of the first mate's prompt
- * (INF-10098, `firstmateGuides.ts`): the first mate reads it whole when its
+ * A GM guide a part is read in instead of the GM's prompt
+ * (`gmGuides.ts`): the GM reads it whole when its
  * moment comes, so every request does not carry it.
  */
-type FirstmateGuideReader =
+type GmGuideReader =
   | "plans"
   | "tradeoffs"
   | "questions"
@@ -87,15 +87,15 @@ type FirstmateGuideReader =
   | "composition"
   | "outside-actions";
 type InstructionPart = string | { readers: readonly InstructionReader[]; text: string };
-const PROMPT_READERS: readonly InstructionReader[] = ["firstmate", "crewmate"];
+const PROMPT_READERS: readonly InstructionReader[] = ["gm", "helper"];
 const readBy = (readers: readonly InstructionReader[], text: string): InstructionPart => ({
   readers,
   text,
 });
-const crewOnly = (text: string): InstructionPart => readBy(["crewmate"], text);
+const studioOnly = (text: string): InstructionPart => readBy(["helper"], text);
 const plansOnly = (text: string): InstructionPart => readBy(["plans"], text);
-/** A crewmate's prompt and the first mate's composition guide (INF-16652's plan, part cards-take-asked-form). */
-const composing = (text: string): InstructionPart => readBy(["crewmate", "composition"], text);
+/** A helper's prompt and the GM's composition guide (a plan, part cards-take-asked-form). */
+const composing = (text: string): InstructionPart => readBy(["helper", "composition"], text);
 
 function renderInstructions(parts: readonly InstructionPart[], reader?: InstructionReader): string {
   return parts
@@ -118,102 +118,104 @@ const HELPER_WORDS = inLanguage(SOURCE_LANGUAGE, () =>
 const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   "CARD AUTHORING",
   "A decision asks each question in its finding or section, never a closing list; a choice among sections follows their comparison.",
-  // The first mate reads how a question's fields are built in its questions guide,
-  // before such a card (INF-10098); a written-in answer reaches every turn.
+  // The GM reads how a question's fields are built in its questions guide,
+  // before such a card; a written-in answer reaches every turn.
   readBy(
-    ["crewmate", "questions"],
-    "Give each question a short, stable control name and option values; put its words in the options' <fieldset><legend> or a <label> bound to a lone field, bind a <label> to each option, and mark required questions. Show each option in the open as a radio button or checkbox, so the user reads every label, with what it gets and gives up, without opening anything; keep <select> for a long list of like names, such as projects, models or a release's changes. Radio, checkbox and select answers arrive unpicked: check and select nothing. Open selects on <option value=\"\">Choose</option>; mark recommended inputs or options data-inf-recommended, tagging them without picking them. An optional question may be skipped, sending its data-inf-recommended option, tagged Default: leave it optional only when you would act on that option unasked, and mark one. End each radio group, select and group of two or more checkboxes with a Something else row marked data-inf-write-in, which opens a text field when picked: an input with the question's name or the select's last <option>. If options are the only possible answers, mark the <fieldset> or <select> data-inf-options-only instead.",
+    ["helper", "questions"],
+    "Give each question a short, stable control name and option values; put its words in the options' <fieldset><legend> or a <label> bound to a lone field, bind a <label> to each option, and mark required questions. Show each option in the open as a radio button or checkbox, so the user reads every label, with what it gets and gives up, without opening anything; keep <select> for a long list of like names, such as projects, models or a release's changes. Radio, checkbox and select answers arrive unpicked: check and select nothing. Open selects on <option value=\"\">Choose</option>; mark recommended inputs or options data-gm-recommended, tagging them without picking them. An optional question may be skipped, sending its data-gm-recommended option, tagged Default: leave it optional only when you would act on that option unasked, and mark one. End each radio group, select and group of two or more checkboxes with a Something else row marked data-gm-write-in, which opens a text field when picked: an input with the question's name or the select's last <option>. If options are the only possible answers, mark the <fieldset> or <select> data-gm-options-only instead.",
   ),
   "A written-in answer is the user's words: follow it like a reply; ask only if it cannot be followed.",
   readBy(
-    ["crewmate", "questions"],
-    "Text fields keep prefilled text. A pick sends nothing: the clicked footer button carries every named field, the default after required answers, others whatever is picked. Never call inf.action from a control.",
+    ["helper", "questions"],
+    "Text fields keep prefilled text. A pick sends nothing: the clicked footer button carries every named field, the default after required answers, others whatever is picked. Never call gm.action from a control.",
   ),
-  // The Firstmate's fixed context has no room for it (tests/firstmate-fixed-context.test.ts):
+  // The GM's fixed context has no room for it (tests/gm-fixed-context.test.ts):
   // it reads the field's answer by the written-in rule above, and the lint names the reserved name.
-  crewOnly(
+  studioOnly(
     "The app draws its own field above a card's buttons: words sent from it alone arrive as a reply, and words left in it at a button's click arrive with that choice as anything_else, written in, so never add a comment box of your own.",
   ),
-  // A preview is an answer's (INF-6570's budget card, the captain's choice):
-  // its rules reach a crewmate in the answer-shape section, not every prompt.
+  // A preview is an answer's (an earlier task's budget card, the person's choice):
+  // its rules reach a helper in the answer-shape section, not every prompt.
   readBy(
     ["answer", "composition"],
-    "A playable preview is a decision body drawing the thing being chosen with its own controls. Its named controls are questions like any decision's, so its own controls stay unnamed and carry their settings in a hidden field or inf.stage(name, value, apply), as a JSON snapshot with stable names and units, at most 4,096 UTF-8 bytes; apply(value) sets the preview's own controls to a snapshot, so another window's or a restored setting shows as if picked. Controls update only the preview and the card's unsent draft, never an author turn; footer choices and author-directed replies submit current settings.",
+    "A playable preview is a decision body drawing the thing being chosen with its own controls. Its named controls are questions like any decision's, so its own controls stay unnamed and carry their settings in a hidden field or gm.stage(name, value, apply), as a JSON snapshot with stable names and units, at most 4,096 UTF-8 bytes; apply(value) sets the preview's own controls to a snapshot, so another window's or a restored setting shows as if picked. Controls update only the preview and the card's unsent draft, never an author turn; footer choices and author-directed replies submit current settings.",
   ),
-  // The first mate has no working copy, so a preview's scratch rule stays an answer task's.
+  // The GM has no working copy, so a preview's scratch rule stays an answer task's.
   readBy(
     ["answer"],
     "A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.",
   ),
-  // One rule for every card (INF-16227): a captain who forgot the work cannot read a card that
+  // One rule for every card: a person who forgot the work cannot read a card that
   // starts with a result, and a next step left to the author's report reads as a dead end.
   "Every card is for a user who forgot its work: open with the ask it serves, in their terms and when made, or the helpers' finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: anything waiting on the user - a choice, consent, sign-in, work the helpers propose, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the helpers' step and owner.",
-  // INF-4574 change 1: what the crew decided is told, never asked; the crew's next step stays on
-  // the card so the reader learns what the crew is doing.
-  crewOnly(
+  // An earlier task change 1: what the studio decided is told, never asked; the studio's next step stays on
+  // the card so the reader learns what the studio is doing.
+  studioOnly(
     "Ask only for the user's part: what they want, a consent, a sign-in. What the helpers decided or do next is a fact on the card with its owner, never a button.",
   ),
   "Every body is semantic HTML rendered in a sandboxed frame with the app stylesheet; no network.",
-  // The first mate reads it in its composition guide, before a card that brings
-  // its own script, style or canvas: its fixed context has no room (INF-2715).
+  // The GM reads it in its composition guide, before a card that brings
+  // its own script, style or canvas: its fixed context has no room.
   composing(
-    "Any body may bring its own <style>, classes, <canvas> and an inline <script>, which may add behavior, including inf.action(id, value) for a declared action, and loads nothing.",
+    "Any body may bring its own <style>, classes, <canvas> and an inline <script>, which may add behavior, including gm.action(id, value) for a declared action, and loads nothing.",
   ),
-  // INF-17658's plan, section 3: the captain asked for tracking by the card's own
+  // A plan, section 3: the person asked for tracking by the card's own
   // code, as a website's code does it, so a card names its library and its files.
   composing(
-    'A body may name a code library as <script src="path.js"></script>, one self-contained classic script (no import or export, module, async or defer), and a binary file, such as an engine\'s .wasm or a model, as <script type="application/octet-stream" src="path"></script>, whose bytes a script reads with await inf.bytes(src), an ArrayBuffer. The app replaces each path as it keeps the card, so give a block an id and pass document.getElementById(id).getAttribute("src"), never the path you wrote. Paths are named as a picture\'s is; each file is at most 16 MB and counts in the card\'s 64 MB. A body naming a binary file may run WebAssembly, on the page itself: the network, workers and eval stay refused, so hand a library its engine and model as bytes, never a URL. MediaPipe Tasks Vision (Apache 2.0) is one tested tracker of a face, hands or a body: its engine loader and its vision bundle as classic scripts, the engine and the model as binary files, the model\'s bytes as modelAssetBuffer, a Uint8Array, delegate CPU, { wasmLoaderPath: "", wasmBinaryPath: "engine.wasm" } as its file set (neither is loaded), WebGL on the reader\'s device, and before each tracker is made ModuleFactory set again to the loader\'s and Module set to { instantiateWasm: (imports, done) => { WebAssembly.instantiate(engine, imports).then((made) => done(made, engine)); return {}; } }, engine being WebAssembly.compile\'s answer for the bytes. An older window or phone draws only the body\'s markup, so write it to read without them.',
+    'A body may name a code library as <script src="path.js"></script>, one self-contained classic script (no import or export, module, async or defer), and a binary file, such as an engine\'s .wasm or a model, as <script type="application/octet-stream" src="path"></script>, whose bytes a script reads with await gm.bytes(src), an ArrayBuffer. The app replaces each path as it keeps the card, so give a block an id and pass document.getElementById(id).getAttribute("src"), never the path you wrote. Paths are named as a picture\'s is; each file is at most 16 MB and counts in the card\'s 64 MB. A body naming a binary file may run WebAssembly, on the page itself: the network, workers and eval stay refused, so hand a library its engine and model as bytes, never a URL. MediaPipe Tasks Vision (Apache 2.0) is one tested tracker of a face, hands or a body: its engine loader and its vision bundle as classic scripts, the engine and the model as binary files, the model\'s bytes as modelAssetBuffer, a Uint8Array, delegate CPU, { wasmLoaderPath: "", wasmBinaryPath: "engine.wasm" } as its file set (neither is loaded), WebGL on the reader\'s device, and before each tracker is made ModuleFactory set again to the loader\'s and Module set to { instantiateWasm: (imports, done) => { WebAssembly.instantiate(engine, imports).then((made) => done(made, engine)); return {}; } }, engine being WebAssembly.compile\'s answer for the bytes. An older window or phone draws only the body\'s markup, so write it to read without them.',
   ),
-  'A <button data-inf-draft="words"> starts the user\'s message with its words on their press.',
-  // Outside request #501 (INF-11793's plan, part block-copy): a drafted email the
-  // captain selected by hand; one mark gives every window and phone one Copy.
+  'A <button data-gm-draft="words"> starts the user\'s message with its words on their press.',
+  // Outside request #501 (a plan, part block-copy): a drafted email the
+  // person selected by hand; one mark gives every window and phone one Copy.
   // A step's card escapes its instructions, so words to send there get no Copy
-  // (INF-16337 finding 1, the captain's choice: an instruction tweak only).
-  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy. A step's instructions and a thread reply draw none, so words the user is to copy from either also sit in such a block on a card.",
-  // The captain's answer unasked_form, free-always (INF-16652): motion may start
-  // on arrival and loop, unasked, where FI3-796 held it to one pass on a press.
+  // (the person's choice: an instruction tweak only).
+  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-gm-copy holding only that text; the app draws its Copy. A step's instructions and a thread reply draw none, so words the user is to copy from either also sit in such a block on a card.",
+  // The person's answer unasked_form, free-always: motion may start
+  // on arrival and loop, unasked, where an earlier task held it to one pass on a press.
   composing(
     "A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion may start on arrival, a press or a drag, and may play once or loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut and a loop or arrival motion rests on its resting markup.",
   ),
   "An answer explaining how something works, comparing options, or showing state, shape or layout is drawn: that sentence, then the figures carrying it.",
-  // How a figure is drawn is the first mate's figures guide, read before a card
-  // that draws one (INF-10098).
+  // How a figure is drawn is the GM's figures guide, read before a card
+  // that draws one.
   readBy(
-    ["crewmate", "figures"],
+    ["helper", "figures"],
     "Each part of an explanation gets its own figure, never one crowded drawing, and a figure carries its names and numbers, the deciding one at display size.",
   ),
   composing("Answers, plans, decisions and notes may include demos."),
   "The open body holds the answer, figures, one sentence beside each, and questions; the rest - reasons, steps, caveats, a builder's spec, evidence, paths - folds in <details> whose <summary> names it.",
   readBy(
-    ["crewmate", "figures"],
+    ["helper", "figures"],
     'Draw figures as inline <svg> with a viewBox, width="100%" at full width, in <figure> with an aria-label. Use design-system theme tokens (--fg-1..3, --bg-0..3, --line-1..2, --idle, and --accent, --ok, --warn and --danger with -dim fills) for light and dark. Use --accent for the lit or current element, one accent per figure, not per card; use ok/warn/danger for real state. Literal colors are fine where a token says no more. Draw whatever figure the explanation calls for.',
   ),
   readBy(
-    ["crewmate", "figures"],
+    ["helper", "figures"],
     "A full-width drawing is 750 units wide, one per pixel. Use app label sizes: unsized for 12.5px, 14px for the important one, 11px mono for micro labels; never exceed body text except for a display number. SVG type, including foreignObject, scales below 11px in narrow cards; text elements do not wrap, so shorten labels or use foreignObject for flowing text.",
   ),
   composing(
-    'A working-copy picture is an <img> whose src is its working-copy-relative path - a PNG, JPEG or WebP - and whose alt says what it proves, beside the sentence it illustrates; the host shows it fitted and whole. Pictures in one <figure class="inf-pictures"> are a group: the first large, the rest thumbnails, a <figcaption> as caption. A card holds up to 64 MB of pictures; never encode one into the body or name one by URL.',
+    'A working-copy picture is an <img> whose src is its working-copy-relative path - a PNG, JPEG or WebP - and whose alt says what it proves, beside the sentence it illustrates; the host shows it fitted and whole. Pictures in one <figure class="gm-pictures"> are a group: the first large, the rest thumbnails, a <figcaption> as caption. A card holds up to 64 MB of pictures; never encode one into the body or name one by URL.',
   ),
-  // INF-16998's approved plan, scope "any marked pair": the bridge draws a
+  // An approved plan, scope "any marked pair": the bridge draws a
   // marked pair as one picture split by a line, and the card check refuses a
   // marked figure that is not exactly two pictures.
   composing(
-    "A view's Before and After pictures sit in one <figure data-inf-compare> of exactly two <img>, Before first; the app draws them as one picture split by a line.",
+    "A view's Before and After pictures sit in one <figure data-gm-compare> of exactly two <img>, Before first; the app draws them as one picture split by a line.",
   ),
-  crewOnly("On a merge card the pair sits under After and stands for that view's Before picture."),
-  "Prose uses theme tokens, --font-mono and inf-mono, inf-muted, inf-row, inf-grid and inf-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
-  // INF-6293: the tradeoff chart is one shared block, said here once for
+  studioOnly(
+    "On a merge card the pair sits under After and stands for that view's Before picture.",
+  ),
+  "Prose uses theme tokens, --font-mono and gm-mono, gm-muted, gm-row, gm-grid and gm-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
+  // The tradeoff chart is one shared block, said here once for
   // every author and card; a review or pull request comment card adds only
-  // that its table is required with the as-built row. The first mate reads
-  // it in its tradeoffs guide, before such a question (INF-10098).
+  // that its table is required with the as-built row. The GM reads
+  // it in its tradeoffs guide, before such a question.
   readBy(
-    ["crewmate", "tradeoffs"],
-    "A question whose options differ under two or more whole-product qualities carries a <table data-inf-tradeoff> inside its <fieldset>, after its options, which the app draws as a chart: a first row of an empty cell and a cell per heading, then a <tr data-inf-option=\"value\"> per option naming its own input's value, the option in a few words, and in each heading's cell data-inf-level high, medium or low (high is always better) with a few words. Headings are qualities wanted more of, named positively so high is better (save cost, never cost; easy to undo, never hard to undo), in one or two words that fit any change, the fewest that show the difference; choose whichever the choice turns on, such as user experience, security, privacy, reliability, control, save cost, maintainability or ship fast. Its options' labels are a dozen words at most; one line names headings where options are level, one the pick and what it gives up. An option for what the project does now marks its input data-inf-current, tagged As built, and has its row. No table for a look, wording or layout, one quality, a yes or no, a consent or the careful-review list.",
+    ["helper", "tradeoffs"],
+    "A question whose options differ under two or more whole-product qualities carries a <table data-gm-tradeoff> inside its <fieldset>, after its options, which the app draws as a chart: a first row of an empty cell and a cell per heading, then a <tr data-gm-option=\"value\"> per option naming its own input's value, the option in a few words, and in each heading's cell data-gm-level high, medium or low (high is always better) with a few words. Headings are qualities wanted more of, named positively so high is better (save cost, never cost; easy to undo, never hard to undo), in one or two words that fit any change, the fewest that show the difference; choose whichever the choice turns on, such as user experience, security, privacy, reliability, control, save cost, maintainability or ship fast. Its options' labels are a dozen words at most; one line names headings where options are level, one the pick and what it gives up. An option for what the project does now marks its input data-gm-current, tagged As built, and has its row. No table for a look, wording or layout, one quality, a yes or no, a consent or the careful-review list.",
   ),
-  // INF-11387's plan, part any-card-wording (outside request #406): every author,
-  // the first mate included, confirms reworded guidance in one element the app marks.
-  "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-inf-wording>, the wording in force in <blockquote data-inf-before> and the proposed wording in <blockquote data-inf-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
+  // A plan, part any-card-wording (outside request #406): every author,
+  // the GM included, confirms reworded guidance in one element the app marks.
+  "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-gm-wording>, the wording in force in <blockquote data-gm-before> and the proposed wording in <blockquote data-gm-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
   readBy(
     ["answer", "composition"],
     "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for HeyGM, the design system above), and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
@@ -221,25 +223,25 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title.",
   "Write a card's title and open text so a five-year-old follows them: a title of at most 8 everyday words, then sentences of at most 12, saying what they will see or do, never how it is built. A fold's sentence holds one fact in at most 25 words. One thing keeps one name, and takes its full name wherever two things share a number: stable 1.4 and alpha 1.4-alpha.2, never 1.4 for both. A sentence names who or what did the work: I updated three tests, never three tests were updated. Speak literally, without figures of speech. Number three or more actions in a row.",
   "Say file only for the backlog and start for now or with its moment; a decision proposing new tasks offers both for each. A key or a file path sits in mono.",
-  // INF-2326 piece 2 and INF-13270's stakes rule: measured by the replay gate's
+  // Earlier tasks' stakes rule: measured by the replay gate's
   // change_effect_share and change_stakes_share (docs/replay-harness.md).
   "A card about a change says near its start whether people will notice it, naming any loss beside any gain, or that it changes only how the project is built, checked or documented. A card recommending for or against a change says in the open, in one or two sentences beside its recommendation, how serious the problem is and which quality it touches, such as privacy, reliability or speed, as far as its evidence shows, and what people would notice, lose or risk if the recommendation is followed, or that nothing changes for them; one recommending against a change also says what the change would put at risk. Another choice it offers gets a sentence only for a cost beyond leaving things as they are.",
-  'A pull request a body names by its number is a link to its page: <a class="inf-mono" href="its page">PR #N</a>. A task\'s pull request page is the change on its tasks row; a number whose page no tool answer gave you stays plain mono.',
+  'A pull request a body names by its number is a link to its page: <a class="gm-mono" href="its page">PR #N</a>. A task\'s pull request page is the change on its tasks row; a number whose page no tool answer gave you stays plain mono.',
   "A runbook's card voice, length, layout, opening and button names override core author guidance; fixed card shape, consent and host effects always hold.",
-  // INF-16652's plan, part cards-take-asked-form: the captain's words, "I can ask
+  // A plan, part cards-take-asked-form: the person's words, "I can ask
   // for whatever I want, without us resorting to a few prescribed primitives".
   "The user's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.",
-  // INF-3674, the captain's answer: "Your language for anything written to
+  // The person's answer: "Your language for anything written to
   // you; the project's own language for commits and pull requests".
   "Write times on cards, replies and reports in the user's context-named local time zone (9:05 AM), never UTC alone, and the text in their context-named language unless they ask otherwise; quotes keep theirs.",
-  // INF-14374's plan, part served-names: the captain may read one card on the
-  // first mate's computer, another computer's window and a phone at once.
+  // A plan, part served-names: the person may read one card on the
+  // GM's computer, another computer's window and a phone at once.
   'On cards, replies and reports, name a computer by its own name, never this computer or here, since every window and the phone show the same words; before a name is known, write "the computer where your GM lives". The user\'s own device is the computer or phone whose window they used.',
-  `In everything the user can read - cards, step names, task titles, reports and replies - call the GM by that name (short for game master), the user you, and a helper by its kind of work: ${HELPER_WORDS}, or ${RANDOM_HELPER} when none fits. Never write first mate, captain, crew or crewmate there, unless the game itself has one.`,
-  crewOnly(
+  `In everything the user can read - cards, step names, task titles, reports and replies - call the GM by that name (short for game master), the user you, and a helper by its kind of work: ${HELPER_WORDS}, or ${RANDOM_HELPER} when none fits. Never write GM, person, studio or helper there, unless the game itself has one.`,
+  studioOnly(
     "A change story is the exception: it is read where the project lives, so it carries no clock time or time zone.",
   ),
-  crewOnly(
+  studioOnly(
     "Commits, pull requests, change stories, code, comments and documents keep the project's own language.",
   ),
   "On a card with a merge or settle effect the host adds a strip after the body - project, model, rigor level, pull request, checks and any hold - which the body never repeats.",
@@ -247,31 +249,31 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
 
 /** The full approved authoring source, every reader's parts. */
 export const CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS);
-/** What both crewmate runtimes' prompts carry: everything but an answer's preview rules. */
-export const CREWMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "crewmate");
+/** What both helper runtimes' prompts carry: everything but an answer's preview rules. */
+export const HELPER_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "helper");
 /** An answer task's preview rules, served in its answer-shape section. */
 export const ANSWER_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "answer");
-/** What every first mate request carries; its composition guide holds scripts, motion, demos, pictures and previews. */
-export const FIRSTMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "firstmate");
-/** The first mate's tradeoffs guide: the tradeoff chart a question carries. */
-export const FIRSTMATE_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "tradeoffs");
-/** The first mate's questions guide: how a card's question fields are built. */
-export const FIRSTMATE_QUESTIONS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "questions");
-/** The first mate's figures guide: how a card's figure is drawn. */
-export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "figures");
+/** What every GM request carries; its composition guide holds scripts, motion, demos, pictures and previews. */
+export const GM_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "gm");
+/** The GM's tradeoffs guide: the tradeoff chart a question carries. */
+export const GM_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "tradeoffs");
+/** The GM's questions guide: how a card's question fields are built. */
+export const GM_QUESTIONS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "questions");
+/** The GM's figures guide: how a card's figure is drawn. */
+export const GM_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "figures");
 /**
- * The first mate's composition guide: a card's own script, style, canvas,
- * motion, demos, pictures and previews, the crewmate's words, with where a
- * first mate card's files and reads come from.
+ * The GM's composition guide: a card's own script, style, canvas,
+ * motion, demos, pictures and previews, the helper's words, with where a
+ * GM card's files and reads come from.
  */
-export const FIRSTMATE_COMPOSITION_GUIDE = [
+export const GM_COMPOSITION_GUIDE = [
   renderInstructions(CARD_AUTHORING_PARTS, "composition"),
-  'For you, a picture, demo, sound, font, data file, code library or binary file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card\'s files saves one for the user. Show a demo as <figure data-inf-demo="path.mp4"><img src="poster.png" alt="what it proves"><figcaption>action and result</figcaption></figure>, a frame from it as poster, and a sound clip as <figure data-inf-sound="path.m4a"><figcaption>what it says</figcaption></figure>. A script reads live app data only through the reads and sql views emit_card declares, passed again on each revision; write each value it fills as static markup too, so a view that mounts the card without reads still shows it.',
+  'For you, a picture, demo, sound, font, data file, code library or binary file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card\'s files saves one for the user. Show a demo as <figure data-gm-demo="path.mp4"><img src="poster.png" alt="what it proves"><figcaption>action and result</figcaption></figure>, a frame from it as poster, and a sound clip as <figure data-gm-sound="path.m4a"><figcaption>what it says</figcaption></figure>. A script reads live app data only through the reads and sql views emit_card declares, passed again on each revision; write each value it fills as static markup too, so a view that mounts the card without reads still shows it.',
 ].join("\n");
 
 /**
  * The card-reply contract (cards-as-threads phase 1, contract v4.2; the
- * captain's Q4 B: "this is not just crewmate - firstmate should largely
+ * person's Q4 B: "this is not just helper - gm should largely
  * share the same contract for how to handle card replies, and we should
  * actively encourage them to revise the card, not just reply with prose").
  *
@@ -281,22 +283,22 @@ export const FIRSTMATE_COMPOSITION_GUIDE = [
  * this, the same split `CARD_MECHANICS` has from `CARD_AUTHORING`, and
  * `piResources.test.ts` pins both directions.
  *
- * The settle clause is the whole of the hand-off (captain's Q2, as
- * corrected): nothing in the host reads the captain's words, so a crewmate
+ * The settle clause is the whole of the hand-off (person's Q2, as
+ * corrected): nothing in the host reads the person's words, so a helper
  * asked for something that is not its to do closes its card and carries
- * those words verbatim into its report, declaring needs_firstmate, which
- * the whose-turn rule routes to the Firstmate on any backend (FI3-710).
+ * those words verbatim into its report, declaring needs_gm, which
+ * the whose-turn rule routes to the GM on any backend.
  * Words that keep the same work going on another model are relayed the same
- * way but leave the card up: the first mate switches the task in place,
- * which keeps its cards, so closing would only drop the captain's unsent
+ * way but leave the card up: the GM switches the task in place,
+ * which keeps its cards, so closing would only drop the person's unsent
  * picks. A fresh try after a rejected result still closes, since it starts
  * a new task.
  *
- * Contract v4.14 adds WHEN (the captain's "ship it" of 2026-09-27): the
- * answer is done at its author's close-out - since INF-926 a crewmate's
- * turn end, never a report while it works on, and the Firstmate's turn end
+ * Contract v4.14 adds WHEN (the person's "ship it" of 2026-09-27): the
+ * answer is done at its author's close-out - since an earlier task a helper's
+ * turn end, never a report while it works on, and the GM's turn end
  * - so the work comes first, the answer once, and an acknowledgement never.
- * A reply never moves the card (INF-770 direction A).
+ * A reply never moves the card.
  */
 export function cardReply(mode?: AppToolWordsMode): string {
   return [
@@ -305,8 +307,8 @@ export function cardReply(mode?: AppToolWordsMode): string {
     "The thread line is the answer, which the card's body never repeats, and a reply never moves its card from its thread.",
     "Replies resolve nothing but signs_off, settles and puts_off; buttons stay: a reply is not a closing choice and does not authorize merging; never close merely for a reply.",
     "When the user's words decide what your own decision asks, however put, answer naming answers_message with settles: what they decided, in a few words; its choices go and their message is its answer. The host refuses it on a card only their click answers (a merge, settle, write or host action, browser hand-off, allows or validation_request); there its choices stay for their click, so answer in the thread without settles.",
-    "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_firstmate, naming the card's id, and leave the card up: a model switch keeps the task's cards and the user's unsent picks.",
-    "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the user's words verbatim with needs_firstmate, naming the card's id; the GM acts.",
+    "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_gm, naming the card's id, and leave the card up: a model switch keeps the task's cards and the user's unsent picks.",
+    "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the user's words verbatim with needs_gm, naming the card's id; the GM acts.",
   ].join(" ");
 }
 
@@ -322,34 +324,34 @@ export const SAVE_AND_DEFER = "Save and defer";
 export const ABANDON = "Abandon";
 
 /**
- * The plan-to-build handoff (contract v4.41, the FI3-377 audit): what a
+ * The plan-to-build handoff (contract v4.41, the earlier task audit): what a
  * choice on a plan or investigation authorizes, who builds it,
  * and what the builder starts from. The host decides none of it - it
  * records the choice, the answers and the basis, and mints the brief - so
  * the judgment is the agents', stated in ONE text every persona includes
- * exactly once beside `CARD_REPLY`, filtered by reader under FI3-566. Until v4.40 it was restated in the
- * Firstmate core, three `CARD_AUTHORING` paragraphs, `CARD_REPLY`, the
+ * exactly once beside `CARD_REPLY`, filtered by reader under an earlier task. Until v4.40 it was restated in the
+ * GM core, three `CARD_AUTHORING` paragraphs, `CARD_REPLY`, the
  * sequences seed and the brief's basis section, in three vocabularies;
  * `piResources.test.ts` pins that none of them repeats a sentence of it.
  */
 const HANDOFF_PARTS: readonly InstructionPart[] = [
   "HANDOFF",
-  // INF-6570's budget card, the captain's choice: a crewmate reads what only
+  // An earlier task's budget card, the person's choice: a helper reads what only
   // a planner needs in its answer-shape section and what only a builder
   // needs in its basis section; its prompt keeps the question-card flags and
-  // the merge line every crewmate needs.
-  // INF-10098: what only a plan's choice, a saved build or authorized
-  // work to start needs is the first mate's plans guide, read at that
+  // the merge line every helper needs.
+  // What only a plan's choice, a saved build or authorized
+  // work to start needs is the GM's plans guide, read at that
   // moment; its prompt keeps the consent lines every turn needs.
   readBy(
     ["plans", "answer"],
     `A read-only planner defaults a product change to "${APPROVE_AND_BUILD}" and an operation to "${START_THE_NEXT_STEP}", beside "${SAVE_AND_DEFER}" and "${ABANDON}", with changes by reply. Read-only limits the planner, not its authorized successor.`,
   ),
-  crewOnly(
+  studioOnly(
     "Declare asking true on a question card and design_only true for design-only exploration. Do not guess either from sentences, and repeat it on a revision.",
   ),
   readBy(
-    ["firstmate", "basis"],
+    ["gm", "basis"],
     "Acceptance queues approved plan pieces (when-ready); the host starts each as its prerequisites clear. It authorizes no credential command, permission change, merge, or repair outside the approved work; fixing the approved work's own failures is part of building it. Backlog (on-request) waits for the user's word; do not requeue a piece they moved there without fresh authorization. At a user-only action, its helper asks on a card, unless it is a plan's step already its own task; design-only limits even a filed build.",
   ),
   readBy(
@@ -365,7 +367,7 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
   ),
   readBy(
     ["answer"],
-    "Careful review is never an option of another question. On a plan card that declares parts, one included, the app draws a careful review tick on each change part's row, never an answer part's, beside the answer a part's when names, and the body asks no careful question: give each part you recommend a careful review of its reason in review, which ticks it and marks it recommended. A plan card that builds work without declaring parts asks one optional checkbox question listing each piece for careful review, a lone piece too, its fieldset data-inf-options-only: none ticked means none; write each piece you recommend, with a reason, checked and marked data-inf-recommended: the one exception to choices arriving unpicked.",
+    "Careful review is never an option of another question. On a plan card that declares parts, one included, the app draws a careful review tick on each change part's row, never an answer part's, beside the answer a part's when names, and the body asks no careful question: give each part you recommend a careful review of its reason in review, which ticks it and marks it recommended. A plan card that builds work without declaring parts asks one optional checkbox question listing each piece for careful review, a lone piece too, its fieldset data-gm-options-only: none ticked means none; write each piece you recommend, with a reason, checked and marked data-gm-recommended: the one exception to choices arriving unpicked.",
   ),
   readBy(
     ["answer"],
@@ -380,18 +382,18 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
   ),
   readBy(
     ["answer"],
-    "A planner never edits product code: on an approval by reply it reports the approval words and current settings with needs_firstmate, for the GM to start implementation grounded on its answer.",
+    "A planner never edits product code: on an approval by reply it reports the approval words and current settings with needs_gm, for the GM to start implementation grounded on its answer.",
   ),
   plansOnly(
     "Once implementation is authorized, the GM starts the builder without planning again, naming the answer's task as basis - the chosen plan or investigation - and the host carries its report, card, thread, choice and latest answers into the builder's brief.",
   ),
   readBy(
-    ["firstmate", "answer", "basis"],
+    ["gm", "answer", "basis"],
     "Latest submitted values supersede earlier ones. Actual submissions override proposal defaults and old unresolved report prose; do not re-ask saved answers. Every planned or recovered builder keeps the full accepted specification and actual selections, not a digest.",
   ),
   readBy(
     ["basis"],
-    "The builder records and acknowledges the resolved implementation spec before product edits, without reopening approval, and separates product settings from demo-only theme, sample crew, layout and playback.",
+    "The builder records and acknowledges the resolved implementation spec before product edits, without reopening approval, and separates product settings from demo-only theme, sample studio, layout and playback.",
   ),
   readBy(
     ["plans", "basis"],
@@ -418,23 +420,23 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
     "A hold the user stated remains a hold: resolve its concrete prerequisite, record link_tasks blocks from it to the successor in this turn, and keep the successor on request. Record waits, never invent one.",
   ),
   readBy(
-    ["firstmate", "answer", "basis"],
+    ["gm", "answer", "basis"],
     "A consequential unanswered question needs a reachable specific question, not a generic permission wait.",
   ),
   // Inline, not in the plans guide: a question turn is not a plans-guide moment, and without
-  // this line the first mate put the question on no task (live evaluation, INF-10098).
+  // this line the GM put the question on no task (live evaluation).
   readBy(
-    ["firstmate"],
+    ["gm"],
     "If the planner has closed and the builder has not started, the GM emits the question on the open parent or successor.",
   ),
   // Inline, not in a guide: a note rides any choice or reply, and on Dec 9 one note on a run card
-  // row reached four plan briefs in a turn no guide's moment named (INF-11399).
+  // row reached four plan briefs in a turn no guide's moment named.
   readBy(
-    ["firstmate"],
+    ["gm"],
     "A user's note goes only to the task or item its Pointed at place names. When that place leaves it open, the GM asks in that card's thread which item the note means before filing, briefing or steering anything with it; it never copies one note into several briefs or states a place the note did not give. When the user says a note reached the wrong task, the GM reads where it was written before telling any task to drop it, then searches the tasks for the note's words and takes it out of every task that place does not name.",
   ),
   "Never steer an unstarted builder or closed planner; steer only an active author who can revise its card.",
-  readBy(["firstmate", "basis"], "Start bounded work only when the settled scope authorizes it."),
+  readBy(["gm", "basis"], "Start bounded work only when the settled scope authorizes it."),
   plansOnly(
     "For authorized ready unstarted work, reuse the successor. If its basis is missing, call update_task basis first, read success, then call update_task start_now separately in this same turn. Never combine them or stop at attachment alone. On refusal, repair the reason or record the real dependency; claim no start. If no successor exists, spawn it (or create then start it) with shape.basis and the implement constraint.",
   ),
@@ -450,12 +452,12 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
 ];
 
 export const HANDOFF = renderInstructions(HANDOFF_PARTS);
-export const FIRSTMATE_HANDOFF = renderInstructions(HANDOFF_PARTS, "firstmate");
-/** The first mate's plans guide: what a plan's choice, a saved build or authorized work to start asks of it. */
-export const FIRSTMATE_PLANS_GUIDE = renderInstructions(HANDOFF_PARTS, "plans");
-/** The first mate's outside actions guide: an action that waits on work finishing, and tag waits. */
-export const FIRSTMATE_OUTSIDE_ACTIONS_GUIDE = renderInstructions(HANDOFF_PARTS, "outside-actions");
-export const CREWMATE_HANDOFF = renderInstructions(HANDOFF_PARTS, "crewmate");
+export const GM_HANDOFF = renderInstructions(HANDOFF_PARTS, "gm");
+/** The GM's plans guide: what a plan's choice, a saved build or authorized work to start asks of it. */
+export const GM_PLANS_GUIDE = renderInstructions(HANDOFF_PARTS, "plans");
+/** The GM's outside actions guide: an action that waits on work finishing, and tag waits. */
+export const GM_OUTSIDE_ACTIONS_GUIDE = renderInstructions(HANDOFF_PARTS, "outside-actions");
+export const HELPER_HANDOFF = renderInstructions(HANDOFF_PARTS, "helper");
 /** What a planner reads of the hand-over, in its answer-shape section. */
 export const ANSWER_HANDOFF = renderInstructions(HANDOFF_PARTS, "answer");
 /** What a builder reads of the hand-over, in the basis section of the answer it builds on. */
@@ -464,7 +466,7 @@ export const BASIS_HANDOFF = renderInstructions(HANDOFF_PARTS, "basis");
 /**
  * How to CALL the tool: the descriptor's shared half. Kept small on purpose -
  * the Claude transport serves at most 2,048 characters of a tool description,
- * and no app tool describes a nested parameter, so anything a Claude crewmate
+ * and no app tool describes a nested parameter, so anything a Claude helper
  * must read lives here or in a top-level parameter, never in a nested one.
  */
 export function cardMechanics(mode?: AppToolWordsMode): string {
@@ -472,7 +474,7 @@ export function cardMechanics(mode?: AppToolWordsMode): string {
     "Show the user a card: with actions it is a decision, without them a note.",
     "A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.",
     "An action's effect is what the host does on the click; with no effect the click returns to you as a message. merge merges a PR or local-only branch, and its after closes or continues the task; settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits; open settings/subscriptions navigates; danger true renders a destructive choice.",
-    "body is a raw HTML fragment: send tags, never entity-escaped markup. A footer button is the one send and carries every named field in the body; a body button may name a declared action with data-inf-action.",
+    "body is a raw HTML fragment: send tags, never entity-escaped markup. A footer button is the one send and carries every named field in the body; a body button may name a declared action with data-gm-action.",
     `Optional id: namespaced kebab-case. Reuse an open card's id to revise it in place when new information augments or overlaps it; a distinct finding is a new card, and an obsolete one closes with ${appTool("close_card", mode)}.`,
   ].join(" ");
 }
@@ -480,53 +482,53 @@ export function cardMechanics(mode?: AppToolWordsMode): string {
 export const CARD_MECHANICS = cardMechanics("tools");
 
 /**
- * What a crewmate's descriptor adds: the outcome card it emits when
- * the brief's definition of done is met. A crewmate's cards attach to its own
+ * What a helper's descriptor adds: the outcome card it emits when
+ * the brief's definition of done is met. A helper's cards attach to its own
  * task by construction, so it never passes task_id.
  *
- * Trimmed to its constraints at v3.6 (captain lock 3, audit 4.4b rows 2 and
- * 3): the crewmate declares the merge, and the HOST attaches the completion
+ * Trimmed to its constraints at v3.6 (person lock 3, audit 4.4b rows 2 and
+ * 3): the helper declares the merge, and the HOST attaches the completion
  * buttons themselves from the task's posture and work status
- * (`CrewSupervisor.completionActions`) - the labels, the danger style and the
+ * (`StudioSupervisor.completionActions`) - the labels, the danger style and the
  * discard's `confirm` are facts the host holds and an agent was transcribing.
  * The body dictation went with them: "what each option does" described fixed
  * words for fixed buttons the model no longer writes.
  */
-export const CREWMATE_CARD_ADDENDUM = [
+export const HELPER_CARD_ADDENDUM = [
   "For finished change work (not a plan's preview, review or internal step), show the outcome on a card before reporting. Ask every merge on a merge card, one per pull request: one merge action, risk and required_actions ([] when none); the host attaches buttons, so declare no others or labels, and with autonomy on merges it at green. Without a merge, emit a factual note with no merge action. A task that builds in place shows its story on a note with no actions, which stays until the user presses its Got it.",
   "No merge or settle effects on intermediate questions; reuse an open merge card's id. Settle questions before a merge card or close unneeded ones. A continuing merge wakes you once merged; no other merge or settle click comes back to you as a steer.",
-  // INF-8284: a new card waits for its crewmate's close-out, so a card the
-  // captain needs while the turn goes on never showed.
+  // A new card waits for its helper's close-out, so a card the
+  // person needs while the turn goes on never showed.
   "A new card shows at your next report or turn end: after one the user needs mid-turn, report at once, then keep working.",
 ].join(" ");
 
 /**
- * What the Firstmate's descriptor adds (task-system P1, attach first): whose
- * card it is and which task it names, and what reaches the Firstmate
+ * What the GM's descriptor adds (task-system P1, attach first): whose
+ * card it is and which task it names, and what reaches the GM
  * from a settle effect or a dismissal. At v3.6 the never-author-a-merge-card
- * rule is the HOST's refusal rather than prose alone (captain lock 3, audit
- * 4.4b row 9: on 2026-09-19 the Firstmate steered four crewmates to emit
+ * rule is the HOST's refusal rather than prose alone (person lock 3, audit
+ * 4.4b row 9: on 2026-09-19 the GM steered four helpers to emit
  * their completion cards and emitted its own merge card beside each of
  * them). Since v4.59 it repeats neither the persona (where the task id comes
- * from) nor `CARD_MECHANICS` (what an effect-free click does). Since INF-490
+ * from) nor `CARD_MECHANICS` (what an effect-free click does). Since an earlier task
  * the two refusals a carded task earns (`steerNotAnswerRefusal`,
- * `crewmateOwesCompletionRefusal`) are said by the refusals alone. Since
- * INF-2714 every first mate card is its own, headed first mate: a note names
+ * `helperOwesCompletionRefusal`) are said by the refusals alone. Since
+ * an earlier task every GM card is its own, headed GM: a note names
  * its tasks only in its words and `related` (`NOTE_NAMES_TASK_REFUSAL`), and
  * task_id stays on a decision whose buttons act on the task.
  */
-export const FIRSTMATE_CARD_ADDENDUM = [
+export const GM_CARD_ADDENDUM = [
   "Your cards are headed GM. Pass task_id only when the buttons act on that task, as a merge or settle effect needs, or with review_task_id; a decision without it becomes its own decision task waiting on the user.",
   "The host runs merge or settle effects and reports the outcome; a dismissed card does not wake you - the next context block lists it.",
 ].join(" ");
 
-export function crewmateEmitCardDescription(mode?: AppToolWordsMode): string {
-  return `${cardMechanics(mode)} ${CREWMATE_CARD_ADDENDUM}`;
+export function helperEmitCardDescription(mode?: AppToolWordsMode): string {
+  return `${cardMechanics(mode)} ${HELPER_CARD_ADDENDUM}`;
 }
 
-export const CREWMATE_EMIT_CARD_DESCRIPTION = crewmateEmitCardDescription("tools");
+export const HELPER_EMIT_CARD_DESCRIPTION = helperEmitCardDescription("tools");
 
-export const FIRSTMATE_EMIT_CARD_DESCRIPTION = `${CARD_MECHANICS} ${FIRSTMATE_CARD_ADDENDUM}`;
+export const GM_EMIT_CARD_DESCRIPTION = `${CARD_MECHANICS} ${GM_CARD_ADDENDUM}`;
 
 /**
  * The cap the Claude transport truncates a tool description at, measured
@@ -538,10 +540,10 @@ export const FIRSTMATE_EMIT_CARD_DESCRIPTION = `${CARD_MECHANICS} ${FIRSTMATE_CA
 export const CLAUDE_TOOL_DESCRIPTION_CAP = 2_048;
 
 /**
- * The crewmate's `risk` (FI3-1127's plan; docs/card-authoring.md "The risk
- * chart"): a top-level parameter, so its words reach a Claude crewmate
+ * The helper's `risk` (a plan; docs/card-authoring.md "The risk
+ * chart"): a top-level parameter, so its words reach a Claude helper
  * whole, and the dimensions' level words come from the one table the card's
- * notes read (`RISK_WORDS`). Only a crewmate's schema carries it.
+ * notes read (`RISK_WORDS`). Only a helper's schema carries it.
  */
 const RISK_PARAM = [
   `Required on your own change's merge card, allowed on one naming a reviewed pull request, nowhere else: your assessment of the change's risk.`,
@@ -556,11 +558,11 @@ const RISK_PARAM = [
 /**
  * The one parameter table both runtimes' schemas are built from, so the
  * typebox (Pi) and zod (Claude) shapes cannot drift: same fields, same
- * words. `task_id` and `related` exist only in the Firstmate's schema,
- * and `risk` only in a crewmate's.
+ * words. `task_id` and `related` exist only in the GM's schema,
+ * and `risk` only in a helper's.
  *
  * Only TOP-LEVEL parameters are described (contract v4.59). The Claude
- * transport served no nested description until INF-744 (audit 4.3a finding
+ * transport served no nested description until an earlier task (audit 4.3a finding
  * 2; the SDK's own tool server dropped them), so since v4.13 each rule of
  * `action`, `settle` and `open` has been carried by `actions` or by
  * `CARD_MECHANICS`; the nested copies a Pi seat also read
@@ -575,22 +577,22 @@ function actionsEffects(mode?: AppToolWordsMode): string {
 const ACTIONS_EFFECTS = actionsEffects("tools");
 const ACTIONS_OPEN_TARGETS =
   " or kind open with target settings|subscriptions|projects and sign_in naming the host whose sign-in the projects section starts, exactly as a not-signed-in refusal's way names it; section and item with target settings open one Settings row with its control ringed, such as integrations and inbox for the HeyGM command switch";
-/** A crewmate's reader for an account's allowance reader sheet (docs/quota.md, "Offering a reader"). */
+/** A helper's reader for an account's allowance reader sheet (docs/quota.md, "Offering a reader"). */
 const ACTIONS_OPEN_READER = `${ACTIONS_OPEN_TARGETS}; reader_account (an account id) and reader_command with target subscriptions open that account's allowance reader sheet filled in, which only the user's Save sets.`;
 /**
- * The Firstmate's open effect also makes a Choose folder button (docs/fleet.md,
+ * The GM's open effect also makes a Choose folder button (docs/fleet.md,
  * "A folder that is not there") and opens Wrapped (docs/usage.md, "The December door").
  */
 const ACTIONS_OPEN_FOLDER = `${ACTIONS_OPEN_TARGETS}; folder true with target projects makes a Choose folder button, adding the folder the user picks as a project; target wrapped opens the user's Wrapped picture; an ask to see it gets a decision defaulting to Open Wrapped.`;
 
 /**
- * A put-off choice ("Not until…", INF-3846 piece 3): the app keeps the card
+ * A put-off choice ("Not until…"): the app keeps the card
  * and raises the same card again, so its author sets no reminder of its own.
  */
 const ACTIONS_UNTIL =
   " until on an action with no effect offers Not until: kind close with task (a task key; back when that task closes, merged or not), date with at (an ISO time), event with integration, event and filter (any event an automation rule can wait for) or word (back when the user asks). A rule raises the same card then; set no reminder.";
 
-export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
+export function studioCardActionsDescription(mode?: AppToolWordsMode): string {
   return `${actionsEffects(mode)} or kind request_write with ask naming the id a ${appTool("github_write", mode)} answer said it kept;${ACTIONS_OPEN_READER}${ACTIONS_UNTIL}`;
 }
 
@@ -598,42 +600,41 @@ export const CARD_PARAMS = {
   title: "Sentence-case title of at most 8 everyday words",
   body: "Raw HTML fragment",
   /**
-   * The first mate's body, which `CARD_MECHANICS` already says is a raw
+   * The GM's body, which `CARD_MECHANICS` already says is a raw
    * HTML fragment, so its row says only what leaving it out does: a reply
-   * alone, the card kept as it is (INF-6128: with a body required, a
+   * alone, the card kept as it is (with a body required, a
    * placeholder sent beside an answer replaced the card's own). The id it
    * writes under is the about line's; the refusal names it when missing.
-   * It and `firstmateTitle` each fit `templatePlaceholder` word for word
+   * It and `gmTitle` each fit `templatePlaceholder` word for word
    * (`TEMPLATE_PLACEHOLDER_MAX` characters, no quote or angle bracket), so
-   * emit's call template serves them to a first mate on commands, whose
+   * emit's call template serves them to a GM on commands, whose
    * prompt carries no field descriptions: worded past that limit as "Leave
    * it and title out to write only reply", it showed as `--body "<body>"`,
-   * and a Claude first mate on commands sent the card's body with every
-   * sign-off and settle reply (INF-16635).
+   * and a Claude GM on commands sent the card's body with every
+   * sign-off and settle reply.
    */
-  firstmateBody: "Leave it out to write only reply; the card stays as it is.",
+  gmBody: "Leave it out to write only reply; the card stays as it is.",
   /**
-   * The first mate's title, optional only for a reply alone, which writes a
-   * line under a card the host already titled (INF-15553); a body sent
-   * without one is refused (`FIRSTMATE_TITLE_REFUSAL`).
+   * The GM's title, optional only for a reply alone, which writes a
+   * line under a card the host already titled; a body sent
+   * without one is refused (`GM_TITLE_REFUSAL`).
    */
-  firstmateTitle: "Short sentence-case title; a reply alone may leave it out.",
-  firstmateSignsOff:
+  gmTitle: "Short sentence-case title; a reply alone may leave it out.",
+  gmSignsOff:
     "With reply alone and answers_message on your own card: ends it as read, as Done does, so the message it answers counts it. close_card withdraws it and answers nothing.",
-  firstmateSettles:
-    "With reply alone and answers_message on your own decision, as CARD REPLIES says.",
-  firstmatePutsOff:
+  gmSettles: "With reply alone and answers_message on your own decision, as CARD REPLIES says.",
+  gmPutsOff:
     "With reply alone and answers_message on your own card when the user's words ask to see it later: the moment, as an action's until; a date's at carries its offset.",
   /**
-   * Served to the first mate before any call, with the rule its refusal
+   * Served to the GM before any call, with the rule its refusal
    * carries (`ANSWERS_MESSAGE_REFUSAL_HINT`): a message's id written here
    * unquoted makes the whole call unreadable, and every runtime's model client
    * refuses that before the app's tool or its refusal runs, so only words
    * served before the call reach it; the no-card answer retry
-   * (`renderAnswerMissing`) says it again. Only the first mate is served
+   * (`renderAnswerMissing`) says it again. Only the GM is served
    * message ids (`open_asks`, `ask_id`) to put here.
    */
-  firstmateAnswersMessage:
+  gmAnswersMessage:
     "The user's line number it answers, as a wake or the card's thread gives it, such as 5897; a message's id goes in ask_id. A message typed outside any card has none: leave this out.",
   id: "Stable kebab-case id",
   asks_again:
@@ -653,26 +654,25 @@ export const CARD_PARAMS = {
     "True when the card delivers the requested result, even if it offers further work. Not for a prerequisite question or consent; repeat on each revision.",
   review_task_id: "Review task relayed here; must review task_id. The app labels its findings.",
   related: "Tasks it mentions, by id or key; each one's record links to it",
-  firstmateValidationRequest:
+  gmValidationRequest:
     "With task_id, binds an ordinary approval action to that task's recorded gap requests by id (the rest of one version in gaps). The app draws each gap's check; the user's click accepts the ticked gaps on that task, as its builder's gap card does. Never beside a merge or write.",
   /**
-   * A crewmate card's live reads (docs/ui-plugins.md "A card's reads"): the
+   * A helper card's live reads (docs/ui-plugins.md "A card's reads"): the
    * same reads a custom panel's manifest names, through the same bridge.
-   * Top-level parameters, so a Claude crewmate reads them whole.
+   * Top-level parameters, so a Claude helper reads them whole.
    */
-  reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. inf.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again.`,
+  reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. gm.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again.`,
   /**
-   * The first mate's three (docs/live-prototype-security.md, "Who may
+   * The GM's three (docs/live-prototype-security.md, "Who may
    * declare"): a few words each, since its fixed context pays for every one
-   * on every request (tests/firstmate-fixed-context.test.ts); the refusals
+   * on every request (tests/gm-fixed-context.test.ts); the refusals
    * name the reads, views and folders a card may use.
    */
-  firstmateReads:
-    "Reads its script may inf.subscribe to while open, as a panel manifest names them",
-  firstmateSql: "Published views its script may query through the sql read while open",
-  firstmateFiles:
+  gmReads: "Reads its script may gm.subscribe to while open, as a panel manifest names them",
+  gmSql: "Published views its script may query through the sql read while open",
+  gmFiles:
     "Files to save, by absolute path in the evidence folder of a task in task_id or related, as body pictures",
-  sql: `Optional: views of the app's record this card's script may query, v_feed_v1 or one \`${appTool("sql", "commands")} --help\` names, through inf.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
+  sql: `Optional: views of the app's record this card's script may query, v_feed_v1 or one \`${appTool("sql", "commands")} --help\` names, through gm.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
 } as const;
 
 function pinnableSentences(text: string): string[] {

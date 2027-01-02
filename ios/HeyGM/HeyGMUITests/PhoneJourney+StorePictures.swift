@@ -22,9 +22,9 @@ extension PhoneJourney {
         try await join()
         if pad { XCTAssertTrue(phoneSidebar(app).waitForPresence(timeout: 10), app.debugDescription) }
 
-        // The first mate and its crew, after the launch video's ask.
+        // The GM and its studio, after the launch video's ask.
         _ = try await home("launch-stage", body: "hero")
-        let landing = app.buttons["crew-task-launch-landing"]
+        let landing = app.buttons["studio-task-launch-landing"]
         XCTAssertTrue(landing.waitForPresence(timeout: 30), app.debugDescription)
         let reply = app.descendants(matching: .any)["last-turn-reply"]
         XCTAssertTrue(reply.waitForPresence(timeout: 10), app.debugDescription)
@@ -33,16 +33,16 @@ extension PhoneJourney {
             side("Panels")
             XCTAssertTrue(app.webViews.staticTexts["Club miles"].waitForPresence(timeout: 60), app.debugDescription)
         }
-        // The crew orbits the first mate, so the screen holds still around the reply under it.
+        // The studio orbits the GM, so the screen holds still around the reply under it.
         try await still(reply)
         picture("store-hero")
 
-        // Tasks: three waiting on the captain and the eight launch tasks at work.
+        // Tasks: three waiting on the person and the eight launch tasks at work.
         if pad { side("Tasks") } else { tab("Tasks") }
         let working = app.buttons["task-launch-landing"]
         XCTAssertTrue(working.waitForPresence(timeout: 10), app.debugDescription)
         try await still(working)
-        picture("store-crew")
+        picture("store-studio")
         if !pad { tab("Home") }
 
         // The deck: the plan card first, two more behind it.
@@ -83,14 +83,14 @@ extension PhoneJourney {
         picture("store-panels")
         if !pad { tab("Home") }
 
-        // Three computers' crews, and one crewmate's summary naming its computer and model.
+        // Three computers' studios, and one helper's summary naming its computer and model.
         _ = try await home("launch-stage", body: "vendor")
         if pad { side("Tasks") }
-        let social = app.buttons["crew-task-launch-social"]
+        let social = app.buttons["studio-task-launch-social"]
         XCTAssertTrue(social.waitForPresence(timeout: 30), app.debugDescription)
         // The scene is wider than a phone and centers on this computer, so a slow drag brings the Linux VPS's
-        // formation, where the social crewmate orbits, to the middle of the screen.
-        let scene = app.scrollViews["crew-scene"].firstMatch
+        // formation, where the social helper orbits, to the middle of the screen.
+        let scene = app.scrollViews["studio-scene"].firstMatch
         let linux = app.buttons.matching(NSPredicate(format: "label == %@", "Linux VPS")).firstMatch
         XCTAssertTrue(linux.waitForPresence(timeout: 30), app.debugDescription)
         let shift = linux.frame.midX - scene.frame.midX
@@ -102,7 +102,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in social.isHittable }, object: nil, timeout: 60), .completed,
                        app.debugDescription)
         tapOnPhone(social, orbiting: true)
-        let preview = app.otherElements["crew-preview"]
+        let preview = app.otherElements["studio-preview"]
         XCTAssertTrue(preview.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(preview.staticTexts["Write three social posts"].waitForPresence(timeout: 10), app.debugDescription)
         try await still(preview)

@@ -4,7 +4,7 @@ import { passed, setup } from "../../../tests/helpers/batchesHarness";
 import type { ForgeCheck, ForgeCheckState } from "../forge";
 import { BATCH_WORKFLOWS_WAIT_MS } from "./workflows";
 
-// Intent: INF-11058's daily velocity review, fix 1 as the captain checked it, "App change:
+// Intent: An earlier task's daily velocity review, fix 1 as the person checked it, "App change:
 // merge a batch only after its own checks ran". A batch merged once its three fast
 // pull_request_target workflows had passed, 63 seconds before GitHub registered its
 // pull_request runs, its batch workflow among them, which then failed. The rule, in one
@@ -17,7 +17,7 @@ import { BATCH_WORKFLOWS_WAIT_MS } from "./workflows";
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -25,7 +25,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",

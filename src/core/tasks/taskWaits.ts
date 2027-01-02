@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { levelName } from "@shared/levelWords";
 import { providerLabel, type Slot, slotSchema } from "@shared/modelSlots";
-import type { CrewStop } from "@shared/tasks";
+import type { StudioStop } from "@shared/tasks";
 import type { TaskWait } from "@shared/taskWaits";
 import type { AccountHold, WorkPosture } from "@shared/workPosture";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -23,7 +23,7 @@ export type TaskWaitFacts = {
 
 /**
  * A task another one waits on, by key, marked when it cannot end by itself:
- * dropped, or open with nothing running yet (INF-8950 finding 7), so a
+ * dropped, or open with nothing running yet, so a
  * reader of the wait sees it will not close until someone starts it.
  */
 export function waitedTaskWords(
@@ -38,7 +38,7 @@ export function waitedTaskWords(
 
 /**
  * The level a level gate waits for, read from its ref (`bucket:high`), so
- * its wait names the level in the captain's words, never the saved value.
+ * its wait names the level in the person's words, never the saved value.
  * A bucket ref no level reads, which intake refuses, names none.
  */
 export function gateLevel(ref: string | undefined): Slot | undefined {
@@ -48,16 +48,16 @@ export function gateLevel(ref: string | undefined): Slot | undefined {
 }
 
 /**
- * Where a crew filing stands (docs/task-graph.md, "The quiet ledger"):
- * `unread` while the first mate has left no verdict on it, `yours` once it
- * has, which leaves the filing to the captain's Start. Derived at every
+ * Where a studio filing stands (docs/task-graph.md, "The quiet ledger"):
+ * `unread` while the GM has left no verdict on it, `yours` once it
+ * has, which leaves the filing to the person's Start. Derived at every
  * read from the record and never stored, so a verdict written or cleared
  * moves it at once.
  */
-export type CrewFilingState = "unread" | "yours";
+export type StudioFilingState = "unread" | "yours";
 
-/** The words of a crew filing's wait, in the reader's language. */
-export function crewFilingWaitWords(state: CrewFilingState): string {
+/** The words of a studio filing's wait, in the reader's language. */
+export function studioFilingWaitWords(state: StudioFilingState): string {
   return state === "unread" ? m.taskQueueWaitFilingUnread() : m.taskQueueWaitFilingYours();
 }
 
@@ -71,12 +71,12 @@ export function taskWaitsOf(input: {
   decision: boolean;
   /** It has parts of its own, which do its work; absent counts as none. */
   parts?: boolean;
-  /** It was handed to the first mate, who does it with no Start. */
+  /** It was handed to the GM, who does it with no Start. */
   handed?: boolean;
-  /** Its crew filing state (`crewFilingStateOf`), which names its wait for Start. */
-  filing?: CrewFilingState;
-  /** The stop its crew declared, which keeps it in the backlog (#357). */
-  stop?: CrewStop;
+  /** Its studio filing state (`studioFilingStateOf`), which names its wait for Start. */
+  filing?: StudioFilingState;
+  /** The stop its studio declared, which keeps it in the backlog (#357). */
+  stop?: StudioStop;
 }): TaskWait[] {
   const { record, holding, since, posture, facts, decision, parts, handed, filing, stop } = input;
   if (record.status !== "open" && record.status !== "active") return [];
@@ -162,7 +162,7 @@ export function taskWaitsOf(input: {
     waits.push({
       id: "start",
       kind: "start",
-      // A started task's hold names what it waits for (INF-5145).
+      // A started task's hold names what it waits for.
       label:
         record.status === "open"
           ? "Scheduled start"
@@ -175,17 +175,17 @@ export function taskWaitsOf(input: {
   if (
     decision ||
     (record.status === "open" && askingDecision(record) !== null) ||
-    (posture?.state === "idle" && posture.reason === "captain")
+    (posture?.state === "idle" && posture.reason === "person")
   )
     waits.push({
       id: "decision",
       kind: "decision",
       label: "Waiting for your decision",
-      ...(delivery?.captainWait ? { since: delivery.captainWait.at } : {}),
+      ...(delivery?.personWait ? { since: delivery.personWait.at } : {}),
     });
   // A parent's parts do its work and it has no Start, so it never waits for
-  // one: its record names what its parts do (INF-6805's plan, item 2). A task
-  // handed to the first mate is being done and waits for no Start either.
+  // one: its record names what its parts do (a plan, item 2). A task
+  // handed to the GM is being done and waits for no Start either.
   if (
     (record.status === "open" && record.startPolicy === "on-request" && !parts && !handed) ||
     (record.status === "active" && record.backlogSince != null)
@@ -197,9 +197,9 @@ export function taskWaitsOf(input: {
       label: stop
         ? stop.by === "review"
           ? m.taskStatusStoppedByReview({ review: stop.review ?? "", why: stop.why })
-          : m.taskStatusStoppedByCrewmate({ why: stop.why })
+          : m.taskStatusStoppedByHelper({ why: stop.why })
         : filing
-          ? crewFilingWaitWords(filing)
+          ? studioFilingWaitWords(filing)
           : "Waiting for Start",
       ...(record.backlogSince != null
         ? { since: record.backlogSince }

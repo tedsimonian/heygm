@@ -63,7 +63,7 @@ export const SECRET_GIVE_WORDS = {
   get asksHere() {
     return m.secretsGiveAsksHere();
   },
-  /** For a window from before this Allow: where to press it, by whether the first mate's computer can confirm. */
+  /** For a window from before this Allow: where to press it, by whether the GM's computer can confirm. */
   noAllow: (confirmsHere: boolean) =>
     confirmsHere ? m.secretsGiveNoAllow() : m.secretsGiveNoAllowUpdate(),
   /** The system's own confirmation, which names what the one Allow covers. */

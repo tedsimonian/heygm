@@ -2,7 +2,7 @@ import type { ClassifierContext } from "@earendil-works/pi-ai";
 import { classify } from "@earendil-works/pi-ai/api/typesafe-system-one";
 import { getBuiltinClassifierModel } from "@earendil-works/pi-ai/providers/all";
 import { type DecisionOffering, decisionProviderName } from "@shared/decisions";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import { OPENCODE_GO_PROVIDER_ID } from "@shared/providers";
 import {
   BODY_LIMIT_BYTES,
@@ -104,9 +104,9 @@ function reportedBy(bytes: Uint8Array): {
 function usageOf(
   result: ClassifierResult,
   reported: ReturnType<typeof reportedBy>,
-): FmUsage | undefined {
+): GmUsage | undefined {
   const reportedCost = reported.cost;
-  const counts: FmUsage = result.usage
+  const counts: GmUsage = result.usage
     ? {
         ...(reported.input ? { input: result.usage.input } : {}),
         ...(reported.output ? { output: result.usage.output } : {}),
@@ -228,7 +228,7 @@ export async function classifyTypeSafe(input: {
     { ...known, id: input.model, cost: { ...known.cost, input: TYPESAFE_INPUT_PRICE_PER_MTOK } },
     input.context,
     {
-      apiKey: "firstmate-decision-availability-only",
+      apiKey: "gm-decision-availability-only",
       env: {},
       maxRetries: 0,
       signal: input.signal,

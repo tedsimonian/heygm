@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { hostEnv } from "../../src/core/hostEnv";
 import { scratchDir } from "./scratchDirs";
 
-/** INF-259: disposable, real X.509 readings, never tracked certificate/key files. */
+/** Disposable, real X.509 readings, never tracked certificate/key files. */
 export function phoneCertificateFixture(): Record<string, X509Certificate> {
   const root = scratchDir("phone-certificates-");
   const run = (args: string[]) =>

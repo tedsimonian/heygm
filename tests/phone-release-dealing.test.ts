@@ -32,7 +32,7 @@ import {
 import { downloadArtifactFolder } from "./helpers/downloadArtifact";
 import { loadYamlFile, root, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-7079's fix 5, the captain's words: "Split TestFlight's every-device phone check into jobs of about 20 minutes
+// The person's words: "Split TestFlight's every-device phone check into jobs of about 20 minutes
 // that run side by side, as branch phone checks already are". This runs the phone release call's own dealing step,
 // the chooser at the project's source, and hands its output to phone.yml's native job as GitHub would.
 
@@ -201,10 +201,10 @@ describe("the phone release's dealt call", () => {
     }
   });
 
-  // INF-7175: dealt, no job's gate writes the record of every part's time on every device that the release's one job
+  // Dealt, no job's gate writes the record of every part's time on every device that the release's one job
   // wrote, so the part-times job joins the times each job kept. Each job's gate keeps them where its upload reads them,
   // the join's download lays out the jobs' artifacts as download-artifact does, and the join step runs as GitHub runs
-  // it. The minutes are the recorded part times the chooser deals by. INF-7181: nor its part-work.json, which the same
+  // it. The minutes are the recorded part times the chooser deals by. Nor its part-work.json, which the same
   // job joins from the work each job kept; each pass's work is its part's recorded amount, a part on the Mac reading none.
   it("joins the times and work its dealt jobs kept into one part-times.json and part-work.json of every part on every device", () => {
     const dir = mkdtempSync(join(tmpdir(), "phone-release-"));

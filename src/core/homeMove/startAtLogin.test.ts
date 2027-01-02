@@ -5,15 +5,15 @@ import { HOME_ARRIVE_ORDER, HOME_MOVE_MANIFEST_LINES } from "@shared/homeMove";
 import { saidLine } from "@shared/i18n/said";
 import { describe, expect, it, vi } from "vitest";
 import { destination, finished, move, oldHome } from "../../../tests/helpers/homeMoveHarness";
-import { type RunAgentContext, runAgentAtLogin, setRunAgentAtLogin } from "../helper/runAgent";
+import { type RunAgentContext, runAgentAtLogin, setRunAgentAtLogin } from "../workMode/runAgent";
 import { HOME_ARRIVING_DIR, type HomeAtLogin } from "./arriving";
 import { movedToTell } from "./movedToTell";
 
 /**
- * Start at login on the computer a first mate moves to, the captain's answer
- * to INF-13729's finding 2: the Ready list "adds one choice", on by default,
+ * Start at login on the computer a GM moves to, the person's answer
+ * to an earlier task: the Ready list "adds one choice", on by default,
  * "the arrival turns Start at login on there", and "the arrival line in
- * Activity says whether the first mate starts at login on its new computer".
+ * Activity says whether the GM starts at login on its new computer".
  * The switch there is a Mac's own files, set and read by the command's code.
  */
 
@@ -25,7 +25,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Real git, SQLite backups and files crossing between two folders, as homeMove.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
 
-/** A Mac's Start at login for a first mate on `homeData`: the agent file's own place. */
+/** A Mac's Start at login for a GM on `homeData`: the agent file's own place. */
 function macLogin(homeData: string, homeDir: string): HomeAtLogin {
   const context: RunAgentContext = {
     label: "com.example.heygm.run",
@@ -53,7 +53,7 @@ function line(homeData: string): string | null {
   return said ? saidLine(said).text : null;
 }
 
-describe("Start at login on the first mate's new computer", () => {
+describe("Start at login on the GM's new computer", () => {
   it.each([
     { choice: true, says: ON },
     { choice: false, says: OFF },
@@ -89,8 +89,8 @@ describe("Start at login on the first mate's new computer", () => {
   });
 
   /**
-   * The rule, in every case: after a move arrives, the first mate starts at
-   * login on its new computer exactly as the captain chose, or as it was
+   * The rule, in every case: after a move arrives, the GM starts at
+   * login on its new computer exactly as the person chose, or as it was
    * there when the move carried no choice, and Activity says which; a move
    * undone leaves Start at login as it was and Activity nothing to say.
    * Every choice, every state before and every way the arrive can end: 42 cases.

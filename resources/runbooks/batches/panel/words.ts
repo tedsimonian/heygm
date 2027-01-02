@@ -24,9 +24,9 @@ export function stateOf(open: Open): BatchState {
 }
 
 /**
- * Who has a held batch's next step (docs/forge.md, "A held batch"): the crew
+ * Who has a held batch's next step (docs/forge.md, "A held batch"): the studio
  * while something moves it or a rerun declaration names every check the hold
- * names now, the captain while its repair waits on a card of theirs or a
+ * names now, the person while its repair waits on a card of theirs or a
  * setting refuses the merge, a rule, no one, or `stalled` while a repair is
  * recorded but nothing moves it. A copy of `batchHoldState` in
  * src/shared/batches.ts, since a panel imports only its own files; a test
@@ -83,8 +83,8 @@ export function holdState(facts: HoldFacts): HoldState {
   return repair.own ? "own" : "repairing";
 }
 
-/** Whether the crew has the hold, so nothing is asked of the captain. */
-export function crewHolds(state: HoldState): boolean {
+/** Whether the studio has the hold, so nothing is asked of the person. */
+export function studioHolds(state: HoldState): boolean {
   return (
     state === "repairing" ||
     state === "own" ||
@@ -94,7 +94,7 @@ export function crewHolds(state: HoldState): boolean {
   );
 }
 
-/** The standing waits on a task's board row that end by themselves, so its crewmate is waiting, not stopped. */
+/** The standing waits on a task's board row that end by themselves, so its helper is waiting, not stopped. */
 export function waitsByItself(waits: readonly { kind: string }[] | undefined): boolean {
   return (waits ?? []).some((wait) => wait.kind !== "decision" && wait.kind !== "backlog");
 }
@@ -151,7 +151,7 @@ export function holdOf(open: Open, rows: readonly PanelTaskRow[] | null): HoldSt
   return open.hold ? holdState(holdFactsOf(open, open.hold, rows)) : null;
 }
 
-/** Whether the captain's next step is in Settings: a setting, a rule, no repair or nothing moving it. */
+/** Whether the person's next step is in Settings: a setting, a rule, no repair or nothing moving it. */
 export function answersInSettings(state: HoldState | null): boolean {
   return state === "setting" || state === "rule" || state === "none" || state === "stalled";
 }
@@ -163,7 +163,7 @@ export function noOneMoves(state: HoldState): boolean {
 
 /** Whether a hold's sentence names its repair by key. */
 export function namesRepair(state: HoldState): boolean {
-  return crewHolds(state)
+  return studioHolds(state)
     ? state !== "passed"
     : state === "approve" || state === "card" || state === "stalled";
 }
@@ -173,7 +173,7 @@ export function toneOf(open: Open, hold: HoldState | null = null): "busy" | "dan
   const state = stateOf(open);
   if (state === "held") {
     const held = hold ?? (open.hold?.reason === "checks" ? "none" : "rule");
-    if (crewHolds(held)) return "busy";
+    if (studioHolds(held)) return "busy";
     return noOneMoves(held) ? "danger" : "warn";
   }
   if (state === "combining" || state === "opening") return "idle";
@@ -351,9 +351,9 @@ export function stateShort(open: Open, now: number, hold: HoldState | null = nul
       // While the run with the fix has checks running, the clock is that run's, from its push;
       // an older home sends no push time, so its clock stays the hold's.
       const since = fixRunOf(open)?.since ?? null;
-      if (hold && crewHolds(hold) && fixRunActive(open) && since !== null)
+      if (hold && studioHolds(hold) && fixRunActive(open) && since !== null)
         return m.batchesPanelCheckingFixFor({ duration: took(now - since) });
-      if (hold && crewHolds(hold)) return m.batchesPanelRepairing({ duration });
+      if (hold && studioHolds(hold)) return m.batchesPanelRepairing({ duration });
       if (hold === "approve" || hold === "card" || hold === "setting")
         return m.batchesPanelNeedsYou({ duration });
       return m.batchesPanelHeld({ duration });
@@ -366,7 +366,7 @@ export function stateShort(open: Open, now: number, hold: HoldState | null = nul
       return m.batchesPanelOpening();
     case "merging":
     case "checking": {
-      // Ready to merge, it waits for a member's crewmate to answer the captain's newer words.
+      // Ready to merge, it waits for a member's helper to answer the person's newer words.
       const wait = open.waits?.[0];
       if (wait)
         return m.batchesPanelWaitsForWords({ key: taskName(wait), duration: took(now - wait.since) });
@@ -715,7 +715,7 @@ export function leftOutNext(facts: LeftOutFacts): LeftOutNext {
 /**
  * A left-out change's next step, reading its task's row from the board: its
  * status, activity, the card it waits on, and whether the app watches its
- * checks or a run for its crewmate (a `checks` or `run` wait).
+ * checks or a run for its helper (a `checks` or `run` wait).
  */
 export function nextOf(entry: LeftOut, rows: readonly PanelTaskRow[] | null): LeftOutNext {
   const row = rows?.find((task) => task.id === entry.taskId);
@@ -737,12 +737,12 @@ export function nextOf(entry: LeftOut, rows: readonly PanelTaskRow[] | null): Le
   });
 }
 
-/** Whether a left-out change's next step is the captain's or no one's: its label is bright. */
+/** Whether a left-out change's next step is the person's or no one's: its label is bright. */
 export function nextLit(next: LeftOutNext): boolean {
   return next === "merge" || next === "answer" || next === "none";
 }
 
-/** A left-out row's dot, by the held batch's rule: warm for you and the crew, a ring for nothing needed, red for no one. */
+/** A left-out row's dot, by the held batch's rule: warm for you and the studio, a ring for nothing needed, red for no one. */
 export function nextTone(next: LeftOutNext): "busy" | "warn" | "danger" | "ring" {
   if (next === "merge" || next === "answer") return "warn";
   if (next === "rebuilding" || next === "review" || next === "checks" || next === "idle")
@@ -751,7 +751,7 @@ export function nextTone(next: LeftOutNext): "busy" | "warn" | "danger" | "ring"
   return "ring";
 }
 
-/** A left-out row's short next step: `needs your merge`, `after INF-12`. */
+/** A left-out row's short next step: `needs your merge`, `after HGM-12`. */
 export function nextShort(entry: LeftOut, next: LeftOutNext): string {
   switch (next) {
     case "merge":
@@ -803,7 +803,7 @@ export function nextSentence(entry: LeftOut, next: LeftOutNext): string {
   }
 }
 
-/** Why a change was left out, in a sentence; the reason's own words stay English, as the crewmate reads them. */
+/** Why a change was left out, in a sentence; the reason's own words stay English, as the helper reads them. */
 export function leftOutWhy(entry: LeftOut): string {
   // A wait loop's note is already a sentence. Wrapping it would read "because Waits on".
   if (entry.reason.startsWith("Waits on "))

@@ -20,16 +20,16 @@ import { RepoRegistry } from "../workspace/repoRegistry";
 import { BATCH_WORDS } from "./batches";
 import { LEFT_OUT_WORDS } from "./combine";
 
-// Intent: the captain's approved plan for batches of their own, piece 1. Its done-when list
+// Intent: the person's approved plan for batches of their own, piece 1. Its done-when list
 // asks for the formation rule, a change left out, the merge-way choice from host facts,
 // two changes sent back, a fix ending a hold, an approval withdrawn, restart reconcile and
-// receipts; its rules say a batch of one reads as that change's pull request does (INF-7343
+// receipts; its rules say a batch of one reads as that change's pull request does (an earlier task
 // has it merge keeping the commit the batch wrote), a failed batch holds while later approvals wait, and the host's own reading
 // decides what happens next. The project and its host are `batchesHarness.ts`.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -37,7 +37,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -45,7 +45,7 @@ const EXPORT: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "fm/task-legend",
+  branch: "heygm/task-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",
@@ -53,7 +53,7 @@ const LEGEND: BatchChange = {
 };
 const AXIS: BatchChange = {
   taskId: "t-axis",
-  branch: "fm/task-axis",
+  branch: "heygm/task-axis",
   head: "7e6d5c4b3a2918070f6e5d4c3b2a190817263544",
   title: "fix(chart): label the time axis in local time",
   body: "- The time axis reads in the viewer's own time.",
@@ -63,7 +63,7 @@ const AXIS: BatchChange = {
 /** A repair's own change, declared the held batch's fix. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "fm/task-fix",
+  branch: "heygm/task-fix",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "fix(export): read dates through the parser's new form",
   body: "- The export reads dates as the parser now writes them.",
@@ -79,9 +79,9 @@ async function batchOfTwo(ways: MergeWays = EVERY_WAY) {
   return home;
 }
 
-// Intent: the captain's answer in the approved plan (`squash_only`): batched pull requests
+// Intent: the person's answer in the approved plan (`squash_only`): batched pull requests
 // are not offered to a project that allows only squash merges, since a batch keeps one commit
-// for each change. The choice in Settings and the first mate's project settings both pass here.
+// for each change. The choice in Settings and the GM's project settings both pass here.
 // Intent: the same approved plan as `batches.test.ts` (a failed batch holds while later approvals
 // wait; two changes sent back; a fix ending a hold; the hold's repair and retries): the held batch
 // scenarios, split out along their owner. The project and its host are `batchesHarness.ts`.
@@ -94,7 +94,7 @@ describe("a held batch", () => {
     return home;
   }
 
-  it("holds on failed checks, tells the first mate once, and keeps later approvals waiting in line", async () => {
+  it("holds on failed checks, tells the GM once, and keeps later approvals waiting in line", async () => {
     const home = await heldBatch();
     await home.pass();
     const held = home.open();
@@ -111,7 +111,7 @@ describe("a held batch", () => {
     expect(home.heard.notes.at(-1)).toEqual(
       BATCH_WORDS.held("meter", "#31", ["unit-tests", "lint"]),
     );
-    // A member of a held batch of several is paused, and its own crewmate is not woken.
+    // A member of a held batch of several is paused, and its own helper is not woken.
     expect(home.batches.status(REPO, PARSER.taskId, PARSER.head)).toMatchObject({ kind: "paused" });
     expect(home.heard.settled).toEqual([]);
 
@@ -124,7 +124,7 @@ describe("a held batch", () => {
     expect(home.heard.held).toHaveLength(1);
   });
 
-  // INF-5097 piece 1's review: the checks that never ran are read from the host's own facts.
+  // A review: the checks that never ran are read from the host's own facts.
   // The readings are as GitLab and GitHub give them: a manual job nobody started and a job
   // allowed to fail that was cancelled never ran, one allowed to fail that failed did, and a
   // row that sums up a whole run - GitLab's pipeline beside its jobs, GitHub's unfinished
@@ -251,12 +251,12 @@ describe("a held batch", () => {
     expect(home.heard.notes).toContainEqual(
       BATCH_WORDS.sentBack("meter", PARSER.title, "its date test fails on the batch's version"),
     );
-    // The change approved during the hold waits for the next batch (the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next").
+    // The change approved during the hold waits for the next batch (the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next").
     expect(home.members()).toEqual(["t-legend"]);
     expect(home.record().line.map((entry) => entry.taskId)).toEqual(["t-axis"]);
     expect(home.open().hold).toBeUndefined();
     expect(home.open().head).not.toBe(held.head);
-    // Intent (INF-5097 piece 1, the captain's answer Keep): the version sent back stands
+    // Intent (the person's answer Keep): the version sent back stands
     // sent back with its reason, its approval kept to wait for a repair, and the record
     // keeps the send-back with its batch, its failed checks and the checks that never ran.
     expect(home.place(PARSER)).toEqual({
@@ -351,7 +351,7 @@ describe("a held batch", () => {
         changes: [{ taskId: "t-legend", reason: "its legend test fails" }],
       }),
     ).toBe(BATCH_WORDS.notMember("t-legend"));
-    // INF-5097 piece 1's review: one change named twice counts once or not at all, never twice.
+    // A review: one change named twice counts once or not at all, never twice.
     expect(
       await home.batches.answer(REPO, {
         action: "send-back",
@@ -381,8 +381,8 @@ describe("a held batch", () => {
     expect(home.open()).toEqual(held);
   });
 
-  // Intent: the captain's direction that a held batch's fix goes through that batch's own
-  // repair, and the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's direction that a held batch's fix goes through that batch's own
+  // repair, and the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("lets a change declared the batch's fix join it once approved and end the hold, leaving the line for the next batch", async () => {
     const home = await heldBatch();
     home.approve(LEGEND);
@@ -408,7 +408,7 @@ describe("a held batch", () => {
     expect((home.host.pulls.get(31) as StandInPull).title).toBe("merge 3 approved changes");
   });
 
-  // Intent: the captain's approved plan to stop changes bouncing between batches, piece 3:
+  // Intent: the person's approved plan to stop changes bouncing between batches, piece 3:
   // one repair declaration sends a change back and declares its own change the fix, and the
   // batch is combined once, with the fix, never with what was sent back.
   it("sends a change back beside a declared fix and stays held, combining nothing, until the fix joins", async () => {
@@ -432,7 +432,7 @@ describe("a held batch", () => {
     expect(home.heard.sentBack).toEqual([
       { taskId: "t-export", reason: "its export test fails on the batch's version" },
     ]);
-    // The change sent back keeps its approval (INF-5097, the captain's answer Keep), and
+    // The change sent back keeps its approval (the person's answer Keep), and
     // its version stands sent back, so it cannot join with the fix.
     expect(home.approvals.has("t-export")).toBe(true);
     expect(home.place(EXPORT)).toMatchObject({ state: "sent-back" });
@@ -446,7 +446,7 @@ describe("a held batch", () => {
     expect(home.open().head).toBe(held.head);
     expect(home.heard.combinedOn).toHaveLength(combines);
     expect(home.host.merges).toEqual([]);
-    // Its checks are still read while it waits (INF-9564 part 2: "a check still runs" holds
+    // Its checks are still read while it waits ("a check still runs" holds
     // only while one does), so the reading says the rerun finished with none running.
     expect(home.batches.checksReading(REPO)).toMatchObject({
       head: held.head,
@@ -458,7 +458,7 @@ describe("a held batch", () => {
     // The fix approved: one combine without the change sent back, given the version that held.
     home.approve(FIX);
     await home.pass();
-    // The remaining change and the fix alone (the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next").
+    // The remaining change and the fix alone (the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next").
     expect(home.members()).toEqual(["t-parser", "t-fix"]);
     expect(home.record().line.map((entry) => entry.taskId)).toEqual(["t-legend"]);
     expect(home.open().hold).toBeUndefined();
@@ -494,7 +494,7 @@ describe("a held batch", () => {
 
     home.approve(FIX);
     await home.pass();
-    // The fix alone; the change that waited in line goes next (the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next").
+    // The fix alone; the change that waited in line goes next (the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next").
     expect(home.members()).toEqual(["t-fix"]);
     expect(home.place(LEGEND)).toEqual({ state: "waiting", place: "line" });
     expect(home.open().hold).toBeUndefined();
@@ -535,7 +535,7 @@ describe("a held batch", () => {
     expect(home.heard.combinedOn.at(-1)).toEqual([held.head]);
   });
 
-  // Intent: INF-4421's finding, a bug being fixed: a fix approved two hours before it was
+  // Intent: An earlier task's finding, a bug being fixed: a fix approved two hours before it was
   // declared never joined its held batch, the same approval again changed nothing, and the
   // batch and the fix waited on each other.
   it("lets a change approved before it was declared the fix join the held batch, and an approval repeated changes nothing", async () => {
@@ -573,7 +573,7 @@ describe("a held batch", () => {
     // The repair declares the commit it has committed and is never approved; the task that
     // takes its work over delivers that commit from a branch of its own.
     expect(await home.batches.declareFix(REPO, FIX.taskId, FIX.head)).toBeUndefined();
-    const delivered = { ...FIX, taskId: "t-takeover", branch: "fm/task-takeover", at: 8_000 };
+    const delivered = { ...FIX, taskId: "t-takeover", branch: "heygm/task-takeover", at: 8_000 };
 
     home.approve(delivered);
     await home.pass();
@@ -610,7 +610,13 @@ describe("a held batch", () => {
     const earlier = "4d3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2";
     await home.batches.declareFix(REPO, FIX.taskId, earlier);
     expect(await home.batches.declareFix(REPO, FIX.taskId, FIX.head)).toBeUndefined();
-    const older = { ...FIX, taskId: "t-older", branch: "fm/task-older", head: earlier, at: 8_000 };
+    const older = {
+      ...FIX,
+      taskId: "t-older",
+      branch: "heygm/task-older",
+      head: earlier,
+      at: 8_000,
+    };
 
     home.approve(LEGEND);
     home.approve(older);
@@ -641,7 +647,7 @@ describe("a held batch", () => {
       home.record().repairSet?.fixes.find((f) => f.taskId === FIX.taskId)?.boundCommit,
     ).toBeUndefined();
 
-    const delivered = { ...FIX, taskId: "t-takeover", branch: "fm/task-takeover", at: 8_000 };
+    const delivered = { ...FIX, taskId: "t-takeover", branch: "heygm/task-takeover", at: 8_000 };
     home.approve(delivered);
     await home.pass();
     expect(home.open()).toEqual({ ...held, repair: FIX.taskId });
@@ -685,7 +691,7 @@ describe("a held batch", () => {
     await home.batches.declareFix(REPO, FIX.taskId, FIX.head);
     // Try again: the batch is checked again, so the fix approved meanwhile waits in line.
     await home.batches.answer(REPO, { action: "try-again", head: held.head });
-    const delivered = { ...FIX, taskId: "t-takeover", branch: "fm/task-takeover", at: 8_000 };
+    const delivered = { ...FIX, taskId: "t-takeover", branch: "heygm/task-takeover", at: 8_000 };
     home.approve({ ...delivered, heldBase: held.head });
     home.closedTasks.add(FIX.taskId);
     await home.pass();
@@ -711,7 +717,7 @@ describe("a held batch", () => {
   it("leaves a later version of the takeover's change an ordinary change", async () => {
     const home = await heldBatch();
     await home.batches.declareFix(REPO, FIX.taskId, FIX.head);
-    const delivered = { ...FIX, taskId: "t-takeover", branch: "fm/task-takeover", at: 8_000 };
+    const delivered = { ...FIX, taskId: "t-takeover", branch: "heygm/task-takeover", at: 8_000 };
     home.approve(delivered);
     await home.pass();
     expect(home.members()).toEqual(["t-parser", "t-export", "t-takeover"]);
@@ -751,7 +757,7 @@ describe("a held batch", () => {
     expect(home.open().hold?.head).toBe(held.head);
     expect(home.heard.combinedOn).toHaveLength(combines);
 
-    home.approve({ ...FIX, taskId: "t-takeover", branch: "fm/task-takeover", at: 8_000 });
+    home.approve({ ...FIX, taskId: "t-takeover", branch: "heygm/task-takeover", at: 8_000 });
     await home.pass();
     expect(home.members()).toEqual(["t-parser", "t-axis", "t-takeover"]);
     expect(home.open().hold).toBeUndefined();
@@ -791,7 +797,7 @@ describe("a held batch", () => {
           FIX.head,
         );
       else await home.batches.declareFix(REPO, FIX.taskId, FIX.head);
-      const delivered = { ...FIX, taskId: "t-takeover", branch: "fm/task-takeover", at: 8_000 };
+      const delivered = { ...FIX, taskId: "t-takeover", branch: "heygm/task-takeover", at: 8_000 };
       expect(await home.batches.declareFix(REPO, delivered.taskId, FIX.head)).toBeUndefined();
 
       home.approve(delivered);
@@ -812,7 +818,7 @@ describe("a held batch", () => {
     },
   );
 
-  // Intent: INF-4421's finding, a bug being fixed: Try again rebuilt the held batch from its
+  // Intent: An earlier task's finding, a bug being fixed: Try again rebuilt the held batch from its
   // own changes and erased the fix declared for it, so the fix never joined.
   it("keeps a declared fix through Try again, and the fix joins when the batch holds again", async () => {
     const home = await heldBatch();
@@ -859,7 +865,7 @@ describe("a held batch", () => {
     expect(home.record().repairSet?.held).toEqual([held.head]);
     const combines = home.heard.combinedOn.length;
 
-    // The repair pushes a new version of its fix and the captain approves it: every combine
+    // The repair pushes a new version of its fix and the person approves it: every combine
     // of the held batch carries its approved fixes, so the new version replaces the old one
     // in the batch at once, carried from the same held version.
     const replaced = { ...FIX, head: "4d3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2" };
@@ -938,7 +944,7 @@ describe("a held batch", () => {
 
   // Intent: the update onto main's project-move guard, its review's findings: a move during
   // the batch branch's read still pushed to the former address (a bug being fixed); and the
-  // captain's ruling on that review that a move resets a declared repair, whose whole branch
+  // person's ruling on that review that a move resets a declared repair, whose whole branch
   // goes as an ordinary change once approved again at the new address.
   it("pushes nothing to a former address when the project moves during a held repair's read, and resets the repair for fresh approval at the new one", async () => {
     const home = await heldBatch();
@@ -1077,7 +1083,7 @@ describe("a held batch", () => {
     );
     home.stopPushes(false);
     const pushesBefore = home.heard.pushes.length;
-    // INF-5323 stop rule: the fix rewritten onto the default branch no longer builds on its
+    // An earlier task stop rule: the fix rewritten onto the default branch no longer builds on its
     // held base, so nothing is pushed, the batch stays held, and the fix stands refused.
     const rewritten = { ...FIX, head: "4d3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2" };
     home.approve(rewritten);
@@ -1190,7 +1196,7 @@ describe("a held batch", () => {
     expect(home.heard.pushes).toHaveLength(1);
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("tries again by combining the held changes at a new version, leaving the line for the next batch, so its checks run again", async () => {
     const home = await heldBatch();
     home.approve(LEGEND);
@@ -1207,7 +1213,7 @@ describe("a held batch", () => {
     expect(home.heard.notes.at(-1)).toEqual(BATCH_WORDS.retried("meter", "#31"));
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting
   // changes go next": a send-back that leaves nothing held and awaits no fix ends the batch.
   it("ends the held batch when a send-back leaves no change and awaits no fix, and the line forms the next batch on a new pull request", async () => {
     const home = await heldBatch();
@@ -1233,7 +1239,7 @@ describe("a held batch", () => {
     expect(home.open().number).not.toBe(31);
   });
 
-  // Intent: INF-9435 approved plan part 2 (held-repair-set): every combine of a held batch
+  // Intent: An earlier task (held-repair-set): every combine of a held batch
   // carries approved held members less those sent back plus approved fixes, whatever started it
   // (reworded member, moved batch branch, behind main), never dropping the fix or taking waiting changes.
   it("carries approved fixes on every combine of a held batch, including when a member is reworded or the batch branch moved", async () => {
@@ -1258,7 +1264,7 @@ describe("a held batch", () => {
     expect(home.record().line.map((entry) => entry.taskId)).toEqual(["t-legend"]);
   });
 
-  // Intent: INF-9435 approved plan part 2 (absorbs INF-5323): a fix that cannot be carried
+  // Intent: An earlier task (absorbs an earlier task): a fix that cannot be carried
   // pushes nothing, keeps the batch held, shows the refusal on its batch check, and wakes once.
   it("pushes nothing, stays held, and wakes once when an approved fix cannot be carried", async () => {
     const home = await heldBatch();
@@ -1302,7 +1308,7 @@ describe("a held batch", () => {
     expect(home.open().hold).toBeUndefined();
   });
 
-  // Intent: INF-9435 approved plan part 2: batch.fix false withdraws a repair's declaration.
+  // Intent: batch.fix false withdraws a repair's declaration.
   it("withdraws a declared fix and refuses when no declaration exists for that task", async () => {
     const home = await heldBatch();
     expect(await home.batches.declareFix(REPO, FIX.taskId, FIX.head)).toBeUndefined();
@@ -1359,7 +1365,7 @@ describe("a held batch", () => {
   });
 
   // A combine refusal on a still-approved held member is not cleared by
-  // withCurrentApprovals and wakes the crewmate and repair only once across repeated passes.
+  // withCurrentApprovals and wakes the helper and repair only once across repeated passes.
   it("keeps a combine refusal on a still-approved held member across passes without waking again", async () => {
     const home = await heldBatch();
     const held = home.open();
@@ -1667,7 +1673,7 @@ describe("a held batch", () => {
     ).toMatchObject({ head: EXPORT.head, cause: "approval" });
     const pushesBefore = home.heard.pushes.length;
 
-    // EXPORT's crewmate confirms a new version's story (open_change -> revise) and then approves it.
+    // EXPORT's helper confirms a new version's story (open_change -> revise) and then approves it.
     const nextExport = { ...EXPORT, head: "d".repeat(40), at: 5 };
     await home.batches.revise(REPO, {
       taskId: nextExport.taskId,

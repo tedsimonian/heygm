@@ -4,12 +4,12 @@ import { MoveSteps, RATE_AFTER_MS, stepShares } from "./steps";
 
 const GB = 1024 ** 3;
 
-// INF-13037's approved plan, part move-panel: "tasks, list, last copy and
+// An approved plan, part move-panel: "tasks, list, last copy and
 // start take 5% each; projects and the record copy share 80% by measured
 // bytes, at least 5% each".
 describe("a move's step shares", () => {
   it("gives the record's copy what projects too small for their share leave", () => {
-    // The captain's own move: 2.3 GB of projects beside a 154.6 GB record.
+    // The person's own move: 2.3 GB of projects beside a 154.6 GB record.
     expect(stepShares({ projects: 3, projectBytes: 2.3 * GB, recordBytes: 154.6 * GB })).toEqual({
       tasks: 5,
       projects: 5,
@@ -28,7 +28,7 @@ describe("a move's step shares", () => {
   });
 });
 
-// The captain: the window "showed 2/3 "moving first task" for a long time when it was not doing that".
+// The person: the window "showed 2/3 "moving first task" for a long time when it was not doing that".
 describe("a move's steps", () => {
   it("reads every earlier step done once a later one begins, with its end time", () => {
     let clock = 1_000;
@@ -122,9 +122,9 @@ describe("a move's steps", () => {
   });
 });
 
-// INF-13037's approved plan, part move-start-steps: the start's segment and
+// An approved plan, part move-start-steps: the start's segment and
 // row count "files checked, the record put in place, project i of n cloned,
-// then the first mate starting".
+// then the GM starting".
 describe("a move's start on the destination", () => {
   it("fills a quarter of the start for each step of the arrive by its own count, with that step's count on the row", () => {
     const steps = new MoveSteps(() => 1_000, { projects: 3 });

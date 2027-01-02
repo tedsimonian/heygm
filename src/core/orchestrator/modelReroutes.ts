@@ -6,11 +6,11 @@ import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type { ComputerPool, ServedPool } from "../routing/computerPool";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
-import { briefCarriesPictures } from "./crewBrief";
-import type { CrewmateSpec } from "./crewSession";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { moveAccount } from "./moveAccount";
 import { keptOn } from "./reopenedOn";
+import { briefCarriesPictures } from "./studioBrief";
+import type { HelperSpec } from "./studioSession";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import type { TaskMovesHost } from "./taskMoves";
 import { limitWaitFor } from "./useOnHold";
 
@@ -20,7 +20,7 @@ export type RoutedAgain = {
   accountId?: string;
   /** The account of a computer that runs work that serves it there. */
   binding?: string;
-  thinkingLevel: NonNullable<CrewmateSpec["thinkingLevel"]>;
+  thinkingLevel: NonNullable<HelperSpec["thinkingLevel"]>;
   /** Quick care opens a rung lower, as its start did, unless an effort was chosen. */
   quick?: true;
   providerName: string;
@@ -123,7 +123,7 @@ export class ModelReroutes {
   private readonly waitCauses = new Map<string, ModelWaitCause>();
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: ModelReroutesHost,
   ) {}
 
@@ -164,7 +164,7 @@ export class ModelReroutes {
     const kept = record ? keptOn({ options: this.options }, record) : undefined;
     const routed = this.options.router?.servedChoice(taskId);
     if (!kept) return routed;
-    // A model the captain named stays named while the kept level is on it.
+    // A model the person named stays named while the kept level is on it.
     const named = routed?.named === true && offeringKey(routed.model) === offeringKey(kept.model);
     return { model: kept.model, named };
   }
@@ -396,7 +396,7 @@ export class ModelReroutes {
           found = look();
           continue;
         }
-        const fact = said("crewmateRoutedAgain", {
+        const fact = said("helperRoutedAgain", {
           left: this.host.modelName(from),
           model: this.host.modelName(to),
         });
@@ -511,7 +511,7 @@ export class ModelReroutes {
     const routed = this.reopensOn(taskId);
     return englishOf(
       this.waitWords.get(taskId) ??
-        said("crewmateWaitsForModel", {
+        said("helperWaitsForModel", {
           left: routed ? this.host.modelName(routed.model) : taskId,
         }),
     );
@@ -548,11 +548,11 @@ export class ModelReroutes {
     this.failedOpens.delete(taskId);
     const key = `${offeringKey(from)}${update ? "#update" : useOn ? "#useOn" : ""}`;
     const fact = update
-      ? said("crewmateWaitsForUpdate", {
+      ? said("helperWaitsForUpdate", {
           left: this.host.modelName(from),
           computer: this.host.computerName(machine),
         })
-      : (useOn && useOn.said) || said("crewmateWaitsForModel", { left: this.host.modelName(from) });
+      : (useOn && useOn.said) || said("helperWaitsForModel", { left: this.host.modelName(from) });
     this.waitWords.set(taskId, fact);
     // Use on waits share one guard with a computer's refusal; a same-model reopen writes no reroute.
     const last = useOn

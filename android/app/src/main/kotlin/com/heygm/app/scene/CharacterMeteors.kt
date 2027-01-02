@@ -19,11 +19,11 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * The meteor fidgets of character/meteors.ts and crew/meteors.ts on the desktop: a sky of stars comes out round the
- * first mate and meteors cross it. The shower runs from one point of the sky and its brightest meteor ends in a wish;
+ * The meteor fidgets of character/meteors.ts and studio/meteors.ts on the desktop: a sky of stars comes out round the
+ * GM and meteors cross it. The shower runs from one point of the sky and its brightest meteor ends in a wish;
  * the storm's streaks fall in three depths while the frame fades where it stands and its points rain home; the fireball
- * crosses slowly, flaring and throwing pieces, and the first mate turns to follow it. A meteor passing a crewmate
- * circling the first mate lights it. No outline, ring or filled edge anywhere. The settings, the schedule and every
+ * crosses slowly, flaring and throwing pieces, and the GM turns to follow it. A meteor passing a helper
+ * circling the GM lights it. No outline, ring or filled edge anywhere. The settings, the schedule and every
  * meteor, piece, star and grain of dust come generated from the desktop owner; the shapes are ported here.
  */
 object CharacterMeteors {
@@ -36,7 +36,7 @@ object CharacterMeteors {
         val shower = json["shower"].let { Shower(it.d("durationMs"), it.d("meteors"), it.d("trail"), it["wish"].bool!!) }
         val storm = json["storm"].let { Storm(it.d("durationMs"), it.d("meteors"), it.d("trail")) }
         val fireball = json["fireball"].let { Fireball(it.d("durationMs"), it.d("fragments"), it.d("trail")) }
-        val stars = json.d("stars"); val crewLight = json.d("crewLight"); val reachPx = json.d("reachPx"); val releaseMs = json.d("releaseMs")
+        val stars = json.d("stars"); val studioLight = json.d("studioLight"); val reachPx = json.d("reachPx"); val releaseMs = json.d("releaseMs")
         val schedule = json["schedule"].doubleMap()
 
         /** Where along the fireball's crossing it flares, and how hard. */
@@ -72,7 +72,7 @@ object CharacterMeteors {
     /** The storm's points start this far up the stream, beyond the sky's edge. */
     private val landFar get() = data.reachPx * 1.2
 
-    /** The first mate's radius at its own 280-point size: the storm points' home is kept at that size. */
+    /** The GM's radius at its own 280-point size: the storm points' home is kept at that size. */
     const val HOME_R = 280 * 0.27
 
     fun isMeteor(v: Fidget?): Boolean = v == Fidget.SHOWER || v == Fidget.STORM || v == Fidget.FIREBALL
@@ -157,7 +157,7 @@ object CharacterMeteors {
     /** What the meteors light this frame, and the brightest for the eyes to follow. */
     data class Sky(val lights: List<Light>, val watch: Light)
 
-    /** What the meteors light this frame; the first mate and the crew read the same lights. */
+    /** What the meteors light this frame; the GM and the studio read the same lights. */
     fun lights(variant: Fidget, et: Double, flights: List<Flight> = emptyList()): Sky {
         val lights = ArrayList<Light>()
         var watch = Light()
@@ -454,18 +454,18 @@ object CharacterMeteors {
         glint(ink, here, (13 + 26 * fl) * k, a * 0.6, pen, angle = PI / 4)
     }
 
-    /** A storm point's landing glint on the first mate's own drawing: where, and its age, 0..1. */
+    /** A storm point's landing glint on the GM's own drawing: where, and its age, 0..1. */
     data class Glint(val point: Pt, val q: Double)
 
-    /** The storm's landing glints on the first mate's own drawing, over its wires; `k` is its size over 280. */
+    /** The storm's landing glints on the GM's own drawing, over its wires; `k` is its size over 280. */
     fun drawGlints(glints: List<Glint>, wire: RGB, background: RGB, boost: Double, k: Double, pen: ScenePen) {
         val ink = Ink(wire, background, boost)
         for (g in glints) glint(ink, g.point, (9 + 9 * (1 - g.q)) * k, (1 - g.q).pow(1.5) * boost, pen)
     }
 
     /**
-     * One meteor fidget on the crew's stage this frame, as the desktop's MeteorFrame. `home` holds the storm's 16 points
-     * where the first mate last drew them, x, y pairs from its center at 280 points.
+     * One meteor fidget on the studio's stage this frame, as the desktop's MeteorFrame. `home` holds the storm's 16 points
+     * where the GM last drew them, x, y pairs from its center at 280 points.
      */
     data class Frame(
         val variant: Fidget, val et: Double, val t: Double, val release: Double, val coreR: Double, val heat: Double,
@@ -478,7 +478,7 @@ object CharacterMeteors {
         return Frame(v, pose.progress, pose.milliseconds / 1000, 1.0, coreR, pose.heat, home)
     }
 
-    /** The crew's side (the desktop's CrewMeteors): a fidget cut short holds where it stopped while its sky fades. */
+    /** The studio's side (the desktop's StudioMeteors): a fidget cut short holds where it stopped while its sky fades. */
     class Ride {
         private var last: Frame? = null
         private var cutAt: Double? = null
@@ -495,22 +495,22 @@ object CharacterMeteors {
         }
     }
 
-    /** The lights a frame casts on the crew, desktop px from the first mate's center, its points drawn at `scale`. */
-    fun crewLights(f: Frame, scale: Double): List<Light> {
+    /** The lights a frame casts on the studio, desktop px from the GM's center, its points drawn at `scale`. */
+    fun studioLights(f: Frame, scale: Double): List<Light> {
         val home = f.home.map { it / scale }
         return lights(f.variant, f.et, if (f.variant == Fidget.STORM) flights(f.et, CharacterSky.windingRank, home) else emptyList()).lights
     }
 
-    /** Light one home crewmate by the meteors passing it; nothing moves it. The desktop's pixels are drawn at `scale`. */
+    /** Light one home helper by the meteors passing it; nothing moves it. The desktop's pixels are drawn at `scale`. */
     fun light(g: SceneGlyph, center: Pt, f: Frame, lights: List<Light>, scale: Double) {
-        if (data.crewLight <= 0) return
+        if (data.studioLight <= 0) return
         val x = (g.point.x - center.x) / scale; val y = (g.point.y - center.y) / scale
-        g.flash = max(g.flash, min(1.0, lit(lights, x, y) * data.crewLight * 1.5) * f.release)
+        g.flash = max(g.flash, min(1.0, lit(lights, x, y) * data.studioLight * 1.5) * f.release)
     }
 
     /**
-     * The sky round the first mate. Behind the crew (`near` false): the stars, every meteor, the fireball and the storm's
-     * points falling home; in front of the crew and the first mate: only the storm's nearest streaks. `scale` is the
+     * The sky round the GM. Behind the studio (`near` false): the stars, every meteor, the fireball and the storm's
+     * points falling home; in front of the studio and the GM: only the storm's nearest streaks. `scale` is the
      * phone's share of the desktop's orbits.
      */
     fun drawSky(f: Frame, center: Pt, scale: Double, palette: Palette, near: Boolean, pen: ScenePen) {
@@ -527,7 +527,7 @@ object CharacterMeteors {
             Fidget.STORM -> {
                 for (m in stormMeteors) if (m.near == near) draw(m, ink, et, secs, data.storm.trail, center, k, pen)
                 if (near) return
-                // The first mate's own points, raining home down the stream. They land where it drew them, unscaled.
+                // The GM's own points, raining home down the stream. They land where it drew them, unscaled.
                 val dir = data.stormDir
                 for (p in flights(et, CharacterSky.windingRank, f.home.map { it / k })) {
                     val e = edge(p.x, p.y); val here = Pt(center.x + p.x * k, center.y + p.y * k)

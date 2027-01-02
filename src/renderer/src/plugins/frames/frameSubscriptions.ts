@@ -102,12 +102,12 @@ export class FrameSubscriptions {
             const transfer = this.reuseReads() ? transferReadValue(previous, value) : { value };
             previous = value;
             asked.last = value;
-            this.post({ fm: FRAME_BRIDGE_VERSION, type: "data", sub, ...transfer });
+            this.post({ gm: FRAME_BRIDGE_VERSION, type: "data", sub, ...transfer });
             this.delivered();
           },
           onError: (error) => {
             if (this.live.has(sub))
-              this.post({ fm: FRAME_BRIDGE_VERSION, type: "data", sub, error });
+              this.post({ gm: FRAME_BRIDGE_VERSION, type: "data", sub, error });
           },
         },
         grant,
@@ -161,7 +161,7 @@ export class FrameSubscriptions {
       this.asked.delete(sub);
       this.revoked.add(sub);
       this.post({
-        fm: FRAME_BRIDGE_VERSION,
+        gm: FRAME_BRIDGE_VERSION,
         type: "data",
         sub,
         error: {

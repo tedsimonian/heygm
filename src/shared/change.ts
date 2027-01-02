@@ -4,7 +4,7 @@ import { reviewFindingSchema, reviewRiskSchema, reviewVerdictSchema } from "./ri
 import { taskClosedReasonSchema } from "./tasks";
 
 /**
- * The host's typed record of one change (INF-1868 piece 1; `docs/task-record.md`,
+ * The host's typed record of one change (`docs/task-record.md`,
  * "A task's change"): where it is, its handle where the project's host keeps
  * one, who raised it, each version pushed, and at each version the facts the
  * host holds - the checks it read, the review verdict declared, the story
@@ -21,7 +21,7 @@ export const changeHandleSchema = z.object({
 });
 export type ChangeHandle = z.infer<typeof changeHandleSchema>;
 
-/** Who raised the change. A task's own change carries its task; later pieces add the first mate and a named pull request. */
+/** Who raised the change. A task's own change carries its task; later pieces add the GM and a named pull request. */
 export const changeRaisedBySchema = z.object({ kind: z.literal("task"), task: z.string() });
 export type ChangeRaisedBy = z.infer<typeof changeRaisedBySchema>;
 
@@ -35,7 +35,7 @@ export const changeChecksSchema = z.object({
   lines: z
     .object({ base: z.string(), added: z.number(), deleted: z.number(), at: z.number() })
     .optional(),
-  /** The default branch's newest run of each check the reading found red (INF-1915 fix 1): evidence, never a merge input. */
+  /** The default branch's newest run of each check the reading found red: evidence, never a merge input. */
   main: mainCheckEvidenceSchema.optional(),
 });
 export type ChangeChecks = z.infer<typeof changeChecksSchema>;
@@ -43,7 +43,7 @@ export type ChangeChecks = z.infer<typeof changeChecksSchema>;
 /** The review verdict declared at one version, with its findings, its risk and the reading it rests on. */
 export const changeReviewSchema = z.object({
   verdict: reviewVerdictSchema,
-  /** The typed findings the reviewer declared at this version (INF-1875). */
+  /** The typed findings the reviewer declared at this version. */
   findings: z.array(reviewFindingSchema).optional(),
   risk: reviewRiskSchema.optional(),
   riskNote: z.string().optional(),
@@ -65,7 +65,7 @@ export const changeStorySchema = z.object({
 });
 export type ChangeStory = z.infer<typeof changeStorySchema>;
 
-/** The captain's words that pass a hold, as the delivery facts record them. */
+/** The person's words that pass a hold, as the delivery facts record them. */
 export const changeOverrideSchema = z.object({
   words: z.string(),
   holds: z.array(z.string()),
@@ -76,7 +76,7 @@ export const changeOverrideSchema = z.object({
 export type ChangeOverride = z.infer<typeof changeOverrideSchema>;
 
 /**
- * The consent given at one version: the captain's merge click on a card, an
+ * The consent given at one version: the person's merge click on a card, an
  * approval carried to a repaired version by a declared repair, and an
  * override given for that version alone.
  */
@@ -137,14 +137,14 @@ export const changeReceiptSchema = z.object({
    * to `sha`, which for a fast-forward is more than `sha` alone.
    */
   from: z.string().optional(),
-  by: z.literal("captain").optional(),
+  by: z.literal("person").optional(),
   /**
    * Whether the app made the merge and the host put in the version it was
-   * approved to merge, by the captain's click or words, the project's
+   * approved to merge, by the person's click or words, the project's
    * autonomy or a standing direction: true then, and false for any other
    * merge, such as one found already made on the host or one that put in a
    * push made after the approval. Project files read a true one as the
-   * captain's (docs/project-files.md, "Which text runs"). Older receipts
+   * person's (docs/project-files.md, "Which text runs"). Older receipts
    * acquire this bit once when the record upgrades.
    */
   approved: z.boolean().optional(),

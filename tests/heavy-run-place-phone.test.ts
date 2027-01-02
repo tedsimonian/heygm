@@ -4,7 +4,7 @@ import { computerLines, declared, start } from "./helpers/heavyRunLine";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-1621 piece 3 (INF-1664): a local `pnpm test:phone` gate declares its
+ * A local `pnpm test:phone` gate declares its
  * needs in the load line of the computer it runs on before it builds
  * anything, and a gate stopped while it waits leaves the line. The gate needs
  * Xcode on a Mac (scripts/test-phone.ts), so this case is apart from the
@@ -13,7 +13,7 @@ import { scratchDir } from "./helpers/scratchDirs";
  * Fixture: the real task channel, command processes and native wrappers over
  * a disposable line with no reading, so the gate never leaves the line's wait.
  * The gate names how many simulated devices it runs at once: left out, it
- * sizes them to the Mac it runs on (INF-4241 piece 3), and its needs with it.
+ * sizes them to the Mac it runs on, and its needs with it.
  * Failure: a gate that skips the line, declares other needs than the
  * simulated devices it runs, starts building before admission, or keeps its
  * place after its group is stopped fails here.

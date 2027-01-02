@@ -54,8 +54,8 @@ export class ProgramQuestions {
 
 /** The home's program questions, on the same pool and sessions as every bounded question. */
 export function startProgramQuestions(options: {
-  paths: Pick<AppPaths, "firstmateHomeDir">;
-  settings: Pick<SettingsStore, "getFirstmateAccount">;
+  paths: Pick<AppPaths, "gmHomeDir">;
+  settings: Pick<SettingsStore, "getGmAccount">;
   vault: Pick<AccountVault, "runtimeFor">;
   baseRuntime: ModelRuntime;
   models: Pick<
@@ -68,14 +68,14 @@ export function startProgramQuestions(options: {
   const { paths, settings, vault } = options;
   return new ProgramQuestions({
     turns: new QuestionTurns({
-      homeDir: paths.firstmateHomeDir,
+      homeDir: paths.gmHomeDir,
       ...options.models,
       selectAccount: options.selectAccount,
-      flagshipAccountId: () => settings.getFirstmateAccount(),
+      flagshipAccountId: () => settings.getGmAccount(),
       runtimeFor: (accountId) => vault.runtimeFor(accountId),
       baseRuntime: options.baseRuntime,
       prepareHome: async () => {
-        await mkdir(paths.firstmateHomeDir, { recursive: true });
+        await mkdir(paths.gmHomeDir, { recursive: true });
       },
     }),
     recordUsage: options.recordUsage,

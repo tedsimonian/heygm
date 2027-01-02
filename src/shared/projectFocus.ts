@@ -10,17 +10,17 @@ import { closedLeftOutDone, type ProjectView, type TaskBoard, type TaskView } fr
  * Waiting, working and idle mean what the collapsed Tasks panel says: each
  * task counts once, by its own state (`nowGroupOf`), so a pill and the
  * panel's summary narrowed to its project always agree. A parent the Working
- * group lists only beside a working part counts as itself (FI3-1049), and a
+ * group lists only beside a working part counts as itself, and a
  * task resting at Working's end counts in none. Working and idle split the
- * rest of Working by each row's own mark (`countedAs`, INF-9261), as
- * the stage paints its crew ember or cyan.
+ * rest of Working by each row's own mark (`countedAs`), as
+ * the stage paints its studio ember or cyan.
  */
 
 export type FocusProjectInput = Pick<ProjectView, "id" | "key" | "name" | "repo" | "archived">;
 
 export type FocusTaskInput = NowGroupInput & Pick<TaskView, "projectId">;
 
-/** One pill: a project, and how many of its tasks wait on the captain, work now and stand idle. */
+/** One pill: a project, and how many of its tasks wait on the person, work now and stand idle. */
 export type ProjectPill = {
   id: string;
   key: string;
@@ -49,8 +49,8 @@ export type ProjectPills = {
  * (the project with no repository) and the app's own workspace (its repo of
  * kind `personal`) while each has a task the Tasks panel lists, counting the
  * Done rows a board read without its closed rows left out; an archived
- * project gets none (the captain's answer to INF-1091's question 8, and to
- * INF-1292's: one project of yours and an idle workspace leave nothing to
+ * project gets none (the person's answer to an earlier task's question 8, and to
+ * an earlier task's: one project of yours and an idle workspace leave nothing to
  * choose).
  */
 export function projectPillsOf(board: {
@@ -153,7 +153,7 @@ export function heldFocus(saved: string | null, pills: ProjectPills): string | n
 }
 
 /**
- * Tasks waiting on the captain in projects other than the focused one: the
+ * Tasks waiting on the person in projects other than the focused one: the
  * pill's tail. It subtracts from the total rather than summing the other
  * pills, so an archived project's waiting tasks, which get no pill, still
  * count.
@@ -164,16 +164,16 @@ export function waitingElsewhere(pills: ProjectPills, focus: string | null): num
   return pills.waiting - (focused?.waiting ?? 0) - pills.waitingAboutNoProject;
 }
 
-/** The pill's tail while focused: the captain's mono tail on INF-1091 (question 7). */
+/** The pill's tail while focused: the person's mono tail on an earlier task (question 7). */
 export function elsewhereWords(waiting: number): string {
   return m.shellProjectWaitingElsewhere({ count: waiting });
 }
 
 /**
- * Whether the focus holds a card back off the stack (the captain's answer to
- * INF-1091's question 2, "Hold other projects' cards back until focus
+ * Whether the focus holds a card back off the stack (the person's answer to
+ * an earlier task's question 2, "Hold other projects' cards back until focus
  * changes"): a card about another project's task. A card about no task -
- * the first mate's own, a sign-in, a notice - stays, and so does one whose
+ * the GM's own, a sign-in, a notice - stays, and so does one whose
  * task the board does not place: before the board is read (`taskProjects`
  * null) nothing is held back, as Activity hides nothing then, so a board
  * that cannot be read never hides a card behind a pill that is not shown.

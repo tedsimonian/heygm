@@ -23,18 +23,18 @@ import {
 
 /**
  * Integrations (docs/integrations.md): a connection to something outside
- * the person's projects that the first mate and every crewmate can reach,
+ * the person's projects that the GM and every helper can reach,
  * signed in as the person. One record per connection, declared by its kind
  * as facets: what it can do (actions, each marked with what it does to the
  * world), and who it is signed in as. The core holds the record
  * (`src/core/integrations/`); this file is the wire shape Settings ->
- * Integrations draws and the first mate reads.
+ * Integrations draws and the GM reads.
  *
  * Nothing here carries a secret: a kind's sign-in stays with its own owner
  * (GitHub's with the forge's 0600 store, `docs/forge.md`), and a slot a
  * kind declares is shown only as kept or not (`docs/integrations.md`,
  * "Keys"). The one request that carries a value is
- * `inf:integrations:secret`, and nothing hands it back.
+ * `gm:integrations:secret`, and nothing hands it back.
  */
 
 /**
@@ -86,7 +86,7 @@ export type IntegrationEffect = z.infer<typeof integrationEffectSchema>;
 export const integrationGroupEffectSchema = z.enum(["reads", "changes"]);
 export type IntegrationGroupEffect = z.infer<typeof integrationGroupEffectSchema>;
 
-/** A connection action asks until the captain chooses Always allow (INF-950). */
+/** A connection action asks until the person chooses Always allow. */
 export const integrationRuleSchema = z.enum(["allow", "ask", "never"]);
 export type IntegrationRule = z.infer<typeof integrationRuleSchema>;
 
@@ -123,8 +123,8 @@ export const integrationActionViewSchema = z
     enabled: z.boolean(),
     rule: integrationRuleSchema,
     /**
-     * The newest Always choice the captain sent to the place's question about
-     * the call this action is named for (INF-9048): the place that keeps it,
+     * The newest Always choice the person sent to the place's question about
+     * the call this action is named for: the place that keeps it,
      * the choice's label as the place worded it, and when it was sent.
      */
     placeKept: z.strictObject({ asker: z.string(), label: z.string(), at: z.number() }).optional(),
@@ -194,7 +194,7 @@ export const integrationSecretViewSchema = z
   .strict();
 export type IntegrationSecretView = z.infer<typeof integrationSecretViewSchema>;
 
-/** A value the captain enters for a slot, once; nothing hands it back. */
+/** A value the person enters for a slot, once; nothing hands it back. */
 export const integrationSecretValueSchema = z
   .string()
   .min(1)
@@ -203,7 +203,7 @@ export const integrationSecretValueSchema = z
 /** The longest integration name, in characters once trimmed; Settings' MCP form holds to it too. */
 export const INTEGRATION_NAME_MAX = 64;
 
-/** One name shared by saved settings, Settings and the crew's lookup. */
+/** One name shared by saved settings, Settings and the studio's lookup. */
 export const integrationNameSchema = z.string().trim().min(1).max(INTEGRATION_NAME_MAX);
 
 /**
@@ -212,7 +212,7 @@ export const integrationNameSchema = z.string().trim().min(1).max(INTEGRATION_NA
  */
 export const integrationSignInAttemptSchema = z.string().min(1).max(64);
 
-/** Why the app gave an existing connection a distinct name (INF-882). */
+/** Why the app gave an existing connection a distinct name. */
 export const integrationRenameSchema = z.strictObject({
   from: integrationNameSchema,
   for: integrationNameSchema,
@@ -230,7 +230,7 @@ export function integrationRenameWords(rename: z.infer<typeof integrationRenameS
  * administrator can write (`unwritable`), or a path something else holds
  * (`taken`). Once something ran the command's old name,
  * `heygm-inbox-axi`, it also says when that last happened and from
- * which folder (`oldName`), so the captain knows what still uses it before
+ * which folder (`oldName`), so the person knows what still uses it before
  * retiring it.
  */
 export const integrationDoorViewSchema = z
@@ -315,8 +315,8 @@ export const integrationClientViewSchema = z
     /**
      * The sign-in lacks Drive's permission: made before the row asked for
      * it, or with its box left unticked on Google's page. Gmail and Calendar
-     * keep working; Drive waits for a new sign-in (the captain's answer 2a
-     * on INF-6447).
+     * keep working; Drive waits for a new sign-in (the person's answer 2a
+     * on an earlier task).
      */
     withoutDrive: z.literal(true).optional(),
   })
@@ -340,7 +340,7 @@ export function googleConsoleLink(link: string): boolean {
  * with a Desktop app client marked for an AI-powered agent, and the
  * Workspace APIs and their MCP servers filled in: only the account that
  * makes it can sign in with it, and Google neither reviews it nor ends its
- * sign-ins after 7 days (INF-6340's proof run).
+ * sign-ins after 7 days (an earlier task's proof run).
  */
 export const GOOGLE_CLIENT_SETUP_PAGE =
   "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=desktop&isAgent=true";
@@ -417,7 +417,7 @@ export type IntegrationDiscordView = z.infer<typeof integrationDiscordViewSchema
 const discordTokenSchema = z.string().trim().min(1).max(512);
 
 /**
- * What Settings asks of a Discord row (`inf:integrations:discord`): add a
+ * What Settings asks of a Discord row (`gm:integrations:discord`): add a
  * bot from its token; keep a new token for a row Discord signed out, which
  * must be the same bot's; or say which member of the Discord team that owns
  * the bot is the person.
@@ -456,13 +456,13 @@ export const integrationViewSchema = z
     /**
      * What an MCP server's row runs: the program and its arguments, or its
      * address. Settings alone shows it - a command line may hold a secret,
-     * so the first mate and the crew never read it.
+     * so the GM and the studio never read it.
      */
     runs: z.string().max(2048).optional(),
     runsRevision: z.string().length(64).optional(),
     /**
      * Where an MCP server's row runs, as a typed fact its line names without
-     * reading the command: a program starts on the first mate's computer, and
+     * reading the command: a program starts on the GM's computer, and
      * a server at an address is reached at its host. Absent on every other
      * kind, and from a home older than the `integration-runs-at` change.
      */
@@ -521,7 +521,7 @@ export const integrationViewSchema = z
     /** A Discord row's bot, for Settings alone (`discord-integration` change); absent on every other kind. */
     discord: integrationDiscordViewSchema.optional(),
     /**
-     * The effects whose group line the captain set to Always allowed, so a
+     * The effects whose group line the person set to Always allowed, so a
      * tool the place adds later takes that rule (docs/integrations.md,
      * "Group rules"). Present, even empty, only from a home that takes the
      * group press (`integration-group-rules` change); a view draws group
@@ -556,7 +556,7 @@ export type IntegrationView = z.infer<typeof integrationViewSchema>;
  * Whether a connection of this kind takes Use on: every kind but a code
  * host's, whose sign-in is where its projects live, so a limit would cut a
  * project off from its own repository, and the inbox, whose rule has no
- * project and which the plan leaves untouched (INF-14501's approved plan,
+ * project and which the plan leaves untouched (an approved plan,
  * part 4).
  */
 export function integrationTakesUseOn(kind: IntegrationKind): boolean {
@@ -622,7 +622,7 @@ export const integrationsViewSchema = z
     /**
      * A sign-in on a row that came back as another account (Google's): the
      * row stays as it was, and the person adds `account` as a row of its
-     * own or lets it go (`inf:integrations:other-account`). Left out for a
+     * own or lets it go (`gm:integrations:other-account`). Left out for a
      * view that does not list `google-accounts`.
      */
     otherAccount: z
@@ -677,10 +677,10 @@ export const taskYesViewSchema = z
 
 /**
  * The yeses smaller than an action's rule, as Settings -> Integrations lists
- * them (INF-7339 piece 2): each place kept by Always allow here under its
- * connection and action, which the captain removes there, and each open
+ * them: each place kept by Always allow here under its
+ * connection and action, which the person removes there, and each open
  * task's Allow for this task by task. `words` are the scope's English words
- * the crew is told; `forge` lets Settings say a forge's place in the
+ * the studio is told; `forge` lets Settings say a forge's place in the
  * reader's language. A view reads them apart from `IntegrationsView`, whose
  * shape an older view reads strictly.
  */
@@ -700,9 +700,9 @@ export const integrationPlacesViewSchema = z
       )
       .max(1024),
     /**
-     * Each project whose directions heard from the captain can let a
-     * crewmate's outside write go when it names one, and `everywhere` for
-     * those said for every project, with how many (INF-8232 part 3). Absent
+     * Each project whose directions heard from the person can let a
+     * helper's outside write go when it names one, and `everywhere` for
+     * those said for every project, with how many. Absent
      * from a home without them (`integration-places-directions.md`).
      */
     directions: z
@@ -810,7 +810,7 @@ export type IntegrationAppChoice = IntegrationOwnApp | IntegrationKeptApp;
  * How Settings adds an MCP server: `signIn` lets a server that asks for a
  * sign-in open it in the person's browser, under the window's own
  * `attempt` when it names one (the `integration-sign-in-attempts` contract
- * change), with the person's own `app` when they gave one. The first mate's
+ * change), with the person's own `app` when they gave one. The GM's
  * addition never passes it.
  */
 export const integrationAddHowSchema = z
@@ -875,21 +875,21 @@ export const INTEGRATIONS_MCP_WORDS = {
 } as const;
 
 /**
- * The words of the box of the captain's own command, `heygm-axi`
- * (docs/axi-commands.md, "HeyGM from your terminal"; INF-1894, from
- * INF-1893's agreed design, titled as the captain picked). It took the
- * inbox's place (docs/integrations.md, "The inbox"; INF-1474, INF-1567):
+ * The words of the box of the person's own command, `heygm-axi`
+ * (docs/axi-commands.md, "HeyGM from your terminal"; an earlier task, from
+ * an earlier task's agreed design, titled as the person picked). It took the
+ * inbox's place (docs/integrations.md, "The inbox"):
  * the line to copy and what to run, then the short name's link where one
  * can be made or already was. The switch is still the inbox's pause, and
- * the box says whether a rule tells the first mate of a note, never "told
- * at once" when none does (INF-1567, the captain's q4). The delete in the
+ * the box says whether a rule tells the GM of a note, never "told
+ * at once" when none does (the person's q4). The delete in the
  * Data section removes the notes and the key.
  */
 export const INBOX_WORDS = {
   get title() {
     return m.settingsIntegrationsCommandTitle();
   },
-  /** As this computer says it; Settings on a computer that controls it names the first mate's (`settingsIntegrationsCommandIntro`). */
+  /** As this computer says it; Settings on a computer that controls it names the GM's (`settingsIntegrationsCommandIntro`). */
   get intro() {
     return m.settingsIntegrationsCommandIntro({ computer: m.placeThisComputer() });
   },
@@ -918,7 +918,7 @@ export const INBOX_WORDS = {
     `Something ran the old name heygm-inbox-axi on ${when}, in ${cwd}. It still works; heygm-axi is the new name.`,
   /**
    * The card a recorded run of the old name raises, once per folder: the
-   * next version removes the name (the captain's words on INF-3904). Each
+   * next version removes the name (the person's words on an earlier task). Each
    * part arrives already marked up.
    */
   oldNameWarning: {
@@ -1020,8 +1020,8 @@ export function isIntegrationSignIn(signIn: string | null | undefined): boolean 
 
 /**
  * The Settings section an `open` effect lands on: its target, except that
- * a sign-in Integrations owns opens Settings -> Integrations (INF-775, the
- * captain's q2), so a card naming `projects` with `signIn: "github.com"`
+ * a sign-in Integrations owns opens Settings -> Integrations (the
+ * person's q2), so a card naming `projects` with `signIn: "github.com"`
  * - written before the move, or by a host card - lands where it lives now.
  * Another computer's own GitHub sign-in (`forgeSignInOn`) is drawn there
  * too, so the card that asks for it opens Integrations with it started.
@@ -1054,7 +1054,7 @@ export const INTEGRATIONS_BROWSER_SIGN_IN_WORDS = {
 
 /**
  * What a kind tells the person before its sign-in starts, and the accept
- * that starts it (INF-949). Google's Workspace user data policy asks for an
+ * that starts it. Google's Workspace user data policy asks for an
  * in-app disclosure of the data used and where it goes that "must
  * accompany and immediately precede a request for user consent", and that
  * no collection begin "prior to obtaining affirmative consent"
@@ -1076,7 +1076,7 @@ export type IntegrationNotice = {
 /**
  * How long Gmail, Calendar, Drive, Docs and Sheets words stay in saved conversations before a
  * note takes their place, and what a person calls them: 30 days after they
- * were read, the captain's answer on INF-952 ("30 days, the same as
+ * were read, the person's answer on an earlier task ("30 days, the same as
  * Claude's own sweep"), so no Google data is kept for good
  * (docs/task-retention.md, "Words from outside").
  */
@@ -1089,13 +1089,13 @@ export const GOOGLE_DATA_KEPT: Omit<KeptOutsideData, "label"> = {
  * Google's notice: what HeyGM uses from Gmail, Calendar and Drive, Docs and Sheets included, and where
  * it goes - the person's AI provider, another computer that runs the work,
  * and the saved task records, with how long they keep it and how to delete
- * it sooner (INF-952), and a saved attachment's stay and its unmarked words
- * (INF-2466). Only the person's own provider terms and
+ * it sooner, and a saved attachment's stay and its unmarked words.
+ * Only the person's own provider terms and
  * settings decide whether that provider trains on what it receives, while
  * Google forbids its data training AI models, so the notice says both.
  * It also says what the app does against a message written to steer an
- * agent, and the way out it cannot close: a crewmate's own reach to the
- * internet (INF-951, docs/google-verification.md "Prompt injection").
+ * agent, and the way out it cannot close: a helper's own reach to the
+ * internet (docs/google-verification.md "Prompt injection").
  * Its words are the English Google reviewed, typed here, never taken from the
  * catalog: the phone's generator turns a catalog word into a call worded in
  * the phone's language, so the Delete button's name is typed, not
@@ -1202,10 +1202,10 @@ export function integrationNoticeRefusal(name: string): string {
 
 /**
  * The app's approval card buttons in English: an unsafe data reader's card
- * (`forgeApprovalCard.ts`) draws them as they are, the crew's click wake
+ * (`forgeApprovalCard.ts`) draws them as they are, the studio's click wake
  * names `task` from here, and keyboard journeys press them. `task` is the
- * allowance for the rest of the asking task (INF-2993), offered only on a
- * crewmate's ask; an integration approval card draws each in the reader's
+ * allowance for the rest of the asking task, offered only on a
+ * helper's ask; an integration approval card draws each in the reader's
  * language instead (`integrationApprovalLabel`).
  */
 export const INTEGRATION_APPROVAL_WORDS = {
@@ -1225,8 +1225,8 @@ export function integrationApprovalLabel(choice: IntegrationApprovalChoice): str
 }
 
 /**
- * The words of a crewmate's approval card for one call (INF-7339, the
- * captain's pick "Answer in the footer"): the rows naming what is asked,
+ * The words of a helper's approval card for one call (the
+ * person's pick "Answer in the footer"): the rows naming what is asked,
  * one line per yes saying how far it reaches beside the label saying how
  * long it lasts, and one quiet line naming what still asks.
  */
@@ -1272,19 +1272,19 @@ export const INTEGRATION_ASK_WORDS = {
   get taskWhole() {
     return m.integrationsAskTaskWhole();
   },
-  /** A scope that names its own place, in the English words the crew is also told. */
+  /** A scope that names its own place, in the English words the studio is also told. */
   taskFor: (covers: string) => m.integrationsAskTaskFor({ covers }),
   get alwaysLine() {
     return m.integrationsAskAlwaysLine();
   },
-  /** Always allow where it keeps one place (INF-7339 piece 2), and its reach beside the task's. */
+  /** Always allow where it keeps one place, and its reach beside the task's. */
   get alwaysHere() {
     return m.integrationsAskAlwaysHere();
   },
   get alwaysHereLine() {
     return m.integrationsAskAlwaysHereLine();
   },
-  /** Its reach on the first mate's or a panel's card, which has no task line to point at. */
+  /** Its reach on the GM's or a panel's card, which has no task line to point at. */
   alwaysPlaceLine: (place: string) => m.integrationsAskAlwaysPlaceLine({ place }),
   /** What a task yes leaves asking. */
   get stillRemovals() {
@@ -1296,7 +1296,7 @@ export const INTEGRATION_ASK_WORDS = {
   get stillElse() {
     return m.integrationsAskStillElse();
   },
-  /** What Screen approval requests adds to those lines while it is on (INF-7339 piece 6). */
+  /** What Screen approval requests adds to those lines while it is on. */
   get stillScreened() {
     return m.integrationsAskStillScreened();
   },
@@ -1322,8 +1322,8 @@ export function placeWords(scope: { words: string; forge?: SavedPlace }): string
 }
 
 /**
- * One approval card listing several asks of one task to one connection
- * (INF-2993 piece 2): its title. Its buttons keep the one-ask card's words;
+ * One approval card listing several asks of one task to one connection:
+ * its title. Its buttons keep the one-ask card's words;
  * the rows say which of them run.
  */
 export function integrationApprovalsTitle(count: number, place: string): string {
@@ -1332,12 +1332,12 @@ export function integrationApprovalsTitle(count: number, place: string): string 
 
 /**
  * The Allow box on each row of a card listing several asks, ticked as the
- * card comes (the captain's ruling: a selection reads positive), and what
- * the crewmate hears of one the captain unticked. Each row is a question of
+ * card comes (the person's ruling: a selection reads positive), and what
+ * the helper hears of one the person unticked. Each row is a question of
  * its own, so a row that joins when the card is revised comes ticked rather
  * than taking the earlier reading of the boxes.
  */
-export const ALLOW_FIELD = "inf-allow-";
+export const ALLOW_FIELD = "gm-allow-";
 /** What a ticked Allow box sends; an unticked one sends no value. */
 export const ALLOW_VALUE = "allow";
 export function allowFieldOf(askId: string): string {
@@ -1373,7 +1373,7 @@ function rowValuesOf(
  * The click is refused before any row is taken (`CardActions.act`), since
  * `notAllowedAsks` reads only an empty box as unticked and `buildRowChoiceOf`
  * an unknown pick as the choice the row comes picked with, so such an answer
- * would run a write or file a task the captain never ticked.
+ * would run a write or file a task the person never ticked.
  */
 export function unreadableRowAnswers(
   answers: readonly { name: string; values: readonly string[]; written?: string }[] | undefined,
@@ -1402,7 +1402,7 @@ export const ASK_ROW_WORDS = {
 } as const;
 
 /**
- * The card for rows a crewmate asked ahead (INF-7339 piece 3,
+ * The card for rows a helper asked ahead (an earlier task,
  * docs/integrations.md "Asking ahead"): one ticked line per row, and a yes
  * kept for the task, never a call run.
  */
@@ -1424,7 +1424,7 @@ export const AHEAD_CARD_WORDS = {
 };
 
 /**
- * What each button does on a card listing several asks (INF-2993 piece 2),
+ * What each button does on a card listing several asks,
  * given what the rest of the task would cover, already escaped for HTML.
  */
 export function integrationApprovalsButtonLines(

@@ -4,9 +4,9 @@ import type { OwnStyle } from "./ambientOwn";
 import { NO_OWN_LIST, type OwnList } from "./ownList";
 import type { Appearance } from "./preferences";
 
-// INF-5541's approved plan: the first mate saves the music a person
+// An approved plan: the GM saves the music a person
 // describes as their own style; saving under the same name changes that
-// style; a faulty style is refused in words with nothing saved. INF-9312's
+// style; a faulty style is refused in words with nothing saved. An earlier task's
 // approved plan, part 2: the styles are one list every computer's window
 // shows, and saving one plays nothing until the music line picks it at a window.
 
@@ -17,7 +17,7 @@ const save = (value: Record<string, unknown>, list: OwnList) =>
 const play = (value: Record<string, unknown>, look: Appearance) =>
   music.toRequest(value, look, (path) => path)[0] as Appearance;
 
-/** "Like Cold sleep, but warmer": the shortest style the plan's first mate wrote. */
+/** "Like Cold sleep, but warmer": the shortest style the plan's GM wrote. */
 const warm: OwnStyle = {
   name: "Warm sleep",
   words: "Like Cold sleep, but warmer and a little faster, in a major key, with no heartbeat",
@@ -29,7 +29,7 @@ const warm: OwnStyle = {
 };
 const start: Appearance = { theme: "dark", ambientMusic: false, ambientStyle: "harbor-dawn" };
 
-describe("the first mate's own ambient styles", () => {
+describe("the GM's own ambient styles", () => {
   it("saves a described style to the list without playing it, and the music line can choose it", () => {
     const list = save({ save: warm }, NO_OWN_LIST);
     expect(list).toEqual({ styles: [{ ...warm, id: "own-warm-sleep" }], themes: [] });

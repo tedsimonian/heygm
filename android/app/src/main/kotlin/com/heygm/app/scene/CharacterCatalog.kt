@@ -26,7 +26,7 @@ class CharacterCatalog private constructor(json: JsonElement) {
         val spinA: Double, val spinB: Double, val spinBelt: Double, val streamlines: List<List<Double>>,
     )
 
-    /** The fixed stars (fixedStars.ts): the captain's staged look and the constellation's tables; PhoneFixedStars places them. */
+    /** The fixed stars (fixedStars.ts): the person's staged look and the constellation's tables; PhoneFixedStars places them. */
     class FixedStars(json: JsonElement) {
         val clearOfOrbitPx = json.d("clearOfOrbitPx"); val edgePx = json.d("edgePx"); val rays = json.d("rays")
         val sideRay = json.d("sideRay"); val rayWidth = json.d("rayWidth"); val glow = json.d("glow"); val light = json.d("light")
@@ -55,23 +55,23 @@ class CharacterCatalog private constructor(json: JsonElement) {
         val dust = Dust(json["dust"]!!)
     }
 
-    /** The massive fleet's crew web (orbitalPlanes.ts, MASSIVE_FLEET); PhoneCrewWeb places, links and switches it. */
+    /** The massive fleet's studio web (orbitalPlanes.ts, MASSIVE_FLEET); PhoneStudioWeb places, links and switches it. */
     class MassiveFleet(json: JsonElement) {
         class Web(json: JsonElement) {
             val ringPx = json.d("ringPx"); val spreadPx = json.d("spreadPx"); val depthPx = json.d("depthPx")
-            val smallShare = json.d("smallShare"); val fullCrew = json.i("fullCrew"); val clearPx = json.d("clearPx"); val outerPx = json.d("outerPx")
+            val smallShare = json.d("smallShare"); val fullStudio = json.i("fullStudio"); val clearPx = json.d("clearPx"); val outerPx = json.d("outerPx")
             val tiltDeg = json.d("tiltDeg"); val node = json.d("node"); val degPerSec = json.d("degPerSec")
-            val startRad = json.d("startRad"); val gapRad = json.d("gapRad"); val knotShare = json.d("knotShare"); val knotCrew = json.d("knotCrew")
+            val startRad = json.d("startRad"); val gapRad = json.d("gapRad"); val knotShare = json.d("knotShare"); val knotStudio = json.d("knotStudio")
             val knotSpread = json.d("knotSpread"); val knotDepth = json.d("knotDepth"); val settleMs = json.d("settleMs")
         }
         class Nodes(json: JsonElement) {
-            val workingCorePx = json.d("workingCorePx"); val captainCorePx = json.d("captainCorePx"); val idleCorePx = json.d("idleCorePx")
-            val workingGlowPx = json.d("workingGlowPx"); val captainGlowPx = json.d("captainGlowPx"); val idleGlowPx = json.d("idleGlowPx")
-            val glow = json.d("glow"); val captainRingPx = json.d("captainRingPx"); val waitRingPx = json.d("waitRingPx")
+            val workingCorePx = json.d("workingCorePx"); val personCorePx = json.d("personCorePx"); val idleCorePx = json.d("idleCorePx")
+            val workingGlowPx = json.d("workingGlowPx"); val personGlowPx = json.d("personGlowPx"); val idleGlowPx = json.d("idleGlowPx")
+            val glow = json.d("glow"); val personRingPx = json.d("personRingPx"); val waitRingPx = json.d("waitRingPx")
             val solidUnderPointerPx = json.d("solidUnderPointerPx"); val hitPx = json.d("hitPx")
         }
         class Links(json: JsonElement) {
-            val reachPx = json.d("reachPx"); val perCrewmate = json.i("perCrewmate"); val betweenProjects = json["betweenProjects"].bool!!
+            val reachPx = json.d("reachPx"); val perHelper = json.i("perHelper"); val betweenProjects = json["betweenProjects"].bool!!
             val bridges = json.i("bridges"); val bridgeReach = json.d("bridgeReach"); val fadeFrom = json.d("fadeFrom"); val fadeTo = json.d("fadeTo")
         }
         class Motion(json: JsonElement) {
@@ -93,7 +93,7 @@ class CharacterCatalog private constructor(json: JsonElement) {
     val remoteTrip = json["remoteTrip"].doubleMap()
     val program = json["program"].doubleMap()
     val dependency = json["dependency"].doubleMap()
-    val firstmateID: String = json["firstmateID"].text!!
+    val gmID: String = json["gmID"].text!!
     val targets: Map<String, CharacterTargets> = (json["targets"] as JsonObject).mapValues { (_, t) ->
         CharacterTargets(
             t.d("sa"), t.d("sb"), t.d("pulse"), t.d("glow"), t.d("shimmer"), t.d("breath"), t.d("flat"), t.d("scale"),
@@ -112,7 +112,7 @@ class CharacterCatalog private constructor(json: JsonElement) {
         Plane(it.d("radius"), it.i("capacity"), it.d("inclination"), it.d("node"), it.d("speedDegPerSec"), it.d("phase"))
     }
 
-    /** The growing ring's lone-crewmate radius and a remote computer's share of home's size. */
+    /** The growing ring's lone-helper radius and a remote computer's share of home's size. */
     val ring = json["ring"].doubleMap()
     val constellations: Map<String, Constellation> = (json["constellations"] as JsonObject).mapValues { (_, c) ->
         Constellation(
@@ -128,11 +128,11 @@ class CharacterCatalog private constructor(json: JsonElement) {
     /** The calm listening (calm.ts): its fade rates, slow breath and the rings' rest angles. */
     val calm = json["calm"].doubleMap()
 
-    /** The cinch while the first mate shortens its conversation: the captain's settings and the look's constants. */
+    /** The cinch while the GM shortens its conversation: the person's settings and the look's constants. */
     val cinch = json["cinch"].doubleMap()
 
     /** The waiting-on-you beacon: ring share, breath light, swell, halo, wire strength and breath period. */
-    val captain = json["captain"].doubleMap()
+    val person = json["person"].doubleMap()
 
     /** The background-wait ring: banked strength, ring share, arc sweep and rate, and its dashes. */
     val wait = json["wait"].doubleMap()
@@ -140,7 +140,7 @@ class CharacterCatalog private constructor(json: JsonElement) {
     /** The paired arcs approved for a pending batch status, from the desktop owner. */
     val batch = json["batch"].doubleMap()
 
-    /** The light a crewmate of another project keeps while one project is lit (focusLight.ts, OUT_OF_FOCUS_LIGHT). */
+    /** The light a helper of another project keeps while one project is lit (focusLight.ts, OUT_OF_FOCUS_LIGHT). */
     val focus = json["focus"].doubleMap()
     val saturn = json["saturn"]!!.let {
         Saturn(

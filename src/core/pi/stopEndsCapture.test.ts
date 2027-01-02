@@ -1,6 +1,6 @@
 /**
- * Outside issue #1507 (reproduced by INF-13503; kin of #846 and #1371): a
- * Codex crewmate's capture_panel waited on a window that never answered, and
+ * Outside issue #1507 (reproduced by an earlier task; kin of #846 and #1371): a
+ * Codex helper's capture_panel waited on a window that never answered, and
  * every interrupt, Stop and Cancel waited with it, since Pi's stop waits for
  * the running tool and the tool never heard the stop. A message sent
  * meanwhile was then written into the cut turn, counted read, and carried by
@@ -8,8 +8,8 @@
  * message that is not lost. A real Pi session on a loopback stand-in for the
  * Codex service runs the real capture_panel through the real PanelBuildTools
  * and OwnWindow, whose window never answers, under the turn's stop order as
- * the crewmate's hooks pass it (`CrewToolHooks`), and is stopped as an
- * interrupt stops it (`CrewStops`): the stop asked of the turn, then the
+ * the helper's hooks pass it (`StudioToolHooks`), and is stopped as an
+ * interrupt stops it (`StudioStops`): the stop asked of the turn, then the
  * session told.
  */
 import { readFileSync } from "node:fs";
@@ -26,7 +26,7 @@ import {
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { BrowserViewer } from "../browser/browserViews";
-import { CrewTurn } from "../orchestrator/crewTurn";
+import { StudioTurn } from "../orchestrator/studioTurn";
 import { OwnWindow } from "../ownWindow";
 import { CAPTURE_STOPPED_REASON, PanelBuildTools } from "../personal/panelBuildTools";
 import { PanelMountsHolder } from "../personal/panelMounts";
@@ -35,8 +35,8 @@ import { catalogRefreshesSettled } from "./modelRuntime";
 import { capturePanelToolFor, renderCaptureText } from "./panelTools";
 import { createPiSessionFactory } from "./session";
 
-const PROVIDER = "fm-codex-standin";
-/** The reporter's crewmate ran on a ChatGPT sign-in. */
+const PROVIDER = "gm-codex-standin";
+/** The reporter's helper ran on a ChatGPT sign-in. */
 const MODEL = "gpt-6.1-sol";
 const PANEL = "tokyo-clock";
 const STEER = "From the GM: what is holding the capture?";
@@ -137,7 +137,7 @@ it("a stop ends a capture its window never answers at once, and hands back the m
     changes: ["window-panel-capture"],
   } as unknown as BrowserViewer);
   const tools = buildTools(ownWindow);
-  const turn = new CrewTurn("idle");
+  const turn = new StudioTurn("idle");
   turn.begin([1]);
   const results: string[] = [];
   const capture = capturePanelToolFor().bind({

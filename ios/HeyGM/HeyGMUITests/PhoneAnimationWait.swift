@@ -1,8 +1,8 @@
 import XCTest
 
-/// INF-1541 piece 1 (the captain's choice "The test code skips Apple's animation wait and checks each target itself"):
+/// An earlier task (the person's choice "The test code skips Apple's animation wait and checks each target itself"):
 /// before and after each action XCTest waits for the app's main run loop to idle and, separately, for a reply from
-/// inside the app saying its animations finished. On a busy Mac that reply can stop coming: in INF-1538 it stopped after
+/// inside the app saying its animations finished. On a busy Mac that reply can stop coming: in an earlier task it stopped after
 /// a rotation while the app sat idle, and XCTest then waited 60 seconds before every action until the part ran out of
 /// time. Every one of those waits reaches this private method of Xcode 26.4's XCUIAutomation, so the journeys replace it,
 /// as WebDriverAgent does, with one that keeps the run loop wait and never asks for the animation reply; a tap checks its

@@ -23,10 +23,10 @@ import { JoinedHome } from "../../src/core/devices/joinedHome";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import type { CoreDispatch } from "../../src/core/dispatcher";
 import { CoreEventBus } from "../../src/core/events";
-import { serviceLabel } from "../../src/core/helper/background";
-import { trialPathOf } from "../../src/core/helper/updateTrial";
-import { helperWords } from "../../src/core/helper/words";
 import { onlyOwnerReaches, readAccessList } from "../../src/core/storage/ownerOnly";
+import { serviceLabel } from "../../src/core/workMode/background";
+import { trialPathOf } from "../../src/core/workMode/updateTrial";
+import { workModeWords } from "../../src/core/workMode/words";
 import { promptInput } from "../e2e/prompt";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -48,7 +48,7 @@ import {
 } from "./windowsMachine";
 
 /**
- * A Windows PC's own copy on a fresh Windows 11 PC (docs/helper.md, "A
+ * A Windows PC's own copy on a fresh Windows 11 PC (docs/work-mode.md, "A
  * Windows PC's own copy"; docs/windows.md, "The update check"), after the
  * update journey left the newer test version installed. The PC joins a
  * stand-in home with the Devices line for another Windows user, so its work
@@ -309,7 +309,7 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       consolePid = openConsole(line);
       await expect
         .poll(() => consoleText(consolePid), { timeout: 120_000, intervals: [1_000] })
-        .toContain(helperWords.prompt.trim());
+        .toContain(workModeWords.prompt.trim());
       expect(typeInConsole(consolePid, "yes")).toBe(true);
       await expect.poll(() => new JoinedHome(workDir).read(), { timeout: 120_000 }).not.toBeNull();
       const [device] = home.pairing.list();

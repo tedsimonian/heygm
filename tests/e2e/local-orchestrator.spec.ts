@@ -5,7 +5,7 @@ import {
   LOCAL_ORCHESTRATOR_OFF_LINE,
   localOrchestratorLine,
 } from "../../src/core/orchestrator/localOrchestrator";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { hintOnThisComputer } from "./dictation";
 import { firstGameBox, justTalkFromStart } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -21,18 +21,18 @@ function seatLine(url: string): string {
 /**
  * Roadmap 1.7, the dev-only local-model orchestrator: an unpackaged
  * checkout that names an OpenAI-compatible endpoint and a model in its
- * environment runs the Firstmate - only the Firstmate - on it. The mock
+ * environment runs the GM - only the GM - on it. The mock
  * provider stands in for Ollama here: the app's own models.json defines NO
  * custom provider and no account is signed in, so without the seat the
  * first-run gate would be up and nothing could answer. With it, the gate
- * never opens, the feed says where the seat is, and a captain turn reaches
- * the endpoint as a real Firstmate request for the named model.
+ * never opens, the feed says where the seat is, and a person turn reaches
+ * the endpoint as a real GM request for the named model.
  *
- * The Settings control (captain decision 2026-09-21: the dogfood also gets
+ * The Settings control (person decision 2026-09-21: the dogfood also gets
  * a Settings option) makes the same choice from General -> "Local model
  * (dev checkout)": the second launch below starts with nothing asking for
  * a seat, so the first-run gate is up, and the switch alone closes it,
- * moves a captain turn onto the endpoint, and opens it again when turned
+ * moves a person turn onto the endpoint, and opens it again when turned
  * off. A packaged build refuses both the environment and the control; that
  * half is the core boot's contract test (core.boot.test.ts), since e2e runs
  * unpackaged.
@@ -74,7 +74,7 @@ test("the seat closes the gate and the feed says where it is", async () => {
   await expect(feedLine(page, seatLine(seatUrl))).toBeVisible({ timeout: 20_000 });
 });
 
-test("a captain turn is served by the local endpoint as the named model", async () => {
+test("a person turn is served by the local endpoint as the named model", async () => {
   const { page } = launched;
   const input = page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoice));
   await input.fill("hello from the local seat");
@@ -86,16 +86,16 @@ test("a captain turn is served by the local endpoint as the named model", async 
           .requestBodies()
           .some(
             (body) =>
-              body.includes(FIRSTMATE_PERSONA) &&
+              body.includes(GM_PERSONA) &&
               body.includes("hello from the local seat") &&
               namesMockModel(body),
           ),
       { timeout: 30_000 },
     )
     .toBe(true);
-  // The seat is the Firstmate's model, and the pin the person may have set
+  // The seat is the GM's model, and the pin the person may have set
   // is left alone: nothing about the seat is persisted.
-  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toBeNull();
+  expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toBeNull();
 });
 
 test.describe
@@ -116,9 +116,9 @@ test.describe
       await control.close();
     });
 
-    test("turning the seat on in Settings moves the captain's turn onto the endpoint, and turning it off puts the gate back", async () => {
+    test("turning the seat on in Settings moves the person's turn onto the endpoint, and turning it off puts the gate back", async () => {
       const { page } = app;
-      await test.step("turning the seat on in Settings closes the gate and moves the captain's turn onto the endpoint", async () => {
+      await test.step("turning the seat on in Settings closes the gate and moves the person's turn onto the endpoint", async () => {
         const gate = page.locator("[data-first-run-gate]");
         await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
         await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -148,7 +148,7 @@ test.describe
         await expect(gate).toHaveCount(0);
         await expect(feedLine(page, seatLine(controlUrl))).toBeVisible({ timeout: 20_000 });
         // The gate went open -> closed for the first time, so this is the
-        // app's first launch as far as Home knows: the captain's first words
+        // app's first launch as far as Home knows: the person's first words
         // go through the first game's start, not the message box.
         await expect(firstGameBox(page)).toBeEnabled({ timeout: 20_000 });
         await justTalkFromStart(page, "hello from the settings seat");
@@ -159,14 +159,14 @@ test.describe
                 .requestBodies()
                 .some(
                   (body) =>
-                    body.includes(FIRSTMATE_PERSONA) &&
+                    body.includes(GM_PERSONA) &&
                     body.includes("hello from the settings seat") &&
                     namesMockModel(body),
                 ),
             { timeout: 30_000 },
           )
           .toBe(true);
-        expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toBeNull();
+        expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toBeNull();
       });
 
       await test.step("turning it off puts the gate back, since nothing else can answer", async () => {

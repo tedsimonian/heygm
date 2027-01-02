@@ -189,7 +189,7 @@ export const DECISION_BINDINGS = [
 export const DECISION_ALLOW = "decision:allow";
 /**
  * The last line of a rows decision that allows its uses for their tasks
- * (docs/secrets.md, "Allow for this task"; INF-10968's plan, part 3): each
+ * (docs/secrets.md, "Allow for this task"; a plan, part 3): each
  * use runs, and its task holds the allowance the computer's own Allow for
  * this task grants. Its own line, so a signature for one use never reads as
  * a lasting yes, nor the reverse.
@@ -207,7 +207,7 @@ export function decisionMessage(fields: DecisionFields): string {
 
 /**
  * The first line of one decision over a shared card's ticked rows
- * (docs/secrets.md, "Remote decisions"; INF-10968's plan, part 2).
+ * (docs/secrets.md, "Remote decisions"; a plan, part 2).
  */
 export const ROWS_DECISION_FORMAT = "heygm-secrets-decision/2";
 /** What a rows decision names once, in the order signed, before its uses. */
@@ -350,7 +350,7 @@ function verifyMessage(publicKey: string, message: string, signature: string): b
 }
 
 /**
- * What the captain compares on both screens before a device is enrolled:
+ * What the person compares on both screens before a device is enrolled:
  * eight digits from SHA-256 of the offered key's SPKI, computed by each side
  * from the key it holds. A different device offering its own key shows a
  * different code. The phone computes it the same way (checked by

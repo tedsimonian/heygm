@@ -23,7 +23,7 @@ try {
     rule("contrast of main words", contrast(color["--fg-1"], worst), FLOORS.text);
     rule("contrast of quiet words", contrast(color["--fg-2"], worst), FLOORS.quietText);
     rule("contrast of faint words", contrast(color["--fg-3"], worst), FLOORS.faintText);
-    for (const name of ["--accent", "--hot", "--danger", "--captain"])
+    for (const name of ["--accent", "--hot", "--danger", "--person"])
       rule(`contrast of ${name} on a card`, contrast(color[name], color["--bg-2"]), FLOORS.state);
     for (const fill of ["--accent", "--accent-hover"])
       rule(`contrast of button words on ${fill}`, contrast(color["--on-accent"], color[fill]), FLOORS.onAccent);

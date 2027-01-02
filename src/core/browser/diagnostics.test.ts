@@ -55,7 +55,7 @@ describe("page diagnostics", () => {
 
   it("keeps only console counts when hidden and never revives requests after clear", () => {
     const page = new PageDiagnostics();
-    page.log("error", "captain code", true);
+    page.log("error", "person code", true);
     expect(page.read("console", true)).toContain("error: 1");
     expect(page.read("console", false)).not.toContain("user code");
     page.request({

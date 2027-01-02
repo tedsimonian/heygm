@@ -7,7 +7,7 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Command search opens on what works now (INF-17677): on an empty stage, where
+ * Command search opens on what works now: on an empty stage, where
  * every card command is refused, it lists only the commands that can run, and
  * typing still finds each of the others, with why it cannot run. The command
  * that does Escape's work is listed by what it does, and Cancel finds it.
@@ -21,7 +21,7 @@ test("command search opens on the commands that can run, and words find the rest
   await openSize();
   await openWindow(bridge);
   await shown("[data-prompt-dock] textarea");
-  bridge.push("inf:keyboard:command", { command: "commands.search" });
+  bridge.push("gm:keyboard:command", { command: "commands.search" });
   const field = (await shown("[data-command-search] input")) as HTMLInputElement;
 
   // Section: untyped, every row can run, and a card command, with no card up, is not there.

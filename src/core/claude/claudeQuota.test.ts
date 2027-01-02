@@ -122,7 +122,7 @@ describe("keychain naming", () => {
 });
 
 /**
- * INF-1798: on a real Mac the client's item was keyed on account "unknown"
+ * On a real Mac the client's item was keyed on account "unknown"
  * (the client runs on Bun, whose userInfo() names an unset USER that way)
  * while the app ran as USER "kunchen", so every check that asked for
  * "kunchen" alone read a signed-in Mac as signed out. The item is found
@@ -347,11 +347,11 @@ describe("readClaudeStore", () => {
     });
     const result = await readClaudeStore(dir, { keychain, env: { USER: "kun" } });
     expect(result).toEqual({ state: "unreadable", reason: "keychain_prompt_timeout" });
-    // INF-3307 audit: unreadable, but not a held lock - no dialog was declined.
+    // An earlier task audit: unreadable, but not a held lock - no dialog was declined.
     expect(isKeychainLocked(dir)).toBe(false);
   });
 
-  it("INF-3307 audit: one failed presence read does not hold background reads until Retry", async () => {
+  it("HGM-3307 audit: one failed presence read does not hold background reads until Retry", async () => {
     const dir = storeDir();
     let presenceFails = true;
     const keychain = fakeKeychain({
@@ -896,7 +896,7 @@ describe("the remembered credential", () => {
     // Inside the lead: still the current credential.
     await readClaudeStore(dir, { keychain, now: () => expiresAt - 90_000 });
     expect(keychain.reads).toHaveLength(1);
-    // INF-2318: an unchanged modification date, not expiry, owns the cache.
+    // An unchanged modification date, not expiry, owns the cache.
     await readClaudeStore(dir, { keychain, now: () => expiresAt + 30_000 });
     expect(keychain.reads).toHaveLength(1);
   });
@@ -1091,7 +1091,7 @@ describe("readClaudeStore", () => {
     expect(evidence).toMatchObject({ state: "present" });
   });
 
-  it("INF-2317: ignores a passed refresh date even with expired access", async () => {
+  it("ignores a passed refresh date even with expired access", async () => {
     const dir = storeDir();
     writeFileSync(
       join(dir, ".credentials.json"),
@@ -1113,7 +1113,7 @@ describe("readClaudeStore", () => {
     ).toMatchObject({ state: "present", auth: { accessToken: "tok", expiresAt: 1_000 } });
   });
 
-  it("INF-2317: a Keychain-only login with a passed refresh date remains usable", async () => {
+  it("a Keychain-only login with a passed refresh date remains usable", async () => {
     const { home, dir } = storeWithHomeIdentity("account-1");
     const keychain = fakeKeychain({
       read: {

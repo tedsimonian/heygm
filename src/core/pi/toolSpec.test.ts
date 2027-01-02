@@ -40,7 +40,7 @@ it("declares and executes bound tools without initializing the Pi runtime", asyn
   expect(run).toHaveBeenCalledExactlyOnceWith({ value: "hello" });
 });
 
-// Intent: The captain limited INF-312 F3 to Claude giving up, not Pi turn cancellation.
+// Intent: The person limited an earlier task F3 to Claude giving up, not Pi turn cancellation.
 it("does not forward Pi turn cancellation to a bound tool", async () => {
   const { piToolsOf } = await import("./toolSpec");
   const controller = new AbortController();

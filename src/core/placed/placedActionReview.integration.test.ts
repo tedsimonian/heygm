@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { GateRecord } from "@shared/actionGate";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import type { DecisionModelCatalogRow, DecisionsSettings } from "@shared/decisions";
 import { DECISION_APPROVAL_VERSION } from "@shared/decisionUses";
 import { type EffectivePolicy, NO_POLICY } from "@shared/managedPolicy";
@@ -13,11 +13,7 @@ import {
   placedContractCleanup,
   placedContractWorld,
 } from "../../../tests/helpers/placedContractWorld";
-import {
-  CREWMATE_TASK,
-  crewmateOn,
-  startContractApi,
-} from "../../../tests/helpers/sessionContract";
+import { HELPER_TASK, helperOn, startContractApi } from "../../../tests/helpers/sessionContract";
 import { type DecisionModel, DecisionModels } from "../decisions/decisionModel";
 import { ActionGate } from "../policy/actionGateService";
 import { blockedText } from "../policy/actionOrder";
@@ -25,8 +21,8 @@ import type { ModelSession } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 
 /**
- * The captain's words: "these model calls all go to the decision model,
- * whatever that is in the user's settings". A Pi crewmate held on a computer
+ * The person's words: "these model calls all go to the decision model,
+ * whatever that is in the user's settings". A Pi helper held on a computer
  * that runs work, under Automatic review: its shell command crosses to the
  * home over the real connection, the home's action gate asks the review on
  * the decision model picked in Settings, and that model's verdict decides
@@ -53,7 +49,7 @@ afterEach(async () => {
 });
 
 const TASK = {
-  id: CREWMATE_TASK,
+  id: HELPER_TASK,
   title: "Count the rivets",
   goal: "Count the rivets on the hull and report the number",
 } as unknown as TaskRecord;
@@ -67,7 +63,7 @@ const PICKED: DecisionsSettings = {
 
 async function reviewedOnWorkComputer(
   verdict: string,
-  options: { home?: CrewApproval["mode"]; policy?: () => EffectivePolicy } = {},
+  options: { home?: StudioApproval["mode"]; policy?: () => EffectivePolicy } = {},
 ) {
   const home = options.home ?? "auto";
   const world = await placedContractWorld(
@@ -150,7 +146,7 @@ async function reviewedOnWorkComputer(
       await session.closed();
     }
     world.answer({ tool: "bash", args: { command: `touch '${marker}'` }, answer: "left" });
-    const spec = crewmateOn(world);
+    const spec = helperOn(world);
     const session = await world.factory.open({
       ...spec,
       ...(spec.shape.turns === "rolling"
@@ -167,7 +163,7 @@ async function reviewedOnWorkComputer(
   return { world, marker, picked, own, records, machine, grants, attempt };
 }
 
-describe("a crewmate on a computer that runs work, under Automatic review", () => {
+describe("a helper on a computer that runs work, under Automatic review", () => {
   it("is reviewed by the picked decision model, whose block stops the command there", async () => {
     const run = await reviewedOnWorkComputer("block-data");
     expect(run.machine).not.toBe("");
@@ -208,10 +204,10 @@ describe("a crewmate on a computer that runs work, under Automatic review", () =
  * policy allows only Ask first; the home, not having read it, decides under
  * Full access or Automatic review with a reviewer that allows the command.
  */
-describe("a crewmate on a computer whose own policy allows only Ask first", () => {
+describe("a helper on a computer whose own policy allows only Ask first", () => {
   const ASK_ONLY = (): EffectivePolicy => ({ ...NO_POLICY, allowedApprovalModes: ["ask"] });
   for (const home of ["full", "auto"] as const)
-    it(`runs a command only on the captain's yes while its home decides under ${home}`, async () => {
+    it(`runs a command only on the person's yes while its home decides under ${home}`, async () => {
       const run = await reviewedOnWorkComputer("allow", { home, policy: ASK_ONLY });
       expect(existsSync(run.marker)).toBe(false);
       expect(run.picked).toEqual([]);

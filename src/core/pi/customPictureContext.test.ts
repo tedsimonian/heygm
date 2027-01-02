@@ -21,7 +21,7 @@ async function pictureHistory() {
   manager.appendMessage({
     role: "assistant",
     api: "openai-completions",
-    provider: "fm-custom-test",
+    provider: "gm-custom-test",
     model: "test",
     content: [{ type: "toolCall", id: "read-crop", name: "read", arguments: { path } }],
     stopReason: "toolUse",
@@ -47,7 +47,7 @@ async function pictureHistory() {
   manager.appendMessage({
     role: "assistant",
     api: "openai-completions",
-    provider: "fm-custom-test",
+    provider: "gm-custom-test",
     model: "test",
     content: [{ type: "text", text: "Crop opened." }],
     stopReason: "stop",
@@ -64,7 +64,7 @@ async function pictureHistory() {
   return { manager, root };
 }
 
-// INF-1996 pictures=keep: only an actual compaction omission earns a picture-loss notice.
+// An earlier task pictures=keep: only an actual compaction omission earns a picture-loss notice.
 it("keeps the current picture context unchanged and gives no false loss notice", async () => {
   const { manager } = await pictureHistory();
   const project = customPictureContext(manager);

@@ -6,14 +6,14 @@ import { contextSavedKnowledge, renderBriefKnowledge, savedKnowledge } from "./c
 import { KnowledgeService } from "./knowledgeService";
 
 /**
- * The captain's ruling on INF-4008: "saved knowledge should be discoverable
- * by the agent but not automatically injected". A first mate conversation and
+ * The person's ruling on an earlier task: "saved knowledge should be discoverable
+ * by the agent but not automatically injected". A GM conversation and
  * a brief are told only how much is saved, by category; an empty collection
  * says nothing, and an unreadable one says so rather than reading as empty.
  */
 
 function service(dir?: string) {
-  const root = scratchDir("fm-knowledge-context-");
+  const root = scratchDir("gm-knowledge-context-");
   return new KnowledgeService({
     ...(dir ? { dir } : {}),
     projects: {
@@ -23,12 +23,12 @@ function service(dir?: string) {
   });
 }
 
-const crew = { kind: "crewmate", taskId: "t1", repoId: "repo-1" } as const;
+const studio = { kind: "helper", taskId: "t1", repoId: "repo-1" } as const;
 
 describe("saved knowledge as counts", () => {
   it("counts personal entries and saved sources with their findings, never their words", async () => {
     const knowledge = service();
-    const home = await knowledge.record(crew, {
+    const home = await knowledge.record(studio, {
       action: "publish",
       requestId: "home",
       kind: "concept",
@@ -36,7 +36,7 @@ describe("saved knowledge as counts", () => {
       title: "Where the user lives",
       explanation: "The user lives in Lisbon.",
     });
-    const article = await knowledge.record(crew, {
+    const article = await knowledge.record(studio, {
       action: "publish",
       requestId: "article",
       kind: "concept",
@@ -44,7 +44,7 @@ describe("saved knowledge as counts", () => {
       explanation: "How long a refund stays open.",
     });
     for (const n of [1, 2]) {
-      await knowledge.record(crew, {
+      await knowledge.record(studio, {
         action: "publish",
         requestId: `f${n}`,
         kind: "finding",
@@ -66,7 +66,7 @@ describe("saved knowledge as counts", () => {
   });
 
   it("says nothing for an empty collection and creates no file reading it", () => {
-    const dir = scratchDir("fm-knowledge-empty-");
+    const dir = scratchDir("gm-knowledge-empty-");
     const saved = savedKnowledge(service(dir));
     expect(saved).toEqual({ state: "empty" });
     expect(contextSavedKnowledge(saved)).toBeUndefined();
@@ -75,7 +75,7 @@ describe("saved knowledge as counts", () => {
   });
 
   it("says an unreadable collection cannot be read", () => {
-    const dir = scratchDir("fm-knowledge-unreadable-");
+    const dir = scratchDir("gm-knowledge-unreadable-");
     writeFileSync(join(dir, "knowledge.db"), "not a database");
     const saved = savedKnowledge(service(dir));
     expect(saved).toMatchObject({ state: "unavailable" });

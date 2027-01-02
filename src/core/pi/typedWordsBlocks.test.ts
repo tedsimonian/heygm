@@ -1,4 +1,4 @@
-// The approved plan's harness-fit part: the captain's typed words reach the
+// The approved plan's harness-fit part: the person's typed words reach the
 // model as a text block of their own, whichever backend serves the session.
 import type { Message } from "@earendil-works/pi-ai";
 import { typedWords } from "@shared/servedFrame";
@@ -26,7 +26,7 @@ describe("a Pi request's user text", () => {
   });
 
   it("leaves a message with no typed words as it was", () => {
-    const messages: Message[] = [{ role: "user", content: "[fm-op] a report", timestamp: 1 }];
+    const messages: Message[] = [{ role: "user", content: "[gm-op] a report", timestamp: 1 }];
     expect(typedWordsBlocks(messages)).toBe(messages);
   });
 });
@@ -40,6 +40,6 @@ describe("a Claude client's user message", () => {
   });
 
   it("stays one string when the text holds no typed words", () => {
-    expect(userMessage("[fm-op] a report").message.content).toBe("[fm-op] a report");
+    expect(userMessage("[gm-op] a report").message.content).toBe("[gm-op] a report");
   });
 });

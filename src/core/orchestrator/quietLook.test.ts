@@ -1,6 +1,6 @@
 /**
  * The quiet look's due rule (docs/report-sort.md, "The quiet look"), from the
- * approved plan for a waiting Claude crewmate's cache: a look goes while the
+ * approved plan for a waiting Claude helper's cache: a look goes while the
  * task waits for a wake the app times - its watched checks or run, or a
  * check-back or hold due at 58 minutes or later, whose wake the gate sweep
  * may bring past the cache's hour - when Claude served the conversation's
@@ -233,7 +233,7 @@ describe("quietLookWait", () => {
     expect(quietLookWait(stale)).toBeUndefined();
   });
 
-  it("tells a check-back from the first mate's hold by the gate's time", () => {
+  it("tells a check-back from the GM's hold by the gate's time", () => {
     const until = START + 90 * MINUTE;
     const back = {
       ...base,

@@ -7,7 +7,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import type { PathChange } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewComposer, crewmateView } from "./crewmateTab";
+import { helperView, studioComposer } from "./helperTab";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { pastePictures, promptInput } from "./prompt";
@@ -126,8 +126,8 @@ function seeded(): string {
   try {
     new CardStore(db).upsert({
       id: "survey-start",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: CARD,
       priority: 20,
       status: "ready",
@@ -158,14 +158,14 @@ test("a card's reply and a line to a helper keep their last words and their past
     const key = await page.evaluate(async (id) => (await window.heygm.tasks.detail(id)).key, TASK);
     await expandDock(page, "now");
     await pressRow(page, key);
-    await showTabByKeys(page, "crewmate");
-    return crewComposer(crewmateView(page, TASK));
+    await showTabByKeys(page, "helper");
+    return studioComposer(helperView(page, TASK));
   };
   try {
     await showCard(launched.page, CARD);
     await pasteText(reply(), LONG);
     await expect(pasted()).toHaveCount(1);
-    // Closed at once: no pause in the typing sends the words to the first mate's computer first.
+    // Closed at once: no pause in the typing sends the words to the GM's computer first.
     await reply().fill("After the morning tide");
     launched = await closeAndOpen(launched);
     await showCard(launched.page, CARD);

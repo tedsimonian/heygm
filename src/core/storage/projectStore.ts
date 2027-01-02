@@ -9,8 +9,8 @@ import { ProjectTagStore } from "./projectTagStore";
 import { prepared } from "./statements";
 
 /**
- * Projects (task-system design section 8, captain decision D5, amended by
- * INF-4220): each managed repository belongs to one project, named by its
+ * Projects (task-system design section 8, person decision D5, amended by
+ * an earlier task): each managed repository belongs to one project, named by its
  * `repos.project_id`, and a project may hold several; plus Scratch. A
  * project owns the per-project task sequence that mints keys like
  * `FM3K-12` (D6). Scratch is seeded by migration 17, receives every task
@@ -35,7 +35,7 @@ export type ProjectRecord = {
   nextSeq: number;
   createdAt: number;
   archivedAt: number | null;
-  /** The project a move combined this removed one into (INF-5005), when one did. */
+  /** The project a move combined this removed one into, when one did. */
   combinedInto?: string | null;
 };
 
@@ -93,8 +93,8 @@ export function ensureScratchProject(db: AppDatabase, now: number): void {
  */
 export function freeProjectKey(db: AppDatabase, key: string): string {
   const normalized = normalizeProjectKey(key);
-  // A removed project a move emptied was combined into another
-  // (INF-5005), and its refusal names that one.
+  // A removed project a move emptied was combined into another,
+  // and its refusal names that one.
   const owner = db
     .prepare(
       `SELECT p.name, p.archived_at, q.name AS combined
@@ -145,7 +145,7 @@ export function ensureRepoProject(
 }
 
 /**
- * The project a new repository joins instead of getting its own (INF-4220),
+ * The project a new repository joins instead of getting its own,
  * or its refusal: Scratch, the personal workspace's project and a removed
  * project take no repository.
  */
@@ -258,8 +258,8 @@ export class ProjectStore {
   }
 
   /**
-   * Name a project of its own, keeping its key, sequence and task history
-   * (INF-4220): Settings' Name for a project of several repositories.
+   * Name a project of its own, keeping its key, sequence and task history:
+   * Settings' Name for a project of several repositories.
    */
   rename(projectId: string, name: string): void {
     this.db
@@ -342,7 +342,7 @@ export class ProjectStore {
   }
 
   /**
-   * Repositories join another project (INF-5005, `project-move`): only each
+   * Repositories join another project (`project-move`): only each
    * row's project changes, so its id, name, folder, settings and cost limit
    * stay. The caller archives an emptied project and runs this inside the
    * move's one transaction.
@@ -354,7 +354,7 @@ export class ProjectStore {
 
   /**
    * A removed project back on the list with its key, numbering and task
-   * history (INF-5005): the project a repository was made with, when that
+   * history: the project a repository was made with, when that
    * repository moves to a project of its own again. It takes the
    * repository's name, as a project of one does.
    */

@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { takesAnyFiles } from "../app/composer";
 import { useShellStore } from "../app/store";
 import { card, resetShell, settle, viewOfOlderHome } from "../app/storeTestKit";
-import { crewmateDestination, mainDestination, replyDestination } from "./destinations";
+import { helperDestination, mainDestination, replyDestination } from "./destinations";
 import { giveFiles } from "./intake";
 
 function pdfBytes(size = 32): Uint8Array {
@@ -41,9 +41,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("formal verification: view attached files (INF-8893 part 2)", () => {
+describe("formal verification: view attached files", () => {
   // Rule 1 (bounded): across every combination of machine role (home vs view), home capability
-  // (message-any-files present vs absent), destination (main, reply, crewmate), and file outcome
+  // (message-any-files present vs absent), destination (main, reply, helper), and file outcome
   // (fits <=25 MB, overflows 25 MB, >25 MB with path, >25 MB without path), the one shared intake
   // implementation attaches chips iff home or view-with-anyFiles, turns >25 MB and overflowing
   // local files on home into reference chips with verified sha256, refuses older views with
@@ -65,13 +65,13 @@ describe("formal verification: view attached files (INF-8893 part 2)", () => {
       },
     ];
     const cases = ["fits", "overflow", "over-25mb-path", "over-25mb-no-path"] as const;
-    const destinations = ["main", "reply", "crewmate"] as const;
+    const destinations = ["main", "reply", "helper"] as const;
 
     for (const cfg of configs) {
       for (const destKind of destinations) {
         for (const fileCase of cases) {
           resetShell();
-          let crewmateDraft = "";
+          let helperDraft = "";
           useShellStore.setState({
             thisMac: cfg.thisMac,
             cards: [card({ id: "card-1", status: "ready" })],
@@ -85,10 +85,10 @@ describe("formal verification: view attached files (INF-8893 part 2)", () => {
                 )
               : destKind === "reply"
                 ? replyDestination("card-1", () => null)
-                : crewmateDestination("task-1", () => null, {
-                    read: () => crewmateDraft,
+                : helperDestination("task-1", () => null, {
+                    read: () => helperDraft,
                     write: (value) => {
-                      crewmateDraft = value;
+                      helperDraft = value;
                     },
                   });
 
@@ -140,7 +140,7 @@ describe("formal verification: view attached files (INF-8893 part 2)", () => {
               ? state.inputText
               : destKind === "reply"
                 ? (state.replyDrafts["card-1"] ?? "")
-                : crewmateDraft;
+                : helperDraft;
 
           if (fileCase === "fits") {
             if (canAttach) {

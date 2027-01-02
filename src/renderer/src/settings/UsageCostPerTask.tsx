@@ -32,8 +32,8 @@ import {
 } from "./usageWords";
 
 /**
- * Settings → Usage's Cost per task (docs/usage.md; INF-6217's plan, the
- * captain's picks): one line of the median finished task's cost, each task
+ * Settings → Usage's Cost per task (docs/usage.md; a plan, the
+ * person's picks): one line of the median finished task's cost, each task
  * with its reviews, over a sliding seven-day window, with the middle half
  * of the window's tasks as a band behind it. It follows the tab's period
  * and unit; its Projects and Kinds filters open at All on every opening
@@ -81,11 +81,11 @@ export function CostPerTask({
   // Until a window holds enough tasks there is no figure, line or value to show: one line says so.
   if (shown && series && unfiltered && !series.points.some((point) => point.median !== null))
     return (
-      <section className="fm-usage-section" data-usage-cost="">
-        <div className="fm-usage-section-head" style={{ marginBottom: "var(--space-1)" }}>
+      <section className="gm-usage-section" data-usage-cost="">
+        <div className="gm-usage-section-head" style={{ marginBottom: "var(--space-1)" }}>
           <h3>{m.settingsUsageCostHeading()}</h3>
         </div>
-        <p className="fm-usage-muted" style={{ margin: 0 }} data-usage-cost-empty="">
+        <p className="gm-usage-muted" style={{ margin: 0 }} data-usage-cost-empty="">
           {m.settingsUsageCostWaits({
             tasks: formatNumber(COST_MIN_TASKS),
             days: formatNumber(COST_WINDOW_DAYS),
@@ -95,14 +95,14 @@ export function CostPerTask({
     );
 
   return (
-    <section className="fm-usage-section" data-usage-cost="">
-      <div className="fm-usage-section-head">
+    <section className="gm-usage-section" data-usage-cost="">
+      <div className="gm-usage-section-head">
         <h3>{m.settingsUsageCostHeading()}</h3>
-        <span className="fm-usage-muted">{costUnitLine(unit)}</span>
+        <span className="gm-usage-muted">{costUnitLine(unit)}</span>
       </div>
-      <p className="fm-usage-muted fm-usage-cost-lead">{m.settingsUsageCostLead()}</p>
+      <p className="gm-usage-muted gm-usage-cost-lead">{m.settingsUsageCostLead()}</p>
       {shown && (
-        <div className="fm-usage-cost-filters">
+        <div className="gm-usage-cost-filters">
           <CostFilter
             filter="projects"
             label={m.settingsUsageCostProjects()}
@@ -127,7 +127,7 @@ export function CostPerTask({
       {shown && series ? (
         <CostBody costs={shown} selection={selection} series={series} unit={unit} />
       ) : (
-        !failed && <p className="fm-usage-muted">{m.settingsUsageCostReading()}</p>
+        !failed && <p className="gm-usage-muted">{m.settingsUsageCostReading()}</p>
       )}
     </section>
   );
@@ -150,28 +150,28 @@ export function CostBody({
   const figures = [series.now.median, series.start?.median ?? null, series.change];
   return (
     <>
-      <div className="fm-usage-readouts fm-usage-cost-readouts">
+      <div className="gm-usage-readouts gm-usage-cost-readouts">
         {costReadouts(series, unit).map((readout, index) => (
           <div
             key={readout.label}
-            className="fm-usage-readout"
+            className="gm-usage-readout"
             data-usage-cost-readout={["now", "start", "change"][index]}
             data-usage-value={figures[index] ?? ""}
           >
-            <span className="fm-usage-readout-label">{readout.label}</span>
-            <span className="fm-usage-readout-value fm-usage-mono">{readout.value}</span>
-            <span className="fm-usage-muted">{readout.note}</span>
+            <span className="gm-usage-readout-label">{readout.label}</span>
+            <span className="gm-usage-readout-value gm-usage-mono">{readout.value}</span>
+            <span className="gm-usage-muted">{readout.note}</span>
           </div>
         ))}
       </div>
       {drawn ? (
         <CostChart series={series} unit={unit} since={costs.since} onPoint={setPointed} />
       ) : (
-        <p className="fm-usage-muted fm-usage-cost-empty" data-usage-cost-empty="">
+        <p className="gm-usage-muted gm-usage-cost-empty" data-usage-cost-empty="">
           {m.settingsUsageCostTooFew()}
         </p>
       )}
-      <p className="fm-usage-legend" data-usage-cost-legend="">
+      <p className="gm-usage-legend" data-usage-cost-legend="">
         {pointed ? costPointWords(pointed, unit) : costLegend(series, unit)}
       </p>
       <CostValues costs={costs} selection={selection} unit={unit} />
@@ -244,7 +244,7 @@ function CostChart({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the pointer's rest names a point; the Values table is the keyboard's way to every value.
     <div
-      className="fm-usage-cost-chart"
+      className="gm-usage-cost-chart"
       onMouseMove={(event) => point(event.clientX)}
       onMouseLeave={() => {
         setAt(null);
@@ -267,13 +267,13 @@ function CostChart({
               x2={WIDTH - RIGHT}
               y1={y(top * share)}
               y2={y(top * share)}
-              className="fm-usage-cost-grid"
+              className="gm-usage-cost-grid"
             />
             <text
               x={LEFT - 8}
               y={y(top * share) + 4}
               textAnchor="end"
-              className="fm-usage-cost-tick"
+              className="gm-usage-cost-tick"
             >
               {formatUsage(top * share, unit)}
             </text>
@@ -282,7 +282,7 @@ function CostChart({
         {runs.map((each) => (
           <g key={each[0]?.index}>
             <polygon
-              className="fm-usage-cost-band"
+              className="gm-usage-cost-band"
               data-usage-cost-band=""
               points={[
                 ...each.map(({ index, point: p }) => `${x(index)},${y(p.q3 ?? 0)}`),
@@ -290,7 +290,7 @@ function CostChart({
               ].join(" ")}
             />
             <polyline
-              className="fm-usage-cost-line"
+              className="gm-usage-cost-line"
               data-usage-cost-line=""
               points={each
                 .map(({ index, point: p }) => `${x(index)},${y(p.median ?? 0)}`)
@@ -298,10 +298,10 @@ function CostChart({
             />
           </g>
         ))}
-        <text x={LEFT} y={HEIGHT - 4} className="fm-usage-cost-tick">
+        <text x={LEFT} y={HEIGHT - 4} className="gm-usage-cost-tick">
           {since === null ? "" : momentDate(since)}
         </text>
-        <text x={WIDTH - RIGHT} y={HEIGHT - 4} textAnchor="end" className="fm-usage-cost-tick">
+        <text x={WIDTH - RIGHT} y={HEIGHT - 4} textAnchor="end" className="gm-usage-cost-tick">
           {m.settingsUsageToday()}
         </text>
         {at !== null && (
@@ -311,10 +311,10 @@ function CostChart({
               x2={x(at)}
               y1={TOP}
               y2={TOP + plotHeight}
-              className="fm-usage-cost-cross"
+              className="gm-usage-cost-cross"
             />
             {pointed?.median != null && (
-              <circle cx={x(at)} cy={y(pointed.median)} r={4} className="fm-usage-cost-dot" />
+              <circle cx={x(at)} cy={y(pointed.median)} r={4} className="gm-usage-cost-dot" />
             )}
           </g>
         )}
@@ -371,7 +371,7 @@ function CostValues({
 /** The app's down chevron (ModelsSection, PanelExpandChevron); turned up while the menu is open. */
 const chevron = (
   <svg
-    className="fm-usage-cost-filter-chevron"
+    className="gm-usage-cost-filter-chevron"
     width="14"
     height="14"
     viewBox="0 0 24 24"
@@ -444,21 +444,21 @@ function CostFilter<K extends string | null>({
   return (
     <details
       ref={box}
-      className="fm-usage-cost-filter"
+      className="gm-usage-cost-filter"
       data-usage-cost-filter={filter}
       onKeyDown={onKeyDown}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary>
-        <span className="fm-usage-cost-filter-label">{label}</span>{" "}
+        <span className="gm-usage-cost-filter-label">{label}</span>{" "}
         <span data-usage-cost-filter-value="">
           {costFilterValue(options as CostOption<string | null>[], picked, all)}
         </span>
         {chevron}
       </summary>
-      <fieldset className="fm-usage-cost-menu" tabIndex={-1}>
-        <legend className="fm-usage-cost-menu-legend">{label}</legend>
-        <div className="fm-usage-cost-menu-list">
+      <fieldset className="gm-usage-cost-menu" tabIndex={-1}>
+        <legend className="gm-usage-cost-menu-legend">{label}</legend>
+        <div className="gm-usage-cost-menu-list">
           <label>
             <input
               type="checkbox"
@@ -477,7 +477,7 @@ function CostFilter<K extends string | null>({
                 onChange={() => toggle(option.key)}
               />
               <span>{option.name}</span>
-              <span className="fm-usage-muted fm-usage-mono">{option.tasks}</span>
+              <span className="gm-usage-muted gm-usage-mono">{option.tasks}</span>
             </label>
           ))}
         </div>

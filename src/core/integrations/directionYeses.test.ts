@@ -1,7 +1,7 @@
 /**
- * INF-8232's plan, part 3: Settings -> Integrations lists "one line per
+ * A plan, part 3: Settings -> Integrations lists "one line per
  * project whose heard directions pass writes, plus one for Everywhere". Only
- * the captain's own directions heard from them count, as a crewmate is
+ * the person's own directions heard from them count, as a helper is
  * served them (`keptYeses`); a GM only one, an unheard one and a
  * retired one let no write go.
  */
@@ -31,7 +31,7 @@ describe("the directions Settings lists as letting a write go", () => {
     add("meter-labels", METER.id, true);
     add("lamp-unheard", LAMP.id, false);
     add("everywhere-runs", "everywhere", true);
-    add("private", "captain", true);
+    add("private", "person", true);
     add("meter-retired", METER.id, true);
     knowledge.directions.change({ op: "retire", id: "meter-retired", reason: "Done with it." });
 

@@ -1,17 +1,17 @@
 import { userInfo } from "node:os";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { joinHome } from "@core/helper/join";
-import { startupGuidance } from "@core/helper/words";
+import { joinHome } from "@core/workMode/join";
+import { startupGuidance } from "@core/workMode/words";
 import { expect, test } from "@playwright/test";
 import { automaticStartupWords } from "@shared/devices";
 import { sshConnectionWords } from "@shared/sshConnection";
 import { scratchDir } from "../helpers/scratchDirs";
 import { addDevice, selectDevice } from "./deviceFixtures";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { launchApp } from "./launch";
 import { openSettingsPlace } from "./settingsPlaces";
 
-// INF-1617, approved INF-1575: a command join without supported startup keeps
+// Approved in an earlier task: a command join without supported startup keeps
 // its grant, reports the fact before exiting, and explicit work can start/stop.
 // Fixture: the recorded Ubuntu container outcome, real pairing/connection/UI,
 // isolated HOME/data and a mock provider. No real startup configuration or shared
@@ -19,7 +19,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 // reachability follows the worker; the row never promises a next login.
 test("unsupported startup keeps the join while explicit work starts and stops independently", async () => {
   const app = await launchApp({ withMockProvider: true });
-  let worker: HelperRun | undefined;
+  let worker: WorkModeRun | undefined;
   try {
     const { page } = app;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -33,7 +33,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
       text: link ?? "",
       dataDir,
       timeoutMs: 2_000,
-      // INF-1816: loopback work must join as another user, including on UID 1000 runners.
+      // Loopback work must join as another user, including on UID 1000 runners.
       device: {
         name: "ubuntu-box",
         user: { name: "sam", uid: (process.getuid?.() ?? userInfo().uid) + 1000 },
@@ -59,7 +59,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
       )
       .toBe(false);
     for (const line of startupGuidance("unavailable")) expect(said.join(" ")).toContain(line);
-    const started = startHelper({ dataDir, say: () => {} });
+    const started = startWorkMode({ dataDir, say: () => {} });
     expect(started.ok).toBe(true);
     if (!started.ok) throw new Error("Explicit worker did not start");
     worker = started.run;

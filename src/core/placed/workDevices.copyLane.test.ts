@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { type WorkDeviceLink, WorkDevices } from "./workDevices";
 
 /**
- * Outside request #1958: the home keeps one `inf:session:copy` order in
+ * Outside request #1958: the home keeps one `gm:session:copy` order in
  * flight per computer across every record it holds there, asks each order
  * once in the order it was queued, and goes on past a failed one
- * (docs/helper.md, "The record's copy").
+ * (docs/work-mode.md, "The record's copy").
  *
  * Bounded check: every run of up to three orders, each to one of two
  * computers and each answered or failed, in every order in which they are
@@ -43,7 +43,7 @@ async function play(
   const problems: string[] = [];
   const link: WorkDeviceLink = {
     ask: (device, channel, args) => {
-      if (channel !== "inf:session:copy") throw new Error(`asked ${channel}`);
+      if (channel !== "gm:session:copy") throw new Error(`asked ${channel}`);
       const order = Number((args as [{ task: string }])[0].task.slice(2));
       return new Promise((resolve, reject) => {
         asked.push({

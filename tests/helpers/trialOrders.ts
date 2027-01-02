@@ -1,12 +1,12 @@
 /**
- * Who decides an update's trial, in every order (docs/helper.md, "A copy
+ * Who decides an update's trial, in every order (docs/work-mode.md, "A copy
  * that does not start"): the new copy's run reaching the home (`endTrial`),
  * a removal (`cancelTrialForRemoval`) and the watcher, in its two steps - its
  * claim, then the rest, split where its script says `WATCHER_CLAIMED` - each
  * step run whole on the real code. The shell's watcher runs on a Mac or
- * Linux computer (`src/core/helper/updateTrialOrders.test.ts`), the Windows
+ * Linux computer (`src/core/workMode/updateTrialOrders.test.ts`), the Windows
  * one under Windows PowerShell
- * (`src/core/helper/updateTrial.windows.integration.test.ts`).
+ * (`src/core/workMode/updateTrial.windows.integration.test.ts`).
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -24,7 +24,7 @@ import {
   trialPathOf,
   WATCHER_CLAIMED,
   type watcherScript,
-} from "../../src/core/helper/updateTrial";
+} from "../../src/core/workMode/updateTrial";
 import { scratchDir } from "./scratchDirs";
 
 export type Step = "end" | "remove" | "claim" | "rest";

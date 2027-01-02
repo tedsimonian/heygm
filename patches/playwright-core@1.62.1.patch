@@ -6,7 +6,7 @@ index d9041dd0f009072511a7d808dec83121ff29e127..1a65f9983843d1df3980bb351f2a9acc
  function monotonicTime() {
    return Math.floor((performance.now() + _timeShift) * 1e3) / 1e3;
  }
-+// HeyGM (INF-1083): on an ordinary run, tests/helpers/budgets.ts installs a
++// HeyGM: on an ordinary run, tests/helpers/budgets.ts installs a
 +// load clock in each test worker, and every wait deadline reads it here: it counts
 +// only the time the worker got to run, and each timer ends by its wall cap. Without
 +// it (a graded run, or the runner's own process), deadlines read the wall clock.

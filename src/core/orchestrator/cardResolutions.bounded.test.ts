@@ -8,21 +8,21 @@ import { SETTLED_BY_REPLY_ACTION_ID } from "@shared/endedCard";
 import { describe, expect, it } from "vitest";
 import { closesAnswerTask, setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedTask } from "../tasks/seedTask";
-import { isCaptainAnswer } from "./reviewHistory";
+import { isPersonAnswer } from "./reviewHistory";
 
 /**
- * The rule, from INF-1898's goal ("Declared card choices retain their
+ * The rule, from an earlier task's goal ("Declared card choices retain their
  * ordinary outcome even when their IDs equal an internal resolution name"):
  * whatever id a card's author gives a choice, picking it ends the card's
  * question or answer task as answered with that choice and counts as the
- * captain's answer when the captain picked it, and the app's own endings -
+ * person's answer when the person picked it, and the app's own endings -
  * the author's withdrawal and a duplicate flag - take the ask back
  * unanswered, whatever ids the card declares. A put-off choice ("Not
- * until", INF-3846 piece 3) answers nothing yet.
+ * until") answers nothing yet.
  *
  * A bounded check: every id below, as an ordinary or a put-off choice, on
- * a first mate's question with its task-less decision row and on a
- * crewmate's answer card, under each of four endings, run on the real card
+ * a GM's question with its task-less decision row and on a
+ * helper's answer card, under each of four endings, run on the real card
  * service over one database, with the outcome worked out from the rule.
  */
 
@@ -59,7 +59,7 @@ describe("a declared choice keeps its outcome whatever its id", () => {
   it("ends every card as the rule says, over every id, choice kind, owner and ending", () => {
     const { tasks, make } = setup();
     const cards = make(undefined, undefined, { closeAnsweredTask: closesAnswerTask(tasks) });
-    const original = cards.addFirstmateCard({
+    const original = cards.addGmCard({
       title: "Which export format should the report use?",
       body: "<p>CSV or JSON.</p>",
       actions: [{ id: "csv", label: "Use CSV" }],
@@ -81,7 +81,7 @@ describe("a declared choice keeps its outcome whatever its id", () => {
       const taskId = `t${n}`;
       let cardId: string;
       if (c.owner === "GM question") {
-        cardId = cards.addFirstmateCard(input);
+        cardId = cards.addGmCard(input);
         tasks.capture.fileDecision({ id: taskId, title: input.title, cardId });
       } else {
         seedTask(tasks, {
@@ -90,8 +90,8 @@ describe("a declared choice keeps its outcome whatever its id", () => {
           status: "running",
           shape: { kind: "research", deliverable: "answer" },
         });
-        cardId = cards.emitCrewmateCard(taskId, { ...input, answering: true }, "model");
-        cards.closeOut({ kind: "crewmate", taskId }, "report");
+        cardId = cards.emitHelperCard(taskId, { ...input, answering: true }, "model");
+        cards.closeOut({ kind: "helper", taskId }, "report");
       }
       const card = cards.shown(cardId) as Card;
       const where = JSON.stringify(c);
@@ -104,7 +104,7 @@ describe("a declared choice keeps its outcome whatever its id", () => {
       else if (c.ending === "author withdraws")
         cards.close(
           cardId,
-          c.owner === "GM question" ? { kind: "firstmate" } : { kind: "crewmate", taskId },
+          c.owner === "GM question" ? { kind: "gm" } : { kind: "helper", taskId },
         );
       else cards.flagDuplicate({ cardId, duplicateOf: original, note: "same ask" });
 
@@ -124,7 +124,7 @@ describe("a declared choice keeps its outcome whatever its id", () => {
         const resolved = tasks.timeline(taskId).filter((event) => event.kind === "card_resolved");
         expect(resolved, where).toHaveLength(1);
         const [event] = resolved;
-        expect(event && isCaptainAnswer(event), where).toBe(c.ending === "user picks");
+        expect(event && isPersonAnswer(event), where).toBe(c.ending === "user picks");
       }
     }
     // Two owners, ten ids, ordinary or put-off, four endings.

@@ -12,13 +12,13 @@ import { openSettingsPlace } from "./settingsPlaces";
  * tab. The tab's container and its two stores (the link panel and what is
  * under way over Remote Login) are reached by no unit test; these files are
  * the guardrails a restructure of `src/renderer/src/settings/DevicesTab.tsx`
- * keeps green (INF-2625's plan, the devices piece).
+ * keeps green (a plan, the devices piece).
  */
 
 /** When the home's list was read, in milliseconds since the epoch: the rows' times count from it. */
 export const LISTED_AT = Date.now();
 
-/** A Mac that controls this Firstmate, open on it now. */
+/** A Mac that controls this GM, open on it now. */
 export const AIR: DeviceView = {
   id: "air",
   kind: "view",
@@ -172,7 +172,7 @@ export function rowActs(id: string): string[] {
  */
 export async function rowAction(id: string, act: string): Promise<HTMLButtonElement> {
   const row = await shown(`[data-device-row="${id}"]`);
-  const kebab = row.querySelector<HTMLButtonElement>('.fm-devices-more [aria-haspopup="menu"]');
+  const kebab = row.querySelector<HTMLButtonElement>('.gm-devices-more [aria-haspopup="menu"]');
   if (!kebab) throw new Error(`No actions menu on ${id}'s row`);
   await userEvent.click(kebab);
   return (await shown(`[role="menu"] [data-menu-item="${act}"]`)) as HTMLButtonElement;
@@ -232,7 +232,7 @@ export async function showEveryAi(): Promise<void> {
  * Goes where a person goes from the first launch's start
  * (docs/first-launch.md): `here` opens the AIs this computer can use, and the
  * other two are under Use another computer, where `running` opens the rows
- * that join a first mate on another computer.
+ * that join a GM on another computer.
  */
 export async function chooseAtWelcome(choice: "here" | "another" | "running"): Promise<void> {
   if (choice === "here") {

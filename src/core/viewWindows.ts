@@ -12,7 +12,7 @@ import {
   windowAnswerWait,
   windowAskSchema,
 } from "@shared/windowAsks";
-import type { FilePicker } from "./browser/captainFiles";
+import type { FilePicker } from "./browser/personFiles";
 import { LOCAL_CLIENT } from "./connection/connectionTypes";
 import { contractChange } from "./connection/contractChanges";
 import type { CoreActor } from "./dispatcher";
@@ -28,7 +28,7 @@ export function pickerAt(windows: Pick<ViewWindows, "ask">): FilePicker {
     (
       await windows.ask(
         { deviceId, name: deviceId },
-        "inf:devices:browser-files",
+        "gm:devices:browser-files",
         [request],
         undefined,
         { change: BROWSER_FILES },
@@ -42,11 +42,11 @@ type Waiting = {
 };
 
 /**
- * The windows the home asks (docs/view.md, "What the first mate asks of a
+ * The windows the home asks (docs/view.md, "What the GM asks of a
  * window"): one ask goes to one computer's window as a live frame, and that
- * window's own answer, by the ask's id, resolves it. The first mate asks look,
+ * window's own answer, by the ask's id, resolves it. The GM asks look,
  * layout, dictation, update and key reminder channels; the home's Devices also asks the
- * local built-in Tailscale channels (`inf:devices:local-tailscale:*`), and
+ * local built-in Tailscale channels (`gm:devices:local-tailscale:*`), and
  * a held browser asks its controller for a file selection. The id
  * goes to one connection alone, so only that connection can answer it. A
  * window that is not connected, or is from before, is never asked; one that
@@ -126,13 +126,13 @@ export class ViewWindows {
   }
 
   /**
-   * A window's answer (`inf:view:answer`): heard only from the window that
-   * was asked, as the captain at that computer, or as the window on this
+   * A window's answer (`gm:view:answer`): heard only from the window that
+   * was asked, as the person at that computer, or as the window on this
    * one; any other answer changes nothing.
    */
   answered(id: string, answer: unknown, actor: CoreActor | undefined): { ok: true } {
     const ask = this.waiting.get(id);
-    const from = actor?.kind === "captain" ? (actor.view ?? LOCAL_CLIENT) : undefined;
+    const from = actor?.kind === "person" ? (actor.view ?? LOCAL_CLIENT) : undefined;
     const parsed = windowAnswerSchema.safeParse(answer);
     if (!ask || from !== ask.deviceId || !parsed.success) return { ok: true };
     this.waiting.delete(id);

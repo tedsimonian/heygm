@@ -33,7 +33,7 @@ function steppedModelsJson(port: number): string {
   return `${JSON.stringify(models, null, 2)}\n`;
 }
 
-// INF-6693's plan, piece 2: a person picks where long conversations summarize
+// A plan, piece 2: a person picks where long conversations summarize
 // from Settings → Intelligence by keyboard, each of the six choices saving; a
 // number at or past a model's price step names that model, and the choice
 // survives a restart.

@@ -16,7 +16,7 @@ import { closeApp, launchApp } from "./launch";
 test("a step that closed its app and then failed reports its own failure after the cleanup closes it again", async () => {
   const launched = await launchApp();
   const child = launched.app.process();
-  // INF-909: a failing step's cleanup retains both main-process streams.
+  // A failing step's cleanup retains both main-process streams.
   await launched.app.evaluate(() => {
     process.stdout.write("journey stdout diagnostic\n");
     process.stderr.write("journey stderr diagnostic\n");

@@ -1,24 +1,24 @@
 /**
- * The crew harness on the host's one clock (P5, `ticker.ts`), as the idle
+ * The studio harness on the host's one clock (P5, `ticker.ts`), as the idle
  * ladder's tests and the durable inbox's tests drive it: the test moves
  * `clock.now` itself. A file that uses it fakes its timers
- * (`fakeCrewTimersEachTest`), since a turn's end ticks the fake clock.
+ * (`fakeStudioTimersEachTest`), since a turn's end ticks the fake clock.
  * A describe calls `idleLadderHarness()` once at its top; the clock resets
  * to the faked `Date.now()` before each case.
  */
 
 import type { SpawnIntent } from "@core/orchestrator/intentBrief";
-import { FIRSTMATE_RECIPIENT } from "@core/storage/inboxStore";
+import { GM_RECIPIENT } from "@core/storage/inboxStore";
 import { beforeEach, vi } from "vitest";
 import {
   endTurn,
-  type FakeCrewmate,
-  fakeCrewmate,
+  type FakeHelper,
+  fakeHelper,
   intentOf,
   type SetupExtras,
   served,
   setup,
-} from "./crewHarness";
+} from "./studioHarness";
 
 export const minutes = (n: number) => n * 60_000;
 
@@ -32,18 +32,18 @@ export const settle = () => new Promise<void>((resolve) => setImmediate(resolve)
  * The real agent's notifyOp: the inbox's wake path, which holds a wake
  * that names a `once` to once. `ops` keeps every call, served, whether
  * or not the inbox queued it - so a doubled wake is still seen. A live
- * Firstmate takes each wake it is sent in its next turn (the drain hands
+ * GM takes each wake it is sent in its next turn (the drain hands
  * it over and the clean turn acks it); a paused seat takes none, so its
  * wakes wait on the lane.
  */
 export function wakesThroughInbox<
   H extends Pick<ReturnType<typeof setup>, "supervisor" | "inbox" | "ops">,
->(harness: H, firstmate: "live" | "paused" = "live"): H {
-  harness.supervisor.setFirstmateHooks({
+>(harness: H, gm: "live" | "paused" = "live"): H {
+  harness.supervisor.setGmHooks({
     notifyOp: (wake, origin, ref) => {
-      const id = harness.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref);
+      const id = harness.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref);
       harness.ops.push(served(wake));
-      if (id !== null && firstmate === "live") {
+      if (id !== null && gm === "live") {
         harness.inbox.markDelivered([id]);
         harness.inbox.ack([id]);
       }
@@ -54,18 +54,18 @@ export function wakesThroughInbox<
 }
 
 export async function failTurn(
-  crewmate: FakeCrewmate,
+  helper: FakeHelper,
   taskId: string,
   error = "upstream 529",
   typed: { refused?: { category?: string }; bypassWithheld?: true; serverReason?: string } = {},
 ) {
-  crewmate.emit({ type: "turn_failed", taskId, error, ...typed });
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
+  helper.emit({ type: "turn_failed", taskId, error, ...typed });
+  helper.emit({ type: "turn_end", taskId });
+  helper.finishPrompt();
   await settle();
 }
 
-/** The host's clock and the crew harness set on it, for the describe that calls it. */
+/** The host's clock and the studio harness set on it, for the describe that calls it. */
 export function idleLadderHarness() {
   const clock = { now: 0 };
   const hostClock = () => clock.now;
@@ -74,25 +74,25 @@ export function idleLadderHarness() {
   });
 
   /** The harness on the host's clock, its card stack read as the broadcast carries it. */
-  const clockedSetup = (crewmate: FakeCrewmate, extras: SetupExtras = {}) => {
-    const harness = setup(crewmate, { now: hostClock, ...extras });
+  const clockedSetup = (helper: FakeHelper, extras: SetupExtras = {}) => {
+    const harness = setup(helper, { now: hostClock, ...extras });
     return { ...harness, cards: () => harness.supervisor.cards.snapshot() };
   };
 
-  /** A Pi crewmate that reported and stopped: nobody's turn, clock running. */
+  /** A Pi helper that reported and stopped: nobody's turn, clock running. */
   async function stopped(
     extras: SetupExtras = {},
-    crewmate = fakeCrewmate(),
+    helper = fakeHelper(),
     intent: SpawnIntent = intentOf("Start"),
   ) {
-    const harness = wakesThroughInbox(clockedSetup(crewmate, extras));
+    const harness = wakesThroughInbox(clockedSetup(helper, extras));
     const { taskId } = await harness.supervisor.intake.commission({ title: "Job", intent });
     await settle();
-    await endTurn(crewmate, taskId, "Done with step one.");
-    // A job running at that end earns its one check-back ask (INF-1244),
-    // which the crewmate answers without naming one.
+    await endTurn(helper, taskId, "Done with step one.");
+    // A job running at that end earns its one check-back ask,
+    // which the helper answers without naming one.
     if (harness.tasks.get(taskId)?.activity === "running") {
-      await endTurn(crewmate, taskId, "Not waiting on it.");
+      await endTurn(helper, taskId, "Not waiting on it.");
     }
     const idleSince = harness.tasks.get(taskId)?.idleSince ?? 0;
     const at = async (ms: number) => {
@@ -100,7 +100,7 @@ export function idleLadderHarness() {
       harness.supervisor.watch.reconcileIdle(clock.now);
       await settle();
     };
-    return { ...harness, crewmate, taskId, idleSince, at };
+    return { ...harness, helper, taskId, idleSince, at };
   }
 
   async function sweepWhenDue(harness: ReturnType<typeof setup>, taskId: string) {

@@ -8,13 +8,13 @@ import { openWindow } from "./window";
 
 /**
  * The card overlay's pager hangs under its card (docs/card-overlay.md, "The
- * panel"). The captain saw it near the screen's bottom when the overlay
+ * panel"). The person saw it near the screen's bottom when the overlay
  * opened over another app: it hung under the window's fixed lane, which in
  * the overlay is nearly the panel's whole height. The approved plan puts it
  * 10 px under the card, the hide button just above the card's top corner,
  * and lets a click in the stack's empty boxes through to the app behind.
- * The first mate's message box hangs under the pager, and the card, pager and
- * box are centred together (INF-7222's plan: "centred with card and pager").
+ * The GM's message box hangs under the pager, and the card, pager and
+ * box are centred together (a plan: "centred with card and pager").
  */
 
 const TITLES = ["Overlay card 1", "Overlay card 2", "Overlay card 3"];
@@ -43,7 +43,7 @@ function pointerAt(
   y: number,
 ): boolean | undefined {
   window.dispatchEvent(new MouseEvent("mousemove", { clientX: x, clientY: y }));
-  return bridge.requests("inf:overlay:pointer").at(-1)?.[0];
+  return bridge.requests("gm:overlay:pointer").at(-1)?.[0];
 }
 
 /** Reads the shown card's place against its pager, hide button and panel, and where the pointer reaches the app. */
@@ -90,11 +90,11 @@ test("the overlay's pager hangs under its card and the hide button above it, on 
   const home = await seededHome({ titles: TITLES, paragraphs: PARAGRAPHS });
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("gm:overlay:start", { cardId: null });
+  bridge.answer("gm:overlay:ready", { ok: true });
+  bridge.answer("gm:overlay:pointer", { ok: true });
+  bridge.answer("gm:overlay:wide", { ok: true });
+  bridge.answer("gm:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL_WIDTH, PANEL_HEIGHTS[0] ?? 0);
   await openWindow(bridge);

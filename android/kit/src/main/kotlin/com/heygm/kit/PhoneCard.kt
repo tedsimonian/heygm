@@ -43,7 +43,7 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
         }
 
     /**
-     * The computer's line on a card its author ended (INF-3071), in the app's language from the fact saved beside it, as
+     * The computer's line on a card its author ended, in the app's language from the fact saved beside it, as
      * the Mac's `endedLineWords` and the iPhone's `endedLine`; the English as saved on a card ended before that fact.
      * Null on a card not ended.
      */
@@ -56,19 +56,19 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
 
     val author: String get() = value["author"].text!!
     val meta: String? get() = value["meta"].text
-    val firstmateModelChip: String? get() {
-        if (author != "firstmate") return null
+    val gmModelChip: String? get() {
+        if (author != "gm") return null
         val model = value["model"].text ?: return null
         val level = value["modelEffort"].text?.let { PhoneTaskFacts.levelWords[it] } ?: return model
         return PhoneMessages.cardModelAndEffort(level = level, model = model)
     }
-    /** INF-2714: the first mate's own answer, whose head says first mate and names no task, as the Mac's `firstmateOwnCard`. */
-    val isFirstmateOwn: Boolean get() = author == "firstmate" && meta == "firstmate"
+    /** The GM's own answer, whose head says GM and names no task, as the Mac's `gmOwnCard`. */
+    val isGmOwn: Boolean get() = author == "gm" && meta == "gm"
     val body: String get() = value["body"].text!!
     val taskId: String? get() = value["taskId"].text
     val reviewTaskId: String? get() = value["reviewTaskId"].text
     /** The task the card is about, as the iPhone's `PhoneCardTask.taskID`: its own, or the one a review finding is about. */
-    val aboutTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
+    val aboutTaskId: String? get() = if (isGmOwn) null else taskId ?: reviewTaskId
     val awaiting: String? get() = value["awaiting"].text
     val sentBackAt: Double? get() = value["sentBackAt"].numeric
     /**
@@ -90,14 +90,14 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
 
     /**
      * The ending as a past card's line words it, as the iPhone's `endingForWords`: the evidence actor "frame" names that
-     * frame's author, never the captain, and the chosen button's label reads as the card's buttons do (`label`). The
+     * frame's author, never the person, and the chosen button's label reads as the card's buttons do (`label`). The
      * ending in `value` stays as the computer sent it, the record of who chose.
      */
     val endingForWords: JsonElement?
         get() {
             val ending = value["ending"] as? JsonObject ?: return value["ending"]
             val words = ending.toMutableMap()
-            if (ending["by"].text == "frame") words["by"] = JsonPrimitive(if (author == "crewmate") "crewmate" else "firstmate")
+            if (ending["by"].text == "frame") words["by"] = JsonPrimitive(if (author == "helper") "helper" else "gm")
             ending["label"].text?.let { words["label"] = JsonPrimitive(worded.text(it, body, ending["labelSaid"])) }
             return JsonObject(words)
         }
@@ -120,8 +120,8 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
 
     /**
      * A merge card whose Merge the computer holds behind its change, as the Mac's `mergeHeldOn` (src/shared/cards.ts) and
-     * the iPhone's `mergeHeld`: it asks nothing until its crewmate shows the newer version, so its task never waits on the
-     * captain for it.
+     * the iPhone's `mergeHeld`: it asks nothing until its helper shows the newer version, so its task never waits on the
+     * person for it.
      */
     val mergeHeld: Boolean get() = value["body"].text?.contains(PhoneContract.mergeHeldMark) == true
 
@@ -148,18 +148,18 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
 
     /**
      * The person's own steps the card draws beside its body, as the Mac's `afterMergeStrip` and the iPhone's
-     * `captainSteps`: none on a card that merges nothing whose body the host drew them in, beside when each part of its
+     * `personSteps`: none on a card that merges nothing whose body the host drew them in, beside when each part of its
      * plan starts (the Mac's `planStepsInBody`). A card shown before the host drew them there keeps them.
      */
-    fun captainSteps(merges: Boolean): List<JsonElement> {
+    fun personSteps(merges: Boolean): List<JsonElement> {
         val steps = value["requiredActions"].list
         return if (steps.isNotEmpty() && !merges && PLAN_STEPS_IN_BODY.containsMatchIn(body)) emptyList() else steps
     }
 
-    /** The steps the crew starts on its own once the card's change merges. */
+    /** The steps the studio starts on its own once the card's change merges. */
     val afterMerge: List<JsonElement> get() = value["afterMerge"].list
 
-    /** INF-1610: the message the card is about, which the Mac read from the saved message, never the body; INF-2326: or the click, automation or task it came from. */
+    /** The message the card is about, which the Mac read from the saved message, never the body; an earlier task: or the click, automation or task it came from. */
     val asked: PhoneAsked?
         get() {
             val line = value["asked"]
@@ -199,35 +199,35 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
     }
 
     /**
-     * Whether the card's author is at work on it, as the iPhone's `working(firstmateBusy:taskActivity:)` reads it: the
-     * first mate's own cards, and those it answers, while it is busy; a crewmate's while its task runs or starts.
+     * Whether the card's author is at work on it, as the iPhone's `working(gmBusy:taskActivity:)` reads it: the
+     * GM's own cards, and those it answers, while it is busy; a helper's while its task runs or starts.
      */
-    fun working(firstmateBusy: Boolean, taskActivity: String?): Boolean {
+    fun working(gmBusy: Boolean, taskActivity: String?): Boolean {
         if (isPast) return false
-        val firstmateAnswers = value["replies"] != JsonPrimitive(false) && value["answeredBy"].text == "firstmate"
-        if (author == "firstmate" || firstmateAnswers) return firstmateBusy
+        val gmAnswers = value["replies"] != JsonPrimitive(false) && value["answeredBy"].text == "gm"
+        if (author == "gm" || gmAnswers) return gmBusy
         return taskActivity == "running" || taskActivity == "starting"
     }
 
     /**
-     * INF-16612: the working row at the foot of a card its task's crewmate answers, while that crewmate's turn runs and
+     * The working row at the foot of a card its task's helper answers, while that helper's turn runs and
      * nobody has written under the card yet, so no latest line says it works, as the iPhone's
-     * `workingBeforeThread(taskActivity:messages:)` and the Mac's `cardWorkingSign` read it. A first mate card shows none:
-     * the message box's mark says the first mate works.
+     * `workingBeforeThread(taskActivity:messages:)` and the Mac's `cardWorkingSign` read it. A GM card shows none:
+     * the message box's mark says the GM works.
      */
     fun workingBeforeThread(taskActivity: String?, messages: Int): Boolean {
         if (isPast || messages != 0 || value["replies"] == JsonPrimitive(false) || taskId == null) return false
-        if (author == "firstmate" || value["answeredBy"].text == "firstmate") return false
-        val crewmateAnswers = author == "crewmate" || value["answeredBy"].text == "crewmate"
-        return crewmateAnswers && working(firstmateBusy = false, taskActivity = taskActivity)
+        if (author == "gm" || value["answeredBy"].text == "gm") return false
+        val helperAnswers = author == "helper" || value["answeredBy"].text == "helper"
+        return helperAnswers && working(gmBusy = false, taskActivity = taskActivity)
     }
 
-    /** The task whose activity says whether its author works: none for the first mate's own card (INF-2714). */
-    val workTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
+    /** The task whose activity says whether its author works: none for the GM's own card. */
+    val workTaskId: String? get() = if (isGmOwn) null else taskId ?: reviewTaskId
 
     /**
      * The lines the card's back shows, as the iPhone's `messages`: a past card's own, or else the computer's [thread]. A card
-     * its author ended carries the computer's app line among them by when it ended (INF-3071), so a line written after it,
+     * its author ended carries the computer's app line among them by when it ended, so a line written after it,
      * naming the work a reply started, reads under it.
      */
     fun messages(thread: JsonElement?): List<JsonElement> {
@@ -245,7 +245,7 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
     override fun hashCode(): Int = value.hashCode()
 
     companion object {
-        private val PLAN_STEPS_IN_BODY = Regex("""<section\b[^>]*\sdata-inf-plan-steps[\s=>]""")
+        private val PLAN_STEPS_IN_BODY = Regex("""<section\b[^>]*\sdata-gm-plan-steps[\s=>]""")
 
         /**
          * A card as the computer sent it; refuses one missing the fields every card has. `home`, the name of the computer
@@ -315,7 +315,7 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
 }
 
 /**
- * Where one of a card's parts that opens live, such as the architecture map, stands (`docs/ios.md`, "Cards", INF-3881):
+ * Where one of a card's parts that opens live, such as the architecture map, stands (`docs/ios.md`, "Cards"):
  * its index among the body's parts and the part's own state, which its cover opens at and hands back to the card.
  */
 data class PhoneCardPlace(val index: Int, val state: String) {

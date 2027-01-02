@@ -16,10 +16,10 @@ it("reuses unchanged presentation inputs and rereads each affected lane, card an
   const card: Card = {
     id: "question",
     taskId: "work",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "What next?",
-    meta: "crewmate",
+    meta: "helper",
     body: "Which version?",
     actions: [],
     status: "ready",
@@ -86,7 +86,7 @@ it("reuses unchanged presentation inputs and rereads each affected lane, card an
     cards.keepPutOff(card.id, undefined);
     inbox.endOutage("work");
     tasks.graph.unlink("other", "work", "blocks", "host");
-    tasks.close("child", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("child", { status: "dropped", reason: "cancelled", actor: "person" });
     const cleared = check();
     expect(cleared.fresh).toMatchObject({
       waiting: false,

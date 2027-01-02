@@ -47,7 +47,7 @@ function keyOf(key: PlaytestKey): { key: string; code: string; number: number; t
  * even while its page lives on. A seed makes `Math.random` repeat itself.
  */
 function pageScript(seed: number | null): string {
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   return `(() => {
     const tell = globalThis.${FRAME};
     if (typeof requestAnimationFrame === "function") {
@@ -88,7 +88,7 @@ const wordsOf = (args: unknown): string =>
 
 export function webGames(host: HostPlaytestPages): StartGame {
   return async ({ plan, gameDir }) => {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (!("page" in plan.start)) throw new NotTested("The plan names no page to open.");
     const folder = await gameFile(gameDir, plan.start.folder);
     await gameFile(folder, plan.start.page);
@@ -183,7 +183,7 @@ export function webGames(host: HostPlaytestPages): StartGame {
             x: Math.round(at.x * (plan.screen.width - 1)),
             y: Math.round(at.y * (plan.screen.height - 1)),
           };
-          // i18n-exempt: the report, served to the crew (docs/playtest.md)
+          // i18n-exempt: the report, served to the studio (docs/playtest.md)
           if (down === button) throw new CouldNotTell("The pointer was already there.");
           button = down;
           if (down) await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...place });
@@ -214,7 +214,7 @@ export function webGames(host: HostPlaytestPages): StartGame {
           const name = String(answer.result?.value ?? "");
           // A browser that offers no 3D drawing at all has no graphics card to use.
           return name === ""
-            ? // i18n-exempt: the report, served to the crew (docs/playtest.md)
+            ? // i18n-exempt: the report, served to the studio (docs/playtest.md)
               { name: "a hidden page without 3D drawing", graphicsCard: false }
             : { name, graphicsCard: !DRAWN_BY_PROCESSOR.test(name) };
         },

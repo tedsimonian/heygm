@@ -25,7 +25,7 @@ import { ForgeAllowanceSpent } from "../../forge";
 import { BitbucketForge } from "./bitbucketForge";
 
 /**
- * The crewmate's API tools on a Bitbucket Cloud repository (`docs/forge.md`,
+ * The helper's API tools on a Bitbucket Cloud repository (`docs/forge.md`,
  * "The gateway", "On Bitbucket"), driven through the tool entries, the
  * gateway service and the real Bitbucket forge over a local HTTP stand-in:
  * reads anywhere the key may read, writes at once only under the task's own
@@ -154,7 +154,7 @@ async function fixture(options: { watchRun?: (taskId: string, runId: number) => 
     { apiBaseUrl: `${base}/2.0`, token: async () => KEY },
   );
   vi.spyOn(forge, "defaultBranch").mockResolvedValue("main");
-  const dir = scratchDir("fm-bitbucket-gateway-");
+  const dir = scratchDir("gm-bitbucket-gateway-");
   const db = freshDatabase();
   cleanup.push(() => {
     db.close();
@@ -195,7 +195,7 @@ async function fixture(options: { watchRun?: (taskId: string, runId: number) => 
   return { read, write, seen, tasks, dir, service };
 }
 
-describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", () => {
+describe("the gateway on a Bitbucket Cloud repository, through helper tools", () => {
   it("reads with the key, and its nextPath goes on from Bitbucket's next page", async () => {
     const { read, seen } = await fixture();
     const answer = JSON.parse((await read.run({ path: `${OWN}/pullrequests?pagelen=2` })).text);
@@ -236,7 +236,7 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
     expect(seen).toEqual([]);
   });
 
-  it("writes to its own repository at once and keeps a write anywhere else for the captain", async () => {
+  it("writes to its own repository at once and keeps a write anywhere else for the person", async () => {
     const { write, seen, tasks } = await fixture();
     const sent = JSON.parse(
       (
@@ -379,11 +379,11 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
         }),
       ],
       store: new IntegrationSettingsStore(
-        join(scratchDir("fm-bitbucket-integration-"), "settings"),
+        join(scratchDir("gm-bitbucket-integration-"), "settings"),
       ),
       asks: {
         keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-        keepForFirstmate: (ask) => `integration-ask-${ask.id}`,
+        keepForGm: (ask) => `integration-ask-${ask.id}`,
         take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
         record: (taskId, askId, outcome) =>
           tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
@@ -393,11 +393,11 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
     expect(row).toMatchObject({ kind: "bitbucket", name: "Bitbucket" });
     expect(row?.actions.map((action) => action.name)).toEqual(["read", "write"]);
     allowIntegrationReads(integrations);
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const why = "To perform the task’s requested action.";
     const id = row?.id ?? "";
     expect(
-      JSON.parse((await crew.call(id, "read", { path: "/user" }, undefined, why)).text),
+      JSON.parse((await studio.call(id, "read", { path: "/user" }, undefined, why)).text),
     ).toMatchObject({ status: 200, body: { values: [{ id: 5 }] } });
     const before = seen.length;
     const change = {
@@ -405,7 +405,7 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
       path: `${OWN}/pullrequests/1/comments`,
       body: '{"content":{"raw":"read"}}',
     };
-    expect(await crew.call(id, "write", change, undefined, why)).toMatchObject({
+    expect(await studio.call(id, "write", change, undefined, why)).toMatchObject({
       refused: "refused",
     });
     expect(seen).toHaveLength(before);

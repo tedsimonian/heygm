@@ -8,7 +8,6 @@ import { USAGE_CONNECTION_FILE } from "../../src/core/usageReport/usageConnectio
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeSeat, say } from "./claudeSeat";
-import { waitForFirstmateIdle } from "./crew";
 import { leaveSettings } from "./handoverCards";
 import type { LaunchedApp } from "./launch";
 import {
@@ -25,6 +24,7 @@ import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { openUsageNumbers, usageTab } from "./usage";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -34,12 +34,12 @@ const TOKEN = "glc_invented-grafana-cloud-token";
 const TURN_WORDS = "tally the idle meter";
 
 /**
- * INF-6587's approved plan, piece 3 (docs/usage-report.md, "The person's
+ * An approved plan, piece 3 (docs/usage-report.md, "The person's
  * reporting connection"): the person adds a reporting connection in
  * Settings → Intelligence by keys, with an Authorization header kept in
  * Secrets, and no file holds the header's value. Settings → Usage names the
  * host. The connection sends every ten minutes and once more at quit, so
- * quitting delivers the crew's turn to the person's collector, a local HTTP
+ * quitting delivers the studio's turn to the person's collector, a local HTTP
  * server this test owns, in the standard format with the header, and with
  * prompts and replies off, as the form starts, none of the turn's words. After a
  * relaunch Secrets names the header as the reporting connection's, and
@@ -71,7 +71,7 @@ async function startCollector() {
   };
 }
 
-test("the person adds a reporting connection by keys and the crew's usage reaches it", async () => {
+test("the person adds a reporting connection by keys and the studio's usage reaches it", async () => {
   test.setTimeout(4 * 60_000);
   const collector = await startCollector();
   const { arrived, url, host } = collector;
@@ -119,7 +119,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
       expect(saved).not.toContain(TOKEN);
     });
 
-    await test.step("the crew takes a turn", async () => {
+    await test.step("the studio takes a turn", async () => {
       await leaveSettings(page);
       const input = promptInput(page);
       await expect(input).toBeEnabled();
@@ -134,7 +134,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
           { timeout: 30_000 },
         )
         .toBe(true);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
     });
 
     await test.step("Settings → AI and spending names where it goes", async () => {
@@ -219,8 +219,8 @@ test("the person adds a reporting connection by keys and the crew's usage reache
 
 /** A key of a shape HeyGM recognizes, made up for the run. */
 const KEY = ["sk-ant-api03", "invented-example-key"].join("-");
-/** The task the first mate commissions, whose crewmate takes its own turn. */
-const CREW_TITLE = "Count the idle meter's minutes";
+/** The task the GM commissions, whose helper takes its own turn. */
+const STUDIO_TITLE = "Count the idle meter's minutes";
 
 /** Each span of one name the collector got, with its attributes by key. */
 function spansNamed(arrived: Arrived[], name: string): Record<string, string>[] {
@@ -257,7 +257,7 @@ function eventsNamed(arrived: Arrived[], name: string): Record<string, string>[]
     );
 }
 
-/** How many answer cards the first mate has shown. */
+/** How many answer cards the GM has shown. */
 async function answers(page: LaunchedApp["page"]): Promise<number> {
   return (await page.evaluate(() => window.heygm.cards.list())).filter(
     (card) => card.title === MOCK_ANSWER_TITLE,
@@ -265,12 +265,12 @@ async function answers(page: LaunchedApp["page"]): Promise<number> {
 }
 
 /**
- * INF-6587's approved plan, piece 3 (docs/usage-report.md, "Prompts and
+ * An approved plan, piece 3 (docs/usage-report.md, "Prompts and
  * replies"): the person turns on Send prompts and replies too by keys, and
- * the first mate's turn reaches their collector with its prompt, its reply
+ * the GM's turn reaches their collector with its prompt, its reply
  * and the card call's arguments on the turn's span, a key typed into the
- * prompt hidden first. A crewmate's turn arrives on its own span with its
- * brief and its report, read from the crewmate's session. After a relaunch the form still shows the switch on,
+ * prompt hidden first. A helper's turn arrives on its own span with its
+ * brief and its report, read from the helper's session. After a relaunch the form still shows the switch on,
  * and in Claude Code's format the next turn arrives as Claude Code's own
  * prompt and tool events, without repeating the first.
  * The app, its session records and its sending are real; the model is the
@@ -297,7 +297,7 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
     await input.fill(`please ${ANSWER_PROMPT_MARKER}: ${words}`);
     await input.press("Enter");
     await expect.poll(() => answers(opened.page), { timeout: 30_000 }).toBeGreaterThan(shown);
-    await waitForFirstmateIdle(opened.page);
+    await waitForGmIdle(opened.page);
   };
   try {
     await test.step("Send prompts and replies too, turned on and saved by keys", async () => {
@@ -327,24 +327,24 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
       ).toBeFocused();
     });
 
-    await test.step("the first mate takes a turn whose prompt holds a key", async () => {
+    await test.step("the GM takes a turn whose prompt holds a key", async () => {
       await turn(launched as NonNullable<typeof launched>, `check the staging key ${KEY}`);
     });
 
-    await test.step("a crewmate takes its own turn and reports", async () => {
+    await test.step("a helper takes its own turn and reports", async () => {
       const { page } = launched as NonNullable<typeof launched>;
       const input = promptInput(page);
-      await input.fill(`${SPAWN_PROMPT_MARKER} ${CREW_TITLE}`);
+      await input.fill(`${SPAWN_PROMPT_MARKER} ${STUDIO_TITLE}`);
       await input.press("Enter");
-      const key = await taskKey(page, CREW_TITLE);
+      const key = await taskKey(page, STUDIO_TITLE);
       await expect(reportLine(page, key).last()).toBeVisible({ timeout: 30_000 });
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
     });
 
     await test.step("quitting sends each turn's words on its span, the key hidden", async () => {
       await launched?.close();
       launched = undefined;
-      const spoken = spansNamed(arrived, "invoke_agent firstmate").find((span) =>
+      const spoken = spansNamed(arrived, "invoke_agent gm").find((span) =>
         span["gen_ai.input.messages"]?.includes("check the staging key"),
       );
       expect(
@@ -359,15 +359,15 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
       );
       expect(call?.arguments).toMatchObject({ title: MOCK_ANSWER_TITLE });
       expect(JSON.stringify(arrived)).not.toContain(KEY);
-      const crewed = spansNamed(arrived, "invoke_agent crewmate").find(
+      const staffed = spansNamed(arrived, "invoke_agent helper").find(
         (span) => span["gen_ai.input.messages"],
       );
       expect(
-        partsOf(crewed?.["gen_ai.input.messages"]).some(
-          (part) => part.type === "text" && part.content.includes(mockSpawnGoal(CREW_TITLE)),
+        partsOf(staffed?.["gen_ai.input.messages"]).some(
+          (part) => part.type === "text" && part.content.includes(mockSpawnGoal(STUDIO_TITLE)),
         ),
       ).toBe(true);
-      expect(partsOf(crewed?.["gen_ai.output.messages"])).toContainEqual({
+      expect(partsOf(staffed?.["gen_ai.output.messages"])).toContainEqual({
         type: "text",
         content: MOCK_COMPLETION_TEXT,
       });
@@ -412,8 +412,8 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
 });
 
 /**
- * INF-6587's approved plan, piece 3: the words come "for every provider
- * alike". With the first mate on Claude's own client (tests/e2e/claudeSeat.ts:
+ * An approved plan, piece 3: the words come "for every provider
+ * alike". With the GM on Claude's own client (tests/e2e/claudeSeat.ts:
  * the SDK's co-released client against the mock provider), the turn's words
  * are read from the app's copy of Claude's transcript and reach the
  * person's collector in the same shape as a Pi turn's.
@@ -442,11 +442,11 @@ test("a turn on Claude's own client carries its prompts and replies too", async 
       .toBe(true);
     await say(page, `why does the meter idle? ${ANSWER_PROMPT_MARKER}`);
     await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 45_000 });
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await launched.close();
     launched = undefined;
 
-    const [spoken] = spansNamed(collector.arrived, "invoke_agent firstmate").filter(
+    const [spoken] = spansNamed(collector.arrived, "invoke_agent gm").filter(
       (span) => span["gen_ai.input.messages"],
     );
     expect(

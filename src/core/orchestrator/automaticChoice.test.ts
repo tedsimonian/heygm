@@ -1,6 +1,6 @@
 /**
  * The Decision cards setting's safety rule (docs/fleet.md, "Decision
- * cards"), from the approved plan the captain built and their later words
+ * cards"), from the approved plan the person built and their later words
  * on its merge card (the second option "recommend defaults", "and make
  * behavior reflect that as well"): an automatic choice never resolves a card
  * that carries a consent or an effect, or one whose effective setting is not
@@ -16,10 +16,10 @@ import { type DecisionCards, decisionCardsFor } from "@shared/decisionCards";
 import { describe, expect, it } from "vitest";
 import { type AutomaticChoiceFacts, automaticChoice, recommendedPicks } from "./automaticChoice";
 
-const RECOMMENDED = `<fieldset data-inf-options-only><legend>Where readings live</legend>
-<label><input type="radio" name="store" value="sqlite" required data-inf-recommended> SQLite file</label>
+const RECOMMENDED = `<fieldset data-gm-options-only><legend>Where readings live</legend>
+<label><input type="radio" name="store" value="sqlite" required data-gm-recommended> SQLite file</label>
 <label><input type="radio" name="store" value="json" required> JSON files</label></fieldset>`;
-const UNRECOMMENDED = RECOMMENDED.replace(" data-inf-recommended", "");
+const UNRECOMMENDED = RECOMMENDED.replace(" data-gm-recommended", "");
 
 const SETTINGS = [undefined, "ask", "recommend", "choose"] as const;
 const REPOS = ["none", "personal", "project"] as const;
@@ -103,7 +103,7 @@ function cardOf(c: Case): Card {
   return {
     id: "card-1",
     taskId: "task-1",
-    author: "crewmate",
+    author: "helper",
     status: "ready",
     priority: 10,
     title: "Pick the readings store",

@@ -1,8 +1,8 @@
 # The daily phone run on main
 
-Repo rule: once a day every phone part runs on every device its row names, on main's newest version (DOP-535, the captain's "Nearby parts, plus every part once a day on main").
+Repo rule: once a day every phone part runs on every device its row names, on main's newest version (DOP-535, the person's "Nearby parts, plus every part once a day on main").
 A branch's request runs only the parts near its change (`docs/testing/nearby-phone-parts.md`), so this run finds a break in a part no branch ran.
-It brings a phone check back to main, which INF-2492 had removed.
+It brings a phone check back to main, which an earlier task had removed.
 No merge, batch, alpha or release waits for it or reads it, and the phone release keeps its own full run before each TestFlight upload.
 
 `phone-daily.yml` starts a few minutes past 3 AM Pacific, and by hand.

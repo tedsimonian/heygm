@@ -1,7 +1,6 @@
 import { TURN_IMAGES_MAX } from "@shared/cards";
 import type { MessageFile } from "../overflow";
 import { LOCAL_MACHINE_ID } from "../session/session";
-import type { CrewCore } from "./crewCore";
 import { handedFilesLines, referencedFilesLines } from "./handedPictures";
 import {
   HANDOVER_UPDATE_REFUSED,
@@ -9,16 +8,17 @@ import {
   handoverHost,
   type PictureHandoverHost,
 } from "./pictureHandover";
+import type { StudioCore } from "./studioCore";
 
 /**
- * What a message to a crewmate cannot carry with its words - pictures past those that ride and
+ * What a message to a helper cannot carry with its words - pictures past those that ride and
  * the files it gives - reaches the task's hand-over folder on the computer it runs on, and a send
  * asks these refusals before it records anything (docs/task-capture.md, "Pictures stay with the
  * task").
  */
 
 /** Where a steer's pictures past those that ride are delivered: the task's hand-over folder. */
-export function pictureHost(core: CrewCore, taskId: string): PictureHandoverHost {
+export function pictureHost(core: StudioCore, taskId: string): PictureHandoverHost {
   return handoverHost(
     core.facts.machineOf(taskId),
     core.options.machines,
@@ -32,7 +32,7 @@ export function pictureHost(core: CrewCore, taskId: string): PictureHandoverHost
  * those past the ones that ride, for a send to check before it records anything.
  */
 export function pictureSetRefusal(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   count: number,
 ): string | undefined {
@@ -42,10 +42,10 @@ export function pictureSetRefusal(
 }
 
 /**
- * Why a captain's message with text files cannot reach this task's computer, answered before
+ * Why a person's message with text files cannot reach this task's computer, answered before
  * the message is accepted: a work computer whose HeyGM takes no hand-over files.
  */
-export function filesRefusal(core: CrewCore, taskId: string): Error | undefined {
+export function filesRefusal(core: StudioCore, taskId: string): Error | undefined {
   const machine = core.facts.machineOf(taskId);
   if (machine === LOCAL_MACHINE_ID) return undefined;
   const machines = core.options.machines;
@@ -57,13 +57,13 @@ export function filesRefusal(core: CrewCore, taskId: string): Error | undefined 
 }
 
 /**
- * The text files a captain's message hands a task's crewmate, as it reads them (`withPastedFiles`
+ * The text files a person's message hands a task's helper, as it reads them (`withPastedFiles`
  * wrote each full copy here). A task on another computer gets each copy in its hand-over folder
- * first and reads that path, so its crewmate can open every file whole; a copy that cannot cross
+ * first and reads that path, so its helper can open every file whole; a copy that cannot cross
  * throws.
  */
-export async function crewmateFiles(
-  core: CrewCore,
+export async function helperFiles(
+  core: StudioCore,
   taskId: string,
   block: string,
   kept: readonly MessageFile[],

@@ -8,7 +8,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * The captain's Approve and build on the phone's own theme (the iPhone's `PhoneLookTests`): Device, Dark, Light, a
+ * The person's Approve and build on the phone's own theme (the iPhone's `PhoneLookTests`): Device, Dark, Light, a
  * built-in color theme or one of the person's own, saved on the phone and starting on Device.
  */
 class PhoneLookTest {
@@ -33,10 +33,10 @@ class PhoneLookTest {
     @Test fun readsAnUnknownChoiceAsTheDevice() =
         assertEquals(PhoneLook.Device, PhoneLook.saved(Saved(mutableMapOf(PhoneLook.KEY to "sepia"))))
 
-    @Test fun wordsAreTheCaptainsShortOnes() =
+    @Test fun wordsAreThePersonsShortOnes() =
         assertEquals(listOf("Device", "Dark", "Light"), PhoneLook.all.take(3).map { it.words })
 
-    /** INF-6888's part 3: the built-in themes under the makers' names the captain chose, in the computer's order. */
+    /** The built-in themes under the makers' names the person chose, in the computer's order. */
     @Test fun offersTheBuiltInThemesUnderTheirMakersNames() = assertEquals(
         listOf(
             "Rosé Pine", "Rosé Pine Moon", "Rosé Pine Dawn", "Catppuccin Latte", "Catppuccin Frappé",
@@ -101,7 +101,7 @@ class PhonePictureBudgetTest {
         assertEquals(4, PhonePictureBudget.kept(nine, sets = false) { it }.size)
     }
 
-    /** On Android a set is the captain's cap of 12 MB (12,000,000 bytes): two of 5 MB fit, a third passes it, and 1 MB still fits after. */
+    /** On Android a set is the person's cap of 12 MB (12,000,000 bytes): two of 5 MB fit, a third passes it, and 1 MB still fits after. */
     @Test fun aSetPastTwelveMegabytesKeepsTheOnesThatStillFit() {
         val given = listOf(largest, largest, largest, 1_000_000)
         assertEquals(listOf(largest, largest, 1_000_000), PhonePictureBudget.kept(given, sets = true) { it })

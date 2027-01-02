@@ -8,7 +8,7 @@ import { PUBLIC_RELEASE_NAMES, releaseSource } from "./releaseSource";
 import type { Publication } from "./tapPublication";
 import { parseUpdateTargets } from "./updateChannels";
 
-// INF-640: feed publication preserves immutable bytes and each channel's forward-only target.
+// Feed publication preserves immutable bytes and each channel's forward-only target.
 // Real file digests stand in for artifact identity; this suite claims no signed-package verification.
 const bytes = readFileSync(new URL("../../../packaging/build/icon.png", import.meta.url));
 const sha256 = createHash("sha256").update(bytes).digest("hex");
@@ -138,8 +138,8 @@ describe("public release feeds without cask publication", () => {
     expect(() => releaseFeedFiles(noLinux)).toThrow("keep the Linux");
   });
 
-  // INF-5230's piece 1: every alpha publishes the Windows installer its Windows check tested.
-  // INF-6684's piece 1: every stable does too, as an experimental download.
+  // Every alpha publishes the Windows installer its Windows check tested.
+  // Every stable does too, as an experimental download.
   it("names a release's Windows installer under windows, x64, exe, for every channel it moves", () => {
     const builds = (files: Record<string, string>) =>
       parseBuilds(
@@ -211,7 +211,7 @@ describe("public release feeds without cask publication", () => {
     }
   });
 
-  // INF-9050 part arm64-publish: public feeds carry linux.arm64 beside linux.x64.
+  // An earlier task part arm64-publish: public feeds carry linux.arm64 beside linux.x64.
   it("carries linux.arm64 builds beside linux.x64 in the public builds file", () => {
     const version = "0.8.15-alpha.1";
     const pub = publication(version, { windows: true });

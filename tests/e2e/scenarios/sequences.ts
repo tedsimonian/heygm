@@ -1,12 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { APPROVE_AND_BUILD, SAVE_AND_DEFER } from "../../../src/core/prompts/cardContract";
-import { GUIDE_READ } from "../../../src/core/prompts/firstmateGuides";
+import { GUIDE_READ } from "../../../src/core/prompts/gmGuides";
 import { runbookManifestSchema } from "../../../src/shared/runbooks";
 import { completionCardBody } from "../../helpers/completionCard";
 import type { ScriptedArgs, ScriptedCall } from "../../helpers/scriptedCalls";
-import { CAPTAIN_DECIDES } from "../crewCards";
-import { CLAUDE_CREW_MODEL, type Scenario, SEQ_REPRODUCE_GOAL } from "../mockProvider";
+import { CLAUDE_STUDIO_MODEL, type Scenario, SEQ_REPRODUCE_GOAL } from "../mockProvider";
 import {
   answering,
   calledTool,
@@ -14,14 +13,15 @@ import {
   sinceLastUser,
   spawnedTaskOf,
 } from "../providerRequest";
+import { PERSON_DECIDES } from "../studioCards";
 
 /**
- * Sequences (docs/sequences.md, contracts v4.6 and v4.19): the mock Firstmate
+ * Sequences (docs/sequences.md, contracts v4.6 and v4.19): the mock GM
  * opens each of these asks the way the served instructions say - an ask of
  * more than one step as a parent task left on request, the step that runs
  * now spawned under it, and the next step planned on request with the first
  * as its basis; a one-step ask as one spawn with no parent - and hands off
- * on the wakes it already receives. The crewmates are keyed by their step's
+ * on the wakes it already receives. The helpers are keyed by their step's
  * goal.
  */
 export const SEQ_FEATURE_ASK = "the settings page feels cluttered, can we do something about it";
@@ -38,7 +38,7 @@ export const SEQ_FEATURE = {
 export const SEQ_SMALL = {
   implement: "Fix the settings page title spelling",
 } as const;
-/** Why the one-step ask skips its plan, as the mock Firstmate declares it. */
+/** Why the one-step ask skips its plan, as the mock GM declares it. */
 export const SEQ_SMALL_PLAN_SKIP =
   "One settings title; no rule or meaning changes; inspect the title";
 export const SEQ_BUG_YES = {
@@ -52,7 +52,7 @@ export const SEQ_BUG_SHOWN = {
   reproduce: "Reproduce: the clock drift",
   fix: "Fix: the clock drift",
 } as const;
-/** The captain's later word to start the fix while the repro card is still up. */
+/** The person's later word to start the fix while the repro card is still up. */
 export const SEQ_START_SHOWN_FIX = "start the clock drift fix now";
 export const SEQ_SHOWN_REPRO_TITLE = "The clock drift reproduces";
 /** The shown reproduction card's default choice. */
@@ -65,7 +65,7 @@ export const SEQ_BUG_NO = {
 /**
  * Two bugs filed from an intake round's Build rows (docs/agents-reach.md,
  * "A reader's offer rows"), each a reproduce step on the project's open
- * issue that waits until the captain starts it: one reproduces, one does not.
+ * issue that waits until the person starts it: one reproduces, one does not.
  */
 export const SEQ_ROW_ISSUE = { number: 14, url: "https://github.com/octo/meterlab/issues/14" };
 export const SEQ_ROW_YES = {
@@ -92,11 +92,11 @@ export const SEQ_ROW_NOT_REPRODUCED_WAYS = [
 const workflowRoot = join(process.cwd(), "resources/runbooks/sequences");
 const workflowSection = runbookManifestSchema.parse(
   JSON.parse(readFileSync(join(workflowRoot, "runbook.json"), "utf8")),
-).firstmate;
-if (!workflowSection) throw new Error("Common workflows has no first-mate section.");
+).gm;
+if (!workflowSection) throw new Error("Common workflows has no gm section.");
 const WORKFLOW_GUIDE = readFileSync(join(workflowRoot, workflowSection), "utf8");
 /**
- * The guide's implement line, which the Firstmate relays word for
+ * The guide's implement line, which the GM relays word for
  * word as the implement step's free constraint.
  */
 export const SEQ_IMPLEMENT_AMENDED_GOAL =
@@ -110,15 +110,15 @@ const SEQ_FIX_GOAL = "at its root; the failing check passes";
 export const SEQ_ROW_FIX_GOAL = `Fix the gauge freeze ${SEQ_FIX_GOAL}.`;
 export const SEQ_PLAN_CARD_TITLE = "Two ways to declutter settings";
 export const SEQ_PLAN_CHOICE = APPROVE_AND_BUILD;
-/** The plan card's second record answer, the one the captain picks. */
+/** The plan card's second record answer, the one the person picks. */
 export const SEQ_PLAN_MANY_LABEL = "One per task";
-export const SEQ_PLAN_CARD_BODY = `<p>Two directions for the settings page.</p><ul><li>Hide the rarely used rows behind one disclosure.</li><li>Group every row into three labelled sections.</li></ul><fieldset><legend>How many records?</legend><label><input type="radio" name="q2_count" value="one" checked>One record</label><label><input type="radio" name="q2_count" value="many">${SEQ_PLAN_MANY_LABEL}</label><label><input type="radio" name="q2_count" value="other" data-inf-write-in>Something else</label></fieldset><label for="sample-count">Demo sample count</label><input id="sample-count" name="sample-count" type="number" value="3">`;
+export const SEQ_PLAN_CARD_BODY = `<p>Two directions for the settings page.</p><ul><li>Hide the rarely used rows behind one disclosure.</li><li>Group every row into three labelled sections.</li></ul><fieldset><legend>How many records?</legend><label><input type="radio" name="q2_count" value="one" checked>One record</label><label><input type="radio" name="q2_count" value="many">${SEQ_PLAN_MANY_LABEL}</label><label><input type="radio" name="q2_count" value="other" data-gm-write-in>Something else</label></fieldset><label for="sample-count">Demo sample count</label><input id="sample-count" name="sample-count" type="number" value="3">`;
 export const SEQ_PLAN_REPORT =
   "Two directions for the settings page; grouping the rows into sections is the one I would take.";
 export const SEQ_THREAD_REPLY = "B, but keep the gear icon where it is";
-/** The planner's answer under its card to the captain's reply. */
+/** The planner's answer under its card to the person's reply. */
 export const SEQ_THREAD_ANSWER = "Noted: B keeps the gear icon where it is.";
-/** The spec the planner records after the captain's tweak: the final agreed version. */
+/** The spec the planner records after the person's tweak: the final agreed version. */
 export const SEQ_PLAN_FINAL_SPEC =
   "Agreed spec: group every settings row into three labelled sections (option B), and keep the gear icon where it is.";
 export const SEQ_IMPLEMENT_CARD_TITLE = "The settings page is grouped into sections";
@@ -129,9 +129,9 @@ export const SEQ_REPRODUCED_NO =
 export const SEQ_NOT_REPRODUCED_TITLE = "The dock flicker did not reproduce";
 export const SEQ_NOT_REPRODUCED_WAYS = ["Fix it anyway", "Stop here"] as const;
 /**
- * A plan the captain asks for on its own and saves for later (HANDOFF's
+ * A plan the person asks for on its own and saves for later (HANDOFF's
  * Save and defer): the planner offers Approve and build, Save and defer and
- * Abandon; on Save and defer the Firstmate files the build on request with
+ * Abandon; on Save and defer the GM files the build on request with
  * the plan as its basis, and starts nothing.
  */
 export const SEQ_SAVED_ASK = "plan a calmer about page, I may build it later";
@@ -144,7 +144,7 @@ export const SEQ_SAVED_BUILD_GOAL = "Build the calmer about page the saved plan 
 export const SEQ_SAVED_CARD_TITLE = "A calmer about page";
 export const SEQ_SAVED_CHOICE = SAVE_AND_DEFER;
 export const SEQ_SAVED_BOTTOM_LABEL = "At the bottom";
-export const SEQ_SAVED_CARD_BODY = `<p>The about page keeps one paragraph and the version line, and the credits list goes.</p><ul><li>One paragraph says what the app is.</li><li>The credits list moves to the project page.</li></ul><fieldset><legend>Where does the version line sit?</legend><label><input type="radio" name="version_line" value="top">At the top</label><label><input type="radio" name="version_line" value="bottom" data-inf-recommended>${SEQ_SAVED_BOTTOM_LABEL}</label><label><input type="radio" name="version_line" value="other" data-inf-write-in>Something else</label></fieldset>`;
+export const SEQ_SAVED_CARD_BODY = `<p>The about page keeps one paragraph and the version line, and the credits list goes.</p><ul><li>One paragraph says what the app is.</li><li>The credits list moves to the project page.</li></ul><fieldset><legend>Where does the version line sit?</legend><label><input type="radio" name="version_line" value="top">At the top</label><label><input type="radio" name="version_line" value="bottom" data-gm-recommended>${SEQ_SAVED_BOTTOM_LABEL}</label><label><input type="radio" name="version_line" value="other" data-gm-write-in>Something else</label></fieldset>`;
 export const SEQ_SAVED_SPEC =
   "Agreed spec: the about page keeps one paragraph and the version line, and drops the credits list.";
 
@@ -154,7 +154,7 @@ function guideTextOf(result: string): string {
   return (JSON.parse(json) as { value?: { text?: string } }).value?.text ?? "";
 }
 /**
- * The ideation plan line of a sequences document, as the Firstmate relays a
+ * The ideation plan line of a sequences document, as the GM relays a
  * step's line (one line, no bullet; `SEQ_IMPLEMENT_LINE`).
  */
 function planLineOf(document: string): string | undefined {
@@ -163,7 +163,7 @@ function planLineOf(document: string): string | undefined {
     ?.replace(/\s+/g, " ")
     .trim();
 }
-/** A step's line under a section of a sequences document, as the Firstmate relays it. */
+/** A step's line under a section of a sequences document, as the GM relays it. */
 function stepLineOf(document: string, section: string, step: string): string | undefined {
   const at = document.indexOf(`\n## ${section} `);
   if (at === -1) return undefined;
@@ -178,9 +178,9 @@ function stepLineOf(document: string, section: string, step: string): string | u
 /** The guide's plan line, which says what an ask for a prototype is. */
 export const SEQ_PLAN_LINE = planLineOf(WORKFLOW_GUIDE) ?? "the guide has no plan line";
 /**
- * An ask for a prototype (FI3-872): the plan line its sequences guide holds sends it to
+ * An ask for a prototype: the plan line its sequences guide holds sends it to
  * one read-only plan step whose card is a playable preview; Approve and
- * build closes that answer, and the Firstmate starts a builder grounded on it.
+ * build closes that answer, and the GM starts a builder grounded on it.
  */
 export const SEQ_PROTOTYPE_ASK = "prototype a tilted glass dial I can try";
 export const SEQ_PROTOTYPE = {
@@ -195,15 +195,15 @@ export const SEQ_PROTOTYPE_CARD_BODY =
   "<p>A glass dial tilted 16 degrees; drag the tilt to try another angle.</p>" +
   '<label>Tilt in degrees <input id="tilt" type="range" min="0" max="90" value="16"></label>' +
   '<output id="reading">16°</output>' +
-  "<script>const tilt = document.getElementById('tilt'); tilt.oninput = () => { document.getElementById('reading').textContent = tilt.value + '°'; inf.stage('look', { tiltDeg: Number(tilt.value) }); }; tilt.oninput();</script>";
+  "<script>const tilt = document.getElementById('tilt'); tilt.oninput = () => { document.getElementById('reading').textContent = tilt.value + '°'; gm.stage('look', { tiltDeg: Number(tilt.value) }); }; tilt.oninput();</script>";
 export const SEQ_PROTOTYPE_SPEC =
   "Agreed spec: a glass dial tilted 16 degrees by default, adjustable from 0 to 90 degrees.";
 
 /**
- * A check a build waits on (FI3-422): the Firstmate starts the build, runs a
+ * A check a build waits on: the GM starts the build, runs a
  * read-only check of it as an internal step, and links the check as blocking
  * the build, so the build cannot merge while the check is live. The check
- * reports a pass, and the Firstmate closes it as answered into the build.
+ * reports a pass, and the GM closes it as answered into the build.
  */
 export const SEQ_CHECKED_ASK =
   "add the battery meter, and run the live cases on it before it merges";
@@ -220,15 +220,15 @@ type SeqAsk = {
   /** The ask's parent; a one-step ask has none. */
   parent?: string;
   /**
-   * The step that runs now. The mock Firstmate declares every step it adds
-   * as internal_step, as the instructions say, except one the captain asked
-   * to see (`captainAsked`) - its judgment, scripted here.
+   * The step that runs now. The mock GM declares every step it adds
+   * as internal_step, as the instructions say, except one the person asked
+   * to see (`personAsked`) - its judgment, scripted here.
    */
   now: {
     title: string;
     goal: string;
-    constraints?: ScriptedArgs<"spawn_crewmate">["constraints"];
-    captainAsked?: boolean;
+    constraints?: ScriptedArgs<"spawn_helper">["constraints"];
+    personAsked?: boolean;
   };
   later?: { title: string; goal: string; constraints?: ScriptedArgs<"create_task">["constraints"] };
 };
@@ -269,8 +269,8 @@ const SEQ_ASKS: SeqAsk[] = [
       title: SEQ_BUG_SHOWN.reproduce,
       goal: `Reproduce the clock drift ${SEQ_REPRODUCE_GOAL} yes or reproduced: no.`,
       constraints: [{ kind: "read-only" }],
-      // The captain asked to see this step's own result: not an internal step.
-      captainAsked: true,
+      // The person asked to see this step's own result: not an internal step.
+      personAsked: true,
     },
     later: { title: SEQ_BUG_SHOWN.fix, goal: `Fix the clock drift ${SEQ_FIX_GOAL}.` },
   },
@@ -294,13 +294,11 @@ export function seqGoal(title: string): string {
 }
 
 /**
- * The mock Firstmate's moves for the sequences asks: the legs of opening an
- * ask, the plan's hand-off on the captain's choice, and the bug hand-offs on
+ * The mock GM's moves for the sequences asks: the legs of opening an
+ * ask, the plan's hand-off on the person's choice, and the bug hand-offs on
  * the reproduce step's report. Undefined when the request is none of them.
  */
-function sequencesFirstmateMove(
-  body: string,
-): { calls: ScriptedCall[] } | { text: string } | undefined {
+function sequencesGmMove(body: string): { calls: ScriptedCall[] } | { text: string } | undefined {
   const { user, results } = sinceLastUser(body);
   const onClaude = body.includes(SEQ_CLAUDE_STEP_MARKER);
   const userSegment = user.slice(user.lastIndexOf("[user]"));
@@ -312,7 +310,7 @@ function sequencesFirstmateMove(
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: SEQ_SAVED.plan,
             goal: `${SEQ_SAVED_PLAN_GOAL}, and wait for my choice.`,
@@ -323,8 +321,8 @@ function sequencesFirstmateMove(
       ],
     };
   }
-  // An ask for a prototype: the plan line of the sequences guide the Firstmate
-  // reads before it plans (INF-10098) says it is that plan, so it relays the
+  // An ask for a prototype: the plan line of the sequences guide the GM
+  // reads before it plans says it is that plan, so it relays the
   // line beside the read-only constraint.
   if (user.includes("[user]") && userSegment.includes(SEQ_PROTOTYPE_ASK)) {
     if (results.length === 0)
@@ -336,7 +334,7 @@ function sequencesFirstmateMove(
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: SEQ_PROTOTYPE.plan,
             goal: `${SEQ_PROTOTYPE_PLAN_GOAL}, and wait for my choice.`,
@@ -362,7 +360,7 @@ function sequencesFirstmateMove(
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: SEQ_PROTOTYPE.build,
             goal: `${SEQ_PROTOTYPE_BUILD_GOAL}.`,
@@ -406,7 +404,7 @@ function sequencesFirstmateMove(
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title: SEQ_CHECKED.build,
               goal: `${SEQ_CHECKED_BUILD_GOAL}.`,
@@ -420,7 +418,7 @@ function sequencesFirstmateMove(
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title: SEQ_CHECKED.check,
               goal: `${SEQ_CHECK_GOAL}; open your report with checks: pass or checks: fail.`,
@@ -444,7 +442,7 @@ function sequencesFirstmateMove(
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: script.now.title,
             goal: script.now.goal,
@@ -472,22 +470,22 @@ function sequencesFirstmateMove(
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title: script.now.title,
               goal: script.now.goal,
               // A pinned model skips the classifier. Keep this reproduction
-              // an answer with its real read-only constraint (FI3-793).
+              // an answer with its real read-only constraint.
               ...(onClaude
                 ? {
-                    override_model_id: CLAUDE_CREW_MODEL,
+                    override_model_id: CLAUDE_STUDIO_MODEL,
                     constraints: [{ kind: "read-only" }],
                   }
                 : {}),
               user_words: script.ask,
               parent: parentKey,
               ...(script.now.constraints ? { constraints: script.now.constraints } : {}),
-              ...(script.now.captainAsked ? {} : { shape: { internal_step: true } }),
+              ...(script.now.personAsked ? {} : { shape: { internal_step: true } }),
             },
           },
         ],
@@ -515,8 +513,8 @@ function sequencesFirstmateMove(
     }
     return { text: "Opened." };
   }
-  // The captain says to start the clock fix while the repro he asked to see
-  // is still up: the Firstmate starts it and leaves the repro alone - it
+  // The person says to start the clock fix while the repro he asked to see
+  // is still up: the GM starts it and leaves the repro alone - it
   // never declared it a step of its own, so it is his to close.
   if (
     user.includes("[user]") &&
@@ -528,7 +526,7 @@ function sequencesFirstmateMove(
       ]) ?? { text: "Started the fix; the repro is yours to close." }
     );
   }
-  // The captain chose on the plan's card: the plan step closed answered, and
+  // The person chose on the plan's card: the plan step closed answered, and
   // its choice says the implement step's turn has come.
   if (
     user.includes('"event":"answer_task_closed"') &&
@@ -560,7 +558,7 @@ function sequencesFirstmateMove(
         args: {
           task: fix,
           start_now: true,
-          ...(onClaude ? { override_model_id: CLAUDE_CREW_MODEL } : {}),
+          ...(onClaude ? { override_model_id: CLAUDE_STUDIO_MODEL } : {}),
         },
       },
     ]);
@@ -581,7 +579,7 @@ function sequencesFirstmateMove(
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: { title: SEQ_ROW_YES.fix, goal: SEQ_ROW_FIX_GOAL, shape: { basis: rowYes } },
           },
         ],
@@ -606,7 +604,7 @@ function sequencesFirstmateMove(
   return undefined;
 }
 
-function sequencesCrewmateMove(
+function sequencesHelperMove(
   body: string,
   hasToolResults: boolean,
 ): { calls: ScriptedCall[] } | { text: string } | undefined {
@@ -672,7 +670,7 @@ function sequencesCrewmateMove(
                 id: "put-in",
                 label: "Put it in",
                 default: true,
-                effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
+                effect: { kind: "merge", after: "close", asks_first: PERSON_DECIDES },
               },
             ],
           },
@@ -754,8 +752,8 @@ function sequencesCrewmateMove(
         ],
       };
     }
-    // The brief says which answer shape it has: the captain's own ask lands
-    // as a card; a step the Firstmate runs hands its report on.
+    // The brief says which answer shape it has: the person's own ask lands
+    // as a card; a step the GM runs hands its report on.
     if (body.includes("it lands as one card")) {
       return {
         calls: [
@@ -817,7 +815,7 @@ function sequencesCrewmateMove(
 
 export const sequences: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, hasToolResults }) => {
+  ({ body, isGm, wantsStream, hasToolResults }) => {
     if (!wantsStream) return undefined;
-    return isFirstmate ? sequencesFirstmateMove(body) : sequencesCrewmateMove(body, hasToolResults);
+    return isGm ? sequencesGmMove(body) : sequencesHelperMove(body, hasToolResults);
   };

@@ -4,10 +4,10 @@ import type { Scenario } from "../../tests/e2e/mockProvider";
 /**
  * The scoreboard's second typed message: a question about two named files
  * in a project, which asks for reading and nothing else. The stand-in
- * answers it the way the first mate does with its commands on: one line
+ * answers it the way the GM does with its commands on: one line
  * reads both files through its project read verb, the next shows the
  * answer on its own card, and its last answer is its closing words, with no
- * crewmate. A change to how the app answers such a question changes this
+ * helper. A change to how the app answers such a question changes this
  * script in the same change, so the scoreboard's count follows the app.
  */
 
@@ -37,7 +37,7 @@ const ANSWER_LINE = [
 ].join("\n");
 
 /**
- * The scenario for one stand-in, and whether the first mate has ended its
+ * The scenario for one stand-in, and whether the GM has ended its
  * turn: both files read, the answer on its card, and its last step answered
  * with words alone.
  */
@@ -46,8 +46,8 @@ export function readQuestion(): { scenario: Scenario; finished: () => boolean } 
   let finished = false;
   const scenario: Scenario =
     () =>
-    ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-      if (!wantsStream || !isFirstmate) return undefined;
+    ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+      if (!wantsStream || !isGm) return undefined;
       if (!hasToolResults) {
         if (!latestUserTail.includes(READ_QUESTION)) return undefined;
         return { calls: [{ name: SEAT_COMMAND_TOOL_NAME, args: { command: READ_LINE } }] };

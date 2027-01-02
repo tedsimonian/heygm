@@ -24,7 +24,7 @@ type Picked = { ticked: string[]; unticked: string[] };
 
 /**
  * The answers of a Secrets card listing several uses (docs/secrets.md, "Uses
- * that wait together"; INF-10968's plan, part 1). A click answers exactly the
+ * that wait together"; a plan, part 1). A click answers exactly the
  * rows this offer listed (`rows`), read off the click's boxes: Only this time,
  * Allow for each task and Always allow ask the system once for every ticked
  * row still waiting, each row getting its own proof bound to its own digest,

@@ -57,9 +57,9 @@ async function commitOn(repo: string, parent: string, message: string): Promise<
   const tree = await git(repo, ["rev-parse", `${parent}^{tree}`]);
   return git(repo, [
     "-c",
-    "user.name=Crewmate",
+    "user.name=Helper",
     "-c",
-    "user.email=crew@localhost",
+    "user.email=studio@localhost",
     "commit-tree",
     tree,
     "-p",

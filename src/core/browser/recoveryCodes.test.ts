@@ -5,8 +5,8 @@ import { hidePageKeys } from "./keyShapes";
 import { type BrowserNode, keysHidden } from "./outline";
 
 /**
- * The recovery codes a page shows never reach the crewmate once the captain
- * has held the page (INF-4121's approved answer names a recovery code as
+ * The recovery codes a page shows never reach the helper once the person
+ * has held the page (an earlier task's approved answer names a recovery code as
  * something to keep from it; docs/task-browser.md, "A signed-in page"), on
  * made-up codes only.
  */

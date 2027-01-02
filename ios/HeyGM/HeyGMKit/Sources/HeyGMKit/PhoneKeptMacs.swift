@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-5265, the captain's approved plan on INF-5264 (docs/ios.md, "Several computers"): the phone keeps every computer
+/// The person's approved plan on an earlier task (docs/ios.md, "Several computers"): the phone keeps every computer
 /// it joined and shows one at a time. A computer is named by its pin, the key a home keeps through a move, so joining
 /// one again replaces its record rather than adding a second.
 public struct PhoneKeptMacs: Equatable, Sendable {
@@ -54,7 +54,7 @@ public struct PhoneKeptMacs: Equatable, Sendable {
 }
 
 /// Where the kept computers live: one record, `KeptMacs.json`, written whole at once, so a switch or a forget cut short
-/// leaves the list as it was before or after, never a computer missing (the captain's pick on INF-5265's review, "Save
+/// leaves the list as it was before or after, never a computer missing (the person's pick on a review, "Save
 /// both together; older versions may not see the latest selection"). A phone that saved one computer before has only
 /// `JoinedMac.json`, which is read as that computer, shown, until the first save replaces it. It is readable after the
 /// first unlock and left out of backups, as the one record was.
@@ -88,7 +88,7 @@ public struct PhoneKeptMacsFiles: Sendable {
     /// Writes the whole list at once, then lets go of the one record from before, which this list now holds. The new
     /// list is written in a staging folder beside it, left out of backups before anything is written there, protected
     /// and left out of backups itself, and only then renamed over the list, so no copy of the list is ever one a backup
-    /// may take (INF-5265's review); a stage a stopped save left behind is removed by the next save. The rename is the
+    /// may take (a review); a stage a stopped save left behind is removed by the next save. The rename is the
     /// save: once it lands, it throws no more, so a caller never keeps the list from before while the next launch
     /// reads this one. Removing the record from before is tried again on each save, and it is never read once this
     /// one exists.

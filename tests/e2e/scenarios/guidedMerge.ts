@@ -1,7 +1,7 @@
 import { GUIDANCE_MARK_WORDS } from "../../../src/core/orchestrator/wakes";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import {
-  CLAUDE_CREW_MODEL,
+  CLAUDE_STUDIO_MODEL,
   type Scenario,
   type ScenarioAnswer,
   SPAWN_PROMPT_MARKER,
@@ -9,7 +9,7 @@ import {
 import {
   answering,
   contextRepos,
-  findCrewTaskId,
+  findStudioTaskId,
   indexTaskId,
   sinceLastUser,
 } from "../providerRequest";
@@ -18,17 +18,17 @@ import { KEPT_MERGE_ON_CLAUDE } from "./keptMerge";
 import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
- * Hermetic replay for FI3-662, not a claim that a live model obeys: the
- * captain's guidance holds his kept merge until the crewmate declares its
- * impact. After the click is kept on a conflict, the captain asks through
- * the Firstmate, whose steer in his turn is his guidance; the crewmate
+ * Hermetic replay for an earlier task, not a claim that a live model obeys: the
+ * person's guidance holds his kept merge until the helper declares its
+ * impact. After the click is kept on a conflict, the person asks through
+ * the GM, whose steer in his turn is his guidance; the helper
  * brings the change up to date, declares the repair and asks him back on a
  * card without declaring the guidance, so the merge waits. His reply under
- * that card is guidance too, and it answers the question: the crewmate
- * withdraws that card, since crewmates settle their open questions before a
- * merge and an open one keeps the task open past it (INF-2525), declares
+ * that card is guidance too, and it answers the question: the helper
+ * withdraws that card, since helpers settle their open questions before a
+ * merge and an open one keeps the task open past it, declares
  * the newest mark it read as none, and the host merges and closes the task.
- * Words carrying KEPT_MERGE_ON_CLAUDE pin the spawn to CLAUDE_CREW_MODEL.
+ * Words carrying KEPT_MERGE_ON_CLAUDE pin the spawn to CLAUDE_STUDIO_MODEL.
  */
 export const GUIDED_MERGE_MARKER = "hold a kept merge for guidance";
 export const GUIDED_MERGE_TITLE = "feat: hold the merge for guidance";
@@ -36,12 +36,12 @@ export const GUIDED_MERGE_CARD = GUIDED_MERGE_TITLE;
 export const GUIDED_MERGE_QUESTION = "Rename the guided file?";
 export const GUIDED_MERGE_ASK = `${GUIDED_MERGE_MARKER}: ask whether to rename the file`;
 export const GUIDED_MERGE_ANSWER = `${GUIDED_MERGE_MARKER}: keep its name`;
-// e2e-typed-words: the mock Firstmate's own steer, relaying the captain's ask
+// e2e-typed-words: the mock GM's own steer, relaying the person's ask
 export const GUIDED_MERGE_STEER = `${GUIDED_MERGE_MARKER} - the user asks whether the file should be renamed`;
 
 /**
  * The question card's id, as the app names it in the steer that carries the
- * captain's reply under it (`Card "<title>" (<id>).`, `src/core/orchestrator/wakes.ts`).
+ * person's reply under it (`Card "<title>" (<id>).`, `src/core/orchestrator/wakes.ts`).
  */
 function questionCardId(user: string): string {
   const named = `Card "${GUIDED_MERGE_QUESTION}" (`;
@@ -51,11 +51,11 @@ function questionCardId(user: string): string {
 
 export const guidedMerge: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) =>
-    wantsStream ? guidedMergeMove(body, isFirstmate) : undefined;
+  ({ body, isGm, wantsStream }) =>
+    wantsStream ? guidedMergeMove(body, isGm) : undefined;
 
-function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | undefined {
-  const { user, results, pending } = firstmate
+function guidedMergeMove(body: string, gm: boolean): ScenarioAnswer | undefined {
+  const { user, results, pending } = gm
     ? { ...sinceLastUser(body), pending: false }
     : mergeShellTurn(body, GUIDED_MERGE_MARKER);
   if (!user.includes(GUIDED_MERGE_MARKER)) return undefined;
@@ -65,16 +65,16 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
   const taskId =
     indexTaskId(body, title) ??
     indexTaskId(body, `meterlab ${GUIDED_MERGE_MARKER} ${KEPT_MERGE_ON_CLAUDE}`) ??
-    findCrewTaskId(body, GUIDED_MERGE_MARKER) ??
+    findStudioTaskId(body, GUIDED_MERGE_MARKER) ??
     "missing";
-  if (firstmate) {
+  if (gm) {
     if (user.includes(SPAWN_PROMPT_MARKER))
       return results.length
         ? { text: "Opened." }
         : {
             calls: [
               {
-                name: "spawn_crewmate",
+                name: "spawn_helper",
                 args: {
                   title,
                   goal: "Hold a kept merge for the user's guidance",
@@ -83,7 +83,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
                   shape: {
                     rigor_ask: "quick",
                     skipped_plan_because: "Guided kept-merge reproduction; implementation fixture",
-                    ...(onClaude ? { override_model_id: CLAUDE_CREW_MODEL } : {}),
+                    ...(onClaude ? { override_model_id: CLAUDE_STUDIO_MODEL } : {}),
                   },
                 },
               },
@@ -94,10 +94,10 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
         ? { text: "Asked the helper." }
         : {
             calls: [
-              { name: "steer_crewmate", args: { task_id: taskId, message: GUIDED_MERGE_STEER } },
+              { name: "steer_helper", args: { task_id: taskId, message: GUIDED_MERGE_STEER } },
             ],
           };
-    // The kept click's settle wake and the crewmate's reports: nothing to steer.
+    // The kept click's settle wake and the helper's reports: nothing to steer.
     return { text: "Noted; nothing for the user." };
   }
   if (user.includes(GUIDED_MERGE_ANSWER)) {
@@ -107,8 +107,8 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
         .at(-1)
         ?.match(/^ (\d+)/)?.[1] ?? 0,
     );
-    // Answer the captain's actual message and withdraw its obsolete question
-    // before declaring guidance can release the merge (INF-1879, INF-2652).
+    // Answer the person's actual message and withdraw its obsolete question
+    // before declaring guidance can release the merge.
     if (!results.length)
       return {
         calls: [
@@ -135,7 +135,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
           {
             name: "check_change",
             args: {
-              captainGuidance: {
+              personGuidance: {
                 mark,
                 impact: "none",
                 evidence: "The user kept the file's name, so the change stays as he approved it.",
@@ -192,7 +192,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
         ],
       };
     }
-    // It asks the captain back rather than deciding: his question stays open.
+    // It asks the person back rather than deciding: his question stays open.
     if (results.length === 2)
       return {
         calls: [
@@ -217,7 +217,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
             name: "report",
             args: {
               text: `${GUIDED_MERGE_MARKER}: brought up to date; the user decides whether the file gets a new name.`,
-              waiting_on_captain: { reason: "Whether the guided file gets a new name" },
+              waiting_on_person: { reason: "Whether the guided file gets a new name" },
             },
           },
         ],

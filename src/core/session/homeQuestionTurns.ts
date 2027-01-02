@@ -7,8 +7,8 @@ import { QuestionTurns, type QuestionTurnsOptions } from "./questionTurns";
 
 /** What a bounded question to the person's own models needs of the home. */
 export type HomeQuestionOptions = {
-  paths: Pick<AppPaths, "firstmateHomeDir">;
-  settings: Pick<SettingsStore, "getFirstmateAccount">;
+  paths: Pick<AppPaths, "gmHomeDir">;
+  settings: Pick<SettingsStore, "getGmAccount">;
   vault: Pick<AccountVault, "runtimeFor">;
   baseRuntime: ModelRuntime;
   models: Pick<
@@ -22,14 +22,14 @@ export type HomeQuestionOptions = {
 export function homeQuestionTurns(options: HomeQuestionOptions): QuestionTurns {
   const { paths, settings, vault } = options;
   return new QuestionTurns({
-    homeDir: paths.firstmateHomeDir,
+    homeDir: paths.gmHomeDir,
     ...options.models,
     selectAccount: options.selectAccount,
-    flagshipAccountId: () => settings.getFirstmateAccount(),
+    flagshipAccountId: () => settings.getGmAccount(),
     runtimeFor: (accountId) => vault.runtimeFor(accountId),
     baseRuntime: options.baseRuntime,
     prepareHome: async () => {
-      await mkdir(paths.firstmateHomeDir, { recursive: true });
+      await mkdir(paths.gmHomeDir, { recursive: true });
     },
   });
 }

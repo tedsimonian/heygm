@@ -50,7 +50,7 @@ import { taskBrowserHandleSchema } from "../taskBrowser";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 export const cardChannels = {
-  "inf:cards:list": {
+  "gm:cards:list": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -63,7 +63,7 @@ export const cardChannels = {
   // stale or unreadable one where docs/card-evidence.md names, and a yes on
   // a host card's held integration calls that names no offer; the wire
   // takes it as it comes.
-  "inf:cards:act": {
+  "gm:cards:act": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -76,45 +76,45 @@ export const cardChannels = {
     ]),
     response: z.object({ effect: shellEffectSchema.optional(), refusal: z.string().optional() }),
   },
-  "inf:cards:minimize": {
+  "gm:cards:minimize": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.boolean()]),
     response: okSchema,
   },
-  "inf:cards:show": {
+  "gm:cards:show": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string()]),
     response: z.union([cardSchema, pastCardSchema]),
   },
-  "inf:cards:close": {
+  "gm:cards:close": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.unknown().optional()]),
     response: okSchema,
   },
-  // A live note's own button (INF-2794, `Card.noteDone`): Done closes its
+  // A live note's own button (`Card.noteDone`): Done closes its
   // answer task as answered, Got it reads the note. The second argument is
   // the shell's submission metadata, as on close; the third, sent only when
   // the card's field holds words, carries them as act's chrome value does
   // (`{ answers }` with the `anything_else` answer, `note-done-words.md`),
   // with the field's notes, files and pictures (`choice-attachments.md`).
-  "inf:cards:note-done": {
+  "gm:cards:note-done": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.unknown().optional(), z.unknown().optional()]),
     response: okSchema,
   },
-  // The stage showed the captain this version of the card - shown, the
+  // The stage showed the person this version of the card - shown, the
   // window visible and focused (1.48.0). The core records it once and
   // compares the card's next revision with it (`Card.changes`); a version
   // the stage no longer shows is ignored.
-  "inf:cards:seen": {
+  "gm:cards:seen": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -122,7 +122,7 @@ export const cardChannels = {
     response: okSchema,
   },
   // Exact released-update sightings, additive to the legacy two-argument offer sighting.
-  "inf:cards:seen-update": {
+  "gm:cards:seen-update": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -130,8 +130,8 @@ export const cardChannels = {
     response: okSchema,
   },
   // The card's thread (cards-as-threads phase 1): read it once when the
-  // card comes up, then follow the `inf:cards:thread` push.
-  "inf:cards:thread": {
+  // card comes up, then follow the `gm:cards:thread` push.
+  "gm:cards:thread": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -141,7 +141,7 @@ export const cardChannels = {
   // The model menu on a card's review button (`review-model-menu.md`;
   // docs/delivery-rigor.md, "Choosing the model that reviews"): what it
   // lists, read where the run would go. Reading starts nothing.
-  "inf:cards:review-models": {
+  "gm:cards:review-models": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -150,15 +150,15 @@ export const cardChannels = {
   },
   // Each open card's unsent draft (`card-drafts.md`; docs/card-authoring.md,
   // "Unsent picks follow you"): a window reads every one at each welcome,
-  // then follows the `inf:cards:draft` live frame.
-  "inf:cards:drafts": {
+  // then follows the `gm:cards:draft` live frame.
+  "gm:cards:drafts": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: cardDraftsSchema,
   },
-  "inf:cards:draft": {
+  "gm:cards:draft": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -169,7 +169,7 @@ export const cardChannels = {
   // the home's own copy of a picture a card names, which its frame asks of
   // the view's own shell. The name is the one the home minted
   // (`@shared/cardPictures`); anything else is refused.
-  "inf:cards:picture": {
+  "gm:cards:picture": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -184,7 +184,7 @@ export const cardChannels = {
   // a preview in the home's own copy of a font its `@font-face` names, which
   // its frame asks of the view's own shell. Only a minted font name
   // (`@shared/cardPictures`); anything else is refused.
-  "inf:cards:typeface": {
+  "gm:cards:typeface": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -202,10 +202,10 @@ export const cardChannels = {
   },
   // A card's data file by its file name (docs/card-authoring.md, "Data by
   // reference"): how a window, a view or a phone hands a card's frame the
-  // text its script asks the bridge for (`inf.data`), from the home's own
+  // text its script asks the bridge for (`gm.data`), from the home's own
   // copy. Only a minted data name (`@shared/cardPictures`); anything else is
   // refused.
-  "inf:cards:data": {
+  "gm:cards:data": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -220,7 +220,7 @@ export const cardChannels = {
   // a view or a phone opens the home's own copy of a log a merge card names
   // in its log reader (docs/card-authoring.md "Proof logs"). Only a kept
   // log's name (`@shared/cardPictures`); anything else is refused.
-  "inf:cards:log": {
+  "gm:cards:log": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -236,7 +236,7 @@ export const cardChannels = {
   // in its picture viewer or a card's sound strip. Only a minted recording name, at most `CARD_MEDIA_PIECE_BYTES`
   // from an offset; the answer says the whole file's size. An empty piece
   // asks for the size alone.
-  "inf:cards:media": {
+  "gm:cards:media": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -265,7 +265,7 @@ export const cardChannels = {
   // phone answers a frame that asks for a binary file its body names. Only a
   // minted name, at most `CARD_MEDIA_PIECE_BYTES` from an offset; the answer
   // says the whole file's size.
-  "inf:cards:library": {
+  "gm:cards:library": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -281,12 +281,12 @@ export const cardChannels = {
       data: z.string(),
     }),
   },
-  // A piece of a file for the captain a card carries (docs/card-authoring.md,
-  // "Files for the captain"): how the window whose Save the captain clicked,
-  // or the phone whose Open the captain pressed, gets the file, wherever its
+  // A piece of a file for the person a card carries (docs/card-authoring.md,
+  // "Files for the person"): how the window whose Save the person clicked,
+  // or the phone whose Open the person pressed, gets the file, wherever its
   // kept copy is, at most `CARD_FILE_PIECE_BYTES` from an offset. Nothing is
   // read before that click or press.
-  "inf:cards:file": {
+  "gm:cards:file": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -298,9 +298,9 @@ export const cardChannels = {
     response: cardFilePieceSchema,
   },
   // Saves a card's file into Downloads on the computer whose window asked,
-  // reading it through `inf:cards:file` (docs/card-authoring.md, "Files for
-  // the captain"): never over another file of the same name.
-  "inf:cards:save-file": {
+  // reading it through `gm:cards:file` (docs/card-authoring.md, "Files for
+  // the person"): never over another file of the same name.
+  "gm:cards:save-file": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128)]),
@@ -310,7 +310,7 @@ export const cardChannels = {
   // as its own file, into Downloads on the computer whose window asked,
   // named for the card and never over another file (the design skill's
   // PictureViewer, "The picture's menu").
-  "inf:cards:save-picture": {
+  "gm:cards:save-picture": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(1024), pictureSaveSourceSchema]),
@@ -318,9 +318,9 @@ export const cardChannels = {
   },
   // View on a card file's row (the design skill's FileViewer): opens one view
   // of the file in the app's own viewer, judged by its own first bytes, read
-  // through `inf:cards:file` as a Save reads it; the view's frame is served at
-  // a host of its own until `inf:cards:view-close`.
-  "inf:cards:view-file": {
+  // through `gm:cards:file` as a Save reads it; the view's frame is served at
+  // a host of its own until `gm:cards:view-close`.
+  "gm:cards:view-file": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128)]),
@@ -328,14 +328,14 @@ export const cardChannels = {
   },
   // A PDF's piece for its view's frame, base64, at an offset that is a whole
   // number of card file pieces: a PDF reaches its frame only this way.
-  "inf:cards:view-piece": {
+  "gm:cards:view-piece": {
     effect: "read",
     surface: "host",
     request: z.tuple([z.string().regex(FILE_VIEW_ID), z.number().int().nonnegative()]),
     response: z.string(),
   },
   // The viewer closed: its view's host answers nothing from now on.
-  "inf:cards:view-close": {
+  "gm:cards:view-close": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().regex(FILE_VIEW_ID)]),
@@ -343,9 +343,9 @@ export const cardChannels = {
   },
   // Save all on a card's files: every named file into one new folder in
   // Downloads on the computer whose window asked, named for the task
-  // (docs/card-authoring.md, "Files for the captain"), each read through
-  // `inf:cards:file` and checked as a single Save is.
-  "inf:cards:save-files": {
+  // (docs/card-authoring.md, "Files for the person"), each read through
+  // `gm:cards:file` and checked as a single Save is.
+  "gm:cards:save-files": {
     effect: "change",
     surface: "host",
     request: z.tuple([
@@ -358,8 +358,8 @@ export const cardChannels = {
   // Save all on a task's Files tab: every listed file of the task's cards
   // into one new folder in Downloads on the computer whose window asked,
   // named for the task (docs/task-card-tabs.md, "The Files tab"), each read
-  // through `inf:cards:file` from its own card and checked as a single Save is.
-  "inf:cards:save-task-files": {
+  // through `gm:cards:file` from its own card and checked as a single Save is.
+  "gm:cards:save-task-files": {
     effect: "change",
     surface: "host",
     request: z.tuple([
@@ -370,44 +370,44 @@ export const cardChannels = {
     response: cardFilesSavedSchema,
   },
   // Whether this computer's window saved a task's listed files with Save all, and where.
-  "inf:cards:saved-task-files": {
+  "gm:cards:saved-task-files": {
     effect: "read",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64), z.array(taskFileRefSchema)]),
     response: savedCardFilesSchema,
   },
-  "inf:cards:open-task-folder": {
+  "gm:cards:open-task-folder": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64)]),
     response: openCardFileResultSchema,
   },
-  "inf:cards:saved-files": {
+  "gm:cards:saved-files": {
     effect: "read",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.array(z.string().min(1).max(128))]),
     response: savedCardFilesSchema,
   },
-  "inf:cards:open-saved-file": {
+  "gm:cards:open-saved-file": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128).nullable()]),
     response: openCardFileResultSchema,
   },
-  // Where every open card stands for the captain, and every ended card the
+  // Where every open card stands for the person, and every ended card the
   // stack still draws (docs/card-threads.md, "Where a card is"): a pure
-  // read, with the rows an automation card draws, which `inf:cards:list`
+  // read, with the rows an automation card draws, which `gm:cards:list`
   // leaves out, as the stage shows them.
-  "inf:cards:places": {
+  "gm:cards:places": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: cardPlacesSchema,
   },
-  // A closed card as the captain last saw it (FI3-579 piece 2): a pure
+  // A closed card as the person last saw it: a pure
   // read, null for a card that is open or unknown.
-  "inf:cards:past": {
+  "gm:cards:past": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -415,24 +415,24 @@ export const cardChannels = {
     response: pastCardSchema.nullable(),
   },
   // Bring a closed card forward as the read-only past card on every window's
-  // stage (FI3-579 piece 4). The one door the Cards row, the filter and the
-  // Firstmate (catalog action show-card) share: it saves nothing, raises no
+  // stage. The one door the Cards row, the filter and the
+  // GM (catalog action show-card) share: it saves nothing, raises no
   // card and runs no effect; an open or unknown card is refused in words.
-  "inf:cards:show-past": {
+  "gm:cards:show-past": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(128)]),
     response: pastCardSchema,
   },
-  // The captain's click on a card's page from its task's project
+  // The person's click on a card's page from its task's project
   // (docs/task-browser.md, "A page from the project"): the core reads the
   // path off the card's own attachment, checks the file inside the project
-  // folder again and opens it in the task's own browser with the captain in
+  // folder again and opens it in the task's own browser with the person in
   // control, answering which browser for the view. It never answers the
-  // card. The page opens in the browser on the first mate's computer, whose
+  // card. The page opens in the browser on the GM's computer, whose
   // project folder it is, so any view may ask and then watches it there.
-  "inf:cards:open-page": {
+  "gm:cards:open-page": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -442,12 +442,12 @@ export const cardChannels = {
       browser: taskBrowserHandleSchema.optional(),
     }),
   },
-  // The captain's reply, verbatim. The core decides where it goes - a
-  // crewmate card's reply is a captain steer to that crewmate, a Firstmate
-  // card's is a captain turn about that card - and returns the thread as it
+  // The person's reply, verbatim. The core decides where it goes - a
+  // helper card's reply is a person steer to that helper, a GM
+  // card's is a person turn about that card - and returns the thread as it
   // now stands, so the sent message paints without a race. Images ride as
   // they do on converse (1.19.0).
-  "inf:cards:reply": {
+  "gm:cards:reply": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -463,9 +463,9 @@ export const cardChannels = {
           answers: cardAnswersSchema.optional(),
           notes: cardNotesSchema.optional(),
           /**
-           * The window's project filter, as `inf:converse` carries it
-           * (`project-filter-on-every-message.md`): a reply under a first
-           * mate card tells it, and a crewmate's ignores it.
+           * The window's project filter, as `gm:converse` carries it
+           * (`project-filter-on-every-message.md`): a reply under a
+           * GM card tells it, and a helper's ignores it.
            */
           focusedProjectId: z.string().min(1).max(64).optional(),
           allProjects: z.literal(true).optional(),
@@ -477,10 +477,10 @@ export const cardChannels = {
     ]),
     response: cardThreadSchema,
   },
-  // Cards shared as links (docs/card-links.md, "Sharing from the app"): the first mate's computer builds, seals and
+  // Cards shared as links (docs/card-links.md, "Sharing from the app"): the GM's computer builds, seals and
   // sends the copy, whichever window asked. Only create and update send any part of a card; every write pushes the
-  // whole view back as `inf:card-links`.
-  "inf:card-links:get": {
+  // whole view back as `gm:card-links`.
+  "gm:card-links:get": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -488,7 +488,7 @@ export const cardChannels = {
     response: cardLinksViewSchema,
   },
   // Whether a card's menu offers Share, and the card's open link; it may ask the share service whether it is open.
-  "inf:card-links:card": {
+  "gm:card-links:card": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -496,35 +496,35 @@ export const cardChannels = {
     response: cardShareStateSchema,
   },
   // Null choices start from the card's open link's saved ones, or from none hidden by hand and the longest days.
-  "inf:card-links:preview": {
+  "gm:card-links:preview": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(128), shareChoicesSchema.nullable(), shareLookSchema]),
     response: sharePreviewResultSchema,
   },
-  "inf:card-links:create": {
+  "gm:card-links:create": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(128), shareChoicesSchema, shareLookSchema]),
     response: cardLinkResultSchema,
   },
-  "inf:card-links:update": {
+  "gm:card-links:update": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), shareChoicesSchema, shareLookSchema]),
     response: cardLinkResultSchema,
   },
-  "inf:card-links:end": {
+  "gm:card-links:end": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: cardLinkEndResultSchema,
   },
-  "inf:card-links:show-decision": {
+  "gm:card-links:show-decision": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -534,14 +534,14 @@ export const cardChannels = {
   // What came in from a card's links (docs/card-links.md, "What came in from the link"): strangers' words, read by the
   // author's windows alone; no agent, prompt, search or report reads it.
   // Which cards have votes and notes from their links, and how many; never the words.
-  "inf:card-link-input:counts": {
+  "gm:card-link-input:counts": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: cardLinkInputCountsSchema,
   },
-  "inf:card-link-input:card": {
+  "gm:card-link-input:card": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -549,7 +549,7 @@ export const cardChannels = {
     response: cardLinkInputSchema,
   },
   // The author's Remove: the share service deletes the note with its replies, and the app forgets them.
-  "inf:card-link-input:remove": {
+  "gm:card-link-input:remove": {
     effect: "change",
     surface: "core",
     reach: "views",

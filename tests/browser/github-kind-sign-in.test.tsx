@@ -19,10 +19,10 @@ import { openSize, openWindow } from "./window";
 const SIGN_IN: Card = {
   id: "card-github-sign-in",
   status: "ready",
-  author: "firstmate",
+  author: "gm",
   priority: 10,
   title: "Sign in to GitHub", // i18n-exempt: not shown, test data
-  meta: "firstmate",
+  meta: "gm",
   body: "<p>Sign in to GitHub so the helpers can open pull requests.</p>", // i18n-exempt: test data
   actions: [{ id: "sign-in", label: "Sign in", default: true }], // i18n-exempt: test data
   createdAt: 0,
@@ -31,11 +31,11 @@ const SIGN_IN: Card = {
 test("a card's sign-in naming GitHub by its kind starts github.com's code sign-in", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:act", {
+  bridge.answer("gm:cards:act", {
     effect: { kind: "open", target: "projects", signIn: "github" },
   });
-  bridge.answer("inf:forges:cancel", home["inf:forges:list"] as never);
-  bridge.answer("inf:forges:sign-in", (host: string) => ({
+  bridge.answer("gm:forges:cancel", home["gm:forges:list"] as never);
+  bridge.answer("gm:forges:sign-in", (host: string) => ({
     host,
     userCode: "ABCD-1234",
     verificationUri: "https://github.com/login/device",
@@ -48,6 +48,6 @@ test("a card's sign-in naming GitHub by its kind starts github.com's code sign-i
   await useShellStore.getState().actOnCard(SIGN_IN.id, "sign-in");
 
   await expect.element(page.getByRole("tabpanel")).toHaveTextContent(m.settingsInnerLinks());
-  await expect.poll(() => bridge.requests("inf:forges:sign-in")).toEqual([["github.com"]]);
+  await expect.poll(() => bridge.requests("gm:forges:sign-in")).toEqual([["github.com"]]);
   expect(document.querySelector("[data-forge-key-form]")).toBeNull();
 });

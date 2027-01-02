@@ -7,7 +7,7 @@ import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
  * Settings → Runbooks' add box (docs/runbooks.md, "Adding and removing"):
- * an address or a folder, checked by the same installer the first mate
+ * an address or a folder, checked by the same installer the GM
  * asks. It adds nothing itself: the card it puts up on Home does, on the
  * person's click.
  */

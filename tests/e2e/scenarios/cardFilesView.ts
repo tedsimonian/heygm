@@ -5,16 +5,16 @@ import { CARD_FILE_PIECE_BYTES } from "../../../src/shared/cardFiles";
 import { MOVING_BOX_SOUND_MP4, withSpaceBeforeMedia } from "../../helpers/mp4Fixture";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { shellJobsRunning } from "../browserScript";
-import { writeFilesCalls } from "../crewCards";
 import { DEMO_POSTER } from "../demoFixtures";
 import type { Scenario } from "../mockProvider";
 import { calledTool } from "../providerRequest";
+import { writeFilesCalls } from "../studioCards";
 
 /**
- * Marker prompt: the mock crewmate writes the boiler engineer's report, a
+ * Marker prompt: the mock helper writes the boiler engineer's report, a
  * walkthrough recording, its first picture, a voicemail and a note into its
  * working copy, then puts them on its card's files - a PDF, a video, a
- * picture, a sound, a recording cut off mid-copy and a text file - as a crewmate hands the captain what a
+ * picture, a sound, a recording cut off mid-copy and a text file - as a helper hands the person what a
  * repair visit left behind (outside issue #623: see a PDF or video work made
  * without leaving the app).
  */
@@ -27,7 +27,7 @@ const posterBytes = DEMO_POSTER.bytes;
 if (!posterBytes) throw new Error("the demo poster is a PNG its fixture encodes");
 
 /**
- * The files in the crewmate's order. The report is a real three-page PDF
+ * The files in the helper's order. The report is a real three-page PDF
  * made by Chromium's own PDF writer; the walkthrough is a real H.264
  * recording with an AAC sound track, its pictures and sound lying past the
  * viewer's first piece of the file, as a long recording's later seconds do;
@@ -71,7 +71,7 @@ export const CARD_FILES_VIEW = {
 const FILES = Object.values(CARD_FILES_VIEW);
 
 /**
- * The files written by the crewmate's shell, the walkthrough sent gzipped:
+ * The files written by the helper's shell, the walkthrough sent gzipped:
  * past one piece it is longer than one shell call takes, and its free space
  * is zeros.
  */
@@ -91,9 +91,8 @@ function writeCalls(): ScriptedCall[] {
 
 export const cardFilesView: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(CARD_FILES_VIEW_PROMPT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(CARD_FILES_VIEW_PROMPT_MARKER)) return undefined;
     if (!calledTool(body, "bash")) return { calls: writeCalls() };
     if (shellJobsRunning(body)) return { text: "The files are still being written." };
     if (!calledTool(body, "emit_card"))

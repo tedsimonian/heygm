@@ -4,7 +4,7 @@ import type { AuthNotice, AuthPromptView } from "@shared/providers";
 import type { DeviceSignInFlow } from "@shared/signIns";
 
 /**
- * One sign-in as Settings draws it, wherever it runs (INF-8661's plan, part
+ * One sign-in as Settings draws it, wherever it runs (a plan, part
  * 5): this computer's own, from the auth notices and prompts it sends and the
  * add or sign-in it awaits, or a computer's that runs work, from the flow the
  * home keeps for it (`DeviceSignInFlow`). The one sign-in step
@@ -103,7 +103,7 @@ export function forgeFlow(
 
 /**
  * One computer's accounts in the list's order, wherever they live: its
- * providers' catalog order, then age (INF-8661's plan, disagreement 45).
+ * providers' catalog order, then age (a plan, disagreement 45).
  * A provider the computer does not list goes last.
  */
 export function orderedAccounts<T extends Pick<AccountView, "providerId" | "createdAt">>(

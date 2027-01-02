@@ -2,7 +2,7 @@
 
 How HeyGM finds the Codex CLI the person installed and asks it, through its app-server, to use one of a Codex account's saved resets.
 What a saved reset is, where it shows and who may ask for one is `docs/quota.md`, "Saved resets"; the row and its menu are `docs/subscriptions-tab.md`.
-HeyGM's Codex crewmates and the first mate on Codex run through Pi, never through this client: the Codex CLI is used for nothing but saved resets.
+HeyGM's Codex helpers and the GM on Codex run through Pi, never through this client: the Codex CLI is used for nothing but saved resets.
 
 ## Finding the client
 
@@ -33,11 +33,11 @@ It runs these steps:
 
 1. Check the CLI as above.
 2. Start the app-server and read the account (`account/read`, without refreshing its token).
-3. When Codex has no ChatGPT sign-in in that home, sign it in (below), or, for a use with no way to show a sign-in - the first mate's, or a card's click while Codex is not signed in - refuse in words that say to choose Use a saved reset on the account's row.
+3. When Codex has no ChatGPT sign-in in that home, sign it in (below), or, for a use with no way to show a sign-in - the GM's, or a card's click while Codex is not signed in - refuse in words that say to choose Use a saved reset on the account's row.
 4. Read the allowance (`account/rateLimits/read`) and check that Codex is signed in to the same ChatGPT account as HeyGM's own sign-in: the answer's `accountId`, or the account id in Codex's own sign-in file when the answer leaves it out, against the `chatgpt_account_id` in the account's own token (`chatgptAccountId`).
    When Codex said it was signed in and refuses this read, its kept sign-in may have stopped working, or the read only failed, offline or in an outage.
-   Only a use from the account's row in Settings, where a sign-in is shown, signs Codex out and in again; a card's or the first mate's use keeps Codex's sign-in and is refused with Codex's reason, in words that say to choose Use a saved reset on the account's row if it keeps failing.
-   Either id missing is refused, saying HeyGM could not check the account; a different account signs Codex out (`account/logout`) and is refused, so nothing is used on an account the captain did not choose.
+   Only a use from the account's row in Settings, where a sign-in is shown, signs Codex out and in again; a card's or the GM's use keeps Codex's sign-in and is refused with Codex's reason, in words that say to choose Use a saved reset on the account's row if it keeps failing.
+   Either id missing is refused, saying HeyGM could not check the account; a different account signs Codex out (`account/logout`) and is refused, so nothing is used on an account the person did not choose.
 5. With no attempt kept and none held, say none is left without asking.
 6. Pick the available reset that expires first (`earliestExpiring`; one without an expiry comes last), and keep the attempt - a new random key and that reset's id - on the account's registry row before sending (`AccountRecord.savedResetAttempt`).
 7. Use it (`account/rateLimitResetCredit/consume` with that key and reset id).
@@ -46,7 +46,7 @@ It runs these steps:
 8. After a reset is used, read the allowance again for how many are left, then close the app-server.
 
 Codex failing before step 7 - stopping, not answering or refusing a read - is refused in words that say nothing was used.
-The home says each clear outcome in its feed, naming the account, reads the allowance again at once (`demand`), and takes down that account's crew run-out card once a reset is used (`SavedResets` in `src/core/codex/savedResets.ts`).
+The home says each clear outcome in its feed, naming the account, reads the allowance again at once (`demand`), and takes down that account's studio run-out card once a reset is used (`SavedResets` in `src/core/codex/savedResets.ts`).
 
 ## Codex's sign-in
 
@@ -59,11 +59,11 @@ Codex's device-code sign-in is not used.
 
 ## Where it runs
 
-A use of this computer's own account runs here; an account on a computer that runs work is used on that computer, with its own Codex CLI and its own Codex home, through the `inf:sign-ins:use-saved-reset` order (`docs/helper.md`, "Its own sign-ins").
+A use of this computer's own account runs here; an account on a computer that runs work is used on that computer, with its own Codex CLI and its own Codex home, through the `gm:sign-ins:use-saved-reset` order (`docs/work-mode.md`, "Its own sign-ins").
 The home shows that use under the account's row beside any sign-in there: neither cancels the other, since Codex may be spending the reset, and a second use of the same account while one runs is refused.
 Cancel under the row asks that computer to stop and keeps the use until that computer says how it ended, and a reconnect while it runs ends it as not known whether a reset was used, since trying again asks about the same reset.
 A computer without the change, or out of reach, is offered no Use a saved reset on its run-out card, and a press that reaches its row anyway ends under the account's row saying why (`DeviceSignIns.redeemSavedReset`).
-The window asks with `inf:accounts:use-saved-reset` (`accounts.redeemSavedReset`), the first mate with the `account-use-reset` catalog line, and a card with the `use-saved-reset` host operation (`docs/quota.md`, "Saved resets").
+The window asks with `gm:accounts:use-saved-reset` (`accounts.redeemSavedReset`), the GM with the `account-use-reset` catalog line, and a card with the `use-saved-reset` host operation (`docs/quota.md`, "Saved resets").
 HeyGM asks on its own, for an account whose Use saved resets on their own is on, through the same `SavedResets.use` with no way to show a sign-in (`docs/quota.md`, "Saved resets on their own").
 Turning that switch on while Codex is not signed in to the account runs steps 1 to 4 and closes the app-server, using nothing (`signInForSavedResets`).
 

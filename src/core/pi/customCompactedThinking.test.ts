@@ -31,7 +31,7 @@ const MODEL: Model<Api> = {
   id: "claude-opus-5-5",
   name: "claude-opus-5-5",
   api: "anthropic-messages",
-  provider: "fm-custom-gateway",
+  provider: "gm-custom-gateway",
   baseUrl: "http://127.0.0.1:4000/v1",
   reasoning: true,
   input: ["text", "image"],

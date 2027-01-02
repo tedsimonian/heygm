@@ -3,7 +3,7 @@ import { readStandIns } from "./standIns";
 
 /**
  * The stand-ins the app wiring reads, held in one module when the wiring was
- * split into its owners (INF-2625's plan), and the rule that module states
+ * split into its owners (a plan), and the rule that module states
  * (src/core/standIns.ts): a packaged app reads none of them, whatever the
  * environment says, so a build anyone runs cannot be pointed anywhere else.
  * An unpackaged run reads each by its environment name, and drops what is

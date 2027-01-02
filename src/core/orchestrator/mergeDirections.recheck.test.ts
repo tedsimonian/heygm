@@ -1,8 +1,8 @@
 import type { DecisionOutcome, DecisionState } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { readingsNone } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
@@ -15,17 +15,17 @@ const HEAD = "3379ba48f52c7bb148dec39110463c4d0b280d09";
 
 /**
  * The rule, from docs/decision-models.md ("Only one current, heard direction
- * from the person can permit the whole change") and INF-14302's ask: an
+ * from the person can permit the whole change") and an earlier task's ask: an
  * approval the app took under a standing direction stays standing after the
  * facts its answer read change only when asking again at the same version
- * names a current direction heard from the captain; every other answer ends
+ * names a current direction heard from the person; every other answer ends
  * it, and its end words name every direction added, changed or no longer
  * applying and every other fact that changed. Bounded check: every nonempty
  * set of four changes against every kind of answer, on the real
  * `MergeDirections` and ledger, with a stand-in decision model.
  */
 it("keeps a direction approval through changed facts only on a heard direction's answer, and names each change when it ends", async () => {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -37,7 +37,7 @@ it("keeps a direction approval through changed facts only on a heard direction's
     id: "d-meter-tests",
     text: "In meter, a pull request that changes only tests (adds or repairs tests, never weakening, skipping or deleting one) merges on its own once all checks pass.",
     revision: 5,
-    origin: "captain-turn",
+    origin: "person-turn",
     heard: { from: "turn" },
     scope: project.id,
   };
@@ -45,16 +45,16 @@ it("keeps a direction approval through changed facts only on a heard direction's
     id: "d-meter-sweep",
     text: 'In meter, a fix started by the daily 2 AM backlog fix sweep merges on its own once all checks pass, "unless any risk assessment dimension is high".',
     revision: 1,
-    origin: "captain-turn",
+    origin: "person-turn",
     heard: { from: "turn" },
     scope: project.id,
   };
-  // Recorded from the captain's turn, but its current revision was never heard from them.
+  // Recorded from the person's turn, but its current revision was never heard from them.
   const docs: MergeDirection = {
     id: "d-meter-docs",
     text: "In meter, a change to the docs alone merges on its own once all checks pass.",
     revision: 2,
-    origin: "captain-turn",
+    origin: "person-turn",
     scope: project.id,
   };
   let directions: MergeDirection[] = [];
@@ -162,7 +162,7 @@ it("keeps a direction approval through changed facts only on a heard direction's
         "Only the Android journey's test code changes.",
       );
       const permits = directions.find(
-        (d) => answer === `merge:d:${d.id}` && d.origin === "captain-turn" && d.heard,
+        (d) => answer === `merge:d:${d.id}` && d.origin === "person-turn" && d.heard,
       );
       if (permits) {
         expect(result, label).toMatchObject({

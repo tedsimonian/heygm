@@ -8,33 +8,33 @@ export function deviceReachHandlers(
   >,
 ): Pick<
   CoreHandlers,
-  | "inf:devices:nearby"
-  | "inf:devices:addresses"
-  | "inf:devices:address:set"
-  | "inf:devices:added-address:remove"
-  | "inf:devices:added-address:add"
-  | "inf:devices:mac-prompt"
-  | "inf:devices:stop-command"
+  | "gm:devices:nearby"
+  | "gm:devices:addresses"
+  | "gm:devices:address:set"
+  | "gm:devices:added-address:remove"
+  | "gm:devices:added-address:add"
+  | "gm:devices:mac-prompt"
+  | "gm:devices:stop-command"
 > {
   return {
     // Macs nearby while "By its address" is open (docs/devices.md, "Macs nearby").
-    "inf:devices:nearby": (watching) => services.nearbyMacs.ask(watching),
+    "gm:devices:nearby": (watching) => services.nearbyMacs.ask(watching),
     // Devices reads where devices find this computer: a Linux home looks at
     // its firewall again first (docs/devices.md, "A home's firewall").
-    "inf:devices:addresses": () => services.devices.addressesAfterLook(),
-    "inf:devices:address:set": (address) => services.devices.setAddress(address),
-    "inf:devices:added-address:remove": (address) => services.devices.removeAddedAddress(address),
+    "gm:devices:addresses": () => services.devices.addressesAfterLook(),
+    "gm:devices:address:set": (address) => services.devices.setAddress(address),
+    "gm:devices:added-address:remove": (address) => services.devices.removeAddedAddress(address),
     // The dispatcher handles this before dispatch, where the paired window is known.
-    "inf:devices:added-address:add": () => {
+    "gm:devices:added-address:add": () => {
       throw new Error("Only a paired window gives an address.");
     },
-    "inf:devices:mac-prompt": async (taskId) => {
+    "gm:devices:mac-prompt": async (taskId) => {
       const computer = services.devices.names.own() ?? services.ownComputerName;
       if (!taskId) return (await services.nearbyMacs.needsPermission()) ? { computer } : null;
       const token = services.privacyWatch?.waitingOn(taskId);
       return token && services.tasks.get(taskId)?.status === "active" ? { computer, token } : null;
     },
-    "inf:devices:stop-command": (taskId, token) =>
+    "gm:devices:stop-command": (taskId, token) =>
       services.privacyWatch?.stopCommand(taskId, token) ?? false,
   };
 }

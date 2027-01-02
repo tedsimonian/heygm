@@ -2,7 +2,7 @@ import type { BatchChange } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
 import { passed, setup } from "../../../tests/helpers/batchesHarness";
 
-// Intent: outside issue #1941's case C, as INF-15210's diagnosis reproduced it: GitHub took a
+// Intent: outside issue #1941's case C, as an earlier task's diagnosis reproduced it: GitHub took a
 // batch's background merge (202), every read of its result failed with GitHub's 502, and the
 // app sent the merge again about once a minute. The rule, in one sentence: a batch merge the
 // host took and did not confirm is never sent again at that version, whatever the host answers

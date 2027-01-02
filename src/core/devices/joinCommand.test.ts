@@ -24,6 +24,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type HomeConnection, startConnection } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
+import { linuxUpdateCommand } from "../update/linuxInstall";
+import { buildDownloadUrl } from "../update/updateChannels";
 import {
   afterLogout,
   COMMAND_DOWNLOADING,
@@ -40,9 +42,7 @@ import {
   otherSystem,
   otherVersion,
   sandboxOff,
-} from "../helper/words";
-import { linuxUpdateCommand } from "../update/linuxInstall";
-import { buildDownloadUrl } from "../update/updateChannels";
+} from "../workMode/words";
 import { claimLink } from "./dial";
 import type { FarBuild } from "./farBuilds";
 import { APPIMAGE_LIBRARIES } from "./farSystems";
@@ -55,7 +55,7 @@ import { publishedAssetName } from "./publishedBuilds";
  * The one command that joins a computer to this home (docs/devices.md,
  * "Joining by a command"), run as a person runs it: by the Mac's own
  * `/bin/sh`, its own curl and tar, against the real pairing and connection,
- * with a stand-in Firstmate bundle the home sends. The stand-in's program
+ * with a stand-in GM bundle the home sends. The stand-in's program
  * writes down how it was started and what it found beside it, so the test
  * reads whether the command asked first, got the right app, started it with
  * the link, and left nothing behind. The real app joining from a fetched
@@ -89,13 +89,13 @@ function recordWords(record: string, background: string): string {
   ].join("\n");
 }
 
-/** A stand-in Firstmate bundle: its program writes down its words and its bundle's marker, then answers `exit`. */
+/** A stand-in GM bundle: its program writes down its words and its bundle's marker, then answers `exit`. */
 function standInBundle(record: string, exit = 0): string {
-  const bundle = join(scratchDir("heygm-command-app-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("heygm-command-app-"), "GM 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
   writeFileSync(join(bundle, "Contents", "Resources", "marker"), "the home's own copy\n");
-  const program = join(bundle, "Contents", "MacOS", "Firstmate 3000");
+  const program = join(bundle, "Contents", "MacOS", "GM 3000");
   writeFileSync(
     program,
     [
@@ -115,7 +115,7 @@ async function home(
   options: {
     now?: () => number;
     bundle?: string | null;
-    /** The Firstmate it sends a computer that names its system, as `startConnection` takes it. */
+    /** The GM it sends a computer that names its system, as `startConnection` takes it. */
     build?: (
       system: DeviceSystem,
       chip: DeviceChip | undefined,
@@ -160,7 +160,7 @@ async function home(
 }
 
 const LAUNCHER = {
-  executable: "/Applications/Firstmate 3000.app/Contents/MacOS/Firstmate 3000",
+  executable: "/Applications/Gm 3000.app/Contents/MacOS/Gm 3000",
   args: [],
 };
 
@@ -302,7 +302,7 @@ function linuxTools(has: LinuxStandIns): string {
         ? ['IFS= read -r pw; if [ "$pw" != secret ]; then echo "Sorry, try again." >&2; exit 1; fi']
         : []),
       'SUDO_USER="$(id -un)"; export SUDO_USER',
-      // The package is the word after the script's name: `sh -c <script> firstmate <deb> ...`.
+      // The package is the word after the script's name: `sh -c <script> gm <deb> ...`.
       ...(has.swaps ? ['printf "another package\\n" > "$5"'] : []),
       'exec "$@"',
     ]);
@@ -397,7 +397,7 @@ const longestAddress = (n: number) =>
   `${["a", "b", "c"].map((c) => c.repeat(63)).join(".")}.h${n}${"x".repeat(53 - 1 - String(n).length)}.invalid:65535`;
 
 describe("the command that adds another Mac", () => {
-  it("asks first, then gets Firstmate from this Mac with the link, starts it to join, and leaves nothing behind", async () => {
+  it("asks first, then gets GM from this Mac with the link, starts it to join, and leaves nothing behind", async () => {
     const record = join(scratchDir("heygm-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
@@ -430,14 +430,14 @@ describe("the command that adds another Mac", () => {
       invite.link,
       "the home's own copy",
     ]);
-    expect(bundle?.endsWith("/Firstmate 3000.app")).toBe(true);
+    expect(bundle?.endsWith("/Gm 3000.app")).toBe(true);
     // What it unpacked is gone, and the link is still open for the join to use.
     expect(existsSync(bundle ?? "")).toBe(false);
     expect(at.fetched()).toBe(1);
     expect(at.pairing.opened({ code: parsePairingLink(invite.link).code })).toBeNull();
   });
 
-  // INF-9920's spec, part 2: a computer added with one switch off hears so in
+  // An earlier task's spec, part 2: a computer added with one switch off hears so in
   // Terminal before it agrees (docs/devices.md, "Choosing what it can do").
   it("asks with what the computer will do when its link grants only one part", async () => {
     const at = await home({
@@ -464,7 +464,7 @@ describe("the command that adds another Mac", () => {
     expect(at.fetched()).toBe(0);
   });
 
-  // Review INF-1241 R8: the longest invitation the home makes still fits what its answer may carry.
+  // Review an earlier task: the longest invitation the home makes still fits what its answer may carry.
   it("fits the invitation with the longest name, every address a link carries and the published lines", async () => {
     const at = await home();
     const invite = await at.invite();
@@ -624,8 +624,8 @@ describe("the command that adds another Mac", () => {
 });
 
 /**
- * The command downloads this Mac's published version there first (INF-322,
- * the captain's direction B with Add as well as Update): from a stand-in
+ * The command downloads this Mac's published version there first (an earlier task,
+ * the person's direction B with Add as well as Update): from a stand-in
  * release over local HTTPS, which the Mac's own curl trusts here alone, its
  * SHA-256 and unpacking real, and the publisher check, which no stand-in app
  * passes, stood in where the command names codesign. Only a Mac downloads;
@@ -756,7 +756,7 @@ describe.runIf(process.platform === "darwin")(
       expect(at.fetched()).toBe(1);
     });
 
-    // INF-369 F2, the captain's choice: reserve time sized to the copy, so a slow network still finishes.
+    // An earlier task F2, the person's choice: reserve time sized to the copy, so a slow network still finishes.
     describe("keeps time sized to the copy for getting it from this Mac", () => {
       /** A minute to join, and 20 MiB at the slowest copy rate the reserve allows for: 80 seconds in all. */
       const SIZE = 20 * 1024 * 1024;
@@ -808,9 +808,9 @@ describe.runIf(process.platform === "darwin")(
       });
     });
 
-    // INF-369 N1, the captain's choice: links for commands that download last longer from the start.
+    // An earlier task N1, the person's choice: links for commands that download last longer from the start.
     it("downloads today's 401 MB app where a ten-minute link would already have fallen back", async () => {
-      /** HeyGM 0.4.2-alpha.3's universal zip, as its release states it (INF-322). */
+      /** HeyGM 0.4.2-alpha.3's universal zip, as its release states it. */
       const TODAYS_APP_BYTES = 420_615_960;
       // Made 140 seconds ago: a ten-minute link would keep too little of what
       // is left for a copy of this size from this Mac, so it would stop at once.
@@ -925,7 +925,7 @@ describe("the command run on a Linux computer", () => {
     expect(at.fetched()).toBe(0);
   });
 
-  // INF-1181's accepted plan: on other Linux, the command names what is missing before asking yes.
+  // An accepted plan: on other Linux, the command names what is missing before asking yes.
   it("names the libraries the AppImage lacks, with the one apt line that installs them, before it asks or gets anything", async () => {
     const at = await home({
       bundle: standInBundle(join(scratchDir("heygm-command-x-"), "x")),
@@ -947,8 +947,8 @@ describe("the command run on a Linux computer", () => {
     expect(at.fetched()).toBe(0);
   });
 
-  // INF-1181's accepted plan: an installed HeyGM joins with no download; after it joins,
-  // the work keeps running after logout, or the join names the one sudo line (captain's "linger" pick).
+  // An accepted plan: an installed HeyGM joins with no download; after it joins,
+  // the work keeps running after logout, or the join names the one sudo line (person's "linger" pick).
   it.each([
     ["keeps its work on after logout where systemd lets it", "allowed", true],
     ["names the one sudo line where systemd does not let it", "refused", false],
@@ -976,7 +976,7 @@ describe("the command run on a Linux computer", () => {
     },
   );
 
-  // INF-1241's R4: the after-logout line is about work in the background, so where the join
+  // The after-logout line is about work in the background, so where the join
   // set none up, or setting it up failed, the command says nothing about after logout.
   it.each(["failed", "none"] as const)(
     "says nothing about after logout where the join's work is not in the background (%s)",
@@ -1002,7 +1002,7 @@ describe("the command run on a Linux computer", () => {
     },
   );
 
-  // INF-1181, the captain's "version" pick: stop and print the one line that updates the package.
+  // The person's "version" pick: stop and print the one line that updates the package.
   it.each([
     ["the line that updates its Ubuntu package", true],
     ["the version alone where no Ubuntu package installed it", false],
@@ -1106,7 +1106,7 @@ describe("the command run on a Linux computer", () => {
       expect(at.fetched()).toBe(1);
     });
 
-    // INF-9050 part 3 (arm64-devices): joinCommand accepts aarch64 and arm64 and requests arm64.
+    // An earlier task (arm64-devices): joinCommand accepts aarch64 and arm64 and requests arm64.
     it.each(["aarch64", "arm64"] as const)(
       "asks for the arm64 Ubuntu package on Linux %s",
       async (arch) => {
@@ -1202,7 +1202,7 @@ describe("the command run on a Linux computer", () => {
       expect(missing.out).toContain("libgbm1");
     });
 
-    // INF-1194's live run: on Ubuntu 24.04 with no systemd running, apt had installed the
+    // An earlier task's live run: on Ubuntu 24.04 with no systemd running, apt had installed the
     // package when linger failed, and the command said nothing was installed.
     it("installs and joins where systemd does not run, then names the one sudo line for after logout", async () => {
       const { invite, files, tools, command } = await ubuntu("free", "none");
@@ -1232,7 +1232,7 @@ describe("the command run on a Linux computer", () => {
       expect(existsSync(files.linux.packageBin)).toBe(false);
     });
 
-    // Review INF-1241 R2: the fetched package sits in this account's own folder while sudo
+    // Review an earlier task: the fetched package sits in this account's own folder while sudo
     // asks the password, so root installs only its own copy, and only if it matches.
     it("installs nothing where the package changed while sudo asked the password", async () => {
       const { files, tools, command } = await ubuntu("password", undefined, { swaps: true });
@@ -1244,7 +1244,7 @@ describe("the command run on a Linux computer", () => {
       expect(recorded(files.record, "joined")).toEqual([]);
     });
 
-    // Review INF-1241 R3: apt can stop after dpkg unpacked part of the package.
+    // Review an earlier task: apt can stop after dpkg unpacked part of the package.
     it("says part of it stays installed, with the line that removes it, where apt stopped part way", async () => {
       const { files, tools, command } = await ubuntu("free", undefined, { aptFails: "part" });
       const { out, code } = await run(command, "yes\n", tools);
@@ -1254,7 +1254,7 @@ describe("the command run on a Linux computer", () => {
       expect(recorded(files.record, "joined")).toEqual([]);
     });
 
-    // Review INF-1241 at fdfbdd6: apt can install what the package needs, then stop before
+    // Review an earlier task at fdfbdd6: apt can install what the package needs, then stop before
     // it unpacks the package, which leaves no record of the package itself.
     it("says the packages it needs stay installed where apt stopped before it unpacked the package", async () => {
       const { files, tools, command } = await ubuntu("free", undefined, { aptFails: "needs" });
@@ -1265,7 +1265,7 @@ describe("the command run on a Linux computer", () => {
       expect(recorded(files.record, "joined")).toEqual([]);
     });
 
-    // Review INF-1241 R3: a join that stops after the install leaves the package and linger on.
+    // Review an earlier task: a join that stops after the install leaves the package and linger on.
     it("names how to turn linger off again where the join stops after the install turned it on", async () => {
       const { files, tools, command } = await ubuntu("password", undefined, { joinExits: 1 });
       const { out, code } = await run(command, "yes\nsecret\n", tools);
@@ -1336,11 +1336,11 @@ describe("the command that runs work as another user on this Mac", () => {
       for: "another-user",
       link: invite.link,
       homeName: "MacBook Pro",
-      launcher: { executable: join(bundle, "Contents", "MacOS", "Firstmate 3000"), args: [] },
+      launcher: { executable: join(bundle, "Contents", "MacOS", "GM 3000"), args: [] },
       version: VERSION,
     });
     expect(command).toBe(
-      [join(bundle, "Contents", "MacOS", "Firstmate 3000"), "work", "join", invite.link]
+      [join(bundle, "Contents", "MacOS", "GM 3000"), "work", "join", invite.link]
         .map(shellWord)
         .join(" "),
     );
@@ -1355,7 +1355,7 @@ describe("the command that runs work as another user on this Mac", () => {
   });
 });
 
-// INF-4260's plan, piece 10 (the captain: "Yes, as part of piece 10"): a
+// A plan, piece 10 (the person: "Yes, as part of piece 10"): a
 // second Windows account on the home's PC runs its work. Windows installs
 // HeyGM for each account in its own folder, which no other account may
 // read, so the line for PowerShell starts that account's own copy.
@@ -1404,7 +1404,7 @@ describe("the command that runs work as another Windows account on this PC", () 
   });
 });
 
-describe("getting Firstmate from this Mac", () => {
+describe("getting GM from this Mac", () => {
   function fetchApp(
     at: string,
     options: { method?: string; body?: string; headers?: Record<string, string> } = {},

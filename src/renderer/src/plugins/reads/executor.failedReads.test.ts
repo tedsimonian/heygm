@@ -1,11 +1,11 @@
-import type { CrewTranscript, CrewTranscriptHeld } from "@shared/crewTranscript";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { ReadName } from "@shared/reads";
+import type { StudioTranscript, StudioTranscriptHeld } from "@shared/studioTranscript";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { COALESCE_MS, type ReadApi, ReadExecutor } from "./executor";
 
 /**
- * Issue #1487: a record opened while the link to the first mate's computer
+ * Issue #1487: a record opened while the link to the GM's computer
  * was down kept "could not be read" after the link came back, because a
  * refused read was never asked again until something else changed.
  *
@@ -38,7 +38,7 @@ const HAPPENS = [
 type Happens = (typeof HAPPENS)[number];
 
 const TASK = "chart-harbour";
-const transcript = (version: number): CrewTranscript => ({
+const transcript = (version: number): StudioTranscript => ({
   taskId: TASK,
   earlier: version,
   lines: [],
@@ -53,7 +53,7 @@ const READS: {
   name: ReadName;
   value: (version: number) => object;
   answer?: (version: number, held: unknown) => object;
-  changed: FmEvent;
+  changed: GmEvent;
 }[] = [
   {
     name: "tasks.detail",
@@ -61,14 +61,14 @@ const READS: {
     changed: { type: "turn_end", taskId: TASK },
   },
   {
-    name: "tasks.crewmate.live",
+    name: "tasks.helper.live",
     value: (version) => ({ text: `Sounded ${version} miles.`, since: 1_000 }),
     changed: { type: "turn_end", taskId: TASK },
   },
   {
-    name: "tasks.crewmate",
+    name: "tasks.helper",
     value: transcript,
-    answer: (version, held): CrewTranscript | CrewTranscriptHeld => {
+    answer: (version, held): StudioTranscript | StudioTranscriptHeld => {
       const { revision } = transcript(version);
       return held === revision ? { taskId: TASK, revision, unchanged: true } : transcript(version);
     },
@@ -102,7 +102,7 @@ function watched({ name, value, answer = value, changed }: (typeof READS)[number
   const heard: ({ value: unknown } | "failed")[] = [];
   const waiting: { answer: () => void; refuse: () => void }[] = [];
   const listeners = {
-    event: new Set<(event: FmEvent) => void>(),
+    event: new Set<(event: GmEvent) => void>(),
     cards: new Set<() => void>(),
     retry: new Set<() => void>(),
   };

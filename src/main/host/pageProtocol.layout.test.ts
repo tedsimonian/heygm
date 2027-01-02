@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { AskGrants, type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
 
 /**
- * A drag presses its item where the page has it now. Intent, INF-18103: on
+ * A drag presses its item where the page has it now. Intent, an earlier task: on
  * hosted Linux, moving the pointer to an item closed the menu above it, the
  * item moved up by the menu's height, and the drag pressed where it had been,
- * though the crewmate was told it was done.
+ * though the helper was told it was done.
  *
  * The browser is a stand-in that answers a box from its document's last
  * layout, as Chromium did there: a hidden page may not draw for a second, and

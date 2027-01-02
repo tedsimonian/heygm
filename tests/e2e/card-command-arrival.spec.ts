@@ -15,7 +15,7 @@ import { commandSearch, pressWindowKey, untilWindowCommands } from "./windowKeys
 
 const NOTE = "Release checklist";
 const DECISION = "Choose the release window";
-const ID = "card-fm-release-window";
+const ID = "card-gm-release-window";
 
 function seedReleaseCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
@@ -24,14 +24,14 @@ function seedReleaseCards(userDataDir: string): void {
     new SettingsStore(db).setLayout({ ...DEFAULT_LAYOUT, newsAsCards: true });
     const store = new CardStore(db);
     const base = {
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       status: "ready",
       createdAt: Date.now(),
     } as const;
     store.upsert({
       ...base,
-      id: "card-fm-release-checklist",
+      id: "card-gm-release-checklist",
       title: NOTE,
       priority: 30,
       body: "<p>The release checklist is ready for review.</p>",
@@ -96,7 +96,7 @@ async function heldIncoming(page: Page, finish = false): Promise<boolean> {
   }, finish);
 }
 
-// INF-7928, approved part 2: a choice belongs to the card only after its reveal finishes.
+// A choice belongs to the card only after its reveal finishes.
 test("a choice waits for the incoming card, and command search says why", async () => {
   const userDataDir = scratchDir("heygm-card-command-arrival-");
   seedReleaseCards(userDataDir);
@@ -138,7 +138,7 @@ test("a choice waits for the incoming card, and command search says why", async 
   }
 });
 
-// INF-8302's picked fix 1: a journey's card key waits for the card to arrive
+// An earlier task's picked fix 1: a journey's card key waits for the card to arrive
 // in one shared helper (`cardArrived`), so a key pressed right after paging
 // needs no wait of the journey's own.
 test("a card key pressed right after paging waits for the card to arrive", async () => {
@@ -166,8 +166,8 @@ test("a card key pressed right after paging waits for the card to arrive", async
   }
 });
 
-// INF-8302's picked fix 1, and alpha run 108's Escape through a locator
-// (INF-8361): a locator's own key waits for the card to arrive in the same
+// An earlier task's picked fix 1, and alpha run 108's Escape through a locator:
+// a locator's own key waits for the card to arrive in the same
 // helper. Every card opens maximized here, and an Escape nothing in the
 // card used restores it only once it has arrived (docs/keyboard.md).
 test("a locator's Escape right after paging waits for the card to arrive", async () => {

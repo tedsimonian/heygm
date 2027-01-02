@@ -1,7 +1,7 @@
 {
   "places": [
     {
-      "crew": 1,
+      "studio": 1,
       "count": 1,
       "orbits": [
         {
@@ -18,7 +18,7 @@
       "joins": []
     },
     {
-      "crew": 1,
+      "studio": 1,
       "count": 2,
       "orbits": [
         {
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "crew": 1,
+      "studio": 1,
       "count": 3,
       "orbits": [
         {
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "crew": 1,
+      "studio": 1,
       "count": 7,
       "orbits": [
         {
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "crew": 1,
+      "studio": 1,
       "count": 12,
       "orbits": [
         {
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "crew": 1,
+      "studio": 1,
       "count": 24,
       "orbits": [
         {
@@ -444,7 +444,7 @@
       ]
     },
     {
-      "crew": 5,
+      "studio": 5,
       "count": 1,
       "orbits": [
         {
@@ -461,7 +461,7 @@
       "joins": []
     },
     {
-      "crew": 5,
+      "studio": 5,
       "count": 2,
       "orbits": [
         {
@@ -487,7 +487,7 @@
       ]
     },
     {
-      "crew": 5,
+      "studio": 5,
       "count": 3,
       "orbits": [
         {
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "crew": 5,
+      "studio": 5,
       "count": 7,
       "orbits": [
         {
@@ -587,7 +587,7 @@
       ]
     },
     {
-      "crew": 5,
+      "studio": 5,
       "count": 12,
       "orbits": [
         {
@@ -693,7 +693,7 @@
       ]
     },
     {
-      "crew": 5,
+      "studio": 5,
       "count": 24,
       "orbits": [
         {
@@ -887,7 +887,7 @@
       ]
     },
     {
-      "crew": 8,
+      "studio": 8,
       "count": 1,
       "orbits": [
         {
@@ -904,7 +904,7 @@
       "joins": []
     },
     {
-      "crew": 8,
+      "studio": 8,
       "count": 2,
       "orbits": [
         {
@@ -930,7 +930,7 @@
       ]
     },
     {
-      "crew": 8,
+      "studio": 8,
       "count": 3,
       "orbits": [
         {
@@ -964,7 +964,7 @@
       ]
     },
     {
-      "crew": 8,
+      "studio": 8,
       "count": 7,
       "orbits": [
         {
@@ -1030,7 +1030,7 @@
       ]
     },
     {
-      "crew": 8,
+      "studio": 8,
       "count": 12,
       "orbits": [
         {
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "crew": 8,
+      "studio": 8,
       "count": 24,
       "orbits": [
         {
@@ -1326,7 +1326,7 @@
       ]
     },
     {
-      "crew": 11,
+      "studio": 11,
       "count": 1,
       "orbits": [
         {
@@ -1343,7 +1343,7 @@
       "joins": []
     },
     {
-      "crew": 11,
+      "studio": 11,
       "count": 2,
       "orbits": [
         {
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "crew": 11,
+      "studio": 11,
       "count": 3,
       "orbits": [
         {
@@ -1403,7 +1403,7 @@
       ]
     },
     {
-      "crew": 11,
+      "studio": 11,
       "count": 7,
       "orbits": [
         {
@@ -1469,7 +1469,7 @@
       ]
     },
     {
-      "crew": 11,
+      "studio": 11,
       "count": 12,
       "orbits": [
         {
@@ -1571,7 +1571,7 @@
       ]
     },
     {
-      "crew": 11,
+      "studio": 11,
       "count": 24,
       "orbits": [
         {
@@ -1761,7 +1761,7 @@
       ]
     },
     {
-      "crew": 24,
+      "studio": 24,
       "count": 1,
       "orbits": [
         {
@@ -1778,7 +1778,7 @@
       "joins": []
     },
     {
-      "crew": 24,
+      "studio": 24,
       "count": 2,
       "orbits": [
         {
@@ -1804,7 +1804,7 @@
       ]
     },
     {
-      "crew": 24,
+      "studio": 24,
       "count": 3,
       "orbits": [
         {
@@ -1838,7 +1838,7 @@
       ]
     },
     {
-      "crew": 24,
+      "studio": 24,
       "count": 7,
       "orbits": [
         {
@@ -1896,7 +1896,7 @@
       ]
     },
     {
-      "crew": 24,
+      "studio": 24,
       "count": 12,
       "orbits": [
         {
@@ -1990,7 +1990,7 @@
       ]
     },
     {
-      "crew": 24,
+      "studio": 24,
       "count": 24,
       "orbits": [
         {
@@ -2180,7 +2180,7 @@
       ]
     },
     {
-      "crew": 30,
+      "studio": 30,
       "count": 1,
       "orbits": [
         {
@@ -2201,7 +2201,7 @@
       "joins": []
     },
     {
-      "crew": 30,
+      "studio": 30,
       "count": 2,
       "orbits": [
         {
@@ -2231,7 +2231,7 @@
       ]
     },
     {
-      "crew": 30,
+      "studio": 30,
       "count": 3,
       "orbits": [
         {
@@ -2269,7 +2269,7 @@
       ]
     },
     {
-      "crew": 30,
+      "studio": 30,
       "count": 7,
       "orbits": [
         {
@@ -2331,7 +2331,7 @@
       ]
     },
     {
-      "crew": 30,
+      "studio": 30,
       "count": 12,
       "orbits": [
         {
@@ -2429,7 +2429,7 @@
       ]
     },
     {
-      "crew": 30,
+      "studio": 30,
       "count": 24,
       "orbits": [
         {
@@ -2623,7 +2623,7 @@
       ]
     },
     {
-      "crew": 48,
+      "studio": 48,
       "count": 1,
       "orbits": [
         {
@@ -2644,7 +2644,7 @@
       "joins": []
     },
     {
-      "crew": 48,
+      "studio": 48,
       "count": 2,
       "orbits": [
         {
@@ -2674,7 +2674,7 @@
       ]
     },
     {
-      "crew": 48,
+      "studio": 48,
       "count": 3,
       "orbits": [
         {
@@ -2712,7 +2712,7 @@
       ]
     },
     {
-      "crew": 48,
+      "studio": 48,
       "count": 7,
       "orbits": [
         {
@@ -2774,7 +2774,7 @@
       ]
     },
     {
-      "crew": 48,
+      "studio": 48,
       "count": 12,
       "orbits": [
         {
@@ -2872,7 +2872,7 @@
       ]
     },
     {
-      "crew": 48,
+      "studio": 48,
       "count": 24,
       "orbits": [
         {
@@ -3066,7 +3066,7 @@
       ]
     },
     {
-      "crew": 60,
+      "studio": 60,
       "count": 1,
       "orbits": [
         {
@@ -3087,7 +3087,7 @@
       "joins": []
     },
     {
-      "crew": 60,
+      "studio": 60,
       "count": 2,
       "orbits": [
         {
@@ -3117,7 +3117,7 @@
       ]
     },
     {
-      "crew": 60,
+      "studio": 60,
       "count": 3,
       "orbits": [
         {
@@ -3155,7 +3155,7 @@
       ]
     },
     {
-      "crew": 60,
+      "studio": 60,
       "count": 7,
       "orbits": [
         {
@@ -3217,7 +3217,7 @@
       ]
     },
     {
-      "crew": 60,
+      "studio": 60,
       "count": 12,
       "orbits": [
         {
@@ -3315,7 +3315,7 @@
       ]
     },
     {
-      "crew": 60,
+      "studio": 60,
       "count": 24,
       "orbits": [
         {
@@ -3511,35 +3511,35 @@
   ],
   "stages": [
     {
-      "crew": 6,
+      "studio": 6,
       "pinned": [
-        "crew-3",
-        "crew-1"
+        "studio-3",
+        "studio-1"
       ],
       "stars": {
-        "crew-1": [
+        "studio-1": [
           -138.170144,
           -225.473183
         ],
-        "crew-3": [
+        "studio-3": [
           -176.773005,
           -176.773005
         ]
       },
       "joins": [
         [
-          "crew-3",
-          "crew-1"
+          "studio-3",
+          "studio-1"
         ]
       ]
     },
     {
-      "crew": 8,
+      "studio": 8,
       "pinned": [
-        "crew-5"
+        "studio-5"
       ],
       "stars": {
-        "crew-5": [
+        "studio-5": [
           -179.945537,
           -179.945537
         ]
@@ -3547,75 +3547,75 @@
       "joins": []
     },
     {
-      "crew": 12,
+      "studio": 12,
       "pinned": [
-        "crew-2",
-        "crew-9",
-        "crew-4",
-        "crew-11"
+        "studio-2",
+        "studio-9",
+        "studio-4",
+        "studio-11"
       ],
       "stars": {
-        "crew-2": [
+        "studio-2": [
           -186.290601,
           -186.290601
         ],
-        "crew-4": [
+        "studio-4": [
           -228.326192,
           -142.674039
         ],
-        "crew-9": [
+        "studio-9": [
           -140.226511,
           -228.828869
         ],
-        "crew-11": [
+        "studio-11": [
           -87.481878,
           -206.094389
         ]
       },
       "joins": [
         [
-          "crew-4",
-          "crew-2"
+          "studio-4",
+          "studio-2"
         ],
         [
-          "crew-2",
-          "crew-9"
+          "studio-2",
+          "studio-9"
         ],
         [
-          "crew-9",
-          "crew-11"
+          "studio-9",
+          "studio-11"
         ]
       ]
     },
     {
-      "crew": 30,
+      "studio": 30,
       "pinned": [
-        "crew-27",
-        "crew-1",
-        "crew-14"
+        "studio-27",
+        "studio-1",
+        "studio-14"
       ],
       "stars": {
-        "crew-1": [
+        "studio-1": [
           -144.339246,
           -235.540242
         ],
-        "crew-14": [
+        "studio-14": [
           -237.088459,
           -148.149312
         ],
-        "crew-27": [
+        "studio-27": [
           -205.325794,
           -205.325794
         ]
       },
       "joins": [
         [
-          "crew-14",
-          "crew-27"
+          "studio-14",
+          "studio-27"
         ],
         [
-          "crew-27",
-          "crew-1"
+          "studio-27",
+          "studio-1"
         ]
       ]
     }

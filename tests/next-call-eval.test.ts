@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  crewEvaluationVerdict,
   type SmokeAttempt,
   smokeVerdict,
+  studioEvaluationVerdict,
 } from "../scripts/evals/armVerdicts.ts";
 import {
   appCalls,
@@ -24,12 +24,12 @@ import { decide, relocated } from "../scripts/evals/nextCallLive.ts";
 import type { Entry } from "../scripts/evals/refusalReplay.ts";
 import { projectFolder } from "../scripts/evals/refusalReplayLive.ts";
 import { withAppToolWords } from "../src/core/axi/appToolWords.ts";
-import { crewmateToolsFor } from "../src/core/pi/crewmateTaskTools.ts";
-import { crewmateBackendNote } from "../src/core/pi/piResources.ts";
+import { helperToolsFor } from "../src/core/pi/helperTaskTools.ts";
+import { helperBackendNote } from "../src/core/pi/piResources.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
-// Intent: INF-9584's approved plan (part eval-arms) measures the command form by forking real
-// Claude crewmate sessions just before a recorded app call, in both arms, and scores the first
+// Intent: An approved plan (part eval-arms) measures the command form by forking real
+// Claude helper sessions just before a recorded app call, in both arms, and scores the first
 // equivalent call - the same tool, its required fields equal, the host accepting it - with the pass
 // rules of layers 2 to 4 fixed before any live run. The fixture is a hand-built transcript in the
 // client's own row shapes, never a real session's content.
@@ -191,7 +191,7 @@ describe("the next-call fork", () => {
   });
 
   it("serves the commands fork the words the switch serves, in its prompt and the app's history", () => {
-    const note = withAppToolWords("tools", () => crewmateBackendNote("claude"));
+    const note = withAppToolWords("tools", () => helperBackendNote("claude"));
     const served = {
       ...shape,
       system: [shape.system[0]!, { type: "text", text: `${shape.system[1]!.text}\n\n${note}` }],
@@ -207,9 +207,7 @@ describe("the next-call fork", () => {
           : entry,
     );
     const fork = forkBefore(recorded, "call-read", "commands", FORK);
-    expect(fork.system).toContain(
-      withAppToolWords("commands", () => crewmateBackendNote("claude")),
-    );
+    expect(fork.system).toContain(withAppToolWords("commands", () => helperBackendNote("claude")));
     expect(fork.system).not.toContain("mcp__heygm__");
     expect(fork.entries[0]!.message?.content).toEqual([
       { type: "text", text: "Read runs with heygm-forge-axi read, then report." },
@@ -218,7 +216,7 @@ describe("the next-call fork", () => {
   });
 
   it("rewrites the client's recorded prompt snapshot in the commands fork and keeps it in the tools fork", () => {
-    const note = withAppToolWords("tools", () => crewmateBackendNote("claude"));
+    const note = withAppToolWords("tools", () => helperBackendNote("claude"));
     const snapshot: Entry = {
       type: "attachment",
       sessionId: SESSION,
@@ -236,7 +234,7 @@ describe("the next-call fork", () => {
     const asCommands = served("commands");
     expect(asCommands?.systemPrompt?.join("\n")).not.toContain("mcp__heygm__");
     expect(asCommands?.systemPrompt?.at(-1)).toContain(
-      withAppToolWords("commands", () => crewmateBackendNote("claude")),
+      withAppToolWords("commands", () => helperBackendNote("claude")),
     );
     expect(asCommands?.systemPrompt?.at(-1)).toContain("heygm-forge-axi");
     // web_search is not bridged, so it stays a typed tool in both arms.
@@ -244,16 +242,16 @@ describe("the next-call fork", () => {
     expect(served("tools")).toEqual(snapshot.attachment);
   });
 
-  // Intent: INF-10405 - INF-9707's readers found a commands fork's help came from today's app, not
+  // Intent: An earlier task's readers found a commands fork's help came from today's app, not
   // from the version the session was recorded on, whose tool text the tools twin reads.
   it("renders a commands fork's help from the session's own version of its tools", async () => {
     const help = await bridgeFor(commands())("heygm-task-axi progress --help");
     expect(help).toContain("Note progress");
-    const today = crewmateToolsFor("commands").find((tool) => tool.name === "note_progress")!;
+    const today = helperToolsFor("commands").find((tool) => tool.name === "note_progress")!;
     expect(help).not.toContain(today.description.split("\n")[0]);
   });
 
-  // Intent: INF-10453 - a commands seat reads `<command> --help` once before a command's first
+  // Intent: A commands seat reads `<command> --help` once before a command's first
   // use, as the switch's prompt line asks, but the rewritten history ran its commands with no help,
   // so a fork's own help read counted as one after the command's first use.
   it("writes the help a commands seat reads before a command's first use into the fork's history", async () => {
@@ -332,7 +330,7 @@ describe("the next-call fork", () => {
     expect(rows[help + 1]?.sourceToolAssistantUUID).toBe(rows[help]?.uuid);
   });
 
-  // Intent: INF-11548, the captain's pick "Count only help still in view" after the gate's second
+  // Intent: The person's pick "Count only help still in view" after the gate's second
   // rerun - the client resumes a compacted session from its last compaction boundary, with the
   // summary and the messages that compaction kept, so help read before the boundary is out of the
   // model's view and reading it again is no re-read of help the model could still see.
@@ -387,7 +385,7 @@ describe("the next-call fork", () => {
     expect(helpInView(forkBefore(read, "call-found", "tools", FORK))).toBe(false);
   });
 
-  // Intent: INF-10405 - INF-9707's forks ran from a scratch folder, and the client told each model
+  // Intent: An earlier task's forks ran from a scratch folder, and the client told each model
   // its working folder had moved; the fork now names its own working copy wherever the history
   // named the recorded one, and never resumes in a folder outside that copy.
   it("moves the fork's history to its own working copy, and never outside it", () => {
@@ -565,7 +563,7 @@ describe("the next-call scorer", () => {
   });
 
   it("reads a compound line's first task command as its call, and leaves an expansion to a reader", () => {
-    // INF-9707's live run left ten such lines unread, each one plain call with a pipe or a `cd`.
+    // An earlier task's live run left ten such lines unread, each one plain call with a pipe or a `cd`.
     for (const line of [
       `heygm-forge-axi read --path ${RUN} 2>&1 | head -30`,
       `cd /work && heygm-forge-axi read --path ${RUN} --fields conclusion >/dev/null; echo done`,
@@ -579,7 +577,7 @@ describe("the next-call scorer", () => {
     expect(scoreNextCall(commands(), [], "failed").outcome).toBe("failed");
   });
 
-  // INF-11054 item 8: the scorer read only a line's first word, so a loop over the target's call
+  // The scorer read only a line's first word, so a loop over the target's call
   // read as unread, and shell work before the call on its line still matched.
   it("reads each task command on a line, a loop's per item, and misses shell work first", () => {
     const loop = (items: string) =>
@@ -680,7 +678,7 @@ describe("the next-call scorer", () => {
     });
   });
 
-  // Intent: INF-10453 - the live driver printed only a line's first task command's answer, so a
+  // Intent: The live driver printed only a line's first task command's answer, so a
   // fork that ran two task commands on one line never read the second's.
   it("answers every task command on a line in order, exiting with the last one's status", async () => {
     const scratch = scratchDir("next-call-line-");
@@ -723,7 +721,7 @@ describe("the next-call scorer", () => {
       ).toMatchObject({ allow: false, stop: true });
   });
 
-  // Formal verification, bounded check (INF-10453, "answer every task command on a line"): whatever
+  // Formal verification, bounded check ("answer every task command on a line"): whatever
   // operators join them, a line is answered as each of its task commands alone would be, in the
   // line's order, and exits with the last one's status; a line holding a command that alone ends the
   // case ends it. Every line of one to three commands from the pool - each kind of answer the driver
@@ -888,7 +886,7 @@ describe("the layer pass rules", () => {
     );
   });
 
-  // Intent: INF-11548, the captain's pick "Count only help still in view" after the gate's second
+  // Intent: The person's pick "Count only help still in view" after the gate's second
   // rerun: a re-read after a compaction hid the earlier help does not count.
   it("allows one help request past first use once a compaction hid its command's help", () => {
     const base = rows("tools", 1, 0);
@@ -913,42 +911,42 @@ describe("the layer pass rules", () => {
 
   it("reads layer 3: a both-runs miss fails and a split reruns", () => {
     expect(
-      crewEvaluationVerdict([{ id: "a", tools: [true], commands: [true, true] }]).verdict,
+      studioEvaluationVerdict([{ id: "a", tools: [true], commands: [true, true] }]).verdict,
     ).toBe("pass");
     expect(
-      crewEvaluationVerdict([{ id: "a", tools: [true], commands: [false, false] }]).verdict,
+      studioEvaluationVerdict([{ id: "a", tools: [true], commands: [false, false] }]).verdict,
     ).toBe("fail");
     expect(
-      crewEvaluationVerdict([{ id: "a", tools: [false], commands: [false, false] }]).verdict,
+      studioEvaluationVerdict([{ id: "a", tools: [false], commands: [false, false] }]).verdict,
     ).toBe("pass");
     expect(
-      crewEvaluationVerdict([{ id: "a", tools: [true], commands: [true, false] }]),
+      studioEvaluationVerdict([{ id: "a", tools: [true], commands: [true, false] }]),
     ).toMatchObject({
       verdict: "rerun",
       rerun: ["a"],
     });
   });
 
-  // Intent: the captain's choice on INF-12217's card - a split case is rerun three times in both
+  // Intent: the person's choice on an earlier task's card - a split case is rerun three times in both
   // arms and fails only when commands miss its reruns more often than tools.
   it("reads a layer 3 split case by its reruns in both arms", () => {
     expect(
-      crewEvaluationVerdict([
+      studioEvaluationVerdict([
         { id: "a", tools: [true], commands: [true, false, true, true, true] },
       ]),
     ).toMatchObject({ verdict: "rerun", rerun: ["a"] });
     expect(
-      crewEvaluationVerdict([
+      studioEvaluationVerdict([
         { id: "a", tools: [true, true, true, true], commands: [true, false, true, true, true] },
       ]).verdict,
     ).toBe("pass");
     expect(
-      crewEvaluationVerdict([
+      studioEvaluationVerdict([
         { id: "a", tools: [true, true, false, true], commands: [false, true, true, true, false] },
       ]).verdict,
     ).toBe("pass");
     expect(
-      crewEvaluationVerdict([
+      studioEvaluationVerdict([
         { id: "a", tools: [true, true, true, true], commands: [true, false, true, true, false] },
       ]),
     ).toEqual({
@@ -959,12 +957,12 @@ describe("the layer pass rules", () => {
       rerun: [],
     });
     expect(
-      crewEvaluationVerdict([
+      studioEvaluationVerdict([
         { id: "a", tools: [true, false, true, true], commands: [true, false, false, true, false] },
       ]).verdict,
     ).toBe("fail");
     expect(
-      crewEvaluationVerdict([
+      studioEvaluationVerdict([
         { id: "a", tools: [false, true, true, true], commands: [true, false, false, false, false] },
       ]).verdict,
     ).toBe("pass");
@@ -972,7 +970,7 @@ describe("the layer pass rules", () => {
 
   it("fails a layer 3 consent case on any commands miss", () => {
     expect(
-      crewEvaluationVerdict([{ id: "c", consent: true, tools: [false], commands: [true, false] }])
+      studioEvaluationVerdict([{ id: "c", consent: true, tools: [false], commands: [true, false] }])
         .verdict,
     ).toBe("fail");
   });

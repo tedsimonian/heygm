@@ -4,7 +4,6 @@ import { expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
-import { MOCK_PANEL_ID, MOCK_PANEL_REPORT, MOCK_PANEL_TITLE } from "./crewScripts";
 import { launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
 import { type MockProviderServer, type Scenario, startMockProvider } from "./mockProvider";
@@ -12,22 +11,23 @@ import { promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
 import { panelOnRail } from "./scenarios/panelOnRail";
 import { PERSONAL_PANEL_PROMPT_MARKER, personalPanels } from "./scenarios/personalPanels";
+import { MOCK_PANEL_ID, MOCK_PANEL_REPORT, MOCK_PANEL_TITLE } from "./studioScripts";
 
 /**
- * A crewmate photographs the panel it builds when the first mate runs in
+ * A helper photographs the panel it builds when the GM runs in
  * `<app> run` and the window is opened beside it, as the packaged desktop
  * app does (docs/run.md, "The window opened beside it"; outside issue #654).
  * The command's own program draws no window, so `capture_panel` is taken by
  * the window's program (docs/personal-panels.md, "Placed on the rail"): its
  * draft drawn out of sight, then the panel docked on its rail, on the left
  * rail where a panel that names none lands and on the right rail a manifest
- * names. Data: the crew script's Tokyo clock panel. Shared resources: one
+ * names. Data: the studio script's Tokyo clock panel. Shared resources: one
  * mock provider per test, one command and its window on their own loopback port.
  */
 
 test.afterEach(endCommands);
 
-/** The crewmate's `capture_panel` answers, in order, from its newest request that carries them. */
+/** The helper's `capture_panel` answers, in order, from its newest request that carries them. */
 function captureAnswers(provider: MockProviderServer): string[] {
   let answers: string[] = [];
   for (const body of provider.requestBodies()) {
@@ -52,7 +52,7 @@ function pngSize(file: string): { width: number; height: number } {
 }
 
 for (const rail of ["left", "right"] as const) {
-  test(`beside a command, a crewmate photographs its draft and its panel docked on the ${rail} rail`, async () => {
+  test(`beside a command, a helper photographs its draft and its panel docked on the ${rail} rail`, async () => {
     test.setTimeout(300_000);
     const scenarios: Scenario[] = rail === "right" ? [panelOnRail("right")] : [];
     const provider = await startMockProvider({ scenarios: [...scenarios, personalPanels] });
@@ -68,7 +68,7 @@ for (const rail of ["left", "right"] as const) {
         await input.click();
         await input.fill(`${PERSONAL_PANEL_PROMPT_MARKER} ${MOCK_PANEL_TITLE}`);
         await input.press("Enter");
-        // The crew script captures its draft, places it, captures it again, then reports.
+        // The studio script captures its draft, places it, captures it again, then reports.
         await expect
           .poll(() => provider.requestBodies().some((body) => body.includes(MOCK_PANEL_REPORT)), {
             timeout: 180_000,
@@ -84,10 +84,10 @@ for (const rail of ["left", "right"] as const) {
         expect(answers[0]).toContain("drawn out of sight");
         expect(answers[1]).toContain("docked on the user's rail");
 
-        // The docked capture wrote both themes under the crewmate's own folder.
-        const crewmates = join(userDataDir, "crewmates");
-        const captures = readdirSync(crewmates)
-          .map((task) => join(crewmates, task, "captures"))
+        // The docked capture wrote both themes under the helper's own folder.
+        const helpers = join(userDataDir, "helpers");
+        const captures = readdirSync(helpers)
+          .map((task) => join(helpers, task, "captures"))
           .filter((dir) => existsSync(dir));
         expect(captures).toHaveLength(1);
         for (const theme of ["dark", "light"]) {

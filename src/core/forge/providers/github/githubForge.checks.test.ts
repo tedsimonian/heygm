@@ -11,7 +11,7 @@ import { GitHubForge } from "./githubForge";
  */
 
 describe("GitHubForge", () => {
-  // Accepted INF-1177 piece 0: absence is a reading, not a host verdict.
+  // Accepted in an earlier task: absence is a reading, not a host verdict.
   it("returns an empty check list without inventing a pending check", async () => {
     const { forge } = await stub({
       "GET /repos/octo/meter/commits/feedbeef/check-runs": () => ({ json: { check_runs: [] } }),
@@ -23,7 +23,7 @@ describe("GitHubForge", () => {
     );
   });
 
-  // INF-2675 finding 7: on 2026-11-05 GitHub answered 500, with no message,
+  // On 2026-11-05 GitHub answered 500, with no message,
   // to a commit's statuses while two pull requests' checks ran; typed as a
   // refusal, it ended both check watches instead of reading again.
   it("types GitHub's 500 on a check reading as transient, so the watch reads again", async () => {
@@ -40,7 +40,7 @@ describe("GitHubForge", () => {
     });
   });
 
-  // INF-988: INF-643's repair was declared at 93355db9 while PR #203
+  // An earlier task's repair was declared at 93355db9 while PR #203
   // conflicted, so GitHub never ran anything there; the pull request then
   // moved on, clean. These are GitHub's answers on 2026-10-23.
   it("reads the requested earlier version without interpreting repair settlement", async () => {
@@ -54,7 +54,7 @@ describe("GitHubForge", () => {
     });
     expect(
       await forge.checks(
-        { number: 203, url: null, branch: "fm/task-643", headSha: "c7f9d964" },
+        { number: 203, url: null, branch: "heygm/task-643", headSha: "c7f9d964" },
         head,
       ),
     ).toEqual({ items: [], complete: true });
@@ -65,10 +65,10 @@ describe("GitHubForge", () => {
     ]);
   });
 
-  // INF-893: PR #328 read green at 19:07:01Z on its dispatched replay-gate
+  // PR #328 read green at 19:07:01Z on its dispatched replay-gate
   // alone, while GitHub was creating its ci, journeys and phone runs. The
   // runs, check and project count below are #328's own, as GitHub gave them.
-  it("relays the pull request's own run facts without inferring missing checks, and leaves a run started by hand out of its reading while a branch's reading keeps it (INF-1177, INF-1891)", async () => {
+  it("relays the pull request's own run facts without inferring missing checks, and leaves a run started by hand out of its reading while a branch's reading keeps it", async () => {
     const head = "21abc81254618e65ff72612b155f0aa261bc5372";
     const replay = {
       id: 39836971427,
@@ -124,17 +124,17 @@ describe("GitHubForge", () => {
         json: { mergeable: true, mergeable_state: "clean" },
       }),
     });
-    const change = { number: 328, url: null, branch: "fm/task-7aa0123e", headSha: head };
+    const change = { number: 328, url: null, branch: "heygm/task-7aa0123e", headSha: head };
 
-    // The reading #328 got: a replay gate a crewmate started by hand ran at the
-    // version, but it is not the pull request's check (INF-1891, the captain:
+    // The reading #328 got: a replay gate a helper started by hand ran at the
+    // version, but it is not the pull request's check (the person:
     // "for merge we only care about the PR checks"), and no run of its own is
     // on the version yet. Nothing is inferred in its place.
     expect(await forge.checks(change)).toMatchObject({ items: [], complete: true });
     // GitHub lists the run before its jobs have checks: still pending, now by the run.
     versionRuns = [ci, replay];
     expect(await forge.checks(change)).toMatchObject({
-      // It sums up the run, a row no check of its own (INF-5097 piece 1's review).
+      // It sums up the run, a row no check of its own (a review).
       items: [
         {
           name: "ci (run 819)",
@@ -172,7 +172,7 @@ describe("GitHubForge", () => {
     expect(await forge.checks(change)).toMatchObject({ items: [] });
   });
 
-  it("reads the default branch's own check runs, not a pull request's (INF-833 Fix 4)", async () => {
+  it("reads the default branch's own check runs, not a pull request's (HGM-833 Fix 4)", async () => {
     const sha = "a".repeat(40);
     const { forge, seen } = await stub({
       "GET /repos/octo/meter": () => ({ json: { default_branch: "main" } }),
@@ -257,7 +257,7 @@ describe("GitHubForge", () => {
     expect(seen.every((request) => request.method === "GET")).toBe(true);
   });
 
-  // The captain's ask (INF-587): the checks cell counts from GitHub's own
+  // The person's ask: the checks cell counts from GitHub's own
   // start and finish. The check runs are main's own on a0cf68a2, as GitHub gave them.
   it("keeps each check's start and finish as GitHub gives them", async () => {
     const { forge } = await stub({
@@ -320,7 +320,7 @@ describe("GitHubForge", () => {
     ]);
   });
 
-  // INF-1555 F25: passing checks do not turn a transient workflow-list failure into a lasting refusal.
+  // An earlier task F25: passing checks do not turn a transient workflow-list failure into a lasting refusal.
   it.each([502, 503, 504, "timeout"] as const)(
     "keeps workflow metadata failure %s transient with passing checks",
     async (failure) => {
@@ -366,7 +366,7 @@ describe("GitHubForge", () => {
     },
   );
 
-  it("sets aside the cancelled duplicate and retains the later check’s run, workflow and event facts (captain F26)", async () => {
+  it("sets aside the cancelled duplicate and retains the later check’s run, workflow and event facts (person F26)", async () => {
     let metadataStatus = 200;
     const { forge } = await stub({
       "GET /repos/octo/meter/commits/feedbeef/check-runs": () => ({
@@ -443,7 +443,7 @@ describe("GitHubForge", () => {
       complete: false,
       items: [{ state: "cancelled" }, { state: "success" }],
     });
-    // INF-1555 F14: the lasting refusal remains a fact with its actual reason.
+    // An earlier task F14: the lasting refusal remains a fact with its actual reason.
     expect(unread.problem).toContain("Metadata unavailable");
     expect(unread.problem).toContain("GitHub");
     metadataStatus = 503;
@@ -456,7 +456,7 @@ describe("GitHubForge", () => {
     ).rejects.toMatchObject({ failure: "sign-in" });
   });
 
-  it("keeps the same-workflow/event boundaries of a later run's decision (captain F26, FI3-585, INF-4584)", async () => {
+  it("keeps the same-workflow/event boundaries of a later run's decision (person F26, PI3-585, HGM-4584)", async () => {
     type Run = { id: number; workflow: number; event: string; status: string };
     type Check = { name: string; status: string; conclusion: string | null; suite?: number };
     let workflowRuns: Run[] = [];
@@ -588,7 +588,7 @@ describe("GitHubForge", () => {
     await expect(read()).rejects.toMatchObject({ failure: "sign-in" });
   });
 
-  it("lets a newer request of the same workflow decide the check an older failed request left (INF-4584)", async () => {
+  it("lets a newer request of the same workflow decide the check an older failed request left", async () => {
     // The reading of a pushed branch with no pull request when its merge was
     // refused: a journeys request that named the wrong comparison failed
     // before any test ran, and a newer request of the same journeys passed
@@ -663,7 +663,7 @@ describe("GitHubForge", () => {
     });
   });
 
-  it("reads every page of the checks, and never reads a suite it could not finish as green (FI3-304)", async () => {
+  it("reads every page of the checks, and never reads a suite it could not finish as green", async () => {
     const runsPage = (page: number, count: number, conclusion = "success") =>
       Array.from({ length: count }, (_, i) => ({
         name: `job-${page}-${i}`,
@@ -817,7 +817,7 @@ describe("GitHubForge", () => {
     expect(approval?.queued).toBeUndefined();
   });
 
-  // The captain's choice on the review of the CI queue reading: a run waits in its CI's queue
+  // The person's choice on the review of the CI queue reading: a run waits in its CI's queue
   // when every unfinished job does. The shape is a test repository's two-job workflow whose
   // heavy job shares a concurrency group with queue: max: GitHub reads the run pending once its
   // light job passed, with the held job's check run pending.

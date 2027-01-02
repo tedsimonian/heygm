@@ -28,7 +28,7 @@ export function ViewControls({
   if (!moved) return null;
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for a form's fields, and these move a view
-    <div role="group" aria-label={m.uiView()} className="fm-view-controls" style={style}>
+    <div role="group" aria-label={m.uiView()} className="gm-view-controls" style={style}>
       <IconButton label={m.uiViewZoomOut()} disabled={!canZoomOut} onClick={() => onZoom(-1)}>
         <Sign />
       </IconButton>

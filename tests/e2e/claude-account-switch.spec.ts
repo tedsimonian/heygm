@@ -4,10 +4,10 @@ import { expect, test } from "@playwright/test";
 import { reportSummary } from "@shared/feed";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { CLAUDE_CREW_ACCOUNT, launchClaudeCrew, type OtherClaude } from "./claudeCrew";
+import { CLAUDE_STUDIO_ACCOUNT, launchClaudeStudio, type OtherClaude } from "./claudeStudio";
 import type { LaunchedApp } from "./launch";
 import { claudeAccountFolder } from "./mockClaudeClient";
-import { CLAUDE_CREWMATE_MARKER, SPAWN_PROMPT_MARKER, STEER_PROMPT_MARKER } from "./mockProvider";
+import { CLAUDE_HELPER_MARKER, SPAWN_PROMPT_MARKER, STEER_PROMPT_MARKER } from "./mockProvider";
 import { reportLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
@@ -21,8 +21,8 @@ import {
 /**
  * Work on a Claude account whose allowance runs out moves by itself to
  * another Claude account of the same kind, with no card (docs/claude-client.md,
- * "Moving work between Claude accounts"). A crewmate on the first account
- * reports, then the captain's next word for it meets a spent plan; once its
+ * "Moving work between Claude accounts"). A helper on the first account
+ * reports, then the person's next word for it meets a spent plan; once its
  * turn ends the task reopens the same conversation on the other account.
  * Each account runs in its own folder, so the conversation's transcript is
  * carried into the other account's folder before it resumes, and the word
@@ -31,7 +31,7 @@ import {
  */
 
 const OTHER: OtherClaude = { id: "acct_claude_second", label: "Personal B", percentRemaining: 90 };
-const TITLE = `${CLAUDE_SWITCH_MARKER} ${CLAUDE_CREWMATE_MARKER}`;
+const TITLE = `${CLAUDE_SWITCH_MARKER} ${CLAUDE_HELPER_MARKER}`;
 
 let launched: LaunchedApp | undefined;
 
@@ -51,7 +51,7 @@ function transcripts(folder: string): string[] {
 
 test("work on a spent Claude account moves by itself with its conversation to the other account", async () => {
   const spent = { on: false, resetsAt: Date.now() + 2 * 3600 * 1000 };
-  launched = await launchClaudeCrew({
+  launched = await launchClaudeStudio({
     scenarios: [claudeSwitch(spent)],
     // A subscription login reads the plan's headers; the client meets the
     // spent plan once rather than retrying it.
@@ -74,16 +74,16 @@ test("work on a spent Claude account moves by itself with its conversation to th
       (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     TITLE,
   )) as string;
-  expect(taskRecord(taskId)?.accountId).toBe(CLAUDE_CREW_ACCOUNT);
+  expect(taskRecord(taskId)?.accountId).toBe(CLAUDE_STUDIO_ACCOUNT);
 
-  // The first account's allowance is spent when the captain's next word goes out.
+  // The first account's allowance is spent when the person's next word goes out.
   spent.on = true;
   await input.click();
   await input.fill(`${STEER_PROMPT_MARKER}${TITLE}: ${CLAUDE_SWITCH_STEER}`);
   await input.press("Enter");
   await expect.poll(() => taskRecord(taskId)?.accountId, { timeout: 45_000 }).toBe(OTHER.id);
   // The other account's own folder now holds the conversation so far,
-  // the captain's word that met the spent plan included.
+  // the person's word that met the spent plan included.
   await expect
     .poll(() =>
       transcripts(claudeAccountFolder(homeDir, OTHER.id)).some(
@@ -106,7 +106,7 @@ test("work on a spent Claude account moves by itself with its conversation to th
   );
   expect(timeline).toContainEqual({
     actor: "host",
-    text: m.crewmateClaudeRanOutMoved({ from: "Personal", account: OTHER.label }),
+    text: m.helperClaudeRanOutMoved({ from: "Personal", account: OTHER.label }),
   });
   const cards = await page.evaluate(async () =>
     (await window.heygm.cards.list()).map((card) => card.title),

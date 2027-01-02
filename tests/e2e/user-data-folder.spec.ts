@@ -15,7 +15,7 @@ import { MAC_ONLY_TAG } from "./tags";
 /**
  * Which folder a run really opens (src/shared/userDataFolders.ts). A run from
  * source opens the person's own saved data, the installed release's folder
- * (the captain's ask on INF-5635's plan: pnpm dev as the daily app), so the
+ * (the person's ask on a plan: pnpm dev as the daily app), so the
  * unpackaged app is launched with NO isolated dir over a record the installed
  * app left and asked where its userData is, with macOS's home pinned to a
  * throwaway directory - `CFFIXED_USER_HOME` is what Electron's appData
@@ -91,7 +91,7 @@ test("HEYGM_USER_DATA_DIR still wins on an unpackaged run", {
   try {
     const userData = await launched.app.evaluate(({ app }) => app.getPath("userData"));
     expect(realpathSync(userData)).toBe(realpathSync(launched.userDataDir));
-    await expect.poll(() => existsSync(join(launched.userDataDir, "firstmate.db"))).toBe(true);
+    await expect.poll(() => existsSync(join(launched.userDataDir, "gm.db"))).toBe(true);
   } finally {
     await launched.close();
   }

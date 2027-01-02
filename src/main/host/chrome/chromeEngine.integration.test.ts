@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createServer as createSecureServer } from "node:https";
 import { join } from "node:path";
-import { HIDDEN_PAGE_WORDS } from "@core/browser/crewmateCommands";
 import { decidePageRequest, headersOf } from "@core/browser/destinations";
+import { HIDDEN_PAGE_WORDS } from "@core/browser/helperCommands";
 import { TaskBrowsers } from "@core/browser/taskBrowsers";
 import {
   FORM_RESEND,
@@ -19,7 +19,6 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import {
   APP,
   CLIPBOARD_CASES,
-  captainPress,
   chrome,
   engine,
   guarded,
@@ -29,6 +28,7 @@ import {
   other,
   PUBLIC_ADDRESS,
   PUBLIC_NAME,
+  personPress,
   press,
   secondPages,
   seen,
@@ -51,7 +51,7 @@ import { chromeMajor } from "./chromeEngine";
 
 /**
  * Google Chrome as the task browser's second engine (docs/task-browser.md,
- * "Google Chrome as a second engine"; INF-4585's plan, piece 2), driven for
+ * "Google Chrome as a second engine"; a plan, piece 2), driven for
  * real: the Chrome installed on this computer, a local site, and the
  * browser's own connection guard. Each case is a promise the plan makes of
  * the engine. A computer without Chrome has nothing to drive, so the file
@@ -107,7 +107,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     expect(existsSync(join(dir, "downloads"))).toBe(false);
   });
 
-  // INF-9921's approved plan, approach stop-flashes: on Linux a picture
+  // An approved plan, approach stop-flashes: on Linux a picture
   // never brings Chrome's minimized window onto the screen, which it did
   // for every picture before; Mac and Windows never did.
   it("takes every picture of a long page without bringing its window onto the screen", async () => {
@@ -208,7 +208,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     page.close();
   });
 
-  // Intent: a large upload in a task's Chrome never freezes the app (INF-17844's
+  // Intent: a large upload in a task's Chrome never freezes the app (an earlier task's
   // ask), which it did while each event about it was decoded with the whole
   // body in it. Only the installed Chrome can say where it puts a body, so a
   // version that moves it fails here.
@@ -330,8 +330,8 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     page.close();
   });
 
-  // A page's confirm and prompt wait on the captain's own answer (INF-14662: a site's
-  // Next opened a confirm the browser answered Cancel, so the captain's press did nothing).
+  // A page's confirm and prompt wait on the person's own answer (a site's
+  // Next opened a confirm the browser answered Cancel, so the person's press did nothing).
   it("holds a page's dialog until the core answers, and gives the page that answer", async () => {
     const held: HostPageDialog[] = [];
     const answers: ((answer: HostDialogAnswer) => void)[] = [];
@@ -344,7 +344,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     const page = await engine().open(open);
     await page.load(local("/dialogs"));
     // The press goes on only once the dialog it opened is answered.
-    const confirmed = captainPress(page, "Confirm");
+    const confirmed = personPress(page, "Confirm");
     await until(() => answers.length === 1 || undefined);
     expect(held[0]).toMatchObject({
       kind: "confirm",
@@ -354,14 +354,14 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     answers[0]?.({ accept: true });
     await confirmed;
     expect(await until(() => textOf(page, "confirm"))).toBe("confirm true");
-    const prompted = captainPress(page, "Prompt");
+    const prompted = personPress(page, "Prompt");
     await until(() => answers.length === 2 || undefined);
     expect(held[1]).toMatchObject({ kind: "prompt", message: "Your name?", text: "Sam" });
     answers[1]?.({ accept: true, text: "Ada Lovelace" });
     await prompted;
     expect(await until(() => textOf(page, "prompt"))).toBe("prompt Ada Lovelace");
     // A dialog nobody answered ends with its page.
-    void captainPress(page, "Confirm").catch(() => undefined);
+    void personPress(page, "Confirm").catch(() => undefined);
     await until(() => answers.length === 3 || undefined);
     let ended = false;
     void held[2]?.ended.then(() => {
@@ -388,10 +388,10 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     page.close();
   });
 
-  // INF-7386 found a crewmate's click on a site's copy button wrote this
-  // computer's clipboard, and INF-7387's review that in the kept profile the
-  // captain's write grant for a site reaches every browser on that site.
-  it("runs a site's copy command only in the kept browser the captain holds, its frames and later pages included, until the return", async () => {
+  // An earlier task found a helper's click on a site's copy button wrote this
+  // computer's clipboard, and a review that in the kept profile the
+  // person's write grant for a site reaches every browser on that site.
+  it("runs a site's copy command only in the kept browser the person holds, its frames and later pages included, until the return", async () => {
     const kept = engine(undefined, { kept: true });
     // The kept profile's browsers share its one connection guard.
     const { open } = await opening();
@@ -409,7 +409,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
       );
     held.allowCopies();
     for (const name of ["Copy on the page", "Copy in the frame"]) {
-      await captainPress(held, name);
+      await personPress(held, name);
       expect(await answered(held, name, 1)).toBe(`${name} answered true 1`);
       await press(driven, name);
       expect(await answered(driven, name, 1)).toBe(`${name} answered false 1`);
@@ -417,7 +417,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     await held.load(local("/copies"));
     await until(() => textOf(held, "Copy in the frame never pressed"));
     for (const name of ["Copy on the page", "Copy in the frame"]) {
-      await captainPress(held, name);
+      await personPress(held, name);
       expect(await answered(held, name, 1)).toBe(`${name} answered true 1`);
     }
     await held.revokeAsks();
@@ -429,13 +429,13 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     driven.close();
   });
 
-  // INF-16537: in the kept profile Chrome's clipboard grant is by site and
-  // reaches every browser of the profile, so a browser the crewmate drives
-  // stays off the captain's clipboard because the page guard sees each call;
+  // In the kept profile Chrome's clipboard grant is by site and
+  // reaches every browser of the profile, so a browser the helper drives
+  // stays off the person's clipboard because the page guard sees each call;
   // the engine holds each window a site opens until the guard is in it. No
   // browser holds a clipboard grant here, so Chrome itself refuses a call the
   // guard missed, and this computer's clipboard is never touched.
-  it("asks the core for every clipboard read in a kept browser the crewmate drives, through a window the site opened and a frame inside it too", async () => {
+  it("asks the core for every clipboard read in a kept browser the helper drives, through a window the site opened and a frame inside it too", async () => {
     const { open, recorded } = await opening({ popups: true });
     const driven = await engine(undefined, { kept: true }).open(open);
     await driven.load(local("/clipboard"));
@@ -525,7 +525,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     page.close();
   });
 
-  // INF-11627: a key Google Cloud console built in such a frame stayed in
+  // A key Google Cloud console built in such a frame stayed in
   // Chrome's temporary folder, told to no task, in the kept profile.
   it.each([
     ["an empty context", undefined],
@@ -618,7 +618,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
 });
 
 /**
- * Every way INF-10590's lab found a page can move to another app, each in a
+ * Every way an earlier task's lab found a page can move to another app, each in a
  * Chrome of its own: the press that makes the move (none for a page that
  * moves as it loads), the page it starts on, and what tells the core.
  */
@@ -692,7 +692,7 @@ describe.skipIf(!chrome)(
         () => recorded.blocked.filter((url) => url.startsWith("dict:")).length >= 2 || undefined,
       );
       // Chrome 159 shows a new question for that ask well within this wait,
-      // which a press after it would never pass (INF-11061).
+      // which a press after it would never pass.
       await new Promise((resolve) => setTimeout(resolve, 2_000));
       expect(recorded.navigated.filter((url) => url === "about:blank")).toHaveLength(1);
       expect(page.url()).toBe(local("/app-frame"));
@@ -741,7 +741,7 @@ describe.skipIf(!chrome)(
 );
 
 /**
- * Intent: the approved plan's part "browser-native rules" and the captain's
+ * Intent: the approved plan's part "browser-native rules" and the person's
  * answer "pages-only" (docs/task-browser.md, "An organization's rules"): in
  * Chrome, the organization's blocked path is refused as a page and as a
  * frame while a picture from it loads, and its header reaches every request
@@ -820,10 +820,10 @@ describe.skipIf(!chrome)("the organization's rules in Chrome", () => {
 });
 
 // Hiding the page at Return control (docs/task-browser.md, "Hiding the
-// page") through Chrome. Intent: INF-4121's approved plan, piece 2: the
-// crewmate reads nothing of the page until it reloads it or goes to another
-// page; the captain's answer on its review: coming back to it keeps it hidden
-// "until the crewmate reloads the page".
+// page") through Chrome. Intent: An approved plan, piece 2: the
+// helper reads nothing of the page until it reloads it or goes to another
+// page; the person's answer on its review: coming back to it keeps it hidden
+// "until the helper reloads the page".
 describe.skipIf(!chrome)("a page hidden at Return control in Google Chrome", () => {
   it("stays hidden through a move within it and on going back to it, and reads once reloaded", async () => {
     const chromeEngine = engine();
@@ -869,7 +869,7 @@ describe.skipIf(!chrome)("the audit stream through Google Chrome", () => {
     await closeCollectors();
   });
 
-  it("sends each page the crewmate's browser opens or is refused and each download, with its hash", async () => {
+  it("sends each page the helper's browser opens or is refused and each download, with its hash", async () => {
     const org = await collector();
     const { telemetry } = createOrgTelemetry({
       dataDir: scratchDir("chrome-audit-data-"),
@@ -877,7 +877,7 @@ describe.skipIf(!chrome)("the audit stream through Google Chrome", () => {
       computer: "home",
       lastRunEndedUnexpectedly: false,
       policy: () => ({ sources: [], effective: {} }) as never,
-      roleOf: () => "crewmate",
+      roleOf: () => "helper",
       workKindOf: () => null,
       taskKeyOf: () => "ACME-12",
       names: { name: "design-mac", account: "ada" },

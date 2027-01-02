@@ -335,7 +335,7 @@ function frameInput(capture: Capture, mark: Mark): string[] {
 
 async function makeDemo(input: DemoInput, format?: "mp4" | "gif"): Promise<DemoFiles> {
   await mkdir(input.dir, { recursive: true });
-  // No encoder at all: neither can be made, and that is what the crewmate reports.
+  // No encoder at all: neither can be made, and that is what the helper reports.
   const encoder = await demoEncoder();
   if (format === "gif") return encodeGif(encoder, input);
   try {

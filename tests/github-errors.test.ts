@@ -8,7 +8,7 @@ import {
 } from "../scripts/github-errors.ts";
 
 /**
- * INF-4305's finding: the size, generated-file and release-note checks
+ * An earlier task's finding: the size, generated-file and release-note checks
  * printed their refusal as plain text, so GitHub's summary of a failed check
  * said only "Process completed with exit code 1." (docs/testing.md, "A failed
  * check says why"). Inside GitHub Actions each refusal is an error line the

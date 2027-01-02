@@ -21,9 +21,9 @@ import {
   signRows,
 } from "./settingsTestKit";
 
-// Intent: INF-10968's approved plan, part 1, for the outside request #901
+// Intent: An approved plan, part 1, for the outside request #901
 // (approving a series of secret uses asked for the Windows password seven
-// times in a row): crew secret uses that wait at the same time join one
+// times in a row): studio secret uses that wait at the same time join one
 // Secrets card with ticked rows, each naming its task; one press asks the
 // system once and allows exactly the ticked rows the card listed; an
 // unticked row ends refused; Always allow and Allow for each task show only
@@ -60,7 +60,7 @@ async function heldProgram(w: ScriptFolder) {
 /** The use cards still up, oldest first, without the card that enrolled a device. */
 const cardsUp = (f: Fixture) => f.up().filter((one) => one.id.startsWith("card-secrets-use-"));
 
-describe("crew secret uses that wait together share one card", () => {
+describe("studio secret uses that wait together share one card", () => {
   it("seven tasks asking at once take one confirmation, and all seven run (lab S1)", async () => {
     const f = fixture();
     await f.put("release-key");
@@ -75,7 +75,7 @@ describe("crew secret uses that wait together share one card", () => {
     // Each row names its task, and the card belongs to no one task.
     for (let i = 1; i <= 7; i++) expect(card?.body).toContain(`Task: Title of task-${i}`);
     expect(card?.taskId).toBeUndefined();
-    // Each of those tasks waits on the captain while the card is up (`ListedTasks`).
+    // Each of those tasks waits on the person while the card is up (`ListedTasks`).
     expect(f.settings.tasksOnCard(card?.id ?? "")).toEqual(
       Array.from({ length: 7 }, (_, i) => `task-${i + 1}`),
     );
@@ -158,7 +158,7 @@ describe("crew secret uses that wait together share one card", () => {
     });
 
   // docs/secrets.md, "Uses that wait together": every task a card lists waits
-  // on the captain while the card is up, and an answer releases them.
+  // on the person while the card is up, and an answer releases them.
   it("an answered card lists no task any more, even while one of its programs still runs", async () => {
     const f = fixture();
     await f.put("release-key");
@@ -271,7 +271,7 @@ describe("crew secret uses that wait together share one card", () => {
     expect(await w.ran()).toEqual(["--a", "--c"]);
   });
 
-  it("an unticked row ends refused, and its crewmate hears it", async () => {
+  it("an unticked row ends refused, and its helper hears it", async () => {
     const f = fixture();
     await f.put("release-key");
     const w = await scriptFolder();
@@ -324,7 +324,7 @@ describe("crew secret uses that wait together share one card", () => {
     await f.click(SECRETS_WORDS.eachTask, card, boxes([a.request, b.request]));
     for (const one of [a, b]) await f.ended(one.request);
     expect(f.confirms()).toBe(1);
-    // Each task's allowance covers any program in that task (INF-15946's approved plan, part 2);
+    // Each task's allowance covers any program in that task (an approved plan, part 2);
     // a task no row named still asks.
     const againA = await ask(f, w, "task-a", "a2", ["/bin/sh", w.script, "--a2"]);
     const againB = await ask(f, w, "task-b", "b2", ["/bin/bash", w.script, "--b2"]);
@@ -371,7 +371,7 @@ describe("crew secret uses that wait together share one card", () => {
     expect(await w.ran()).toEqual(["--a", "--b"]);
   });
 
-  // INF-15946's plan, part 1: on a card of several runs, Always allow sets
+  // A plan, part 1: on a card of several runs, Always allow sets
   // every secret the ticked rows name to Always allowed, and nothing else.
   it("Always allow sets every secret the ticked rows name to Always allowed under one confirmation", async () => {
     const f = fixture();
@@ -457,7 +457,7 @@ describe("crew secret uses that wait together share one card", () => {
   });
 });
 
-// Formal verification, bounded check (INF-10968's plan, part 1): one press on
+// Formal verification, bounded check (a plan, part 1): one press on
 // a shared card allows exactly the ticked uses its offer listed. Every case
 // up to the bound runs on the real controller: each card size from 2 to
 // SHARED_BOUND rows, each subset of ticked rows, and with or without a use
@@ -512,7 +512,7 @@ describe("one confirmation allows exactly the ticked uses its offer listed", () 
   }, 600_000);
 });
 
-// INF-10968's approved plan, part 2, for the same outside request #901: an
+// An approved plan, part 2, for the same outside request #901: an
 // approving phone, Mac or Windows PC answers a shared card with one signature
 // over its ticked rows (`heygm-secrets-decision/2`), beside the rows it
 // read unticked. The home allows the list only when both lists together name
@@ -705,7 +705,7 @@ describe("an approving device answers a shared card with one signature", () => {
     expect(await w.ran()).toEqual(["--a2", "--b"]);
   });
 
-  // docs/secrets.md, "Uses that wait together": a crew use keeps a card of its
+  // docs/secrets.md, "Uses that wait together": a studio use keeps a card of its
   // own while a press on the shared card is still being answered.
   for (const from of ["this computer", "a device"] as const)
     it(`a use asked while an answer from ${from} is still being confirmed gets a card of its own`, async () => {

@@ -20,7 +20,7 @@ import { initOverflowDir, removeOverflowFiles } from "../overflow";
 import { windowsBash } from "../pi/windowsBash";
 import { processesFromPs } from "../placed/processResources";
 import { JobEnds } from "../session/conversationRules";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { JobStore } from "../storage/jobStore";
 import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
 import {
@@ -79,7 +79,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   });
 
   it("on Windows with no Git Bash, answers that Git for Windows is needed and never runs the Linux subsystem's bash", async () => {
-    // INF-1238 (D6): Pi's lookup falls back to the first bash.exe on the
+    // An earlier task (D6): Pi's lookup falls back to the first bash.exe on the
     // search path, which at shell-pc is WSL's; these are its two answers there
     // with Git for Windows absent.
     const wsl = () => ({
@@ -110,7 +110,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   });
 
   it("on NixOS, with no /bin/bash, runs the command in the bash its search path finds (#363)", async () => {
-    // INF-10275: NixOS keeps bash in the system profile, never at /bin/bash,
+    // NixOS keeps bash in the system profile, never at /bin/bash,
     // so `sh` failed to exec it and every command answered exit 127.
     const profile = join(scratchDir("heygm-job-nixos-"), "run/current-system/sw/bin");
     mkdirSync(profile, { recursive: true });
@@ -175,7 +175,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   });
 
   it("tells a command when its shell started, on the wall clock the channel reads", async () => {
-    // INF-181: the channel compares this stamp with Date.now(), not the ticker.
+    // The channel compares this stamp with Date.now(), not the ticker.
     const before = Date.now();
     const { jobs } = manager(() => 1_700_000_000_000);
     const outcome = await jobs.run({
@@ -203,7 +203,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
     expect(outcome).toEqual({ kind: "done", exitCode: 3, output: "oops" });
   });
 
-  // INF-689: `git commit && git push && git config --get remote.origin.url`
+  // `git commit && git push && git config --get remote.origin.url`
   // came back with the address ahead of the lines push printed first: the
   // app was busy while the command ran, then read stdout before stderr.
   it("keeps the order the command wrote stdout and stderr in, however late the app reads them", async () => {
@@ -234,11 +234,11 @@ describe("JobManager (R2: the exit is the wake)", () => {
     );
   });
 
-  // INF-247: a crewmate placed on a separate Mac that runs work starved
+  // A helper placed on a separate Mac that runs work starved
   // behind that Mac's other work at utility priority, so its commands run at
   // the run's own priority there; the home's, and another user's work on the
-  // home's own Mac, stay below the UI (captain on INF-255).
-  // INF-723: `ps` reads the scheduler's current priority, which sinks below
+  // home's own Mac, stay below the UI (person on an earlier task).
+  // `ps` reads the scheduler's current priority, which sinks below
   // its base under load, so two readings taken apart need not match. The
   // clamp is read as the ceiling it is instead: a shell that asks for an
   // app's priority (`taskpolicy -a`) stays at utility's or under it below
@@ -286,7 +286,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
     },
   );
 
-  // #480: one crewmate's runaway command used up memory and swap until the kernel's
+  // #480: one helper's runaway command used up memory and swap until the kernel's
   // out-of-memory killer stopped the app; on Linux every command starts as a task's program,
   // which the killer stops first, below the UI or at the run's own priority alike.
   it.runIf(process.platform === "linux")(
@@ -349,7 +349,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
     expect(db.prepare("SELECT exit FROM jobs").all()).toHaveLength(1);
   });
 
-  // INF-531: on a loaded Mac a task command's answer came back after Pi's
+  // On a loaded Mac a task command's answer came back after Pi's
   // limit and its look became a job. The channel tells the shell the command
   // reached the app; the shell waits for the answer, at most one cap more.
   it("waits past the cap for a shell whose task command reached the app, at most one cap more", async () => {
@@ -403,7 +403,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   it("starts immediately as a job with the explicit background flag", async () => {
     const { jobs, exits } = manager();
     const outcome = await jobs.run({
-      ownerId: "fm",
+      ownerId: "gm",
       command: "sleep 0.2; echo done",
       cwd: "/tmp",
       background: true,
@@ -425,7 +425,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   });
 
   /**
-   * The ask (INF-17536): once a purge ended a task and removed its texts, no
+   * The ask: once a purge ended a task and removed its texts, no
    * output of its commands is written again. Every kind of command that can
    * still be running then, each with output past the live cap before the end
    * or only after it.
@@ -485,7 +485,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   );
 
   /**
-   * The ask (INF-17743): a purge ends a purged task's command still inside
+   * The ask: a purge ends a purged task's command still inside
    * its limit, a program it started in a group of its own included, even
    * when both ignore the termination signal. Another owner's command runs on.
    */
@@ -624,7 +624,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
     ]);
   });
 
-  // INF-377 F1: a command that finishes within the cap never became a job,
+  // An earlier task F1: a command that finishes within the cap never became a job,
   // so it never touches the rows - on a computer that runs work, each one
   // used to read its task's jobs file and delete or rewrite it.
   it("keeps a row only for a command that became a job", async () => {
@@ -723,10 +723,10 @@ describe("a command that prints without end", () => {
 
 describe("a job's exit wake", () => {
   /** What its owner is served: the typed wake, through the inbox and back. */
-  function served(exit: JobExit, to: "firstmate" | "crewmate"): string {
+  function served(exit: JobExit, to: "gm" | "helper"): string {
     const inbox = new InboxStore(openInMemoryDatabase());
-    inbox.enqueue(FIRSTMATE_RECIPIENT, jobExitWake(exit, to), undefined, "agent");
-    const [row] = inbox.allFor(FIRSTMATE_RECIPIENT);
+    inbox.enqueue(GM_RECIPIENT, jobExitWake(exit, to), undefined, "agent");
+    const [row] = inbox.allFor(GM_RECIPIENT);
     if (!row) throw new Error("the wake was not recorded");
     return renderWake(row);
   }
@@ -740,10 +740,10 @@ describe("a job's exit wake", () => {
       durationMs: 252_000,
       tail: "ok",
     };
-    expect(served(exit, "firstmate")).toBe(
-      '[fm-op] background job j1 finished: "make build" exited 0 after 4m 12s. Output tail:\nok',
+    expect(served(exit, "gm")).toBe(
+      '[gm-op] background job j1 finished: "make build" exited 0 after 4m 12s. Output tail:\nok',
     );
-    expect(served(exit, "crewmate")).toBe(
+    expect(served(exit, "helper")).toBe(
       '[job] background job j1 finished: "make build" exited 0 after 4m 12s. Output tail:\nok',
     );
   });
@@ -759,7 +759,7 @@ describe("a job's exit wake", () => {
           durationMs: 400,
           tail: "",
         },
-        "crewmate",
+        "helper",
       ),
     ).toBe(
       `[job] background job j2 finished: "${"x".repeat(80)}..." exited by signal after 1s with no output`,
@@ -771,20 +771,20 @@ describe("a job's exit wake", () => {
       served(
         {
           jobId: "j3",
-          ownerId: "firstmate",
+          ownerId: "gm",
           command: "pnpm test",
           exitCode: 1,
           durationMs: 2 * 3_600_000 + 5 * 60_000 + 1_000,
           tail: "FAIL a\nFAIL b",
         },
-        "firstmate",
+        "gm",
       ),
     ).toBe(
-      '[fm-op] background job j3 finished: "pnpm test" exited 1 after 2h 5m. Output tail:\nFAIL a\nFAIL b',
+      '[gm-op] background job j3 finished: "pnpm test" exited 1 after 2h 5m. Output tail:\nFAIL a\nFAIL b',
     );
   });
 
-  // INF-367: a job its computer's restart cut off reaches its crewmate as the
+  // A job its computer's restart cut off reaches its helper as the
   // end that will never come, so it does not wait for one.
   it("says a job its computer's stop killed did not finish, and that one a crash left may have run on", () => {
     const cutOff = {
@@ -795,15 +795,15 @@ describe("a job's exit wake", () => {
       durationMs: 12 * 60_000 + 3_000,
       tail: "",
     };
-    expect(served({ ...cutOff, interrupted: "quit" }, "crewmate")).toBe(
+    expect(served({ ...cutOff, interrupted: "quit" }, "helper")).toBe(
       '[job] background job 45d291d9 did not finish: "pnpm test:ios" was stopped after 12m 3s, when HeyGM stopped on the computer running it. No exit will come; run it again if you still need its result.',
     );
-    expect(served({ ...cutOff, durationMs: 0, interrupted: "crash" }, "crewmate")).toBe(
+    expect(served({ ...cutOff, durationMs: 0, interrupted: "crash" }, "helper")).toBe(
       '[job] background job 45d291d9 did not finish there: "pnpm test:ios" was still running when HeyGM ended unexpectedly on the computer running it, and it may have kept running, even to the end. No exit will come; check what it left before you run it again.',
     );
   });
 
-  // INF-11899 part H: the crewmate stopped the job itself, so its end says so.
+  // The helper stopped the job itself, so its end says so.
   it("says a job its owner stopped was stopped by it", () => {
     expect(
       served(
@@ -816,15 +816,15 @@ describe("a job's exit wake", () => {
           tail: "",
           stopped: "owner",
         },
-        "crewmate",
+        "helper",
       ),
     ).toBe(
       '[job] background job 30d411a0 stopped: you stopped "pnpm test:repeats" after 2m 5s, and it exited 143 with no output',
     );
   });
 
-  // INF-405: a Claude client's background task ends with its client, so its
-  // crewmate hears that no end will come and does not wait for one.
+  // A Claude client's background task ends with its client, so its
+  // helper hears that no end will come and does not wait for one.
   it("says a Claude client's background task did not finish when the client it ran in ended", () => {
     expect(
       served(
@@ -837,7 +837,7 @@ describe("a job's exit wake", () => {
           tail: "",
           interrupted: "client",
         },
-        "crewmate",
+        "helper",
       ),
     ).toBe(
       '[job] background job bybac1mss did not finish: "Run the long suite" was stopped after 4m 30s, when the Claude Code process it ran in ended. No exit will come; run it again if you still need its result.',
@@ -855,7 +855,7 @@ function groupAlive(group: number): boolean {
   }
 }
 
-// INF-11899 part H: a crewmate waited an hour on its own earlier test job,
+// A helper waited an hour on its own earlier test job,
 // which held its working copy, because nothing it could run stopped one job.
 // That job's heavy run had taken its own place in the line, so it ran in a
 // process group of its own under the job's shell: the stand-in below starts
@@ -978,7 +978,7 @@ describe.skipIf(process.platform === "win32")(
   },
 );
 
-describe("a crewmate's shell from a Dock launch (the person's search path)", () => {
+describe("a helper's shell from a Dock launch (the person's search path)", () => {
   const saved = { PATH: process.env.PATH, SHELL: process.env.SHELL };
 
   afterEach(() => {

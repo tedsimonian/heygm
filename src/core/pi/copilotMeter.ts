@@ -40,7 +40,7 @@ export function copilotMeterAuth(authPath: string): ResolvedProviderAuth | undef
 /**
  * The GitHub Enterprise host a Copilot account signed in to, read from Pi's
  * stored credential through Pi's own read: signing in again answers Pi's
- * Enterprise question with it rather than asking the person (INF-838).
+ * Enterprise question with it rather than asking the person.
  * Undefined is github.com, or no readable credential.
  */
 export function copilotEnterpriseHost(authPath: string): string | undefined {
@@ -64,7 +64,7 @@ function enterpriseDomain(value: unknown): string | undefined {
 
 /**
  * The GitHub username a Copilot account signed in as, read once after its
- * sign-in lands so the account is named by it (INF-838). The read is
+ * sign-in lands so the account is named by it. The read is
  * GitHub's own `/user`, with the GitHub sign-in the meter reads and the
  * read-user permission that sign-in already holds; nothing new is asked of
  * GitHub. Undefined when the sign-in is unreadable or GitHub does not

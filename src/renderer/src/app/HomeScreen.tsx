@@ -2,7 +2,7 @@ import { memo, type RefObject, useCallback, useRef, useState } from "react";
 import { useFirstStart } from "../game/GoOn";
 import { StartHome } from "../game/StartHome";
 import { FirstRunGate } from "./FirstRunGate";
-import { useListening } from "./HomeMate";
+import { useListening } from "./HomeGm";
 import { useCardUp } from "./LastTurn";
 import { CardLayer } from "./stage/CardLayer";
 import { useShellStore } from "./store";
@@ -11,7 +11,7 @@ import { useShellStore } from "./store";
  * Stage layer: cards, the first-launch gate, and the screen label. Lives in
  * the inset stage. The gate mounts while it is open or still dissolving;
  * it never takes the stage from a card (a card is the host's or the
- * Firstmate's word, and outranks the caption).
+ * GM's word, and outranks the caption).
  */
 export const HomeScreen = memo(function HomeScreen({
   focusHandled,

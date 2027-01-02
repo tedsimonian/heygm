@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import { checksSentence } from "../../src/core/tasks/recordActivity";
-import { crewRoster } from "./crewRoster";
 import { launchApp } from "./launch";
 import {
   expandDock,
@@ -13,34 +12,35 @@ import {
   taskFact,
 } from "./rails";
 import { clickInBody } from "./stack";
+import { studioRoster } from "./studioRoster";
 import { pressKey } from "./windowKeys";
 
 /**
- * Every pull request a task's card names opens that pull request (FI3-1159;
+ * Every pull request a task's card names opens that pull request (an earlier task;
  * the design skill's TaskRecord, "Pull request links"): the fact strip's
  * Pull request cell, the words of Now that name it and an Activity line
  * that names it, by pointer and by keys. The system browser is replaced by
  * a recorder, so nothing here opens a page.
  */
 test("every pull request a task's card names opens it, from the strip, Now and Activity", async () => {
-  const fixture = await crewRoster(1, {
+  const fixture = await studioRoster(1, {
     idPrefix: "linked-pr",
     title: () => "Fix the meter's unit",
     change: () => ({ prNumber: 965, ci: "red" }),
   });
-  const pr = "https://github.com/example/crew/pull/965";
+  const pr = "https://github.com/example/studio/pull/965";
   const app = await launchApp({ ...fixture, withMockProvider: true });
   try {
     const { page } = app;
     await app.app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     await expandDock(page, "now");
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const key = board.tasks.find((task) => task.id === "linked-pr-0")?.key;

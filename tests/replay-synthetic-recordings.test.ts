@@ -1,32 +1,32 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { CrewPlayback } from "../scripts/replay/crew.ts";
 import { replaySession } from "../scripts/replay/engine.ts";
 import { ReplayIds } from "../scripts/replay/ids.ts";
-import type { CrewSegment } from "../scripts/replay/recording.ts";
-import { discoverSources } from "../scripts/replay-captain-session.ts";
+import type { StudioSegment } from "../scripts/replay/recording.ts";
+import { StudioPlayback } from "../scripts/replay/studio.ts";
+import { discoverSources } from "../scripts/replay-person-session.ts";
 import type { CoreDispatch } from "../src/core/dispatcher.ts";
 import { CardActions } from "../src/core/orchestrator/cardActions.ts";
 import { CardService } from "../src/core/orchestrator/cardService.ts";
-import type { CrewmateSpec } from "../src/core/orchestrator/crewSession.ts";
-import { CrewSupervisor } from "../src/core/orchestrator/crewSupervisor.ts";
-import { FirstmateAgent } from "../src/core/orchestrator/firstmateAgent.ts";
+import { GmAgent } from "../src/core/orchestrator/gmAgent.ts";
 import { IDLE_NUDGE_TEXT } from "../src/core/orchestrator/idleWakes.ts";
+import type { HelperSpec } from "../src/core/orchestrator/studioSession.ts";
+import { StudioSupervisor } from "../src/core/orchestrator/studioSupervisor.ts";
 import { createAppTools } from "../src/core/pi/appTools.ts";
 import type { SessionSpec } from "../src/core/session/session.ts";
-import { FIRSTMATE_TOOLS } from "../src/core/session/tools.ts";
+import { GM_TOOLS } from "../src/core/session/tools.ts";
 import { TaskTurns } from "../src/core/tasks/taskTurns.ts";
 import { frameServedInput } from "../src/shared/servedFrame.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * WI-19's replay harness over recordings each test writes line by line,
- * beside the committed captain-session fixtures
- * (tests/replay-captain-session.test.ts). Each recording replays against the
+ * beside the committed person-session fixtures
+ * (tests/replay-person-session.test.ts). Each recording replays against the
  * CURRENT host code: recorded task card retirements, card-thread replies,
- * which recorded crewmate turn answers a served input, the action catalog,
- * and the captain's labels and surfaces.
+ * which recorded helper turn answers a served input, the action catalog,
+ * and the person's labels and surfaces.
  */
 
 /** Synthetic recordings: lines on one recorded hour, as a Pi session holds them. */
@@ -67,10 +67,10 @@ const said = (when: number, text: string): Line => ({
     content: [{ type: "text", text }],
   },
 });
-const captain = (words: string) =>
+const person = (words: string) =>
   frameServedInput([
-    { kind: "context", body: "[fm-op] context (not the user)\nrepos: []" },
-    { kind: "user", body: `[user]\n${words}`, origin: "captain" },
+    { kind: "context", body: "[gm-op] context (not the user)\nrepos: []" },
+    { kind: "user", body: `[user]\n${words}`, origin: "person" },
   ]).text;
 
 /** A userData holding one Pi session file in each session folder, the tables beside it. */
@@ -109,7 +109,7 @@ function recording(sessionDir: string[], lines: Line[], tables: Record<string, u
 // (1.9 s), rounded up (docs/test-cohorts.md, "Budgets").
 describe("recorded task card retirements", { timeout: 10_000 }, () => {
   const TASK = "c0ffee99";
-  const CARD = "card-fm-1-c0ffee";
+  const CARD = "card-gm-1-c0ffee";
   const TITLE = "The task is settled";
   const CLOSED = at(0, 10);
 
@@ -130,9 +130,9 @@ describe("recorded task card retirements", { timeout: 10_000 }, () => {
         ]
       : [];
     return recording(
-      ["firstmate", "sessions"],
+      ["gm", "sessions"],
       [
-        user(at(0, 1), captain("What happened to the task?")),
+        user(at(0, 1), person("What happened to the task?")),
         ...(options.shown === false
           ? []
           : [
@@ -236,9 +236,9 @@ describe("recorded task card retirements", { timeout: 10_000 }, () => {
     }
   });
 
-  it("keeps a captain dismissal as an input", async () => {
+  it("keeps a person dismissal as an input", async () => {
     const root = retirementRecording({ card: { chosen_action: "close" } });
-    const reads = vi.spyOn(CrewSupervisor.prototype, "pressNote"); // A note's read (INF-2794).
+    const reads = vi.spyOn(StudioSupervisor.prototype, "pressNote"); // A note's read.
     try {
       const report = await replaySession(discoverSources({ name: "dismissal", root }));
       expect(reads).toHaveBeenCalledOnce();
@@ -252,11 +252,11 @@ describe("recorded task card retirements", { timeout: 10_000 }, () => {
 });
 
 /**
- * The captain's replies in card threads (FI3-429). The recorded tables carry
- * the thread (`card_messages`), and each captain line is replayed through the
- * host's own reply path: on a crewmate's card it is a steer to that crewmate,
- * whose recorded answer then plays; on the Firstmate's own card it is the
- * captain turn about the card the recording holds, played once.
+ * The person's replies in card threads. The recorded tables carry
+ * the thread (`card_messages`), and each person line is replayed through the
+ * host's own reply path: on a helper's card it is a steer to that helper,
+ * whose recorded answer then plays; on the GM's own card it is the
+ * person turn about the card the recording holds, played once.
  */
 describe("card-thread replies", () => {
   function threads(lines: { mock: { calls: unknown[][] } }): Record<string, string[]> {
@@ -267,13 +267,13 @@ describe("card-thread replies", () => {
     return out;
   }
 
-  describe("on the Firstmate's own card", () => {
-    const CARD = "card-fm-1-a1b2c3";
-    const firstmate = (replyCard: string) =>
+  describe("on the GM's own card", () => {
+    const CARD = "card-gm-1-a1b2c3";
+    const gm = (replyCard: string) =>
       recording(
-        ["firstmate", "sessions"],
+        ["gm", "sessions"],
         [
-          user(at(0, 1), captain("Should we release tonight?")),
+          user(at(0, 1), person("Should we release tonight?")),
           call(at(0, 2), "c1", "emit_card", {
             standalone: true,
             title: "The release waits for the sign-in fix",
@@ -286,7 +286,7 @@ describe("card-thread replies", () => {
             `Card shown: The release waits for the sign-in fix (${CARD})`,
           ),
           said(at(0, 4), "Holding the release."),
-          user(at(2, 1), captain("why not tonight?")),
+          user(at(2, 1), person("why not tonight?")),
           said(at(2, 2), "The sign-in fix is still in review."),
         ],
         {
@@ -295,18 +295,18 @@ describe("card-thread replies", () => {
               id: CARD,
               task_id: null,
               title: "The release waits for the sign-in fix",
-              author: "firstmate",
+              author: "gm",
               actions_json: "[]",
               created_at: at(0, 3),
               resolved_at: null,
             },
           ],
           card_messages: [
-            { id: 1, card_id: replyCard, who: "captain", text: "why not tonight?", at: at(2, 0) },
+            { id: 1, card_id: replyCard, who: "person", text: "why not tonight?", at: at(2, 0) },
             {
               id: 2,
               card_id: replyCard,
-              who: "firstmate",
+              who: "gm",
               text: "The sign-in fix is still in review.",
               at: at(2, 3),
             },
@@ -314,24 +314,24 @@ describe("card-thread replies", () => {
         },
       );
 
-    it("plays the recorded turn once, as the captain's turn about that card, and its closing words answer the thread", async () => {
-      const root = firstmate(CARD);
-      const turns = vi.spyOn(FirstmateAgent.prototype, "converse");
+    it("plays the recorded turn once, as the person's turn about that card, and its closing words answer the thread", async () => {
+      const root = gm(CARD);
+      const turns = vi.spyOn(GmAgent.prototype, "converse");
       const lines = vi.spyOn(CardService.prototype, "addMessage");
       try {
         const report = await replaySession(discoverSources({ name: "thread", root }));
         expect(report.fidelity).toMatchObject({
-          recorded_captain_turns: 2,
-          replayed_captain_turns: 2,
+          recorded_person_turns: 2,
+          replayed_person_turns: 2,
           recorded_thread_replies: 1,
           skipped_thread_replies: 0,
         });
         const shown = Object.keys(threads(lines))[0] ?? "";
-        expect(shown).toMatch(/^card-fm-/);
+        expect(shown).toMatch(/^card-gm-/);
         expect(threads(lines)).toEqual({
-          [shown]: ["captain: why not tonight?", "firstmate: The sign-in fix is still in review."],
+          [shown]: ["person: why not tonight?", "gm: The sign-in fix is still in review."],
         });
-        // One converse per captain turn: the reply's turn carries its card,
+        // One converse per person turn: the reply's turn carries its card,
         // and is never also played as plain words.
         expect(turns.mock.calls.map(([turn]) => turn)).toEqual([
           "Should we release tonight?",
@@ -345,12 +345,12 @@ describe("card-thread replies", () => {
     }, 60_000);
 
     it("never forces a reply under a card the replay did not show through as plain words", async () => {
-      const root = firstmate("card-fm-9-never-shown");
+      const root = gm("card-gm-9-never-shown");
       try {
         const report = await replaySession(discoverSources({ name: "thread", root }));
         expect(report.fidelity).toMatchObject({
-          recorded_captain_turns: 2,
-          replayed_captain_turns: 1,
+          recorded_person_turns: 2,
+          replayed_person_turns: 1,
           recorded_thread_replies: 1,
           skipped_thread_replies: 1,
         });
@@ -360,11 +360,11 @@ describe("card-thread replies", () => {
     }, 60_000);
   });
 
-  it("steers the crewmate on its own card, whose recorded prose answer plays into the thread", async () => {
+  it("steers the helper on its own card, whose recorded prose answer plays into the thread", async () => {
     const TASK = "c0ffee01";
     const CARD = `card-${TASK}-plan`;
     const root = recording(
-      ["crewmates", TASK, "sessions"],
+      ["helpers", TASK, "sessions"],
       [
         user(at(0, 1), "Goal: Plan solid cards for the main stack."),
         call(at(0, 2), "c1", "emit_card", {
@@ -395,14 +395,14 @@ describe("card-thread replies", () => {
             id: CARD,
             task_id: TASK,
             title: "Plan: solid cards on the main stack",
-            author: "crewmate",
+            author: "helper",
             actions_json: "[]",
             created_at: at(0, 3),
             resolved_at: null,
           },
         ],
         card_messages: [
-          { id: 1, card_id: CARD, who: "captain", text: "are those pictures right?", at: at(3, 0) },
+          { id: 1, card_id: CARD, who: "person", text: "are those pictures right?", at: at(3, 0) },
         ],
       },
     );
@@ -410,8 +410,8 @@ describe("card-thread replies", () => {
     try {
       const report = await replaySession(discoverSources({ name: "thread", root }));
       expect(report.fidelity).toMatchObject({
-        recorded_crewmate_turns: 2,
-        played_crewmate_turns: 2,
+        recorded_helper_turns: 2,
+        played_helper_turns: 2,
         recorded_thread_replies: 1,
         skipped_thread_replies: 0,
       });
@@ -419,8 +419,8 @@ describe("card-thread replies", () => {
       expect(shown).toMatch(/-plan$/);
       expect(threads(lines)).toEqual({
         [shown]: [
-          "captain: are those pictures right?",
-          "crewmate: The pictures came from the hidden test window; the plan stands.",
+          "person: are those pictures right?",
+          "helper: The pictures came from the hidden test window; the plan stands.",
         ],
       });
     } finally {
@@ -434,7 +434,7 @@ describe("card-thread replies", () => {
     const NOTE = `card-${TASK}-note`;
     const PLAN = `card-${TASK}-plan`;
     const root = recording(
-      ["crewmates", TASK, "sessions"],
+      ["helpers", TASK, "sessions"],
       [
         user(at(0, 1), "Goal: Plan solid cards for the main stack."),
         call(at(0, 2), "c1", "emit_card", {
@@ -471,7 +471,7 @@ describe("card-thread replies", () => {
             id: NOTE,
             task_id: TASK,
             title: "The stack was measured",
-            author: "crewmate",
+            author: "helper",
             actions_json: "[]",
             created_at: at(0, 3),
             resolved_at: at(2, 0),
@@ -481,14 +481,14 @@ describe("card-thread replies", () => {
             id: PLAN,
             task_id: TASK,
             title: "Plan: solid cards on the main stack",
-            author: "crewmate",
+            author: "helper",
             actions_json: "[]",
             created_at: at(0, 5),
             resolved_at: null,
           },
         ],
         card_messages: [
-          { id: 1, card_id: PLAN, who: "captain", text: "are those pictures right?", at: at(3, 0) },
+          { id: 1, card_id: PLAN, who: "person", text: "are those pictures right?", at: at(3, 0) },
         ],
       },
     );
@@ -499,18 +499,18 @@ describe("card-thread replies", () => {
       // to that input, so the replay records a silent turn, never inventing
       // a response or consuming the later recorded thread reply.
       expect(report.fidelity).toMatchObject({
-        recorded_crewmate_turns: 2,
-        played_crewmate_turns: 2,
-        unrecorded_crewmate_turns: 1,
+        recorded_helper_turns: 2,
+        played_helper_turns: 2,
+        unrecorded_helper_turns: 1,
         skipped_card_resolutions: 0,
         recorded_thread_replies: 1,
         skipped_thread_replies: 0,
       });
-      expect(report.details.unplayed_crewmate_turns).toEqual([]);
+      expect(report.details.unplayed_helper_turns).toEqual([]);
       expect(Object.values(threads(lines))).toEqual([
         [
-          "captain: are those pictures right?",
-          "crewmate: The pictures came from the hidden test window; the plan stands.",
+          "person: are those pictures right?",
+          "helper: The pictures came from the hidden test window; the plan stands.",
         ],
       ]);
     } finally {
@@ -521,12 +521,12 @@ describe("card-thread replies", () => {
 });
 
 /**
- * Which recorded crewmate turn answers what the host serves (FI3-442). A
+ * Which recorded helper turn answers what the host serves. A
  * served input plays the turn whose recorded input holds the same words;
  * words the recording holds no answer to play nothing; and every recorded
  * turn that never plays is listed with why.
  */
-describe("crewmate turns", () => {
+describe("helper turns", () => {
   it("plays each served input's own recorded turn, and names why the others never played", async () => {
     const TASK = "c0ffee04";
     const WAITING = "c0ffee05";
@@ -534,9 +534,9 @@ describe("crewmate turns", () => {
     const DARK = "Check the dark theme too.";
     const AGAIN = "Look at the contrast once more.";
     const steer = (minute: number, words: string, message: string, answer: string) => [
-      user(at(minute, 0), captain(words)),
-      call(at(minute, 1), `s${minute}`, "steer_crewmate", { task_id: TASK, message }),
-      result(at(minute, 2), `s${minute}`, "steer_crewmate", answer),
+      user(at(minute, 0), person(words)),
+      call(at(minute, 1), `s${minute}`, "steer_helper", { task_id: TASK, message }),
+      result(at(minute, 2), `s${minute}`, "steer_helper", answer),
       said(at(minute, 3), "Passed on."),
     ];
     const answer = (when: number, id: string, text: string) => [
@@ -546,22 +546,22 @@ describe("crewmate turns", () => {
     const root = recordings(
       [
         {
-          dir: ["firstmate", "sessions"],
+          dir: ["gm", "sessions"],
           lines: [
             ...steer(3, "check the light theme too", LIGHT, `Steered task ${TASK}.`),
-            // Refused that night, so the crewmate never heard it: today it lands.
+            // Refused that night, so the helper never heard it: today it lands.
             ...steer(
               5,
               "and the dark one",
               DARK,
               `Task ${TASK} is being triaged by fleet supervision right now; try again in a moment.`,
             ),
-            // Sent a quarter of an hour after the crewmate's recording shows it.
+            // Sent a quarter of an hour after the helper's recording shows it.
             ...steer(21, "look at the contrast once more", AGAIN, `Steered task ${TASK}.`),
           ],
         },
         {
-          dir: ["crewmates", TASK, "sessions"],
+          dir: ["helpers", TASK, "sessions"],
           lines: [
             user(at(0, 1), "Goal: Check the card stack's contrast."),
             ...answer(at(0, 1), "r0", "The stack's contrast passes."),
@@ -576,7 +576,7 @@ describe("crewmate turns", () => {
           ],
         },
         {
-          dir: ["crewmates", WAITING, "sessions"],
+          dir: ["helpers", WAITING, "sessions"],
           lines: [
             user(at(2, 0), "Goal: Measure the composer."),
             ...answer(at(2, 0), "w0", "The composer is measured."),
@@ -609,8 +609,8 @@ describe("crewmate turns", () => {
     });
     try {
       const report = await replaySession(discoverSources({ name: "turns", root }));
-      // The light-theme steer reached the replay as its captain turn began,
-      // a moment before the crewmate's recording shows it, and played its
+      // The light-theme steer reached the replay as its person turn began,
+      // a moment before the helper's recording shows it, and played its
       // own answer, not the turn waiting on the choice that never came; the
       // dark-theme steer the recording refused played nothing, so the test
       // run's notice played its own answer. The idle ladder's nudge, which
@@ -624,16 +624,16 @@ describe("crewmate turns", () => {
       expect(heard(at(5, 0), at(5, 30))).toEqual([]);
       expect(heard(at(5, 30), at(30, 0))).toEqual(["Answering the test run."]);
       expect(report.fidelity).toMatchObject({
-        recorded_crewmate_turns: 6,
-        played_crewmate_turns: 3,
-        // The dark-theme steer, and the idle ladder's nudge (INF-15681),
+        recorded_helper_turns: 6,
+        played_helper_turns: 3,
+        // The dark-theme steer, and the idle ladder's nudge,
         // whose turn the late contrast steer landed in at the same tick.
-        unrecorded_crewmate_turns: 2,
+        unrecorded_helper_turns: 2,
       });
-      expect(report.details.unplayed_crewmate_turns).toEqual([
-        { crewmate: TASK, turn: 1, at: iso(1, 0), reason: "card-not-shown" },
-        { crewmate: TASK, turn: 4, at: iso(6, 0), reason: "steer-not-received" },
-        { crewmate: WAITING, turn: 0, at: iso(2, 0), reason: "not-started" },
+      expect(report.details.unplayed_helper_turns).toEqual([
+        { helper: TASK, turn: 1, at: iso(1, 0), reason: "card-not-shown" },
+        { helper: TASK, turn: 4, at: iso(6, 0), reason: "steer-not-received" },
+        { helper: WAITING, turn: 0, at: iso(2, 0), reason: "not-started" },
       ]);
     } finally {
       spy.mockRestore();
@@ -643,27 +643,27 @@ describe("crewmate turns", () => {
 });
 
 /**
- * The idle ladder on the replay's tick (INF-15681): the app's ticker runs the
+ * The idle ladder on the replay's tick: the app's ticker runs the
  * idle reconcile, whose last step is the next-move check
  * (docs/report-sort.md, "The next-move check"), so a part of begun work left
- * standing reaches the replayed first mate as a next-move wake.
+ * standing reaches the replayed GM as a next-move wake.
  */
 describe("the idle ladder on recorded time", () => {
   const BUILDER = "c0ffee06";
   const PART = "c0ffee07";
   const PART_TITLE = "Check the card stack's contrast";
 
-  it("serves a standing part's next-move wake to the first mate", async () => {
+  it("serves a standing part's next-move wake to the GM", async () => {
     const root = recording(
-      ["firstmate", "sessions"],
+      ["gm", "sessions"],
       [
-        user(at(1, 0), captain("Check the contrast before the restyle merges.")),
+        user(at(1, 0), person("Check the contrast before the restyle merges.")),
         call(at(1, 1), "f1", "link_tasks", { from: PART, to: BUILDER, type: "blocks" }),
         result(at(1, 2), "f1", "link_tasks", `Linked ${PART} blocks ${BUILDER}.`),
         said(at(1, 3), "The restyle waits on the contrast check."),
         // Past STALL_WAKE_MS since the part began standing: the tick at this
         // turn raises the wake, and the turn carries it.
-        user(at(12, 0), captain("How is the restyle going?")),
+        user(at(12, 0), person("How is the restyle going?")),
         said(at(12, 1), "It is still being built."),
       ],
       {
@@ -692,10 +692,10 @@ describe("the idle ladder on recorded time", () => {
     try {
       const report = await replaySession(discoverSources({ name: "next-move", root }));
       expect(report.fidelity).toMatchObject({
-        recorded_captain_turns: 2,
-        replayed_captain_turns: 2,
+        recorded_person_turns: 2,
+        replayed_person_turns: 2,
       });
-      // The next-move check sorts the wake as the captain's, so the report
+      // The next-move check sorts the wake as the person's, so the report
       // lists it among the escalations, scored on the turn that carried it.
       expect(report.details.escalations).toEqual([
         {
@@ -711,15 +711,15 @@ describe("the idle ladder on recorded time", () => {
     }
   }, 60_000);
 
-  // The tick nudges idle crewmates whose recordings never saw a nudge, and
-  // a first mate steer in the same recorded event can land before that
+  // The tick nudges idle helpers whose recordings never saw a nudge, and
+  // a GM steer in the same recorded event can land before that
   // silent turn plays: the order is the event loop's, so this drives the
   // playback directly.
   it("plays a nudge the recording never saw as silence, and a steer landing in that turn as its own answer", async () => {
     const TASK = "c0ffee08";
     const BRIEF = "Goal: Check the card stack's contrast.";
     const DARK = "Check the dark theme too.";
-    const segment = (minute: number, input: string, text: string): CrewSegment => ({
+    const segment = (minute: number, input: string, text: string): StudioSegment => ({
       at: at(minute, 0),
       user: input,
       messages: [{ parts: [{ type: "text", text }], error: null }],
@@ -727,10 +727,10 @@ describe("the idle ladder on recorded time", () => {
     });
     const ids = new ReplayIds();
     ids.alias(TASK, TASK);
-    const fidelity = { played_crewmate_turns: 0, unrecorded_crewmate_turns: 0 };
-    const playback = new CrewPlayback({
+    const fidelity = { played_helper_turns: 0, unrecorded_helper_turns: 0 };
+    const playback = new StudioPlayback({
       ids,
-      crew: new Map([
+      studio: new Map([
         [
           TASK,
           {
@@ -749,7 +749,7 @@ describe("the idle ladder on recorded time", () => {
       aliasTask: () => {},
       recordedAnswer: () => undefined,
     });
-    playback.specs.set(TASK, { taskId: TASK } as CrewmateSpec);
+    playback.specs.set(TASK, { taskId: TASK } as HelperSpec);
     const session = playback.open({ owner: TASK } as SessionSpec);
     const said: string[] = [];
     session.subscribe((event) => {
@@ -767,12 +767,12 @@ describe("the idle ladder on recorded time", () => {
       vi.useRealTimers();
     }
     expect(said).toEqual(["The stack's contrast passes.", "Answering the dark theme."]);
-    expect(fidelity).toEqual({ played_crewmate_turns: 2, unrecorded_crewmate_turns: 1 });
+    expect(fidelity).toEqual({ played_helper_turns: 2, unrecorded_helper_turns: 1 });
   });
 });
 
 /**
- * The action catalog (FI3-515). The replay binds no app dispatcher, so
+ * The action catalog. The replay binds no app dispatcher, so
  * `app_state` and `app_change` answer from the recording, as the repo tools
  * they replaced still do for a recording from before them. A recorded
  * change answers an escalation only when it applied: a refusal is words.
@@ -791,37 +791,37 @@ describe("the action catalog in a recording", () => {
   async function appChangeAnswer(change: typeof CHANGE): Promise<string> {
     let appearance: unknown = { theme: "dark" };
     const dispatch = async (channel: string, args: unknown) => {
-      if (channel === "inf:settings:appearance:set") appearance = (args as unknown[])[0];
+      if (channel === "gm:settings:appearance:set") appearance = (args as unknown[])[0];
       return appearance;
     };
     const tool = createAppTools({
       dispatch: dispatch as CoreDispatch,
-      actor: () => ({ kind: "firstmate", wake: "other" }),
+      actor: () => ({ kind: "gm", wake: "other" }),
     }).find((candidate) => candidate.name === "app_change");
     if (!tool) throw new Error("app_change is missing from the app tools");
     return (await tool.run(change)).text;
   }
 
   /**
-   * A crewmate's report the whose-turn rule hands the Firstmate, which
-   * answered it by changing the theme; before it, a captain turn recorded
+   * A helper's report the whose-turn rule hands the GM, which
+   * answered it by changing the theme; before it, a person turn recorded
    * before the catalog changed a project through `configure_repo`.
    */
   function escalationAnsweredWith(change: typeof CHANGE, answer: string): string {
     const wake = frameServedInput([
-      { kind: "context", body: "[fm-op] context (not the user)\nrepos: []" },
+      { kind: "context", body: "[gm-op] context (not the user)\nrepos: []" },
       {
         kind: "wake",
-        body: `[fm-op] helper 1 reported on task ${TASK} "${TITLE}": ${EXCERPT}`,
-        origin: "crewmate-report",
+        body: `[gm-op] helper 1 reported on task ${TASK} "${TITLE}": ${EXCERPT}`,
+        origin: "helper-report",
       },
     ]).text;
     return recordings(
       [
         {
-          dir: ["firstmate", "sessions"],
+          dir: ["gm", "sessions"],
           lines: [
-            user(at(0, 1), captain("Make nimbus-api local-only.")),
+            user(at(0, 1), person("Make nimbus-api local-only.")),
             call(at(0, 2), "f1", "configure_repo", {
               repo_id: "repo-nimbus",
               delivery: "local-only",
@@ -838,7 +838,7 @@ describe("the action catalog in a recording", () => {
           ],
         },
         {
-          dir: ["crewmates", TASK, "sessions"],
+          dir: ["helpers", TASK, "sessions"],
           lines: [
             user(at(0, 5), `Goal: ${TITLE}.`),
             call(at(0, 6), "c1", "report", { text: EXCERPT }),
@@ -850,7 +850,7 @@ describe("the action catalog in a recording", () => {
     );
   }
 
-  // INF-751: the captain's words quoted as evidence apply on a report's wake;
+  // The person's words quoted as evidence apply on a report's wake;
   // a change with no ask behind it is refused.
   it.each([
     { recorded: "an applied change", change: CHANGE, handled: true },
@@ -862,8 +862,8 @@ describe("the action catalog in a recording", () => {
       try {
         const report = await replaySession(discoverSources({ name: "catalog", root }));
         expect(report.fidelity).toMatchObject({
-          recorded_captain_turns: 1,
-          replayed_captain_turns: 1,
+          recorded_person_turns: 1,
+          replayed_person_turns: 1,
           recorded_op_turns: 1,
           played_op_turns: 1,
           missing_tools: [],
@@ -880,21 +880,21 @@ describe("the action catalog in a recording", () => {
 });
 
 /**
- * The captain's own labels and surfaces (FI3-562): `flag_duplicate` runs
+ * The person's own labels and surfaces: `flag_duplicate` runs
  * against the replay's own cards, so its label reaches the duplicate metric,
  * while `personalize`, `install_plugin` and the knowledge pair answer from
  * the recording. None of them is a missing tool.
  */
-describe("the captain's labels and surfaces in a recording", () => {
-  const FIRST = "card-fm-1-a1b2c3";
-  const SECOND = "card-fm-2-d4e5f6";
+describe("the person's labels and surfaces in a recording", () => {
+  const FIRST = "card-gm-1-a1b2c3";
+  const SECOND = "card-gm-2-d4e5f6";
   const note = (title: string, body: string) => ({ standalone: true, title, body });
 
   function labelsAndSurfaces(): string {
     return recording(
-      ["firstmate", "sessions"],
+      ["gm", "sessions"],
       [
-        user(at(0, 1), captain("Is tonight's release ready?")),
+        user(at(0, 1), person("Is tonight's release ready?")),
         call(
           at(0, 2),
           "f1",
@@ -903,7 +903,7 @@ describe("the captain's labels and surfaces in a recording", () => {
         ),
         result(at(0, 3), "f1", "emit_card", `Card shown: Tonight's release is ready (${FIRST})`),
         said(at(0, 4), "Release ready."),
-        user(at(1, 1), captain("And can it ship this evening?")),
+        user(at(1, 1), person("And can it ship this evening?")),
         call(
           at(1, 2),
           "f2",
@@ -912,7 +912,7 @@ describe("the captain's labels and surfaces in a recording", () => {
         ),
         result(at(1, 3), "f2", "emit_card", `Card shown: Shipping this evening works (${SECOND})`),
         said(at(1, 4), "It can ship."),
-        user(at(2, 1), captain("That second card says the same as the first.")),
+        user(at(2, 1), person("That second card says the same as the first.")),
         call(at(2, 2), "f3", "flag_duplicate", {
           card_id: SECOND,
           duplicate_of: FIRST,
@@ -925,7 +925,7 @@ describe("the captain's labels and surfaces in a recording", () => {
           `Recorded card ${SECOND} as a duplicate of ${FIRST} and closed it.`,
         ),
         said(at(2, 4), "Closed the repeat."),
-        user(at(3, 1), captain("Take the usage panel away.")),
+        user(at(3, 1), person("Take the usage panel away.")),
         call(at(3, 2), "f4", "personalize", {
           action: "remove",
           surface: "usage",
@@ -938,7 +938,7 @@ describe("the captain's labels and surfaces in a recording", () => {
           "Usage is an app panel, so it is hidden rather than removed; app_change panel with visible true brings it back.",
         ),
         said(at(3, 4), "Usage hidden."),
-        user(at(4, 1), captain("Add the weather panel from npm, weather-panel.")),
+        user(at(4, 1), person("Add the weather panel from npm, weather-panel.")),
         call(at(4, 2), "f5", "install_plugin", {
           from: "npm",
           spec: "weather-panel",
@@ -951,7 +951,7 @@ describe("the captain's labels and surfaces in a recording", () => {
           '"Weather" by weather-panel 1.0.0 is fetched and checked. The user is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.',
         ),
         said(at(4, 4), "Asked on its card."),
-        user(at(5, 1), captain("Keep it known that releases leave on Thursdays.")),
+        user(at(5, 1), person("Keep it known that releases leave on Thursdays.")),
         call(at(5, 2), "f6", "knowledge", { action: "search", query: "release day" }),
         result(at(5, 3), "f6", "knowledge", 'No knowledge matched "release day".'),
         call(at(5, 4), "f7", "record_knowledge", {
@@ -965,7 +965,7 @@ describe("the captain's labels and surfaces in a recording", () => {
           at(5, 5),
           "f7",
           "record_knowledge",
-          "Recorded concept c-release-day (revision 1) in firstmate-3000.",
+          "Recorded concept c-release-day (revision 1) in gm-3000.",
         ),
         said(at(5, 6), "Kept."),
       ],
@@ -978,11 +978,11 @@ describe("the captain's labels and surfaces in a recording", () => {
     try {
       const report = await replaySession(discoverSources({ name: "labels", root }));
       expect(report.fidelity).toMatchObject({
-        recorded_captain_turns: 6,
-        replayed_captain_turns: 6,
+        recorded_person_turns: 6,
+        replayed_person_turns: 6,
         missing_tools: [],
       });
-      // The two notes share no words, so only the captain's label pairs them.
+      // The two notes share no words, so only the person's label pairs them.
       expect(report.details.duplicate_pairs).toEqual([]);
       expect(report.metrics.duplicate_card_pairs.value).toBe(1);
       expect(report.metrics.asks_without_action.value).toBe(0);
@@ -991,19 +991,19 @@ describe("the captain's labels and surfaces in a recording", () => {
     }
   }, 60_000);
 
-  it("answers a recorded call to every tool the Firstmate holds today", async () => {
-    const calls = FIRSTMATE_TOOLS.flatMap(({ name }, n) => [
+  it("answers a recorded call to every tool the GM holds today", async () => {
+    const calls = GM_TOOLS.flatMap(({ name }, n) => [
       call(at(0, 2), `t${n}`, name, {}),
       result(at(0, 2), `t${n}`, name, "Refused: nothing was asked."),
     ]);
     const root = recording(
-      ["firstmate", "sessions"],
-      [user(at(0, 1), captain("Try every tool once.")), ...calls, said(at(0, 3), "Tried.")],
+      ["gm", "sessions"],
+      [user(at(0, 1), person("Try every tool once.")), ...calls, said(at(0, 3), "Tried.")],
       {},
     );
     try {
       const report = await replaySession(discoverSources({ name: "every-tool", root }));
-      expect(report.fidelity).toMatchObject({ replayed_captain_turns: 1, missing_tools: [] });
+      expect(report.fidelity).toMatchObject({ replayed_person_turns: 1, missing_tools: [] });
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

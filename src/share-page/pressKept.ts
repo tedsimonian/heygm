@@ -13,16 +13,16 @@
 export const PRESS_KEPT_SCRIPT = `(function () {
   var press = null, clicked = false;
   function controlAt(target) {
-    var control = target && target.closest ? target.closest('[data-inf-vote-act],[data-inf-tradeoff-pick],[data-inf-vote-option],label,input[type=radio],input[type=checkbox]') : null;
+    var control = target && target.closest ? target.closest('[data-gm-vote-act],[data-gm-tradeoff-pick],[data-gm-vote-option],label,input[type=radio],input[type=checkbox]') : null;
     if (!control || control.tagName !== 'LABEL') return control;
     return control.control && /^(radio|checkbox)$/.test(control.control.type) ? control : null;
   }
   // Every drawing replaces the lines' buttons, so one pressed before it is the one that now does the same.
   function standing(control) {
     if (control.isConnected) return control;
-    return Array.prototype.find.call(document.querySelectorAll('[data-inf-vote-act]'), function (act) {
-      return act.getAttribute('data-inf-vote-act') === control.getAttribute('data-inf-vote-act') &&
-        act.getAttribute('data-inf-vote-name') === control.getAttribute('data-inf-vote-name');
+    return Array.prototype.find.call(document.querySelectorAll('[data-gm-vote-act]'), function (act) {
+      return act.getAttribute('data-gm-vote-act') === control.getAttribute('data-gm-vote-act') &&
+        act.getAttribute('data-gm-vote-name') === control.getAttribute('data-gm-vote-name');
     }) || null;
   }
   addEventListener('pointerdown', function (event) {

@@ -5,7 +5,7 @@ import { assertInstallerEnvironment } from "./installer-environment.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { notarizationRunner, notarizeArtifact, recordNotarizationNetwork } from "./notarize.ts";
 
-// The installer check's notarization (INF-816; docs/alpha.md, "Isolated signed
+// The installer check's notarization (docs/alpha.md, "Isolated signed
 // verification"): only in a disposable Actions Mac, each artifact uploaded
 // once, and each failed request's network state recorded beside its journal.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

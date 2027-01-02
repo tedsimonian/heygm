@@ -27,17 +27,17 @@ import type { UsageReporting } from "@shared/usage";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useLocalYes } from "../app/useLocalYes";
 import { Button } from "../design/core/Button";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
-import { approvalModeWords } from "./crewActionsWords";
 import { policySourceWords, useManagedPolicy } from "./policyLock";
 import { ROW_GAP, SECTION_GAP, SETTINGS_QUIET_TEXT, SectionLabel, SettingRow } from "./settingRows";
+import { approvalModeWords } from "./studioActionsWords";
 
 /**
  * Settings -> General's rows Set by your organization (docs/managed-policy.md,
- * "In Settings"): what the first mate's computer's administrator policy turns
+ * "In Settings"): what the GM's computer's administrator policy turns
  * off or limits, and from where. Shown only on a computer some source manages, as
- * read-only rows with no switch (the captain's answer "person-switch":
+ * read-only rows with no switch (the person's answer "person-switch":
  * managed computers only); a person changes nothing here. A computer whose
  * organization's managed Claude Code settings name a collector also has a
  * row naming its host, where usage and errors go (docs/usage-report.md).
@@ -177,8 +177,8 @@ export const keyWords = (
     describe: (effective) => headerWords((effective as EffectivePolicy).browserRequestHeaders),
   },
   allowedApprovalModes: {
-    title: m.settingsCrewActions,
-    // What the crew may run under, an unreadable source and review rules past their caps counted.
+    title: m.settingsStudioActions,
+    // What the studio may run under, an unreadable source and review rules past their caps counted.
     describe: (effective) =>
       m.settingsPolicyListAllowedOnly({
         items: allowedApprovalModes(effective as EffectivePolicy)
@@ -301,7 +301,7 @@ export function PolicyKeyRows<T extends PolicyRules>({
   words: { [K in keyof T]: PolicyKeyWords<T[K]> };
 }) {
   const effective = policy.effective as Record<string, unknown>;
-  // The policy is the first mate's computer's, so another computer's window names it.
+  // The policy is the GM's computer's, so another computer's window names it.
   const here = useHereAs();
   return Object.entries(rules).map(([key, rule]) => {
     const value = effective[key];

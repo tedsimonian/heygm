@@ -8,8 +8,8 @@ import {
   setupBlocks,
   setupRuns,
 } from "@shared/clientSetup";
-import { elapsedWords } from "@shared/crewTranscript";
 import * as m from "@shared/i18n/messages.generated";
+import { elapsedWords } from "@shared/studioTranscript";
 import { Button, StatusDot } from "../design";
 import { Blocks } from "../design/core/Blocks";
 import "./connectChips.css";
@@ -17,14 +17,14 @@ import "./connectChips.css";
 /** How far an install is: its blocks, the step it is on and how long it has run. */
 export function SetupProgress({ state }: { state: ClientSetupState }) {
   return (
-    <div className="fm-setup-progress">
+    <div className="gm-setup-progress">
       <Blocks
         value={setupBlocks(state)}
         of={SETUP_BLOCKS}
         label={clientSetupTitle(state)}
         words={clientSetupWords(state)}
       />
-      <div className="fm-setup-under">
+      <div className="gm-setup-under">
         <span role="status">{clientSetupWords(state)}</span>
         <span aria-hidden="true">{elapsedWords(state.running)}</span>
       </div>
@@ -52,17 +52,17 @@ export function InstallRow({
   const { step } = state;
   if (setupRuns(state))
     return (
-      <div className="fm-setup-row" data-client-setup={step}>
+      <div className="gm-setup-row" data-client-setup={step}>
         <b>{name}</b>
         <SetupProgress state={state} />
       </div>
     );
   const failed = step === "failed";
   return (
-    <div className="fm-setup-row" data-client-setup={step}>
-      <div className="fm-setup-said">
+    <div className="gm-setup-row" data-client-setup={step}>
+      <div className="gm-setup-said">
         <b>{name}</b>
-        <span className="fm-setup-line">
+        <span className="gm-setup-line">
           <StatusDot
             tone={failed ? "danger" : signedIn ? "ok" : "warn"}
             label={clientSetupTitle(state)}

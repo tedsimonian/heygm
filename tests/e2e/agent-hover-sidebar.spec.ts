@@ -3,7 +3,6 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { RAIL_CONTENTS_SELECTOR } from "../../src/renderer/src/plugins/railRoom";
 import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
 import { agentHoverFixture, HOVER_COUNTS, HOVER_NOTE, HOVER_PLAN } from "./agentHoverFixture";
-import { nextFrame } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { clearOfLosses, expectClearOf, intersects, resizeWindow, within } from "./layout";
 import { movePanelTo } from "./panelLayout";
@@ -24,20 +23,21 @@ import {
   rowSummaryBody,
   showRecordTab,
 } from "./rails";
+import { nextFrame } from "./studio";
 import { focusOn, pressKey } from "./windowKeys";
 
-/** Issue #44 and the accepted review: real crewmate summaries stay readable
+/** Issue #44 and the accepted review: real helper summaries stay readable
  * beside both rails, or above them only when no clear placement exists.
  * Fleet paint behind the rails remains intentional. Real panel frames need
  * the desktop shell; task facts and pairing come from their existing owners.
  */
 const TITLE =
   "Keep keyboard focus on the selected result when a background refresh updates the task board";
-const summarySelector = "[data-crew-target] ~ div [data-crew-summary]";
+const summarySelector = "[data-studio-target] ~ div [data-studio-summary]";
 const LANGUAGES = ["en", "ar"] as const;
 
 async function stageAnchors(page: Page) {
-  return page.locator("[data-crew-model-anchor][data-painted]").evaluateAll((elements) =>
+  return page.locator("[data-studio-model-anchor][data-painted]").evaluateAll((elements) =>
     elements.flatMap((element) => {
       const { x, y } = element.getBoundingClientRect();
       // The name attaches just above its glyph. This point stays inside
@@ -47,13 +47,13 @@ async function stageAnchors(page: Page) {
         return [];
       const hit = document.elementFromPoint(point.x, point.y);
       if (hit?.closest("[data-rail]")) return [];
-      const id = element.getAttribute("data-crew-model-anchor");
+      const id = element.getAttribute("data-studio-model-anchor");
       if (!id) throw new Error("The painted helper anchor has no task");
-      // Another crewmate's name can cover this glyph. Point only where
+      // Another helper's name can cover this glyph. Point only where
       // the browser can deliver input to this task, not that other name.
-      const named = hit?.closest("[data-crew-model-name], [data-crew-mark]");
+      const named = hit?.closest("[data-studio-model-name], [data-studio-mark]");
       const owner =
-        named?.getAttribute("data-crew-model-name") ?? named?.getAttribute("data-crew-mark");
+        named?.getAttribute("data-studio-model-name") ?? named?.getAttribute("data-studio-mark");
       if (owner && owner !== id) return [];
       return [{ ...point, id }];
     }),
@@ -84,7 +84,7 @@ async function language(page: Page, choice: (typeof LANGUAGES)[number]) {
   await expect(page.locator("html")).toHaveAttribute("lang", choice);
   // The positioned anchor has no box; wait for its actual button instead.
   await expect(
-    page.locator("[data-crew-model-anchor][data-painted] [data-crew-model-name]").first(),
+    page.locator("[data-studio-model-anchor][data-painted] [data-studio-model-name]").first(),
   ).toBeVisible();
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible();
   await nextFrame(page);
@@ -192,9 +192,9 @@ async function expectRetainedPlan(
   size: { width: number; height: number },
 ) {
   const { page, app } = launched;
-  const id = await summary.getAttribute("data-crew-summary");
+  const id = await summary.getAttribute("data-studio-summary");
   if (!id) throw new Error("The pointed summary has no task");
-  const target = page.locator(`[data-crew-model-name="${id}"]`);
+  const target = page.locator(`[data-studio-model-name="${id}"]`);
   // Keyboard focus preserves the same inspected task while the viewport
   // moves its glyph away from the stationary pointer.
   await focusOn(target);
@@ -208,7 +208,7 @@ async function expectRetainedPlan(
       await resizeWindow(app, page, next);
       await nextFrame(page);
       await expect(summary).toBeVisible();
-      await expect(summary).toHaveAttribute("data-crew-summary", id);
+      await expect(summary).toHaveAttribute("data-studio-summary", id);
       expect(
         await mounted.evaluate((element) => element.isConnected),
         "Moving between summary holders must retain the loaded card",
@@ -258,9 +258,9 @@ async function hoverNearRail(
     await page.mouse.move(anchor.x, anchor.y);
     const summary = page.locator(summarySelector);
     await expect(summary).toBeVisible();
-    await expect(summary).toHaveAttribute("data-crew-summary", anchor.id);
+    await expect(summary).toHaveAttribute("data-studio-summary", anchor.id);
     await expect(summary).toContainText(HOVER_NOTE);
-    await expect(page.locator("[data-crew-target]")).toBeVisible();
+    await expect(page.locator("[data-studio-target]")).toBeVisible();
     await nextFrame(page);
     const { outside, covered } = await summaryPlace(page);
     expect(outside, "The summary stays inside the window").toEqual([]);
@@ -277,7 +277,7 @@ async function hoverNearRail(
         await heroShot(app, page, {
           name: "fleet-hover-sidebar",
           region: summary,
-          anchors: [page.locator("[data-crew-target]")],
+          anchors: [page.locator("[data-studio-target]")],
           ready: async () => {
             await page.mouse.move(anchor.x, anchor.y);
             await expect(summary).toBeVisible();
@@ -289,7 +289,7 @@ async function hoverNearRail(
   return overlays;
 }
 
-test("crewmate summaries clear both rails in both text directions", async () => {
+test("helper summaries clear both rails in both text directions", async () => {
   const launched = await launchApp({ ...agentHoverFixture(TITLE), withMockProvider: true });
   try {
     await prepare(launched);
@@ -353,7 +353,7 @@ test("a held summary clears a growing prompt under reduced motion", async () => 
     if (!lower) throw new Error("No helper clear of the prompt");
     await page.mouse.move(lower.x, lower.y);
     const summary = page.locator(summarySelector);
-    await expect(summary).toHaveAttribute("data-crew-summary", lower.id);
+    await expect(summary).toHaveAttribute("data-studio-summary", lower.id);
     await expect(summary).toContainText(HOVER_NOTE);
     const prompt = page.locator("[data-prompt-dock]");
     await expectClearOf(page, summary, prompt, ...(await controls(page)));
@@ -383,7 +383,7 @@ test("a held summary clears a growing prompt under reduced motion", async () => 
       intersects(beforeSummary, afterPrompt),
       "The grown prompt reaches the summary's old place",
     ).toBe(true);
-    await expect(summary).toHaveAttribute("data-crew-summary", lower.id);
+    await expect(summary).toHaveAttribute("data-studio-summary", lower.id);
     await expectClearOf(page, summary, prompt, ...(await controls(page)));
   } finally {
     await launched.close();
@@ -428,7 +428,7 @@ test("a tall summary stays above sidebars only when the smallest window leaves n
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((task) => task.status === "active");
     if (!task) throw new Error("No live task with dependency keys");
-    const target = page.locator(`[data-crew-model-name="${task.id}"]`);
+    const target = page.locator(`[data-studio-model-name="${task.id}"]`);
     await focusOn(target);
     await pressKey(target, "Enter");
     await expectRecordBody(page);
@@ -437,7 +437,7 @@ test("a tall summary stays above sidebars only when the smallest window leaves n
       page,
       linkedTaskKeys(recordFrame(page).locator('[data-record-section="timeline"]')).first(),
     );
-    const summary = keySummary(page).locator("[data-crew-summary]");
+    const summary = keySummary(page).locator("[data-studio-summary]");
     await expect(summary).toBeVisible();
     expect(await clearOfLosses(page, summary)).toEqual([]);
     if (process.env.HOVER_EVIDENCE)
@@ -463,14 +463,14 @@ const CLOCKS = [
 ];
 
 for (const kind of ["create-slot", "more"] as const) {
-  test(`crewmate summaries stay readable beside the real ${kind} rail control`, async () => {
+  test(`helper summaries stay readable beside the real ${kind} rail control`, async () => {
     const fixture = agentHoverFixture(TITLE, { createSlot: kind === "create-slot" });
     if (kind === "more") seedClockPanels(fixture.userDataDir, CLOCKS);
     const launched = await launchApp({ ...fixture, withMockProvider: true });
     try {
       await prepare(launched, kind !== "more");
       // Every panel beside More is folded to its header and reserves no room
-      // (docs/crew-stage.md, "The room the panels leave"). Tasks folds too, so
+      // (docs/studio-stage.md, "The room the panels leave"). Tasks folds too, so
       // the board stands in the middle and some of it is clear of this rail;
       // beside an open Tasks it slides under the headers, out of the pointer's reach.
       if (kind === "more") {

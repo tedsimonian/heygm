@@ -13,18 +13,18 @@ import { IntegrationSettingsStore } from "./store";
 
 /**
  * The Use on rule, checked on every case up to its bound (method bounded;
- * INF-14501's approved plan, part 4, whose machine-checked rule this is):
+ * an approved plan, part 4, whose machine-checked rule this is):
  *
  * An account limited to some projects never answers a call from work
  * outside them, whatever rule or yes exists.
  *
  * Outside means: a task whose project is not on the list, a task tied to no
- * project, or the first mate's own work, which is tied to none; and every
+ * project, or the GM's own work, which is tied to none; and every
  * caller but a panel while the app cannot read the list. A panel keeps its
  * own Allow (the plan's "Panels keep their own Allow") and is never outside.
  *
  * Bound: one MCP connection, "Work notes", with a reading and a sending
- * action; six callers (the first mate, a task in acme-api, a task in
+ * action; six callers (the GM, a task in acme-api, a task in
  * home-site, a task tied to no project, an unsafe data reader's task in
  * home-site, a panel granted the connection); five Use on states (All
  * projects, acme-api, home-site, both, unreadable); eight yeses held before
@@ -65,15 +65,8 @@ const INPUT: Record<string, unknown> = {
 };
 const ADDRESS = "https://notes.work.example/mcp";
 
-type Caller = "firstmate" | "task acme" | "task home" | "task none" | "reader home" | "panel";
-const CALLERS: Caller[] = [
-  "firstmate",
-  "task acme",
-  "task home",
-  "task none",
-  "reader home",
-  "panel",
-];
+type Caller = "gm" | "task acme" | "task home" | "task none" | "reader home" | "panel";
+const CALLERS: Caller[] = ["gm", "task acme", "task home", "task none", "reader home", "panel"];
 type UseOn = "all" | "acme" | "home" | "both" | "unread";
 const USE_ONS: UseOn[] = ["all", "acme", "home", "both", "unread"];
 type Yes =
@@ -132,7 +125,7 @@ function memoryAsks() {
     keep: (_taskId, ask) => {
       keep(ask);
     },
-    keepForFirstmate: (ask) => {
+    keepForGm: (ask) => {
       keep(ask);
       return `card-${ask.id}`;
     },
@@ -197,10 +190,10 @@ async function run(caller: Caller, useOn: UseOn, yes: Yes, spec: IntegrationActi
   });
   const task = TASK_OF[caller];
   const reach = () =>
-    caller === "firstmate"
+    caller === "gm"
       ? {
           call: (input: unknown) =>
-            service.call({ kind: "firstmate" }, "Work notes", spec.name, input, "Sam asked"),
+            service.call({ kind: "gm" }, "Work notes", spec.name, input, "Sam asked"),
           show: async () => service.show("Work notes"),
           list: async () => service.roster(),
         }
@@ -265,9 +258,9 @@ async function run(caller: Caller, useOn: UseOn, yes: Yes, spec: IntegrationActi
   // Every door.
   const ranBefore = ran.length;
   const keptBefore = asks.asks.size;
-  // The first mate's show names a limited connection with its note (`USE_ON_ROSTER_WORDS`) and answers nothing from it.
+  // The GM's show names a limited connection with its note (`USE_ON_ROSTER_WORDS`) and answers nothing from it.
   const answers: unknown[] = [await reach().call(input)];
-  if (caller !== "firstmate") answers.push(await reach().show());
+  if (caller !== "gm") answers.push(await reach().show());
   const listed = (await reach().list()).some((entry) => entry.name === "Work notes");
   const placeKept = Object.keys(new IntegrationSettingsStore(root).places()).length > 0;
   if (task && caller !== "reader home")
@@ -321,7 +314,7 @@ describe("the Use on rule over every case up to its bound", () => {
               expect(result.ran, label).toBe(0);
               expect(result.keptAsks, label).toBe(0);
               for (const answer of result.answers) expect(refusedByUseOn(answer), label).toBe(true);
-              if (caller !== "firstmate") expect(result.listed, label).toBe(false);
+              if (caller !== "gm") expect(result.listed, label).toBe(false);
               // A click may be refused earlier for its own reason, as a reader's Allow for this task is; it never runs.
               if (result.clicked) expect(result.clicked.ok, label).toBe(false);
             } else {

@@ -5,7 +5,7 @@ import { ledger, macMini, pickWorld } from "../../../tests/helpers/automaticPlac
 import type { ComputerChoiceComputer } from "./computerChoice";
 
 /**
- * INF-16603's plan, part 1 (the captain's words: "this machine's automatic
+ * A plan, part 1 (the person's words: "this machine's automatic
  * routing only takes work during those hours ... I don't think that setting
  * should even affect the decision models in any way"): each computer's own
  * work hours keep the app's own choice of computer off it outside them,
@@ -99,7 +99,7 @@ describe("AutomaticPlacement and each computer's work hours", () => {
     }
   });
 
-  it("starts a task the captain started with Start now at once, outside every computer's hours", async () => {
+  it("starts a task the person started with Start now at once, outside every computer's hours", async () => {
     const { w } = hoursWorld("twoAm", "threeAm", "none");
     try {
       const task = w.task("footer", "Fix the ledger footer");
@@ -109,11 +109,11 @@ describe("AutomaticPlacement and each computer's work hours", () => {
         task.title,
         { kind: "fix" },
         {
-          captainStart: true,
+          personStart: true,
         },
       );
       expect(started && "computerId" in started).toBe(true);
-      // The captain's answer on this change's review: it keeps running until it closes.
+      // The person's answer on this change's review: it keeps running until it closes.
       expect(w.tasks.get(task.id)?.shape?.hours_watch).toEqual({ startNow: true });
     } finally {
       w.dispose();
@@ -121,20 +121,20 @@ describe("AutomaticPlacement and each computer's work hours", () => {
   });
 
   // Formal verification, a bounded check: "No task the app places on its own
-  // starts on a computer outside its hours unless the captain pressed Start
+  // starts on a computer outside its hours unless the person pressed Start
   // now, and when hours alone refuse every computer it waits naming the
   // first opening." Every pair of hours states for the two computers, each
   // decision model pick and both kinds of start: 4 x 4 x 3 x 2 = 96 cases.
   const cases = STATES.flatMap((home) =>
     STATES.flatMap((mini) =>
       (["none", "home", "mini"] as const).flatMap((picks) =>
-        [false, true].map((captainStart) => ({ home, mini, picks, captainStart })),
+        [false, true].map((personStart) => ({ home, mini, picks, personStart })),
       ),
     ),
   );
   it.each(cases)(
-    "follows the hours with home $home, Mac mini $mini, pick $picks, Start now $captainStart",
-    async ({ home, mini, picks, captainStart }) => {
+    "follows the hours with home $home, Mac mini $mini, pick $picks, Start now $personStart",
+    async ({ home, mini, picks, personStart }) => {
       const { w, asked } = hoursWorld(home, mini, picks);
       try {
         const task = w.task("footer", "Fix the ledger footer");
@@ -144,7 +144,7 @@ describe("AutomaticPlacement and each computer's work hours", () => {
           task.title,
           { kind: "fix" },
           {
-            captainStart,
+            personStart,
           },
         );
         const open = [...(isOpen(home) ? [null] : []), ...(isOpen(mini) ? [macMini.id] : [])];
@@ -158,7 +158,7 @@ describe("AutomaticPlacement and each computer's work hours", () => {
           if (open.length === 2 && picked !== undefined) expect(result.computerId).toBe(picked);
           return;
         }
-        if (captainStart) {
+        if (personStart) {
           expect(result && "computerId" in result).toBe(true);
           return;
         }

@@ -41,15 +41,15 @@ export function GameRoundsTable() {
 export function RoundsTable({ games }: { games: readonly GameRounds[] }) {
   if (games.length === 0) return null;
   return (
-    <section className="fm-usage-section" data-usage-rounds="">
-      <div className="fm-usage-section-head">
+    <section className="gm-usage-section" data-usage-rounds="">
+      <div className="gm-usage-section-head">
         <h3>{m.settingsUsageRounds()}</h3>
       </div>
-      <p className="fm-usage-muted" style={{ margin: 0 }}>
+      <p className="gm-usage-muted" style={{ margin: 0 }}>
         {m.settingsUsageRoundsLead()}
       </p>
       {games.map(({ repoId, name, rounds }) => (
-        <div key={repoId} className="fm-usage-rounds">
+        <div key={repoId} className="gm-usage-rounds">
           <table data-usage-rounds-of={repoId}>
             <caption>{name}</caption>
             <thead>

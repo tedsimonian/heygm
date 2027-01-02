@@ -9,7 +9,7 @@ import { secretUseFailureSchema } from "./secretUseFailure";
  */
 
 /**
- * The captain's secrets as a task on another computer lists them: each
+ * The person's secrets as a task on another computer lists them: each
  * one's reference, name, saved version and environment label, and nothing
  * else - no value, receipt or use crosses to that computer.
  */
@@ -167,7 +167,7 @@ export const placedSecretTakeAnswerSchema = z.union([
   z.strictObject({
     values: z.record(z.string(), z.string()),
     /**
-     * The captain allowed it for its task on its card: bind it again in place
+     * The person allowed it for its task on its card: bind it again in place
      * and start it where it is (docs/secrets.md, "Allow for this task"), only
      * to a computer listing `secret-first-run-in-place`.
      */
@@ -191,7 +191,7 @@ const placedKeptSecretSchema = z.strictObject({
  * names, places, the references it replaces, a reason, the asker's own id
  * and, from a computer whose home lists `secret-ask-how`, its how-to, or the
  * withdrawal of a waiting ask by that id. It never carries a value:
- * the captain types it into the home's own card. Each repeats safely: asking
+ * the person types it into the home's own card. Each repeats safely: asking
  * again with a waiting ask's id raises nothing new.
  */
 export const placedSecretAskInputSchema = z.discriminatedUnion("op", [
@@ -208,7 +208,7 @@ export const placedSecretAskInputSchema = z.discriminatedUnion("op", [
         }),
       )
       .min(1),
-    /** How the captain gets the secrets, an HTML fragment the home checks and draws (`secret-ask-how.md`). */
+    /** How the person gets the secrets, an HTML fragment the home checks and draws (`secret-ask-how.md`). */
     how: z.string().optional(),
   }),
   z.strictObject({ op: z.literal("cancel"), id: z.string().min(1) }),
@@ -243,9 +243,9 @@ const placedSecretGiveStatusSchema = z.strictObject({
   variable: z.string().optional(),
 });
 /**
- * What the home answers at once: the ask waiting for the captain, already
+ * What the home answers at once: the ask waiting for the person, already
  * kept with its references, or unavailable with the home's words; whether
- * a withdrawal found a waiting ask; or a status read's answer. Whether the captain kept it reaches the
+ * a withdrawal found a waiting ask; or a status read's answer. Whether the person kept it reaches the
  * task once, through its inbox.
  */
 export const placedSecretAskAnswerSchema = z.union([
@@ -328,7 +328,7 @@ const placedBringReadsSchema = z.enum(["value", "lines", "env0", "json"]);
  * secrets from another tool there (`secret-brings-elsewhere.md`;
  * docs/secrets.md, "Bringing secrets from another tool"). `bring` raises
  * the home's own card for a source bound there; `next` waits for the
- * captain's press and answers what to run and read, `deliver` sends what it
+ * person's press and answers what to run and read, `deliver` sends what it
  * read once, and `status` and `cancel` take the asker's id. Only `deliver`
  * carries values, each in base64, and only for the names `next` asked for.
  */
@@ -426,9 +426,9 @@ const placedBringEndedSchema = z.union([
 ]);
 
 /**
- * What the home answers: a bring waiting for the captain or unavailable with
+ * What the home answers: a bring waiting for the person or unavailable with
  * the home's words; its status; whether a withdrawal found it waiting; what
- * to run and read once the captain pressed, `wait` to ask again, or `over`
+ * to run and read once the person pressed, `wait` to ask again, or `over`
  * once the bring ended; and `ok` for a delivery.
  */
 export const placedSecretBringAnswerSchema = z.union([

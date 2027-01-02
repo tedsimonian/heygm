@@ -1,11 +1,11 @@
 import { cpSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
 import type { FreshAuthentication } from "../../src/core/secrets/approvals";
 import { STANDBY_COPY, STANDBY_DIR } from "../../src/core/standby/keeper";
 import { readSealedSecrets } from "../../src/core/standby/sealedSecrets";
 import { STANDBY_WORDS } from "../../src/core/standby/words";
+import { joinHome } from "../../src/core/workMode/join";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { secretName } from "../../src/shared/secretNames";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, secretsNamed } from "../../src/shared/secrets";
@@ -15,7 +15,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import type { LaunchedApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
@@ -24,21 +24,21 @@ import { shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * The first mate's Secrets kept with a copy on another computer (INF-4207
+ * The GM's Secrets kept with a copy on another computer (an earlier task
  * piece 10, decisions 10 and 11; docs/devices.md, "Secrets on a computer that
  * keeps a copy"). The home is the built app on a scratch data folder with
  * stand-in Secrets custody and confirmation; Mac mini and Mac Studio are two
  * work modes in this process, each joined as another Mac, each with a
- * stand-in lock custody and its own stand-in confirmation. The captain keeps a
+ * stand-in lock custody and its own stand-in confirmation. The person keeps a
  * copy on both and keeps Secrets on Mac mini alone, confirming there once.
- * A changed secret reaches Mac mini's copy. Then a first mate starts from Mac
+ * A changed secret reaches Mac mini's copy. Then a GM starts from Mac
  * mini's copy, as a takeover starts one, with Mac mini's lock, and runs an
  * approved use with the changed value and no restore by hand.
  *
  * Promised result: Mac mini's Ready list reads its Secrets kept after one
  * confirmation there; Mac Studio was never asked and holds no lock; Mac
- * mini's copy carries the changed value sealed; the first mate started from
- * that copy sends the changed value on the captain's Allow once, with no
+ * mini's copy carries the changed value sealed; the GM started from
+ * that copy sends the changed value on the person's Allow once, with no
  * saved decision carried over.
  * Data: an invented calendar credential, changed once; a broker whose
  * transport records what it would send instead of reaching the network.
@@ -54,7 +54,7 @@ const CHANGED = ["ya29", "invented-standby-calendar-changed"].join(".");
 const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
@@ -89,7 +89,7 @@ async function computer(home: LaunchedApp, name: string): Promise<Computer> {
       return true;
     },
   };
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -112,7 +112,7 @@ async function computer(home: LaunchedApp, name: string): Promise<Computer> {
 
 const copyOf = (there: Computer) => join(there.dataDir, STANDBY_DIR, STANDBY_COPY);
 
-/** The home's own Settings keeps the secret, as the captain enters it. */
+/** The home's own Settings keeps the secret, as the person enters it. */
 async function keepSecret(home: LaunchedApp, value: string): Promise<void> {
   await home.app.evaluate(
     async (_electron, { secret, value }) => {
@@ -129,7 +129,7 @@ async function keepSecret(home: LaunchedApp, value: string): Promise<void> {
   );
 }
 
-test("Secrets kept with a copy: confirmed once there, sealed with each change, and an approved use runs on a first mate started from that copy", async () => {
+test("Secrets kept with a copy: confirmed once there, sealed with each change, and an approved use runs on a GM started from that copy", async () => {
   test.setTimeout(300_000);
   const env = { ...MACBOOK, HEYGM_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) };
   const home = await launchSecrets({ env });
@@ -200,7 +200,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
       .not.toBe(before);
   });
 
-  // The takeover itself: the home stops, and a first mate starts on Mac mini
+  // The takeover itself: the home stops, and a GM starts on Mac mini
   // from its copy, with Mac mini's own lock and a Secrets custody of its own.
   for (const run of runs.splice(0)) await run.stop();
   await home.close();
@@ -215,7 +215,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
   });
   apps.push(newHome);
 
-  await test.step("the first mate started from the copy runs an approved use with the changed value", async () => {
+  await test.step("the GM started from the copy runs an approved use with the changed value", async () => {
     const { app, page } = newHome;
     await app.evaluate(async (_electron, ref) => {
       const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;

@@ -13,12 +13,12 @@ const SEED_LOOK: ShareLook = { style: "", language: "en" };
 
 /** The card's thread, and the Share panel's first preview, built by the core before any choice. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:card-links:preview", [CARD_ID, null, SEED_LOOK]],
+  ["gm:cards:thread", [CARD_ID]],
+  ["gm:card-links:preview", [CARD_ID, null, SEED_LOOK]],
 ];
 
 /**
- * A crewmate's decision a person could share: a path in its words, so the panel lists a private detail, and two
+ * A helper's decision a person could share: a path in its words, so the panel lists a private detail, and two
  * buttons a stranger could vote on.
  */
 export default function seed(
@@ -29,12 +29,12 @@ export default function seed(
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title,
       body:
-        `<p>The checkout rounds tax twice. The cause is in <code class="inf-mono">${path}</code>.</p>` +
+        `<p>The checkout rounds tax twice. The cause is in <code class="gm-mono">${path}</code>.</p>` +
         "<p>Round once, at the end, or keep both and show the rounding line?</p>",
       status: "ready",
       createdAt: Date.now(),

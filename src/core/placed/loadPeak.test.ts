@@ -6,12 +6,12 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LoadLine, type LoadPeak, PEAK_WAIT_MS } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-10486 part run-peak-line, the captain's pick "callers can size later runs from what
+// An earlier task part run-peak-line, the person's pick "callers can size later runs from what
 // they used" (#740: a busy Linux work computer booked about 65 GiB for runs that used about
 // 16.6 GiB). The line keeps the most memory each running run's programs held, writes it in
 // the run's exited and release journal entries, and answers it to the run's wrapper when its
 // program ends (docs/heavy-runs.md, "Asking and running" and "The journal").
-// Fixture: recorded Mac ps rows: a crewmate's shell (4210) runs the outer wrapper (4301),
+// Fixture: recorded Mac ps rows: a helper's shell (4210) runs the outer wrapper (4301),
 // which started the run's group leader (4302); the 14-processor reading with 9.5 idle, so a
 // 4-processor, 2 GiB run starts at its first claim.
 
@@ -62,7 +62,7 @@ async function started() {
   });
   lines.push(line);
   line.observe(reading, rows);
-  const run = await line.forTask("INF-10498").claim({ pid: GROUP, demand });
+  const run = await line.forTask("HGM-10498").claim({ pid: GROUP, demand });
   if (run.state !== "running" || !run.id) throw new Error("the run starts at its first claim");
   const journal = () => readLoadJournal(dir);
   return {
@@ -147,7 +147,7 @@ describe("a run's measured peak", () => {
           f.late(sizes.late);
         } else if (event === "ask") {
           held = false;
-          answer = await f.line.forTask("INF-10498").peak(CALLER);
+          answer = await f.line.forTask("HGM-10498").peak(CALLER);
         } else {
           if (held && !ended) measure(sizes[event]);
           else held = false;
@@ -166,7 +166,7 @@ describe("a run's measured peak", () => {
   it("says a run that ended before any reading was not measured", async () => {
     const f = await started();
     f.end();
-    const answer = await f.line.forTask("INF-10498").peak(CALLER);
+    const answer = await f.line.forTask("HGM-10498").peak(CALLER);
     expect(answer).toEqual({ id: f.id, demand, readings: 0, ended: true });
     expect(await f.release()).toMatchObject({ readings: 0 });
     expect(await f.release()).not.toHaveProperty("peakBytes");
@@ -182,7 +182,7 @@ describe("a run's measured peak", () => {
       peakBytes: 3 * gib,
       readings: 2,
     });
-    const asked = f.line.forTask("INF-10498").peak(CALLER);
+    const asked = f.line.forTask("HGM-10498").peak(CALLER);
     await vi.advanceTimersByTimeAsync(PEAK_WAIT_MS + 200);
     expect(await asked).toEqual({
       id: f.id,
@@ -200,10 +200,10 @@ describe("a run's measured peak", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "Date"] });
     const f = await started();
     f.read(2 * 1024 * 1024);
-    const cancelled = f.line.forTask("INF-10498").cancel(f.id);
+    const cancelled = f.line.forTask("HGM-10498").cancel(f.id);
     await vi.waitFor(() => expect(f.signals).toEqual(["SIGTERM"]));
     f.end();
-    const answer = await f.line.forTask("INF-10498").peak(CALLER);
+    const answer = await f.line.forTask("HGM-10498").peak(CALLER);
     expect(answer).toEqual({
       id: f.id,
       demand,
@@ -222,7 +222,7 @@ describe("a run's measured peak", () => {
     const f = await started();
     f.read(2 * 1024 * 1024);
     f.end();
-    await expect(f.line.forTask("INF-24").peak(CALLER)).rejects.toThrow(
+    await expect(f.line.forTask("HGM-24").peak(CALLER)).rejects.toThrow(
       "This task has no run started by that process in this computer's line.",
     );
     expect(await f.release()).toBeUndefined();
@@ -230,7 +230,7 @@ describe("a run's measured peak", () => {
 });
 
 describe("whether a run's wrapper hears that its task cancelled it", () => {
-  // INF-15530: on Windows a cancel ends every program in a run's job with status 143, and
+  // On Windows a cancel ends every program in a run's job with status 143, and
   // Git Bash reads one of its own programs ended that way, such as a script or its sleep, as
   // exiting 0, so the run's wrapper exited 0 with no ended line; it now learns the cancel from
   // its peak answer (docs/heavy-runs.md, "Cancelling a run").
@@ -263,12 +263,12 @@ describe("whether a run's wrapper hears that its task cancelled it", () => {
         const f = await started();
         f.read(2 * 1024 * 1024);
         if (!running) f.leaveHelper(7980);
-        const cancel = f.line.forTask("INF-10498").cancel(f.id);
+        const cancel = f.line.forTask("HGM-10498").cancel(f.id);
         await vi.waitFor(() => expect(f.signals).toEqual(["SIGTERM"]));
         let asked: Promise<LoadPeak> | undefined;
         for (const event of order) {
           if (event === "end") f.end();
-          else if (event === "ask") asked = f.line.forTask("INF-10498").peak(CALLER);
+          else if (event === "ask") asked = f.line.forTask("HGM-10498").peak(CALLER);
           else if (event === "pass") f.pass();
           else await vi.advanceTimersByTimeAsync(1_000);
         }

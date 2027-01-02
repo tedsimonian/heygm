@@ -20,7 +20,7 @@ import {
 } from "./macUpdates";
 import { releaseSource } from "./releaseSource";
 
-// The captain's "why would it not go through by itself?": a MacBook's app failed to follow
+// The person's "why would it not go through by itself?": a MacBook's app failed to follow
 // its home and nothing on disk said why. Each failed try now keeps its own error on the
 // computer that tried, and the words it says name what its error's typed facts say.
 
@@ -43,7 +43,7 @@ const checksum = () =>
   });
 
 function checker(version = "0.8.3") {
-  const dataRoot = scratchDir("inf-mac-update-failures-");
+  const dataRoot = scratchDir("gm-mac-update-failures-");
   saveMacUpdateChannel(dataRoot, "stable");
   const driver = {
     installation: { kind: "direct" as const },
@@ -231,7 +231,7 @@ describe("an error's own words, as the record keeps them", () => {
 
 describe("the update failure record file", () => {
   it("keeps the newest lines in written order, 0600 in a 0700 folder", async () => {
-    const folder = join(scratchDir("inf-update-failures-"), "logs");
+    const folder = join(scratchDir("gm-update-failures-"), "logs");
     const record = new UpdateFailureRecord(join(folder, "update-failures.jsonl"), 3);
     const line = (n: number): UpdateFailureLine => ({
       at: new Date(n * 1000).toISOString(),

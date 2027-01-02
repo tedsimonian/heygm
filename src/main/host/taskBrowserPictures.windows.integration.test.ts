@@ -6,13 +6,13 @@ import { _electron, type ElectronApplication } from "@playwright/test";
 import electronPath from "electron";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import type { CrewmateBrowser, TaskBrowsers } from "../../core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../core/browser/taskBrowsers";
 import { TASK_BROWSER_PAGE } from "../../shared/taskBrowser";
 import { ENGINE_SWITCH } from "./engineChoice";
 
 /**
  * The built-in engine's pictures on Windows, one after another on a fresh
- * page and after a scroll (outside issue #540, reproduced by INF-11788):
+ * page and after a scroll (outside issue #540, reproduced by an earlier task):
  * Windows never answered a never-shown window's first screenshot, and then
  * every other one, so pictures alternated. The real core and Electron host
  * run in a bare Electron; `tests/e2e/task-browser-pictures.spec.ts` checks
@@ -104,7 +104,7 @@ describe.runIf(process.platform === "win32")(
       await new Promise((done) => server?.close(done));
     });
 
-    const call = (method: keyof CrewmateBrowser, input: unknown = {}) =>
+    const call = (method: keyof HelperBrowser, input: unknown = {}) =>
       (app as ElectronApplication).evaluate(
         async (_electron, args) => {
           const driver = (globalThis as Held).__picturesProbe.browsers.forTask("pictures");

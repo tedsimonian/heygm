@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { googleWaits, namesDailyLimit, nextPacificMidnight } from "./waits";
 
 /**
- * INF-7264's spec for the fix to Gmail's daily allowance running out each
+ * An earlier task's spec for the fix to Gmail's daily allowance running out each
  * morning: "On a 429 with no usable Retry-After, wait before the next Gmail
  * request, doubling from 1 minute to at most 1 hour, and clear the wait on
  * the next answer", and "when Google names the daily limit, wait until the

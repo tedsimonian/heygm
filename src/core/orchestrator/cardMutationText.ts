@@ -5,7 +5,7 @@ import type { OwnCardWrite } from "./cardEmit";
  * The tool text of one shared-card write (docs/card-threads.md, "Shared
  * cards"), read from the typed result the host saved, so the words never
  * claim more than the write did: a refusal says nothing changed, a held
- * write says when the captain sees it, and no receipt says it was read.
+ * write says when the person sees it, and no receipt says it was read.
  */
 export function cardMutationText(mutation: CardMutation): string {
   const card = mutation.title ? `"${mutation.title}" (${mutation.cardId})` : mutation.cardId;
@@ -57,14 +57,14 @@ export function cardMutationText(mutation: CardMutation): string {
 }
 
 /**
- * Who wrote a thread line, as the crewmate or first mate reading a receipt
+ * Who wrote a thread line, as the helper or GM reading a receipt
  * or refusal about it is told: its contributor's label, or, for a line its
- * card's own answerer wrote, which carries none, the first mate or the
+ * card's own answerer wrote, which carries none, the GM or the
  * card's author.
  */
 export function lineWriterWords(line: CardMessage): string {
   // i18n-exempt: served only to the agent reading the receipt or refusal
-  return line.contributor?.label ?? (line.who === "firstmate" ? "your GM" : "the card's author");
+  return line.contributor?.label ?? (line.who === "gm" ? "your GM" : "the card's author");
 }
 
 export function heldLineWords(mutation: CardMutation): string {
@@ -75,7 +75,7 @@ export function heldLineWords(mutation: CardMutation): string {
 }
 
 /**
- * What the first mate's thread line on its own card did (INF-5202), so it
+ * What the GM's thread line on its own card did, so it
  * never writes the same answer twice: empty when the write added no line.
  */
 export function ownCardLineWords(write: OwnCardWrite): string {
@@ -84,7 +84,7 @@ export function ownCardLineWords(write: OwnCardWrite): string {
 
 /**
  * Whether a write added a thread line alone that ends no question: on someone
- * else's card, a comment (INF-8644), or a clarification once that card closed.
+ * else's card, a comment, or a clarification once that card closed.
  */
 export function isCommentLine(mutation: CardMutation): boolean {
   return (
@@ -96,24 +96,24 @@ export function isCommentLine(mutation: CardMutation): boolean {
 }
 
 /**
- * What answering true did on the first mate's comment line on someone else's
+ * What answering true did on the GM's comment line on someone else's
  * card, and the messages typed to it in the main message box that the line
  * leaves open, each with no answering card up and no work running. Told only
- * "a comment; it ends no question", a first mate took such a line for its
- * answer, and the message got its retry (INF-16917).
+ * "a comment; it ends no question", a GM took such a line for its
+ * answer, and the message got its retry.
  */
 export function answeringOnCommentWords(open: readonly { id: string; excerpt: string }[]): string {
-  // i18n-exempt: a receipt served only to the first mate
+  // i18n-exempt: a receipt served only to the GM
   const mark = "Your answering true did nothing: a line on someone else's card marks no answer.";
   const left = open.map(
     (ask) =>
-      // i18n-exempt: a receipt served only to the first mate
+      // i18n-exempt: a receipt served only to the GM
       ` Your line does not answer the user's message ${ask.id} ("${ask.excerpt}"), typed to you in the main message box, which is still open: send your own card with answering true to answer it.`,
   );
   return `${mark}${left.join("")}`;
 }
 
-/** What the thread line a write added does to the captain's questions. */
+/** What the thread line a write added does to the person's questions. */
 function lineWords(
   mutation: Pick<
     CardMutation,

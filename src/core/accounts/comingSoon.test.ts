@@ -388,7 +388,7 @@ describe("the card asking to move off Antigravity", () => {
   });
 });
 
-// The ask: Antigravity comes back for crewmates, and the card that asked its
+// The ask: Antigravity comes back for helpers, and the card that asked its
 // sign-ins to move is withdrawn.
 describe("the card asking to move off a provider on again", () => {
   it("comes down once the provider is on, and no new one goes up", () => {

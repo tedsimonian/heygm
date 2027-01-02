@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { needsReference, secretName } from "./secretNames";
 
-// Intent: the captain's INF-1109 Secrets UX request requires unmistakable
-// identities, and INF-1690's piece 1 lists saved decisions in plain sentences
+// Intent: the person's an earlier task Secrets UX request requires unmistakable
+// identities, and an earlier task lists saved decisions in plain sentences
 // on the Secrets page. A saved decision must never appear to name a different
 // secret.
 const entries = [

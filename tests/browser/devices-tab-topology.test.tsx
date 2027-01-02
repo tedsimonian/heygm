@@ -22,7 +22,7 @@ import { freshHome } from "./freshHome";
 import { openSettingsPlace } from "./settingsPlaces";
 import { openWindow } from "./window";
 
-// INF-4938: the same physical device and confirmation are selected in each
+// The same physical device and confirmation are selected in each
 // layout; live contact is not work readiness, and saved addresses aren't live.
 test("pages known peers and opens each one's own page, and shows fewer on a narrow map", async () => {
   const peers: DeviceView[] = [
@@ -41,14 +41,14 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
     })),
   ];
   const bridge = fakeBridge(await freshHome());
-  bridge.answer("inf:devices:list", () => peers);
-  bridge.answer("inf:devices:addresses", () => ({
+  bridge.answer("gm:devices:list", () => peers);
+  bridge.answer("gm:devices:addresses", () => ({
     ...ADDRESSES,
     addresses: [...ADDRESSES.addresses, { address: "100.101.8.7", network: "private" }],
   }));
   const copy = { deviceId: MINI.id, state: "away", copyAt: 1 } as const;
-  bridge.answer("inf:standby:list", () => ({ standbys: [copy] }));
-  bridge.answer("inf:standby:saved-addresses", (id) =>
+  bridge.answer("gm:standby:list", () => ({ standbys: [copy] }));
+  bridge.answer("gm:standby:saved-addresses", (id) =>
     id === MINI.id
       ? [
           { address: "192.168.1.51:47623", network: "local" },
@@ -129,17 +129,17 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
     m.settingsDevicesMapAway(),
   );
   expect(document.querySelector('[data-device-select="fleet-0"] [data-contact]')).toBeNull();
-  expect((await shown('[data-device-select="studio"] .fm-topology-progress')).textContent).toBe(
+  expect((await shown('[data-device-select="studio"] .gm-topology-progress')).textContent).toBe(
     m.settingsDevicesMapWaitingForWork(),
   );
   const ways = await shown("[data-device-ways]");
   expect(ways.querySelector("[data-device-way]")?.getAttribute("data-device-way")).toBe("private");
-  expect(bridge.requests("inf:standby:saved-addresses")).toEqual([]);
+  expect(bridge.requests("gm:standby:saved-addresses")).toEqual([]);
   await userEvent.click(page.getByRole("button", { name: "Next", exact: true }));
   expect(
     (await shown('[data-device-select="fleet-1"] [data-contact="live"]')).textContent,
   ).toContain(m.settingsDevicesMapWorkNotReady());
-  expect((await shown('[data-device-select="fleet-1"] .fm-topology-progress')).textContent).toBe(
+  expect((await shown('[data-device-select="fleet-1"] .gm-topology-progress')).textContent).toBe(
     m.settingsDevicesSettingUp(),
   );
   // Each page keeps this computer in the middle, with four others around it.
@@ -162,7 +162,7 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
   await shown('[data-device-removing="mini"]');
   await page.getByRole("button", { name: "Keep it", exact: true }).click();
   await gone("[data-device-removing]");
-  bridge.push("inf:standby:views", { standbys: [] });
+  bridge.push("gm:standby:views", { standbys: [] });
   await gone("[data-device-saved-addresses]");
 
   // Every device stands in List, a phone with its handset, and a narrow window shows fewer on the map
@@ -184,7 +184,7 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
   await userEvent.click(await rowAction("mini", "remove"));
   await shown('[data-device-removing="mini"]');
   bridge.push(
-    "inf:devices",
+    "gm:devices",
     peers.filter((peer) => peer.id !== MINI.id),
   );
   await gone('[data-device-row="mini"]');
@@ -199,7 +199,7 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
   };
   const withMini = (device: DeviceView) =>
     peers.map((peer) => (peer.id === device.id ? device : peer));
-  bridge.push("inf:devices", withMini(local));
+  bridge.push("gm:devices", withMini(local));
   await selectDevice("mini");
   await gone('[data-device-removing="mini"]');
   await userEvent.click(
@@ -208,15 +208,15 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
     }),
   );
   await shown('[data-device-address-change="mini"]');
-  bridge.push("inf:devices", withMini({ ...local, heldOnLocalNetwork: false }));
+  bridge.push("gm:devices", withMini({ ...local, heldOnLocalNetwork: false }));
   await gone('[data-device-address-change="mini"]');
   const restored = { ...local, name: "Workshop" };
-  bridge.push("inf:devices", withMini(restored));
+  bridge.push("gm:devices", withMini(restored));
   await expect
     .poll(() => document.querySelector('[data-device-row="mini"]')?.textContent)
     .toContain(restored.name);
   expect(document.querySelector('[data-device-address-change="mini"]')).toBeNull();
-  expect(bridge.requests("inf:devices:remove")).toEqual([]);
+  expect(bridge.requests("gm:devices:remove")).toEqual([]);
 
   // The longest words keep the map too, with fewer computers on a page.
   // Use the same mounted window: this browser fixture installs a single bridge.
@@ -231,7 +231,7 @@ test("pages known peers and opens each one's own page, and shows fewer on a narr
     // A new language draws Settings again from its first page.
     await gone("[data-devices]");
     await openSettingsPlace("devices");
-    bridge.push("inf:devices", localized);
+    bridge.push("gm:devices", localized);
     await openDevicesPage("network");
     await shown('[data-layout="map"]');
     const next = page.getByRole("button", { name: m.settingsDevicesMapNext(), exact: true });

@@ -4,13 +4,13 @@ import type { HomeRead } from "../browserFreshHome";
 
 const CARD_ID = "card-note-got-it-language";
 
-/** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+/** The card's thread, empty until the person replies, read when the card shows. */
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; body: string };
 
 /**
- * A lone note of the first mate's, the only card on the stack. The home that
+ * A lone note of the GM's, the only card on the stack. The home that
  * reads it speaks English, so the note's button reaches the window in English
  * beside the facts it was worded from.
  */
@@ -19,8 +19,8 @@ export default function seed(userDataDir: string, { title, body }: Words): void 
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 25,
       title,
       body: `<p>${body}</p>`,

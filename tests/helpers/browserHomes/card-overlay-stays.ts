@@ -9,11 +9,11 @@ const MOST = 3;
 
 /** Each card's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [`stays-${i + 1}`],
 ]);
 
-/** The first mate's decisions, the first on top, each with no thread yet and two choices. */
+/** The GM's decisions, the first on top, each with no thread yet and two choices. */
 export default function seed(userDataDir: string, { titles }: Input): void {
   const db = openDatabase(userDataDir);
   try {
@@ -21,8 +21,8 @@ export default function seed(userDataDir: string, { titles }: Input): void {
     for (const [i, title] of titles.entries())
       cards.upsert({
         id: `stays-${i + 1}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 50 - i,
         title,
         body: `<p>Decision ${i + 1} of the overlay's stack.</p>`,

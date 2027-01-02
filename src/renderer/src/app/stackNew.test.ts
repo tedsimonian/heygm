@@ -13,7 +13,7 @@ import {
 import { useShellStore } from "./store";
 import { card, DECIDE, resetShell } from "./storeTestKit";
 
-describe('"N new" on the stack (INF-4541)', () => {
+describe('"N new" on the stack', () => {
   const ready = (id: string, overrides: Partial<Card> = {}) =>
     card({ id, status: "ready", body: id, createdAt: 1_000_000_000_000, ...overrides });
   const state = () => useShellStore.getState();
@@ -25,7 +25,7 @@ describe('"N new" on the stack (INF-4541)', () => {
   beforeEach(reset);
   afterEach(reset);
 
-  // INF-4541: "N new" shows the first new card in the pager's order besides the shown one.
+  // "N new" shows the first new card in the pager's order besides the shown one.
   it("shows each new card in the pager's order, then stays when no other card is new", () => {
     const a = ready("a", { actions: DECIDE, seen: true });
     const b = ready("b", { actions: DECIDE, seen: true });
@@ -42,7 +42,7 @@ describe('"N new" on the stack (INF-4541)', () => {
     expect(shownId()).toBe("d");
   });
 
-  // INF-4547 review, the captain's answer: "Skip cards a press already showed until your computer
+  // An earlier task review, the person's answer: "Skip cards a press already showed until your computer
   // confirms them", with "the existing client-side optimistic prediction" (the intent table's seen).
   it("walks on through the new cards before the owner's seen marks come back", () => {
     const shared = (id: string, update = `${id}-1`) =>
@@ -89,8 +89,8 @@ describe('"N new" on the stack (INF-4541)', () => {
     expect(state().unreadCardIds).toEqual(["b", "c", "d"]);
   });
 
-  // INF-4547 review: with no sighting at all (the owner out of reach), each press still reaches a
-  // new card it has not shown. INF-8231 gap 6, the captain's pick "Change the code: the Mac stops
+  // An earlier task review: with no sighting at all (the owner out of reach), each press still reaches a
+  // new card it has not shown. The person's pick "Change the code: the Mac stops
   // after one pass too": once each new card was shown and drew it stops rather than going round,
   // so seen marks that never land cannot keep it looping.
   it("shows each new card once and then stops, with no sightings", () => {
@@ -119,8 +119,8 @@ describe('"N new" on the stack (INF-4541)', () => {
     expect(newCardIndex(shown, state().cardIndex, state().unreadCardIds, state().newPass)).toBe(-1);
   });
 
-  // INF-8231 gap 6's approved plan: "returns once to a card passed before its body drew, as the
-  // phone does" (docs/ios.md, INF-7399), since nobody read that card.
+  // An approved plan: "returns once to a card passed before its body drew, as the
+  // phone does" (docs/ios.md), since nobody read that card.
   it("comes back once to a card it passed before its body drew, then stops", () => {
     const shared = (id: string) =>
       ready(id, {
@@ -145,7 +145,7 @@ describe('"N new" on the stack (INF-4541)', () => {
     expect(pressed).toEqual(["b", "c", "d", "c", "c", "c"]);
   });
 
-  // INF-8231 gap 6, as the phone's rule (docs/ios.md, INF-7399): a card update that arrives after
+  // As the phone's rule (docs/ios.md): a card update that arrives after
   // the pass is new to "N new" again, and so is a card that arrives new after it.
   it("shows a card again after the pass once a newer update of it arrives, and a card new since", () => {
     const shared = (id: string, update = `${id}-1`) =>
@@ -178,7 +178,7 @@ describe('"N new" on the stack (INF-4541)', () => {
   });
 });
 
-// INF-8231 gap 6, as a rule for every stack: with no seen mark landing, "N new" from any shown
+// As a rule for every stack: with no seen mark landing, "N new" from any shown
 // entry first shows each other new entry once, in the pager's order; then it comes back once to
 // each new entry it passed before its body drew, and to nothing else, and then shows nothing.
 // A seeded loop over generated stacks (the project adds no property-test package).

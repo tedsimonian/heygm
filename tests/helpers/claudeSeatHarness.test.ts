@@ -46,7 +46,7 @@ function turnInATool(sessionId: string): string {
   ].join("");
 }
 
-// INF-802: both steer tests that wait on clientRecords stalled for their whole
+// Both steer tests that wait on clientRecords stalled for their whole
 // 15 s on hosted Linux. The client makes its transcript only when it first
 // writes, after the wait began, and goes on writing in bursts; Node 24.21's
 // recursive watch there read a new file before watching it, so a burst that
@@ -61,7 +61,7 @@ describe("clientRecords", () => {
       const home = scratchDir("heygm-client-records-");
       const box = {
         configDir: join(home, ".claude"),
-        cwd: join(home, "firstmate", "home"),
+        cwd: join(home, "gm", "home"),
         onCleanup: (release: () => void) => onTestFinished(release),
       };
       const sessionId = randomUUID();

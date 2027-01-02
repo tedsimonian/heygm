@@ -1,9 +1,9 @@
 # A task list is compact, and side_effect finds waiting tasks
 
-INF-9156's fix 1, from the captain's Start on its selected fixes.
-An outside intake round treated three issues with work under way as new, because the first mate built the round's list of waiting tasks from a `text` search whose answer came back cut.
+From the person's Start on its selected fixes.
+An outside intake round treated three issues with work under way as new, because the GM built the round's list of waiting tasks from a `text` search whose answer came back cut.
 Its 15 rows came to about 36 KB: each list row carried its goal, policies, waits and every relation, and the search also matched every round's long goal.
-The first mate's runtime keeps about 9.8 KB of a tool answer, from its start and end, so the waiting tasks in the middle were missed.
+The GM's runtime keeps about 9.8 KB of a tool answer, from its start and end, so the waiting tasks in the middle were missed.
 
 A `tasks` list row is now the task's key, status, title, waiting line and closing reason; a by-key read gives everything else, unchanged.
 A list of 30 waiting tasks now fits in well under the runtime's 9.8 KB.
@@ -18,7 +18,7 @@ Each rule this revision adds names its one home:
 - What `side_effect` selects is the `side_effect` parameter.
 - How Suggest tags reads tasks now that a list row has no goal or date is step 1 of its note (`tagSuggestionNote`).
 
-Removed or altered served sentences (`node scripts/served-sentences.ts`), for the first mate and the crewmate alike:
+Removed or altered served sentences (`node scripts/served-sentences.ts`), for the GM and the helper alike:
 
 1. tool tasks
    - Before: Beyond context: key/task_id, kind/status/title/project, parent/blockers/blocked tasks/children, ready/wait; no bodies.

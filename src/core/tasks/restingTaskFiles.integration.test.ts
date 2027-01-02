@@ -19,10 +19,10 @@ import {
 import { basename, dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
 import { hostEnv } from "../hostEnv";
 import { appPathsFor } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { git } from "../workspace/git";
 import { unsharedBytes } from "../workspace/macFiles";
 import { cleanFiles, shareFiles } from "../workspace/sharedFiles";
@@ -83,7 +83,7 @@ const commit = (work: string) =>
 async function setup(options: Partial<RestingTaskFilesOptions>) {
   const root = realpathSync(scratchDir("heygm-resting-"));
   const work = join(root, "worktrees", "task-1");
-  const temp = join(root, "crewmates", "task-1", "temp");
+  const temp = join(root, "helpers", "task-1", "temp");
   mkdirSync(temp, { recursive: true });
   mkdirSync(work, { recursive: true });
   await git(work, ["init", "--quiet", "--initial-branch", "main"]);
@@ -208,7 +208,7 @@ describe("when a task's files may be freed", () => {
   /** A computer with these tasks, each with a cache in its temporary folder, and which still have theirs. */
   async function several(ids: string[], options: Partial<RestingTaskFilesOptions>) {
     const root = realpathSync(scratchDir("heygm-resting-several-"));
-    const temp = (id: string) => join(root, "crewmates", id, "temp");
+    const temp = (id: string) => join(root, "helpers", id, "temp");
     for (const id of ids) cache(join(temp(id), "swift-build"));
     const { files } = await setup({
       tasks: () => ids.map((id) => ({ id, work: null, temp: temp(id) })),
@@ -268,8 +268,8 @@ describe("which tasks a computer lists for the pass", () => {
     seedTask(tasks, { id: "in-place", title: "in place", status: "idle", worktreeDir: own });
     seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
     const turn = (file: string) =>
-      tasks.turns.setSessionFile("copy", join(paths.crewmatesDir, "copy", "sessions", file), {
-        file: join(paths.crewmatesDir, "copy", "sessions", file),
+      tasks.turns.setSessionFile("copy", join(paths.helpersDir, "copy", "sessions", file), {
+        file: join(paths.helpersDir, "copy", "sessions", file),
         computer: "here",
         device_id: null,
         provider: null,
@@ -282,8 +282,8 @@ describe("which tasks a computer lists for the pass", () => {
     turn("two.jsonl");
 
     expect(homeRestingTasks(tasks, paths)).toEqual([
-      { id: "copy", work, temp: join(paths.crewmatesDir, "copy", "temp") },
-      { id: "in-place", work: null, temp: join(paths.crewmatesDir, "in-place", "temp") },
+      { id: "copy", work, temp: join(paths.helpersDir, "copy", "temp") },
+      { id: "in-place", work: null, temp: join(paths.helpersDir, "in-place", "temp") },
     ]);
     expect(homeLastWorked(tasks, "copy")).toBe(NOW + 5_000);
     expect(homeLastWorked(tasks, "in-place")).toBeNull();
@@ -336,7 +336,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
       undefined,
       "heygm/resting",
     );
-    const temp = join(paths.crewmatesDir, "resting1", "temp");
+    const temp = join(paths.helpersDir, "resting1", "temp");
     mkdirSync(temp, { recursive: true });
     const second = join(temp, "before");
     await git(work, ["worktree", "add", "--quiet", "--detach", second, "HEAD"]);
@@ -377,7 +377,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
     expect([...copies, edited].map(seen)).toEqual(before);
     expect(await git(work, ["status", "--porcelain"])).toBe(status);
     expect(await git(second, ["status", "--porcelain"])).toBe("");
-    expect(readdirSync(join(paths.crewmatesDir, "resting1"))).toEqual(["temp"]);
+    expect(readdirSync(join(paths.helpersDir, "resting1"))).toEqual(["temp"]);
   });
 
   it("puts back at the app's next start what could not go back before it quit", async () => {

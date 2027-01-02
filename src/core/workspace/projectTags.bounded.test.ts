@@ -16,7 +16,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * folder with complete history, `tipsHolding` counts a tag's commit as
  * holding a commit exactly when that commit is in the tag's history, the tag
  * commit itself included. It answers every tag of a look at once since the
- * freeze diagnosis of INF-15439, where asking git about each tag in turn
+ * freeze diagnosis of an earlier task, where asking git about each tag in turn
  * started thousands of processes at an app start.
  *
  * Every history of up to `BOUND` commits, each commit with up to two parents

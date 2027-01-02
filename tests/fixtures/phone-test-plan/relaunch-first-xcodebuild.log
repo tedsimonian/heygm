@@ -138,7 +138,7 @@ objc[12143]: Class UIAccessibilityLoaderWebShared is implemented in both /privat
     t =    16.60s     Synthesize event
     t =    16.89s     Wait for com.heygm.app to idle
     t =    16.97s Checking existence of `"last-turn-you" StaticText`
-INF-1735 relaunch pair 1
+HGM-1735 relaunch pair 1
     t =    17.43s Terminate com.heygm.app:12173
 2026-11-15 02:35:40.758 xcodebuild[12140:70663] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
 2026-11-15 02:35:40.759 xcodebuild[12140:70663] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).

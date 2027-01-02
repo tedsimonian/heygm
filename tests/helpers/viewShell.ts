@@ -14,7 +14,7 @@ import { type OwnCore, ownCore, ownUpdates, stops } from "./shellStandIns";
 /**
  * A shell that becomes a view of another Mac (docs/view.md), over the real
  * connection and pairing with a stand-in for this Mac's own core: the one
- * src/main/shell.test.ts, src/main/shell.firstMates.test.ts and
+ * src/main/shell.test.ts, src/main/shell.gms.test.ts and
  * src/main/shell.signIn.test.ts share.
  */
 /** What a test reads and drives of the shell `viewShell` made. */
@@ -97,7 +97,7 @@ export function viewShell(
     },
     restartWindows,
     relaunch,
-    // A test may stand in its own links to the first mates it keeps.
+    // A test may stand in its own links to the GMs it keeps.
     view: more.view ?? {
       link: (options) =>
         new HomeLink({

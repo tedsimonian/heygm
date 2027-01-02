@@ -173,7 +173,7 @@ export class RecordReadEngine {
 /**
  * Reads one rowid-bounded slice of `table` (including its payload column when
  * indexed expressions decode JSON) so the OS page cache holds the table before
- * the main connection runs `CREATE INDEX` (INF-9443, INF-9464).
+ * the main connection runs `CREATE INDEX`.
  */
 function warmTableChunk(
   db: AppDatabase,

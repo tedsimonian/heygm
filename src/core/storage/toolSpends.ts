@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import {
   USAGE_TOOLS_MAX,
   type UsageTool,
@@ -7,7 +7,7 @@ import {
 } from "@shared/usage";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
-import { FIRSTMATE_USAGE_TASK_ID } from "./usageDays";
+import { GM_USAGE_TASK_ID } from "./usageDays";
 import { localDate, periodStart, type UsageStore } from "./usageStore";
 
 /**
@@ -30,7 +30,7 @@ export function toolLabel(name: string): string {
 /** Adds one finished call to its day; a write that fails loses the count, never the turn. */
 export function recordToolSpend(
   db: AppDatabase,
-  event: Extract<FmEvent, { type: "tool_end" }>,
+  event: Extract<GmEvent, { type: "tool_end" }>,
   at: number,
 ): void {
   const { spend } = event;
@@ -104,14 +104,14 @@ export function toolSpends(usage: UsageStore, query: UsageToolsQuery, now: numbe
     `SELECT c.task_id, c.tool, c.skill, c.calls, c.failed, c.tokens
      FROM tool_days c LEFT JOIN tasks t ON t.id = c.task_id
      WHERE c.day >= @from
-       AND (@scope = 'all' OR @scope = CASE WHEN c.task_id = @firstmate THEN 'firstmate'
+       AND (@scope = 'all' OR @scope = CASE WHEN c.task_id = @gm THEN 'gm'
                                             WHEN t.id IS NOT NULL THEN 'task' ELSE 'other' END)
        AND (@project IS NULL OR t.project_id = @project)
        AND (@task IS NULL OR t.key = @task)`,
   ).all({
     from,
     scope: query.scope,
-    firstmate: FIRSTMATE_USAGE_TASK_ID,
+    gm: GM_USAGE_TASK_ID,
     project: query.project ?? null,
     task: query.task ?? null,
   }) as ToolDay[];

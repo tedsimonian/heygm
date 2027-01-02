@@ -1,35 +1,35 @@
 /**
- * The app's Decline on a decision (INF-3108, the captain's approved plan:
- * "Decline" on every open decision by the first mate or a crewmate, except
+ * The app's Decline on a decision (the person's approved plan:
+ * "Decline" on every open decision by the GM or a helper, except
  * merge cards and decisions whose author marked its own way to say no;
- * kept as the captain's answer "no to every choice"; its author hears one
+ * kept as the person's answer "no to every choice"; its author hears one
  * message; an answer task closes as answered unless the card continues).
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts): the crewmate emits a card through its own
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts): the helper emits a card through its own
  * tool, and the test reads the card as shown, the record and what the
- * crewmate heard.
+ * helper heard.
  */
 import { CARD_LEAVE, DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
-import { NEW_CHOICES_WORDS } from "./captainWakes";
-import type { CrewmateSpec } from "./crewSession";
+import { NEW_CHOICES_WORDS } from "./personWakes";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-/** A started crewmate task, read-only (an answer task) when asked. */
-async function crewmateTask(readOnly: boolean) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, {
+/** A started helper task, read-only (an answer task) when asked. */
+async function helperTask(readOnly: boolean) {
+  const helper = fakeHelper();
+  const h = setup(helper, {
     ...(readOnly
       ? {
           classifier: {
@@ -54,16 +54,16 @@ async function crewmateTask(readOnly: boolean) {
         },
   );
   await tick();
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
-  /** The crewmate's turn ends: the card it emitted goes on the stage. */
+  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
+  /** The helper's turn ends: the card it emitted goes on the stage. */
   const endTurn = async () => {
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
   };
   const shown = () =>
     h.supervisor.cards.snapshot().find((card) => card.taskId === taskId) as Card | undefined;
-  return { ...h, crewmate, taskId, emitCard, endTurn, shown };
+  return { ...h, helper, taskId, emitCard, endTurn, shown };
 }
 
 const CHECKLIST_QUESTION = {
@@ -72,8 +72,8 @@ const CHECKLIST_QUESTION = {
 };
 
 describe("the app's Decline", () => {
-  it("sits on a crewmate's decision, and pressing it steers the crewmate once with no to every choice", async () => {
-    const h = await crewmateTask(false);
+  it("sits on a helper's decision, and pressing it steers the helper once with no to every choice", async () => {
+    const h = await helperTask(false);
     await h.emitCard.run({
       ...CHECKLIST_QUESTION,
       actions: [
@@ -92,23 +92,23 @@ describe("the app's Decline", () => {
     });
     // The saved card never holds it: the app adds it to the card it shows.
     expect(h.cardStore.get(card.id)?.actions.map((action) => action.id)).toEqual(["short", "full"]);
-    // The crewmate's turn has ended, so the captain's answer starts its next one.
-    const prompts = h.crewmate.promptCalls.length;
-    const steers = h.crewmate.steer.mock.calls.length;
+    // The helper's turn has ended, so the person's answer starts its next one.
+    const prompts = h.helper.promptCalls.length;
+    const steers = h.helper.steer.mock.calls.length;
     h.supervisor.cardActions.act(card.id, DECLINE_ACTION_ID);
     await tick();
     expect(h.shown()).toBeUndefined();
-    expect(h.crewmate.steer.mock.calls.length).toBe(steers);
-    const heard = h.crewmate.promptCalls.slice(prompts);
+    expect(h.helper.steer.mock.calls.length).toBe(steers);
+    const heard = h.helper.promptCalls.slice(prompts);
     expect(heard).toHaveLength(1);
-    // Several choices: the crewmate is asked for new ones, not told a plain no.
+    // Several choices: the helper is asked for new ones, not told a plain no.
     expect(heard[0]).toContain(NEW_CHOICES_WORDS);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", closedReason: null });
   });
 
-  // INF-9684 part decline-words: Decline means "none of these choices", and the captain's typed words say why.
-  it("delivers the new Decline words with the captain's typed words and refuses firstmate close without naming a dismiss", async () => {
-    const h = await crewmateTask(false);
+  // An earlier task part decline-words: Decline means "none of these choices", and the person's typed words say why.
+  it("delivers the new Decline words with the person's typed words and refuses gm close without naming a dismiss", async () => {
+    const h = await helperTask(false);
     await h.emitCard.run({
       ...CHECKLIST_QUESTION,
       actions: [
@@ -119,19 +119,17 @@ describe("the app's Decline", () => {
     await h.endTurn();
     const card = h.shown() as Card;
     expect(card.corner?.restWords).toBe(CARD_LEAVE.decision.restWords);
-    expect(() => h.supervisor.cards.close(card.id, { kind: "firstmate" })).toThrow(
+    expect(() => h.supervisor.cards.close(card.id, { kind: "gm" })).toThrow(
       /Decline or a choice[\s\S]*reply[\s\S]*Decline ends it/,
     );
-    expect(() => h.supervisor.cards.close(card.id, { kind: "firstmate" })).not.toThrow(
-      /user dismisses/i,
-    );
-    const prompts = h.crewmate.promptCalls.length;
-    const words = "INF-9001 already moved the launch to the full checklist";
+    expect(() => h.supervisor.cards.close(card.id, { kind: "gm" })).not.toThrow(/user dismisses/i);
+    const prompts = h.helper.promptCalls.length;
+    const words = "HGM-9001 already moved the launch to the full checklist";
     h.supervisor.cardActions.act(card.id, DECLINE_ACTION_ID, "chrome", {
       answers: [{ name: "anything_else", values: [], changed: true, written: words }],
     });
     await tick();
-    const heard = h.crewmate.promptCalls.slice(prompts);
+    const heard = h.helper.promptCalls.slice(prompts);
     expect(heard).toHaveLength(1);
     expect(heard[0]).toContain("none of the choices");
     expect(heard[0]).toContain("settled elsewhere");
@@ -140,7 +138,7 @@ describe("the app's Decline", () => {
   });
 
   it("closes an answer task as answered", async () => {
-    const h = await crewmateTask(true);
+    const h = await helperTask(true);
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({ deliverable: "answer" });
     await h.emitCard.run({
       ...CHECKLIST_QUESTION,
@@ -156,7 +154,7 @@ describe("the app's Decline", () => {
   });
 
   it("stays off a decision whose author marked its own way to say no", async () => {
-    const h = await crewmateTask(false);
+    const h = await helperTask(false);
     await h.emitCard.run({
       ...CHECKLIST_QUESTION,
       actions: [
@@ -173,14 +171,14 @@ describe("the app's Decline", () => {
   });
 
   it("stays off a merge card", async () => {
-    const h = await crewmateTask(false);
+    const h = await helperTask(false);
     h.supervisor.cards.put({
       id: "card-merge-checklist",
       taskId: h.taskId,
-      author: "crewmate",
+      author: "helper",
       title: "Merge the tidier checklist",
       body: "<p>The checklist reads in one pass.</p>",
-      meta: "crew",
+      meta: "studio",
       status: "ready",
       priority: 10,
       createdAt: Date.now(),

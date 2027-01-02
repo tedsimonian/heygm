@@ -11,7 +11,7 @@ export type WaitGraph = {
  * Before accepting waiter → prerequisite, follow only current, live waits
  * back to waiter: the `blocks` edges into each task, its standing baseline
  * waits, and its own live parts, since a parent closes only once its parts
- * have (INF-3167, the loop INF-3140 found: a parent waiting on its own
+ * have (the loop an earlier task found: a parent waiting on its own
  * part). The host's delivery children (a review, a repair assessment) hold
  * no parent's close and so count for nothing here.
  */
@@ -45,8 +45,8 @@ export function liveWaitCycle(
 }
 
 /**
- * The refusal's words, served to the first mate and the crew alike
- * (INF-3167, the captain's choice A): every wait holds the waiter's start
+ * The refusal's words, served to the GM and the studio alike
+ * (the person's choice A): every wait holds the waiter's start
  * and merge until the other task closes, and a task waits on its own
  * parts, so the loop is repaired by reshaping the work, never by a wait
  * that holds nothing. Two repairs of failing checks keep the one-owner way.

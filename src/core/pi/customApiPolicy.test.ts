@@ -262,12 +262,12 @@ describe("extra request headers", () => {
   });
 });
 
-// INF-3100: a proxy app answering a public API's name with a 198.18.0.0/15
-// stand-in made the form refuse with no reason. The captain asked that it say
+// A proxy app answering a public API's name with a 198.18.0.0/15
+// stand-in made the form refuse with no reason. The person asked that it say
 // what DNS answered and let the person make an exception for that address.
 describe("an exception for an address whose DNS answers no class holds", () => {
   it("keeps the answers a refusal was made for, each with its kind of network", () => {
-    // What a fake-IP proxy answered for opencode.ai in INF-3100's reproduction.
+    // What a fake-IP proxy answered for opencode.ai in an earlier task's reproduction.
     const answers = ["198.18.0.42", "2606:4700:10::6814:2011"];
     let refused: unknown;
     try {

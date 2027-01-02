@@ -8,9 +8,9 @@ import {
 import { PanelReadFailures } from "./panelReadFailures";
 
 /*
- * The captain's plan for the panel status mark: the reads of their own panels
- * that keep failing are counted, the first mate hears each once, and Ask the
- * first mate tells it once. A panel added from elsewhere, a runbook's and a
+ * The person's plan for the panel status mark: the reads of their own panels
+ * that keep failing are counted, the GM hears each once, and Ask the
+ * GM tells it once. A panel added from elsewhere, a runbook's and a
  * draft are their makers' to fix.
  */
 
@@ -65,7 +65,7 @@ function failTwice(h: ReturnType<typeof harness>, id = "growth", slice = id): vo
 }
 
 describe("PanelReadCounting", () => {
-  it("counts the captain's own live panel and tells the first mate once, naming its code's version", () => {
+  it("counts the person's own live panel and tells the GM once, naming its code's version", () => {
     const growth = panel();
     const h = harness([growth]);
     h.counting.restart("growth", "growth", "p1");
@@ -116,7 +116,7 @@ describe("PanelReadCounting", () => {
     expect(h.counting.lines(growth)).toEqual({});
   });
 
-  it("tells the first mate of the captain's Ask the GM once per failing read", () => {
+  it("tells the GM of the person's Ask the GM once per failing read", () => {
     const growth = panel();
     const h = harness([growth]);
     expect(h.counting.ask(growth)).toBe(false);

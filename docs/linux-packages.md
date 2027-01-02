@@ -1,6 +1,6 @@
 # Linux packages
 
-HeyGM is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (captain's install answer on FI3-1432: "per-system packages plus AppImage"; widened to ARM64 on INF-9050).
+HeyGM is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (person's install answer on an earlier task: "per-system packages plus AppImage"; widened to ARM64 on an earlier task).
 This page is how the packages are made and checked.
 Every alpha and stable publishes them at the configured public destination beside the Mac ZIP and disk image, with their checksums, and installed Linux apps update from them (`docs/alpha.md` "Builds by system and chip" and "Updates on Linux").
 
@@ -40,20 +40,20 @@ Its client, node-gyp, gives each of the server's IPv4 addresses a quarter of a s
 
 ## The old program path
 
-HeyGM's packages take the place of `firstmate-3000`, the package of Firstmate 3000, the app's earlier name.
-The Ubuntu and Fedora packages each replace, conflict with and provide `firstmate-3000`, through electron-builder's `fpm` option in `electron-builder.linux.yml`: the Ubuntu package's `Replaces`, `Conflicts` and `Provides`, and the Fedora package's `Obsoletes`, `Conflicts` and `Provides`.
-So apt or dnf, given the HeyGM package where `firstmate-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
-Firstmate 3000's package put its program at `/opt/firstmate-3000/firstmate-3000` and its command at `/usr/bin/firstmate-3000`, and an older app starts again from the program it ran from once it installs an update.
+HeyGM's packages take the place of `gm-3000`, the package of GM 3000, the app's earlier name.
+The Ubuntu and Fedora packages each replace, conflict with and provide `gm-3000`, through electron-builder's `fpm` option in `electron-builder.linux.yml`: the Ubuntu package's `Replaces`, `Conflicts` and `Provides`, and the Fedora package's `Obsoletes`, `Conflicts` and `Provides`.
+So apt or dnf, given the HeyGM package where `gm-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
+GM 3000's package put its program at `/opt/gm-3000/gm-3000` and its command at `/usr/bin/gm-3000`, and an older app starts again from the program it ran from once it installs an update.
 So the install script leaves both paths as links to `/opt/heygm/heygm`: an older app that installed this package starts HeyGM, and so does what an older app set up to start at login or in the background.
 The install script is electron-builder's own with this step and the ones below added, and its command link and sandbox helper test changed (`packaging/linux/scripts/after-install.tpl`); this step leaves a path alone while it still leads to a program elsewhere.
 On Ubuntu dpkg runs it once the replaced package is gone, but on Fedora rpm runs it before it takes the replaced package away, which deletes both paths, so the Fedora package makes the links again in `%posttrans`, once its whole transaction is done (`packaging/linux/scripts/rpm-posttrans.sh`).
 The removal script (`packaging/linux/scripts/after-remove.tpl`) takes the links away on a removal alone, never on an upgrade, and only while they still lead into `/opt/heygm`.
 `scripts/check-linux-package.sh` checks that both paths lead to the installed program after each Ubuntu and Fedora install.
-No check installs a package over Firstmate 3000's yet: each installs on a clean system ("The checks").
+No check installs a package over GM 3000's yet: each installs on a clean system ("The checks").
 
 ## Your own command
 
-Each package puts the person's own command on everyone's search path, so a script runs `heygm-axi` by its short name (`docs/axi-commands.md`, "HeyGM from your terminal"), and its old name `heygm-inbox-axi` until the captain retires it.
+Each package puts the person's own command on everyone's search path, so a script runs `heygm-axi` by its short name (`docs/axi-commands.md`, "HeyGM from your terminal"), and its old name `heygm-inbox-axi` until the person retires it.
 The Ubuntu and Fedora install script links `/usr/bin/heygm-axi` and `/usr/bin/heygm-inbox-axi` to the same names in `/opt/heygm/resources/axi-bin`, leaving a path alone while it holds something not of this package's, and the removal script takes each link away on a removal alone while it still leads into `/opt/heygm`.
 The Arch package owns the same links, and the Nix package links them in its `bin` to the commands in its `lib/heygm/resources/axi-bin`.
 Settings reads the `/usr/bin/heygm-axi` link as linked; the Nix link is on the person's path but Settings does not look for it, so it offers the full path.
@@ -67,13 +67,13 @@ Before storage is configured, release publication selects `RECIPE_HOST=tap` so t
 An alpha's Arch version swaps its hyphen for an underscore, as Arch versions take none, and the stable and alpha packages conflict, so only one is installed.
 Each recipe takes its channel's package names, the version's own by default, and a release renders alpha's for a stable version too, for when stable is handed to alpha.
 Each writes `resources/update-channel.json` with its channel and version beside the app, so its update notice follows its own channel.
-Each Arch package provides `heygm` and `firstmate-3000`, conflicts with `heygm`, `firstmate-3000` and the other channel's package, and replaces `firstmate-3000` and its own channel's Firstmate 3000 package, `firstmate-3000-bin` or `firstmate-3000-alpha-bin`.
-Firstmate 3000's Arch packages provided `firstmate-3000`, so pacman asks to remove the installed one when the HeyGM package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
-The Arch package also owns links at the old program path, `/opt/firstmate-3000/firstmate-3000` and `/usr/bin/firstmate-3000`, to its program ("The old program path").
-The Nix package's main program is `heygm`, and its `bin` links `firstmate-3000` to it.
-NixOS has no `/bin/bash`, so a crewmate's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `heygm-load-axi run` (`resources/axi-bin/heygm-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path, which the person's login shell gives with the system profile; with none, a command answers that bash is needed without running.
-A Claude crewmate's crew shell also looks in NixOS's system profile and on the search path, in its own order (`docs/claude-client.md`, "A crewmate's shell").
-Nix has no way to say that one package replaces another: `nix-env` refuses to install the HeyGM package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
+Each Arch package provides `heygm` and `gm-3000`, conflicts with `heygm`, `gm-3000` and the other channel's package, and replaces `gm-3000` and its own channel's GM 3000 package, `gm-3000-bin` or `gm-3000-alpha-bin`.
+GM 3000's Arch packages provided `gm-3000`, so pacman asks to remove the installed one when the HeyGM package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
+The Arch package also owns links at the old program path, `/opt/gm-3000/gm-3000` and `/usr/bin/gm-3000`, to its program ("The old program path").
+The Nix package's main program is `heygm`, and its `bin` links `gm-3000` to it.
+NixOS has no `/bin/bash`, so a helper's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `heygm-load-axi run` (`resources/axi-bin/heygm-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path, which the person's login shell gives with the system profile; with none, a command answers that bash is needed without running.
+A Claude helper's studio shell also looks in NixOS's system profile and on the search path, in its own order (`docs/claude-client.md`, "A helper's shell").
+Nix has no way to say that one package replaces another: `nix-env` refuses to install the HeyGM package beside GM 3000's, whose `gm-3000` command it shares, until `nix-env -e` takes the older one away.
 Omarchy is Arch with its own desktop, so it takes the Arch recipe.
 The Nix package builds against nixpkgs' own libraries with `autoPatchelfHook`, and its wrapper puts its own git on the search path.
 Its `lib/heygm/libvulkan.so.1` links to nixpkgs' Vulkan loader in place of Electron's, so the voice helper finds the drivers NixOS keeps under `/run/opengl-driver`: the helper's graphics library opens the loader beside the executable before any search path, and Electron's looks only under `/etc/xdg` and `/usr`.
@@ -84,13 +84,13 @@ Never edit a rendered copy by hand.
 
 ## Git
 
-Linux ships no git of its own (`src/core/workspace/bundledGit.ts`): the crew works through the system's.
+Linux ships no git of its own (`src/core/workspace/bundledGit.ts`): the studio works through the system's.
 The Ubuntu, Fedora and Arch packages require `git`, so the system's installer brings it, and the Nix package wraps its own.
 An AppImage cannot require anything, so the app asks instead (below).
 
 ## Xvfb
 
-Running work for another computer, the app draws its hidden windows on a display of its own (`docs/helper.md`, "No screen needed"), so each package requires Xvfb: `xvfb` for Ubuntu, `xorg-x11-server-Xvfb` for Fedora, `xorg-server-xvfb` for Arch and Omarchy, and the Nix package puts nixpkgs' `xvfb` on its wrapper's search path.
+Running work for another computer, the app draws its hidden windows on a display of its own (`docs/work-mode.md`, "No screen needed"), so each package requires Xvfb: `xvfb` for Ubuntu, `xorg-x11-server-Xvfb` for Fedora, `xorg-server-xvfb` for Arch and Omarchy, and the Nix package puts nixpkgs' `xvfb` on its wrapper's search path.
 An AppImage cannot require it: its work draws on an X session's display while there is one, and with neither it says to install Xvfb.
 
 ## Secrets confirmation
@@ -157,9 +157,9 @@ A container with Docker's defaults shows both: its seccomp filter refuses user n
 So the Ubuntu, Fedora and Arch packages' command, `/usr/bin/heygm`, leads to a launcher, `/opt/heygm/resources/launcher/heygm`, rather than to the program itself.
 Its template is `packaging/linux/launcher/heygm`; the build fills in the package's version (`packaging/linux/prepare-policy.mjs`), and the launcher answers `--version` and `-v` with it before Chromium starts, as the app has no version command.
 It keeps the sandbox on where the person can make a user namespace (`unshare -Ur true`), where the system restricts them and the package's AppArmor profile is installed, or where the helper is setuid root, may gain `CAP_SYS_ADMIN` and is not held by `no_new_privs`; anywhere else it adds `--no-sandbox`, and the app says its sandbox is off ("What the app checks at start"), in words of its own for a package, since an AppImage's words point to the package.
-The person's own starts lead to the launcher too: the menu entry, the login entry, the run agent the window starts and `start-at-boot`'s service (`appLauncher` and `packageLauncher`, `src/core/helper/launcher.ts`).
+The person's own starts lead to the launcher too: the menu entry, the login entry, the run agent the window starts and `start-at-boot`'s service (`appLauncher` and `packageLauncher`, `src/core/workMode/launcher.ts`).
 The install script points the menu entry at the launcher, as electron-builder writes the program itself there and refuses another `Exec`, and the Arch recipe does the same; `dpkg --verify` and `rpm -V` therefore name the entry as changed.
-Work for another computer and the devices' commands still start the program itself, since the devices' rule refuses a computer without the sandbox (`docs/devices.md`); so do Firstmate 3000's program path and the Nix package, which wraps the program.
+Work for another computer and the devices' commands still start the program itself, since the devices' rule refuses a computer without the sandbox (`docs/devices.md`); so do GM 3000's program path and the Nix package, which wraps the program.
 `scripts/check-linux-package.sh` checks that the Ubuntu, Fedora and Arch menu entries start the launcher, and runs the Ubuntu package once more in an unprivileged container, with Docker's defaults, where the sandbox cannot start, and requires `--version` to answer with the package's version and a run to say its sandbox is off and start; only what comes before the run's stop line is judged.
 It stops that run as the app's own service does, by a signal to the app's process alone: a signal to the whole process group also ends Chromium's zygote, and Chromium can then abort, as its GPU process cannot start again, before the app writes its stop line.
 A computer added by its address on any other Linux system gets the AppImage, with nobody there to ask, so the home refuses to add one where the sandbox would be off and points to the package and a link instead (`docs/devices.md`, "Adding, step by step").
@@ -191,7 +191,7 @@ A Mac and a run from source never ask, and the app started by a command says the
 There it builds with the notes job's verified catalog and the release's diagnostics settings, and verifies the packaged catalog, as the Mac build does.
 Each job takes the workflow's local actions, and the script the package check runs, from a sparse checkout of the workflow's own commit in `.release-tooling`, and runs them against the source: a stable's source is its alpha's commit, which may predate an action the workflow uses (`tests/release-workflows-linux-actions.test.ts`).
 The build reads Electron's zip from the Electron download step's cache through that checkout's reader, `.github/actions/electron-download/zips.mjs`, so electron-builder asks GitHub's release server for nothing the cache holds (`docs/testing.md`, "Downloads from GitHub's release server").
-No pull request starts it, so the package checks run once for a change rather than on each push (INF-2834).
+No pull request starts it, so the package checks run once for a change rather than on each push.
 A task whose change edits how the packages are made or checked requests it once,
 at its final version,
 and a status holds the change until that run passes (`docs/testing.md`,
@@ -241,11 +241,11 @@ The Ubuntu check's own container takes the no-store case, and a throwaway contai
 It runs privileged so Chromium can make its sandbox's namespaces, and the runner lifts Ubuntu's restriction on user namespaces for it, as Fedora, openSUSE, Arch and NixOS have none; the Ubuntu machine jobs keep the restriction and the package's own profile.
 It shares the runner's shared memory (`--ipc host`), as an app shares its computer's: Chromium keeps the window's frames and pictures in `/dev/shm`, and the journey needs nearly 58 MiB there, within a few MiB of Docker's own 64 MiB, where a copy that finds no room makes the browser stop the GPU process and the window's screenshot fail.
 
-The install, open and crew-turn step has a 30-minute limit on x64 and arm64, separate from the artifact fetch.
+The install, open and studio-turn step has a 30-minute limit on x64 and arm64, separate from the artifact fetch.
 
 On each, `tests/installed/installed-package.spec.ts` opens the installed app as its desktop entry does, on the runner's virtual screen with a throwaway HOME, profile and mock model provider (`playwright.installed.config.ts`, never the journey suite's).
 The release's fuses turn off the Node inspector Playwright's Electron launcher needs, so it reaches the window through Chromium's debugging port (`tests/installed/installedApp.ts`).
-It checks that no process of the app runs with `--no-sandbox`, that the app reports the package's version, and that a crewmate takes a task on a project in a worktree the system's git made and reports.
+It checks that no process of the app runs with `--no-sandbox`, that the app reports the package's version, and that a helper takes a task on a project in a worktree the system's git made and reports.
 Before it, on every system but the AppImage and Nix, the check reads the system's own hicolor index and requires each installed picture of the desktop entry's icon to sit in a folder the index lists, the 48-pixel one among them.
 Each job keeps its pictures, the app's output and the results as its own artifact.
 After the journey, the Ubuntu and Fedora containers check updates with no password (below) as a test account, under each release's own `sudo`: the classic one on Ubuntu 24.04 and Fedora, `sudo-rs` on Ubuntu 26.04: the updater's files are root's alone with mode 755; the yes, given as the app gives it, writes a rule root owns with mode 440 that `visudo` accepts, keeping its requiretty line under the classic `sudo` and leaving it out under `sudo-rs`, and that lets the account run the updater with its check word or a channel and a version and nothing else, while the yes refuses root, no account and an account whose name a sudoers line cannot hold; the updater refuses a word added after the version; Turn off removes it with no password; installing the package over itself, as an upgrade does, keeps the rule; removing the package removes a rule left on; and, installed again and allowed, the updater runs with no password, says a version not newer than its own is not newer, refuses a newer version the release source does not publish, and installs a published version newer than its own that is no longer its channel's newest, or with none its channel's newest, or says nothing is newer.
@@ -311,7 +311,7 @@ Each installs only a version a person chose: the one clicked to install, or for 
   A refusal prints `visudo`'s own first lines before the command's sentence.
   The rule lets that account run, with no password, `heygm-update check`, `heygm-update stable` or `heygm-update alpha` followed by any words, which the updater itself checks, and `heygm-allow-updates off`, and nothing else.
   The Version row, Devices beside a work computer's password update, a window's row for its home and `heygm help run` each show the line with Copy.
-  On a controlling computer, Run over SSH beside the first mate's update line reviews and runs that exact command without opening a terminal (`docs/required-actions.md`, "Running from another computer").
+  On a controlling computer, Run over SSH beside the GM's update line reviews and runs that exact command without opening a terminal (`docs/required-actions.md`, "Running from another computer").
   The package checks its own updater permission again before the run and after it; the password never travels in an update request.
 - **What the updater trusts.**
   It takes two words, the channel and the exact version to install, or the one word `check`, which reads and installs nothing and exits 0, and refuses anything else.
@@ -371,7 +371,7 @@ A check whose home must be a computer elsewhere, which this machine reaches, ins
 
 `scripts/wsl-over-ssh.sh` makes the same computer on a Windows PC that runs WSL 2, from a computer that reaches the PC over SSH, such as a Mac on the same private network, so the home can be the Mac app itself and the evidence stays on the two computers.
 It signs in as one standard user of the PC, with WSL already installed, and keeps everything in a folder `heygm-wsl` in that user's own folder and a distribution of the same name, both of which `remove` deletes.
-`INF_WSL_SSH_CONFIG` names an SSH config file to read instead of your own, such as one naming that user and its key.
+`HEYGM_WSL_SSH_CONFIG` names an SSH config file to read instead of your own, such as one naming that user and its key.
 
 - `check` says whether WSL 2 runs on the PC.
 - `make` imports the Ubuntu image `wsl.yml` pins, checked by its SHA-256, and runs `scripts/wsl-computer.sh`'s `first` phase there.
@@ -399,5 +399,5 @@ A check there:
 
 HeyGM sets up automatic startup through systemd on Linux, not through every Linux startup system.
 A container or another unsupported startup arrangement can keep a successful join without automatic startup.
-Devices reports that distinction without promising work at the next login; explicit startup and the kept join are described in [the helper manual](helper.md#in-the-background).
+Devices reports that distinction without promising work at the next login; explicit startup and the kept join are described in [the helper manual](work-mode.md#in-the-background).
 This does not configure container startup or add an adapter for another startup system.

@@ -37,7 +37,7 @@ async function accountActions(panel: HTMLElement, screen: Element) {
   const controls: (Element | undefined | null)[] = actions.map((label) =>
     [...card.querySelectorAll("button")].find((button) => button.innerText.trim() === label),
   );
-  controls.push(card.querySelector('[data-custom-model="qwen3-coder-480b"] .fm-custom-status'));
+  controls.push(card.querySelector('[data-custom-model="qwen3-coder-480b"] .gm-custom-status'));
   for (const size of [SMALLEST_WINDOW, APP_WINDOW, { width: 1920, height: 1080 }]) {
     await page.viewport(size.width, size.height);
     card.scrollIntoView({ block: "center" });
@@ -56,10 +56,10 @@ test("Chat and Settings keep their words and controls in the smallest window", {
   timeout: 90000,
 }, async () => {
   const home = withSettings(subscribed(await seededHome(WORDS)));
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: "ar" } },
+    "gm:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: "ar" } },
   });
   answerStack(bridge, home);
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);

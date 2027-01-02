@@ -63,7 +63,7 @@ export const TASTERS = [
 export const tasterModels = (port: number): string =>
   JSON.stringify({
     providers: {
-      "fm-mock": {
+      "gm-mock": {
         name: "Mock provider",
         baseUrl: `http://127.0.0.1:${port}/v1`,
         api: "openai-completions",

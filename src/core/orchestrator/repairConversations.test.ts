@@ -1,29 +1,29 @@
 /**
- * A repair of an approved change (INF-10951's approved plan, part 2: "fresh
+ * A repair of an approved change (an approved plan, part 2: "fresh
  * Normal conversation repairs approved changes"; docs/forge.md, "A repair of
  * an approved change"). Once the builder rests while its approval waits, a
  * host row that asks for work opens a fresh conversation on the same task,
- * routed as a grounded fix at Normal; the captain's words bring the builder
- * back at its own level, the first mate's the conversation that worked last,
+ * routed as a grounded fix at Normal; the person's words bring the builder
+ * back at its own level, the GM's the conversation that worked last,
  * and each conversation reopens at the level it opened at.
- * Each case drives a real CrewSupervisor and the real router through the crew
- * harness (tests/helpers/crewHarness.ts) over a real project folder
- * (tests/helpers/crewHarnessGit.ts), and reads what each stand-in
+ * Each case drives a real StudioSupervisor and the real router through the studio
+ * harness (tests/helpers/studioHarness.ts) over a real project folder
+ * (tests/helpers/studioHarnessGit.ts), and reads what each stand-in
  * conversation was opened on and served.
  */
-import { CREWMATE_TAB_VIA } from "@shared/provenance";
+import { HELPER_TAB_VIA } from "@shared/provenance";
 import { describe, expect, it, vi } from "vitest";
 import {
   catalogLessRouter,
   endTurn,
-  fakeCrewTimersEachTest,
+  fakeStudioTimersEachTest,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { TaskService } from "../tasks/taskService";
-import { SUPERVISOR_STEER } from "./crewRuntime";
 import { keptStopSentNote } from "./mergeAuthorization";
+import { SUPERVISOR_STEER } from "./studioRuntime";
 import { Ticker } from "./ticker";
 import { renderWake, type WakeFacts } from "./wakes";
 
@@ -33,7 +33,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** The builder's level and Normal each hold one model, so a conversation's model names its level. */
 const DEEP = { provider: "openrouter", id: "deep/builder-1" };
@@ -46,7 +46,7 @@ const restingEnded = (tasks: TaskService, taskId: string) =>
 
 const BASE_MOVED: WakeFacts = {
   kind: "base-moved",
-  base: { key: "INF-1", title: "Count the meter", branch: "fm/task-earlier" },
+  base: { key: "HGM-1", title: "Count the meter", branch: "heygm/task-earlier" },
   from: "1111111111111111111111111111111111111111",
   to: "2222222222222222222222222222222222222222",
 };
@@ -121,12 +121,12 @@ async function repairedAndRested(harness: Awaited<ReturnType<typeof resting>>) {
   return repair;
 }
 
-describe("a repair of an approved change while its builder rests (INF-10951 part 2)", () => {
+describe("a repair of an approved change while its builder rests", () => {
   it("opens a fresh conversation at Normal for a host row, serves its work there, and ends once the version waits again", async () => {
     const harness = await resting();
-    const { crewmate, supervisor, taskId } = harness;
+    const { helper, supervisor, taskId } = harness;
     expect(harness.builderOpen.model).toEqual(DEEP);
-    const builderPrompts = crewmate.promptCalls.length;
+    const builderPrompts = helper.promptCalls.length;
 
     await harness.hostRow(BASE_MOVED);
     await vi.waitFor(() => expect(harness.opened).toHaveLength(2));
@@ -143,7 +143,7 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     );
     expect(first).toContain(`The user's merge approval covers version ${APPROVED}`);
     expect(first).toContain(renderWake({ facts: BASE_MOVED }));
-    expect(crewmate.promptCalls).toHaveLength(builderPrompts);
+    expect(helper.promptCalls).toHaveLength(builderPrompts);
     expect(harness.tasks.get(taskId)?.sessionFile).toBe(harness.conversationFile(2));
 
     // One lane: a second work row while the repair is open goes to it.
@@ -154,7 +154,7 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     await vi.waitFor(() => expect(heard().join("\n")).toContain(renderWake({ facts: second })));
     await endTurn(repair, taskId, "Nothing more to change.");
     expect(harness.opened).toHaveLength(2);
-    expect(crewmate.promptCalls).toHaveLength(builderPrompts);
+    expect(helper.promptCalls).toHaveLength(builderPrompts);
 
     // Its version waits in the queue again, so at the idle boundary it ends.
     const since = harness.tasks.get(taskId)?.idleSince ?? Date.now();
@@ -167,7 +167,7 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     supervisor.disposeAll();
   });
 
-  it("sends a kept merge's stop to the task as one repair row, which opens the repair, and tells the first mate once", async () => {
+  it("sends a kept merge's stop to the task as one repair row, which opens the repair, and tells the GM once", async () => {
     const harness = await resting();
     const { ops, supervisor, taskId } = harness;
     const ticker = new Ticker({
@@ -199,7 +199,7 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     await tick();
     const heard = [...repair.promptCalls, ...repair.steers.map((steer) => steer.text)].join("\n");
     expect(heard.split("kept merge of your approved change stopped")).toHaveLength(2);
-    const told = ops.filter((line) => line.includes(keptStopSentNote(APPROVED, "captain")));
+    const told = ops.filter((line) => line.includes(keptStopSentNote(APPROVED, "person")));
     expect(told).toHaveLength(1);
     supervisor.disposeAll();
   });
@@ -217,7 +217,7 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     harness.supervisor.disposeAll();
   });
 
-  it("brings the builder's own conversation back at its level for the captain's words, told of the repair once", async () => {
+  it("brings the builder's own conversation back at its level for the person's words, told of the repair once", async () => {
     const harness = await resting();
     const { supervisor, taskId } = harness;
     await repairedAndRested(harness);
@@ -225,8 +225,8 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     const moved = "3333333333333333333333333333333333333333";
     seedDelivery(harness.tasks, taskId, { headSha: moved });
 
-    await supervisor.steer.steerCrewmate(taskId, "Also rename the meter.", "captain", {
-      via: CREWMATE_TAB_VIA,
+    await supervisor.steer.steerHelper(taskId, "Also rename the meter.", "person", {
+      via: HELPER_TAB_VIA,
     });
     const builder = () => harness.opened[0];
     await vi.waitFor(() => expect(builder()?.disposed).toBe(false));
@@ -254,8 +254,8 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     const back = builder();
     if (!back) throw new Error("the builder did not come back");
     await endTurn(back, taskId, "Renamed it.");
-    await supervisor.steer.steerCrewmate(taskId, "Thanks, and the test too.", "captain", {
-      via: CREWMATE_TAB_VIA,
+    await supervisor.steer.steerHelper(taskId, "Thanks, and the test too.", "person", {
+      via: HELPER_TAB_VIA,
     });
     // The builder may have rested again between the two: what it heard is in its newest session.
     const words = () =>
@@ -274,10 +274,10 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     const harness = await resting();
     const { supervisor, taskId } = harness;
     expect(harness.builderOpen.level).not.toBe("low");
-    harness.tasks.updateFields(taskId, { reasoning: "low" }, "firstmate");
+    harness.tasks.updateFields(taskId, { reasoning: "low" }, "gm");
 
-    await supervisor.steer.steerCrewmate(taskId, "Also rename the meter.", "captain", {
-      via: CREWMATE_TAB_VIA,
+    await supervisor.steer.steerHelper(taskId, "Also rename the meter.", "person", {
+      via: HELPER_TAB_VIA,
     });
     const builder = () => harness.opened[0];
     await vi.waitFor(() => expect(builder()?.promptCalls).toHaveLength(1));
@@ -306,8 +306,8 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     // builder's model still holds at its own.
     normalHeld = false;
 
-    await supervisor.steer.steerCrewmate(taskId, "Also rename the meter.", "captain", {
-      via: CREWMATE_TAB_VIA,
+    await supervisor.steer.steerHelper(taskId, "Also rename the meter.", "person", {
+      via: HELPER_TAB_VIA,
     });
     const builder = () => harness.opened[0];
     await vi.waitFor(() => expect(builder()?.promptCalls).toHaveLength(1));
@@ -335,8 +335,8 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     const routed = routings();
     deepHeld = false;
 
-    await supervisor.steer.steerCrewmate(taskId, "Also rename the meter.", "captain", {
-      via: CREWMATE_TAB_VIA,
+    await supervisor.steer.steerHelper(taskId, "Also rename the meter.", "person", {
+      via: HELPER_TAB_VIA,
     });
     const builder = () => harness.opened[0];
     await vi.waitFor(() => expect(builder()?.promptCalls).toHaveLength(1));
@@ -346,12 +346,12 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     supervisor.disposeAll();
   });
 
-  it("reopens the conversation that worked last, at its own level, for the first mate's words", async () => {
+  it("reopens the conversation that worked last, at its own level, for the GM's words", async () => {
     const harness = await resting();
     const { supervisor, taskId } = harness;
     const ended = await repairedAndRested(harness);
 
-    await supervisor.steer.steerCrewmate(taskId, "Is the queue still holding it?");
+    await supervisor.steer.steerHelper(taskId, "Is the queue still holding it?");
     const repair = () => harness.opened[1];
     await vi.waitFor(() => expect(repair()).not.toBe(ended));
     await vi.waitFor(() => expect(repair()?.promptCalls).toHaveLength(1));

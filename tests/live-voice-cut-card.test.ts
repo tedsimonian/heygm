@@ -4,7 +4,7 @@ import { CARD_NOTE_CHARS, cardNoteOf } from "../src/core/call/cardNote.ts";
 import { cardSchema } from "../src/shared/cards.ts";
 
 /**
- * INF-17106: the call replay asks about a card longer than the note a voice
+ * The call replay asks about a card longer than the note a voice
  * gets, whose answer to what its default button does sits past the cut, so a
  * voice must call work for it; its other question the note answers. This
  * holds the replay's premise: a longer note would make the work question one
@@ -17,7 +17,7 @@ describe("the replay's cut alert card", () => {
       id: "alert",
       title: shown?.title,
       body: shown?.body,
-      author: "crewmate",
+      author: "helper",
       meta: shown?.title,
       priority: 1,
       status: "ready",

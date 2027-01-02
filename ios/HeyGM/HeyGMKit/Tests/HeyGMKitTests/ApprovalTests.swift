@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-1109's "phone's approval screen for remote decisions", built by INF-1202: the phone signs the exact
+/// An earlier task's "phone's approval screen for remote decisions", built by an earlier task: the phone signs the exact
 /// bytes the home checks and shows the code the home's card shows. Fixtures/secrets.json is a real challenge
 /// from the home's SecretsSettings, signed here; the home's own verifier passes it in src/core/secrets/approvals.test.ts.
 struct ApprovalTests {
@@ -52,7 +52,7 @@ struct ApprovalTests {
     }
     private struct RowsFixture: Decodable { let fields: RowsFields; let message: String; let key: String; let signature: String }
 
-    /// INF-10968's approved plan, part 2: Fixtures/secrets-rows.json is three real home challenges signed once;
+    /// An approved plan, part 2: Fixtures/secrets-rows.json is three real home challenges signed once;
     /// the home's verifyRowsDecision passes it in src/core/secrets/approvals.test.ts.
     @Test func buildsTheListMessageTheHomeChecks() throws {
         let url = Bundle.module.url(forResource: "secrets-rows", withExtension: "json", subdirectory: "Fixtures")!

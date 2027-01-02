@@ -1,7 +1,7 @@
 import { offeringKey, SLOTS } from "@shared/modelSlots";
 import { expect, type Mock, vi } from "vitest";
-import type { CrewmateSpec } from "../../src/core/orchestrator/crewSession";
-import type { AccountAttachment } from "../../src/core/orchestrator/crewSupervisorOptions";
+import type { HelperSpec } from "../../src/core/orchestrator/studioSession";
+import type { AccountAttachment } from "../../src/core/orchestrator/studioSupervisorOptions";
 import type { QuotaService } from "../../src/core/quota/quotaService";
 import type { ServedPool } from "../../src/core/routing/computerPool";
 import { ModelSlots } from "../../src/core/routing/modelSlots";
@@ -9,10 +9,10 @@ import { Router } from "../../src/core/routing/router";
 import type { openInMemoryDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
-import { fakeCrewmate, intentOf, reboot, type setup, tick } from "./crewHarness";
+import { fakeHelper, intentOf, reboot, type setup, tick } from "./studioHarness";
 
 /**
- * A computer's served pool as the crew reads it (`ServedPool`), from a
+ * A computer's served pool as the studio reads it (`ServedPool`), from a
  * stand-in's fields: choosing again past a failed open keeps its accounts,
  * and with no `servesNow` of its own no account there serves now.
  */
@@ -30,7 +30,7 @@ export const terra = { provider: "openai-codex", id: "gpt-6.1-terra" };
 export const luna = { provider: "openai-codex", id: "gpt-6.1-luna" };
 export const opus = { provider: "anthropic-claude", id: "claude-opus-5-5" };
 // Two models on one custom connection.
-export const served = "fm-custom-0123456789abcdef";
+export const served = "gm-custom-0123456789abcdef";
 export const dawn = { provider: served, id: "dawn-2" };
 export const dusk = { provider: served, id: "dusk-2" };
 
@@ -155,9 +155,9 @@ export async function relaunchAndSteer(
   taskId: string,
   opened: Ref = terra,
   accounts?: AccountAttachment,
-): Promise<CrewmateSpec | undefined> {
-  const specs: CrewmateSpec[] = [];
-  const boot = fakeCrewmate({ model: opened });
+): Promise<HelperSpec | undefined> {
+  const specs: HelperSpec[] = [];
+  const boot = fakeHelper({ model: opened });
   const relaunched = reboot(
     h,
     vi.fn(async () => boot),
@@ -167,7 +167,7 @@ export async function relaunchAndSteer(
       ...(accounts ? { accounts } : {}),
     },
   );
-  await relaunched.steer.steerCrewmate(taskId, "carry on").catch(() => undefined);
+  await relaunched.steer.steerHelper(taskId, "carry on").catch(() => undefined);
   await tick();
   if (specs.length > 0) {
     boot.finishPrompt();
@@ -207,14 +207,14 @@ export function pausedAccounts(
   return { accounts, recorded, release: () => release() };
 }
 
-export async function startedOnSol(h: Harness, crewmate: ReturnType<typeof fakeCrewmate>) {
+export async function startedOnSol(h: Harness, helper: ReturnType<typeof fakeHelper>) {
   const { taskId } = await h.supervisor.intake.commission({
     title: "Read the project",
     intent: intentOf("read the project and report"),
   });
   await tick();
   expect(h.specs[0]?.model).toEqual(sol);
-  crewmate.finishPrompt();
+  helper.finishPrompt();
   await tick();
   await h.supervisor.disposeAll();
   return taskId;

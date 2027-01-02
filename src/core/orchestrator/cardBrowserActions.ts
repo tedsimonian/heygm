@@ -20,24 +20,24 @@ import { browserCommand } from "../browser/commandWords";
 import { startWords } from "../browser/pageStartSteps";
 import type { DeclaredAction, EmittedAction, EmittedCardInput } from "../session/tools";
 import { projectPageFile } from "../workspace/projectPage";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /**
- * A crewmate card's browser door (docs/task-browser.md, "From a card", "A
+ * A helper card's browser door (docs/task-browser.md, "From a card", "A
  * page from the project", "Asking for help" and "Signed-in sites"): the
  * button that opens the task's browser, the page from the project it may
- * open instead, a request that the captain take over the browser, and the
- * saved sign-in the host offers beside it. A crewmate's cards compose it
- * (`CrewmateCards`).
+ * open instead, a request that the person take over the browser, and the
+ * saved sign-in the host offers beside it. A helper's cards compose it
+ * (`HelperCards`).
  */
 export class CardBrowserActions {
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly openCard: (id: string) => Card | undefined,
   ) {}
 
   /**
-   * A crewmate's request that the captain take over its browser, as its
+   * A helper's request that the person take over its browser, as its
    * card declares it (`browser_handoff`, docs/task-browser.md "Asking for
    * help"): the site, why, and what it does after, each in its own words,
    * and exactly one action that opens the browser for him. An action that
@@ -104,10 +104,10 @@ export class CardBrowserActions {
   /**
    * A request card's actions once this Mac has a sign-in saved for its site
    * (docs/task-browser.md, "Signed-in sites"): the host adds Use my saved
-   * <site> sign-in as the default, and the crewmate's open-browser action
-   * becomes Sign in myself beside it. Once a crewmate said that save did not
+   * <site> sign-in as the default, and the helper's open-browser action
+   * becomes Sign in myself beside it. Once a helper said that save did not
    * sign its page in, Sign in myself leads and the save stays a second
-   * choice that says so. The crewmate never learns which sites are saved;
+   * choice that says so. The helper never learns which sites are saved;
    * without one its actions stand as it declared them.
    */
   withSavedSignIn(
@@ -136,8 +136,8 @@ export class CardBrowserActions {
 
   /**
    * Whether `id` names the request card still up for the browser the
-   * captain holds now (docs/task-browser.md, "Asking for help"): its
-   * crewmate may revise it under the same id while he has the page, and the
+   * person holds now (docs/task-browser.md, "Asking for help"): its
+   * helper may revise it under the same id while he has the page, and the
    * revision redraws beside the page. A new request stays refused.
    */
   holdsRequest(taskId: string, id: string | undefined): boolean {
@@ -149,11 +149,11 @@ export class CardBrowserActions {
     return (
       fact?.state === "open" &&
       attachmentStanding(attachment, fact) === "same" &&
-      (fact.control === "captain" || fact.control === "taking")
+      (fact.control === "person" || fact.control === "taking")
     );
   }
 
-  async pauseForCaptain(
+  async pauseForPerson(
     taskId: string,
     handoff: { site: string; reason: string; after: string; signIn?: true },
   ): Promise<void> {
@@ -163,7 +163,7 @@ export class CardBrowserActions {
   }
 
   /**
-   * A crewmate's browser button as its card's live attachment
+   * A helper's browser button as its card's live attachment
    * (docs/task-browser.md, "From a card"): the label it gave, and the
    * browser its task holds now - open, or stopped with Open again still
    * offered. Refused in words when the label is not one, or when the task
@@ -174,7 +174,7 @@ export class CardBrowserActions {
     given: string | undefined,
     handoff: boolean,
   ): LiveAttachment | undefined {
-    // A request for the captain's help always shows its browser: the site
+    // A request for the person's help always shows its browser: the site
     // it names comes from the host, never the card's words.
     const label = given ?? (handoff ? BROWSER_DOOR_LABEL : undefined);
     if (label === undefined) return undefined;
@@ -213,7 +213,7 @@ export class CardBrowserActions {
   /**
    * The one fact line emit_card adds for a browser button whose page this
    * computer serves with no saved start (docs/task-browser.md, "Starting a
-   * page again"): the card goes up, and the crewmate reads how a stopped
+   * page again"): the card goes up, and the helper reads how a stopped
    * server comes back. Empty for every other card.
    */
   startReminder(taskId: string, attachment: LiveAttachment | undefined): string {
@@ -222,7 +222,7 @@ export class CardBrowserActions {
   }
 
   /**
-   * A crewmate's browser button with a page (`browser_page`) as its card's
+   * A helper's browser button with a page (`browser_page`) as its card's
    * live attachment (docs/task-browser.md, "A page from the project"): the
    * label it gave and the path, once the host has found that file - an HTML
    * file reached through no link - in the task's working copy or its

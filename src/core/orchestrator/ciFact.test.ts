@@ -8,8 +8,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { ciFactOf, ciFactWords } from "./ciFact";
 
-describe("the recorded CI reading the Firstmate reads", () => {
-  it("reports actual failures without a separate readiness verdict (INF-1555 F12)", () => {
+describe("the recorded CI reading the GM reads", () => {
+  it("reports actual failures without a separate readiness verdict (HGM-1555 F12)", () => {
     const fact = ciFactOf(
       {
         mode: "direct-pr",
@@ -26,8 +26,8 @@ describe("the recorded CI reading the Firstmate reads", () => {
     )!;
     expect(fact).toMatchObject({ overall: "red", checksWords: "failed" });
     expect(ciFactWords(fact)).toContain("recorded checks: failed");
-    expect(fact).not.toHaveProperty("crewVerdict");
-    expect(ciFactWords(fact)).not.toContain("Crew verdict:");
+    expect(fact).not.toHaveProperty("studioVerdict");
+    expect(ciFactWords(fact)).not.toContain("Studio verdict:");
   });
 
   const now = Date.UTC(2026, 9, 9, 12, 0, 0);
@@ -59,9 +59,9 @@ describe("the recorded CI reading the Firstmate reads", () => {
   });
 });
 
-// Intent: text served to a model stays English whatever the captain's language
-// (docs/i18n.md, "What stays English"), and crew_status and a report wake serve this fact
-// (INF-16706); a person's views keep reading the same checks in their language.
+// Intent: text served to a model stays English whatever the person's language
+// (docs/i18n.md, "What stays English"), and studio_status and a report wake serve this fact;
+// a person's views keep reading the same checks in their language.
 describe("the recorded checks words while the app speaks another language", () => {
   afterEach(() => setCurrentLanguage(SOURCE_LANGUAGE));
 

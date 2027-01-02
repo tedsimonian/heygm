@@ -14,7 +14,7 @@ import { stripFailedThinking } from "./failedTurns";
  * event loop while the model answers, so the owner's read
  * (`fingerprint`) hashes only what is left. Hashing the whole conversation
  * as each prompt was served held the main thread up to 233 ms a prompt on
- * long crew conversations.
+ * long studio conversations.
  *
  * Pi appends to its messages and replaces them whole (a summary, a context
  * edit), which the digest sees by identity, and changes a message in place

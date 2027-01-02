@@ -132,7 +132,7 @@ export function isMoveCommand(id: string): id is MoveCommandId {
 // --- A panel's commands (docs/keyboard.md, "A panel's commands") -----------
 
 /**
- * A command a panel adds to command search (FI3-1015): `panel:<panel>/<command>`,
+ * A command a panel adds to command search: `panel:<panel>/<command>`,
  * from the panel's id and the command's own in its `manifest.json`. It is
  * how a key a person gives it is kept, so it never changes while the panel
  * keeps the command, and a saved one whose panel is gone waits, unrun, for
@@ -529,7 +529,7 @@ export type DesktopKeyAction = "quit" | "close-window";
 
 /**
  * The window keys a Mac's app menu holds (⌘Q, ⌘W) and the window takes
- * itself on a Ctrl system, which has no menu bar: Ctrl+Q quits Firstmate and
+ * itself on a Ctrl system, which has no menu bar: Ctrl+Q quits GM and
  * Ctrl+W closes the window. They are a Ctrl system's own keys, so no
  * command can take them (`src/shared/keymap.ts`).
  */

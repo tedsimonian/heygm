@@ -39,7 +39,7 @@ export function McpCommandEditor({
     }
   };
   return (
-    <div className="fm-integrations-command">
+    <div className="gm-integrations-command">
       <form
         ref={form}
         aria-label={m.integrationsMcpEditCommand()}
@@ -51,7 +51,7 @@ export function McpCommandEditor({
           }
         }}
       >
-        <div className="fm-forges-field">
+        <div className="gm-forges-field">
           <label htmlFor={id}>{INTEGRATIONS_MCP_WORDS.runs}</label>
           <Input
             id={id}
@@ -73,7 +73,7 @@ export function McpCommandEditor({
         <p id={`${id}-status`} role="status">
           {tooLong ? m.integrationsMcpRunsTooLong({ max: formatNumber(MCP_RUNS_MAX) }) : problem}
         </p>
-        <div className="fm-forges-aside-actions">
+        <div className="gm-forges-aside-actions">
           <Button
             type="submit"
             variant="primary"

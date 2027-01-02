@@ -136,7 +136,7 @@ export async function startTrial(owner: TrialOwner, repoId: string, fix: Confirm
   });
   // Only every held member, plus the fix carried as its own difference from the version that
   // held: a run of anything else would answer for content the batch will not merge. Record
-  // the refusal instead of returning silently (INF-5323).
+  // the refusal instead of returning silently.
   const joined = result.members.at(-1);
   if (result.leftOut.length > 0) {
     const based = withBases(record, result);
@@ -200,7 +200,7 @@ export async function startTrial(owner: TrialOwner, repoId: string, fix: Confirm
           : BATCH_WORDS.trialOffHeld(hold.head);
   const told = `${repoId}\n${fix.taskId}`;
   if (notCarried) {
-    // No refusal records this, so the crewmate that confirmed the fix would otherwise wait for
+    // No refusal records this, so the helper that confirmed the fix would otherwise wait for
     // a run that never comes; each confirmation calls here, so it hears each version and reason once.
     const said = `${fix.head}\n${notCarried}`;
     if (owner.notStarted.get(told) === said) return;
@@ -256,7 +256,7 @@ export async function startTrial(owner: TrialOwner, repoId: string, fix: Confirm
  * - Approved at another version or in other words, with the pull request behind or
  *   conflicting, or another fix approved: the run is dropped and the held changes combine
  *   with the approved fixes alone, as without a run; the line forms the next batch.
- * - Failed: the hold stays at its version, approved or not, and the fix's crewmate and the
+ * - Failed: the hold stays at its version, approved or not, and the fix's helper and the
  *   batch's repair hear it once; an approval meanwhile goes in line, so Try again takes it.
  *   Checks that then read otherwise end the failure, as they end a held version's hold.
  * - The project's checks added a generated commit on the run: it is written again and stands

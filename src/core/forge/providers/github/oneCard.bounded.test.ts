@@ -1,20 +1,20 @@
 /**
- * Bounded check of rule R2 of INF-8232's plan for one consent model, part 3:
+ * Bounded check of rule R2 of a plan for one consent model, part 3:
  * "a write github_write holds gets the same answer through github_write and
  * through the integrations call". A shipping task's write on its own project
  * is not held, so github_write sends it at once while the integrations call
  * sends nothing without a yes and names that call instead of asking, and no
  * integration write gains a path that sends without a click (docs/forge.md,
- * "One tool rule and one approval card"). A yes the crewmate names in words
+ * "One tool rule and one approval card"). A yes the helper names in words
  * is github_write's own (R5, cover.bounded.test.ts).
  *
- * Every crewmate kind that writes (a shipping task, a task with no project,
+ * Every helper kind that writes (a shipping task, a task with no project,
  * an answer task, a side-effect task) times both targets (its own project,
- * another repository) times each typed yes the captain may hold (none, the
+ * another repository) times each typed yes the person may hold (none, the
  * Settings rule, Allow for this task, Always allow here) drives the real
  * gateway and integrations service over the GitHub stand-in, and compares
  * what reached GitHub and which approval cards went up. Part 6 adds the
- * crew's mode (the captain's pick: "the mode works inside the one check;
+ * studio's mode (the person's pick: "the mode works inside the one check;
  * one card per write"), so R2 holds in every mode: Full access, Ask first,
  * and Automatic review with a reviewer that allows or blocks.
  */
@@ -34,7 +34,7 @@ const TARGETS = {
   other: { method: "POST", path: "/repos/acme/site/issues", body: '{"title":"meter"}' },
 } as const;
 const HELD = ["none", "rule", "task", "place"] as const;
-/** The crew's mode, and under Automatic review the reviewer's answer. */
+/** The studio's mode, and under Automatic review the reviewer's answer. */
 const MODES = [
   { mode: "full" },
   { mode: "ask" },
@@ -45,13 +45,13 @@ const MODES = [
 type Outcome = "sent" | "asked" | "refused";
 
 describe("R2: one answer through github_write and the integrations call", () => {
-  it("gives every kept write the same answer through both tools, under each typed yes and crew's mode", async () => {
+  it("gives every kept write the same answer through both tools, under each typed yes and studio's mode", async () => {
     let cases = 0;
     for (const caller of CALLERS)
       for (const [target, input] of Object.entries(TARGETS))
         for (const held of HELD)
-          for (const crew of MODES) {
-            const label = JSON.stringify({ caller, target, held, crew });
+          for (const studio of MODES) {
+            const label = JSON.stringify({ caller, target, held, studio });
             const world = await oneCard();
             const { integrations, presented, seen, asksOf, writeAs } = world;
             const call = () =>
@@ -85,9 +85,9 @@ describe("R2: one answer through github_write and the integrations call", () => 
                   : { ok: true },
               );
             }
-            // The captain's yeses were kept under Full access; the mode applies to the writes after.
-            world.setMode(crew.mode);
-            if ("verdict" in crew) world.setVerdict(crew.verdict);
+            // The person's yeses were kept under Full access; the mode applies to the writes after.
+            world.setMode(studio.mode);
+            if ("verdict" in studio) world.setVerdict(studio.verdict);
             const reviewed: number[] = [];
             const outcome = async (run: () => Promise<{ text: string }>): Promise<Outcome> => {
               const sent = seen.length;
@@ -105,7 +105,7 @@ describe("R2: one answer through github_write and the integrations call", () => 
             // Worked out from the plan: a kept write goes on any typed yes that covers it, else asks;
             // under Ask first or a reviewer's block it asks whatever yes is held.
             const modeKeeps =
-              crew.mode === "ask" || ("verdict" in crew && crew.verdict !== "allow");
+              studio.mode === "ask" || ("verdict" in studio && studio.verdict !== "allow");
             // A task that only answers goes on its own Allow for this task alone, never on a yes for any task.
             const answersOnly = caller === "task-3" && (held === "rule" || held === "place");
             const expected: Outcome =
@@ -114,18 +114,18 @@ describe("R2: one answer through github_write and the integrations call", () => 
               // The shipping task's own write is not kept: github_write sends it at once in every mode.
               // A yes runs the call too where no mode comes before it, and any other call names
               // github_write's instead of a card, with no reviewer reading it.
-              const runs = held !== "none" && crew.mode === "full";
+              const runs = held !== "none" && studio.mode === "full";
               expect([viaTool, viaCall], label).toEqual(["sent", runs ? "sent" : "refused"]);
               expect(reviewed, label).toEqual([0, 0]);
               continue;
             }
             expect([viaTool, viaCall], label).toEqual([expected, expected]);
             // Under Automatic review the reviewer reads each tool's write once; in other modes never.
-            expect(reviewed, label).toEqual(crew.mode === "auto" ? [1, 1] : [0, 0]);
+            expect(reviewed, label).toEqual(studio.mode === "auto" ? [1, 1] : [0, 0]);
             if (expected === "asked") {
               // Under Ask first both cards offer Only this time alone.
               const once = presented.slice(-2).map((ask) => ask.once === true);
-              expect(once, label).toEqual(crew.mode === "ask" ? [true, true] : [false, false]);
+              expect(once, label).toEqual(studio.mode === "ask" ? [true, true] : [false, false]);
             }
           }
     expect(cases).toBe(4 * 2 * 4 * 4);
@@ -133,22 +133,22 @@ describe("R2: one answer through github_write and the integrations call", () => 
 });
 
 /**
- * Bounded check of the captain's rule for the GitHub integration's card: "it
- * should be whatever operation that the crewmates already have another way of
- * doing without approval needed through tools we gave to the crewmates"
- * (docs/integrations.md, "The rules"). A crewmate's integrations call that no
- * yes covers raises a card only when the crewmate's own github_read or
+ * Bounded check of the person's rule for the GitHub integration's card: "it
+ * should be whatever operation that the helpers already have another way of
+ * doing without approval needed through tools we gave to the helpers"
+ * (docs/integrations.md, "The rules"). A helper's integrations call that no
+ * yes covers raises a card only when the helper's own github_read or
  * github_write would ask for or refuse the same call, or when its task has
  * neither tool. Every other call names the tool's call, and a path no host
  * could take says why. The integrations call itself reaches GitHub in no case.
  *
  * Every kind of read and write below, from every kind of task, under every
- * crew's mode, runs through both on the real gateway and service over the
+ * studio's mode, runs through both on the real gateway and service over the
  * GitHub stand-in: once through the integrations call, and once through the
  * task's own tool in a world of its own. Each call the answer names is then
  * made.
  */
-describe("an integrations call asks only where the crewmate's own tool would ask or refuse", () => {
+describe("an integrations call asks only where the helper's own tool would ask or refuse", () => {
   const OWN = "/repos/octo/meter";
   const START = '{"ref":"main","return_run_details":true}';
   type Call = { method: string; path: string; body?: string };
@@ -234,12 +234,12 @@ describe("an integrations call asks only where the crewmate's own tool would ask
     "task-personal": { named: [], explained: [], hasNoTool: true },
   };
 
-  async function worldOf(crew: (typeof MODES)[number]) {
+  async function worldOf(studio: (typeof MODES)[number]) {
     const world = await oneCard();
     const row = world.integrations.view().integrations[0];
     world.integrations.setRule(row?.id ?? "", "read", false, row?.runsRevision);
-    world.setMode(crew.mode);
-    if ("verdict" in crew) world.setVerdict(crew.verdict);
+    world.setMode(studio.mode);
+    if ("verdict" in studio) world.setVerdict(studio.verdict);
     return world;
   }
 
@@ -247,11 +247,11 @@ describe("an integrations call asks only where the crewmate's own tool would ask
     let cases = 0;
     let made = 0;
     for (const [caller, expected] of Object.entries(TASKS))
-      for (const crew of MODES) {
-        const viaCall = await worldOf(crew);
-        const viaTool = await worldOf(crew);
+      for (const studio of MODES) {
+        const viaCall = await worldOf(studio);
+        const viaTool = await worldOf(studio);
         for (const [kind, input] of Object.entries(CALLS)) {
-          const label = JSON.stringify({ caller, crew, kind });
+          const label = JSON.stringify({ caller, studio, kind });
           const reads = input.method === "GET" || input.method === "HEAD";
           /** What reached GitHub for the call itself, past the guard's own reads. */
           const reached = (world: typeof viaCall, from: number) =>
@@ -279,7 +279,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
           expect(reached(viaCall, before), label).toEqual([]);
           expect(viaCall.presented.length - cards, label).toBe(named || explained ? 0 : 1);
           if (explained) expect(answer.text, label).toContain("leaves the placeholder");
-          // A reviewer reads no call the crewmate's own tool makes at once.
+          // A reviewer reads no call the helper's own tool makes at once.
           if (named) expect(viaCall.reviews.length, label).toBe(reviews);
           if (expected.hasNoTool) continue;
 

@@ -2,8 +2,8 @@ import { expect, it } from "vitest";
 import { HostCalls } from "./hostCalls";
 
 /**
- * Bounded check of the captain's rules for sharing a host's hourly calls
- * (INF-18500's approved plan, part 3; docs/forge.md, "Sharing the calls that
+ * Bounded check of the person's rules for sharing a host's hourly calls
+ * (an approved plan, part 3; docs/forge.md, "Sharing the calls that
  * are left"):
  *
  * 1. No task is stopped while the hour, projected from the use so far and

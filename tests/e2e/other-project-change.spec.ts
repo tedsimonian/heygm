@@ -26,16 +26,16 @@ import { factsStrip, mergeClosesOnRest, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-2510, the captain's INF-1868 answer 2: "Only repositories the app
- * manages as projects, for example dotfiles-private while working on INF".
+ * The person's an earlier task answer 2: "Only repositories the app
+ * manages as projects, for example dotfiles-private while working on HGM".
  *
- * - Promised result: a crewmate working in one project opens its change in
+ * - Promised result: a helper working in one project opens its change in
  *   another project the app manages, from the branch it pushed there; the
  *   change is read, offered and merged in that project, never in the task's
  *   own, and the record keeps it under that project.
  * - Data: two real git projects in the scratch data, `shipyard` (the task's
  *   own) and `dotfiles-private`, whose pushed branch carries a conventional
- *   commit; the scripted `otherProjectChange` crewmate.
+ *   commit; the scripted `otherProjectChange` helper.
  * - Completion signal: GitHub's merge of that project's pull request, and
  *   the task closed as merged.
  * - Platform prerequisites: desktop Electron and local git.
@@ -77,11 +77,11 @@ async function cardTask(page: Page, title: string): Promise<string> {
   return taskId;
 }
 
-test("a crewmate opens its change in another project the app manages, and the completion card merges it there", async () => {
+test("a helper opens its change in another project the app manages, and the completion card merges it there", async () => {
   const userDataDir = scratchDir("heygm-other-project-");
   const own = gitProject(userDataDir, OWN_PROJECT);
   const other = gitProject(userDataDir, OTHER_PROJECT);
-  // The crewmate pushed its work to the other project under a branch of its own.
+  // The helper pushed its work to the other project under a branch of its own.
   other.git("checkout", "--quiet", "-b", OTHER_BRANCH);
   other.git("commit", "--quiet", "--allow-empty", "-m", OTHER_TITLE);
   other.git("checkout", "--quiet", "main");

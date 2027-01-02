@@ -1,12 +1,12 @@
 import { ADDING_ENGINE, HARBOUR_LIBRARY } from "../../helpers/cardLibraryFixture";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { shellJobsRunning } from "../browserScript";
-import { writeFilesCalls } from "../crewCards";
 import { CARD_FETCH_PROBE_PATH, type Scenario } from "../mockProvider";
 import { calledTool } from "../providerRequest";
+import { writeFilesCalls } from "../studioCards";
 
 /**
- * Marker prompt (`tests/e2e/card-libraries.spec.ts`): the mock crewmate
+ * Marker prompt (`tests/e2e/card-libraries.spec.ts`): the mock helper
  * writes a code library and a compiled engine into its working copy, then
  * shows one card naming both and one naming the library alone, whose words
  * and script only mention the engine.
@@ -42,7 +42,7 @@ function engineBody(probe: string): string {
   const script = `(async function () {
   var block = document.getElementById("engine");
   var src = block.getAttribute("src");
-  var engine = await Harbour.start(await inf.bytes(src));
+  var engine = await Harbour.start(await gm.bytes(src));
   var told = ["engine: " + engine.add(2, 3)];
   told.push("library text: " + (engine.template === "<script>tide<" + "/script>" ? "whole" : "changed"));
   async function tried(name, way) {
@@ -51,7 +51,7 @@ function engineBody(probe: string): string {
     told.push(name + ": " + outcome);
   }
   await tried("another file", async function () {
-    await inf.bytes(src.replace(/[0-9a-f]{32}/, "0".repeat(32)));
+    await gm.bytes(src.replace(/[0-9a-f]{32}/, "0".repeat(32)));
     return "answered";
   });
   await tried("fetch", async function () { await fetch(${JSON.stringify(`${probe}?library`)}); return "reached"; });
@@ -98,7 +98,7 @@ function libraryAloneBody(): string {
   var bytes = new Uint8Array(${JSON.stringify([...ADDING_ENGINE])});
   try { told.push("WebAssembly: " + (await Harbour.start(bytes)).add(2, 3)); }
   catch (error) { told.push("WebAssembly: refused"); }
-  try { await inf.bytes("app-frame://binary/t1-" + "0".repeat(32) + ".bin"); told.push("engine's file: answered"); }
+  try { await gm.bytes("app-frame://binary/t1-" + "0".repeat(32) + ".bin"); told.push("engine's file: answered"); }
   catch (error) { told.push("engine's file: refused"); }
   document.querySelector("[role=status]").textContent = told.join("; ");
 })();`;
@@ -122,11 +122,11 @@ function libraryCardCalls(port: number): ScriptedCall[] {
   ];
 }
 
-/** The crewmate whose cards bring their own library, one of them with a compiled engine. */
+/** The helper whose cards bring their own library, one of them with a compiled engine. */
 export const cardLibraries: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, port }) => {
-    if (isFirstmate || !wantsStream || !body.includes(LIBRARY_CARDS_PROMPT_MARKER)) {
+  ({ body, isGm, wantsStream, port }) => {
+    if (isGm || !wantsStream || !body.includes(LIBRARY_CARDS_PROMPT_MARKER)) {
       return undefined;
     }
     if (!calledTool(body, "bash")) {
@@ -138,7 +138,7 @@ export const cardLibraries: Scenario =
       };
     }
     // A write that outlasts the shell's limit is still being written while its
-    // receipt answers, and a card naming the file would be refused (INF-2029).
+    // receipt answers, and a card naming the file would be refused.
     if (shellJobsRunning(body)) return { text: LIBRARY_FILES_STILL_WRITING };
     if (!calledTool(body, "emit_card")) return { calls: libraryCardCalls(port) };
     return undefined;

@@ -2,7 +2,7 @@ import { openCommandDoor } from "@core/axi/commandDoor";
 import { type ConnectionOptions, startConnection } from "@core/connection/connection";
 import type { Core } from "@core/index";
 import { loopbackCaller } from "@core/placed/loopbackCaller";
-import { LOCAL_YES_CALLER_UNREAD, LOCAL_YES_CREW_REFUSED } from "@core/policy/localYesDoor";
+import { LOCAL_YES_CALLER_UNREAD, LOCAL_YES_STUDIO_REFUSED } from "@core/policy/localYesDoor";
 import { deviceLabel } from "@shared/devices";
 
 export function openHomeConnection(
@@ -19,8 +19,8 @@ export function openHomeConnection(
     | "appVersion"
   >,
 ) {
-  // The captain's own command enters at the local door, as the
-  // captain, while its switch in Integrations is on (docs/axi-commands.md).
+  // The person's own command enters at the local door, as the
+  // person, while its switch in Integrations is on (docs/axi-commands.md).
   const commandDoor = openCommandDoor(core);
   const connection = startConnection({
     dispatch: core.dispatch,
@@ -47,13 +47,14 @@ export function openHomeConnection(
       const device = core.services.devices.list().find((each) => each.id === deviceId);
       return device ? deviceLabel(device) || undefined : undefined;
     },
-    crewAtDoor: async (ends) => {
+    studioAtDoor: async (ends) => {
       const groups = core.services.shellGroups;
       const reading = await loopbackCaller(ends, {
         appPid: process.pid,
         ...(groups ? { shells: (group: number) => groups.of(group) } : {}),
       });
-      if (reading.status === "checked") return reading.crew ? LOCAL_YES_CREW_REFUSED : undefined;
+      if (reading.status === "checked")
+        return reading.studio ? LOCAL_YES_STUDIO_REFUSED : undefined;
       return reading.status === "unreadable" ? LOCAL_YES_CALLER_UNREAD : undefined;
     },
   });

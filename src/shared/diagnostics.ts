@@ -54,12 +54,12 @@ export type DiagnosticEventSpec = {
   readonly fields: Readonly<Record<string, DiagnosticFieldSpec>>;
 };
 
-/** Who a Firstmate turn answered: the person, or the app's own operations. */
-export const TURN_TRIGGERS = ["captain", "operation"] as const;
+/** Who a GM turn answered: the person, or the app's own operations. */
+export const TURN_TRIGGERS = ["person", "operation"] as const;
 export type TurnTrigger = (typeof TURN_TRIGGERS)[number];
 
 /**
- * Why a Firstmate turn failed, coarsely: the sign-in was refused, the
+ * Why a GM turn failed, coarsely: the sign-in was refused, the
  * provider's time limit was hit, the provider failed the turn, no session
  * could start, or anything else.
  */
@@ -72,7 +72,7 @@ export const TURN_FAILURE_REASONS = [
 ] as const;
 export type TurnFailureReason = (typeof TURN_FAILURE_REASONS)[number];
 
-/** How a crewmate's task closed (the record's closed reasons). */
+/** How a helper's task closed (the record's closed reasons). */
 export const DISPOSAL_OUTCOMES = [
   "landed",
   "merged",
@@ -96,8 +96,8 @@ export const PHONE_DEVICES = ["iphone", "ipad", "android_phone", "android_tablet
 export type PhoneDevice = (typeof PHONE_DEVICES)[number];
 
 /**
- * The levels the Android crew scene draws at while it keeps up, finest
- * first (docs/android.md, "The crew scene"). Still is never reported: it
+ * The levels the Android studio scene draws at while it keeps up, finest
+ * first (docs/android.md, "The studio scene"). Still is never reported: it
  * follows the screen and the animation setting, not the phone's speed.
  */
 export const PHONE_SCENE_LEVELS = ["full", "light", "lean"] as const;
@@ -110,12 +110,12 @@ export type PhoneSceneLevel = (typeof PHONE_SCENE_LEVELS)[number];
 export const OUTPUT_REPORT_REASONS = ["offensive", "sexual", "violent", "other"] as const;
 export type OutputReportReason = (typeof OUTPUT_REPORT_REASONS)[number];
 
-/** Where the reported words appeared: a card, or the first mate's reply to a message. */
+/** Where the reported words appeared: a card, or the GM's reply to a message. */
 export const OUTPUT_REPORT_PLACES = ["card", "reply"] as const;
 export type OutputReportPlace = (typeof OUTPUT_REPORT_PLACES)[number];
 
 /** Who wrote the reported words. A card the app itself wrote is never a model's, so never reported. */
-export const OUTPUT_REPORT_WRITERS = ["firstmate", "crewmate"] as const;
+export const OUTPUT_REPORT_WRITERS = ["gm", "helper"] as const;
 export type OutputReportWriter = (typeof OUTPUT_REPORT_WRITERS)[number];
 
 /**

@@ -99,7 +99,7 @@ describe("Ways to spend less", () => {
           priceSources: [],
           amount: EMPTY_USAGE_AMOUNT,
           places: [],
-          where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+          where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
         },
       },
       { kind: "task", share: 0.3, task: { key: "G-1", title: "Level", project: null } },

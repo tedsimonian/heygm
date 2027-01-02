@@ -19,29 +19,29 @@ import {
 } from "./taskBrowser";
 
 /**
- * A page's dialog while the captain holds a task's browser
+ * A page's dialog while the person holds a task's browser
  * (docs/task-browser.md, "A page's dialog"), on the built-in engine.
- * Intent: INF-14662, where a site's Next opened a confirm the browser
- * answered Cancel, so the captain holding the page could not go on to pay;
- * the dialog is now shown to the captain to accept or cancel, by keys too.
- * And INF-14698, where the built-in engine also opened a box of Electron's
+ * Intent: Where a site's Next opened a confirm the browser
+ * answered Cancel, so the person holding the page could not go on to pay;
+ * the dialog is now shown to the person to accept or cancel, by keys too.
+ * And an earlier task, where the built-in engine also opened a box of Electron's
  * own for the same alert or confirm on the page's computer, which showed the
- * page's hidden window on a Mac and stayed after the captain's answer.
- * And INF-14935, where a page's prompt threw on the built-in engine before
- * any dialog reached the captain, since Electron replaces it in every page.
+ * page's hidden window on a Mac and stayed after the person's answer.
+ * And an earlier task, where a page's prompt threw on the built-in engine before
+ * any dialog reached the person, since Electron replaces it in every page.
  *
- * The promised result: the captain's press on the page's Next shows its
+ * The promised result: the person's press on the page's Next shows its
  * confirm over the page, Enter is OK and the page goes on, Escape is Cancel
  * and the page stays, an alert shows OK alone, a prompt shows its filled-in
- * answer and gives the page the captain's words on OK and nothing on Cancel,
+ * answer and gives the page the person's words on OK and nothing on Cancel,
  * and Return control answers a
  * dialog still waiting Cancel; through all of it the page's window stays
  * hidden with no box attached to it. The data is one page this Mac serves on a
  * loopback port; the completion signal is the page's own words, read only
  * once no dialog holds it, since a page a dialog holds runs no script. It
  * needs no Mac and shares nothing but the hermetic launcher's throwaway home.
- * The crewmate is the take journey's script, which waits on the page until
- * the captain takes it.
+ * The helper is the take journey's script, which waits on the page until
+ * the person takes it.
  */
 
 const CONFIRM =
@@ -76,12 +76,12 @@ document.getElementById('named').addEventListener('click', () => {
 });
 </script></body></html>`;
 
-test("a page's dialog shows the captain holding the page, who answers it by keys", async () => {
+test("a page's dialog shows the person holding the page, who answers it by keys", async () => {
   test.setTimeout(180_000);
   const launched = await launchApp({ withMockProvider: true, scenarios: [taskBrowserJourneys] });
   const { page, app } = launched;
   const site = createServer((request, response) => {
-    // The take journey's crewmate waits for words this page never says.
+    // The take journey's helper waits for words this page never says.
     if (request.url === "/ready") {
       response.end("no");
       return;
@@ -105,7 +105,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
   app.context().on("dialog", () => undefined);
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
-    const task = await test.step("the captain takes a task's browser on the page", async () => {
+    const task = await test.step("the person takes a task's browser on the page", async () => {
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await promptInput(page).press("Enter");
       await expect
@@ -120,7 +120,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageTake() })
         .click();
-      await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
       return opened;
@@ -150,7 +150,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await expect(dialog).toHaveCount(0);
       await expect.poll(() => pageSays(app, url, "said")).toBe("Not confirmed: the page stays");
       expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
-      // Focus went back to the page, which takes the captain's keys again.
+      // Focus went back to the page, which takes the person's keys again.
       await expect(shown.locator("[data-browser-page]")).toBeFocused();
     });
 
@@ -167,7 +167,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
     });
 
-    await test.step("a prompt shows its filled-in answer, and gives the page the captain's words", async () => {
+    await test.step("a prompt shows its filled-in answer, and gives the page the person's words", async () => {
       await clickOnPage(app, page, task.id, url, "named");
       await expect(dialog).toHaveAttribute("data-browser-dialog", "prompt");
       await expect(dialog.locator("[data-browser-dialog-message]")).toHaveText(PROMPT);
@@ -193,7 +193,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageGive() })
         .click();
-      await expect(shown).not.toHaveAttribute("data-browser-state", "captain");
+      await expect(shown).not.toHaveAttribute("data-browser-state", "person");
       await expect(dialog).toHaveCount(0);
       await expect.poll(() => pageSays(app, url, "said")).toBe("Not confirmed: the page stays");
       expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);

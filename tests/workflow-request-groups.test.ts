@@ -15,11 +15,11 @@ import { scratchDir } from "./helpers/scratchDirs";
 import { pickFrom, seededRandom } from "./helpers/seededRandom";
 
 /**
- * INF-3380 (the captain's direction A, "the workflow files cancel the older
+ * An earlier task (the person's direction A, "the workflow files cancel the older
  * run themselves"): a newer request of the same check, on the same task branch
  * and with the same selection, cancels the older run - verify.yml's through
  * the workflow's own group, and journeys.yml's, phone.yml's and android.yml's
- * through their first job, which names the request by a hash (INF-3635).
+ * through their first job, which names the request by a hash.
  * Main, a rerun and every call are never replaced. The requests below are real
  * runs, their inputs read from each run's request job log.
  */
@@ -167,11 +167,11 @@ describe("phone.yml's request replacement", () => {
   // that changed only the test the iPad failed in. Their reasons differ.
   const older: Run = {
     workflow: "phone",
-    ref: "refs/heads/fm/task-10a3f943",
+    ref: "refs/heads/heygm/task-10a3f943",
     run_id: "42692536816",
     inputs: request({
       affected: true,
-      task: "INF-3110",
+      task: "HGM-3110",
       reason: "Brought up to date with main, whose card thread change overlaps PhoneCards.swift",
     }),
   };
@@ -180,7 +180,7 @@ describe("phone.yml's request replacement", () => {
     run_id: "42698344711",
     inputs: request({
       affected: true,
-      task: "INF-3110",
+      task: "HGM-3110",
       reason: "The cards journey now waits for the card's slider after the swipe back",
     }),
   };
@@ -190,7 +190,7 @@ describe("phone.yml's request replacement", () => {
     expect((await markOf(FILE, newer)).name).toBe((await markOf(FILE, older)).name);
   });
 
-  it("lets a request with base main replace one with base origin/main (INF-17138)", async () => {
+  it("lets a request with base main replace one with base origin/main", async () => {
     // Runs 1872 and 1896 of Dec 23, 2026, whose first jobs' logs record these inputs: the older
     // one's 14 jobs stayed in line after the newer one asked for the same parts.
     const line: Run = {
@@ -211,9 +211,9 @@ describe("phone.yml's request replacement", () => {
   });
 
   it("runs a request of another selection beside the older one", async () => {
-    // INF-3205's three requests on one branch at one version: an iPad-only
+    // An earlier task's three requests on one branch at one version: an iPad-only
     // replacement proof and a one-part diagnostic beside the full request.
-    const branch = { workflow: "phone", ref: "refs/heads/fm/task-7071f277" };
+    const branch = { workflow: "phone", ref: "refs/heads/heygm/task-7071f277" };
     const runs: Run[] = [
       { ...branch, run_id: "42557363881", inputs: request({ affected: true, device: "ipad" }) },
       { ...branch, run_id: "42557369568", inputs: request({ parts: "address", device: "ipad" }) },
@@ -327,7 +327,7 @@ describe("android.yml's request replacement", () => {
       expect((await markOf(FILE, { ...long, inputs: { ...long.inputs, ...other } })).name).not.toBe(
         older,
       );
-    expect((await markOf(FILE, { ...long, ref: "refs/heads/fm/task-949a2d1a" })).name).not.toBe(
+    expect((await markOf(FILE, { ...long, ref: "refs/heads/heygm/task-949a2d1a" })).name).not.toBe(
       older,
     );
   });
@@ -368,9 +368,9 @@ describe("a request's mark", () => {
   const CASES = 300;
   const UNSET = Symbol("unset");
   const refs = [
-    "refs/heads/fm/task-10a3f943",
-    "refs/heads/fm/task-7071f277",
-    "refs/heads/fm/task-d80816db",
+    "refs/heads/heygm/task-10a3f943",
+    "refs/heads/heygm/task-7071f277",
+    "refs/heads/heygm/task-d80816db",
     "refs/heads/heygm/a-pasted-picture-can-land-inside-the-iphone-22c2",
   ];
   const values: Record<string, unknown[]> = {
@@ -383,7 +383,7 @@ describe("a request's mark", () => {
     last_pass: ["", "481a5bb3fd7f6c5dc4a1715ad7ea8b7cc11115bc"],
     device: ["", "ipad", "iphone", "duo"],
     evidence_run: [UNSET, "", "49792667110"],
-    task: [UNSET, "", "INF-3110", "INF-14089"],
+    task: [UNSET, "", "HGM-3110", "HGM-14089"],
     reason: [
       UNSET,
       "",

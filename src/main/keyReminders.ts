@@ -13,7 +13,7 @@ import {
 /**
  * The key reminder's switch and the keys a person pressed (docs/keyboard.md,
  * "The key reminder"), kept in one file of this computer's own, whichever
- * first mate its window follows: a reminder teaches the keyboard in front of
+ * GM its window follows: a reminder teaches the keyboard in front of
  * the person. The one writer of that file. A file that cannot be read is a
  * new profile's, and the next change saves over it.
  */

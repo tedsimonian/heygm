@@ -9,9 +9,8 @@ import { sinceLastUser } from "../providerRequest";
  */
 export const unsafeDataReaderAlone: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(UNSAFE_DATA_READER_ALONE_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(UNSAFE_DATA_READER_ALONE_MARKER)) return undefined;
     const { user, results } = sinceLastUser(body);
     if (!user.includes(UNSAFE_DATA_READER_ALONE_MARKER)) return undefined;
     if (!results.length) return { calls: [{ name: "ls", args: { path: "." } }] };

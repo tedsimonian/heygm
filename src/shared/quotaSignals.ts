@@ -369,7 +369,7 @@ export function providerScopes(row: QuotaProviderView, nowMs: number): ProviderS
 export type SpendRank = { spendPriority?: number; lastsThroughReset?: boolean };
 
 /**
- * The spend-ranking group (INF-898): a known score projected to last through
+ * The spend-ranking group: a known score projected to last through
  * every reset (0), a known score projected to run out first (1), then an
  * unmeasurable score (2). Spend priority orders candidates within a group.
  */
@@ -394,21 +394,21 @@ export function compareSpendRank(a: SpendRank, b: SpendRank): number {
 }
 
 /**
- * The near-floor boundary of crew routing (INF-1714, the captain's choice of
+ * The near-floor boundary of studio routing (the person's choice of
  * 10%): a known allowance at or below it ranks after every allowance above
  * it, whatever its score. It matches the meter's danger boundary; it is not
- * the first mate's 15% reserve.
+ * the GM's 15% reserve.
  */
-export const CREW_NEAR_FLOOR_PERCENT = 10;
+export const STUDIO_NEAR_FLOOR_PERCENT = 10;
 
 /**
- * The four crew allowance bands, in order (INF-1714): room - above the
+ * The four studio allowance bands, in order: room - above the
  * floor, a known score, projected to last through every reset; conserve -
  * above the floor, a known score, projected to run out first; near-floor -
  * a known allowance at or below the floor; unknown - no usable reading.
  * A band is read from the unadjusted reading only: an estimate of placed
  * work orders candidates inside a band and never moves one between bands.
- * A fifth band, credits, comes last (INF-4104 piece 2): a spent allowance
+ * A fifth band, credits, comes last: a spent allowance
  * whose account keeps going on credits, after every included allowance.
  */
 export type SpendBand = "room" | "conserve" | "near_floor" | "unknown" | "credits";
@@ -435,7 +435,7 @@ export function allowanceSpent(raw: BandFacts): boolean {
   );
 }
 
-export function spendBand(raw: BandFacts, floorPercent = CREW_NEAR_FLOOR_PERCENT): SpendBand {
+export function spendBand(raw: BandFacts, floorPercent = STUDIO_NEAR_FLOOR_PERCENT): SpendBand {
   if (raw.onCredits === true) return "credits";
   if (
     typeof raw.effectivePercentRemaining === "number" &&
@@ -447,7 +447,7 @@ export function spendBand(raw: BandFacts, floorPercent = CREW_NEAR_FLOOR_PERCENT
 }
 
 /**
- * A crew candidate's ranking facts: `band` is the band of its unadjusted
+ * A studio candidate's ranking facts: `band` is the band of its unadjusted
  * reading, when a placed-work adjustment replaced the score beside it;
  * absent, the band is read from these facts, which are then unadjusted.
  */
@@ -476,9 +476,9 @@ export function compareRunOutRoom(
 }
 
 /**
- * Crew ranking (INF-1714): the band first, then the highest spend priority
+ * Studio ranking: the band first, then the highest spend priority
  * inside it (adjusted for placed work where it was). Equal ranks compare 0,
- * so the caller's own tiebreak decides. The first mate and the decision
+ * so the caller's own tiebreak decides. The GM and the decision
  * models keep `compareSpendRank`.
  */
 export function compareBandRank(a: BandRank, b: BandRank): number {

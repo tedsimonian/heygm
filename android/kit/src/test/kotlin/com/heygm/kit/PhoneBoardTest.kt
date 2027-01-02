@@ -9,7 +9,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-1517, the captain's picks: Home loses its Minimized menu, so a card put aside on the Mac is reached from the
+ * The person's picks: Home loses its Minimized menu, so a card put aside on the Mac is reached from the
  * phone's Tasks, placed by the Mac's own rule (`presentTask` and `presentBoard`, src/shared/taskWaiting.ts). The
  * iPhone's `PhoneBoardTests`.
  */
@@ -32,7 +32,7 @@ class PhoneBoardTest {
 
     private fun card(id: String, title: String, task: String?, minimized: Boolean, awaiting: String? = null): PhoneCard {
         val value = mutableMapOf<String, Any?>(
-            "id" to id, "title" to title, "author" to (if (task == null) "firstmate" else "crewmate"),
+            "id" to id, "title" to title, "author" to (if (task == null) "gm" else "helper"),
             "body" to "<p>$title.</p>", "actions" to emptyList<Any>(),
         )
         if (task != null) value["taskId"] = task
@@ -43,8 +43,8 @@ class PhoneBoardTest {
 
     @Test fun aCardPutAsideListsItsTaskUnderWaitingOnYou() {
         val raw = board(listOf(
-            task("t-chart", "INF-12", "Chart the northern entrance", "active", "idle"),
-            task("t-buoys", "INF-13", "Count the buoys", "open"),
+            task("t-chart", "HGM-12", "Chart the northern entrance", "active", "idle"),
+            task("t-buoys", "HGM-13", "Count the buoys", "open"),
         ))
         val cards = listOf(card("c-chart", "The chart is ready", "t-chart", true))
         val shown = raw.presenting(cards)
@@ -56,12 +56,12 @@ class PhoneBoardTest {
     }
 
     /**
-     * INF-17075: a step whose card waits on other work or a tag, and a merge card whose Merge waits on its crewmate's
-     * newer card, ask the captain nothing yet, so neither lists under Waiting on you.
+     * A step whose card waits on other work or a tag, and a merge card whose Merge waits on its helper's
+     * newer card, ask the person nothing yet, so neither lists under Waiting on you.
      */
     @Test fun aStepHeldOnOtherWorkListsUnderQueuedAndOneThatAsksUnderWaitingOnYou() {
         val rows = listOf("blocked", "ready", "deferred").mapIndexed { index, step ->
-            task("t-$step", "INF-3$index", "Set the harbour scheduler", "open").also {
+            task("t-$step", "HGM-3$index", "Set the harbour scheduler", "open").also {
                 it["requiredAction"] = mapOf("cardId" to "c-$step", "state" to step)
             }
         }
@@ -72,11 +72,11 @@ class PhoneBoardTest {
     }
 
     @Test fun aHeldMergeCardPutAsideLeavesItsTaskOffWaitingOnYou() {
-        val raw = board(listOf(task("t-jobs", "INF-14", "Keep the harbour jobs", "active", "idle")))
+        val raw = board(listOf(task("t-jobs", "HGM-14", "Keep the harbour jobs", "active", "idle")))
         val held = PhoneCard.read(json(mapOf(
-            "id" to "c-jobs-merge", "title" to "Keep the harbour jobs", "author" to "crewmate", "taskId" to "t-jobs",
+            "id" to "c-jobs-merge", "title" to "Keep the harbour jobs", "author" to "helper", "taskId" to "t-jobs",
             "minimized" to true,
-            "body" to """<p class="inf-panel" data-inf-merge-held="[]"><strong>A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</strong></p><p>Kept jobs stay listed where they run.</p>""",
+            "body" to """<p class="gm-panel" data-gm-merge-held="[]"><strong>A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</strong></p><p>Kept jobs stay listed where they run.</p>""",
             "actions" to listOf(mapOf("id" to "discard", "label" to "Discard")),
         )))
         assertEquals(PhoneTaskGroup.working, raw.presenting(listOf(held)).groups["t-jobs"])
@@ -85,16 +85,16 @@ class PhoneBoardTest {
     }
 
     /**
-     * INF-18779, the captain's report: "consistently crash when i switch to the tasks tab". Tasks searched every card put
+     * The person's report: "consistently crash when i switch to the tasks tab". Tasks searched every card put
      * aside once for each task, on the UI thread. The sizes are those of the record that froze the iPhone.
      */
     @Test fun aLargeRecordReadsTheBodyOfEachCardPutAsideOnce() {
-        val raw = board((0 until 1_715).map { task("t-$it", "INF-$it", "Chart sounding $it", "open") })
+        val raw = board((0 until 1_715).map { task("t-$it", "HGM-$it", "Chart sounding $it", "open") })
         val line = "<p>The northern entrance was sounded at low water and the chart shows each depth beside its buoy.</p>"
         val reads = IntArray(11)
         val cards = List(11) { n ->
             val sent = json(mapOf(
-                "id" to "c-$n", "title" to "Sounding $n is ready", "author" to "crewmate", "taskId" to "t-${n * 100}",
+                "id" to "c-$n", "title" to "Sounding $n is ready", "author" to "helper", "taskId" to "t-${n * 100}",
                 "minimized" to true, "actions" to emptyList<Any>(), "body" to line.repeat(40_800 / line.length),
             )) as JsonObject
             PhoneCard.read(JsonObject(object : Map<String, JsonElement> by sent {
@@ -110,9 +110,9 @@ class PhoneBoardTest {
         assertEquals(List(11) { 1 }, reads.toList())
     }
 
-    /** INF-1293's mask: while the author still works, putting its card aside does not give the captain the turn. */
+    /** An earlier task's mask: while the author still works, putting its card aside does not give the person the turn. */
     @Test fun aWorkingAuthorKeepsItsTaskUnderWorking() {
-        val raw = board(listOf(task("t-chart", "INF-12", "Chart the northern entrance", "active", "running")))
+        val raw = board(listOf(task("t-chart", "HGM-12", "Chart the northern entrance", "active", "running")))
         val cards = listOf(card("c-chart", "The chart is ready", "t-chart", true))
         val shown = raw.presenting(cards)
         assertEquals(PhoneTaskGroup.working, shown.groups["t-chart"])
@@ -129,10 +129,10 @@ class PhoneBoardTest {
         assertEquals(listOf("Your phone is reading your Mac"), raw.presenting(cards).tasklessMinimized(cards).map { it.title })
     }
 
-    // INF-3588, the captain's report on INF-3586: a task's row should show its latest available card, and open the task
+    // The person's report on an earlier task: a task's row should show its latest available card, and open the task
     // only when no card is up. The row follows the Mac's `openTask` order (src/renderer/src/plugins/point/openTask.ts).
     private fun row(id: String, kind: String = "work", status: String, waiting: String? = null, step: String? = null, away: String? = null): PhoneTask {
-        val row = task(id, "INF-21", "Explain the harbour launch window", status, "idle")
+        val row = task(id, "HGM-21", "Explain the harbour launch window", status, "idle")
         row["kind"] = kind
         if (waiting != null) row["waitingCardId"] = waiting
         if (away != null) row["awayCardId"] = away
@@ -140,7 +140,7 @@ class PhoneBoardTest {
         return board(listOf(row)).tasks.first()
     }
 
-    private fun shown(id: String, task: String, at: Long, actions: Boolean = false, by: String = "crewmate",
+    private fun shown(id: String, task: String, at: Long, actions: Boolean = false, by: String = "helper",
                       extra: Map<String, Any?> = emptyMap()): PhoneCard {
         val value = mutableMapOf<String, Any?>(
             "id" to id, "title" to id, "author" to by, "taskId" to task,
@@ -148,7 +148,7 @@ class PhoneBoardTest {
             "createdAt" to at,
             "actions" to if (actions) listOf(mapOf("id" to "merge", "label" to "Merge", "default" to true)) else emptyList(),
         )
-        if (by == "firstmate") { value["meta"] = "firstmate"; value.remove("taskId") }
+        if (by == "gm") { value["meta"] = "gm"; value.remove("taskId") }
         value.putAll(extra)
         return PhoneCard.read(json(value))
     }
@@ -165,7 +165,7 @@ class PhoneBoardTest {
             shown("c-other", "t-mast", 1_793_000_006_000),
         )
         assertEquals(PhoneRowOpening.card("c-answer"), PhoneBoard.opening(task, cards, canChange = true))
-        // A card the captain replied under stays on the stack while its author answers, and shows as the newest.
+        // A card the person replied under stays on the stack while its author answers, and shows as the newest.
         val replied = shown("c-replied", "t-harbour", 1_793_000_007_000,
             extra = mapOf("awaiting" to "answer", "sentBackAt" to 1_793_000_007_500))
         assertEquals(PhoneRowOpening.card("c-replied"), PhoneBoard.opening(task, cards + replied, canChange = true))
@@ -204,14 +204,14 @@ class PhoneBoardTest {
     }
 
     /**
-     * INF-16580, the captain's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
+     * The person's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
      * card early from its task on a phone shows it. Its row asks the computer's show-card move, which brings it forward.
      * Only the card its task names comes forward: another task's card held for its close-out stays held, as on the Mac.
      */
     @Test fun aPlanAwayForItsCritiqueComesForwardFromItsRow() {
-        val harbour = task("t-harbour", "INF-21", "Explain the harbour launch window", "active", "idle")
+        val harbour = task("t-harbour", "HGM-21", "Explain the harbour launch window", "active", "idle")
         harbour["awayCardId"] = "c-plan"
-        val chart = task("t-chart", "INF-22", "Chart the northern entrance", "active", "running")
+        val chart = task("t-chart", "HGM-22", "Chart the northern entrance", "active", "running")
         val tasks = board(listOf(harbour, chart))
         val task = tasks.tasks.first { it.id == "t-harbour" }
         val cards = listOf(
@@ -226,16 +226,16 @@ class PhoneBoardTest {
     }
 
     /**
-     * INF-2928 piece 1, the captain's pick, until INF-2941: a first mate question's card names no task, so its row opens
+     * The person's pick, until an earlier task: a GM question's card names no task, so its row opens
      * the record, where Dismiss is.
      */
-    @Test fun aFirstMateQuestionOpensItsRecord() {
+    @Test fun aGmQuestionOpensItsRecord() {
         val task = row("t-question", kind = "decision", status = "open", waiting = "harbour-review-day")
-        val cards = listOf(shown("harbour-review-day", "t-question", 1_793_000_001_000, actions = true, by = "firstmate"))
+        val cards = listOf(shown("harbour-review-day", "t-question", 1_793_000_001_000, actions = true, by = "gm"))
         assertEquals(PhoneRowOpening.record, PhoneBoard.opening(task, cards, canChange = true))
     }
 
-    // INF-1854: re-reading a whole 1,227-row board on every task change stalled the phone's scene each couple of
+    // Re-reading a whole 1,227-row board on every task change stalled the phone's scene each couple of
     // seconds. A delta folds onto the board held, as the Mac's applyTaskBoardDelta does; only a gap re-reads.
     // A delta from an older Mac carries no `at` (pass `at = null`).
     private fun delta(base: Int, seq: Int, upserts: List<Map<String, Any?>>, removed: List<String>,
@@ -247,17 +247,17 @@ class PhoneBoardTest {
             "links" to mapOf("added" to added, "removed" to unlinked),
         ) + (if (at == null) emptyMap() else mapOf("at" to at))))
 
-    /** The board's time, which Done's seven days count back from, comes with each delta, as on the iPhone (INF-11309). */
+    /** The board's time, which Done's seven days count back from, comes with each delta, as on the iPhone. */
     @Test fun aDeltaOnItsBaseGivesTheNextBoard() {
-        val later = task("t-tide", "INF-14", "Read the tide table", "open")
+        val later = task("t-tide", "HGM-14", "Read the tide table", "open")
         later["createdAt"] = 1_793_000_000_500
         val held = board(listOf(
-            task("t-chart", "INF-12", "Chart the northern entrance", "active", "idle"),
-            task("t-buoys", "INF-13", "Count the buoys", "open"),
+            task("t-chart", "HGM-12", "Chart the northern entrance", "active", "idle"),
+            task("t-buoys", "HGM-13", "Count the buoys", "open"),
         ))
         val next = held.applying(delta(
             41, 42,
-            upserts = listOf(later, task("t-chart", "INF-12", "Chart the northern entrance", "active", "running")),
+            upserts = listOf(later, task("t-chart", "HGM-12", "Chart the northern entrance", "active", "running")),
             removed = listOf("t-buoys"), added = listOf(mapOf("fromId" to "t-chart", "toId" to "t-tide", "type" to "blocks")),
         ))!!
         assertEquals(42, next.seq)
@@ -273,34 +273,34 @@ class PhoneBoardTest {
     }
 
     @Test fun aDeltaPastAGapAsksForTheWholeBoardAndAnOldOneChangesNothing() {
-        val held = board(listOf(task("t-chart", "INF-12", "Chart the northern entrance", "open")))
+        val held = board(listOf(task("t-chart", "HGM-12", "Chart the northern entrance", "open")))
         assertNull(held.applying(delta(43, 44, emptyList(), listOf("t-chart"))))
         val stale = held.applying(delta(40, 41, emptyList(), listOf("t-chart")))!!
         assertTrue(stale.seq == 41 && stale.tasks.map { it.id } == listOf("t-chart"))
     }
 
     /**
-     * INF-2773: a reopen reads a run of deltas and folds them with one sort; the board is the one applying each in turn
+     * A reopen reads a run of deltas and folds them with one sort; the board is the one applying each in turn
      * gives, through an upsert after a removal, a task removed after its upsert, a link added then taken away, an older
      * delta passed over, and a later gap that asks for the whole board. The board's time is the newest a delta in the
-     * run brings, kept past a delta from an older Mac that brings none (INF-11309).
+     * run brings, kept past a delta from an older Mac that brings none.
      */
     @Test fun aRunOfDeltasGivesTheBoardThatApplyingEachInTurnGives() {
         fun at(row: MutableMap<String, Any?>, createdAt: Long): Map<String, Any?> = row.also { it["createdAt"] = createdAt }
         val held = board(listOf(
-            task("t-chart", "INF-12", "Chart the northern entrance", "active", "idle"),
-            at(task("t-buoys", "INF-13", "Count the buoys", "open"), 1_793_000_000_200),
+            task("t-chart", "HGM-12", "Chart the northern entrance", "active", "idle"),
+            at(task("t-buoys", "HGM-13", "Count the buoys", "open"), 1_793_000_000_200),
         ))
         val run = listOf(
             delta(40, 41, emptyList(), listOf("t-chart")),
-            delta(41, 42, listOf(at(task("t-tide", "INF-14", "Read the tide table", "queued"), 1_793_000_000_100)),
+            delta(41, 42, listOf(at(task("t-tide", "HGM-14", "Read the tide table", "queued"), 1_793_000_000_100)),
                 listOf("t-buoys"), added = listOf(mapOf("fromId" to "t-chart", "toId" to "t-tide", "type" to "blocks"))),
-            delta(42, 43, listOf(at(task("t-buoys", "INF-13", "Count the buoys", "active", "running"), 1_793_000_000_200)),
+            delta(42, 43, listOf(at(task("t-buoys", "HGM-13", "Count the buoys", "active", "running"), 1_793_000_000_200)),
                 emptyList(), added = listOf(mapOf("fromId" to "t-buoys", "toId" to "t-tide", "type" to "blocks"))),
-            delta(43, 44, listOf(at(task("t-mast", "INF-15", "Step the mast", "queued"), 1_793_000_000_100)),
+            delta(43, 44, listOf(at(task("t-mast", "HGM-15", "Step the mast", "queued"), 1_793_000_000_100)),
                 listOf("t-tide"), unlinked = listOf(mapOf("fromId" to "t-chart", "toId" to "t-tide", "type" to "blocks")),
                 at = 1_793_000_200_000),
-            delta(44, 45, listOf(task("t-chart", "INF-12", "Chart the northern entrance", "done")), emptyList(), at = null),
+            delta(44, 45, listOf(task("t-chart", "HGM-12", "Chart the northern entrance", "done")), emptyList(), at = null),
         )
         val stepped = run.fold(held) { board, next -> board.applying(next)!! }
         val folded = held.applying(run = run)!!
@@ -316,14 +316,14 @@ class PhoneBoardTest {
     }
 
     /**
-     * INF-3764: a board read without its closed rows names the Done rows it left out; a delta that brings one or removes
+     * A board read without its closed rows names the Done rows it left out; a delta that brings one or removes
      * one takes it off that list, and Done counts the rows it left out until they are read.
      */
     @Test fun aBoardWithoutItsClosedRowsCountsTheDoneRowsItLeftOut() {
-        val done = task("t-anchor", "INF-11", "Set the anchor", "done")
+        val done = task("t-anchor", "HGM-11", "Set the anchor", "done")
         done["closedAt"] = 1_793_000_000_400
         val held = PhoneBoard.read(json(mapOf(
-            "seq" to 41, "tasks" to listOf(done, task("t-chart", "INF-12", "Chart the northern entrance", "open")),
+            "seq" to 41, "tasks" to listOf(done, task("t-chart", "HGM-12", "Chart the northern entrance", "open")),
             "projects" to listOf(mapOf("id" to "proj-harbour", "name" to "Harbour")),
             "closedLeftOut" to mapOf("done" to mapOf("proj-harbour" to listOf("t-a", "t-b"))),
         )))
@@ -333,7 +333,7 @@ class PhoneBoardTest {
         val searched = PhoneTaskList(held, emptyList(), query = "anchor").parts.firstOrNull { it.section == PhoneTaskList.Section.group(PhoneTaskGroup.landed) }
         assertEquals(searched?.rows?.size, searched?.count)
 
-        val brought = task("t-a", "INF-9", "Sound the channel", "done")
+        val brought = task("t-a", "HGM-9", "Sound the channel", "done")
         brought["closedAt"] = 1_793_000_000_300
         val next = held.applying(delta(41, 42, listOf(brought), emptyList()))!!
         assertEquals(listOf("t-b"), next.closedLeftOut?.done?.get("proj-harbour"))
@@ -341,7 +341,7 @@ class PhoneBoardTest {
         assertEquals(0, emptied.leftOutDone)
     }
 
-    // INF-6620 piece 5: tags on the phone, as the Mac's Tasks panel and task record read them (docs/task-tags.md).
+    // Tags on the phone, as the Mac's Tasks panel and task record read them (docs/task-tags.md).
     private fun tagged(tasks: List<Map<String, Any?>>, projectTags: List<String>): PhoneBoard {
         val tags = projectTags.map { mapOf("id" to "tag-$it", "name" to it) }
         return PhoneBoard.read(json(mapOf(
@@ -355,8 +355,8 @@ class PhoneBoardTest {
     /** A card put aside with no task carries no tag: it counts under No tag and lists only under All tags or No tag. */
     @Test fun aCardPutAsideWithNoTaskListsOnlyUnderAllTagsOrNoTag() {
         val raw = tagged(listOf(
-            carrying(task("t-buoys", "INF-13", "Count the buoys", "open"), listOf("bug")),
-            task("t-chart", "INF-12", "Chart the northern entrance", "open"),
+            carrying(task("t-buoys", "HGM-13", "Count the buoys", "open"), listOf("bug")),
+            task("t-chart", "HGM-12", "Chart the northern entrance", "open"),
         ), listOf("bug", "idea"))
         val cards = listOf(card("c-note", "Your phone is reading your Mac", null, true))
         fun aside(tag: String?): List<String> = PhoneTaskList(raw, cards, asked = tag).parts.flatMap { part -> part.aside.map { it.title } }
@@ -371,8 +371,8 @@ class PhoneBoardTest {
     /** The record's Tags row: the carried names, No tags once the project has tags, and no row while it has none. */
     @Test fun theRecordsTagsRowNamesTheTagsOrNoTags() {
         val raw = tagged(listOf(
-            carrying(task("t-buoys", "INF-13", "Count the buoys", "open"), listOf("bug", "idea")),
-            task("t-chart", "INF-12", "Chart the northern entrance", "open"),
+            carrying(task("t-buoys", "HGM-13", "Count the buoys", "open"), listOf("bug", "idea")),
+            task("t-chart", "HGM-12", "Chart the northern entrance", "open"),
         ), listOf("bug", "idea"))
         val buoys = raw.tasks.first { it.id == "t-buoys" }
         val chart = raw.tasks.first { it.id == "t-chart" }

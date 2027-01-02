@@ -10,12 +10,12 @@ import {
   startLanguage,
 } from "./start.ts";
 
-// The captain's answer to the review of the first languages (INF-3850):
+// The person's answer to the review of the first languages:
 // English stays the default until the raw-words ledger is empty, and only an
 // explicit choice in Settings switches the language. These read the real
 // catalog, so a language added to it is covered with no change here.
 describe("the language the app speaks", () => {
-  it("is English while the captain chose none, whatever the computer asks for", () => {
+  it("is English while the person chose none, whatever the computer asks for", () => {
     expect(FOLLOWS_COMPUTER).toBe(false);
     expect(chosenLanguage(undefined, computerLanguage(["ja-JP", "en-US"]))).toBe(SOURCE_LANGUAGE);
     expect(chosenLanguage(undefined, computerLanguage(["zh-Hant-TW"]))).toBe(SOURCE_LANGUAGE);
@@ -30,7 +30,7 @@ describe("the language the app speaks", () => {
     }
   });
 
-  it("is the captain's choice over English and the computer's language", () => {
+  it("is the person's choice over English and the computer's language", () => {
     expect(chosenLanguage("ar", computerLanguage(["de-DE"]))).toBe("ar");
     expect(chosenLanguage("ja", computerLanguage(["en-US"]))).toBe("ja");
   });

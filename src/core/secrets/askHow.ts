@@ -3,7 +3,7 @@ import { ElementType, parseDocument } from "htmlparser2";
 
 /**
  * The "How to get it" part of an ask to keep a secret (docs/secrets.md,
- * "Asking to keep a secret"; INF-5516's plan with the captain's write-in):
+ * "Asking to keep a secret"; a plan with the person's write-in):
  * an HTML fragment the asker designs, such as numbered steps, a table of
  * scopes or a folded section, drawn on HeyGM's own card. The asker
  * chooses its shape; the host only checks closed facts about it and draws
@@ -13,7 +13,7 @@ import { ElementType, parseDocument } from "htmlparser2";
  *   style, form field, picture or hook into the card's own controls;
  * - a class only from the frame stylesheet's layout classes;
  * - every link a safe address (`isSafeCardHref`) whose text is the address
- *   itself, so the captain sees where it goes before signing in there.
+ *   itself, so the person sees where it goes before signing in there.
  *
  * Nothing here reads the words.
  */
@@ -71,7 +71,7 @@ const ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   figcaption: [],
 };
 /** The frame stylesheet's layout classes (`frameStylesheet.ts`); none of them draws a host line. */
-const CLASSES = new Set(["inf-mono", "inf-muted", "inf-row", "inf-grid", "inf-panel"]);
+const CLASSES = new Set(["gm-mono", "gm-muted", "gm-row", "gm-grid", "gm-panel"]);
 const VOID = new Set(["br", "hr"]);
 /** Attributes whose value is a small whole number, or none at all. */
 const NUMBERED = new Set(["colspan", "rowspan"]);

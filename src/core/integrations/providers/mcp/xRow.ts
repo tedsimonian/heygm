@@ -40,7 +40,7 @@ export function xCredits(changed: () => void) {
       changed();
     }
     return {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       text: `X says ${name}'s credits ran out, so nothing ran. The person adds credits in X's developer console (${X_CONSOLE_PAGE}); do not call again until they say so.`,
       refused: "refused",
     };

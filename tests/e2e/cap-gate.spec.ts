@@ -8,7 +8,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { launchApp } from "./launch";
 
-// Accepted INF-1177 piece 0: historical count fields never hold current work.
+// Accepted in an earlier task: historical count fields never hold current work.
 // Real saved delivery and gate state, read through the board after a fresh launch.
 test("legacy repair and review caps no longer hold work after launch", async () => {
   const userDataDir = scratchDir("heygm-retired-caps-");
@@ -31,7 +31,7 @@ test("legacy repair and review caps no longer hold work after launch", async () 
       reviewRounds: 3,
       reviewCapAt: Date.now(),
     });
-    tasks.placement.setGate(id, { kind: "captain", reason: "the CI cap" });
+    tasks.placement.setGate(id, { kind: "person", reason: "the CI cap" });
   }
   db.close();
   const launched = await launchApp({ userDataDir });

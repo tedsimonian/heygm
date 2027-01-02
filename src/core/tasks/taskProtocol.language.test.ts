@@ -10,7 +10,7 @@ import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
 /**
  * The board rows the core words follow the language chosen in Settings at
  * once: a queued row's wait line and its since date are worded again and
- * pushed on the language change itself, with no task written (INF-13323).
+ * pushed on the language change itself, with no task written.
  */
 describe("the board after a language change", () => {
   afterEach(() => setCurrentLanguage(SOURCE_LANGUAGE));

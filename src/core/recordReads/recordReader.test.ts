@@ -190,7 +190,7 @@ describe("record reader failure boundaries", () => {
   );
 });
 
-// INF-14715's plan, part record-reads-lighter: the always-on record process
+// A plan, part record-reads-lighter: the always-on record process
 // held about 55 MB at rest, so it goes when idle and starts on the next read.
 describe("the record reader's process at rest", () => {
   it("lets its process go after the idle spell, keeps it while reads come, and starts one on the next read", async () => {
@@ -249,7 +249,7 @@ describe("the record reader's process at rest", () => {
   });
 });
 
-// INF-17287's goal: a past window's read "answers on a record the captain's size while the disk is
+// An earlier task's goal: a past window's read "answers on a record the person's size while the disk is
 // busy, or its refusal says what passes, and one slow read no longer ends the other reads waiting".
 describe("a read past its limit", () => {
   it("is refused with what passes, and the window's search waiting behind it is answered", async () => {
@@ -269,8 +269,8 @@ describe("a read past its limit", () => {
       await vi.advanceTimersByTimeAsync(0);
       const [read] = lastBatch(peers[1]);
       expect(read?.request).toMatchObject({ kind: "closed", input: { text: "release notes" } });
-      peers[1]?.emit({ type: "answer", id: read?.id ?? -1, answer: { ids: ["INF-9443"] } });
-      expect(await search).toEqual({ ids: ["INF-9443"] });
+      peers[1]?.emit({ type: "answer", id: read?.id ?? -1, answer: { ids: ["HGM-9443"] } });
+      expect(await search).toEqual({ ids: ["HGM-9443"] });
     } finally {
       await reader.dispose();
     }
@@ -278,7 +278,7 @@ describe("a read past its limit", () => {
 
   // The rule, for every order of events up to the bound: when a read passes its limit or its process
   // stops, only what that process was reading is refused, and every other read still gets its own
-  // answer; crewmates' starts and other reads take turns, so neither waits for two of the other's.
+  // answer; helpers' starts and other reads take turns, so neither waits for two of the other's.
   it("ends only itself, in every order of 7 starts, searches, answers, limits and stops", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setImmediate", "clearImmediate"] });
     let cases = 0;

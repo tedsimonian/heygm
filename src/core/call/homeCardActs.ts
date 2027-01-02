@@ -1,6 +1,6 @@
 import { cardClickHolds } from "../orchestrator/automaticChoice";
 import type { CardDrafts } from "../orchestrator/cardDrafts";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { TaskService } from "../tasks/taskService";
 import { homeCallCards } from "./callCards";
 import type { CallsOptions } from "./calls";
@@ -19,7 +19,7 @@ function refusalOf(error: unknown): { refusal: string } {
  * reply as the voice's (`asTheVoice`) before it comes here.
  */
 export function homeVoiceCardHost(input: {
-  supervisor: Pick<CrewSupervisor, "cards" | "cardActions" | "pressNote">;
+  supervisor: Pick<StudioSupervisor, "cards" | "cardActions" | "pressNote">;
   drafts: Pick<CardDrafts, "of" | "change">;
   tasks: Pick<TaskService, "get">;
 }): VoiceCardHost {

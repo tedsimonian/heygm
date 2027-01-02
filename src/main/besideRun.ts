@@ -1,16 +1,16 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { BOOT_UNIT_KEEPS_STOPPED } from "@core/helper/background";
+import { BOOT_UNIT_KEEPS_STOPPED } from "@core/workMode/background";
 import type { CommandEnding, CommandNotice } from "@shared/commandNotice";
 import { z } from "zod";
 import type { RunStatus } from "./runStatus";
 
 /**
  * When HeyGM started by a command stops under the window opened
- * beside it (docs/run.md, "When the command stops"; the captain's answer
- * on INF-3660's plan, restart=wait-for-entry: "Wait for the start entry
+ * beside it (docs/run.md, "When the command stops"; the person's answer
+ * on a plan, restart=wait-for-entry: "Wait for the start entry
  * when one is in place, then offer it; offer it at once when none will
- * restart the run"). The window never starts a first mate of its own
+ * restart the run"). The window never starts a GM of its own
  * while the command it joined is alive, and never by itself: it reads the
  * command's own records and which start entry is in place, waits for the
  * entry where one will start the command again, and offers Start it here
@@ -42,8 +42,8 @@ export type CommandEnd = {
 /**
  * The start entry's own wait before it starts the command again: the
  * unit's `RestartSec=10` and launchd's ten seconds between starts of one
- * job (`bootUnit`, `bootPlist`, src/core/helper/background.ts, which the
- * window's own agent writes too, src/core/helper/runAgent.ts).
+ * job (`bootUnit`, `bootPlist`, src/core/workMode/background.ts, which the
+ * window's own agent writes too, src/core/workMode/runAgent.ts).
  */
 export const START_ENTRY_RESTART_MS = 10_000;
 
@@ -62,9 +62,9 @@ export function entryWaitMs(restartMs = START_ENTRY_RESTART_MS, joinMs = JOIN_WA
 /**
  * Whether the window beside a command starts over once the command ended,
  * instead of saying it stopped (docs/run.md, "When the command stops"): only
- * when its first mate moved to another computer, or a reset another program
- * took waits for the next start to finish it (docs/reset.md, "A first mate
- * with no window"). Any other stop leaves the first mate stopped.
+ * when its GM moved to another computer, or a reset another program
+ * took waits for the next start to finish it (docs/reset.md, "A GM
+ * with no window"). Any other stop leaves the GM stopped.
  */
 export function startsOverOnStop(
   status: Pick<RunStatus, "running">,
@@ -142,10 +142,10 @@ export function commandNotice(input: {
  * Whether a window opened now opens between two commands: none runs, and
  * the start entry in place is still expected to start one again after how
  * the last one ended. Such a window joins the command to come, under its
- * notice, and starts no first mate of its own. An entry that had its time
+ * notice, and starts no GM of its own. An entry that had its time
  * since the recorded stop will not start it, and an end the person already
  * answered with Start it here is not waited for again: the app opens as
- * this computer's own first mate, as it does with no entry in place.
+ * this computer's own GM, as it does with no entry in place.
  */
 export function betweenStops(
   status: Pick<RunStatus, "running" | "lastStop">,
@@ -158,7 +158,7 @@ export function betweenStops(
   return end.at === null || at.now - end.at < at.waitMs;
 }
 
-/** The argument Start it here starts the app again with: its own first mate, whatever entry is in place. */
+/** The argument Start it here starts the app again with: its own GM, whatever entry is in place. */
 export const START_HERE_ARG = "--start-here";
 
 /**

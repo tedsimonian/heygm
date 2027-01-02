@@ -71,7 +71,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonElement
 
 /**
- * INF-3296's phone piece on Android, the iPhone's `PhoneNotePick`: a part of a card's body, or words selected in it,
+ * An earlier task's phone piece on Android, the iPhone's `PhoneNotePick`: a part of a card's body, or words selected in it,
  * picked to note. `box` is where the part or the words sit in the body view, in dp.
  */
 internal data class CardNotePick(val note: JsonElement, val box: CardBody.NoteBox, val comment: String) {
@@ -189,7 +189,7 @@ internal fun PointAtButton(on: Boolean, enabled: Boolean, onToggle: () -> Unit) 
 }
 
 /**
- * The Mac's annotation popover, drawn by the captain's direction B (INF-3746): a raised panel inside the card, under the
+ * The Mac's annotation popover, drawn by the person's direction B: a raised panel inside the card, under the
  * part it notes and as wide as the reply box. It holds what is picked, a comment that may stay empty, Cancel and Queue.
  * Return in the comment queues it, Ctrl- or Meta-Return queues it and sends every queued note, and Escape closes it
  * while the comment is empty. On a phone on its side it sets a short excerpt, the comment and its buttons on one row.
@@ -364,7 +364,7 @@ internal fun ThreadNotes(notes: List<JsonElement>, onReveal: (suspend (JsonEleme
 }
 
 /**
- * INF-3746: one row draws a note, queued or sent: a bar, one line naming what it points at, then the comment. Only the
+ * One row draws a note, queued or sent: a bar, one line naming what it points at, then the comment. Only the
  * bar's color differs, the accent for a note waiting for the reply.
  */
 @Composable
@@ -409,5 +409,5 @@ private fun Modifier.noteBar(color: androidx.compose.ui.graphics.Color): Modifie
 /** How long the keyboard's slide takes to settle before the comment is brought back into view. */
 private const val KEYBOARD_SETTLE_MS = 120L
 
-/** How long after a Queue the queued notes follow the keyboard closing; past it the card scrolls only as the captain does. */
+/** How long after a Queue the queued notes follow the keyboard closing; past it the card scrolls only as the person does. */
 private const val QUEUE_FOLLOW_MS = 1_000L

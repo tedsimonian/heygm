@@ -31,7 +31,7 @@ export type AccountVaultOptions = {
   now?: () => number;
   /**
    * Called before a sign-in or sign-out rewrites an account's store: the
-   * Firstmate's seat stays off that account, and lets go of a client that
+   * GM's seat stays off that account, and lets go of a client that
    * holds its store, until the returned release (W1 S9).
    */
   holdSeat?: (accountId: string) => Promise<() => void>;

@@ -6,7 +6,6 @@ import { StaleStay } from "@shared/workStay";
 import { errorText } from "../personal/errorText";
 import type { SecretUsesElsewhere } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
-import type { PlacedHost } from "./crewMachines";
 import { answerCall, type CallbackReach, NotHeldHere, replayReport } from "./placedCallbacks";
 import { reportOf } from "./placedLedger";
 import { metCutOff, type PlacedSession } from "./placedSession";
@@ -14,10 +13,11 @@ import type { PlacedSessionsOptions } from "./placedSessions";
 import { type Device, heldSession, type Placed } from "./placedState";
 import { NO_PLACED_TASK } from "./placedWork";
 import { heardStay } from "./stays";
+import type { PlacedHost } from "./studioMachines";
 
 /**
  * The work requests a computer that runs work asks about a task it holds
- * for this home, answered for `PlacedSessions` (docs/helper.md, "The home's
+ * for this home, answered for `PlacedSessions` (docs/work-mode.md, "The home's
  * side", "Work requests"): a browser's fact and pictures, a Secrets use
  * decided here, the numbered events taken once each and in order, and each
  * tool callback done once by the task's open session and kept in its
@@ -83,30 +83,30 @@ export class PlacedRequests {
     if (verdict.kind === "earlier" || verdict.kind === "later") {
       const refusal = new StaleStay(asked.task, verdict);
       this.reach.log(`${this.reach.nameOf(deviceId)}: ${refusal.message}`);
-      if (channel !== "inf:work:events") throw refusal;
-      const { events } = request as InvokeRequest<"inf:work:events">[0];
+      if (channel !== "gm:work:events") throw refusal;
+      const { events } = request as InvokeRequest<"gm:work:events">[0];
       const through = Math.max(...events.map((record) => record.seq));
       return { through, kept: through } as InvokeResponse<C>;
     }
     // A browser that stops as its task closes copies a saved sign-in back
     // after the close (docs/task-browser.md, "On another computer").
     const copyBack =
-      channel === "inf:work:browser-event" &&
-      (request as InvokeRequest<"inf:work:browser-event">[0]).event.kind === "sign-in";
+      channel === "gm:work:browser-event" &&
+      (request as InvokeRequest<"gm:work:browser-event">[0]).event.kind === "sign-in";
     // A Secrets program started there tells how it ended after the close too.
     const secretEnded =
-      channel === "inf:work:secret-use" &&
-      (request as InvokeRequest<"inf:work:secret-use">[0]).input.op === "ended";
+      channel === "gm:work:secret-use" &&
+      (request as InvokeRequest<"gm:work:secret-use">[0]).input.op === "ended";
     if (TaskService.isClosed(record) && !copyBack && !secretEnded)
       throw new Error(`That task is closed on ${HERE.this}.`);
     // A browser's fact and pictures are said once, and the next says it whole.
-    if (channel === "inf:work:browser") {
-      const { fact, unstarted } = request as InvokeRequest<"inf:work:browser">[0];
+    if (channel === "gm:work:browser") {
+      const { fact, unstarted } = request as InvokeRequest<"gm:work:browser">[0];
       this.options.browsers?.()?.heardFact(deviceId, asked.task, fact, unstarted);
       return { ok: true } as InvokeResponse<C>;
     }
-    if (channel === "inf:work:browser-frame") {
-      const { frame } = request as InvokeRequest<"inf:work:browser-frame">[0];
+    if (channel === "gm:work:browser-frame") {
+      const { frame } = request as InvokeRequest<"gm:work:browser-frame">[0];
       this.options.browsers?.()?.heardFrame(asked.task, frame);
       return { ok: true } as InvokeResponse<C>;
     }
@@ -114,42 +114,42 @@ export class PlacedRequests {
     // two synced appends and a lasting line. A repeat reaches the collector
     // again under the same `heygm.audit.id`, by which a collector can
     // drop it (docs/audit-stream.md).
-    if (channel === "inf:work:browser-event") {
-      const { event } = request as InvokeRequest<"inf:work:browser-event">[0];
+    if (channel === "gm:work:browser-event") {
+      const { event } = request as InvokeRequest<"gm:work:browser-event">[0];
       const browsers = this.options.browsers?.();
       if (event.kind === "audit" && browsers) {
         browsers.heardEvent(deviceId, asked.task, event);
         return { ok: true } as InvokeResponse<C>;
       }
     }
-    if (channel === "inf:work:browser-sign-in") {
-      const { site } = request as InvokeRequest<"inf:work:browser-sign-in">[0];
+    if (channel === "gm:work:browser-sign-in") {
+      const { site } = request as InvokeRequest<"gm:work:browser-sign-in">[0];
       return {
         signIn: this.options.browsers?.()?.automaticSignIn?.(asked.task, site),
       } as InvokeResponse<C>;
     }
     // A Secrets use there is decided here; its values go once and are never kept
     // in the call ledger (docs/secrets.md, "On a computer that runs work").
-    if (channel === "inf:work:secret-use" || channel === "inf:work:secret-take") {
+    if (channel === "gm:work:secret-use" || channel === "gm:work:secret-take") {
       const uses = TaskService.isClosed(record)
         ? this.secretUses.get(asked.task)
         : (await this.live(this.reach.load(asked.task, deviceId))).callbacks?.secretUses;
       if (!uses) throw new Error("That tool is not this task's.");
       this.secretUses.set(asked.task, uses);
       const computer = { id: deviceId, label: this.reach.nameOf(deviceId) };
-      if (channel === "inf:work:secret-take") {
-        const { request: use } = request as InvokeRequest<"inf:work:secret-take">[0];
+      if (channel === "gm:work:secret-take") {
+        const { request: use } = request as InvokeRequest<"gm:work:secret-take">[0];
         return (await uses.take(computer, use, asked.callId ?? "")) as InvokeResponse<C>;
       }
-      const { input } = request as InvokeRequest<"inf:work:secret-use">[0];
+      const { input } = request as InvokeRequest<"gm:work:secret-use">[0];
       return (await uses.use(computer, input)) as InvokeResponse<C>;
     }
     // An ask to keep a secret there is raised on this Mac's own card; it carries no value.
-    if (channel === "inf:work:secret-ask") {
+    if (channel === "gm:work:secret-ask") {
       const uses = (await this.live(this.reach.load(asked.task, deviceId))).callbacks?.secretUses;
       if (!uses?.ask) throw new Error("That tool is not this task's.");
       this.secretUses.set(asked.task, uses);
-      const { input } = request as InvokeRequest<"inf:work:secret-ask">[0];
+      const { input } = request as InvokeRequest<"gm:work:secret-ask">[0];
       return (await uses.ask(
         { id: deviceId, label: this.reach.nameOf(deviceId) },
         input,
@@ -157,33 +157,33 @@ export class PlacedRequests {
     }
     // A bring there is raised on this Mac's own card; its delivery carries
     // values, so it is never kept in the call ledger.
-    if (channel === "inf:work:secret-bring") {
+    if (channel === "gm:work:secret-bring") {
       const uses = (await this.live(this.reach.load(asked.task, deviceId))).callbacks?.secretUses;
       if (!uses?.bring) throw new Error("That tool is not this task's.");
       // Kept so a restart or close there withdraws a waiting bring (`secretUsesGone`).
       this.secretUses.set(asked.task, uses);
-      const { input } = request as InvokeRequest<"inf:work:secret-bring">[0];
+      const { input } = request as InvokeRequest<"gm:work:secret-bring">[0];
       return (await uses.bring(
         { id: deviceId, label: this.reach.nameOf(deviceId) },
         input,
         asked.callId ?? "",
       )) as InvokeResponse<C>;
     }
-    if (channel === "inf:work:browser-policy") {
+    if (channel === "gm:work:browser-policy") {
       const browsers = this.options.browsers?.();
       return {
         installedOnly: browsers?.installedOnly?.() === true,
         rules: browsers?.browserRules?.() ?? browserRuleValues(NO_POLICY),
       } as InvokeResponse<C>;
     }
-    if (channel === "inf:work:private-sites") {
+    if (channel === "gm:work:private-sites") {
       return {
         sites: this.options.browsers?.()?.privateSiteList?.(asked.task) ?? [],
       } as InvokeResponse<C>;
     }
     const placed = this.reach.load(asked.task, deviceId);
-    if (channel === "inf:work:events") {
-      const { events } = request as InvokeRequest<"inf:work:events">[0];
+    if (channel === "gm:work:events") {
+      const { events } = request as InvokeRequest<"gm:work:events">[0];
       placed.batches += 1;
       const run = placed.chain
         .then(() => this.events(placed, events))

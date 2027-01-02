@@ -40,20 +40,20 @@ import { createWindowsSecretClipboard } from "../host/windowsSecretClipboard";
 import { MacApprover } from "./macApprover";
 import { PairedClipboard } from "./pairedClipboard";
 
-// Intent: INF-4207 piece 6, decision 8: "Another Mac approving secret uses with
-// its own Touch ID: yes, set up once on the home, like a phone". The captain's
+// Intent: Decision 8: "Another Mac approving secret uses with
+// its own Touch ID: yes, set up once on the home, like a phone". The person's
 // checks: "an approval from a second Mac, a refusal for a Mac never set up".
 // The home's Secrets are the real owner and the Mac's approver the real one,
 // joined as the view's link joins them (every request asked as that paired
 // view); both custodies and both confirmations are stand-ins, so no Keychain
-// or Touch ID is reached. INF-7282's approved plan, part 2: "MacApprover does
+// or Touch ID is reached. An approved plan, part 2: "MacApprover does
 // the same for another Mac's window" for a bring that hands a kept key to its
-// program, which runs here as a real /bin/sh program. INF-9917, grown from
+// program, which runs here as a real /bin/sh program. Grown from
 // outside report #347 ("on the phone without naming which device"): where the
 // home cannot confirm the person, a window names the devices that can allow
 // and never sends the person to the home or to a setup the home refuses.
-// INF-10078's approved plan, part windows-hello-approver: a Windows PC that
-// controls the first mate approves as a Mac does, with a key Windows Hello
+// An approved plan, part windows-hello-approver: a Windows PC that
+// controls the GM approves as a Mac does, with a key Windows Hello
 // holds and signs with only after Windows Hello; a PC without Windows Hello
 // keeps no key and its row on the home says to set Windows Hello up.
 const TOKEN = ["ya29", "invented-mac-approver-token"].join(".");
@@ -162,13 +162,13 @@ function world(signedSettings = false) {
     asAView(
       () => {
         const [input] = args as [never];
-        if (channel === "inf:secrets:approvals")
+        if (channel === "gm:secrets:approvals")
           return settings.approvals((input as { device: string }).device);
-        if (channel === "inf:secrets:view") return settings.view();
-        if (channel === "inf:secrets:action") return settings.action(input);
-        if (channel === "inf:secrets:enroll") return settings.enroll(input);
-        if (channel === "inf:secrets:decide") return settings.decideRemotely(input);
-        if (channel === "inf:secrets:bring") return brings.bringInto(input);
+        if (channel === "gm:secrets:view") return settings.view();
+        if (channel === "gm:secrets:action") return settings.action(input);
+        if (channel === "gm:secrets:enroll") return settings.enroll(input);
+        if (channel === "gm:secrets:decide") return settings.decideRemotely(input);
+        if (channel === "gm:secrets:bring") return brings.bringInto(input);
         throw new Error(`Not a Secrets request: ${channel}`);
       },
       {
@@ -249,7 +249,7 @@ function world(signedSettings = false) {
   ): Promise<SecretBringAnswer> => {
     const signed = await mac.bring(input);
     if ("answer" in signed) return signed.answer;
-    return (await invoke("inf:secrets:bring", [signed.input])) as SecretBringAnswer;
+    return (await invoke("gm:secrets:bring", [signed.input])) as SecretBringAnswer;
   };
   return {
     settings,
@@ -280,7 +280,7 @@ function world(signedSettings = false) {
   };
 }
 
-/** The captain turns on the Mac's switch on the home, the Mac offers its key, and the captain confirms there. */
+/** The person turns on the Mac's switch on the home, the Mac offers its key, and the person confirms there. */
 async function setUp(
   w: ReturnType<typeof world>,
   mac: MacApprover,
@@ -297,7 +297,7 @@ async function setUp(
 }
 
 /**
- * A task's run of one script that reads the kept calendar token, as a crew's
+ * A task's run of one script that reads the kept calendar token, as a studio's
  * series runs it: each run notes its argument in `ran`.
  */
 async function taskRuns(w: ReturnType<typeof world>, task = "release-task") {
@@ -377,7 +377,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect(w.sent).toHaveLength(1);
   });
 
-  // INF-10968's approved plan, part 2, for outside request #901 (a series of
+  // An approved plan, part 2, for outside request #901 (a series of
   // secret uses asked for the system password once per use): one press in a
   // Mac window signs every row of a shared card it read ticked in one list,
   // under one Touch ID, and the home refuses the row it read unticked; a home
@@ -385,7 +385,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
   // one row per press, oldest ticked row first, as before.
   const sharedCard = async (w: ReturnType<typeof world>, round = 1) => {
     const cwd = realpathSync(scratchDir("mac-approver-rows-"));
-    const crew = (task: string) =>
+    const studio = (task: string) =>
       w.settings.commandFor({ task }).inject({
         id: `check-${task}-${round}`,
         reason: "Check the planning key",
@@ -393,7 +393,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
         argv: ["/bin/sh", "-c", "exit 0", task],
         env: { SERVICE_TOKEN: "calendar" },
       });
-    const rows = [await crew("task-a"), await crew("task-b"), await crew("task-c")];
+    const rows = [await studio("task-a"), await studio("task-b"), await studio("task-c")];
     const card = w.cards.at(-1);
     expect(card?.title).toBe("Give secrets to 3 programs?");
     const boxes = (unticked: string[]) => ({
@@ -444,7 +444,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
         // Even a phone that learned the computer format must fail at submission with its own enrolled key.
         let delivered = false;
         const mac = w.approver(true, w.macCustody, async (channel, args) => {
-          if (channel !== "inf:secrets:decide") return w.invoke(channel, args);
+          if (channel !== "gm:secrets:decide") return w.invoke(channel, args);
           delivered = true;
           if (sender === "disabled") w.stopApproving();
           return asAView(() => w.settings.decideRemotely(args[0] as never), from);
@@ -546,7 +546,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     await w.settings.put(INPUT);
     const older = async (channel: string, args: unknown[]) => {
       const answer = await w.invoke(channel, args);
-      if (channel !== "inf:secrets:approvals") return answer;
+      if (channel !== "gm:secrets:approvals") return answer;
       const { formats: _, ...rest } = answer as SecretApprovals;
       return rest;
     };
@@ -567,7 +567,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect(w.macConfirms()).toBe(2);
   });
 
-  // INF-10968's approved plan, part 3, for outside request #901 (a series of
+  // An approved plan, part 3, for outside request #901 (a series of
   // secret uses asked for the Windows password seven times in a row): a Mac
   // window offers Allow for this task beside Only this time for a task's ask
   // no saved rule covers, and signs it once; the home then runs the task's
@@ -615,7 +615,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect((await other.run(1)).state).toBe("waiting");
   });
 
-  // INF-17632 ("the user should only need to grant permissions"): a give's one
+  // An earlier task ("the user should only need to grant permissions"): a give's one
   // Allow works from every window that approves, under words saying it lasts.
   it("gives a secret to a connection with its one Allow, and offers none where it does not approve", async () => {
     const w = world();
@@ -649,7 +649,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     await w.settings.put(INPUT);
     const older = async (channel: string, args: unknown[]) => {
       const answer = await w.invoke(channel, args);
-      if (channel !== "inf:secrets:approvals") return answer;
+      if (channel !== "gm:secrets:approvals") return answer;
       const read = answer as SecretApprovals;
       return { ...read, formats: read.formats?.filter((one) => one !== ROWS_DECISION_TASK) };
     };
@@ -871,15 +871,15 @@ const pcApprover = (w: ReturnType<typeof world>, hello: WindowsHelloApi) => {
     label: () => PC,
     home: () => "MacBook Pro",
     invoke: (channel, args) =>
-      channel === "inf:secrets:paired-copy"
+      channel === "gm:secrets:paired-copy"
         ? asAView(() => w.settings.pairedCopy(args[0] as never), {
             view: PAIRED,
             changes: [PAIRED_SECRET_COPY],
           })
-        : channel === "inf:secrets:view" || channel === "inf:secrets:action"
+        : channel === "gm:secrets:view" || channel === "gm:secrets:action"
           ? asAView(
               () =>
-                channel === "inf:secrets:view"
+                channel === "gm:secrets:view"
                   ? w.settings.view()
                   : w.settings.action(args[0] as never),
               { view: PAIRED, changes: [SIGNED_SECRET_REMOVALS] },
@@ -1067,7 +1067,7 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
     expect(w.sent).toHaveLength(1);
   });
 
-  // INF-10968's approved plan, part 2, for outside request #901, which a
+  // An approved plan, part 2, for outside request #901, which a
   // Windows PC reported: a shared card's one press asks Windows Hello once,
   // never a password, and its RSA-2048 signature over the list allows every
   // ticked row.
@@ -1099,7 +1099,7 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
       await vi.waitFor(async () => expect(await w.state(request)).toBe("completed"));
   });
 
-  // INF-10968's approved plan, part 3, for outside request #901, which a
+  // An approved plan, part 3, for outside request #901, which a
   // Windows PC reported: Allow for this task from the PC's window asks
   // Windows Hello once for a task's whole series of one script.
   it("allows a task's series of seven runs with one Windows Hello signature", async () => {
@@ -1231,7 +1231,7 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
     );
     expect(hello.state.presses).toBe(presses);
 
-    // The captain turns its switch on again: the PC offers a new key, without a restart.
+    // The person turns its switch on again: the PC offers a new key, without a restart.
     await w.settings.action({ kind: "ask-phone", paired: PAIRED });
     await pc.refresh();
     expect(w.cards.at(-1)?.title).toBe(SECRET_DEVICE_WORDS.enrollTitle(PC));
@@ -1283,7 +1283,7 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
   });
 });
 
-// Intent: outside request #372 - a first mate on a Linux computer with no
+// Intent: outside request #372 - a GM on a Linux computer with no
 // screen, controlled from a Mac and later a Windows PC, could not set up its
 // first approving device. The approved plan's part B: while the home cannot
 // confirm the person, the code card's Confirm in the controlling computer's
@@ -1296,11 +1296,11 @@ describe("a computer that sets up an approver on a home that cannot confirm", ()
     (w: ReturnType<typeof world>) =>
     async (channel: string, args: unknown[]): Promise<unknown> => {
       const [input] = args as [never];
-      if (channel === "inf:secrets:enroll-confirm")
+      if (channel === "gm:secrets:enroll-confirm")
         return asAView(() => w.settings.confirmEnrollment(input), LISTS);
-      if (channel === "inf:secrets:approvals")
+      if (channel === "gm:secrets:approvals")
         return asAView(() => w.settings.approvals((input as { device: string }).device), LISTS);
-      if (channel === "inf:secrets:enroll") return asAView(() => w.settings.enroll(input), LISTS);
+      if (channel === "gm:secrets:enroll") return asAView(() => w.settings.enroll(input), LISTS);
       return w.invoke(channel, args);
     };
   const own = (answer: { value: boolean; asked: number }) => ({
@@ -1404,7 +1404,7 @@ describe("a computer that sets up an approver on a home that cannot confirm", ()
     expect((await w.settings.view()).devices).toMatchObject([{ label: "Planning iPhone" }]);
   });
 
-  // Intent: outside request #1253 - in a Mac window controlling a first mate on
+  // Intent: outside request #1253 - in a Mac window controlling a GM on
   // a Linux computer with no screen, turning on the Mac's own Approves secret
   // uses drew its setup card with only Not now, never Confirm and allow. The
   // home raises the card and pushes its change from inside the window's own key
@@ -1424,7 +1424,7 @@ describe("a computer that sets up an approver on a home that cannot confirm", ()
       home: () => "MacBook Pro",
       invoke: async (channel, args) => {
         const answered = await reach(channel, args);
-        if (channel === "inf:secrets:enroll") {
+        if (channel === "gm:secrets:enroll") {
           pushes += 1;
           void mac.refresh();
         }
@@ -1535,7 +1535,7 @@ describe("a computer that sets up an approver on a home that cannot confirm", ()
         }
         for (let i = 0; i < 3 && out.length; i += 1) await answerOne();
         expect(out, where).toEqual([]);
-        expect([...channels], where).toEqual(version ? ["inf:secrets:approvals"] : []);
+        expect([...channels], where).toEqual(version ? ["gm:secrets:approvals"] : []);
         await Promise.all(settled);
         const [shown] = mac.shown([card]) as [Raised];
         expect(shown.actions[0]?.label === SECRET_DEVICE_WORDS.confirm, where).toBe(

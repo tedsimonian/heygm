@@ -31,7 +31,7 @@ vi.setConfig({ testTimeout: 40_000 });
 // both ways a merge lands work (one rewritten commit, or the batch's commits under a merge
 // commit), with and without a later default branch commit that changed the same lines.
 //
-// Intent: INF-18540's goal, the same "even when that version was itself built on a batch": there
+// Intent: An earlier task's goal, the same "even when that version was itself built on a batch": there
 // the merged version also holds that batch's other changes, one of which the default branch took
 // at a newer version, so merging all of it back clashes at every commit. Another of them has the
 // parser change's own title and lands before it, so the title alone never says where it landed.
@@ -141,7 +141,7 @@ function panelFrom(at: Host, start: Start, from: string): BatchChange {
       from,
       approvedAt: 3_000,
     }),
-    base: `fm/${PARSER.taskId}`,
+    base: `heygm/${PARSER.taskId}`,
     after: PARSER.taskId,
   };
 }
@@ -239,7 +239,7 @@ const mergedParser = (head: string) => ({
   mergedBase: () => ({ versions: [], landed: undefined, subject: PARSER.title }),
 });
 
-// Intent: INF-18540's report: its change sat on the newest default branch, and "rebasing on main,
+// Intent: A report: its change sat on the newest default branch, and "rebasing on main,
 // the first repair the message offers, can never pass; only moving the commits onto c5c08bd4a61
 // can". The reason names only a repair that can answer it.
 it("asks only for the merged version where nothing on the default branch reads as its landing", async () => {
@@ -274,8 +274,8 @@ it("asks only for the merged version where nothing on the default branch reads a
   expect(run(at.home, "diff", "--name-only", goes.base, goes.head)).toBe("src/panel.ts");
 });
 
-// Intent: INF-18540's goal lets a change go once its branch is on the default branch "that holds
-// that work". INF-17904's own crewmate copied a test fix of the default branch on top of its
+// Intent: An earlier task's goal lets a change go once its branch is on the default branch "that holds
+// that work". An earlier task's own helper copied a test fix of the default branch on top of its
 // approved version, so the last work a merged version holds may be a commit that landed before it.
 it("keeps a change out that holds only a default branch commit copied onto the merged version", async () => {
   const at = host();

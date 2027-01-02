@@ -1,7 +1,7 @@
 import Foundation
 
 /// A card shared as a link (docs/card-links.md; the computer's contract changes `card-links` and `card-link-input`).
-/// The first mate's computer builds, seals and sends the copy and reads what came in from the link; the phone only names
+/// The GM's computer builds, seals and sends the copy and reads what came in from the link; the phone only names
 /// the card and the author's choices, and draws what the computer answers. Shapes: src/shared/cardLinks.ts and
 /// src/shared/cardLinkInput.ts.
 
@@ -31,7 +31,7 @@ public struct PhoneCardLinkAllowance: Decodable, Sendable, Equatable {
     public let days: Int
     /// Milliseconds since 1970, while the first week lasts.
     public let grows: Double?
-    /// The share service counts no open links for this first mate; an older computer never says so.
+    /// The share service counts no open links for this GM; an older computer never says so.
     public let unlimited: Bool?
 
     public init(inUse: Int, links: Int, days: Int, grows: Double? = nil, unlimited: Bool? = nil) {
@@ -51,7 +51,7 @@ public struct PhoneShareLength: Sendable, Equatable, Identifiable {
     }
 }
 
-/// Every open link and the allowance, pushed whole as `inf:card-links` (`cardLinksViewSchema`).
+/// Every open link and the allowance, pushed whole as `gm:card-links` (`cardLinksViewSchema`).
 public struct PhoneCardLinksView: Decodable, Sendable, Equatable {
     /// The administrator turned card sharing off: no card offers Share.
     public let disabled: Bool
@@ -477,13 +477,13 @@ extension ReadOnlySession {
         }
     }
 
-    /// A pushed `inf:card-links` or `inf:card-link-input`, its payload as the socket read it.
+    /// A pushed `gm:card-links` or `gm:card-link-input`, its payload as the socket read it.
     func heardCardLinks(_ channel: String, _ payload: Any) {
         guard let data = try? JSONSerialization.data(withJSONObject: payload) else { return }
         let decoder = JSONDecoder()
-        if channel == "inf:card-links", homeSharesCards, let view = try? decoder.decode(PhoneCardLinksView.self, from: data) {
+        if channel == "gm:card-links", homeSharesCards, let view = try? decoder.decode(PhoneCardLinksView.self, from: data) {
             cardLinks = view
-        } else if channel == "inf:card-link-input", homeCountsLinkInput, let counts = try? decoder.decode(PhoneCardLinkCounts.self, from: data) {
+        } else if channel == "gm:card-link-input", homeCountsLinkInput, let counts = try? decoder.decode(PhoneCardLinkCounts.self, from: data) {
             cardLinkCounts = Self.counts(counts)
         }
     }

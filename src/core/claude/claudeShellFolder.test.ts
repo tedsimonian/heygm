@@ -1,5 +1,5 @@
 /**
- * Which recorded shell folder a reattached crewmate's shell goes back to
+ * Which recorded shell folder a reattached helper's shell goes back to
  * (docs/claude-client.md, "A waiting client lets go"): only one inside its
  * working copy, a folder whose name starts with two dots included.
  */

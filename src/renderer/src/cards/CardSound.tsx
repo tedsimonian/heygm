@@ -21,7 +21,7 @@ const ICON = {
 /**
  * A card's sound strip (docs/card-authoring.md "Sound clips"; the design
  * skill's ResponseCard, "A sound strip"): host chrome between the body and
- * the buttons, drawn once the captain pressed a clip's Listen button, with
+ * the buttons, drawn once the person pressed a clip's Listen button, with
  * the clip's caption, Play or Pause, a seek slider and its time. It plays the
  * host's own verified copy at normal speed, keeps playing while the window
  * is hidden, and stops on Pause, at its end, or when the strip goes - when
@@ -37,7 +37,7 @@ export function CardSound({ sound }: { sound: PlayingSound }) {
   const [length, setLength] = useState(sound.durationMs / 1000);
   const keys = useCommandKeys("cards.sound");
 
-  // The captain's press started it: it plays at once, and stops with the strip.
+  // The person's press started it: it plays at once, and stops with the strip.
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;

@@ -1,8 +1,8 @@
 import Testing
 @testable import HeyGMKit
 
-/// INF-5608's approved plan, piece 2: "Against a computer without the change, the choices and the note's button wait while
-/// a photo or note waits, with the Mac's words, so nothing is lost." INF-5487: a choice on the phone dropped the photos
+/// An approved plan, piece 2: "Against a computer without the change, the choices and the note's button wait while
+/// a photo or note waits, with the Mac's words, so nothing is lost." an earlier task: a choice on the phone dropped the photos
 /// and notes in its field. These read what a card's buttons do for each field and computer.
 struct PhoneChoiceCarryTests {
     @Test func aComputerWithoutTheChangeHoldsTheButtonsWhilePhotosOrNotesWait() {

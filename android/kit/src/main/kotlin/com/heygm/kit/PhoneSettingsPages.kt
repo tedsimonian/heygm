@@ -20,7 +20,7 @@ import kotlinx.serialization.json.JsonNull
 /** A status dot's tone, as the computer names it (the design skill's StatusDot); one this phone does not know reads idle. */
 @Serializable(with = PhoneDotTone.Words::class)
 enum class PhoneDotTone {
-    Ok, Ring, Warn, Danger, Idle, Busy, Captain;
+    Ok, Ring, Warn, Danger, Idle, Busy, Person;
 
     internal object Words : KSerializer<PhoneDotTone> {
         override val descriptor = PrimitiveSerialDescriptor("PhoneDotTone", PrimitiveKind.STRING)
@@ -238,7 +238,7 @@ data class PhoneProjectsPage(
     data class Asks(val title: String, val label: String, val description: String, val fixed: Boolean, val asksFirst: Boolean)
     @Serializable
     data class Rigor(val title: String, val description: String, val fixed: String? = null, val value: String, val choices: List<PhoneChoice>)
-    /** Who answers its crewmates' decision cards; absent for the personal workspace and from an older computer. */
+    /** Who answers its helpers' decision cards; absent for the personal workspace and from an older computer. */
     @Serializable
     data class DecisionCards(val title: String, val description: String, val consents: String, val value: String, val choices: List<PhoneChoice>)
     @Serializable

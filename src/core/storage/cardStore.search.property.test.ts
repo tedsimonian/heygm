@@ -1,5 +1,5 @@
 /**
- * The first mate's card search (the approved plan for bringing up a card
+ * The GM's card search (the approved plan for bringing up a card
  * from loose words: "each word matched in the card's title or its
  * task's title, newest first, paged"). Rule: reading every page of a
  * search lists exactly the cards, open or closed, whose title or task's
@@ -62,7 +62,7 @@ describe("card search pages", () => {
         const card: Card = {
           id: `card-${String(Math.floor(rng() * 1000)).padStart(3, "0")}-${c}`,
           ...(taskId ? { taskId } : {}),
-          author: "crewmate",
+          author: "helper",
           priority: 30,
           title: titleOf(rng),
           meta: "helper 1",

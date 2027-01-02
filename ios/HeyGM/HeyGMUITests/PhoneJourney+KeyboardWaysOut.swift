@@ -2,13 +2,13 @@ import XCTest
 
 /// The keyboard-ways-out part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-3106, the report: "replying to a card/thread, the keyboard could not be closed", and the captain's Approve and
+    /// The report: "replying to a card/thread, the keyboard could not be closed", and the person's Approve and
     /// build of direction B: a keyboard-down button inside the field beside the send arrow, a pull down anywhere on the
-    /// card, its head included, a tap on the card's head and the bar's Done, on an iPhone and an iPad. Data: the first mate
+    /// card, its head included, a tap on the card's head and the bar's Done, on an iPhone and an iPad. Data: the GM
     /// card with two choices and a two-message thread (`flip-card`). Completion: while the keyboard is up for the card's
     /// reply, on its face and its thread, or for the message box, the button shows before send on send's center line, at
     /// one line and two; each way out closes the keyboard and the typed words stay; the button is gone once the keyboard is
-    /// down, and the pager and message box are back (INF-3468). Platform: either device's simulator with its software
+    /// down, and the pager and message box are back. Platform: either device's simulator with its software
     /// keyboard. Resources: this test's own fresh app and test home; no photo, signing material or real account.
     func testKeyboardWaysOut() async throws {
         try await launchJoined()
@@ -54,7 +54,7 @@ extension PhoneJourney {
         }
         focusForPhoneTyping(reply, in: app)
         keyboardWayOut("thread, a tap on the head", reply, keeps: "Hold the four builds", into: &failures) { tapOnPhone(threadTitle) }
-        // INF-4241: the bar's Done is not pressed here again: every keyboard probe closes the keyboard with it
+        // The bar's Done is not pressed here again: every keyboard probe closes the keyboard with it
         // (dismissKeyboardForProbe), and talk-compose's draft checks read the words it keeps.
         let back = app.buttons["thread-return"]
         reveal(back); tapOnPhone(back)
@@ -89,7 +89,7 @@ extension PhoneJourney {
         close()
         let closed = keyboard.waitForAbsence(timeout: 5)
         let kept = (field.value as? String)?.contains(words) == true
-        // INF-3468, the captain: the pager and the message box "come back when the keyboard gets collapsed".
+        // The person: the pager and the message box "come back when the keyboard gets collapsed".
         let any = { (id: String) in self.app.descendants(matching: .any).matching(identifier: id).firstMatch }
         let back = any("phone-composer").waitForPresence(timeout: 5) && any("card-pager").waitForPresence(timeout: 5)
             && !any("phone-composer-aside").exists
@@ -99,7 +99,7 @@ extension PhoneJourney {
         if !closed || !kept || !back { failures.append(line) }
     }
 
-    /// INF-3468: while the face's reply types, the face rises so the choices under the field show (the captain's pick),
+    /// While the face's reply types, the face rises so the choices under the field show (the person's pick),
     /// and the head it rises past goes under the pane's top edge. A thumb presses the part of the head that still shows,
     /// so the check presses the element's part below the bar, near its foot: the card's frame reports the risen part
     /// too, and the pane's top edge sits a little below the bar's foot. iOS gives a head button a tap landing up to about

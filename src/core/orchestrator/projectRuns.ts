@@ -38,7 +38,7 @@ export class ProjectRuns {
     const kept = this.kept.get(project);
     if (kept && now - kept.at < PROJECT_RUNS_KEPT_MS && now >= kept.at) return kept.runs;
     const runs = (forge.runsRunning?.() ?? Promise.resolve(undefined)).catch((caught: unknown) => {
-      console.warn("[crew] could not read a project's running runs:", caught);
+      console.warn("[studio] could not read a project's running runs:", caught);
       return undefined;
     });
     this.kept.set(project, { at: now, runs });

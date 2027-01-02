@@ -4,9 +4,9 @@ import type { CallAsk, SharedCall } from "@shared/callShare";
  * The one owner of which page of this program holds the call on now
  * (docs/live-voice/one-call-in-every-page.md). The page whose microphone
  * and speaker carry the call tells how it stands (`tell`); every other page
- * hears it (`inf:call:shared`) and draws it, and what such a page asks -
+ * hears it (`gm:call:shared`) and draws it, and what such a page asks -
  * mute, hold the microphone open, end, the card it shows - goes to the
- * holder alone (`inf:call:asked`). A holder that goes leaves no call drawn
+ * holder alone (`gm:call:asked`). A holder that goes leaves no call drawn
  * anywhere. Electron stays behind `CallShareDeps`, so the rules run without
  * a window (./overlayCall.bounded.test.ts).
  */

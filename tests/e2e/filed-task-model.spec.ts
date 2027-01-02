@@ -1,7 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import type { TaskDetail, TaskView } from "../../src/shared/tasks";
-import { crewSummary, pointAtCrewmate } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -14,14 +13,15 @@ import {
   FILED_MODEL_TITLE,
   filedTaskModel,
 } from "./scenarios/filedTaskModel";
+import { pointAtHelper, studioSummary } from "./studio";
 
 /**
- * A task filed earlier starts on the model the captain names (FI3-436). Before
+ * A task filed earlier starts on the model the person names. Before
  * update_task could carry a model, the only way to choose one was a new
  * spawn, so the filed row was dropped and replaced under a new key. The mock
- * Firstmate follows the served tool contract by script; the record, the
- * routing ledger and the crew summary are the real app's. The hermetic app
- * has no allowance catalog, so the router records the captain's model as the
+ * GM follows the served tool contract by script; the record, the
+ * routing ledger and the studio summary are the real app's. The hermetic app
+ * has no allowance catalog, so the router records the person's model as the
  * rule (R0) and the session binds the one mock model; why-this-model wording
  * over a served choice is `src/core/routing/modelReason.test.ts`'s.
  */
@@ -71,13 +71,13 @@ function routingRules(userDataDir: string, taskId: string): string[] {
   );
 }
 
-test("a filed task starts on the model the captain names, keeping its key and parent", async () => {
+test("a filed task starts on the model the person names, keeping its key and parent", async () => {
   const { page } = launched;
   const named = `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`;
 
   let filed: TaskView | undefined;
   let parent: TaskView | undefined;
-  await test.step("the captain files the work for later", async () => {
+  await test.step("the person files the work for later", async () => {
     await ask(page, FILED_MODEL_FILE_ASK);
     await expect
       .poll(
@@ -96,17 +96,17 @@ test("a filed task starts on the model the captain names, keeping its key and pa
   const { id, key } = filed;
   const filedCount = (await board(page)).length;
 
-  await test.step("the captain asks for it on a model by name, and the same task starts on it", async () => {
+  await test.step("the person asks for it on a model by name, and the same task starts on it", async () => {
     mkdirSync(test.info().outputPath("filed-task-model"), { recursive: true });
     await ask(page, FILED_MODEL_START_ASK);
-    // The record names the model once the crewmate really runs on it.
+    // The record names the model once the helper really runs on it.
     await expect.poll(async () => (await detail(page, id)).model, { timeout: 30_000 }).toBe(named);
     expect(await detail(page, id)).toMatchObject({ key, status: "active", parentId: parent?.id });
-    // It routed by the captain's named model (R0), and only so.
+    // It routed by the person's named model (R0), and only so.
     expect(routingRules(launched.userDataDir, id)).toEqual(["R0"]);
-    // The Firstmate's one call named the model and started the row; its
-    // answer returns while the start runs (INF-3060). The start took the
-    // model named, so no wake follows to say so (INF-5123): the crew list
+    // The GM's one call named the model and started the row; its
+    // answer returns while the start runs. The start took the
+    // model named, so no wake follows to say so: the studio list
     // names the model instead.
     // As it rides the next request: a string inside the JSON body.
     const answered = JSON.stringify(`${key} "${FILED_MODEL_TITLE}" is starting.`).slice(1, -1);
@@ -115,7 +115,7 @@ test("a filed task starts on the model the captain names, keeping its key and pa
     await expect.poll(() => carrying() ?? null, { timeout: 30_000 }).not.toBeNull();
     const messages = (JSON.parse(carrying() as string) as { messages: ChatMessage[] }).messages;
     writeFileSync(
-      test.info().outputPath("filed-task-model/firstmate-call.json"),
+      test.info().outputPath("filed-task-model/gm-call.json"),
       JSON.stringify(
         {
           call: messages.flatMap((message) => message.tool_calls ?? []).at(-1)?.function,
@@ -130,11 +130,11 @@ test("a filed task starts on the model the captain names, keeping its key and pa
     expect(after.filter((task) => task.status === "dropped")).toEqual([]);
   });
 
-  await test.step("pointing at its crewmate names the model it runs on", async () => {
+  await test.step("pointing at its helper names the model it runs on", async () => {
     const { modelLabel } = await detail(page, id);
-    await pointAtCrewmate(page, id);
-    await expect(crewSummary(page)).toHaveAttribute("data-crew-summary", id);
-    await expect(taskFact(crewSummary(page), "model")).toHaveText(modelLabel ?? "");
+    await pointAtHelper(page, id);
+    await expect(studioSummary(page)).toHaveAttribute("data-studio-summary", id);
+    await expect(taskFact(studioSummary(page), "model")).toHaveText(modelLabel ?? "");
     await page.screenshot({
       animations: "disabled",
       path: test.info().outputPath("filed-task-model/summary.png"),
@@ -144,7 +144,7 @@ test("a filed task starts on the model the captain names, keeping its key and pa
     await pressRow(page, key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
     const facts = await openRecordDetails(page);
-    // The record names it through the same lookup (FI3-565 piece 2).
+    // The record names it through the same lookup.
     await expect(taskFact(facts, "model")).toHaveText(modelLabel ?? "");
     await page.screenshot({
       animations: "disabled",

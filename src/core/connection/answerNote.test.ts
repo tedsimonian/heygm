@@ -7,7 +7,7 @@ import type { CoreDispatch } from "../dispatcher";
 import { keepAnswerNotes } from "./answerNote";
 
 /**
- * INF-17473: a crash file "names the channel of the answer being made"
+ * A crash file "names the channel of the answer being made"
  * (docs/crash-file.md). Read through the real connection: each answer notes,
  * as it is written, which channel the crash file would name at that moment.
  */
@@ -42,8 +42,8 @@ it("names the answer to a device while its text is made, and nothing after", asy
   });
   const client = await connectClient(await at.join());
   keep();
-  await client.invoke("inf:conversation:state", []);
-  expect(new Set(written)).toEqual(new Set(["inf:conversation:state"]));
+  await client.invoke("gm:conversation:state", []);
+  expect(new Set(written)).toEqual(new Set(["gm:conversation:state"]));
   expect(now).toBeNull();
 });
 
@@ -57,8 +57,8 @@ it("names the answer a computer that runs work gives its home, and nothing after
   link.start();
   await until(() => states.at(-1)?.contact === "in-reach");
   keep();
-  await at.connection().ask(grant.deviceId, "inf:session:roster", []);
-  expect(new Set(written)).toEqual(new Set(["inf:session:roster"]));
+  await at.connection().ask(grant.deviceId, "gm:session:roster", []);
+  expect(new Set(written)).toEqual(new Set(["gm:session:roster"]));
   expect(now).toBeNull();
 });
 
@@ -66,7 +66,7 @@ it("never notes a channel the device made up, whose words a crash file would hol
   const at = await home();
   const client = await connectClient(await at.join());
   keep();
-  await expect(client.invoke("inf:my-diary-entry" as InvokeChannel, [])).rejects.toThrow(
+  await expect(client.invoke("gm:my-diary-entry" as InvokeChannel, [])).rejects.toThrow(
     "not a request",
   );
   expect(notes).toEqual([]);

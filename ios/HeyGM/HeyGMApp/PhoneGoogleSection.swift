@@ -3,10 +3,10 @@ import SafariServices
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// INF-3454's phone part, the captain's choices where=settings ("A Google row in the phone's Settings, showing who is
+/// An earlier task's phone part, the person's choices where=settings ("A Google row in the phone's Settings, showing who is
 /// signed in, with Sign in and Sign out") and how=catch ("Catch it in the app, with pasting the address as the
 /// fallback, like the computers"); docs/ios.md, "Google in Settings". The sign-in and Google's keys stay on the
-/// computer: this row shows its notice and page, and passes the browser's return back. INF-6342, the captain's choice
+/// computer: this row shows its notice and page, and passes the browser's return back. The person's choice
 /// setup-on-phone ("Bring the client file setup to the phone itself"): the row shows the computer's client states, and
 /// its setup opens Google's page and hands the client file it makes to the computer, which keeps its secret.
 struct PhoneGoogleSection: View {

@@ -1,17 +1,17 @@
 import { appendFileSync } from "node:fs";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import type { PlanItem } from "../../src/shared/taskPlan";
-import { crewRoster } from "./crewRoster";
 import { frameElement, frameSelectorIn } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { expandDock, pressRow, RECORD_FRAME_SELECTOR, recordCard } from "./rails";
 import { shownEntry, stageAtRest } from "./stack";
+import { studioRoster } from "./studioRoster";
 
 /**
  * Source: a reported 2 to 3 s wait opening task records,
  * measured as the stage's 4 s hold on a record whose facts push its body
- * frame below the card's scroller (INF-8653). Chromium gives a frame out of
+ * frame below the card's scroller. Chromium gives a frame out of
  * sight no drawing frames once it has learned where the frame is, so a
  * record that waited for that frame appeared only when the hold ended. A
  * quest list of 24 steps does that at 800 pixels tall, wide enough
@@ -42,8 +42,8 @@ const RECORD_BODY_FRAMES = frameSelectorIn("[data-record-body]");
  * reports in the order the frame sent them. A newly mounted frame runs in a
  * process of its own and draws in its first frames, until the window's
  * next layout tells that process the frame is out of sight; on Mac it
- * sometimes finished drawing before or just after its record was ready
- * (INF-11513). Held, the frame stays undrawn for its record, as a frame
+ * sometimes finished drawing before or just after its record was ready.
+ * Held, the frame stays undrawn for its record, as a frame
  * Chromium has stopped drawing does, in every open.
  */
 async function holdDrawingReports(page: Page): Promise<void> {
@@ -127,7 +127,7 @@ async function opensReady(page: Page, taskId: string, open: () => Promise<void>)
 
 test("a tall task record shows once its facts are drawn, with its body out of sight", async () => {
   test.setTimeout(120_000);
-  const fixture = await crewRoster(2, {
+  const fixture = await studioRoster(2, {
     idPrefix: "tall",
     title: (index) => (index === 0 ? "Survey the harbour" : "Survey the river"),
     note: () => "The survey is under way.",

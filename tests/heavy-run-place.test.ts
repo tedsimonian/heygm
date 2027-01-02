@@ -23,10 +23,10 @@ import { jobCores, jobMemory } from "../scripts/job-cores";
 import { recordProof, workingTree } from "../scripts/rebase-recheck";
 import { vitestArgsSize } from "../scripts/vitest-run";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../src/core/axi/channel";
-import { crewCeiling } from "../src/core/crewGroups";
 import { hostEnv } from "../src/core/hostEnv";
 import { loadGroupExists } from "../src/core/placed/loadLine";
 import { emptyCapacity } from "../src/core/placed/resourceCapacity";
+import { studioCeiling } from "../src/core/studioGroups";
 import { LOAD_COMMAND } from "../src/shared/load";
 import type { ResourceObservation } from "../src/shared/resources";
 import { E2E_MAX_WORKERS } from "./e2e/lanes";
@@ -37,10 +37,10 @@ import { processTable } from "./helpers/processTable";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-1621 piece 3 (INF-1664): a local heavy run - `pnpm test:phone` or a
+ * A local heavy run - `pnpm test:phone` or a
  * local Playwright journey run - declares its needs in the load line of the
- * computer it runs on and holds them until it ends. INF-2137, the captain's
- * "completely remove fm-placer and any fallback logic now": where the shell
+ * computer it runs on and holds them until it ends. The person's
+ * "completely remove gm-placer and any fallback logic now": where the shell
  * has no line the run starts at once, asking nothing else, and says so.
  * Fixture: the real task channel, command processes and native wrappers over
  * a disposable line, admitted by the ordinary-use Mac reading SCR-380 recorded.
@@ -81,7 +81,7 @@ const execFileAsync = promisify(execFile);
 const module = pathToFileURL(join(repoRoot, "scripts", "heavy-run-place.ts")).href;
 const computerLine = computerLines();
 
-// INF-2165: exercise the actual config through Playwright discovery, without
+// Exercise the actual config through Playwright discovery, without
 // launching apps. The fixture below separately witnesses the resolved demand.
 // The worker count is the config's own, so each listing loads the config alone:
 // `--no-deps` leaves out the lanes a spec's lane depends on, and a filter that
@@ -163,7 +163,7 @@ function journeyRun(shellEnv: NodeJS.ProcessEnv, args: string[] = []) {
 }
 
 describe("a local heavy run in this computer's load line", () => {
-  // INF-2165 approved piece 2: default two workers and an explicit count each
+  // Default two workers and an explicit count each
   // declare N processors and 1.5 GiB per worker plus 0.5 GiB before work starts.
   it.each([
     { label: "default two", args: [], workers: 2, memoryMib: 3584 },
@@ -182,7 +182,7 @@ describe("a local heavy run in this computer's load line", () => {
         expect(run.started()).toBe("");
         line.observe(reading, null);
         await expect.poll(run.started).toBe("held\n");
-        // INF-1700: dash ended the hold at admission. A stale snapshot could pass
+        // Dash ended the hold at admission. A stale snapshot could pass
         // until the line checked the group, so witness that real check while the
         // journey is still waiting for its release file, even on an idle host.
         groupExists.mockClear();
@@ -203,7 +203,7 @@ describe("a local heavy run in this computer's load line", () => {
     },
   );
 
-  // INF-1700: the dash watcher must keep the input pipe and terminate the
+  // The dash watcher must keep the input pipe and terminate the
   // waiting process group when its gate dies, before admission can happen.
   it("a local heavy gate stopped while waiting gives its place back without admission", async () => {
     const { shell, runs } = await computerLine();
@@ -347,7 +347,7 @@ describe("a local heavy run whose shell has no load line", () => {
     }
   });
 
-  // INF-1823: the placement line already owns the borrowed VM's share.
+  // The placement line already owns the borrowed VM's share.
   it.each(["phone", "journeys"] as const)(
     "%s rides a borrowed place without asking the line",
     async (kind) => {
@@ -410,9 +410,9 @@ function checkChangedRepo() {
   return { dir, git, write, commit };
 }
 
-// INF-9271 part 1 (captain choice `run_size = up-to-four`): repo check and test commands
-// ask the load line themselves within 4 processors, Vitest runs within 2 (INF-10863,
-// captain choice `vitest-two`), ride an outer hold without asking,
+// An earlier task (person choice `run_size = up-to-four`): repo check and test commands
+// ask the load line themselves within 4 processors, Vitest runs within 2 (an earlier task,
+// person choice `vitest-two`), ride an outer hold without asking,
 // and leave CI, BORROWED_PLACE and no-line shells unchanged.
 /** Whether the process `pid` is now the bare waiter `takeHeavyRunPlace` becomes, and whether an esbuild service runs under it. */
 function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
@@ -463,11 +463,11 @@ registerHooks({
 }
 
 describe("repo checks and local Vitest runs in this computer's load line", () => {
-  // INF-16200: check:changed asked 2048 MiB for one lane while a full check of a 4-file change measured 3557 MiB,
+  // Check:changed asked 2048 MiB for one lane while a full check of a 4-file change measured 3557 MiB,
   // so the line admitted other runs into memory the check already used; pnpm typecheck asked the same 2048 MiB.
   describe("the memory check:changed and pnpm typecheck ask", () => {
-    // Peaks the line's end line named for bare runs in crew sessions on the Mac mini from 16 to 20 December 2026
-    // (INF-16200): what 19 runs in 20 of each place stayed within.
+    // Peaks the line's end line named for bare runs in studio sessions on the Mac mini from 16 to 20 December 2026:
+    // what 19 runs in 20 of each place stayed within.
     const measured = [
       {
         run: "a typecheck-only check:changed",
@@ -503,7 +503,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     expect(LOCAL_RUN_MAX_PROCESSORS).toBe(4);
     expect(checkChangedNeeds("none", 0)).toBeUndefined();
     expect(checkChangedNeeds("typecheck", 0)).toEqual({ processors: 2, memoryMib: 4096 });
-    // INF-10790 (INF-10719 fix 1): a full check linting few files asks one lane's place, so it
+    // A full check linting few files asks one lane's place, so it
     // fits beside the runs a batch merge starts; a wide change keeps the 2-lane place.
     expect(FEW_LINT_FILES).toBe(40);
     expect(checkChangedNeeds("full", 1)).toEqual({ processors: 2, memoryMib: 4096 });
@@ -537,13 +537,13 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     });
   });
 
-  // INF-16170: pnpm test declared 1 GiB per worker and 1 GiB more, 3 GiB for two workers, while a run of
+  // Pnpm test declared 1 GiB per worker and 1 GiB more, 3 GiB for two workers, while a run of
   // 33 files on two measured 7850 MiB, so the line admitted other runs beside it. The figures here were taken while the
   // line still counted resident memory on a Mac.
   describe("a local Vitest run's memory", () => {
     // Peaks on the Mac mini since each start runs the test config once, of files that start no whole core, as the line's end
     // line named them on Dec 24 or a sampler read the same way: other tasks' runs, a browser file and one with a 3.3 GiB
-    // worker among the single files, and INF-17803's runs of 8, 32, 32 and 128 files drawn at random and of 320 quick ones.
+    // worker among the single files, and an earlier task's runs of 8, 32, 32 and 128 files drawn at random and of 320 quick ones.
     // The lightest runs stay out of the band, which leans to the heavier ones: 2,024 MiB for one file, 2,369 for 3 and
     // 4,034 for 41 small unit files.
     const measured = [
@@ -602,8 +602,8 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       );
     });
 
-    // INF-17598: a run holding core.boot.test.ts or worktreeSeeds.integration.test.ts asks at least what it measures. The
-    // highest peak of each run on the Mac mini on Dec 24, each file passing; the last is a run of INF-17716's, and the two
+    // A run holding core.boot.test.ts or worktreeSeeds.integration.test.ts asks at least what it measures. The
+    // highest peak of each run on the Mac mini on Dec 24, each file passing; the last is a run of an earlier task's, and the two
     // of its six files that start the whole core.
     const BOOT = "src/core/core.boot.test.ts";
     const WIRING = "src/core/core.wiring.test.ts";
@@ -639,7 +639,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       },
     );
 
-    // INF-17598: new test files that start the whole core arrive with other changes (INF-17229's among them), so the
+    // New test files that start the whole core arrive with other changes (an earlier task's among them), so the
     // sizing has to pick one up without being edited.
     it("counts a new test file that starts the whole core, itself or through its helper, and none that only names its type or stands in for it", () => {
       const folder = scratchDir("heygm-heavy-vitest-file-");
@@ -679,8 +679,8 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     });
 
     // Formal verification, bounded check: every file count up to 2000 on one and two workers, none, one or two of the
-    // files starting the whole core, and a run whose files are not known, on computers of 8 to 64 GiB, each with no crew
-    // ceiling, the crew's ceiling for a small app and for an app at its largest share.
+    // files starting the whole core, and a run whose files are not known, on computers of 8 to 64 GiB, each with no studio
+    // ceiling, the studio's ceiling for a small app and for an app at its largest share.
     it("never asks past what the line gives one run, and asks its whole measure wherever it fits", () => {
       const MIB = 1024 ** 2;
       const widest = vitestRunNeeds(Number.POSITIVE_INFINITY).needs.memoryMib;
@@ -690,8 +690,8 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
         const total = gib * 1024 ** 3;
         for (const ceiling of [
           undefined,
-          crewCeiling(total).ceilingBytes,
-          crewCeiling(total, total).ceilingBytes,
+          studioCeiling(total).ceilingBytes,
+          studioCeiling(total, total).ceilingBytes,
         ]) {
           const mostMib = oneRunMostMib(total, ceiling);
           const most = Math.min(
@@ -782,7 +782,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     }
   });
 
-  // INF-11058 fix 4 (captain: "wrapping never delays a command placing itself"): build and
+  // An earlier task (person: "wrapping never delays a command placing itself"): build and
   // typecheck take their own place, so a wrapper around either adds no wait of its own.
   it.each([
     { kind: "typecheck" as const, script: "typecheck.ts", args: ["--pretty"] },
@@ -814,7 +814,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     },
   );
 
-  // INF-10790 (INF-10719 fix 1): the place follows the files the check lints, counted by the script.
+  // The place follows the files the check lints, counted by the script.
   it.each([
     { branchFiles: 1, needs: checkChangedNeeds("full", 1) },
     { branchFiles: 41, needs: checkChangedNeeds("full", 41) },
@@ -871,11 +871,11 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       await expect
         .poll(runs)
         .toEqual([{ taskId: "vitest-one", state: "waiting", demand: declared("vitest", needs) }]);
-      // INF-16298: waiting, the run holds no Vitest runner or esbuild service, only the bare waiter.
+      // Waiting, the run holds no Vitest runner or esbuild service, only the bare waiter.
       await expect
         .poll(() => waitingProcess(run.child.pid as number))
         .toEqual({ waiter: true, esbuild: false });
-      // INF-17470: every project ran the whole config again, seven runs a start that each compiled
+      // Every project ran the whole config again, seven runs a start that each compiled
       // every language's catalog, so this case outgrew its limit as the languages grew.
       expect(configRuns.runs()).toBe(1);
       line.observe(reading, null);
@@ -889,7 +889,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     }
   });
 
-  // INF-17598: either way to start it, a run of two files that start the whole core asks at least the 9993 MiB two of
+  // Either way to start it, a run of two files that start the whole core asks at least the 9993 MiB two of
   // them at once measured, or the most this computer's line gives one run.
   it.each([
     { name: "pnpm test", program: join("scripts", "vitest-run.ts"), args: [] },
@@ -935,7 +935,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     },
   );
 
-  // INF-11500: a self-placing run held its place with a group that ran only `cat`, so the line
+  // A self-placing run held its place with a group that ran only `cat`, so the line
   // measured about 3 MB there and reserved the whole declaration beside work it already read as
   // used. The run's own work is now the hold's program, in the group the line measures.
   it("a self-placing run does its work as its own hold's program, in the held process group", async () => {
@@ -976,7 +976,7 @@ process.stdin.resume();
     }
   });
 
-  // INF-16298: unit-repeats waited in line holding the 1.69 GB its test selection took, so with
+  // Unit-repeats waited in line holding the 1.69 GB its test selection took, so with
   // over 100 runs waiting that memory kept the line held for pressure while nothing ran.
   it("a self-placing run waiting in line holds none of the memory it sized itself with", async () => {
     const { line, shell, runs } = await computerLine();
@@ -1086,7 +1086,7 @@ console.log("ran with", selection.length);
       maxWorkers: 1,
     });
     expect(vitestArgsSize(["--maxWorkers=50%"], repoRoot).maxWorkers).toBeUndefined();
-    // INF-17598: a file that starts the whole core is known from any folder and beside others.
+    // A file that starts the whole core is known from any folder and beside others.
     expect(vitestArgsSize(["core.boot.test.ts"], join(repoRoot, "src", "core"))).toEqual({
       files: 1,
       wholeCores: 1,
@@ -1158,7 +1158,7 @@ vitest.close();
       outer.child.kill("SIGKILL");
     }
   });
-  // INF-9323's approved plan, part repo-checks-unwrapped: a crewmate who wraps
+  // An approved plan, part repo-checks-unwrapped: a helper who wraps
   // check:changed in a larger declaration sees in its output that the check
   // takes its own, smaller place.
   it("a check:changed wrapped in heygm-load-axi run says it takes its own place and names its size", async () => {
@@ -1239,12 +1239,12 @@ const pidsOf = (output: string) =>
   );
 
 /**
- * INF-11464: a cancelled `pnpm test:repeats` left its repeat script and Vitest
+ * A cancelled `pnpm test:repeats` left its repeat script and Vitest
  * running and writing results after the line had let its place go, since the
  * place-keeping program it held was all the cancel stopped.
  * Fixture: the real task channel, native wrappers and supervisor over a
  * disposable line, a runner blocked on a child with a child of its own, and
- * the crewmate's own `heygm-load-axi cancel`.
+ * the helper's own `heygm-load-axi cancel`.
  * Failure: a runner, child or grandchild still running when the line finds the
  * place's group ended, a cancel needing the kill, or a place closed by its run
  * stopping the run that closed it.
@@ -1314,7 +1314,7 @@ process.stdin.once("data", () => console.log("runner went on"));
   });
 });
 
-// INF-17773: the selected Mac journeys build the app inside their hold, so the hold
+// The selected Mac journeys build the app inside their hold, so the hold
 // must cover the build's needs, not only the journeys' that follow it.
 it("sizes a selected Mac journey run to the larger of its build and its journeys", () => {
   const build = HEAVY_RUN_NEEDS.build;

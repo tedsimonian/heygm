@@ -14,13 +14,13 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * A computer out of reach when the first mate was reset (docs/reset.md,
- * "Computers out of reach"; the captain's ask that a reset "should make the
+ * A computer out of reach when the GM was reset (docs/reset.md,
+ * "Computers out of reach"; the person's ask that a reset "should make the
  * app go back to the initial installed state no matter what"): a computer
- * that controls the first mate is closed while the first mate's computer
- * resets, so it cannot hear it was removed then. Once the fresh first mate
+ * that controls the GM is closed while the GM's computer
+ * resets, so it cannot hear it was removed then. Once the fresh GM
  * starts and that computer opens again, it hears it was removed and is its
- * own first mate again, saying so, and the fresh first mate says once on the
+ * own GM again, saying so, and the fresh GM says once on the
  * feed that it removed it, with the record beside its folder gone.
  */
 
@@ -53,7 +53,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
     )?.id;
     expect(studioId).toBeDefined();
 
-    await test.step("the first mate resets while the computer that controls it is closed", async () => {
+    await test.step("the GM resets while the computer that controls it is closed", async () => {
       await studio.close();
       await expect
         .poll(async () =>
@@ -93,7 +93,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
         startsOver: true,
       });
       opened.push(back);
-      // It had its own first mate before it joined, which it is again. Becoming
+      // It had its own GM before it joined, which it is again. Becoming
       // it reloads the window, which can replace the page under a read.
       await expect
         .poll(
@@ -107,7 +107,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
         .toMatchObject({ role: "home", left: { name: HOME, reason: "removed" } });
     });
 
-    await test.step("the fresh first mate says once that it removed it, and keeps no record", async () => {
+    await test.step("the fresh GM says once that it removed it, and keeps no record", async () => {
       const said = feedLineFrom({
         type: "device_reset_removal",
         deviceId: studioId ?? "",

@@ -1,5 +1,5 @@
 import { cardTakesReplies } from "@shared/cards";
-import { switches } from "@shared/firstMates";
+import { switches } from "@shared/gms";
 import * as m from "@shared/i18n/messages.generated";
 import {
   CARD_CHOICE_COMMANDS,
@@ -13,7 +13,7 @@ import {
 import { HOME } from "../../../shared/deviceNames";
 import { cardTaskOf } from "../cards/cardTask";
 import {
-  hasCrewmateTab,
+  hasHelperTab,
   shownTaskTabs,
   type TabCommand,
   tabKindOf,
@@ -72,7 +72,7 @@ export type RefusalState = Pick<
   | "devicesShown"
   | "secretsShown"
   | "secretsSitesOnly"
-  | "secretsCrewOff"
+  | "secretsStudioOff"
   | "callsShown"
   | "pendingCardActions"
   | "lastTurn"
@@ -87,14 +87,14 @@ export type RefusalState = Pick<
       | "newPass"
       | "conversation"
       | "viewBand"
-      | "firstMates"
+      | "gms"
     >
   >;
 
 export type WindowFacts = {
   /** A modal dialog other than command search holds focus: the picture viewer, the custom API form. */
   dialogOpen: boolean;
-  /** A call with the first mate is on or connecting. */
+  /** A call with the GM is on or connecting. */
   onCall?: boolean;
   /** The open picture viewer offers Point at on its picture: the one command a viewer lets through. */
   viewerPointAt?: boolean;
@@ -109,9 +109,9 @@ export type WindowFacts = {
   browserControl?: boolean;
   /** The shown entry has a reply field: a card's, or the request docked beside a browser's page. */
   browserReply?: boolean;
-  /** The shown browser's page takes the captain's keys. */
+  /** The shown browser's page takes the person's keys. */
   browserPage?: boolean;
-  /** The shown browser's address field takes what the captain types. */
+  /** The shown browser's address field takes what the person types. */
   browserAddress?: boolean;
   /** Whether the shown browser view docks a card with Back to the card. */
   browserCard?: boolean;
@@ -119,9 +119,9 @@ export type WindowFacts = {
   cardFinding?: boolean;
   /** The shown entry draws a body whose words can be selected by keys ("Selecting words by keys"). */
   cardBodyShown?: boolean;
-  /** The shown card's thread shows its jump down: the captain reads above its foot. */
+  /** The shown card's thread shows its jump down: the person reads above its foot. */
   threadJump?: boolean;
-  /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
+  /** The shown card draws its sound strip: the person pressed one of its clips' Listen. */
   soundStrip?: boolean;
   /** The shown task record offers Move to a computer. */
   taskMove?: boolean;
@@ -129,7 +129,7 @@ export type WindowFacts = {
   taskSwitchModel?: boolean;
   /** The shown card's Critique or Review first draws its model menu's chevron. */
   cardsReviewModel?: boolean;
-  /** The shown record offers Close as done (INF-3169's plan, piece 3). */
+  /** The shown record offers Close as done (a plan, piece 3). */
   taskCloseDone?: boolean;
   /**
    * Edit tags can run: the shown record, card or task tab belongs to a task
@@ -143,18 +143,18 @@ export type WindowFacts = {
   shareReady?: boolean;
   /** The shown card was shared and counts what came in from its links. */
   linkInputReady?: boolean;
-  /** The shown decision offers a way to say no (INF-3108). */
+  /** The shown decision offers a way to say no. */
   declineReady?: boolean;
-  /** The crew's pages; byProject while the crew animation is grouped by project. */
+  /** The studio's pages; byProject while the studio animation is grouped by project. */
   computers?: { page: number; pages: number; byProject?: boolean };
   /** The top bar's project pill: whether it shows, and the focus that holds (docs/project-focus.md). */
   projectFocus?: { shown: boolean; focus: string | null };
   updateAvailable?: boolean;
   /** Check for updates is on the Version row (UpdateCheck.tsx). */
   checksUpdates?: boolean;
-  /** The first mate's computer these commands act on from here, by name, while it is out of reach. */
+  /** The GM's computer these commands act on from here, by name, while it is out of reach. */
   updateAway?: string;
-  /** An update is saving the crew's work, so Update later can let it go. */
+  /** An update is saving the studio's work, so Update later can let it go. */
   savingForUpdate?: boolean;
   /**
    * Why a panel's command cannot run now beyond what holds every key
@@ -178,7 +178,7 @@ function cardRefusal(s: RefusalState): string | null {
   return shownEntry(s) ? null : m.refuseNoCardIsShown();
 }
 
-/** Finding words: in a card, a past card or a task's record or Crewmate tab, never a task's browser. */
+/** Finding words: in a card, a past card or a task's record or Helper tab, never a task's browser. */
 function findRefusal(s: RefusalState): string | null {
   const refused = cardRefusal(s);
   if (refused) return refused;
@@ -196,11 +196,11 @@ function findStepRefusal(s: RefusalState, facts: WindowFacts): string | null {
 }
 
 /**
- * Show Info, Show Cards, Show Activity, Show Crewmate or Show Browser on a
- * card about a task opens that task's tab in front of the card (INF-358):
+ * Show Info, Show Cards, Show Activity, Show Helper or Show Browser on a
+ * card about a task opens that task's tab in front of the card:
  * Info, Cards and Activity always - a card about the task is one of its
- * cards, and showing it was a line of its Activity - Crewmate once a
- * crewmate has run the task, and Browser the task's browser view, which
+ * cards, and showing it was a line of its Activity - Helper once a
+ * helper has run the task, and Browser the task's browser view, which
  * itself says when the task has no browser (the board row the card's task
  * is read from carries no browser fact). Empty when the command may run;
  * the reason when not.
@@ -210,7 +210,7 @@ function cardTabRefusal(entry: StackEntry, command: TabCommand): string {
   if (!wanted) return m.refuseThisCardHasNoTabs();
   const task = cardTaskOf(entry);
   if (!task) return m.refuseThisCardIsNotAboutATask();
-  if (wanted === "crewmate" && !hasCrewmateTab(task)) return m.refuseThisCardHasNoSuchTab();
+  if (wanted === "helper" && !hasHelperTab(task)) return m.refuseThisCardHasNoSuchTab();
   return "";
 }
 
@@ -232,7 +232,7 @@ function tabRefusal(s: RefusalState, command: TabCommand): string | null {
     : m.refuseThisCardHasNoSuchTab();
 }
 
-/** What a first mate on an older version cannot answer from here. */
+/** What a GM on an older version cannot answer from here. */
 function refusedUntilUpdate(s: RefusalState): string | null {
   return waitsForUpdate(s.thisMac) ? updateThereWords(s.thisMac) : null;
 }
@@ -241,7 +241,7 @@ function refusedUntilUpdate(s: RefusalState): string | null {
 function pageRefusal(s: RefusalState): string | null {
   const refused = cardRefusal(s);
   if (refused) return refused;
-  // The arrows go round past either end (INF-4541): only a lone card stops them.
+  // The arrows go round past either end: only a lone card stops them.
   return stackOf(s).length <= 1 ? m.refuseThisIsTheOnlyCard() : null;
 }
 
@@ -265,7 +265,7 @@ function choiceRefusal(s: RefusalState, index: number): string | null {
   if (s.recording) return m.refuseARecordingIsRunning();
   const entry = shownEntry(s);
   if (!entry) return m.refuseNoCardIsShown();
-  // A live note's one button counts as its only choice (INF-2794).
+  // A live note's one button counts as its only choice.
   const choices = entry.actions.length || ("noteDone" in entry && entry.noteDone ? 1 : 0);
   if (isHeldEntry(entry) || choices === 0) return m.refuseThisCardHasNoButtons();
   if (index >= choices) return m.refuseThisCardHasNoSuchChoice();
@@ -304,7 +304,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.show-cards",
   "cards.show-files",
   "cards.show-activity",
-  "cards.show-crewmate",
+  "cards.show-helper",
   "cards.show-browser",
   "cards.next-tab",
   "cards.previous-tab",
@@ -355,7 +355,7 @@ const REFUSALS: Readonly<
   "regions.down": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.up": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.right": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
-  "crew.browse": (s) =>
+  "studio.browse": (s) =>
     s.view !== "home" ? awayWords(s) : shownEntry(s) ? m.refuseACardCoversTheComputers() : null,
   "computers.previous": (s, facts) =>
     s.view !== "home"
@@ -381,12 +381,8 @@ const REFUSALS: Readonly<
             ? m.refuseTheseAreTheLastProjects()
             : m.refuseTheseAreTheLastComputers()
           : null,
-  "first-mates.open": (s) =>
-    s.view !== "home"
-      ? awayWords(s)
-      : !switches(s.firstMates ?? null)
-        ? m.refuseOnlyOneFirstMate()
-        : null,
+  "gms.open": (s) =>
+    s.view !== "home" ? awayWords(s) : !switches(s.gms ?? null) ? m.refuseOnlyOneGm() : null,
   "project-focus.open": (s, facts) =>
     s.view !== "home"
       ? awayWords(s)
@@ -416,13 +412,13 @@ const REFUSALS: Readonly<
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
   },
-  // A saved look, chosen from anywhere, as the crew grouping is.
+  // A saved look, chosen from anywhere, as the studio grouping is.
   "cards.view": () => null,
   "views.left": () => null,
   "views.right": () => null,
   "cards.minimize": cardRefusal,
-  // Every entry aside, or on an empty stage every card put aside back
-  // (INF-4002); each is a change on the first mate's computer.
+  // Every entry aside, or on an empty stage every card put aside back;
+  // each is a change on the GM's computer.
   "cards.minimize-all": (s) => {
     if (s.view !== "home") return awayWords(s);
     if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
@@ -479,8 +475,8 @@ const REFUSALS: Readonly<
   "cards.show-cards": (s) => tabRefusal(s, "cards.show-cards"),
   "cards.show-files": (s) => tabRefusal(s, "cards.show-files"),
   "cards.show-activity": (s) => tabRefusal(s, "cards.show-activity"),
-  "cards.show-crewmate": (s) => tabRefusal(s, "cards.show-crewmate"),
-  // Taking or returning control is a change on the first mate's computer:
+  "cards.show-helper": (s) => tabRefusal(s, "cards.show-helper"),
+  // Taking or returning control is a change on the GM's computer:
   // off for the same reason as every other button there.
   "browser.control": (s, facts) =>
     !facts.browserControl
@@ -579,7 +575,7 @@ const REFUSALS: Readonly<
       : facts.updateAway
         ? m.devicesRemoteOutOfReach({ name: facts.updateAway })
         : m.refuseHeyGMCouldNotConfirmHowThisCopy(),
-  // From anywhere, Settings included: only where the first mate's computer answers its update from here.
+  // From anywhere, Settings included: only where the GM's computer answers its update from here.
   "updates.home": (s) =>
     isView(s.thisMac) && s.thisMac.homeUpdates ? null : m.refuseNoUpdateIsAvailable(),
   "whats-new.show": (s) =>
@@ -588,7 +584,7 @@ const REFUSALS: Readonly<
   "feedback.start": mainMessageRefusal,
   // From anywhere, Settings included: it goes home to the conversation,
   // which says so while it holds nothing yet.
-  "firstmate.reply": () => null,
+  "gm.reply": () => null,
   // Whether a live voice model is ready is the core's to say; the call says why it could not start.
   // A call on may always be ended; a new one waits for what holds the message box, as the Call button does.
   "call.toggle": (s, facts) => (facts.onCall ? null : callRefusal(s)),
@@ -607,13 +603,13 @@ const REFUSALS: Readonly<
     isView(s.thisMac) && !s.thisMac.homeSettings
       ? m.refuseRunbooksFolderOn({ computer: s.thisMac.name })
       : null,
-  // Usage is the record of the Mac Firstmate lives on (docs/usage.md).
+  // Usage is the record of the Mac GM lives on (docs/usage.md).
   "settings.usage": () => null,
   // Automation is the home's, like Usage, and a view shows it (docs/automation.md).
   "settings.automation": () => null,
   // Integrations sign in as the person on the home, like Projects.
   "settings.integrations": () => null,
-  // Wherever Settings offers Secrets, a window that controls the first mate
+  // Wherever Settings offers Secrets, a window that controls the GM
   // included (docs/secrets.md, "From a window on another computer"); without
   // protected storage the tab is there only for Signed-in sites (`secretsTabOf`).
   "settings.secrets": (s) =>
@@ -628,25 +624,25 @@ const REFUSALS: Readonly<
     secretsMoveRefusal(s) ??
     mainMessageRefusal(s),
   "automation.pause-all": () => null,
-  // This window's own music, wherever the first mate lives.
+  // This window's own music, wherever the GM lives.
   "ambient.toggle": () => null,
   "private.toggle": () => null,
   "ambient.style": () => null,
-  "crew-grouping.computer": () => null,
-  "crew-grouping.project": () => null,
-  "crew-grouping.none": () => null,
+  "studio-grouping.computer": () => null,
+  "studio-grouping.project": () => null,
+  "studio-grouping.none": () => null,
   "usage.unit": refusedUntilUpdate,
-  // Wrapped reads the first mate's record, which an older first mate cannot answer.
+  // Wrapped reads the GM's record, which an older GM cannot answer.
   "usage.wrapped": refusedUntilUpdate,
-  // The allowance is read where the first mate lives, from any Mac.
+  // The allowance is read where the GM lives, from any Mac.
   "allowance.recheck": refusedUntilUpdate,
-  // The reader is saved where the first mate lives, from any Mac.
+  // The reader is saved where the GM lives, from any Mac.
   "allowance.reader": refusedUntilUpdate,
-  // The budget is saved where the first mate lives, from any Mac.
+  // The budget is saved where the GM lives, from any Mac.
   "allowance.budget": refusedUntilUpdate,
-  // Lists are read where the first mate lives, from any Mac.
+  // Lists are read where the GM lives, from any Mac.
   "models.check": refusedUntilUpdate,
-  // The first mate's devices, from its window or a view of it (docs/devices.md).
+  // The GM's devices, from its window or a view of it (docs/devices.md).
   "devices.try-again": (s) => (s.devicesShown ? null : m.refuseDevicesOn({ home: HOME.the })),
 };
 

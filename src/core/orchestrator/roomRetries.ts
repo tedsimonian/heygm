@@ -1,6 +1,6 @@
 import type { WorkShape } from "@shared/routingPolicy";
 import { savedStartNotice } from "../tasks/roomRetry";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 /** The shape a start is weighed with when its record carries none yet. */
 const UNSHAPED: WorkShape = { kind: "implement" };
@@ -12,14 +12,14 @@ const UNSHAPED: WorkShape = { kind: "implement" };
  * work sending its sign-ins - weighs every task whose start failed there for
  * want of room: where a start would now route, the task is queued on the go
  * it already had (`TaskStarts.retryForRoom`), and the ready sweep starts it.
- * A start that then fails again reaches the first mate as any queued start's
+ * A start that then fails again reaches the GM as any queued start's
  * failure does.
  */
 export class RoomRetries {
   /** Tasks a reading is being weighed for, so two readings never weigh one task at once. */
   private readonly weighing = new Set<string>();
 
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
   async read(deviceId: string): Promise<void> {
     const tasks = this.core.options.tasks;
@@ -36,7 +36,7 @@ export class RoomRetries {
         if (this.core.disposed()) return;
         tasks.starts.retryForRoom(record.id, deviceId, model);
       } catch (caught) {
-        console.warn("[crew] weighing a failed start's room failed:", caught);
+        console.warn("[studio] weighing a failed start's room failed:", caught);
       } finally {
         this.weighing.delete(record.id);
       }

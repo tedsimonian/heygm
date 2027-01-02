@@ -1,9 +1,9 @@
 import type { PersonalExtensionView, PersonalSnapshot } from "@shared/personal/manifest";
 import { READ_NAMES } from "@shared/reads";
 import { describe, expect, it, vi } from "vitest";
-import crewReports from "../../../../tests/fixtures/personal-skills/crew-reports/manifest.json";
 import openPrs from "../../../../tests/fixtures/personal-skills/open-prs/manifest.json";
 import quotaGlance from "../../../../tests/fixtures/personal-skills/quota-glance/manifest.json";
+import studioReports from "../../../../tests/fixtures/personal-skills/studio-reports/manifest.json";
 import tokenWatch from "../../../../tests/fixtures/personal-skills/token-watch/manifest.json";
 import tokyoClock from "../../../../tests/fixtures/personal-skills/tokyo-clock/manifest.json";
 import { useShellStore } from "../app/store";
@@ -15,7 +15,7 @@ import { PersonalPlugins, startPersonalPlugins } from "./personalPlugins";
 
 /** The tests' personal workspace (tests/fixtures/personal-skills), by folder. */
 const FIXTURE_MANIFESTS = {
-  "crew-reports": crewReports,
+  "studio-reports": studioReports,
   "open-prs": openPrs,
   "quota-glance": quotaGlance,
   "token-watch": tokenWatch,
@@ -58,7 +58,7 @@ describe("PersonalPlugins", () => {
       id: "clock",
       pluginId: "personal-clock",
       title: "Tokyo",
-      // The captain, on the panel status mark: remove the "yours" label.
+      // The person, on the panel status mark: remove the "yours" label.
       attribution: null,
       preferredPlacement: { x: "right", y: "top" },
     });
@@ -67,7 +67,7 @@ describe("PersonalPlugins", () => {
       title: "Tokyo",
       moves: false,
       decides: false,
-      // Drawn in a frame from its pinned version (INF-2205 piece C), its
+      // Drawn in a frame from its pinned version, its
       // server.ts reached through the bridge.
       pluginId: "personal-clock",
       code: { source: "personal", version: "0123456789abcdef" },
@@ -142,7 +142,7 @@ describe("PersonalPlugins", () => {
     expect(panelDrafts.get()).toEqual([]);
   });
 
-  // INF-609, the captain: "we need to allow more panels, placeable both in
+  // The person: "we need to allow more panels, placeable both in
   // the left and right ... not refusing it." The app's own panels and the
   // five panels of the tests' personal workspace put four on the right rail,
   // which used to refuse the fourth.
@@ -165,7 +165,7 @@ describe("PersonalPlugins", () => {
     const placed = placeSidePanels(host.sidePanels.list(), LISTS_OPEN);
     expect(placed.left.map((panel) => panel.id)).toEqual(["open-prs", "quota-glance", "activity"]);
     expect(placed.right.map((panel) => panel.id)).toEqual([
-      "crew-reports",
+      "studio-reports",
       "tokyo-clock",
       "now",
       "token-watch",

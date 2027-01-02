@@ -7,7 +7,7 @@ Its name is its kind of job and "guy", such as "Art guy", or "Helper" while no t
 ```
 
 `src/renderer/src/character/cartridge/` draws it (`table.ts` decides, `paint.ts` and `figures.ts` draw); `SmallCartridge` is one held still, for a row or a line of text.
-`docs/crew-stage.md` holds the rules of the board in full.
+`docs/studio-stage.md` holds the rules of the board in full.
 
 **Nothing circles or orbits, and a cartridge moves only when something happened to its task.**
 
@@ -32,7 +32,7 @@ What each part says, one thing each:
   None is lit for a model that does not reason, or whose record cannot say.
 - **Its four lamps**, on the slot's front, count the steps its work has saved: a pushed version, a passed review, green checks, landed.
 
-Working means work the host can see going on (`docs/crew-stage.md`, "Continuing-work posture"), not only a running model turn, so local work it left running looks like work.
+Working means work the host can see going on (`docs/studio-stage.md`, "Continuing-work posture"), not only a running model turn, so local work it left running looks like work.
 Paused or unobserved work rests in the tray, with the reason on its Tasks mark.
 Reduced motion lands every change at once.
 
@@ -42,7 +42,7 @@ Helper labels (Settings → Look and sound, More options) picks Model, Task key,
 The label keeps its size on the screen however small the board is drawn, and one shows at a time, since the board carries the names of its areas.
 
 **Naming the states.**
-For someone new, a helper says once what its look means (`docs/first-launch.md`, "The crewmate's state words").
+For someone new, a helper says once what its look means (`docs/first-launch.md`, "The helper's state words").
 "Working" stands 4px over the cartridge while it works and "Idle" once it rests: `--text-xs`, normal case, on a dark plate, never in the state's color.
 Each word is taught once per profile and counts only when it was seen in full: 6s at full strength (fade in `--dur-med`, out `--dur-slow`) with the board uncovered.
 A showing needs a helper settled in its place that has held its state for 1s, and the earliest helper in the state carries it.

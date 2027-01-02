@@ -13,7 +13,7 @@ import {
 import { type UsageAdvice, usageAdvice } from "@shared/usageAdvice";
 import { type Ref, useEffect, useState } from "react";
 import { mainMessageRefusal } from "../app/composer";
-import { openCostLimit, openCrewModels } from "../app/shellCommands";
+import { openCostLimit, openStudioModels } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
@@ -88,14 +88,14 @@ export function ToolsAndSkills({
     ...(task ? { task: task.key } : {}),
   });
   return (
-    <section className="fm-usage-section" data-usage-tools="">
-      <div className="fm-usage-section-head">
-        <h3 ref={headingRef} tabIndex={-1} className="fm-usage-tools-heading">
+    <section className="gm-usage-section" data-usage-tools="">
+      <div className="gm-usage-section-head">
+        <h3 ref={headingRef} tabIndex={-1} className="gm-usage-tools-heading">
           {m.settingsUsageToolsHeading()}
         </h3>
         {task ? (
-          <span className="fm-usage-tools-task">
-            <span className="fm-usage-row-name" data-usage-tools-task={task.key}>
+          <span className="gm-usage-tools-task">
+            <span className="gm-usage-row-name" data-usage-tools-task={task.key}>
               {m.settingsUsageToolsTask({ task: task.title })}
             </span>
             <Button variant="secondary" size="sm" data-usage-tools-all="" onClick={onAllTasks}>
@@ -104,7 +104,7 @@ export function ToolsAndSkills({
           </span>
         ) : (
           projects.length > 0 && (
-            <label className="fm-usage-task-sort">
+            <label className="gm-usage-task-sort">
               {m.settingsUsageToolsProject()}
               <select
                 data-usage-tools-project=""
@@ -122,7 +122,7 @@ export function ToolsAndSkills({
           )
         )}
       </div>
-      <p className="fm-usage-muted" style={{ margin: 0 }}>
+      <p className="gm-usage-muted" style={{ margin: 0 }}>
         {m.settingsUsageToolsLead()}
       </p>
       <ToolsBody
@@ -149,29 +149,29 @@ export function ToolsBody({
 }) {
   if (!value)
     return failed ? (
-      <p className="fm-usage-muted fm-usage-tasks-retry" data-usage-tools-retry="">
+      <p className="gm-usage-muted gm-usage-tasks-retry" data-usage-tools-retry="">
         {m.settingsUsageToolsFailed()}{" "}
         <Button variant="secondary" size="sm" onClick={onRetry}>
           {m.settingsUsageTryAgain()}
         </Button>
       </p>
     ) : (
-      <p className="fm-usage-muted">{m.settingsUsageReading()}</p>
+      <p className="gm-usage-muted">{m.settingsUsageReading()}</p>
     );
   if (value.calls === 0)
     return (
-      <p className="fm-usage-muted" data-usage-tools-empty="">
+      <p className="gm-usage-muted" data-usage-tools-empty="">
         {value.since === null ? m.settingsUsageToolsNoneYet() : m.settingsUsageToolsNone()}
       </p>
     );
   return (
     <>
-      <div className="fm-usage-columns">
+      <div className="gm-usage-columns">
         <ToolList of="tools" rows={toolRows(value.tools, unit)} unit={unit} />
         <ToolList of="skills" rows={sortedTools(value.skills, unit)} unit={unit} />
       </div>
       {value.since !== null && (
-        <p className="fm-usage-legend">
+        <p className="gm-usage-legend">
           {m.settingsUsageToolsSince({ date: shortDate(value.since) })}
         </p>
       )}
@@ -191,19 +191,19 @@ function ToolList({
   const [all, setAll] = useState(false);
   const max = Math.max(...rows.map((row) => toolValue(row, unit) ?? 0), 0);
   return (
-    <div className="fm-usage-tools-list" data-usage-tools-list={of}>
+    <div className="gm-usage-tools-list" data-usage-tools-list={of}>
       <h4>{of === "tools" ? m.settingsUsageToolsList() : m.settingsUsageSkillsList()}</h4>
-      {rows.length === 0 && <p className="fm-usage-muted">{m.settingsUsageSkillsNone()}</p>}
+      {rows.length === 0 && <p className="gm-usage-muted">{m.settingsUsageSkillsNone()}</p>}
       {(all ? rows : rows.slice(0, SHOWN)).map((row) => {
         const value = toolValue(row, unit);
         return (
-          <div key={row.name} className="fm-usage-row" data-usage-tool={row.name}>
+          <div key={row.name} className="gm-usage-row" data-usage-tool={row.name}>
             <div style={{ minWidth: 0 }}>
-              <span className="fm-usage-row-name">{row.name}</span>
-              <span className="fm-usage-muted">{toolCalls(row)}</span>
+              <span className="gm-usage-row-name">{row.name}</span>
+              <span className="gm-usage-muted">{toolCalls(row)}</span>
             </div>
-            <span className="fm-usage-mono">{formatUsage(value, unit)}</span>
-            <span className="fm-usage-track" aria-hidden="true">
+            <span className="gm-usage-mono">{formatUsage(value, unit)}</span>
+            <span className="gm-usage-track" aria-hidden="true">
               <span style={{ width: max > 0 && value ? `${(value / max) * 100}%` : 0 }} />
             </span>
           </div>
@@ -245,7 +245,7 @@ export function SpendLess({
 export function useAdvice(onTaskTools: (task: ToolTask) => void) {
   const canAsk = useShellStore((s) => mainMessageRefusal(s) === null);
   const act = (advice: UsageAdvice, action: AdviceAction, draft?: string) => {
-    if (action === "models") openCrewModels();
+    if (action === "models") openStudioModels();
     else if (action === "cost-limit") openCostLimit();
     else if (action === "tools" && advice.kind === "task") onTaskTools(advice.task);
     else if (action === "ask" && draft) {
@@ -271,10 +271,10 @@ export function Way({
   return (
     <>
       <div style={{ minWidth: 0 }}>
-        <span className="fm-usage-row-name">{words.title}</span>
-        <span className="fm-usage-muted">{words.note}</span>
+        <span className="gm-usage-row-name">{words.title}</span>
+        <span className="gm-usage-muted">{words.note}</span>
       </div>
-      <span className="fm-usage-advice-actions">
+      <span className="gm-usage-advice-actions">
         {words.actions.map(({ action, label }) => (
           <Button
             key={action}
@@ -303,27 +303,27 @@ export function AdviceList({
   onAction: (advice: UsageAdvice, action: AdviceAction, draft?: string) => void;
 }) {
   return (
-    <section className="fm-usage-section" data-usage-advice="">
-      <div className="fm-usage-section-head">
+    <section className="gm-usage-section" data-usage-advice="">
+      <div className="gm-usage-section-head">
         <h3>{m.settingsUsageAdviceHeading()}</h3>
       </div>
       {advice.length === 0 ? (
-        <p className="fm-usage-muted" style={{ margin: 0 }} data-usage-advice-empty="">
+        <p className="gm-usage-muted" style={{ margin: 0 }} data-usage-advice-empty="">
           {m.settingsUsageAdviceNone()}
         </p>
       ) : (
         <>
-          <ul className="fm-usage-advice">
+          <ul className="gm-usage-advice">
             {advice.map((each) => (
               <li key={each.kind} data-usage-advice-kind={each.kind}>
-                <span className="fm-usage-advice-share fm-usage-mono">
+                <span className="gm-usage-advice-share gm-usage-mono">
                   {m.settingsUsageAdviceShare({ percent: percent(each.share) })}
                 </span>
                 <Way advice={each} canAsk={canAsk} onAction={onAction} />
               </li>
             ))}
           </ul>
-          <p className="fm-usage-legend">{m.settingsUsageAdviceLegend()}</p>
+          <p className="gm-usage-legend">{m.settingsUsageAdviceLegend()}</p>
         </>
       )}
     </section>

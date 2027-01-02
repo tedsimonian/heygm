@@ -16,7 +16,7 @@ import {
 import type { LiveVoiceStyleSet } from "@shared/liveVoiceStyle";
 import type { CSSProperties } from "react";
 import { GroupedPills } from "../design";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { InfoMark } from "./InfoMark";
 
 const NOTE_STYLE: CSSProperties = { fontSize: "var(--text-xs)", color: "var(--fg-3)" };
@@ -212,7 +212,7 @@ export function LiveVoiceStyle({
                 },
               }).catch(() => {})
             }
-            style={FIRSTMATE_SELECT_STYLE}
+            style={GM_SELECT_STYLE}
           >
             {pick.standard === null && (
               <option value={STANDARD}>{m.settingsLiveVoiceSpeakerDefault({ provider })}</option>

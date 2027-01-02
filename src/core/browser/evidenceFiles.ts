@@ -12,12 +12,12 @@ import { clip, type PageNotices } from "./pageNotices";
 
 /**
  * The files a task's browser writes into its task's evidence folder
- * (docs/task-browser.md, "A download" and "What a crewmate reads"): a page's
- * downloads under `downloads/`, and the pictures its crewmate takes. Each
+ * (docs/task-browser.md, "A download" and "What a helper reads"): a page's
+ * downloads under `downloads/`, and the pictures its helper takes. Each
  * is kept for the owner only, never over another file.
  */
 
-/** Where a download came from, as the crewmate reads it: a blob's own site, or the page itself. */
+/** Where a download came from, as the helper reads it: a blob's own site, or the page itself. */
 function downloadSiteOf(url: string): string {
   if (url.startsWith("blob:")) return siteOf(url.slice("blob:".length));
   if (url.startsWith("data:")) return "the page itself";
@@ -61,7 +61,7 @@ function removeFailure(path: string): string | undefined {
 /**
  * Claims the first free name in `dir`, and in `held` when the file is read
  * for keys first: a kept original stays though its copy may be gone, and a
- * later file by that name would write over the captain's only one.
+ * later file by that name would write over the person's only one.
  */
 function reserveDownload(dir: string, held: string | undefined, name: string): string {
   const ext = extname(name);
@@ -85,11 +85,11 @@ function bytesWords(bytes: number): string {
  * A page started a download (docs/task-browser.md, "A download"): it is
  * saved in the task's evidence folder under `downloads/`, by the name the
  * site gave or the first free one beside it, never over another file, and
- * the crewmate's next answer (`notices`) and the task's timeline (`saved`)
+ * the helper's next answer (`notices`) and the task's timeline (`saved`)
  * say where. A file may hold whatever the site put in it, so it is kept for
  * the owner only. `ended` runs once it finished or failed.
  *
- * With `signedIn`, the file is written where the crewmate is never told of
+ * With `signedIn`, the file is written where the helper is never told of
  * and read for keys first ("A key in a download").
  */
 export function saveDownload(
@@ -124,16 +124,16 @@ export function saveDownload(
   };
   const unfinished = (why: string): void => {
     notices.downloading.delete(path);
-    // i18n-exempt: served only to the crewmate's model
+    // i18n-exempt: served only to the helper's model
     let kept = "nothing was kept";
     for (const partial of new Set([from, path])) {
       const failure = removeFailure(partial);
       if (failure === undefined) continue;
       console.warn(`[task-browser] could not remove an unfinished download: ${failure}`);
-      // i18n-exempt: served only to the crewmate's model
+      // i18n-exempt: served only to the helper's model
       if (partial === path) kept = `its partial file could not be removed and is still at ${path}`;
     }
-    // i18n-exempt: served only to the crewmate's model
+    // i18n-exempt: served only to the helper's model
     notices.keepDownload(`${quoted(clip(offer.name))} from ${site} ${why}; ${kept}.`);
     told.ended();
   };
@@ -141,7 +141,7 @@ export function saveDownload(
     path: from,
     done: (outcome) => {
       if (outcome.state !== "completed") {
-        // i18n-exempt: served only to the crewmate's model
+        // i18n-exempt: served only to the helper's model
         unfinished(`did not finish downloading (${outcome.state})`);
         return Promise.resolve(undefined);
       }
@@ -186,18 +186,18 @@ export type SavedDownload = {
   done: (outcome: HostDownloadOutcome) => Promise<string | undefined>;
 };
 
-/** What the crewmate reads beside a download whose keys it was not given. */
-// i18n-exempt: served only to the crewmate's model
+/** What the helper reads beside a download whose keys it was not given. */
+// i18n-exempt: served only to the helper's model
 export const KEY_IN_DOWNLOAD_WORDS =
   "It holds a key, or words shaped like one, so this is a copy where each reads [key hidden]. The whole file is kept for the user: name this path in your card's files, unchanged, and they save the whole file. If the task needs the key itself, ask the user on a card to put it where it goes.";
 
-/** What the crewmate reads beside a download the app could not read for keys. */
-// i18n-exempt: served only to the crewmate's model
+/** What the helper reads beside a download the app could not read for keys. */
+// i18n-exempt: served only to the helper's model
 export const UNREAD_DOWNLOAD_WORDS =
   "It could not be read for keys, so this file holds none of it. The whole file is kept for the user: name this path in your card's files, unchanged, and they save the whole file.";
 
 /**
- * Hands a downloaded file to the crewmate at `path`: the file itself when no
+ * Hands a downloaded file to the helper at `path`: the file itself when no
  * key was found in it, and otherwise a copy with each key hidden, the whole
  * file staying at `held`. Answers whether a key was hidden.
  */

@@ -3,10 +3,10 @@ import type { QuotaProviderView } from "@shared/quota";
 import type { RepoView } from "@shared/repos";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { AT, CODEX, FINISHED, GROK, row, snapshot } from "../../../tests/helpers/placedWorkRecord";
 import { watchStatements } from "../../../tests/helpers/statementRuns";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import { AccountSelectors, SelectionMarks } from "../computers/accountChoice";
 import { AutomaticPlacement } from "../placed/automaticPlacement";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
@@ -66,8 +66,8 @@ function world(samples = FINISHED, sampleModel = GROK, level = "medium", db = fr
     const before = AT - 3600000;
     scores.observe("mini", snapshot(before, [row("grok", "mini-grok", 38)]));
     scores.observe("home", snapshot(before, [row("grok", "home-grok", 38)]));
-    log("firstmate", 289.61, AT - 1000);
-    log("firstmate", 0.6, AT - 1000, "home-grok");
+    log("gm", 289.61, AT - 1000);
+    log("gm", 0.6, AT - 1000, "home-grok");
     scores.observe("mini", snapshot(AT, [row()]));
     scores.observe("home", snapshot(AT, [row("grok", "home-grok")]));
   };
@@ -79,7 +79,7 @@ beforeEach(() => {
   vi.setSystemTime(AT);
 });
 afterEach(() => vi.useRealTimers());
-describe("INF-443 learned placed-work ranking", () => {
+describe("HGM-443 learned placed-work ranking", () => {
   it("replays the twelve-task burst through Router commits: one Grok, then eleven Codex; the raw meter is unchanged", () => {
     vi.useFakeTimers();
     vi.setSystemTime(AT);
@@ -134,7 +134,7 @@ describe("INF-443 learned placed-work ranking", () => {
     expect(catalog.models.find((m) => m.provider === "grok")!.effectivePercentRemaining).toBe(19);
     console.log(
       JSON.stringify({
-        scenario: "INF-438 twelve-task replay",
+        scenario: "HGM-438 twelve-task replay",
         picked,
         secondGrokCandidate: grok,
         rawMeter: 19,
@@ -168,7 +168,7 @@ describe("INF-443 learned placed-work ranking", () => {
     w.db.close();
   });
 
-  it("counts placed work toward the runway: a charge can make a window run out before its reset (INF-898)", () => {
+  it("counts placed work toward the runway: a charge can make a window run out before its reset", () => {
     const w = world();
     w.learn();
     // 22% of Grok's week left with 33.9 hours to go lasts at its observed burn.
@@ -257,7 +257,7 @@ describe("INF-443 learned placed-work ranking", () => {
       vi.useFakeTimers();
       vi.setSystemTime(AT);
       let w: ReturnType<typeof world> | undefined;
-      const h = setup(fakeCrewmate(), {
+      const h = setup(fakeHelper(), {
         realRouter: (db) => {
           const record = world(FINISHED, GROK, "medium", db);
           w = record;
@@ -431,7 +431,7 @@ describe("INF-443 learned placed-work ranking", () => {
     },
   );
 
-  // INF-11370 (INF-11366's plan, part 1, gap 7): the home's one record gives
+  // An earlier task (a plan, part 1, gap 7): the home's one record gives
   // every computer's selector the work running on each of its accounts.
   it("charges a computer's own reading with the work running there, never with another computer's", () => {
     const w = world();
@@ -449,7 +449,7 @@ describe("INF-443 learned placed-work ranking", () => {
     w.tasks.starts.dispatch("there", {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: "mini-grok",
-      assignee: "crewmate",
+      assignee: "helper",
     });
     const mini = charged("mini", "mini-grok");
     expect(mini).toBeGreaterThan(0);
@@ -461,14 +461,14 @@ describe("INF-443 learned placed-work ranking", () => {
     w.tasks.starts.dispatch("elsewhere", {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: "studio-grok",
-      assignee: "crewmate",
+      assignee: "helper",
     });
     expect(charged("studio", "studio-grok")).toBeCloseTo(mini ?? 0);
     expect(charged("mini", "mini-grok")).toBeCloseTo(mini ?? 0);
     w.db.close();
   });
 
-  // INF-11370 (INF-11366's plan, part 1, gap 7): a computer that runs work
+  // An earlier task (a plan, part 1, gap 7): a computer that runs work
   // counts the work already running on each of its accounts when it picks
   // one, as this Mac does for its own.
   it("starts a task on the account with no work running, on a computer that runs work as on this Mac", async () => {
@@ -491,7 +491,7 @@ describe("INF-443 learned placed-work ranking", () => {
       );
       for (const id of ids)
         w.usage.record({
-          taskId: "firstmate",
+          taskId: "gm",
           accountId: id,
           model: fable,
           usage: { cost: 289.61, costSource: "listed-prices" },
@@ -504,7 +504,7 @@ describe("INF-443 learned placed-work ranking", () => {
       w.tasks.starts.dispatch("running", {
         workspace: { repoDir: "", worktreeDir: "", branch: "" },
         accountId: `${source}-${busy}`,
-        assignee: "crewmate",
+        assignee: "helper",
       });
       const facts = {
         accounts: ids.map((id) => ({
@@ -567,7 +567,7 @@ describe("INF-443 learned placed-work ranking", () => {
       ]),
     );
     w.usage.record({
-      taskId: "firstmate",
+      taskId: "gm",
       accountId: "c1",
       model: { provider: "anthropic-claude", id: "claude-fable-5-1" },
       usage: { cost: 60 },
@@ -583,7 +583,7 @@ describe("INF-443 learned placed-work ranking", () => {
     w.tasks.starts.dispatch("claude-work", {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: "c1",
-      assignee: "crewmate",
+      assignee: "helper",
     });
     const first = w.scores.score(one, AT, undefined, w.scores.data(AT)).charge!.windows;
     expect(first[0]!.pointsPerDollar).toBeCloseTo(0.1);
@@ -657,7 +657,7 @@ describe("INF-443 learned placed-work ranking", () => {
   it("waits for three points of observed drop, not just a positive drop", () => {
     const w = world();
     w.scores.observe("mini", snapshot(AT - 1000, [row("grok", "mini-grok", 22)]));
-    w.log("firstmate", 60, AT - 500);
+    w.log("gm", 60, AT - 500);
     w.scores.observe("mini", snapshot(AT, [row("grok", "mini-grok", 20)]));
     expect(w.settings.getAllowancePrices()).toEqual({});
     w.scores.observe("mini", snapshot(AT + 1, [row()]));
@@ -665,7 +665,7 @@ describe("INF-443 learned placed-work ranking", () => {
     w.db.close();
   });
 
-  // INF-1714: an estimate of placed work orders candidates inside a band and
+  // An estimate of placed work orders candidates inside a band and
   // never moves one between bands; only a fresh reading can.
   it("keeps a charged allowance in the band of its unadjusted reading", () => {
     const w = world();
@@ -682,7 +682,7 @@ describe("INF-443 learned placed-work ranking", () => {
     w.db.close();
   });
 
-  // INF-2056 (the captain's app froze for seconds every few seconds): one
+  // An earlier task (the person's app froze for seconds every few seconds): one
   // preview read the finished tasks again for every account of every model.
   it("reads placed and finished work once per routing preview, however many accounts and models", () => {
     const w = world();
@@ -717,12 +717,12 @@ describe("INF-443 learned placed-work ranking", () => {
       placedWork: w.scores,
       quota: { latestModels: () => catalog, latest: () => snapshot(AT, rows) } as QuotaService,
       availableModels: () => models,
-      crewAccount: (provider, model, placed) => accounts.crewAccount(provider, model, placed),
+      studioAccount: (provider, model, placed) => accounts.studioAccount(provider, model, placed),
     });
     const reads = w.scores as unknown as { work(): unknown; finished(now: number): unknown };
     const work = vi.spyOn(reads, "work");
     const finished = vi.spyOn(reads, "finished");
-    // INF-2255: one routing preview must not read identical usage totals or
+    // One routing preview must not read identical usage totals or
     // allowance prices again for each model and its account selection.
     const score = vi.spyOn(w.scores, "score");
     const prices = vi.spyOn(w.settings, "getAllowancePrices");
@@ -744,7 +744,7 @@ describe("INF-443 learned placed-work ranking", () => {
       expect(work).toHaveBeenCalledTimes(1);
       console.info(
         JSON.stringify({
-          intent: "INF-2255 routing evaluation reads",
+          intent: "HGM-2255 routing evaluation reads",
           models: models.length,
           accounts: rows.length,
           workReads: work.mock.calls.length,
@@ -779,7 +779,7 @@ describe("INF-443 learned placed-work ranking", () => {
     }
   });
 
-  // INF-1714: the model is ranked by the account that will serve it, so the
+  // The model is ranked by the account that will serve it, so the
   // model ranking and the account binding read the same reading.
   it("ranks a model by the account bound to serve it, and saves which one", () => {
     const w = world();
@@ -809,7 +809,7 @@ describe("INF-443 learned placed-work ranking", () => {
     w.db.close();
   });
 
-  // INF-5438 round 11 finding 5: a model is ranked only by the account bound
+  // An earlier task round 11 finding 5: a model is ranked only by the account bound
   // to serve it; when that account has no reading, its allowance stays
   // unknown and never borrows a spent sibling's, which would drop the model.
   it("leaves a model unranked when the account bound to serve it has no reading of its own", () => {
@@ -827,7 +827,7 @@ describe("INF-443 learned placed-work ranking", () => {
   });
 });
 
-// The captain's ask (docs/subscriptions-tab.md, "Use on"): a task whose
+// The person's ask (docs/subscriptions-tab.md, "Use on"): a task whose
 // project's only allowed account is spent waits as spent allowance does,
 // and never binds an account whose Use on leaves its project out.
 describe("a task whose project's allowed account has no room", () => {
@@ -866,8 +866,8 @@ describe("a task whose project's allowed account has no room", () => {
       placedWork: w.scores,
       quota: { latestModels: () => catalog, latest: () => snapshot(AT, rows) } as QuotaService,
       availableModels: () => [GROK],
-      crewAccount: (provider, model, placed, taskId) =>
-        accounts.crewAccount(provider, model, placed, taskId),
+      studioAccount: (provider, model, placed, taskId) =>
+        accounts.studioAccount(provider, model, placed, taskId),
       onSpentAt,
     });
     return { w, accounts, router, useOn };

@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { fills } from "../scripts/languageSites";
 import { FIXED_LOCALE_PLACES, fixedLocaleProblems } from "../scripts/locale-formats";
 
-// The approved plan (INF-3674, "What done looks like"): no fixed US English
+// The approved plan ("What done looks like"): no fixed US English
 // date or number format remains, and dates, numbers and money follow the
 // chosen language.
 const listed = Object.fromEntries(

@@ -22,20 +22,20 @@ import { type TaskClosing, workspaceOf } from "./taskClose";
 
 export type DropInput = {
   /**
-   * The captain's own drop (a Drop task, a click on a Discard button)
-   * passes every hold; the first mate dropping on its own meets them.
+   * The person's own drop (a Drop task, a click on a Discard button)
+   * passes every hold; the GM dropping on its own meets them.
    */
-  actor: "captain" | "firstmate";
+  actor: "person" | "gm";
   /** The surface's word, which the record reads: Discard as discarded, Drop task as cancelled. */
   reason: "discarded" | "cancelled";
-  /** The first mate's drop after the captain chose it: passes the work holds. */
+  /** The GM's drop after the person chose it: passes the work holds. */
   confirm?: boolean;
-  /** The first mate's drop keeping its open parts planned, after the captain chose. */
+  /** The GM's drop keeping its open parts planned, after the person chose. */
   proceedWithOpen?: boolean;
-  /** What the captain's record showed the captain about never-started work, checked again here. */
+  /** What the person's record showed the person about never-started work, checked again here. */
   review?: DropTaskReview;
   via?: typeof TASK_CARD_VIA | "shell";
-  /** The panel the captain dropped it from, by its title. */
+  /** The panel the person dropped it from, by its title. */
   panel?: string;
 };
 
@@ -52,16 +52,16 @@ function neverStarted(record: TaskRecord): boolean {
 }
 
 /**
- * One drop (INF-3169's plan, piece 4; the captain's pick "Also fold the
- * three into one drop"; docs/task-record.md, "One drop"). The first mate's
- * and the merge card's Discard and the captain's Drop task, on started and
+ * One drop (a plan, piece 4; the person's pick "Also fold the
+ * three into one drop"; docs/task-record.md, "One drop"). The GM's
+ * and the merge card's Discard and the person's Drop task, on started and
  * on never-started work, all end a task here, by one set of rules.
  *
  * It refuses outright only the real limits: a task that is not here, a
  * decision, another settle of the same task still running, a task already
  * closed with neither a kept copy left nor a failure's pull request, and a
- * record that changed since the captain reviewed it. A drop stops a working
- * crewmate, closes the task's own open pull request and waits for that close
+ * record that changed since the person reviewed it. A drop stops a working
+ * helper, closes the task's own open pull request and waits for that close
  * (filing the task that closes it when the host refuses), and saves its
  * commits and edits as every close saves them. A copy whose work cannot be
  * saved stays on disk and the record says so; dropping the closed task again
@@ -70,10 +70,10 @@ function neverStarted(record: TaskRecord): boolean {
  * delivers through it. Open parts stay planned and a started part keeps
  * working.
  *
- * The captain's own drop passes every hold. The first mate dropping on its
- * own meets the open parts (`proceed_with_open` or the captain's recorded override
- * passes them), a crewmate still working, and work that is not merged or
- * cannot be read (`confirm`, after the captain chose, passes those).
+ * The person's own drop passes every hold. The GM dropping on its
+ * own meets the open parts (`proceed_with_open` or the person's recorded override
+ * passes them), a helper still working, and work that is not merged or
+ * cannot be read (`confirm`, after the person chose, passes those).
  */
 export class TaskDrop {
   constructor(
@@ -84,7 +84,7 @@ export class TaskDrop {
 
   /**
    * The drop's refusals that need no reading: answered at once, so the
-   * captain's click on the record hears it in the same breath.
+   * person's click on the record hears it in the same breath.
    */
   refusal(taskId: string, input: DropInput): Refused | undefined {
     const record = this.host.tasks.get(taskId);
@@ -109,8 +109,8 @@ export class TaskDrop {
       !sameDropReview(dropReviewKeys(this.host.tasks.dropEffects(taskId)), input.review)
     )
       return { ok: false, text: DROP_WORDS.stale };
-    if (closed || input.actor === "captain") return undefined;
-    // The first mate alone meets the open parts, which the captain's own drop keeps planned.
+    if (closed || input.actor === "person") return undefined;
+    // The GM alone meets the open parts, which the person's own drop keeps planned.
     const parts = closeGateRefusal(this.host, taskId, "discard", input.proceedWithOpen ?? false);
     if (parts) return { ok: false, text: parts.text, refusal: parts };
     if (this.locks.working(taskId) && !input.confirm)
@@ -130,7 +130,7 @@ export class TaskDrop {
       return this.dropNeverStarted(record, input);
     const lease = this.locks.claim(taskId, "a drop");
     try {
-      if (input.actor === "firstmate" && !input.confirm) {
+      if (input.actor === "gm" && !input.confirm) {
         // On a computer that runs work, that computer reads its own working
         // copy; while it is out of reach nobody can say it holds nothing.
         const work = record.deviceId
@@ -153,12 +153,12 @@ export class TaskDrop {
       if (closed) {
         const carrier = failedWithPullRequest(record) ? this.carrierOf(record) : undefined;
         const pull = carrier
-          ? // i18n-exempt: the discard's answer to the first mate, not shown to a person
+          ? // i18n-exempt: the discard's answer to the GM, not shown to a person
             {
               text: `Its PR #${record.delivery?.prNumber} stays open: ${carrier} delivers through it now.`,
             }
           : failedWithPullRequest(record)
-            ? await this.closing.closeOpenPullRequest(taskId, { line: input.actor === "firstmate" })
+            ? await this.closing.closeOpenPullRequest(taskId, { line: input.actor === "gm" })
             : undefined;
         if (keptCopy(record)) {
           try {
@@ -184,7 +184,7 @@ export class TaskDrop {
         };
       }
       const pull = await this.closing.closeOpenPullRequest(taskId, {
-        line: input.actor === "firstmate",
+        line: input.actor === "gm",
       });
       await this.closing.closeTask(taskId, {
         status: "dropped",
@@ -204,18 +204,18 @@ export class TaskDrop {
   }
 
   /**
-   * Never-started work has no crewmate, copy or pull request: its record
+   * Never-started work has no helper, copy or pull request: its record
    * closes in this call, before anything yields, so a start the sweep was
-   * about to make finds it closed. The captain's drop from the record is
+   * about to make finds it closed. The person's drop from the record is
    * written with its review checked in the write's own transaction, and
    * keeps the fact that it closed before it started, which Activity reads.
    */
   private async dropNeverStarted(record: TaskRecord, input: DropInput): Promise<SettleOutcome> {
-    if (input.actor === "captain" && input.review) {
+    if (input.actor === "person" && input.review) {
       const { review } = input;
       const written = this.closing.closeAndPurge([record.id], () =>
         this.host.tasks.starts.dropUnstarted(record.id, {
-          actor: "captain",
+          actor: "person",
           review,
           reason: NO_LONGER_WANTED,
           ...(input.via === TASK_CARD_VIA ? { via: TASK_CARD_VIA } : {}),

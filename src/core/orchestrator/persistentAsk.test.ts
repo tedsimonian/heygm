@@ -3,12 +3,9 @@ import { PERSISTENT_BUDGET_MS, reasoningWord } from "@shared/reasoning";
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
-import { crewmateTimeBudgetNote } from "../pi/piResources";
+import { helperTimeBudgetNote } from "../pi/piResources";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { CrewCore } from "./crewCore";
-import type { TaskRuntime } from "./crewRuntime";
-import { CrewToolHooks } from "./crewToolHooks";
 import {
   asksPersistent,
   persistentAskFor,
@@ -16,13 +13,16 @@ import {
   startPersistentBudget,
 } from "./persistentAsk";
 import { timeBudgetNoteFor } from "./promptContext";
+import type { StudioCore } from "./studioCore";
+import type { TaskRuntime } from "./studioRuntime";
+import { StudioToolHooks } from "./studioToolHooks";
 
 /**
- * Whether a crew task asks for OpenAI's Persistent level, and its 24-hour
- * time budget (INF-16713's approved plan, part persistent-level, items 2 and
- * 5: "override_reasoning and update_task reasoning take it when the captain
+ * Whether a studio task asks for OpenAI's Persistent level, and its 24-hour
+ * time budget (an approved plan, part persistent-level, items 2 and
+ * 5: "override_reasoning and update_task reasoning take it when the person
  * names it ... Quick steps a Settings choice down to Max, never a named
- * one"; the captain's pick on INF-16722's live check: a 24-hour budget).
+ * one"; the person's pick on an earlier task's live check: a 24-hour budget).
  */
 
 const ASTRA = { provider: "openai-codex", id: "gpt-6.3-astra" };
@@ -45,7 +45,7 @@ function setup(
     briefs: { deriveRigor: () => options.rigor ?? "reviewed" },
     facts: { machineOf: () => "local" },
     now: () => now,
-  } as unknown as CrewCore;
+  } as unknown as StudioCore;
   (core.options as { persistentOffered?: () => boolean }).persistentOffered = () =>
     options.offered ?? true;
   return { tasks, core, tick: (ms: number) => (now += ms) };
@@ -62,17 +62,17 @@ describe("a task's Persistent ask", () => {
 
   it("keeps a named Persistent under Quick, and a named other effort outranks a Settings Persistent", () => {
     const quick = setup({ rigor: "quick" });
-    quick.tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    quick.tasks.updateFields("build", { reasoning: "persistent" }, "gm");
     expect(asksPersistent(quick.core, "build", ASTRA)).toBe(true);
     const named = setup({ settingsPersistent: true });
-    named.tasks.updateFields("build", { reasoning: "max" }, "firstmate");
+    named.tasks.updateFields("build", { reasoning: "max" }, "gm");
     expect(asksPersistent(named.core, "build", ASTRA)).toBe(false);
   });
 
   it("reads its deadline without writing, and keeps the one its first Persistent request started", () => {
-    // INF-16723 review finding F1: the budget runs from the first request sent at Persistent.
+    // An earlier task review finding F1: the budget runs from the first request sent at Persistent.
     const { core, tasks, tick } = setup();
-    tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    tasks.updateFields("build", { reasoning: "persistent" }, "gm");
     expect(persistentAskFor(core, "build", ASTRA)).toEqual({ until: 1_000 + 24 * 60 * 60 * 1000 });
     expect(tasks.get("build")?.shape?.persistent_since).toBeUndefined();
     tick(60_000);
@@ -93,11 +93,11 @@ describe("a task's Persistent ask", () => {
   });
 
   it("starts the budget when the home hears of the first request sent at Persistent, and only then", () => {
-    // INF-16723 review finding F12: the deadline rides the note of what a request went at.
+    // An earlier task review finding F12: the deadline rides the note of what a request went at.
     const { core, tasks, tick } = setup();
     (core.options as unknown as { broadcastEvent: () => void }).broadcastEvent = () => {};
-    const hooks = new CrewToolHooks(core);
-    tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    const hooks = new StudioToolHooks(core);
+    tasks.updateFields("build", { reasoning: "persistent" }, "gm");
     const refused = persistentAskFor(core, "build", ASTRA);
     hooks.notePersistent("build", ASTRA, {
       sent: "max",
@@ -115,15 +115,15 @@ describe("a task's Persistent ask", () => {
     });
   });
 
-  it("names Persistent in the task's record and crew status while its requests go at Persistent, and Max once it stops", () => {
-    // Plan part persistent-level, item 7: "the task record and crew status name the reasoning Persistent".
+  it("names Persistent in the task's record and studio status while its requests go at Persistent, and Max once it stops", () => {
+    // Plan part persistent-level, item 7: "the task record and studio status name the reasoning Persistent".
     const { tasks, protocol } = taskProtocolFixture();
     seedTask(tasks, { id: "run", title: "Run the export", status: "running", model: ASTRA });
     const core = {
       options: { tasks, broadcastEvent: () => {} },
       now: () => 1_000,
-    } as unknown as CrewCore;
-    const hooks = new CrewToolHooks(core);
+    } as unknown as StudioCore;
+    const hooks = new StudioToolHooks(core);
     const astra = { ...ASTRA, name: "GPT-6.3 Astra" };
     hooks.notePersistent("run", astra, { sent: "persistent", until: 5_000 });
     const atPersistent = protocol.detail("run");
@@ -147,7 +147,7 @@ describe("a task's Persistent ask", () => {
     ).toBe(
       "GPT-6.3 Astra: Persistent requested. Using Max on the same model and account because OpenAI refused Persistent before any output.",
     );
-    // INF-16723 review finding F2: a conversation whose Persistent stopped says it is back at Max.
+    // An earlier task review finding F2: a conversation whose Persistent stopped says it is back at Max.
     expect(persistentNote({ ...ASTRA, name: "GPT-6.3 Astra" }, { sent: "max" })).toBe(
       "GPT-6.3 Astra: Persistent stopped. Back to Max reasoning.",
     );
@@ -155,8 +155,8 @@ describe("a task's Persistent ask", () => {
 });
 
 describe("every case of a task's Persistent ask", () => {
-  // INF-16723 review finding F5: a bounded check over the whole table of
-  // INF-16713's plan item 2: a named effort decides alone, Persistent only
+  // An earlier task review finding F5: a bounded check over the whole table of
+  // an earlier task: a named effort decides alone, Persistent only
   // when it is Persistent; with none named, a Settings Persistent choice
   // asks it unless the task is Quick.
   it("asks Persistent exactly when it is named, or chosen in Settings for a task that is not Quick", () => {
@@ -168,7 +168,7 @@ describe("every case of a task's Persistent ask", () => {
         for (const rigor of ["quick", "reviewed"] as const) {
           cases++;
           const { core, tasks } = setup({ settingsPersistent, rigor });
-          if (effort) tasks.updateFields("build", { reasoning: effort }, "firstmate");
+          if (effort) tasks.updateFields("build", { reasoning: effort }, "gm");
           const expected =
             effort === undefined
               ? settingsPersistent && rigor !== "quick"
@@ -185,7 +185,7 @@ describe("every case of a task's Persistent ask", () => {
 
 describe("a Persistent turn's time budget", () => {
   it("names the deadline and the time now, and says how to use and wait out the time", () => {
-    const note = crewmateTimeBudgetNote("Thu, Dec 24, 9:00 AM PST", "Wed, Dec 23, 9:00 AM PST");
+    const note = helperTimeBudgetNote("Thu, Dec 24, 9:00 AM PST", "Wed, Dec 23, 9:00 AM PST");
     expect(note).toContain("You have until Thu, Dec 24, 9:00 AM PST for this task.");
     expect(note).toContain("It is Wed, Dec 23, 9:00 AM PST now.");
     expect(note).toContain("Read the time with `date`");
@@ -196,7 +196,7 @@ describe("a Persistent turn's time budget", () => {
   });
 });
 
-describe("the time budget on a crew turn", () => {
+describe("the time budget on a studio turn", () => {
   const runtime = (sent?: "persistent" | "max") =>
     ({
       accountId: "acct_chatgpt",
@@ -206,7 +206,7 @@ describe("the time budget on a crew turn", () => {
 
   it("rides every Persistent turn until the deadline, and none after it", () => {
     const { core, tasks, tick } = setup();
-    tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    tasks.updateFields("build", { reasoning: "persistent" }, "gm");
     const first = timeBudgetNoteFor(core, "build", runtime());
     expect(first).toMatch(/^Time budget \(Persistent reasoning\):/);
     const sent = persistentAskFor(core, "build", ASTRA);
@@ -221,10 +221,10 @@ describe("the time budget on a crew turn", () => {
 
   it("rides no turn of a task that runs Max", () => {
     const named = setup();
-    named.tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    named.tasks.updateFields("build", { reasoning: "persistent" }, "gm");
     expect(timeBudgetNoteFor(named.core, "build", runtime("max"))).toBeUndefined();
     const unoffered = setup({ offered: false });
-    unoffered.tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    unoffered.tasks.updateFields("build", { reasoning: "persistent" }, "gm");
     expect(timeBudgetNoteFor(unoffered.core, "build", runtime())).toBeUndefined();
     expect(timeBudgetNoteFor(setup().core, "build", runtime())).toBeUndefined();
   });

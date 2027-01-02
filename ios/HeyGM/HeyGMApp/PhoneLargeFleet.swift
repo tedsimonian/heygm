@@ -1,13 +1,13 @@
 import Foundation
 import CoreGraphics
 
-/// The large fleet's galaxy, the twin of the desktop's (orbitalPlanes.ts LARGE_FLEET, largeFleet.ts; docs/crew-orbits.md,
-/// "The large fleet"): past 48 crew each formation's two orbits blend into the two arms of one spiral on one gentler
+/// The large fleet's galaxy, the twin of the desktop's (orbitalPlanes.ts LARGE_FLEET, largeFleet.ts; docs/studio-orbits.md,
+/// "The large fleet"): past 48 studio each formation's two orbits blend into the two arms of one spiral on one gentler
 /// tilt, turning together, with faint star dust along the arms. Distances are the desktop's scene px.
 enum PhoneLargeFleet {
     static let tuning = CharacterCatalog.shared.largeFleet
 
-    /// Whether a formation holding `count` crew, none leaving, takes the galaxy.
+    /// Whether a formation holding `count` studio, none leaving, takes the galaxy.
     static func large(_ count: Int) -> Bool { count > tuning.threshold }
 
     /// An arm's length measured in `armSteps` steps from its start, as the desktop's GALAXY_ARM.
@@ -22,7 +22,7 @@ enum PhoneLargeFleet {
     }()
     static let length = lengths[lengths.count - 1]
 
-    /// The share of the way round an arm, 0 at its start, at the share `along` of its length: crew sit evenly along an
+    /// The share of the way round an arm, 0 at its start, at the share `along` of its length: studio sit evenly along an
     /// arm, not evenly round it.
     static func turnAt(_ along: Double) -> Double {
         let steps = tuning.armSteps, want = max(0, min(1, along)) * length
@@ -70,7 +70,7 @@ enum PhoneLargeFleet {
         return (a.x + (b.x - a.x) * between, a.y + (b.y - a.y) * between, 0.5 + z / 512)
     }
 
-    /// The share of its glyph a crewmate draws at in the galaxy: whole while its stretch of arm, foreshortened by the
+    /// The share of its glyph a helper draws at in the galaxy: whole while its stretch of arm, foreshortened by the
     /// tilt, holds `roomGlyphs` glyphs, less as the arms fill, never under `minGlyphShare`.
     static func glyphShare(seats: Int, share: Double, glyphPx: Double, blend: Double) -> Double {
         guard blend > 0 else { return 1 }
@@ -114,7 +114,7 @@ enum PhoneLargeFleet {
         }
     }
 
-    /// One formation's switch into the galaxy and back, times in seconds. The glide in waits for the crewmate over the
+    /// One formation's switch into the galaxy and back, times in seconds. The glide in waits for the helper over the
     /// threshold to land and plays every time; the way back is quicker, with no light; a settled frame shows the look
     /// as it will be.
     struct Switch {

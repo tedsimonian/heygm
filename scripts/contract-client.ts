@@ -10,7 +10,7 @@ import Ajv2020, { type ValidateFunction } from "ajv/dist/2020.js";
 import { WebSocket } from "ws";
 
 /**
- * A client of a Firstmate home written against the published contract alone
+ * A client of a GM home written against the published contract alone
  * (docs/contract.md): every channel name, shape, path, limit and version it
  * uses comes from docs/contract.json, read at start, and it imports nothing
  * of the app. It runs under plain Node, which could not load the app's own

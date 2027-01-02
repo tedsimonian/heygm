@@ -9,7 +9,7 @@ import { boardText } from "./boardText";
 import { resultText } from "./heldAnswers";
 
 /**
- * INF-17207 asks a read of the board to cost less while a burst of crewmates
+ * An earlier task asks a read of the board to cost less while a burst of helpers
  * starts, so the home keeps each row's text between reads (`boardText`). The
  * rule, checked over seeded random records of real writes:
  *
@@ -34,7 +34,7 @@ const TITLES = [
   "Move C:\\exports behind one queue",
 ];
 const LINKS: TaskLinkType[] = ["blocks", "blocks", "discovered-from", "related"];
-const ACTORS: TaskEventActor[] = ["crewmate", "firstmate", "captain", "host"];
+const ACTORS: TaskEventActor[] = ["helper", "gm", "person", "host"];
 
 function record(seed: number) {
   const next = seededRandom(seed);
@@ -43,7 +43,7 @@ function record(seed: number) {
     workPosture: (task) =>
       task.status === "active" && busy
         ? { state: "active", reason: "turn" }
-        : { state: "idle", reason: "captain" },
+        : { state: "idle", reason: "person" },
   });
   const { tasks, cards } = f;
   let made = 0;
@@ -77,13 +77,13 @@ function record(seed: number) {
     },
     link: () => {
       try {
-        tasks.graph.link(some(), some(), pickFrom(next, LINKS), "firstmate");
+        tasks.graph.link(some(), some(), pickFrom(next, LINKS), "gm");
       } catch (refused) {
         if (!(refused instanceof TaskGraphRefusal)) throw refused;
       }
     },
-    pin: () => void tasks.setPinned(some(), next() < 0.6, { actor: "captain" }),
-    // The one task the app removes on its own: a start that failed before its crewmate ran.
+    pin: () => void tasks.setPinned(some(), next() < 0.6, { actor: "person" }),
+    // The one task the app removes on its own: a start that failed before its helper ran.
     remove: () => {
       const failed = tasks.list().filter((task) => task.status === "active" && !hasParts(task.id));
       if (failed.length > 0) tasks.archive.discardFailedSpawn(pickFrom(next, failed).id);
@@ -92,7 +92,7 @@ function record(seed: number) {
       cards.push({
         id: `card-${cards.length}-${made}`,
         taskId: some(),
-        author: "firstmate",
+        author: "gm",
         priority: 1,
         title: pickFrom(next, TITLES),
         meta: "",
@@ -163,7 +163,7 @@ describe("formal verification: a read of the board carries the board the home ho
   }, 60_000);
 });
 
-// INF-17207: a board the captain's size was written whole at every read of it.
+// A board the person's size was written whole at every read of it.
 describe("a board read again", () => {
   it("writes again only the row a change reached", () => {
     const f = taskProtocolFixture();
@@ -176,7 +176,7 @@ describe("a board read again", () => {
       });
     const first = boardText(f.protocol.board()) ?? "";
     f.tick();
-    f.tasks.updateFields("t7", { title: "Fix the export's second retry" }, "firstmate");
+    f.tasks.updateFields("t7", { title: "Fix the export's second retry" }, "gm");
     const board = f.protocol.board();
 
     const write = vi.spyOn(JSON, "stringify");

@@ -4,7 +4,7 @@ import { redactObserveText } from "./observe/redact";
 
 /**
  * A local record of one kind of event on this computer: one JSON line per
- * event, the newest `max` kept, read by a person or a crewmate looking into
+ * event, the newest `max` kept, read by a person or a helper looking into
  * what happened and never sent anywhere (docs/sharing.md, "What the app
  * reads and never sends"). Each record names its own closed line shape and
  * cleans any outside words it keeps with `keptText`.
@@ -26,7 +26,7 @@ export class KeptRecord<Line> {
       try {
         const kept = [...(await this.existing()), JSON.stringify(line)].slice(-this.max);
         // The data folder of a computer that runs work keeps its folders 0700
-        // and its files 0600 (docs/helper.md); a record does too everywhere.
+        // and its files 0600 (docs/work-mode.md); a record does too everywhere.
         await mkdir(dirname(this.path), { recursive: true, mode: 0o700 });
         const beside = `${this.path}.writing`;
         await writeFile(beside, kept.map((each) => `${each}\n`).join(""), {

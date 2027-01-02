@@ -53,7 +53,7 @@ function windowRun(
   });
 }
 
-// INF-7973's approved disk floor: the writer's own rate, not the volume's, establishes urgency.
+// An earlier task's approved disk floor: the writer's own rate, not the volume's, establishes urgency.
 test("a fast disk fall does not pause a slower writer and steady low space never pauses", () => {
   const falling = [10500, 10200, 9900, 9600, 9300, 9000, 8700, 8400, 8100, 7800, 7500];
   const slowerWriter = [72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102];
@@ -83,7 +83,7 @@ test("a fast disk fall does not pause a slower writer and steady low space never
   expect(qualified[10]).toEqual([log.path]);
 });
 
-// INF-9163: every program writing the file must be the same task's; a co-writer that is no task's vetoes.
+// Every program writing the file must be the same task's; a co-writer that is no task's vetoes.
 test("a co-writer that is no task's vetoes", () => {
   const falling = [10500, 10200, 9900, 9600, 9300, 9000, 8700, 8400, 8100, 7800, 7500];
   const fastWriter = [72, 372, 672, 972, 1272, 1572, 1872, 2172, 2472, 2772, 3072];
@@ -96,7 +96,7 @@ test("a co-writer that is no task's vetoes", () => {
 });
 
 /**
- * INF-7973's approved pause at the floor, as INF-9163 restated it for shared
+ * An earlier task's approved pause at the floor, as an earlier task restated it for shared
  * output: below the floor while free space falls, the window names a file only
  * when every program holding it open to write is the same live task's, and only
  * once two things hold over the last two minutes: the file grew in length at

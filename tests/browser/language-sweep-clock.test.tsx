@@ -12,7 +12,7 @@ afterEach(() => {
 /**
  * A branch run seeded a card at 11:59 PM and swept it after midnight, so its
  * asked label read "· Dec 24, 11:59 PM" and the sweep's ledger, which names
- * "<local time>", failed with no word untranslated (INF-17714).
+ * "<local time>", failed with no word untranslated.
  */
 test("a card label from yesterday reads as the sweep's local time, as today's does", () => {
   vi.useFakeTimers({ toFake: ["Date"] });

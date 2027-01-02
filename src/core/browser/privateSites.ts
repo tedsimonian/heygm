@@ -9,12 +9,12 @@ import {
 import { z } from "zod";
 
 /**
- * The captain's private sites list (docs/task-browser.md, "Private sites"):
+ * The person's private sites list (docs/task-browser.md, "Private sites"):
  * the names and suffixes task browsers on every computer may reach on a
  * private network. The home keeps it in one file and is its one writer; a
  * computer that runs work reads it from the home as a browser opens
- * (`inf:work:private-sites`) and keeps no copy. Only the captain adds an
- * entry - in Settings, or by the captain's click on the app's Allow card.
+ * (`gm:work:private-sites`) and keeps no copy. Only the person adds an
+ * entry - in Settings, or by the person's click on the app's Allow card.
  */
 
 const fileSchema = z.object({ version: z.literal(1), sites: z.array(privateSiteSchema) });
@@ -28,7 +28,7 @@ export class PrivateSites {
     this.listeners.add(listener);
   }
 
-  /** Every entry, in the order the captain added them; an unreadable file lists none. */
+  /** Every entry, in the order the person added them; an unreadable file lists none. */
   list(): string[] {
     try {
       const parsed = fileSchema.safeParse(JSON.parse(readFileSync(this.file, "utf8")));
@@ -38,7 +38,7 @@ export class PrivateSites {
     }
   }
 
-  /** Add a name or suffix the captain typed or allowed; one already listed stays once. */
+  /** Add a name or suffix the person typed or allowed; one already listed stays once. */
   add(input: string): PrivateSiteChange {
     const checked = normalizePrivateSite(input);
     if (!checked.ok) return checked;
@@ -80,19 +80,19 @@ export function addedPrivateSite(before: unknown, after: unknown): string | unde
 }
 
 /**
- * Settings' channels over the list: what it reads, and the captain's add and
+ * Settings' channels over the list: what it reads, and the person's add and
  * Remove; where this build keeps no task browsers, none is `available` and
  * a change is refused with `none`.
  */
 export function privateSiteChannels(store: () => PrivateSites | undefined, none: string) {
   return {
-    "inf:browser:private-sites": (): PrivateSitesView => {
+    "gm:browser:private-sites": (): PrivateSitesView => {
       const sites = store();
       return { available: Boolean(sites), sites: sites?.list() ?? [] };
     },
-    "inf:browser:private-sites:add": (site: string): PrivateSiteChange =>
+    "gm:browser:private-sites:add": (site: string): PrivateSiteChange =>
       store()?.add(site) ?? { ok: false, text: none },
-    "inf:browser:private-sites:remove": (site: string): PrivateSiteChange =>
+    "gm:browser:private-sites:remove": (site: string): PrivateSiteChange =>
       store()?.remove(site) ?? { ok: false, text: none },
   };
 }

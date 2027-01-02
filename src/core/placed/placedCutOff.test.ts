@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import type { CutOff } from "@shared/authFailure";
 import type { Card } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { placementUseOnWait } from "@shared/placement";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { devicePlace } from "@shared/signIns";
@@ -37,18 +37,10 @@ import { DeviceSignIns } from "../devices/deviceSignIns";
 import { DevicePairing } from "../devices/pairing";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
-import type { ComputerAccounts } from "../helper/accounts";
-import { bindHere, ownAccounts } from "../helper/conversations";
-import { joinHome } from "../helper/join";
-import { PlacedTasks } from "../helper/placedTasks";
-import { type HelperRun, startHelper } from "../helper/run";
-import { SessionHost } from "../helper/sessionHost";
-import { startSignIns } from "../helper/signIns";
-import { WorkingCopies } from "../helper/workingCopies";
 import { absentKeychain } from "../host";
 import { jobExitWake } from "../jobs/jobManager";
 import { createAccountStore } from "../models/accountStore";
-import { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import { PROVIDER_FAILED_RETRY_LINE, type TypedWake } from "../orchestrator/wakes";
 import { appPathsFor } from "../paths";
 import { AccountVault } from "../pi/accountVault";
@@ -63,10 +55,18 @@ import { SessionBinder } from "../session/binding";
 import { CardStore } from "../storage/cardStore";
 import { openDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import type { ComputerAccounts } from "../workMode/accounts";
+import { bindHere, ownAccounts } from "../workMode/conversations";
+import { joinHome } from "../workMode/join";
+import { PlacedTasks } from "../workMode/placedTasks";
+import { startWorkMode, type WorkModeRun } from "../workMode/run";
+import { SessionHost } from "../workMode/sessionHost";
+import { startSignIns } from "../workMode/signIns";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { WorkspaceService } from "../workspace/workspaceService";
 import { PlacedSessions } from "./placedSessions";
@@ -75,7 +75,7 @@ import { WorkDevices } from "./workDevices";
 /**
  * A task on a computer that runs work while that computer's own sign-in is
  * cut off waits there as a task on a cut-off account here waits
- * (docs/helper.md, "Its own sign-ins"; the captain's pick on FI3-1001): the
+ * (docs/work-mode.md, "Its own sign-ins"; the person's pick on an earlier task): the
  * sign-in is skipped, the task is held - one sign-in card, no turn tried,
  * nothing set aside - and once that computer serves again its kept work goes
  * on by itself, with a task that waited for it starting there.
@@ -242,7 +242,7 @@ const CLAUDE_CATALOG = CLAUDE_MODELS.map((model) => ({
   name: model.name,
 }));
 
-/** This Mac, as `createServices` composes the crew for a computer that runs work. */
+/** This Mac, as `createServices` composes the studio for a computer that runs work. */
 function startHome(options: {
   userData: string;
   port: number;
@@ -257,7 +257,7 @@ function startHome(options: {
   const inbox = new InboxStore(db, { now });
   const repos = new RepoRegistry(db, paths.fleetDir);
   const devices = new WorkDevices();
-  // This Mac's own Claude sign-in, which serves its Firstmate and crew here.
+  // This Mac's own Claude sign-in, which serves its GM and studio here.
   const vault = AccountVault.create(paths, {
     backends: [claudeCredential("this-mac-login").backend],
     modelsForAccount: ({ providerId }) =>
@@ -268,7 +268,7 @@ function startHome(options: {
     runtimeFor: (accountId) => vault.runtimeFor(accountId),
     baseRuntime: options.piRuntime,
   });
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const wakes: TypedWake[] = [];
   let cards: Card[] = [];
   const noteCutOff = vi.fn((accountId: string, cutOff: Parameters<AccountVault["noteCutOff"]>[1]) =>
@@ -342,7 +342,7 @@ function startHome(options: {
       throw new Error("Nothing runs on this Mac here.");
     },
   };
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     sessions: {
       pi: { ...nothingHere, backend: "pi", controlProfile: PI_CONTROL_PROFILE },
       claude: { ...nothingHere, backend: "claude", controlProfile: CLAUDE_CONTROL_PROFILE },
@@ -372,12 +372,12 @@ function startHome(options: {
     },
   });
   signInsChanged = () => supervisor.reconcileCutOffs();
-  // The Firstmate's own notifyOp: a wake rides the durable inbox, where a
+  // The GM's own notifyOp: a wake rides the durable inbox, where a
   // `once` name and the content dedupe drop a repeat.
-  supervisor.setFirstmateHooks({
+  supervisor.setGmHooks({
     notifyOp: (wake, origin, ref) => {
       if (typeof wake === "string") return;
-      if (inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref) !== null) wakes.push(wake);
+      if (inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref) !== null) wakes.push(wake);
     },
     retryConverse: () => {},
   });
@@ -386,12 +386,12 @@ function startHome(options: {
     caughtUp: (taskIds) => supervisor.placedCaughtUp(taskIds),
     settled: (taskId) => supervisor.placedSettled(taskId),
     jobExit: (taskId, exit) =>
-      supervisor.watch.deliverJobResult(taskId, jobExitWake(exit, "crewmate")),
+      supervisor.watch.deliverJobResult(taskId, jobExitWake(exit, "helper")),
     reopened: (taskId) => supervisor.placedReopened(taskId),
     toolsNow: (taskId) => supervisor.toolsNow(taskId),
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -402,10 +402,10 @@ function startHome(options: {
     if (actor?.kind !== "device" || !isWorkInvokeChannel(channel))
       throw new Error(`Rejected ${channel}`);
     const [request] = parseInvokeRequest(channel, rawArgs);
-    if (channel === "inf:work:sign-in")
-      return signIns.step(actor.deviceId, request as InvokeRequest<"inf:work:sign-in">[0]);
-    if (channel === "inf:work:sign-ins")
-      return signIns.changed(actor.deviceId, request as InvokeRequest<"inf:work:sign-ins">[0]);
+    if (channel === "gm:work:sign-in")
+      return signIns.step(actor.deviceId, request as InvokeRequest<"gm:work:sign-in">[0]);
+    if (channel === "gm:work:sign-ins")
+      return signIns.changed(actor.deviceId, request as InvokeRequest<"gm:work:sign-ins">[0]);
     return placed.answer(actor.deviceId, channel, request as InvokeRequest<typeof channel>[0]);
   }) as CoreDispatch;
   let connection: HomeConnection | undefined;
@@ -423,8 +423,8 @@ function startHome(options: {
     events,
     wakes,
     cards: () => cards,
-    /** The Firstmate's turn consumed its lane, as its turn's end does. */
-    drainFirstmate: () => inbox.ack(inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id)),
+    /** The GM's turn consumed its lane, as its turn's end does. */
+    drainGm: () => inbox.ack(inbox.allFor(GM_RECIPIENT).map((row) => row.id)),
     ready: (deviceId: string) => placed.ready(deviceId, "none"),
     listen: async () => {
       connection = startConnection({
@@ -448,7 +448,7 @@ function startHome(options: {
 }
 
 /** The stand-in Claude API connection on the computer that runs work. */
-const API_PROVIDER = "fm-custom-0123456789abcdef";
+const API_PROVIDER = "gm-custom-0123456789abcdef";
 const API_ACCOUNT = "studio-claude-api";
 const FABLE = "claude-fable-5-2";
 
@@ -458,7 +458,7 @@ async function world(options: { api?: boolean } = {}) {
   const claude = scriptedClaude();
   const api = await startStubApi(() => true);
   stops.push(() => api.close());
-  const piRuntime = await piStubRuntime(api.url, { provider: "fm-placed", id: "stub-1" });
+  const piRuntime = await piStubRuntime(api.url, { provider: "gm-placed", id: "stub-1" });
   const userData = scratchDir("heygm-placed-cutoff-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
@@ -600,8 +600,8 @@ async function world(options: { api?: boolean } = {}) {
   // What it tells the home of its sign-ins unasked can come late - its
   // Claude Code's own status read is slow - so a test can hold it back.
   let late: Promise<void> | undefined;
-  let run: HelperRun | undefined;
-  const started = startHelper({
+  let run: WorkModeRun | undefined;
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [20],
@@ -610,7 +610,7 @@ async function world(options: { api?: boolean } = {}) {
       startSignIns({
         ...start,
         tell: async (channel, args) => {
-          if (channel === "inf:work:sign-ins") await late;
+          if (channel === "gm:work:sign-ins") await late;
           return start.tell(channel, args);
         },
         accounts: async () => computerAccounts,
@@ -671,7 +671,7 @@ async function world(options: { api?: boolean } = {}) {
    * A task a start claimed reads "starting" until its first turn begins,
    * which waits for the Mac mini's answer to installing its working copy
    * (`prepareFirstTurn`), so that turn is in flight too: on a slow runner
-   * that answer comes later than any fixed wait (INF-696).
+   * that answer comes later than any fixed wait.
    */
   const settle = async () => {
     await new Promise((resolve) => setTimeout(resolve, 15));
@@ -693,14 +693,14 @@ async function world(options: { api?: boolean } = {}) {
     await home.supervisor.watch.sweepGates(now);
     await home.supervisor.watch.sweepInbox(now);
     await settle();
-    home.drainFirstmate();
+    home.drainGm();
   };
   return {
     get home() {
       return home;
     },
     /**
-     * Firstmate here quits and starts again over the same folder: its boot
+     * GM here quits and starts again over the same folder: its boot
      * hears the cut-offs first (`reconcileCutOffs`), before the Mac mini is
      * back in reach.
      */
@@ -757,8 +757,8 @@ function kinds(at: World): string[] {
 }
 
 /**
- * The waits the first mate hears for a task after its start_now answered at
- * once (INF-3060), when the task's tile does not name them.
+ * The waits the GM hears for a task after its start_now answered at
+ * once, when the task's tile does not name them.
  */
 function askedStartWaits(at: World, taskId: string): string[] {
   return at.home.wakes.flatMap((wake) =>
@@ -769,7 +769,7 @@ function askedStartWaits(at: World, taskId: string): string[] {
 }
 
 function feed(at: World): string[] {
-  return at.home.events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : []));
+  return at.home.events.flatMap((event) => (event.type === "gm_note" ? [event.text] : []));
 }
 
 function signInCards(at: World): string[] {
@@ -820,7 +820,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
       reason: "access",
       hold: { class: "signed_out", provider: "Claude", where: "on Mac mini" },
     });
-    // One sign-in card, and the Firstmate hears the cut-off once, for the account.
+    // One sign-in card, and the GM hears the cut-off once, for the account.
     await expect.poll(() => signInCards(at)).toEqual(["card-auth-t1"]);
     expect(kinds(at)).toEqual(["provider-cut-off"]);
     expect(home.wakes.at(-1)?.facts).toMatchObject({
@@ -838,7 +838,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
     expect(feed(at)).toContain(
       "website header's next task waits for Mac mini's own Claude sign-in.",
     );
-    // The first mate's start_now answers at once (INF-3060), then hears the wait.
+    // The GM's start_now answers at once, then hears the wait.
     expect(await home.supervisor.starts.startQueuedNow("t2")).toContain(
       '"website header" is starting.',
     );
@@ -846,7 +846,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
       .poll(() => askedStartWaits(at, "t2").at(-1))
       .toContain("waits for Mac mini's own Claude sign-in");
 
-    // INF-1879: two hours with the card up, then put away, two hours more:
+    // Two hours with the card up, then put away, two hours more:
     // nothing is tried or decided, and the sign-in card stays put away.
     await at.ticks(120 * MINUTE, 5 * MINUTE);
     home.supervisor.close("card-auth-t1");
@@ -855,11 +855,11 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
     expect(at.claude.turns).toHaveLength(1);
     expect(signInCards(at)).toEqual(["card-auth-t1"]);
     expect(home.cards().find((card) => card.id === "card-auth-t1")?.minimized).toBe(true);
-    // Only the wait the first mate's start_now heard before those hours.
+    // Only the wait the GM's start_now heard before those hours.
     expect(kinds(at)).toEqual(["provider-cut-off", "asked-start-waits"]);
     expect(home.tasks.get("t2")?.status).toBe("open");
-    // The captain's word meanwhile is kept for it.
-    expect(await home.supervisor.steer.steerCrewmate("t1", "Also fix the header.", "captain")).toBe(
+    // The person's word meanwhile is kept for it.
+    expect(await home.supervisor.steer.steerHelper("t1", "Also fix the header.", "person")).toBe(
       "recorded-held",
     );
     expect(at.claude.turns).toHaveLength(1);
@@ -891,7 +891,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
     expect(home.noteCutOff).not.toHaveBeenCalled();
   });
 
-  it("Firstmate here restarts: the task stays held, nothing is called over before the Mac mini says so, and it goes on once signed in there", async () => {
+  it("GM here restarts: the task stays held, nothing is called over before the Mac mini says so, and it goes on once signed in there", async () => {
     const at = await world();
     at.claude.play({ kind: "signed_out" });
     await at.dispatch("t1", "website footer", "Fix the footer.");
@@ -946,7 +946,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
       where: "on Mac mini",
     });
     await at.dispatch("t2", "website header", "Fix the header.");
-    // INF-11370 (INF-11366's plan, one wait-or-fail rule): a spent allowance holds no start in
+    // An earlier task (a plan, one wait-or-fail rule): a spent allowance holds no start in
     // a sign-in wait on any computer; the start routes, finds the allowance spent there and
     // stops on the card that lists every task it stopped, naming the spent allowance and never
     // a missing sign-in (docs/routing.md, "A start a spent allowance stops").
@@ -963,7 +963,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
     expect(feed(at).join("\n")).not.toContain("own Claude sign-in");
 
     // Nothing goes there before the reset; at it, the footer goes on by itself, and the header
-    // stays stopped for the first mate to start at the reset, as that card's Wait says.
+    // stays stopped for the GM to start at the reset, as that card's Wait says.
     await at.ticks(55 * MINUTE, 5 * MINUTE);
     await at.ticks(4 * MINUTE);
     expect(at.claude.turns).toHaveLength(1);
@@ -985,7 +985,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
   });
 });
 
-// INF-8661 part 3 (disagreement 8): the per-model hold reads the task's
+// An earlier task (disagreement 8): the per-model hold reads the task's
 // computer, as the cut-off does, so a model that Mac holds for usage credits
 // holds the task there on it, and only until that hold's reset.
 describe("a task on another Mac while that Mac holds its model for usage credits", () => {
@@ -1003,7 +1003,7 @@ describe("a task on another Mac while that Mac holds its model for usage credits
     await expect
       .poll(() => home.supervisor.facts.laneHold("t1"))
       .toEqual({ kind: "account", model });
-    expect(await home.supervisor.steer.steerCrewmate("t1", "Also the header.", "captain")).toBe(
+    expect(await home.supervisor.steer.steerHelper("t1", "Also the header.", "person")).toBe(
       "recorded-held",
     );
     expect(home.noteCutOff).not.toHaveBeenCalled();
@@ -1017,7 +1017,7 @@ describe("a task on another Mac while that Mac holds its model for usage credits
   });
 });
 
-describe("moving a crewmate off a spent subscription on another computer (INF-4980)", () => {
+describe("moving a helper off a spent subscription on another computer", () => {
   it.each([true, false])(
     "delivers the next message to the same model on the API (cached roster: %s)",
     async (recontact) => {
@@ -1042,7 +1042,7 @@ describe("moving a crewmate off a spent subscription on another computer (INF-49
       // The weekly Fable cap: the next turn meets it.
       const resetsAtMs = at.clock.now() + 5 * 24 * 60 * MINUTE;
       at.claude.play({ kind: "no_headroom", resetsAtMs, window: "seven_day_opus" });
-      await home.supervisor.steer.steerCrewmate("t1", "Also fix the header.", "captain");
+      await home.supervisor.steer.steerHelper("t1", "Also fix the header.", "person");
       await expect.poll(() => postureOf(at, "t1").state).toBe("paused");
       expect(postureOf(at, "t1").hold).toMatchObject({
         class: "no_headroom",
@@ -1053,7 +1053,7 @@ describe("moving a crewmate off a spent subscription on another computer (INF-49
 
       // The app's own move off the spent provider (the sign-in card's Move,
       // or update_task unstick move): the app picks among Studio's sign-ins.
-      // The captain placed the Claude API's Fable 5.2 on the Models board too.
+      // The person placed the Claude API's Fable 5.2 on the Models board too.
       home.settings.setModelSlots({
         version: 1,
         assignments: {
@@ -1062,7 +1062,7 @@ describe("moving a crewmate off a spent subscription on another computer (INF-49
         },
         seen: ["anthropic-claude/claude-fable-5-2", `${API_PROVIDER}/${FABLE}`],
       });
-      await home.supervisor.moves.requestMove("t1", { by: "firstmate" });
+      await home.supervisor.moves.requestMove("t1", { by: "gm" });
       await expect.poll(() => home.tasks.get("t1")?.model).toBe(`${API_PROVIDER}/${FABLE}`);
       await expect.poll(() => home.supervisor.moves.isMoving("t1")).toBe(false);
       await at.settle();
@@ -1070,7 +1070,7 @@ describe("moving a crewmate off a spent subscription on another computer (INF-49
       expect(home.supervisor.facts.laneHold("t1")).toBeUndefined();
 
       const before = at.api.requests.length;
-      const steered = await home.supervisor.steer.steerCrewmate("t1", "Carry on.", "captain");
+      const steered = await home.supervisor.steer.steerHelper("t1", "Carry on.", "person");
       expect(steered).not.toBe("recorded-held");
       expect(postureOf(at, "t1").state).not.toBe("paused");
       await expect
@@ -1085,7 +1085,7 @@ describe("moving a crewmate off a spent subscription on another computer (INF-49
   );
 });
 
-// INF-11370 (INF-11366's plan, gap 4): a custom connection lives on the computer the task runs
+// An earlier task (a plan, gap 4): a custom connection lives on the computer the task runs
 // on, so one removed there refuses a resume with the words a removed one here gives.
 describe("a custom connection removed on another computer", () => {
   it("refuses the task's resume there with the disconnect words", async () => {
@@ -1113,7 +1113,7 @@ describe("a custom connection removed on another computer", () => {
   });
 });
 
-// The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"), on a
+// The person's account Use on ask (docs/subscriptions-tab.md, "Use on"), on a
 // computer that runs work: a limit saved there that this home has not heard
 // yet stops the next turn there before any model takes it. The home lets that
 // conversation go and sends it nothing more, and the words reach the task once
@@ -1131,7 +1131,7 @@ describe("a Use on limit saved on another computer before this home hears of it"
     // Saved on the Mac mini while what it tells this home stays held back.
     const onTime = at.reportsLate();
     at.computerVault.setUseOn(at.computerAccount, ["another-project"]);
-    await home.supervisor.steer.steerCrewmate("t1", "Also fix the header.", "captain");
+    await home.supervisor.steer.steerHelper("t1", "Also fix the header.", "person");
     await at.settle();
     await at.ticks(5 * MINUTE);
     // One prompt reached the Mac mini, which no model took, and none went again while excluded.

@@ -2,10 +2,10 @@ import { z } from "zod";
 import { type CardFile, cardFileSchema } from "./cardFiles";
 
 /**
- * A task's Files tab (docs/task-card-tabs.md, "The Files tab"; INF-9315's
+ * A task's Files tab (docs/task-card-tabs.md, "The Files tab"; an earlier task's
  * plan, part files-place-mac): every file, picture, demo recording and sound
  * clip the task's cards hold now, read from what each card already keeps -
- * its files for the captain (`cards.files_json`), its verified pictures
+ * its files for the person (`cards.files_json`), its verified pictures
  * (`cards.pictures_json`) and the clips its body names - so nothing is
  * stored or copied for it. Each card row of the detail read carries its own
  * (`taskCardRowSchema`); `taskFilesOf` folds them into the one list.
@@ -52,7 +52,7 @@ export type TaskCardSound = z.infer<typeof taskCardSoundSchema>;
 
 /** What one card of a task holds for its Files tab: each absent when it holds none. */
 export const taskCardHoldsShape = {
-  /** Its latest version's files for the captain, a merge card's from its saved story included. */
+  /** Its latest version's files for the person, a merge card's from its saved story included. */
   files: z.array(cardFileSchema).min(1).optional(),
   /** Its latest version's pictures in body order, demo posters with their recording. */
   pictures: z.array(taskCardPictureSchema).min(1).optional(),

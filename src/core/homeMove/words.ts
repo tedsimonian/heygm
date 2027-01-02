@@ -40,7 +40,7 @@ function reachWhy(name: string, why: ReachWhy): string {
   }
 }
 
-/** The firewall's two lines, as Devices says them of a computer the first mate started on (`homeConnectLines`), and its command. */
+/** The firewall's two lines, as Devices says them of a computer the GM started on (`homeConnectLines`), and its command. */
 function reachFirewall(name: string, firewall: HomeFirewall): { lines: string; way: string } {
   const said = firewallWords(firewall);
   return { lines: `${m.devicesHomeFirewall({ computer: name })} ${said.lines[1]}`, way: said.way };
@@ -95,8 +95,8 @@ function deviceReachNone(
 }
 
 /**
- * What moving the first mate says (docs/devices.md, "Moving the first
- * mate", "The Ready list"): each line of the Ready list, and each step of
+ * What moving the GM says (docs/devices.md, "Moving the
+ * GM", "The Ready list"): each line of the Ready list, and each step of
  * the move as Settings -> Devices shows it.
  */
 export const HOME_MOVE_WORDS = {
@@ -108,7 +108,7 @@ export const HOME_MOVE_WORDS = {
   notMoving: "Your GM is not moving.",
   version: (name: string, there: string | null, here: string | null) =>
     `${name} runs HeyGM ${there ?? "of an unknown version"} and ${HERE.this} runs ${here ?? "an unknown version"}. Update both to the same version first.`,
-  firstMateThere: (name: string) =>
+  gmThere: (name: string) =>
     `A GM of its own already runs on ${name}. Quit HeyGM there first, or open it there as a window of this one.`,
   noBackground: (name: string) =>
     `${name} cannot start your GM in the background. Open HeyGM there once and try again.`,
@@ -154,15 +154,15 @@ export const HOME_MOVE_WORDS = {
   taskStays: (refusal: string) => `${refusal} Let it finish or stop it before moving your GM.`,
   tasksMoveFirst: (count: number, name: string) =>
     `${count === 1 ? "One started task moves" : `${count} started tasks move`} to ${name} first, keeping ${count === 1 ? "its" : "their"} key, branch, files and record.`,
-  /** The first mate there would run from a copy outside Applications, which cannot update itself. */
+  /** The GM there would run from a copy outside Applications, which cannot update itself. */
   noSelfUpdate: (name: string) => m.devicesMoveNoSelfUpdate({ computer: name }),
   ownRecord: (name: string) =>
     `${name} keeps a GM's record of its own. The move sets it aside there and deletes nothing.`,
   signInAgain: (name: string, signIns: readonly string[]) =>
     `You sign in to ${list(signIns)} again on ${name}. The move copies no sign-in, and your GM there asks you for each one.`,
-  /** `providers` are each one the first mate could run on there, any one of which is enough. */
-  firstMateStops: (name: string, providers: readonly string[]) =>
-    m.devicesMoveFirstMateStops({ computer: name, provider: formatList(providers, "or") }),
+  /** `providers` are each one the GM could run on there, any one of which is enough. */
+  gmStops: (name: string, providers: readonly string[]) =>
+    m.devicesMoveGmStops({ computer: name, provider: formatList(providers, "or") }),
   destinationSsh: (computer: string) => m.devicesMoveDestinationSsh({ computer }),
   overSsh: (computer: string, name: string) =>
     m.devicesMoveOverSsh({ device: computer, computer: name }),
@@ -171,7 +171,7 @@ export const HOME_MOVE_WORDS = {
   secretsGo: (name: string) =>
     `Your Secrets go along, sealed with ${name}'s own lock. Saved choices and approving devices start empty there, as after a restore.`,
   /**
-   * Secrets sealed for the move once the captain confirms, and what
+   * Secrets sealed for the move once the person confirms, and what
    * goes along of who may approve a use (docs/devices.md, "Secrets in a
    * move" and "Approving devices in a move").
    */

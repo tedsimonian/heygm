@@ -15,8 +15,8 @@ import { openWindow } from "./window";
  * about two lines of the card's own words; the header, three file rows and
  * the reply box with two rows of buttons took the rest, and the top line of
  * the words sat cut under the line above it. They expected the words they
- * decide from to take most of the card. Built as INF-9659's plan with the
- * captain's picks: the body's top air outside its scroller with a fade, two
+ * decide from to take most of the card. Built as a plan with the
+ * person's picks: the body's top air outside its scroller with a fade, two
  * or more files folded to one named row only when the body scrolls, the You
  * asked label and bubble on one row, and the count and Decline beside the
  * field only when the buttons would need two rows. Data: the issue's card,
@@ -81,7 +81,7 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:saved-files", { files: [], batch: null });
+  bridge.answer("gm:cards:saved-files", { files: [], batch: null });
   await page.viewport(1200, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -135,11 +135,11 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   body.scrollTop = 0;
   await expect.poll(() => getComputedStyle(body).maskImage).toBe("none");
 
-  const shownCard = (home["inf:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
+  const shownCard = (home["gm:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
   // Section: across window widths the footer settles in one place and stays there a frame later;
   // the narrowest keep the field its room, so their buttons wrap as before. Beside the field the
   // count and Decline leave the choices with Chat one row whenever those fit it; where they do
-  // not, the choices wrap onto another row rather than breaking their labels (INF-14504).
+  // not, the choices wrap onto another row rather than breaking their labels.
   const places = new Set<boolean>();
   for (let width = 480; width <= 1240; width += 40) {
     await page.viewport(width, 800);
@@ -173,7 +173,7 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
     body: "<p>Eight outside ideas need your pick on a plan step.</p>",
     actions: shownCard.actions.filter((action) => action.default || action.declines),
   };
-  bridge.push("inf:cards", [short]);
+  bridge.push("gm:cards", [short]);
   await expect.poll(() => footer().lifted).toBe(false);
   await expect
     .poll(() => shown("[data-card-files]")?.getAttribute("data-card-files"))
@@ -181,14 +181,14 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   expect(document.querySelectorAll(`${SHOWN_ENTRY} [data-card-file]`)).toHaveLength(FILES.length);
   expect(footer().rows).toBe(1);
   // Section: Decline beside the field keeps its key, the fourth choice's.
-  bridge.push("inf:cards", [shownCard]);
+  bridge.push("gm:cards", [shownCard]);
   await expect.poll(() => footer().lifted).toBe(true);
   const acts: unknown[][] = [];
-  bridge.answer("inf:cards:act", (...args) => {
+  bridge.answer("gm:cards:act", (...args) => {
     acts.push(args);
     return {};
   });
-  bridge.push("inf:keyboard:command", { command: "cards.choice-4" });
+  bridge.push("gm:keyboard:command", { command: "cards.choice-4" });
   // It closes the card, so its row asks first.
   await expect
     .poll(() => shown(`[data-card-confirm="${DECLINE_ACTION_ID}"] + div [data-button="primary"]`))

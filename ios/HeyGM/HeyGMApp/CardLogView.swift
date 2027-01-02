@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-3887: the phone's log reader, the twin of the desktop's. A merge card names each proof log by one line, its name
+/// The phone's log reader, the twin of the desktop's. A merge card names each proof log by one line, its name
 /// and size; a tap on it opens the log's text here, read from the Mac by its kept name, never written into the card.
 struct CardLogView: View {
     let presentation: PhoneJSON

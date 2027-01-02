@@ -17,6 +17,6 @@ export function helperTitle(task: PlacedTask | undefined): string {
 
 /** A helper's name as a line of its own, whether or not its task is known. */
 export function titled(helper: string | undefined): string {
-  const [first = "", ...rest] = helper ?? m.taskTabCrewmate();
+  const [first = "", ...rest] = helper ?? m.taskTabHelper();
   return first.toLocaleUpperCase() + rest.join("");
 }

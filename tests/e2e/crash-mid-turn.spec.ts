@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { CRASH_HELD_WORDS } from "../../src/core/orchestrator/outageWakes";
 import { RESTART_REPLAY_NOTE } from "../../src/core/orchestrator/wakes";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
@@ -15,13 +15,13 @@ import { readSavedData } from "./savedData";
 import { CRASH_REPLAY_PROMPT_MARKER, crashReplay } from "./scenarios/crashReplay";
 
 /**
- * INF-9988 part 6, the crash breaker (docs/inbox.md, "A turn the app stops
- * under twice"): a user's crewmate turn ran the app out of memory, and since
+ * The crash breaker (docs/inbox.md, "A turn the app stops
+ * under twice"): a user's helper turn ran the app out of memory, and since
  * a cut never spends a try, every launch ran that turn again - seven
- * restarts in 41 minutes. The app is killed twice while one crewmate turn
+ * restarts in 41 minutes. The app is killed twice while one helper turn
  * runs, with no turn ending between, and the third launch runs it no more:
- * its lane is held with its message kept, its status says why, and the first
- * mate is told once with the ways on.
+ * its lane is held with its message kept, its status says why, and the
+ * GM is told once with the ways on.
  */
 
 const TITLE = `${CRASH_REPLAY_PROMPT_MARKER} on the release checklist`;
@@ -37,7 +37,7 @@ async function crash(app: LaunchedApp): Promise<void> {
   await exited;
 }
 
-test("a crewmate turn the app stops under twice in a row is held with its message kept, and the first mate is told once", async () => {
+test("a helper turn the app stops under twice in a row is held with its message kept, and the GM is told once", async () => {
   // Its own app, since it kills and starts it again; one mock provider across every launch.
   test.setTimeout(360_000);
   const mockProvider = await startMockProvider({ scenarios: [crashReplay] });
@@ -45,22 +45,22 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
   // sweep, and a short tick, so that sweep comes seconds after the launch.
   const env = { ...SHORT_TICK, HEYGM_INBOX_GRACE_MS: "2000" };
   let app: LaunchedApp = await launchApp({ reuseMockProvider: mockProvider, env });
-  /** Each time the crewmate was handed its message: a model call opening on words for it. */
+  /** Each time the helper was handed its message: a model call opening on words for it. */
   const deliveries = () =>
     mockProvider
       .requestBodies()
       .filter(
         (body) =>
           body.includes(CRASH_REPLAY_PROMPT_MARKER) &&
-          !body.includes(FIRSTMATE_PERSONA) &&
+          !body.includes(GM_PERSONA) &&
           requestToolNames(body).includes("report") &&
           providerMessages(body).at(-1)?.role === "user",
       );
   /** The GM's model calls that carry the held lane's wake. */
-  const toldFirstmate = () =>
+  const toldGm = () =>
     mockProvider
       .requestBodies()
-      .filter((body) => body.includes(FIRSTMATE_PERSONA) && body.includes(CRASH_HELD_WORDS));
+      .filter((body) => body.includes(GM_PERSONA) && body.includes(CRASH_HELD_WORDS));
   const relaunch = async () => {
     const { userDataDir, homeDir } = app;
     app = await launchApp({ reuseMockProvider: mockProvider, userDataDir, homeDir, env });
@@ -70,7 +70,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
   try {
     await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
 
-    await test.step("the captain asks for the work and its crewmate's turn runs", async () => {
+    await test.step("the person asks for the work and its helper's turn runs", async () => {
       const input = promptInput(app.page);
       await expect(input).toBeEnabled({ timeout: 30_000 });
       await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
@@ -96,7 +96,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       await relaunch();
       // Either way the launch goes, the record is photographed in the state it reached.
       await expect
-        .poll(() => toldFirstmate().length > 0 || deliveries().length > 2, { timeout: 120_000 })
+        .poll(() => toldGm().length > 0 || deliveries().length > 2, { timeout: 120_000 })
         .toBe(true);
       await openRecord(app.page, task.key, task.id);
       await regionShot(
@@ -105,7 +105,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       );
 
       expect(deliveries()).toHaveLength(2);
-      expect(toldFirstmate().length).toBeGreaterThan(0);
+      expect(toldGm().length).toBeGreaterThan(0);
       // Its rows are kept and held, never in flight: no sweep hands them over.
       const rows = readSavedData(
         app.userDataDir,
@@ -142,12 +142,12 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
         });
     });
 
-    await test.step("the first mate hears it once, with the ways on", async () => {
-      const wake = toldFirstmate()[0] ?? "";
+    await test.step("the GM hears it once, with the ways on", async () => {
+      const wake = toldGm()[0] ?? "";
       expect(wake).toContain(`update_task task ${task.key} unstick restart`);
-      expect(wake).toContain("steer_crewmate");
-      // Told once: a later first mate turn does not carry the same wake again.
-      const held = providerMessages(toldFirstmate().at(-1) ?? "").filter(
+      expect(wake).toContain("steer_helper");
+      // Told once: a later GM turn does not carry the same wake again.
+      const held = providerMessages(toldGm().at(-1) ?? "").filter(
         (message) => message.role === "user" && message.text.includes(CRASH_HELD_WORDS),
       );
       expect(held).toHaveLength(1);
@@ -160,7 +160,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
           (body, index) =>
             `--- helper delivery ${index + 1}\n${providerMessages(body).at(-1)?.text ?? ""}`,
         ),
-        ...toldFirstmate().map(
+        ...toldGm().map(
           (body, index) =>
             `--- GM call ${index + 1} carrying the held wake\n${
               providerMessages(body)

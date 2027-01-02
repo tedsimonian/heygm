@@ -141,7 +141,7 @@ export class PlayerMail {
         true,
         cutText(m.gameMailRule({ game: game.journey.name }), 80),
         this.options.projectOf(repoId),
-        { by: "captain", card: playerCardId(repoId) },
+        { by: "person", card: playerCardId(repoId) },
       );
     else {
       rules?.update(rule.id, { spec });

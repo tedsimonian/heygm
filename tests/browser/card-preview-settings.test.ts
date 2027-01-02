@@ -6,7 +6,7 @@ import { commands } from "vitest/browser";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
- * Unsent picks follow you (INF-5446), for a playable preview. The captain:
+ * Unsent picks follow you, for a playable preview. The person:
  * "can't we sync the settings in a way that behaves as if the user clicked on
  * those setting values and would also trigger the interactive previews to
  * update its state?", choosing to apply synced settings through the
@@ -16,7 +16,7 @@ import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
  * body's birth move the preview's own dial and reading, and a press sends
  * what the dial shows; a preview that gives no way to apply a setting, or
  * refuses or fails on one, keeps what it shows and sends; and words the
- * captain types in the preview stay theirs.
+ * person types in the preview stay theirs.
  */
 
 const FRAME = "preview-settings-card";
@@ -29,7 +29,7 @@ const BODY = `
 
 /**
  * The dial's own script: it stages its tilt and label, the label only once
- * the captain leaves its field, and gives the bridge `apply` to set both;
+ * the person leaves its field, and gives the bridge `apply` to set both;
  * none, or one that throws, as `applies` says.
  */
 const dial = (applies: "sets" | "none" | "throws") => `const tilt = document.getElementById("tilt");
@@ -43,7 +43,7 @@ const apply = ${
 };
 function stage() {
   document.getElementById("reading").textContent = tilt.value + "°";
-  inf.stage("look", { tiltDeg: Number(tilt.value), label: label.value }, apply);
+  gm.stage("look", { tiltDeg: Number(tilt.value), label: label.value }, apply);
 }
 tilt.oninput = stage;
 label.onchange = stage;
@@ -81,7 +81,7 @@ async function preview(script: string, fill: FrameAnswer[] | null, body = BODY) 
   frame.setAttribute("sandbox", "allow-scripts");
   frame.style.cssText = "width:480px;height:300px;border:0";
   const post = (message: object) =>
-    frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+    frame.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
   addEventListener("message", (event) => {
     if (event.source !== frame.contentWindow) return;
     const data = event.data as Heard & { document?: unknown };
@@ -155,7 +155,7 @@ test("a preview that gives no way to apply a setting, or fails on one, keeps wha
   }
 });
 
-test("a preview setting waits while the captain types in the preview, and words typed after it arrived stay theirs", async () => {
+test("a preview setting waits while the person types in the preview, and words typed after it arrived stay theirs", async () => {
   const body = await preview(dial("sets"), null);
   await inFrame(() => (document.getElementById("label") as HTMLInputElement).focus());
   expect(await inFrame(() => document.hasFocus())).toBe(true);
@@ -184,7 +184,7 @@ test("a preview setting waits while the captain types in the preview, and words 
   expect(await body.press()).toEqual({ tiltDeg: 16, label: "South" });
 });
 
-test("a preview setting that waited shows once the captain leaves the preview's field without typing more", async () => {
+test("a preview setting that waited shows once the person leaves the preview's field without typing more", async () => {
   const body = await preview(dial("sets"), null);
   await inFrame(() => (document.getElementById("label") as HTMLInputElement).focus());
   body.fill([look(42, "North")]);
@@ -195,7 +195,7 @@ test("a preview setting that waited shows once the captain leaves the preview's 
   expect(await body.press()).toEqual({ tiltDeg: 42, label: "North" });
 });
 
-// INF-8777: a playable card can ask a question without turning its preview settings into steps.
+// A playable card can ask a question without turning its preview settings into steps.
 test("the frame reports only the dial preview's reachable named questions as steps", async () => {
   const body = await preview(
     dial("sets"),

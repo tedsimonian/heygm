@@ -23,7 +23,7 @@ export type SaveCheckEvents<Row> = {
  * while an address or key failure starts no further check.
  *
  * With `firstAlone`, the first row is checked on its own before the rest
- * start: on Use or Approve again of the first mate's computer's connection
+ * start: on Use or Approve again of the GM's computer's connection
  * it is the first model checked there, and its pass here lets the others
  * take that computer's checks (`borrowHomeChecks`), so a row whose check
  * counts after it is reported passed without a check of its own.

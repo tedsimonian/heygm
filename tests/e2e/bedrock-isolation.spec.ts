@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { BEDROCK_PROVIDER_ID } from "../../src/shared/providers";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { startBedrockStandIn } from "./scenarios/bedrock";
 import { showCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey } from "./windowKeys";
 
-test("ambient AWS settings cannot offer or call Bedrock without a connected account (INF-3451)", async () => {
+test("ambient AWS settings cannot offer or call Bedrock without a connected account", async () => {
   const aws = await startBedrockStandIn();
   try {
     const launched = await launchApp({
@@ -33,14 +33,14 @@ test("ambient AWS settings cannot offer or call Bedrock without a connected acco
             offerings: models.filter((model) => model.provider === provider).length,
           };
         }, BEDROCK_PROVIDER_ID);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       const before = await bedrockCounts();
       expect(before).toEqual({ accounts: 0, offerings: 0 });
       const input = promptInput(page);
       await input.fill(`What can you do here? ${ANSWER_PROMPT_MARKER}`);
       await pressKey(input, "Enter");
       await showCard(page, MOCK_ANSWER_TITLE);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       const after = await bedrockCounts();
       expect(after).toEqual(before);
       expect(aws.calls).toHaveLength(0);

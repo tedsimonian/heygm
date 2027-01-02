@@ -12,7 +12,7 @@ import { scanKnowledgeThreat } from "./threatScan";
  * Who may read and write knowledge, and how much one call may carry
  * (docs/knowledge.md, "Who may write"). The host stamps who is asking from
  * the session, never from the model's words. Every actor reads the
- * captain's factual collection; a refusal is guidance the model reads,
+ * person's factual collection; a refusal is guidance the model reads,
  * never a failed turn.
  */
 
@@ -55,11 +55,11 @@ export const MAX = {
   requestId: 100,
 } as const;
 
-/** The collection Firstmate keeps for the captain alone, beside each project's. */
-export const PRIVATE_SCOPE = "captain";
+/** The collection GM keeps for the person alone, beside each project's. */
+export const PRIVATE_SCOPE = "person";
 
 /**
- * The standing directions' scope that the first mate and every crewmate in
+ * The standing directions' scope that the GM and every helper in
  * every project read (docs/knowledge.md, "Who reads a direction"). It holds
  * directions only, never knowledge entries. A project id is eight hex
  * characters, so this word never names a project.
@@ -68,9 +68,9 @@ export const EVERYWHERE_SCOPE = "everywhere";
 
 /** Who is asking: the host stamps it from the session, never from the model's words. */
 export type KnowledgeActor =
-  | { kind: "firstmate"; origin: KnowledgeOrigin; canCreate: boolean }
+  | { kind: "gm"; origin: KnowledgeOrigin; canCreate: boolean }
   | {
-      kind: "crewmate";
+      kind: "helper";
       taskId: string;
       repoId: string;
       cwd?: string;
@@ -82,11 +82,11 @@ export type KnowledgeActor =
     };
 
 /**
- * The captain's window, as the browser reads: what Firstmate reads - the
+ * The person's window, as the browser reads: what GM reads - the
  * private collection and every registered project's - and nothing it could
  * write with, since the browser only ever reads.
  */
-export const WINDOW: KnowledgeActor = { kind: "firstmate", origin: "agent", canCreate: false };
+export const WINDOW: KnowledgeActor = { kind: "gm", origin: "agent", canCreate: false };
 
 const ID = /^[cf]-[a-z0-9]{6}$/;
 
@@ -135,19 +135,19 @@ export function clean(
 }
 
 export function actorId(actor: KnowledgeActor): string {
-  return actor.kind === "firstmate" ? "firstmate" : `task:${actor.taskId}`;
+  return actor.kind === "gm" ? "gm" : `task:${actor.taskId}`;
 }
 
 export function originOf(actor: KnowledgeActor): string {
-  return actor.kind === "firstmate" ? actor.origin : "crewmate";
+  return actor.kind === "gm" ? actor.origin : "helper";
 }
 
 export function laneOf(actor: KnowledgeActor): KnowledgeLane {
-  return actor.kind === "crewmate" ? "reference" : "personal";
+  return actor.kind === "helper" ? "reference" : "personal";
 }
 
 /**
- * Every actor reads the captain's factual collection. Project applicability
+ * Every actor reads the person's factual collection. Project applicability
  * describes relevance, not access; directions use their separate exact scopes.
  */
 export function scopesFor(_actor: KnowledgeActor): string[] {
@@ -160,9 +160,9 @@ export function readScopes(actor: KnowledgeActor, scope: string | undefined): st
   if (!wanted) return scopes;
   if (!scopes.includes(wanted)) {
     refuse(
-      actor.kind === "crewmate"
+      actor.kind === "helper"
         ? "You read the user's factual knowledge. Leave scope out."
-        : `Unknown scope "${wanted}". Use captain or a repo_id from the context block.`,
+        : `Unknown scope "${wanted}". Use person or a repo_id from the context block.`,
     );
   }
   return [wanted];
@@ -170,7 +170,7 @@ export function readScopes(actor: KnowledgeActor, scope: string | undefined): st
 
 export function writeScope(actor: KnowledgeActor, scope: string | undefined): string {
   const wanted = scope?.trim();
-  if (actor.kind === "crewmate") {
+  if (actor.kind === "helper") {
     if (wanted && wanted !== PRIVATE_SCOPE) {
       refuse("A helper writes factual knowledge in the user's collection. Leave scope out.");
     }
@@ -195,7 +195,7 @@ export function readable(store: KnowledgeStore, id: string | undefined): EntryRo
 
 /** Who may record. A declared use is not a record, so it does not come here. */
 export function assertRecorder(actor: KnowledgeActor): void {
-  if (actor.kind === "firstmate" && (actor.origin !== "captain-turn" || !actor.canCreate)) {
+  if (actor.kind === "gm" && (actor.origin !== "person-turn" || !actor.canCreate)) {
     refuse(
       "The GM records a personal statement or correction only on the user's words. An import or a reconciliation is the helper's write. A scheduled turn records nothing.",
     );
@@ -203,19 +203,19 @@ export function assertRecorder(actor: KnowledgeActor): void {
 }
 
 /**
- * Who may retire: the first mate on an action naming the captain's own words
+ * Who may retire: the GM on an action naming the person's own words
  * or their click on its card. Each refusal names the path that passes, so a
- * crewmate's superseded ids reach the captain through the first mate instead
+ * helper's superseded ids reach the person through the GM instead
  * of each side pointing at the other (#1950).
  */
 export function assertRetirer(actor: KnowledgeActor): void {
-  if (actor.kind === "crewmate") {
+  if (actor.kind === "helper") {
     refuse(
       // i18n-exempt: a refusal served to the model as its tool result.
-      "Retiring waits for the user: a helper cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the GM asks the user on a card naming them.",
+      "Retiring waits for the user: a helper cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_gm; the GM asks the user on a card naming them.",
     );
   }
-  if (actor.origin !== "captain-turn" || !actor.canCreate) {
+  if (actor.origin !== "person-turn" || !actor.canCreate) {
     refuse(
       // i18n-exempt: a refusal served to the model as its tool result.
       "Retiring takes the user's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.",
@@ -223,9 +223,9 @@ export function assertRetirer(actor: KnowledgeActor): void {
   }
 }
 
-/** Reconciliation of a saved reference is the crewmate's, not Firstmate's. */
+/** Reconciliation of a saved reference is the helper's, not GM's. */
 export function assertNotReferenceReconciliation(actor: KnowledgeActor, entry: EntryRow): void {
-  if (actor.kind === "firstmate" && entry.lane === "reference") {
+  if (actor.kind === "gm" && entry.lane === "reference") {
     refuse(
       "A saved reference is the importing helper's to reconcile. The GM records personal statements and corrections, and retires an entry only on the user's word.",
     );

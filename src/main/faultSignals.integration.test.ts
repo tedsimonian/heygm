@@ -44,7 +44,7 @@ function trapAfterLoading(order: "lockfile-first" | "fix-first") {
   });
 }
 
-// INF-5226: the app froze at full processor use on Electron's fatal helper
+// The app froze at full processor use on Electron's fatal helper
 // check, the trap looping on a SIGTRAP listener, instead of ending.
 // The difference shows only on arm64, where the trap instruction runs again
 // after a handler returns; on x64 it resumes after itself, so without the

@@ -27,15 +27,15 @@ import {
 import { factsStrip, riskRatings, shownCard } from "./stack";
 
 /**
- * INF-1219, the captain's words: "this card UI in heygm needs an UX
+ * The person's words: "this card UI in heygm needs an UX
  * improvement - it misses the radar chart, and also it's not clear that this
- * was a change merged by itself". INF-2533 moved when the note shows: a
+ * was a change merged by itself". An earlier task moved when the note shows: a
  * task that merges on its own keeps its story note off the stack until the
- * merge has a result, then shows it once. INF-2744 made that note the
- * task's merge card: the crewmate puts it up like any other, and the app
- * merges from it itself, with no first mate turn. The promised result: the
- * app merges with no message to the first mate, and one note then draws its
- * crewmate's risk radar and the merge card's fact strip, holds no button,
+ * merge has a result, then shows it once. An earlier task made that note the
+ * task's merge card: the helper puts it up like any other, and the app
+ * merges from it itself, with no GM turn. The promised result: the
+ * app merges with no message to the GM, and one note then draws its
+ * helper's risk radar and the merge card's fact strip, holds no button,
  * and says it merged on its own. The data is a project on a local GitHub
  * stand-in set to merge on its own, with one commissioned task that
  * publishes a saved story; the completion signals are the risk the task's
@@ -99,7 +99,7 @@ async function send(text: string): Promise<void> {
   await input.press("Enter");
 }
 
-test("a merge card the app merges on its own shows once, after the merge, with its radar, facts and merged line (INF-2744)", async () => {
+test("a merge card the app merges on its own shows once, after the merge, with its radar, facts and merged line", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("heygm-self-merge-note-");
   const bare = seedMeterlab(userDataDir);
@@ -120,7 +120,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
   const frame = cardBody(page, MOCK_SELF_MERGE_CHANGE_TITLE);
   let taskId = "";
 
-  await test.step("the app merges from the merge card, with no word to the first mate (INF-2744)", async () => {
+  await test.step("the app merges from the merge card, with no word to the GM", async () => {
     await send(`${SPAWN_PROMPT_MARKER} ${title}`);
     await expect
       .poll(
@@ -140,7 +140,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
   await test.step("the note shows once, saying it merged on its own", async () => {
     await expect(note).toBeVisible({ timeout: 30_000 });
     const line = frame.locator(`[${MERGE_LINE_MARK}]`);
-    // No first mate turn merged it, so the line carries no closing sentence.
+    // No GM turn merged it, so the line carries no closing sentence.
     await expect(line).not.toContainText(MOCK_CLOSING_SENTENCES["merge-pr"]);
     expect(
       (await page.evaluate(() => window.heygm.cards.list())).find(
@@ -152,7 +152,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     const number = github.merges()[0]?.number;
     await expect(line.locator("a")).toHaveText(`PR #${number}`);
     await expect(line).not.toContainText(MERGE_SETTING_WORDS.project);
-    // The crewmate's own seven ratings from its saved story, in Advanced information.
+    // The helper's own seven ratings from its saved story, in Advanced information.
     await openAdvancedTab(page, "risk");
     const risk = riskRatings(page);
     await expect(risk.chart).toBeVisible();
@@ -163,7 +163,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
       );
     await openAdvancedTab(page, "ai");
     await expect(factsStrip(frame).change.locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
-    // One note: no closing note of the first mate's beside it.
+    // One note: no closing note of the GM's beside it.
     expect(
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
     ).toEqual([MOCK_SELF_MERGE_CHANGE_TITLE]);

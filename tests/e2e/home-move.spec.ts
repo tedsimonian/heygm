@@ -9,11 +9,11 @@ import { HomeLink } from "../../src/core/devices/homeLink";
 import { readHomeNumber } from "../../src/core/devices/homeNumber";
 import { createKeyIdentity } from "../../src/core/devices/identity";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { joinHome } from "../../src/core/helper/join";
 import { HOME_MOVE_WORDS } from "../../src/core/homeMove/words";
 import { MOVE_SPACE_ASKED_OPENING } from "../../src/core/orchestrator/noticeWakes";
 import { createClientTailscaleDialer } from "../../src/core/tailscale/clientDialer";
 import { writeTailscaleEnabledFile } from "../../src/core/tailscale/tailscaleService";
+import { joinHome } from "../../src/core/workMode/join";
 import { CONNECTION_PORT } from "../../src/shared/connection";
 import { buildPairingLink, parsePairingLink, splitDialAddress } from "../../src/shared/devices";
 import type { HomeMoved } from "../../src/shared/homeMove";
@@ -32,7 +32,7 @@ import {
   selectDevice,
 } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { appVersion, MACBOOK, moveNow, projectRepository } from "./homeMoveFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -43,18 +43,18 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
- * Moving the first mate to another computer while it runs (INF-4207 piece 5,
- * the captain's "let me move my home from macbook to mac mini";
- * docs/devices.md, "Moving the first mate"). The home is the built app on
+ * Moving the GM to another computer while it runs (an earlier task,
+ * the person's "let me move my home from macbook to mac mini";
+ * docs/devices.md, "Moving the GM"). The home is the built app on
  * a scratch data folder; the computer that runs work is the work mode in
  * this process, joined to it as another Mac, whose data folder's parent is
- * that computer's app's own. The captain turns on Runs your GM
+ * that computer's app's own. The person turns on Runs your GM
  * on its row in Settings, Devices, reads the Ready list and presses Move
  * now, by keys. The old home stops and its process ends; the work mode puts
- * the record in place and starts the first mate there, which this journey
+ * the record in place and starts the GM there, which this journey
  * does by launching the built app on that folder at the address the work
  * mode gave. The old home's window then opens as a window of the new home
- * with no new link, the work mode that ran there ends once the first mate
+ * with no new link, the work mode that ran there ends once the GM
  * took its work over, so the computer is one device (docs/devices.md, "The
  * work already there"), and the new home keeps the project the old one
  * kept, cloned with its branches.
@@ -62,10 +62,10 @@ import { pressKey } from "./windowKeys";
  * Promised result: the move ends with the new home at number 2 holding the
  * old record, the old home's process ended and its window controlling the
  * new home, and the work mode there ended. While the work mode starts the
- * first mate, the move panel's start row says so from its answer
- * (INF-13037's approved plan, part move-start-steps: the start counts
+ * GM, the move panel's start row says so from its answer
+ * (an approved plan, part move-start-steps: the start counts
  * "files checked, the record put in place, project i of n cloned, then the
- * first mate starting").
+ * GM starting").
  * Data: a scratch home with one project repository with a second branch.
  * Completion signal: the window's Remote control reads in reach of the new
  * home, and the work mode's run ended as stopped.
@@ -74,14 +74,14 @@ import { pressKey } from "./windowKeys";
  */
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
   endCommands();
 });
 
-test("the captain moves the live first mate to a computer that runs work: the old home stops and opens as a window of the new one, and the work mode there hands its work over", async () => {
+test("the person moves the live GM to a computer that runs work: the old home stops and opens as a window of the new one, and the work mode there hands its work over", async () => {
   test.setTimeout(300_000);
   const proDir = scratchDir("heygm-home-move-pro-");
   const pro = await launchApp({
@@ -119,7 +119,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   const startHeld = new Promise<void>((resolve) => {
     releaseStart = resolve;
   });
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -129,7 +129,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     homeFolder: join(miniRoot, "home"),
     // The destination reads a disk with a terabyte free, so its room never depends on the runner's own disk.
     homeMoveFree: () => 1024 ** 4,
-    // The first mate starts there as the app on that folder, at the address the work mode gave,
+    // The GM starts there as the app on that folder, at the address the work mode gave,
     // once the journey has read the move panel's start row while it starts.
     startHome: async () => {
       starting();
@@ -169,13 +169,13 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     await expect(ready.getByRole("button", { name: m.settingsDevicesMoveNow() })).toBeEnabled();
     // Nothing blocks: every line is a note.
     await expect(ready.locator('[data-level="blocks"]')).toHaveCount(0);
-    // INF-13729's finding 2, the captain's answer: one choice, on by default.
+    // The person's answer: one choice, on by default.
     await expect(
       ready.getByRole("checkbox", {
         name: m.settingsDevicesMoveStartAtLogin({ device: "Mac mini" }),
       }),
     ).toBeChecked();
-    // The Ready list as the captain sees it, kept with the run's evidence.
+    // The Ready list as the person sees it, kept with the run's evidence.
     await regionShot(ready, test.info().outputPath("home-move-ready.png"));
   });
 
@@ -185,7 +185,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     const panel = ready.locator("[data-home-move-panel]");
     await expect(panel).toBeVisible();
     await startAsked;
-    // While Mac mini starts the first mate, the start's row says so from its own answer.
+    // While Mac mini starts the GM, the start's row says so from its own answer.
     const start = panel.locator('li[data-step="start"]');
     await expect(start).toHaveAttribute("data-state", "now");
     await expect(start).toHaveAttribute("data-phase", "starting", { timeout: 30_000 });
@@ -209,7 +209,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     expect(kept.read()?.grant).toMatchObject({ at: `127.0.0.1:${miniPort}`, kind: "mac" });
     expect(kept.homeNumber()).toBe(2);
     // Its own record went aside, deleted nowhere.
-    expect(existsSync(join(proDir, "firstmate.db"))).toBe(false);
+    expect(existsSync(join(proDir, "gm.db"))).toBe(false);
     expect(existsSync(join(proDir, "moved-away"))).toBe(true);
   });
 
@@ -226,7 +226,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     expect(branches.split("\n")).toContain("footer");
   });
 
-  // INF-13729's finding 2: the arrival turns Start at login on there, and Activity says so.
+  // The arrival turns Start at login on there, and Activity says so.
   await test.step("the new home starts at login there, and its Activity says so", async () => {
     if (!mini) throw new Error("The work mode never started the GM.");
     const home = await mini;
@@ -236,7 +236,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     ]);
   });
 
-  // #341, part 3: "The computer the first mate left keeps Can run on", and Runs turned on
+  // #341, part 3: "The computer the GM left keeps Can run on", and Runs turned on
   // elsewhere leaves Can control on there too.
   await test.step("the new home lists the old one with Can run and Can control on", async () => {
     if (!mini) throw new Error("The work mode never started the GM.");
@@ -252,7 +252,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   });
 
   await test.step("the old home opens as a window of the new home, and the work mode there ended", async () => {
-    // The work mode's own run ends once the first mate took its work over.
+    // The work mode's own run ends once the GM took its work over.
     let ended: string | undefined;
     void started.run.ended.then((how) => {
       ended = how;
@@ -277,7 +277,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
 
 /**
  * A computer the old home cannot reach at the address it would give your
- * devices (outside request #386: after moving the first mate from a Mac to a
+ * devices (outside request #386: after moving the GM from a Mac to a
  * Linux guest that offered only its private address, the Mac's window had
  * nothing to show; docs/devices.md, "The Ready list"). The home is the built
  * app; Mac mini is the work mode in this process, offering first only
@@ -315,7 +315,7 @@ async function reachMoveFixture() {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -564,14 +564,14 @@ test("the Ready list checks another address and the move gives it to devices fir
 });
 
 /**
- * A window stranded by a move reaches the new first mate at an address it is
- * given (outside request #386: the first mate moved from a Mac to a Linux
+ * A window stranded by a move reaches the new GM at an address it is
+ * given (outside request #386: the GM moved from a Mac to a Linux
  * guest of a Windows PC, whose only offered address the Mac could not reach;
- * INF-10489's approved plan, part reach-another-address; docs/view.md, "Out
+ * an approved plan, part reach-another-address; docs/view.md, "Out
  * of reach: another address"). The destination answers the move check at a
- * temporary port, but serves the moved first mate at another loopback port.
+ * temporary port, but serves the moved GM at another loopback port.
  * After the move the old home opens as a window of
- * the new one, out of reach; the captain opens Settings, Devices, presses
+ * the new one, out of reach; the person opens Settings, Devices, presses
  * Reach Mac mini at another address, types the address by name and presses
  * Enter, all by keys.
  *
@@ -583,7 +583,7 @@ test("the Ready list checks another address and the move gives it to devices fir
  * Platform prerequisites: none beyond git; it runs on Linux and the Mac.
  * Shared resources: one loopback port this journey claims.
  */
-test("a window a move left out of reach reaches the new first mate at an address the captain types", async () => {
+test("a window a move left out of reach reaches the new GM at an address the person types", async () => {
   test.setTimeout(300_000);
   const proDir = scratchDir("heygm-home-move-reach-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
@@ -608,7 +608,7 @@ test("a window a move left out of reach reaches the new first mate at an address
   });
   if (!joined.ok) throw new Error(joined.reason);
   const destination: { mini?: Promise<LaunchedApp> } = {};
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -824,7 +824,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
   });
   await miniTailscale.startIfEnabled();
   let miniHome: Promise<LaunchedApp> | undefined;
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -906,19 +906,19 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
 
 /**
  * A destination that drops out part way through the copy and comes back
- * (INF-9988's approved plan, part resume-move: a user's 12-hour move failed
+ * (an approved plan, part resume-move: a user's 12-hour move failed
  * at 88% when the destination went out of reach; docs/devices.md, "Out of
  * reach before the stop"). The home is the built app with a record of
  * 320 MB that does not compress; Mac mini is the work mode in this process.
- * The captain presses Move now; once the record is crossing, the work mode
+ * The person presses Move now; once the record is crossing, the work mode
  * stops, and later starts again on the same folder.
  *
  * Promised result: the move does not fail while Mac mini is gone: the move
  * panel's copy row turns to waiting and its line says it waits for Mac mini,
  * a Devices tab opened again meanwhile shows the panel as it stands (the
- * captain: a reopened tab showed a step long finished; INF-13037's plan,
+ * person: a reopened tab showed a step long finished; a plan,
  * part move-panel), and once Mac mini is back the copy carries on and the
- * first mate moves there with every file whole.
+ * GM moves there with every file whole.
  * Data: a scratch home with 160 files of 2 MB of random bytes.
  * Completion signal: the old home's process ends and Mac mini holds home
  * number 2 with the record's files.
@@ -928,7 +928,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
 test("a destination that drops out part way through the copy: the move waits for it, saying so, and carries on once it is back", async () => {
   test.setTimeout(300_000);
   const proDir = scratchDir("heygm-home-move-pause-");
-  const evidence = join(proDir, "crewmates", "task-big", "evidence");
+  const evidence = join(proDir, "helpers", "task-big", "evidence");
   mkdirSync(evidence, { recursive: true });
   const files = new Map<string, string>();
   for (let index = 0; index < 160; index++) {
@@ -953,7 +953,7 @@ test("a destination that drops out part way through the copy: the move waits for
   if (!joined.ok) throw new Error(joined.reason);
   let miniHome: Promise<LaunchedApp> | undefined;
   const startMini = () => {
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir,
       say: () => {},
       retryMs: [50],
@@ -1024,14 +1024,14 @@ test("a destination that drops out part way through the copy: the move waits for
     ).toBeGreaterThanOrEqual(Number(share));
   });
 
-  await test.step("Mac mini starts again: the copy carries on and the first mate moves there", async () => {
+  await test.step("Mac mini starts again: the copy carries on and the GM moves there", async () => {
     startMini();
     await exited;
     expect(readHomeNumber(join(miniRoot, "devices"))).toBe(2);
     for (const [file, sha256] of files)
       expect(
         createHash("sha256")
-          .update(readFileSync(join(miniRoot, "crewmates", "task-big", "evidence", file)))
+          .update(readFileSync(join(miniRoot, "helpers", "task-big", "evidence", file)))
           .digest("hex"),
         file,
       ).toBe(sha256);
@@ -1043,26 +1043,26 @@ test("a destination that drops out part way through the copy: the move waits for
 });
 
 /**
- * Look for space to free (the captain: "when disk space is not enough, i
- * think we should offer to start a crewmate to look into cleanup
- * opportunities"; INF-7293's plan, change 2; docs/devices.md, "The Ready
+ * Look for space to free (the person: "when disk space is not enough, i
+ * think we should offer to start a helper to look into cleanup
+ * opportunities"; HGM-7293's plan, change 2; docs/devices.md, "The Ready
  * list"). The home is the built app with the mock model provider; the
  * computer that runs work is the work mode in this process, whose disk
- * reads 5 GB free, short of what the move writes. The captain opens the
+ * reads 5 GB free, short of what the move writes. The person opens the
  * Ready list, reaches Look for space to free under the space line by keys
- * and presses it; the first mate hears the press, and with Computer cleanup
+ * and presses it; the GM hears the press, and with Computer cleanup
  * off the line offers nothing. Computer cleanup starts off on a new install
  * (docs/runbooks.md, "Built-ins"), so the journey turns it on first.
  *
- * Promised result: the press says the first mate is starting a look there,
- * turns the button off, and the first mate's next request carries the
+ * Promised result: the press says the GM is starting a look there,
+ * turns the button off, and the GM's next request carries the
  * move-space notice with that computer's figures.
  * Data: a scratch home and a joined work mode with a stood-in disk.
  * Completion signal: the mock provider receives the notice.
  * Platform prerequisites: none; it runs on Linux and the Mac.
  * Shared resources: none beyond the work mode's contact with the home.
  */
-test("a computer short of space for the move offers Look for space to free, which tells the first mate once, only while Computer cleanup is on", async () => {
+test("a computer short of space for the move offers Look for space to free, which tells the GM once, only while Computer cleanup is on", async () => {
   test.setTimeout(240_000);
   const pro = await launchApp({
     userDataDir: scratchDir("heygm-home-move-look-"),
@@ -1081,7 +1081,7 @@ test("a computer short of space for the move offers Look for space to free, whic
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -1118,7 +1118,7 @@ test("a computer short of space for the move offers Look for space to free, whic
     await expect(look).toBeFocused();
   });
 
-  await test.step("the press says the first mate is starting a look, turns the button off, and the first mate hears the figures", async () => {
+  await test.step("the press says the GM is starting a look, turns the button off, and the GM hears the figures", async () => {
     await pressKey(look, "Enter");
     await expect(space.getByRole("status")).toHaveText(
       m.devicesMoveLookStarted({ computer: "Mac mini" }),
@@ -1148,9 +1148,9 @@ test("a computer short of space for the move offers Look for space to free, whic
   });
 });
 
-// INF-13003's finding 1: a first mate moved onto a computer with none of its sign-ins stopped
+// A GM moved onto a computer with none of its sign-ins stopped
 // answering for nine hours. The Ready list says so before Move now and offers each sign-in there.
-test("a computer with none of the first mate's sign-ins: the Ready list warns that the first mate stops answering there, and its button lands on that computer's sign-ins", async () => {
+test("a computer with none of the GM's sign-ins: the Ready list warns that the GM stops answering there, and its button lands on that computer's sign-ins", async () => {
   test.setTimeout(240_000);
   const proDir = scratchDir("heygm-home-move-sign-ins-");
   const codex = {
@@ -1178,7 +1178,7 @@ test("a computer with none of the first mate's sign-ins: the Ready list warns th
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -1211,7 +1211,7 @@ test("a computer with none of the first mate's sign-ins: the Ready list warns th
       timeout: 30_000,
     });
     await expect(line).toHaveAttribute("data-tone", "warn");
-    await expect(line).toContainText(HOME_MOVE_WORDS.firstMateStops("Mac mini", ["Codex"]));
+    await expect(line).toContainText(HOME_MOVE_WORDS.gmStops("Mac mini", ["Codex"]));
     await expect(signIn).toBeVisible();
     await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(ready, test.info().outputPath("home-move-sign-ins.png"));

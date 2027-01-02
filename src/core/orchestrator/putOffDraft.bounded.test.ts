@@ -1,12 +1,12 @@
 /**
- * Rule (INF-13176's approved plan, part put-off-keeps-picks; #578 asked that
+ * Rule (an approved plan, part put-off-keeps-picks; #578 asked that
  * a put-off card come back "keeping the answers they had started"): a card
  * put off and raised again under a new opening reads back exactly the picks,
  * field words, queued notes and review button's model pick ("The pick stays
- * with the card's unsent answers", INF-17040's approved plan, part
- * review-model-menu) the captain had left on it, whatever the app's
+ * with the card's unsent answers", an approved plan, part
+ * review-model-menu) the person had left on it, whatever the app's
  * own Recommend defaults pick on the new opening, which keeps only the
- * questions the captain had not answered.
+ * questions the person had not answered.
  *
  * A bounded check on the drafts' real writer (`CardDrafts.kept`, the
  * resolve's trigger, `CardDrafts.giveBack`) over a real card store: every
@@ -27,7 +27,7 @@ import { CardDrafts } from "./cardDrafts";
 const CARD: Card = {
   id: "release-day",
   taskId: "task-1",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: "Which day should the release go out?",
   meta: "helper 1",
@@ -73,7 +73,7 @@ const byName = (answers: readonly FrameAnswer[]) =>
   [...answers].sort((a, b) => a.name.localeCompare(b.name));
 
 describe("a put-off card's draft read back after it comes back", () => {
-  it("gives back what the captain left, with the app's pick only on questions they left", () => {
+  it("gives back what the person left, with the app's pick only on questions they left", () => {
     // One store for every case, each case on a card of its own: migrating a database per case takes most of a minute.
     const db = openInMemoryDatabase();
     const cards = new CardStore(db);

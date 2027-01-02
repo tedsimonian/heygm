@@ -5,7 +5,7 @@ import SwiftUI
 /// approval foot. The pane's state stays in PhoneCardPane.swift.
 
 extension PhoneCardPane {
-    /// INF-944 item 5 with the captain's INF-945 pick: the Mac's row, pinned under a hairline while the body runs on beneath.
+    /// An earlier task with the person's an earlier task pick: the Mac's row, pinned under a hairline while the body runs on beneath.
     /// The Mac's footer order (footerGroups.ts): quiet actions such as the app's Decline first, then the other choices,
     /// and the default last, at the trailing edge.
     var footerOrder: [PhoneJSON] { PhoneSwipeDecision.footerOrder(of: card) }
@@ -29,13 +29,13 @@ extension PhoneCardPane {
         return id == PhoneSecretAsk.of(card)?.pass || id == PhoneSecretBring.of(card)?.pass
     }
 
-    /// INF-16612, the captain: a card nobody replied under has no latest line, so its crewmate looked idle while it
-    /// worked. While that crewmate's turn runs the row stands where the latest line would - working, the app's spinner and
-    /// a chevron - and opens the task record's Crewmate tab. Its room goes when the turn ends, as on the Mac.
+    /// The person: a card nobody replied under has no latest line, so its helper looked idle while it
+    /// worked. While that helper's turn runs the row stands where the latest line would - working, the app's spinner and
+    /// a chevron - and opens the task record's Helper tab. Its room goes when the turn ends, as on the Mac.
     var workingBeforeThread: Bool { card.workingBeforeThread(taskActivity: task?.activity, messages: messages.count) }
     @ViewBuilder var workingRow: some View {
         if workingBeforeThread, let task, let id = PhoneCardTask.taskID(card) {
-            Button { onCrewmate(id, task.key) } label: {
+            Button { onHelper(id, task.key) } label: {
                 HStack(spacing: PhoneTheme.space2) {
                     Text(PhoneCardWords.threadWorking).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
                     ProgressView().controlSize(.mini)
@@ -54,15 +54,15 @@ extension PhoneCardPane {
 
     var foot: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            // INF-1524 piece 3: a merge card's facts stay with its choices.
+            // A merge card's facts stay with its choices.
             if let factsHost, factsHost.failure == nil {
                 CardWebView(host: factsHost).frame(height: factsHost.height)
             }
             if let line { Text(line).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-error") }
-            // INF-2565: a pane built again while its back shows starts turned, and its latest line gives way as the field does.
+            // A pane built again while its back shows starts turned, and its latest line gives way as the field does.
             if !messages.isEmpty { latestLine.modifier(PhoneFaceOnly(angle: turnAngle)) }
             else { workingRow.modifier(PhoneFaceOnly(angle: turnAngle)) }
-            // INF-3746: while a note is open the reply and the choices step aside for it; on an iPhone on its side the
+            // While a note is open the reply and the choices step aside for it; on an iPhone on its side the
             // editor takes their place in the foot.
             if pick != nil && shown && noteInFoot { noteEditor.modifier(PhoneFaceOnly(angle: turnAngle)) }
             if pick == nil, !card.isPast, let bring = PhoneSecretBring.of(card) {
@@ -72,7 +72,7 @@ extension PhoneCardPane {
             // as on the Mac, where Chat opens the thread beside the card.
             if takesReply && pick == nil && PhoneSecretAsk.of(card) == nil {
                 PhoneCardReplyField(pane: self, side: .face).modifier(PhoneFaceOnly(angle: turnAngle))
-                    // INF-3468: the field and the margin under it, the place a typing field in a scrolling card rests.
+                    // The field and the margin under it, the place a typing field in a scrolling card rests.
                     .background(alignment: .top) {
                         Color.clear.frame(height: replyHeight + PhoneTyping.margin).allowsHitTesting(false).id(Self.replyRest)
                     }
@@ -96,7 +96,7 @@ extension PhoneCardPane {
         .overlay(alignment: .top) { if runsOn && pinsFrame { Rectangle().fill(PhoneTheme.line).frame(height: 1) } }
     }
 
-    /// The button a call's voice got ready on this card, lit with a ring while it waits for the captain's yes
+    /// The button a call's voice got ready on this card, lit with a ring while it waits for the person's yes
     /// to its read-back, as the Mac's window lights it (docs/live-voice.md, "Buttons held for the click").
     func armed(_ action: PhoneJSON) -> Bool {
         guard let armed = session.call.armed, !card.isPast else { return false }
@@ -128,13 +128,13 @@ extension PhoneCardPane {
 
     /// A question is taller than the choices it replaces, so in the face's scroller it opens with its buttons in view.
     /// Keyed to the question's own height, never the card's: a fold opened or a body still growing while the question
-    /// waits must not move what the captain reads, and a question on the thread's back must not move the face behind it.
+    /// waits must not move what the person reads, and a question on the thread's back must not move the face behind it.
     func showsWhole(back: Bool) -> PhoneLaidOut {
         PhoneLaidOut { if !back { questionLaidOut += 1 } }
     }
 
     @ViewBuilder var ordinaryChoices: some View {
-            // INF-2794: every live note's one button, Done or Got it, where a decision's default sits.
+            // Every live note's one button, Done or Got it, where a decision's default sits.
             if card.actions.isEmpty, !card.isPast, let noteDone = card.noteDone {
                 PhoneChoiceRow {
                     Button { if !endsTypingInstead() { pressNote() } } label: {
@@ -187,7 +187,7 @@ extension PhoneCardPane {
     /// A step brings the question into view and marks it; ⌘J and ⇧⌘J from a keyboard also give it focus, so the body's own
     /// keys answer it. The count reads in a decision's words on every card, a preview's staged setting counting as picked.
     @ViewBuilder func answersCount(_ count: Int) -> some View {
-        // As the Mac counts: picks a person made, the required questions still waiting, and those left to their Default (INF-4425).
+        // As the Mac counts: picks a person made, the required questions still waiting, and those left to their Default.
         let answered = Int(host.reading["answered"].numeric ?? 0)
         let picked = host.reading["answers"].list.filter { !$0["skipped"].flag && (!$0["values"].list.isEmpty || $0["written"].text != nil) }.count
         let words = PhoneCardWords.answersLine(answered: picked, of: count,
@@ -249,8 +249,8 @@ extension PhoneCardPane {
         if case .moved(let top, let height) = step { host.showQuestion(top: top, height: height, animated: !reduceMotion) }
     }
 
-    /// INF-1524, the captain's picks: the reply field pinned above the choices, its words also going with a choice, and
-    /// photos from the library or the camera. INF-1919: the face and the back each draw it, with one draft and photos.
+    /// The person's picks: the reply field pinned above the choices, its words also going with a choice, and
+    /// photos from the library or the camera. The face and the back each draw it, with one draft and photos.
     func replyField(_ side: CardSide) -> some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if !notes.isEmpty {
@@ -262,16 +262,16 @@ extension PhoneCardPane {
                                 here: shown && visible && showsBack == (side == .back)) { replyFocus = side }
             }
             HStack(alignment: .bottom, spacing: 0) {
-                // INF-3296's phone piece: Point at, at the field's leading edge as on the Mac; while it is on, a tap on a
+                // An earlier task's phone piece: Point at, at the field's leading edge as on the Mac; while it is on, a tap on a
                 // part of the body opens its note. Words selected in the body offer Annotate in their menu either way.
                 // It steps aside while the reply types, so the words keep the field's whole width and the card rises no
-                // further than INF-3468 lets it (its press would put the keyboard away in any case).
+                // further than an earlier task lets it (its press would put the keyboard away in any case).
                 if takesNotes && replyFocus == nil {
                     Button {
                         pointAt.toggle()
                         if pointAt { replyFocus = nil; dismissPhoneKeyboard() }
                     } label: {
-                        // INF-3746: the Mac's outline pointer, lit in a 32-point circle that sits inside the field's
+                        // The Mac's outline pointer, lit in a 32-point circle that sits inside the field's
                         // rounded end, in a 44-point touch area.
                         PhoneSymbol.pointer.image.resizable().frame(width: 18, height: 18)
                             .foregroundStyle(pointAt ? PhoneTheme.accent : PhoneTheme.secondary)
@@ -302,7 +302,7 @@ extension PhoneCardPane {
                     // A copied picture goes in as Add photos' do, and not while the card is changing.
                     .pastesPhotos(when: !host.changing) { pictures in Task { await pastePhotos(pictures) } }
                     .tabReachesPhotos(photos, $look) { replyFocus = nil }
-                // INF-3746: the message box's own 32-point send circle, in a 44-point touch area.
+                // The message box's own 32-point send circle, in a 44-point touch area.
                 Button(action: sendReply) {
                     Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(PhoneTheme.onAccent)
@@ -313,16 +313,16 @@ extension PhoneCardPane {
                     .disabled(!canSendReply)
                     .hidesKeyboardBefore(replyFocus == side && messageContext.keyboardUp, diameter: 32)
             }.phoneInput()
-                // INF-589 item 11: the line under the composer says why; the reply row only dims.
+                // The line under the composer says why; the reply row only dims.
                 .opacity(session.canChange ? 1 : 0.5)
             if reply.utf16.count > PhoneLimits.reply { Text(PhoneMessages.phoneCardsReplyTooLong(count: PhoneLimits.reply)).foregroundStyle(PhoneTheme.warning) }
         }
     }
 
     /// A Secrets use the home raised: an enrolled phone allows it with its confirmation and signature, any phone may
-    /// refuse it, and one it cannot make here says where (docs/secrets.md, "Remote decisions"). INF-1109, the captain:
+    /// refuse it, and one it cannot make here says where (docs/secrets.md, "Remote decisions"). The person:
     /// "right now it's not even clear what secrets are being requested", so each is named as the computer's card names
-    /// it (`named`, INF-1690's plan). A title already naming one or two ("the X secret", "the X and Y secrets") keeps the
+    /// it (`named`, a plan). A title already naming one or two ("the X secret", "the X and Y secrets") keeps the
     /// names, rather than the foot saying them twice beside a three-line title; otherwise the foot names every secret.
     /// A choice only the computer makes is a small link beside the note, so the choices made here keep one row.
     func approvalFoot(_ use: PhoneApprovals.Use, _ secrets: PhoneSecrets) -> some View {
@@ -358,7 +358,7 @@ extension PhoneCardPane {
                     Button(card.label(of: pair.0) ?? PhoneMessages.phoneCardsChooseFallback()) { choose(pair.0, pair.1) }
                         .buttonStyle(PhoneChoiceStyle(footerKind(pair.0))).accessibilityIdentifier(pair.1.identifier(pair.0["id"].text))
                 }
-            // As on every card (INF-1083, INF-1574), a press waits for the revealed body, so it cannot land beside a moving choice.
+            // As on every card, a press waits for the revealed body, so it cannot land beside a moving choice.
             }.disabled(host.changing || !session.canChange || !host.cardReady)
         }
     }

@@ -12,7 +12,7 @@ import { shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * Intent: INF-17050, from the captain's "i clicked "allow for this task"
+ * Intent: From the person's "i clicked "allow for this task"
  * multiple times yet this secret still kept asking me for the same thing" and
  * their choice "Keep the yes through restarts, saved on disk until the task
  * closes": one press of Allow for this task covers the task's next run after
@@ -42,7 +42,7 @@ test("Allow for this task covers the task's next run after a restart, until End 
   const { userDataDir, homeDir } = launched;
   const saved = join(userDataDir, "secrets", "task-uses.json");
 
-  /** One run of the script from the task, as its crewmate's tool asks it; answers its receipt's state. */
+  /** One run of the script from the task, as its helper's tool asks it; answers its receipt's state. */
   const run = (n: number) =>
     launched.app.evaluate(
       (_electron, { ref, task, n, cwd }) =>

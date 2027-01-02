@@ -5,23 +5,23 @@ import { boundTool, stringEnum } from "../session/tools";
 import { LISTINGS_READ } from "./listingSearch";
 
 /**
- * The Firstmate's `install_plugin` tool (one plugin vehicle, Phase A item
- * 3; captain's A2a: install by talking). "Add the token watch panel from
+ * The GM's `install_plugin` tool (one plugin vehicle, Phase A item
+ * 3; person's A2a: install by talking). "Add the token watch panel from
  * npm" is ONE call naming where it comes from; the host fetches it, pins
- * it, checks it, and puts one consent card in front of the captain. The
- * tool never adds anything itself: only the captain's click on that card
- * does, so the tool's text tells the Firstmate to say nothing more.
+ * it, checks it, and puts one consent card in front of the person. The
+ * tool never adds anything itself: only the person's click on that card
+ * does, so the tool's text tells the GM to say nothing more.
  * A shared one is named by its listing's id (docs/personal-panels.md,
- * "Adding a listed one"), which the Firstmate reads from the search the
+ * "Adding a listed one"), which the GM reads from the search the
  * text names.
  *
- * Captain-turn only, like `personalize remove`: code from elsewhere comes
+ * Person-turn only, like `personalize remove`: code from elsewhere comes
  * in on his word, never on a scheduled or operational wake. Refusals are
  * tool text, never throws.
  */
 export type InstallPluginDelegate = {
   install: (request: PluginInstallRequest) => Promise<string>;
-  isCaptainTurn: () => boolean;
+  isPersonTurn: () => boolean;
 };
 
 type Params = {
@@ -54,7 +54,7 @@ export function createInstallPluginTool(delegate: InstallPluginDelegate) {
     }),
     run: async (params) => {
       const { from = "path", spec, action } = params as Params;
-      if (!delegate.isCaptainTurn()) {
+      if (!delegate.isPersonTurn()) {
         return {
           text: "Only the user's own turn adds or removes a panel or runbook from elsewhere. Surface it to the user instead.",
         };

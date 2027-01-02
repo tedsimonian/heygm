@@ -25,13 +25,13 @@ import {
 } from "./workComputerSecrets";
 
 /**
- * Intent: INF-10598's approved plan, part 2, for the outside request #532
+ * Intent: An approved plan, part 2, for the outside request #532
  * (asked again and again for the same secret, on a Mac and a Linux computer
- * that run work), with the captain's answer to its question 1, "Every
+ * that run work), with the person's answer to its question 1, "Every
  * computer where the run is identical": Always allow on a run inside a task's
  * working copy on a computer that runs work follows the project, so a later
  * task of the same project there runs the unchanged script with no card, and
- * the card's Always allow line says that reach. Since INF-15946's plan, part
+ * the card's Always allow line says that reach. Since a plan, part
  * 1, Always allow sets the secret to Always allowed, which reaches any program
  * on any of the person's computers, so the later task still runs with no card
  * and its use is marked as allowed by that setting.
@@ -40,7 +40,7 @@ import {
  * disposable Secrets custody and a confirmation stand-in, and the helper as
  * the work mode composes it, joined as another macOS user of this Mac. Each
  * task's working copy there is the app's own, made from the project; the
- * crewmates' choices are scripted, while the command, the card, the saved
+ * helpers' choices are scripted, while the command, the card, the saved
  * decision and the runs are the app's own. No real account, Keychain or
  * sign-in is touched.
  */
@@ -76,7 +76,7 @@ test("Always allow on a computer that runs work lets a later task of the project
   const evidence =
     test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   await resizeWindow(app, page, { width: 1280, height: 860 });
-  // Trusted fixture entry only; the crewmates' command, the card and the runs stay real.
+  // Trusted fixture entry only; the helpers' command, the card and the runs stay real.
   const put = await app.evaluate(
     async (_electron, input) => {
       const saved = await (
@@ -98,7 +98,7 @@ test("Always allow on a computer that runs work lets a later task of the project
   const spawn = (title: string, goal: string, words: string) =>
     ask(launched, words, [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title,
           goal,
@@ -109,7 +109,7 @@ test("Always allow on a computer that runs work lets a later task of the project
       },
     ]);
 
-  // e2e-typed-words: the captain asks for Monday's deploy, a task of the project on the Mac mini
+  // e2e-typed-words: the person asks for Monday's deploy, a task of the project on the Mac mini
   await spawn(MONDAY, MONDAY_GOAL, "Deploy Monday's fixes from website.");
   const title = SECRET_APPROVAL_CARD_WORDS.titleProgram([ENTRY.label], SH);
   const card = shownCard(page, title);
@@ -132,7 +132,7 @@ test("Always allow on a computer that runs work lets a later task of the project
   expect((await secretsView(app)).rules).toEqual([]);
   expect(lines()).toEqual(["--staging"]);
 
-  // e2e-typed-words: the captain asks for Tuesday's deploy, another task of the project there
+  // e2e-typed-words: the person asks for Tuesday's deploy, another task of the project there
   await spawn(TUESDAY, TUESDAY_GOAL, "Deploy Tuesday's fixes from website.");
   await expect.poll(() => outcome(userDataDir, TUESDAY), { timeout: 90_000 }).toBe(DEPLOYED);
   // Its own copy's unchanged script ran under the setting: no second card or confirmation.

@@ -3,7 +3,7 @@ import { commands } from "vitest/browser";
 
 /**
  * A phone's card page and the code a body brings (docs/live-prototype-security.md, "Code and binary files on a card").
- * INF-17658's plan, section 3, has every surface draw such a card: a body whose code cannot be read offers Retry, which
+ * A plan, section 3, has every surface draw such a card: a body whose code cannot be read offers Retry, which
  * Android's app can show only when the page says so, and a library runs however much other script the body carries. The
  * phone's own card page (`cardHost.ts`) mounts each body in this page beside a stand-in for the phone's native code.
  */

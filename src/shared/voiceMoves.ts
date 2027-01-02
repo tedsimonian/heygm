@@ -25,7 +25,7 @@ export const VOICE_MOVES = [
   "cards.show-cards",
   "cards.show-files",
   "cards.show-activity",
-  "cards.show-crewmate",
+  "cards.show-helper",
   "cards.show-browser",
   "cards.next-tab",
   "cards.previous-tab",
@@ -45,7 +45,7 @@ export function isVoiceMove(id: string): id is VoiceMove {
  * What a call's voice does on the card in front with the same `press` tool
  * (docs/live-voice.md, "Answering the card in front"): pick an option, type
  * into a field or the card's own reply field, press a button, confirm a
- * button held for the captain's click once they said yes to its read-back
+ * button held for the person's click once they said yes to its read-back
  * ("Buttons held for the click"), or reply in its thread. The home runs them
  * on the card's draft and its choice, never the window, and only on the card
  * in front of the window holding the call.
@@ -91,9 +91,9 @@ export const VOICE_MOVE_REFUSALS = {
   waitsForItsMerge: (title: string) =>
     // i18n-exempt: served to the call's voice, a model, never shown
     `"${title}" is off the stack, waiting for its change to merge; it comes back once the change merges`,
-  waitsForATurnEnd: (title: string, writer: "firstmate" | "crewmate" | "author") =>
+  waitsForATurnEnd: (title: string, writer: "gm" | "helper" | "author") =>
     // i18n-exempt: served to the call's voice, a model, never shown
-    `"${title}" is off the stack until ${writer === "firstmate" ? "the GM's" : writer === "crewmate" ? "its helper's" : "its author's"} turn ends; it comes back then`,
+    `"${title}" is off the stack until ${writer === "gm" ? "the GM's" : writer === "helper" ? "its helper's" : "its author's"} turn ends; it comes back then`,
   notBroughtForward: (title: string) =>
     // i18n-exempt: served to the call's voice, a model, never shown
     `"${title}" could not be brought forward`,

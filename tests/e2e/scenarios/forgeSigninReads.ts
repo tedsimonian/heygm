@@ -10,16 +10,16 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * The crewmate's reads and kept writes through the project's sign-in
- * (FI3-1571 pieces 3 and 4): reads past the old read list, and a write
+ * The helper's reads and kept writes through the project's sign-in:
+ * reads past the old read list, and a write
  * that is kept, asked for on the app's approval card, and sent once.
  */
 export const forgeSigninReads: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
     if (latestUserTail.includes(READS_ANYWHERE_MARKER)) {
-      // FI3-1571 piece 3: reads past the old read list, from a project
+      // Reads past the old read list, from a project
       // kept on this computer, through the github.com sign-in.
       const { results } = sinceLastUser(body);
       const next = JSON.parse(results[1] ?? "{}").nextPath as string | undefined;
@@ -52,7 +52,7 @@ export const forgeSigninReads: Scenario =
     ) {
       // A write the task keeps asks on the app's approval card for the
       // sign-in's connection (the one consent model's part 3), with the
-      // crewmate's reason and no card of its own.
+      // helper's reason and no card of its own.
       const { results } = sinceLastUser(body);
       if (!results.length) {
         return {
@@ -80,7 +80,7 @@ export const forgeSigninReads: Scenario =
       return { text: "The write is waiting on the user." };
     }
     if (latestUserTail.includes(WRITE_ASK_SENT_WAKE)) {
-      // The captain's click sent it once; the crewmate reports what it heard.
+      // The person's click sent it once; the helper reports what it heard.
       const { results } = sinceLastUser(body);
       if (!results.length) {
         return {

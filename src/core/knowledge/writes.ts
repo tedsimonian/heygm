@@ -60,7 +60,7 @@ export type RecordInput = {
   action: RecordAction;
   requestId: string;
   kind?: KnowledgeKind | "direction";
-  /** Factual category, not a capability. Crewmates default to reference. */
+  /** Factual category, not a capability. Helpers default to reference. */
   lane?: KnowledgeLane;
   id?: string;
   expectedRevision?: number;
@@ -107,9 +107,9 @@ export class KnowledgeWrites {
     // A direction changes through the app action catalog (`StandingDirections.change`).
     if (input.kind === "direction" || input.id?.startsWith("d:"))
       refuse(
-        actor.kind === "firstmate"
+        actor.kind === "gm"
           ? `Change a standing direction with ${seatTool("app_change")} direction.`
-          : "Directions are the GM's to keep: report the user's words or choice with needs_firstmate.",
+          : "Directions are the GM's to keep: report the user's words or choice with needs_gm.",
       );
     if (input.action === "retire" || input.action === "retire_many") assertRetirer(actor);
     else if (input.action !== "use") assertRecorder(actor);
@@ -140,9 +140,9 @@ export class KnowledgeWrites {
   ): Promise<Write> {
     const scope = writeScope(actor, input.scope);
     const lane = input.lane ?? laneOf(actor);
-    if (actor.kind === "firstmate" && lane !== "personal")
+    if (actor.kind === "gm" && lane !== "personal")
       refuse("An import or reconciliation is a helper's write.");
-    if (actor.kind === "firstmate" && input.sources?.some((source) => source.kind === "article")) {
+    if (actor.kind === "gm" && input.sources?.some((source) => source.kind === "article")) {
       refuse(
         "An article import is a helper's write. Ask a helper to save it, and do not extract the article yourself.",
       );
@@ -376,8 +376,8 @@ export class KnowledgeWrites {
   }
 
   /**
-   * Retire one entry. Only the first mate on the captain's words gets here
-   * (`assertRetirer`), so the captain asked for it whoever wrote the entry.
+   * Retire one entry. Only the GM on the person's words gets here
+   * (`assertRetirer`), so the person asked for it whoever wrote the entry.
    */
   private async retire(
     store: KnowledgeStore,
@@ -405,8 +405,8 @@ export class KnowledgeWrites {
   }
 
   /**
-   * Retire a captain-approved list in one write. The approval is the task's
-   * closing choice: its card names the entries, and Firstmate judges that the
+   * Retire a person-approved list in one write. The approval is the task's
+   * closing choice: its card names the entries, and GM judges that the
    * choice he clicked approved removing them (the host reads no words). Each
    * entry keeps its history, exactly as a single retire does.
    */
@@ -507,7 +507,7 @@ export class KnowledgeWrites {
         entryId: entry.id,
         revision,
         actor: actorId(actor),
-        taskId: actor.kind === "crewmate" ? actor.taskId : null,
+        taskId: actor.kind === "helper" ? actor.taskId : null,
         purpose,
         observed: {
           current: entry.revision,

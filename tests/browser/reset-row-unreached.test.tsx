@@ -6,14 +6,14 @@ import { ResetRow } from "../../src/renderer/src/settings/ResetRow";
 import { fakeBridge } from "./bridge";
 import { button, shown } from "./devicesTab";
 
-// docs/reset.md, "From a computer that controls the first mate": a first
-// mate's computer that does not answer resets nothing on either computer,
+// docs/reset.md, "From a computer that controls the GM": a
+// GM's computer that does not answer resets nothing on either computer,
 // and the row says so and stays on its question, keyboard focus on it.
 
-test("a first mate's computer that does not answer leaves the row on its question, focus kept", async () => {
+test("a GM's computer that does not answer leaves the row on its question, focus kept", async () => {
   const bridge = fakeBridge({
-    "inf:app:reset-scope": { tasks: 0 },
-    "inf:app:reset": { outcome: "unreached" },
+    "gm:app:reset-scope": { tasks: 0 },
+    "gm:app:reset": { outcome: "unreached" },
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
@@ -34,7 +34,7 @@ test("a first mate's computer that does not answer leaves the row on its questio
       .toContain(m.settingsGeneralResetUnreached({ home: "Mac mini" }));
     expect(mount.querySelector("[data-reset-question]")).not.toBeNull();
     expect(document.activeElement).toBe(button(mount, m.settingsGeneralReset()));
-    expect(bridge.requests("inf:app:reset")).toHaveLength(1);
+    expect(bridge.requests("gm:app:reset")).toHaveLength(1);
   } finally {
     root.unmount();
     mount.remove();

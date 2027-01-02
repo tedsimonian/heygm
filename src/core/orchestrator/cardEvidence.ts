@@ -33,9 +33,9 @@ import type { CardServiceHost, CloseOut } from "./cardStackTypes";
  * The card stack's evidence (docs/card-evidence.md): every observation the
  * record keeps about a card - its offers, what the stage did with them, an
  * interaction with its actions, how a lifecycle ended, a thread line and the
- * captain's sightings - written here, in the same transaction as the card
+ * person's sightings - written here, in the same transaction as the card
  * or thread write it describes, and nowhere else. It also reads that
- * evidence back for what changed since the captain last looked.
+ * evidence back for what changed since the person last looked.
  */
 
 /**
@@ -71,7 +71,7 @@ type Stamped = { card: Card; offer: boolean; opened?: Opened };
 
 export class CardEvidence {
   /**
-   * What changed in each card's shown version since the captain last saw
+   * What changed in each card's shown version since the person last saw
    * it, by card, worked out once per shown offer: a later look cannot move
    * it, because `seen` is recorded only for the version on the stage and the
    * comparison passes over that version. Memory only; a restart recomputes.
@@ -175,7 +175,7 @@ export class CardEvidence {
         ...(card.modelEffort ? { modelEffort: card.modelEffort } : {}),
         ...(card.place ? { place: card.place } : {}),
         body: card.body,
-        // What the captain is offered, the app's Decline included (INF-3108),
+        // What the person is offered, the app's Decline included,
         // so a past card shows the button its ending names.
         actions: withAppDecline(card).actions,
         ...(card.pictures?.length ? { pictures: card.pictures } : {}),
@@ -279,7 +279,7 @@ export class CardEvidence {
     input: {
       closes: boolean;
       answers?: CardAnswer[] | undefined;
-      by: "captain" | "firstmate" | "crewmate" | "host";
+      by: "person" | "gm" | "helper" | "host";
       evidence?: CardInteractionEvidence | undefined;
     },
   ): string | undefined {
@@ -287,7 +287,7 @@ export class CardEvidence {
     if (!lifecycleId || !offerId) return undefined;
     const action = shown.actions.find((entry) => entry.id === actionId);
     const evidence = input.evidence;
-    const source = evidence?.source ?? (input.by === "captain" ? "chrome" : "frame");
+    const source = evidence?.source ?? (input.by === "person" ? "chrome" : "frame");
     const read = readSubmission(evidence?.submission);
     const submission = read.submission;
     const answered = Boolean(input.answers?.length);
@@ -309,7 +309,7 @@ export class CardEvidence {
       lifecycleId,
       taskId: shown.taskId,
       at: this.host.now(),
-      actor: source === "chrome" ? "captain" : source === "host" ? "host" : "frame",
+      actor: source === "chrome" ? "person" : source === "host" ? "host" : "frame",
       source,
       offerId,
       interactionId: submission?.id ?? randomUUID(),
@@ -371,7 +371,7 @@ export class CardEvidence {
 
   /**
    * A thread line on a card, as the version it was written about: the
-   * captain's about the version the stage showed, an author's about its
+   * person's about the version the stage showed, an author's about its
    * newest write. A card with no lifecycle keeps no evidence.
    */
   noteMessage(
@@ -411,7 +411,7 @@ export class CardEvidence {
   }
 
   /**
-   * The window had a card's version in front of the captain
+   * The window had a card's version in front of the person
    * (`CardService.seen`): recorded once per offer as its `seen` observation,
    * what the card's next revision is compared with.
    */
@@ -425,7 +425,7 @@ export class CardEvidence {
       lifecycleId,
       taskId: shown.taskId,
       at: this.host.now(),
-      actor: "captain",
+      actor: "person",
       source: "stage",
       offerId,
       build: this.host.build,
@@ -434,7 +434,7 @@ export class CardEvidence {
   }
 
   /**
-   * The captain saw the current update of the version on the stage
+   * The person saw the current update of the version on the stage
    * (`CardService.seenUpdate`): once, and only the update released for that
    * offer. Returns whether it was recorded.
    */
@@ -452,7 +452,7 @@ export class CardEvidence {
       lifecycleId,
       taskId: shown.taskId,
       at: this.host.now(),
-      actor: "captain",
+      actor: "person",
       source: "stage",
       offerId,
       build: this.host.build,
@@ -463,7 +463,7 @@ export class CardEvidence {
 
   /**
    * Current-update sightings are independent of lifecycle-wide historical
-   * offer sightings; an update that quietly follows one the captain read
+   * offer sightings; an update that quietly follows one the person read
    * reads as seen (`QuietUpdates.read`).
    */
   updateState(card: Card): Pick<Card, "currentUpdateId" | "currentUpdateSeen"> {
@@ -486,7 +486,7 @@ export class CardEvidence {
   }
 
   /**
-   * The version on the stage with what changed in it since the captain last
+   * The version on the stage with what changed in it since the person last
    * saw the card (docs/card-authoring.md "What changed since you looked"):
    * compared with the newest version the window reported seen on this
    * lifecycle, so revisions that landed unseen accumulate, and a card never

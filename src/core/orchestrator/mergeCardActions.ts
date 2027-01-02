@@ -25,15 +25,13 @@ import { TaskGraphRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import type { LocalConflict } from "../workspace/localLand";
 import { branchCheckTarget, currentChecksPassed } from "./branchCheckException";
-import type { CardActionUndone } from "./captainWakes";
-import { FIRSTMATE_CARD_PREFIX } from "./cardIds";
+import { GM_CARD_PREFIX } from "./cardIds";
 import { refusedReviewStart } from "./carefulReview";
 import { namedFailedChecks } from "./checkVerdicts";
-import type { CrewCore } from "./crewCore";
-import { SUPERVISOR_STEER } from "./crewRuntime";
 import { mergeCardBehindWake } from "./deliveryWakes";
 import { offeredHandoff } from "./draftHandoff";
 import { approvableOffer, matchesOfferDestination, taskPull } from "./mergeAuthorization";
+import type { CardActionUndone } from "./personWakes";
 import { publicationRepo } from "./publicationRepo";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { readerWroteCard } from "./readerData";
@@ -41,6 +39,8 @@ import type { PickTarget } from "./reviewModelMenu";
 import { reviewFirstWords } from "./riskReview";
 import type { MergeBehind } from "./settleCardFacts";
 import type { MergeActor } from "./settleRefusals";
+import type { StudioCore } from "./studioCore";
+import { SUPERVISOR_STEER } from "./studioRuntime";
 import { mergesInOwnBatch } from "./workShape";
 
 type CheckExceptionTarget =
@@ -63,14 +63,14 @@ function reviewAsk(builder: TaskRecord) {
 }
 
 /**
- * The merge card's part of the captain's card actions (`CardActions`, which
+ * The merge card's part of the person's card actions (`CardActions`, which
  * composes it): which version a merge click approves and what the card says
  * its merge does, both read the same way by the click and by the card's
  * drawing, and the buttons beside the merge - Review first and Merge
  * anyway - that change the task before the merge runs.
  */
 export class MergeCardActions {
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
   /** High-risk reviews on their way up, so two merge card calls start one (`reviewFirst`). */
   private readonly startingReviews = new Map<string, Promise<string>>();
@@ -94,7 +94,7 @@ export class MergeCardActions {
       ) ?? [];
     // A press already resolved its card. An automatic merge replaced its
     // offer with a buttonless note, so match that note by card id.
-    const clicked = actor === "captain" ? delivery?.mergeClick?.cardId : undefined;
+    const clicked = actor === "person" ? delivery?.mergeClick?.cardId : undefined;
     const cardId =
       clicked ?? offers.at(-1)?.cardId ?? this.core.cards.openMergeAction(taskId)?.cardId ?? taskId;
     this.core.options.tasks.delivery.recordChangeEvidence(taskId, { localConflict: clash });
@@ -111,10 +111,10 @@ export class MergeCardActions {
   }
 
   /**
-   * A merge card behind its change (INF-4031): a crewmate's card is redrawn
+   * A merge card behind its change: a helper's card is redrawn
    * at its newest story once that story is ready at the current version;
    * otherwise its author hears it once per card and version, and
-   * show_merge_card revises the card. A first mate card is never redrawn,
+   * show_merge_card revises the card. A GM card is never redrawn,
    * since its words are its own. A newer story at the same version is only
    * redrawn: the click it keeps needs no one woken.
    */
@@ -123,38 +123,33 @@ export class MergeCardActions {
     const record =
       resolved ?? (card?.taskId ? this.core.options.tasks.get(card.taskId) : undefined);
     if (!record || TaskService.isClosed(record)) return;
-    const crewmate = !cardId.startsWith(FIRSTMATE_CARD_PREFIX);
+    const helper = !cardId.startsWith(GM_CARD_PREFIX);
     const tell = () => {
       if (behind.why === "story") return;
-      const wake = mergeCardBehindWake(
-        { id: cardId },
-        record,
-        behind,
-        crewmate ? "crewmate" : "firstmate",
-      );
+      const wake = mergeCardBehindWake({ id: cardId }, record, behind, helper ? "helper" : "gm");
       // A task that merged or closed meanwhile takes no wake: its card goes with it.
-      if (crewmate)
+      if (helper)
         void this.core.steer
           .steerInternal(record.id, wake, SUPERVISOR_STEER)
           .catch(() => undefined);
       else this.core.hooks().notifyOp(wake, "agent", record.id);
     };
-    const runtime = crewmate ? this.core.tasks.get(record.id) : undefined;
+    const runtime = helper ? this.core.tasks.get(record.id) : undefined;
     if (
       !card ||
       behind.conflict ||
       !runtime ||
-      !this.core.crewmateCards.redrawBehind(runtime, card, behind, tell)
+      !this.core.helperCards.redrawBehind(runtime, card, behind, tell)
     )
       tell();
   }
 
   /**
-   * Why an open merge card no longer shows its task's current change
-   * (INF-4031), the one fact its click and its drawing both read. A card
-   * shown for another change than the current one is behind it (INF-2490),
-   * unless its click is kept to the pull request it showed (INF-2746).
-   * Approval follows the code, never the story's words (INF-3623): a card
+   * Why an open merge card no longer shows its task's current change,
+   * the one fact its click and its drawing both read. A card
+   * shown for another change than the current one is behind it,
+   * unless its click is kept to the pull request it showed.
+   * Approval follows the code, never the story's words: a card
    * with a story is behind after another commit - the newest story's
    * version, the pull request's own newer one, or a local-only change's
    * newer committed tip (#483); a newer story at the version it showed
@@ -230,7 +225,7 @@ export class MergeCardActions {
     )
       return { why: "other", ...shown };
     // A branch-only change of a project that merges in batches of its own
-    // records its pushed version the same way (INF-6241).
+    // records its pushed version the same way.
     const branchOnly =
       current.number === undefined &&
       current.branch === associated.branch &&
@@ -238,15 +233,15 @@ export class MergeCardActions {
     const read =
       !elsewhere && (current.number !== undefined || branchOnly) ? delivery?.headSha : undefined;
     const pushed = read !== undefined && read !== offered?.headSha;
-    // Commits the working copy holds past the version on offer (INF-7438):
+    // Commits the working copy holds past the version on offer:
     // the merge takes only what was pushed, so the click waits for the
-    // crewmate to push them and show the card again.
+    // helper to push them and show the card again.
     const unpushed = delivery?.unpushed;
     if (!pushed && read !== undefined && unpushed?.pushed === read)
       return { why: "unpushed", ...shown, current: unpushed.head };
     const story = ledger !== undefined || offered?.presentationRevision !== undefined;
     // Its publication is part of the reading, so a story confirmed published
-    // after it was saved is read again and redrawn (INF-4031).
+    // after it was saved is read again and redrawn.
     const revision = newest
       ? {
           newest: newest.revision,
@@ -254,7 +249,7 @@ export class MergeCardActions {
         }
       : {};
     // A local-only change is never pushed: its version is the working copy's
-    // committed tip, read after each crewmate turn (#483). A reading taken
+    // committed tip, read after each helper turn (#483). A reading taken
     // before the card offered its version says nothing about that card.
     const local =
       !elsewhere &&
@@ -279,8 +274,8 @@ export class MergeCardActions {
 
   /**
    * A merge click on a card with no offer of its own while the task's change
-   * has a saved story (INF-3623): it shows no version the click could
-   * approve, so it is refused, as before INF-4031.
+   * has a saved story: it shows no version the click could
+   * approve, so it is refused, as before an earlier task.
    */
   unboundStoryClick(card: Card, associated: NonNullable<ReturnType<TaskService["get"]>>): boolean {
     const delivery = associated.delivery;
@@ -298,18 +293,18 @@ export class MergeCardActions {
 
   sendOnlyRound(card: Card): string | null | undefined {
     const record = card.taskId ? this.core.options.tasks.get(card.taskId) : undefined;
-    if (!record || card.author !== "crewmate") return undefined;
+    if (!record || card.author !== "helper") return undefined;
     const h = offeredHandoff(record, card.id, card.offerId);
     return h ? (this.mergeBehind(card, record) ? null : h.round) : h;
   }
 
   /**
-   * What a completion card's merge says it does (captain INF-1555 F12):
-   * pending checks keep the captain's approval and read Merge when checks pass;
-   * failed checks read Merge after fixing errors (captain INF-1555 F20);
-   * otherwise Merge the pull request. Raw check results remain separate. The captain's override on the checks
+   * What a completion card's merge says it does (person an earlier task F12):
+   * pending checks keep the person's approval and read Merge when checks pass;
+   * failed checks read Merge after fixing errors (person an earlier task F20);
+   * otherwise Merge the pull request. Raw check results remain separate. The person's override on the checks
    * at the card's version passes either, so a click merges now and it reads
-   * Merge the pull request (INF-756). At green, a review the host still
+   * Merge the pull request. At green, a review the host still
    * requires of the task's pull request reads Merge once approved, unless
    * the host lets the sign-in skip it, while check words keep their place on
    * pending or failed checks. Undefined - the
@@ -326,7 +321,7 @@ export class MergeCardActions {
     });
     if (!offer) return undefined;
     // A merge of a reviewed pull request merges it; the task's own change
-    // goes in by its project's way, a batched one in the next batch (INF-4196).
+    // goes in by its project's way, a batched one in the next batch.
     const delivery = this.core.facts.taskDelivery(record.id);
     const merge = card.actions.map(mergeEffectOf).find(Boolean);
     // An outside pull request its review put in the next batch reads as a batched change does.
@@ -339,7 +334,7 @@ export class MergeCardActions {
     // "A review the host requires"). It is the fact the strip's Approval
     // state shows, and holds only the pull request and version this card offers.
     // A sign-in the host lets skip the review merges at once on the click, so
-    // its button keeps the plain merge words (INF-8780 f1, the captain's answer).
+    // its button keeps the plain merge words (an earlier task f1, the person's answer).
     const kept = offeredPullReview(record.delivery);
     const held =
       kept &&
@@ -353,11 +348,11 @@ export class MergeCardActions {
         : merge?.review
           ? MERGE_WORDS["merge-pr"]
           : mergeWordsFor(delivery, mergesInOwnBatch(record, repo));
-    // The crew's review draft (docs/forge.md, "A project whose merges need a
+    // The studio's review draft (docs/forge.md, "A project whose merges need a
     // review"): the click sends it for review, whatever its checks read, since
     // checks that skip drafts start only then. A sign-in the host lets merge
     // past the review keeps the plain merge words: its click marks the draft
-    // ready and merges at once (INF-8780, the captain's answer).
+    // ready and merges at once (the person's answer).
     if (!merge?.review && offersReviewDraft(record.delivery))
       return offeredDraftReview(record.delivery)?.signInMaySkip
         ? MERGE_WORDS["merge-pr"]
@@ -438,10 +433,10 @@ export class MergeCardActions {
   }
 
   /**
-   * The captain's care from a card's button (INF-562): the same writer and
-   * notice as update_task, with the captain as its author and the merge
-   * card as where it came from. A refusal is a feed line and the first
-   * mate's wake, never a silent no-op.
+   * The person's care from a card's button: the same writer and
+   * notice as update_task, with the person as its author and the merge
+   * card as where it came from. A refusal is a feed line and the
+   * GM's wake, never a silent no-op.
    */
   careFromCard(card: Card, taskId: string, label: string, care: Rigor): boolean {
     const before = this.core.options.tasks.policiesOf(this.core.options.tasks.get(taskId));
@@ -449,11 +444,11 @@ export class MergeCardActions {
       this.core.options.tasks.updateFields(
         taskId,
         { policies: { rigor: care }, direction: "the merge card" },
-        "captain",
+        "person",
       );
     } catch (caught) {
       if (!(caught instanceof TaskGraphRefusal)) throw caught;
-      this.core.options.broadcastEvent({ type: "firstmate_note", text: caught.message, taskId });
+      this.core.options.broadcastEvent({ type: "gm_note", text: caught.message, taskId });
       this.cardActionUndone(card, taskId, label, "set-rigor", caught.message);
       return false;
     }
@@ -462,13 +457,13 @@ export class MergeCardActions {
   }
 
   /**
-   * The review the captain's Review first asks for (INF-1875): the app
+   * The review the person's Review first asks for: the app
    * starts it on the builder's committed version - the one its merge card
    * offered - as soon as the care is on the record. The click is a typed
    * fact starting an operation, never a judgment; the reviewer's brief
-   * carries the card the captain read. A task whose record holds no words
-   * of the captain's is reviewed against its goal (INF-4072 finding 1).
-   * What the app cannot start it says in the feed and wakes the first mate
+   * carries the card the person read. A task whose record holds no words
+   * of the person's is reviewed against its goal.
+   * What the app cannot start it says in the feed and wakes the GM
    * with at once, to start the review as on any Careful task.
    */
   async reviewFromCard(
@@ -499,7 +494,7 @@ export class MergeCardActions {
       const review = this.core.options.tasks.get(reviewId);
       // The review reads the builder's newest commit, which can be newer
       // than the version the merge card offered: the note names both
-      // when they differ (INF-3141).
+      // when they differ.
       const offered = builder.delivery?.headSha;
       const at = assigned.head.slice(0, 7);
       const key = review?.key || reviewId;
@@ -545,7 +540,7 @@ export class MergeCardActions {
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
       this.core.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: `${REVIEW_CAREFULLY_WORDS}: the app could not start the review of ${builder.key || builder.id}: ${message}`,
         taskId,
       });
@@ -555,11 +550,11 @@ export class MergeCardActions {
   }
 
   /**
-   * A change its crewmate rated high risk is reviewed before the captain is
+   * A change its helper rated high risk is reviewed before the person is
    * asked to merge it (docs/delivery-rigor.md, "A high-risk change is
    * reviewed first"): the app sets Careful and starts the review of the
-   * committed version, as the captain's Review first does, and answers what
-   * the crewmate reads in place of its card.
+   * committed version, as the person's Review first does, and answers what
+   * the helper reads in place of its card.
    */
   reviewFirst(taskId: string, risks: readonly RiskDimension[]): Promise<string> {
     const starting = this.startingReviews.get(taskId);
@@ -583,7 +578,7 @@ export class MergeCardActions {
     if (before?.rigor.value !== "reviewed") {
       tasks.updateFields(
         taskId,
-        // i18n-exempt: the direction named in the first mate's own record of the edit, in the English of every policy line
+        // i18n-exempt: the direction named in the GM's own record of the edit, in the English of every policy line
         { policies: { rigor: "reviewed" }, direction: "its high risk" },
         "host",
       );
@@ -643,8 +638,8 @@ export class MergeCardActions {
   }
 
   /**
-   * A card button the app could not carry out (INF-4072 finding 1): the
-   * first mate hears it at once, with the reason, on the task's ref.
+   * A card button the app could not carry out: the
+   * GM hears it at once, with the reason, on the task's ref.
    */
   private cardActionUndone(
     card: Card,
@@ -672,7 +667,7 @@ export class MergeCardActions {
   }
 
   /**
-   * The captain's Merge anyway click (INF-1137 friction 6): his own word,
+   * The person's Merge anyway click: his own word,
    * one click, that the failed checks do not hold the version the card
    * offers. It is the recorded override on the checks for that version
    * (`HoldOverride`), in his name and with the button's words as its
@@ -699,7 +694,7 @@ export class MergeCardActions {
       { override },
       {
         kind: "note",
-        actor: "captain",
+        actor: "person",
         feed: true,
         text: overrideWords(override),
         data: { news: true },

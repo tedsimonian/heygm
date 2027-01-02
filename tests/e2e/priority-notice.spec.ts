@@ -2,10 +2,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { PRIORITY_NOTICE_LEAD } from "../../src/core/orchestrator/priorityNotice";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -19,14 +18,15 @@ import {
   PRIORITY_NOTICE_WAIT,
   priorityNotice,
 } from "./scenarios/priorityNotice";
+import { waitForGmIdle } from "./studio";
 
 /**
- * INF-17214's goal, end to end through the real app: a crewmate waiting on a
+ * An earlier task's goal, end to end through the real app: a helper waiting on a
  * check-back is told once of each change of its task's priority, with the
  * old and new level, and keeps its wait; an edit that leaves the priority
  * alone tells it nothing. The models are the stand-in
- * (`scenarios/priorityNotice.ts`); the first mate's update_task, the inbox
- * and the crewmate's turn are the app's own.
+ * (`scenarios/priorityNotice.ts`); the GM's update_task, the inbox
+ * and the helper's turn are the app's own.
  */
 
 const NEW_TITLE = "Publish the July meter release";
@@ -46,22 +46,22 @@ test.afterAll(async () => {
 const bodies = () => launched.mockProvider?.requestBodies() ?? [];
 
 async function send(words: string): Promise<void> {
-  await waitForFirstmateIdle(launched.page);
+  await waitForGmIdle(launched.page);
   const input = promptInput(launched.page);
   await input.click();
   await input.fill(words);
   await input.press("Enter");
 }
 
-/** The words of each crewmate request, oldest first, by what it was last told. */
-const crewmateTold = () =>
+/** The words of each helper request, oldest first, by what it was last told. */
+const helperTold = () =>
   bodies()
-    .filter((body) => !body.includes(FIRSTMATE_PERSONA) && body.includes(PRIORITY_NOTICE_TITLE))
+    .filter((body) => !body.includes(GM_PERSONA) && body.includes(PRIORITY_NOTICE_TITLE))
     .map((body) => sinceLastUser(body).user);
 
-/** Each notice the crewmate's model was sent, by the levels it names. */
+/** Each notice the helper's model was sent, by the levels it names. */
 const notices = () =>
-  crewmateTold()
+  helperTold()
     .filter((words) => words.includes(PRIORITY_NOTICE_LEAD))
     .map((words) =>
       /priority changed from (.+?) to (.+?)\. /.exec(words)?.slice(1, 3).join(" -> "),
@@ -91,7 +91,7 @@ const saved = (taskId: string) =>
     return { activity, wait: { ...wait, checkBack } };
   });
 
-test("a waiting crewmate hears a raise and a lowering of its task's priority once each, keeps its wait, and hears nothing of other edits", async () => {
+test("a waiting helper hears a raise and a lowering of its task's priority once each, keeps its wait, and hears nothing of other edits", async () => {
   const { page } = launched;
   await send(`${SPAWN_PROMPT_MARKER} ${PRIORITY_NOTICE_TITLE}`);
   await expect.poll(() => taskNow(), { timeout: 30_000 }).toBeDefined();
@@ -103,7 +103,7 @@ test("a waiting crewmate hears a raise and a lowering of its task's priority onc
   expect(waiting).toMatchObject({ gate_kind: "at-time" });
 
   // Before the raise: a new title, then the priority the task already has.
-  const told = crewmateTold().length;
+  const told = helperTold().length;
   await send(askTitle(task.key, NEW_TITLE));
   await expect.poll(async () => (await taskNow(task.id))?.title).toBe(NEW_TITLE);
   await send(askPriority(task.key, 2));
@@ -111,7 +111,7 @@ test("a waiting crewmate hears a raise and a lowering of its task's priority onc
     .poll(() => bodies().some((body) => body.includes(`${task.key} is unchanged.`)))
     .toBe(true);
 
-  // The raise: one notice, and the crewmate's plain answer ends nothing.
+  // The raise: one notice, and the helper's plain answer ends nothing.
   await send(askPriority(task.key, 0));
   await expect.poll(notices, { timeout: 30_000 }).toEqual(["normal (P2) -> urgent (P0)"]);
   await expect.poll(() => saved(task.id)).toEqual({ activity: "idle", wait: waiting });
@@ -123,14 +123,12 @@ test("a waiting crewmate hears a raise and a lowering of its task's priority onc
     .toEqual(["normal (P2) -> urgent (P0)", "urgent (P0) -> low (P3)"]);
   await expect.poll(() => saved(task.id)).toEqual({ activity: "idle", wait: waiting });
 
-  // Only the two notices reached the crewmate, so neither other edit did.
-  expect(crewmateTold()).toHaveLength(told + 2);
-  // Its answers were no report: no first mate request carries them.
-  await waitForFirstmateIdle(page);
+  // Only the two notices reached the helper, so neither other edit did.
+  expect(helperTold()).toHaveLength(told + 2);
+  // Its answers were no report: no GM request carries them.
+  await waitForGmIdle(page);
   expect(
-    bodies().filter(
-      (body) => body.includes(FIRSTMATE_PERSONA) && body.includes(PRIORITY_NOTICE_ANSWER),
-    ),
+    bodies().filter((body) => body.includes(GM_PERSONA) && body.includes(PRIORITY_NOTICE_ANSWER)),
   ).toEqual([]);
 
   const evidence = test.info().outputPath("evidence");
@@ -139,7 +137,7 @@ test("a waiting crewmate hears a raise and a lowering of its task's priority onc
     join(evidence, "priority-notice-record.json"),
     JSON.stringify(
       {
-        crewmateTold: crewmateTold().slice(told),
+        helperTold: helperTold().slice(told),
         waitBefore: waiting,
         waitAfter: saved(task.id)?.wait,
       },

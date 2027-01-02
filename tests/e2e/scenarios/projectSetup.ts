@@ -1,4 +1,4 @@
-import { SETUP_CARD_FAILED_WORDS } from "../../../src/core/orchestrator/captainWakes";
+import { SETUP_CARD_FAILED_WORDS } from "../../../src/core/orchestrator/personWakes";
 import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
@@ -6,7 +6,7 @@ import { sinceLastUser } from "../providerRequest";
  * The agent-operated fleet: "manage my folder at <path>" (app_change
  * project-setup adopt), "manage the remote repository at <url>" (app_change
  * project-setup clone) and "start a new project <name>" (app_change
- * project-setup init) each make the mock Firstmate set up one project.
+ * project-setup init) each make the mock GM set up one project.
  */
 export const ADOPT_REPO_PROMPT_MARKER = "manage my folder at ";
 export const CLONE_REPO_PROMPT_MARKER = "manage the remote repository at ";
@@ -14,8 +14,8 @@ export const INIT_REPO_PROMPT_MARKER = "start a new project ";
 
 export const projectSetup: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream || hasToolResults) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream || hasToolResults) return undefined;
     if (latestUserTail.includes(ADOPT_REPO_PROMPT_MARKER)) {
       const path = latestUserTail.match(/manage my folder at ([^"\\]+)/)?.[1]?.trim() as string;
       return {
@@ -31,9 +31,9 @@ export const projectSetup: Scenario =
         ],
       };
     }
-    // The captain's Add project on a clone's setup card could not
+    // The person's Add project on a clone's setup card could not
     // clone it without a sign-in: the card's answer carries the
-    // typed refusal, and the Firstmate offers its ways on one card.
+    // typed refusal, and the GM offers its ways on one card.
     if (latestUserTail.includes(SETUP_CARD_FAILED_WORDS)) {
       const json = sinceLastUser(body).user.match(/```json\n([\s\S]*?)\n```/)?.[1];
       const refusal = json ? JSON.parse(json) : undefined;

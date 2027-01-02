@@ -1,5 +1,5 @@
 /* The top bar's December Wrapped door while it is labelled (docs/usage.md, "The December door"). */
-.fm-wrapped-door {
+.gm-wrapped-door {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -15,11 +15,11 @@
   transition: background var(--dur-fast);
 }
 
-.fm-wrapped-door [data-wrapped-mark] {
+.gm-wrapped-door [data-wrapped-mark] {
   color: var(--accent);
   flex: none;
 }
 
-.fm-wrapped-door:hover {
+.gm-wrapped-door:hover {
   background: var(--bg-3);
 }

@@ -174,7 +174,7 @@ class CardsSwipeJourney : CardBodyJourney() {
     }
 
     /**
-     * INF-11143: the card that comes up after a throw is the card drawn under it, the next in stack order going round,
+     * The card that comes up after a throw is the card drawn under it, the next in stack order going round,
      * never an unread card elsewhere, and the hold's end changes nothing.
      */
     private fun deckOrder() {
@@ -228,7 +228,7 @@ class CardsSwipeJourney : CardBodyJourney() {
     }
 
     /**
-     * INF-11143's two moments while the deck is held: a card arriving while a throw's menu is open leaves the card drawn
+     * An earlier task's two moments while the deck is held: a card arriving while a throw's menu is open leaves the card drawn
      * underneath to come up, and a card changed on the computer during the hold comes back saying why and sends nothing.
      */
     private fun heldDeck() {
@@ -283,7 +283,7 @@ class CardsSwipeJourney : CardBodyJourney() {
 
     /**
      * #426: a plan card's Critique reaches the computer and takes the card off the deck, so the card behind it comes up
-     * (INF-16580: "dismiss the plan card and let it come back when critique is done"); once the critique ends the plan
+     * ("dismiss the plan card and let it come back when critique is done"); once the critique ends the plan
      * is back, and a throw presses its default.
      */
     private fun planCritique() {

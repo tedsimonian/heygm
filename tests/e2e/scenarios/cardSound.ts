@@ -2,7 +2,7 @@ import { FRAME_SOUND_ATTEMPT, FRAME_SOUND_KINDS } from "../frameSound";
 import type { Scenario } from "../mockProvider";
 
 /**
- * Marker prompt (`tests/e2e/card-containment.spec.ts`): the mock crewmate
+ * Marker prompt (`tests/e2e/card-containment.spec.ts`): the mock helper
  * sends a card whose own scripts try to start sound as it arrives, in the
  * card's frame and in a frame they make, and once more on a press of the
  * card's own button.
@@ -36,7 +36,7 @@ function soundScript(): string {
   return (
     "(function () {\n" +
     `${FRAME_SOUND_ATTEMPT}\n` +
-    "var child = !window.inf;\n" +
+    "var child = !window.gm;\n" +
     "if (child) {\n" +
     '  attemptSound(function (kind, outcome) { parent.postMessage({ sound: "child " + kind, outcome: outcome }, "*"); });\n' +
     "  return;\n" +
@@ -80,11 +80,11 @@ function soundCardBody(): string {
   );
 }
 
-/** The crewmate that sends the sound card. */
+/** The helper that sends the sound card. */
 export const cardSound: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm) return undefined;
     if (latestUserTail.includes(SOUND_CARD_PROMPT_MARKER) && !hasToolResults && wantsStream) {
       return {
         calls: [{ name: "emit_card", args: { title: SOUND_CARD_TITLE, body: soundCardBody() } }],

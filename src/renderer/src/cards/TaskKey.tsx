@@ -82,7 +82,7 @@ function useProjectLit(projectId: string): boolean {
 /**
  * One task key the window draws, in its two parts (#311): the project part
  * rests open the project's summary, the number part the task's; a click or
- * Enter on either - only the captain's own - runs `open`, the captain's
+ * Enter on either - only the person's own - runs `open`, the person's
  * answer that both parts open what the whole key opened.
  */
 function SplitKeyLink({
@@ -119,11 +119,11 @@ function SplitKeyLink({
 }
 
 /**
- * A task key the window itself draws, as a link to that task (FI3-1271; the
+ * A task key the window itself draws, as a link to that task (the
  * design skill's core rule "Task keys"), in its two parts (#311): resting on
  * its number or focusing it opens the task's summary beside its card, as a
  * card body's key does, and resting on its project part opens the
- * project's; a click or Enter on either - only the captain's own - opens
+ * project's; a click or Enter on either - only the person's own - opens
  * the task's record, leaving Settings first when the key is there.
  */
 export function TaskKeyLink({
@@ -146,7 +146,7 @@ export function TaskKeyLink({
 
 /**
  * The work a card is about, by its name and never its code: the door in the
- * card's head to the task's record (INF-358). Resting on it opens the task's
+ * card's head to the task's record. Resting on it opens the task's
  * summary as a key does; a click or Enter - only the person's own - opens
  * the record in front of the card, never the task's waiting decision, which
  * is this card, and Hide or Esc on the record returns to the card
@@ -170,7 +170,7 @@ export function CardTaskKey({
       <TaskPriorityMark task={task} />
       <button
         type="button"
-        className="fm-card-task"
+        className="gm-card-task"
         // It stands where other cards say in words what they are about.
         data-card-meta=""
         data-card-task={task.key}
@@ -191,10 +191,10 @@ export function CardTaskKey({
   );
 }
 
-/** How many of a first mate card's projects its head names before `+N` (#311). */
+/** How many of a GM card's projects its head names before `+N` (#311). */
 export const HEAD_PROJECTS_SHOWN = 2;
 
-/** One project part in a first mate card's head. */
+/** One project part in a GM card's head. */
 function CardProjectPart({ project, cardId }: { project: CardProject; cardId: string }) {
   const rest = useProjectRest(project.projectId);
   const lit = useProjectLit(project.projectId);
@@ -215,11 +215,11 @@ function CardProjectPart({ project, cardId }: { project: CardProject; cardId: st
 }
 
 /**
- * The projects in a first mate card's head (#311), before "first mate": the
+ * The projects in a GM card's head (#311), before "GM": the
  * projects of the tasks its buttons act on or it names (`Card.projects`),
  * the first two as project parts and the rest as `+N`. The card still names
- * no task (INF-2714). Each part rests open its project's summary, as a key's
- * project part does, and a click or Enter - only the captain's own - opens
+ * no task. Each part rests open its project's summary, as a key's
+ * project part does, and a click or Enter - only the person's own - opens
  * the record of the task that brought the project in, in front of the card,
  * as the head's key does on a card about a task.
  */
@@ -275,7 +275,7 @@ export function RecordTaskKey({ task }: { task: Pick<TaskView, "id" | "key" | "p
  * (`TaskKeyLink`): a key that names no task stays text, and so does `own`'s,
  * the task whose record the words are on, since opening it would only bring
  * that record forward. A card passes no `own`: every key on a card links,
- * its own task's included, as the captain asked, so the same key never
+ * its own task's included, as the person asked, so the same key never
  * reads as a link in one place and as text in another.
  */
 export function KeyedText({

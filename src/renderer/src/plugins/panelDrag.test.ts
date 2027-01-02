@@ -3,10 +3,10 @@ import { columnTargets, type DropGroup, nearestTarget } from "./panelDrag";
 import { panelStepOf } from "./panelMoveKeys";
 
 /**
- * Where a held panel can land (INF-2344, captain: "i think we should simply
+ * Where a held panel can land (person: "i think we should simply
  * make all panel headers draggable"). The geometry is the right rail of the
  * smallest window as the design tokens draw it: 300 wide at x 660, panels
- * 12 apart, Tasks and Knowledge in its bottom group, two of the captain's
+ * 12 apart, Tasks and Knowledge in its bottom group, two of the person's
  * clocks in its top group.
  */
 const RAIL = { left: 660, top: 44, right: 960, bottom: 600 };

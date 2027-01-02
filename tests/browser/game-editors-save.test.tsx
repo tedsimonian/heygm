@@ -25,8 +25,8 @@ test("a helper's change that lands while a save finishes is asked about, never w
   const sent: EditorSave[] = [];
   const first = held<EditorSaved>();
   const bridge = fakeBridge({
-    "inf:game:editor": viewOf(1),
-    "inf:game:editor-save": (save: EditorSave) => {
+    "gm:game:editor": viewOf(1),
+    "gm:game:editor-save": (save: EditorSave) => {
       sent.push(save);
       return sent.length === 1 ? first.promise : { saved: false, view: viewOf(6) };
     },

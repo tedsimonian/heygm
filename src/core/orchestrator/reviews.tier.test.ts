@@ -1,10 +1,10 @@
 /**
  * The reviewed tier as `Reviews` runs it (delivery rigor phase 2): a
- * plan kept across a raise to Careful, the shown captain choice approving an
+ * plan kept across a raise to Careful, the shown person choice approving an
  * exact shared effect, a version's gaps on one checklist card, a stale
  * approval, and the assigned proof pair.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  * The cases drive real git.
  */
 
@@ -18,31 +18,31 @@ import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { describe, expect, it, vi } from "vitest";
 import careCarefulGuide from "../../../resources/runbooks/care/careful.json" with { type: "json" };
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import {
   bundledRunbooks,
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { hostEnv } from "../hostEnv";
 import { KnowledgeService } from "../knowledge/knowledgeService";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { CardChoiceUnavailableError } from "./cardActions";
-import type { CrewmateSpec } from "./crewSession";
 import { NO_RECORDED_WORDS_LEAD, parseSpawnIntent } from "./intentBrief";
 import { withdrawnOutcome } from "./mergeOutcome";
 import { POLICY_GUIDANCE_HEADING } from "./noticeWakes";
 import { REVIEW_HANDOFF_NEXT } from "./reportWakes";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -51,18 +51,18 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the reviewed tier (delivery rigor phase 2)", () => {
   const HEAD = "0123456789abcdef0123456789abcdef01234567";
 
-  // INF-994, the captain's direction A: "Keep validation records at every care
-  // level"; since INF-1876 what a care asks of them is the care guidance's,
+  // The person's direction A: "Keep validation records at every care
+  // level"; since an earlier task what a care asks of them is the care guidance's,
   // served on the raise, never a hold the host reads from the name.
-  it("INF-994: a Default-care plan is kept across a raise to Careful, whose notice carries the Careful guidance", async () => {
+  it("a Default-care plan is kept across a raise to Careful, whose notice carries the Careful guidance", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs, inbox } = setup(builder, {
         runbooks: bundledRunbooks(),
       });
@@ -111,7 +111,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         "count-press",
       ]);
       const before = policies();
-      tasks.updateFields(taskId, { policies: { rigor: "reviewed" } }, "captain");
+      tasks.updateFields(taskId, { policies: { rigor: "reviewed" } }, "person");
       supervisor.policiesChanged(taskId, { rigor: "reviewed" }, before);
       expect(policies()?.rigor.value).toBe("reviewed");
       expect(record().delivery?.liveValidation?.scenarios.map((s) => s.id)).toEqual([
@@ -119,7 +119,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       ]);
       expect(acceptedValidation(record().delivery?.liveValidation, head).ready).toBe(false);
       // The notice carries the Careful section the new care selects and the
-      // Default one did not; the Default section the crewmate already has is
+      // Default one did not; the Default section the helper already has is
       // not repeated. The builder's turn is in flight, so the row is handed
       // to it at once and sits in flight awaiting its ack.
       await tick();
@@ -140,11 +140,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     async (direction) => {
       const repo = gitRepo();
       try {
-        const builder = fakeCrewmate();
-        const reviewer = fakeCrewmate();
+        const builder = fakeHelper();
+        const reviewer = fakeHelper();
         let knowledge: KnowledgeService | undefined;
         const { supervisor, tasks, repos, workspace, specs, db } = setup(builder, {
-          crewmates: [reviewer],
+          helpers: [reviewer],
           knowledge: (registry) => {
             knowledge = new KnowledgeService({
               projects: { get: (id) => registry.get(id), list: () => registry.list() },
@@ -159,8 +159,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         });
         const sharedProof =
           "Create one disposable staging record to verify the shared service without asking.";
-        // Saved on the first mate's own judgment, with no words of the
-        // captain's cited, so it is no yes yet (INF-6987 piece P).
+        // Saved on the GM's own judgment, with no words of the
+        // person's cited, so it is no yes yet.
         knowledge?.directions.change({
           op: "add",
           id: "shared-proof",
@@ -247,7 +247,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         ).rejects.toThrow("Commit the current work");
         expect(tasks.get(taskId)?.delivery?.liveValidation?.permissions).toHaveLength(0);
         rmSync(edit);
-        // INF-203 F2: the first assignment precedes this effect request.
+        // An earlier task F2: the first assignment precedes this effect request.
         await reportTurn(
           builder,
           taskId,
@@ -275,11 +275,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
             risk: { level: "medium", why: "a shared write is proposed." },
           },
         );
-        await supervisor.steer.steerCrewmate(taskId, "Record the exact effect request.");
+        await supervisor.steer.steerHelper(taskId, "Record the exact effect request.");
         await tick();
         if (direction) {
-          // INF-6987 piece P: only a direction whose current revision was
-          // heard from the captain is a yes for a visible effect.
+          // Only a direction whose current revision was
+          // heard from the person is a yes for a visible effect.
           await expect(
             report("The direction covers this write.", undefined, {
               validation: { kind: "request", request },
@@ -315,7 +315,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           taskId,
           "The code is ready for review before requesting the shared write.",
         );
-        await supervisor.steer.steerCrewmate(
+        await supervisor.steer.steerHelper(
           reviewId,
           "Re-review the newly requested effect at the same version and evidence revision.",
         );
@@ -348,10 +348,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           reviewId,
           "verdict: blocked\nCode clearance only; required proof awaits approval.\nrisk: medium",
         );
-        await supervisor.steer.steerCrewmate(
-          taskId,
-          "Ask the user about this exact cleared effect.",
-        );
+        await supervisor.steer.steerHelper(taskId, "Ask the user about this exact cleared effect.");
         await tick();
         if (direction) {
           await expect(offer()).rejects.toThrow("without a card");
@@ -419,14 +416,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         expect(restored.get(taskId)?.delivery?.liveValidation?.permissions[0]?.state).toBe(
           "unknown",
         );
-        // The reviewer's typed code judgment is the verdict as typed (INF-1876):
+        // The reviewer's typed code judgment is the verdict as typed:
         // its inconclusive live-proof judgment stands beside it in the record.
         expect(restored.get(taskId)?.delivery?.reviewVerdict).toBe("pass");
         expect(restored.get(taskId)?.delivery?.liveValidation?.reviews.at(-1)?.verdict).toBe(
           "inconclusive",
         );
         console.log(
-          "INF-125 shared-effect boundary",
+          "HGM-125 shared-effect boundary",
           JSON.stringify({
             head,
             permission: restored.get(taskId)?.delivery?.liveValidation?.permissions[0],
@@ -439,13 +436,13 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     },
   );
 
-  it("INF-125: asks about the current required gap before accepting any exception, without treating the answer as proof", async () => {
+  it("asks about the current required gap before accepting any exception, without treating the answer as proof", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs, ops, events, cards } = setup(builder, {
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -546,10 +543,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         }),
       );
       await reportTurn(builder, taskId, "The device check stays held until the user answers.");
-      // INF-878, approved B: consent stays open; the record starts closed with separate items.
+      // Approved B: consent stays open; the record starts closed with separate items.
       const gapBody = parseDocument(cards().find((card) => card.id === cardId)!.body);
       const panel = DomUtils.findOne(
-        (node) => node.attribs["data-inf-call"] === "gap",
+        (node) => node.attribs["data-gm-call"] === "gap",
         gapBody.children,
       )!;
       const details = DomUtils.getElementsByTagName("details", panel)[0]!;
@@ -581,8 +578,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         CardChoiceUnavailableError,
       );
       expect(tasks.get(taskId)?.delivery?.liveValidation?.permissions[0]?.state).toBe("requested");
-      // The gap waits for the captain's answer; the review beside it records
-      // the typed code judgment as the verdict (INF-1876): clear is a pass,
+      // The gap waits for the person's answer; the review beside it records
+      // the typed code judgment as the verdict: clear is a pass,
       // and the inconclusive live proof is a fact the record keeps and the
       // reviewer reads, never a hold the host turns the pass into.
       const { taskId: reviewId } = await supervisor.intake.commission({
@@ -607,7 +604,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await reportTurn(reviewer, reviewId, "verdict: pass\nrisk: low");
       expect(tasks.get(taskId)?.delivery?.reviewVerdict).toBe("pass");
       // Session audit finding E keeps this independent reader for the
-      // captain's gap answer and proof read, rather than commissioning a relay.
+      // person's gap answer and proof read, rather than commissioning a relay.
       expect(tasks.get(reviewId)?.status).toBe("active");
       const passed = tasks.timeline(taskId).findLast((event) => event.kind === "review");
       expect(passed?.text).toContain("review passed at");
@@ -663,19 +660,19 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-11899 part F: a run whose required scenario has neither live proof
+  // A run whose required scenario has neither live proof
   // nor a gap request waits for the builder. Its gap request hands it to the
   // reader kept after the code pass, and so does an effect asked at that
   // version, which only the reader clears.
   it.each(["gap", "effect"] as const)(
-    "INF-11899: holds a run with an unobserved required scenario from the kept reader until a %s is asked",
+    "HGM-11899: holds a run with an unobserved required scenario from the kept reader until a %s is asked",
     async (asked) => {
       const repo = gitRepo();
       try {
-        const builder = fakeCrewmate();
-        const reviewer = fakeCrewmate();
+        const builder = fakeHelper();
+        const reviewer = fakeHelper();
         const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
-          crewmates: [reviewer],
+          helpers: [reviewer],
         });
         const { repo: view } = await repos.setup({
           kind: "adopt",
@@ -773,7 +770,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         await reportTurn(builder, taskId, "No target device is connected.");
         await tick();
         expect(assigned()).toBe(0);
-        await supervisor.steer.steerCrewmate(taskId, `Ask for the device ${asked}.`);
+        await supervisor.steer.steerHelper(taskId, `Ask for the device ${asked}.`);
         await report(`The ${asked} needs a decision.`, undefined, {
           validation: {
             kind: "request",
@@ -819,10 +816,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     },
   );
 
-  it("INF-1824: a version's gaps share one checklist card and the click accepts exactly the ticked rows", async () => {
+  it("a version's gaps share one checklist card and the click accepts exactly the ticked rows", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs, cards } = setup(builder);
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -937,17 +934,17 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(
         rows.every((row) => row.attribs.type === "checkbox" && !("checked" in row.attribs)),
       ).toBe(true);
-      // INF-4497 finding 3: the rows are one required question, so the card
+      // The rows are one required question, so the card
       // holds its main button until one is ticked.
       expect(rows.every((row) => "required" in row.attribs)).toBe(true);
       expect(
-        DomUtils.findOne((node) => "data-inf-check-all" in node.attribs, body.children),
+        DomUtils.findOne((node) => "data-gm-check-all" in node.attribs, body.children),
       ).toBeTruthy();
-      // INF-8755: the frame bridge runs Check all, so the checklist carries
+      // The frame bridge runs Check all, so the checklist carries
       // no script or canvas of its own and stays a plain card of questions.
       expect(isPlayableBody(cards().find((card) => card.id === cardId)!.body)).toBe(false);
       expect(DomUtils.textContent(body)).toContain("Main runs only the newest merge");
-      // INF-4497 finding 3: accepting with nothing ticked is refused and
+      // Accepting with nothing ticked is refused and
       // records no decision; every gap still waits on the same card.
       expect(() =>
         supervisor.cardActions.act(cardId, "accept", "chrome", {
@@ -970,10 +967,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("INF-203 F6: a stale approval shows its card, expires its button and tells the builder to ask again", async () => {
+  it("HGM-203 F6: a stale approval shows its card, expires its button and tells the builder to ask again", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs, events } = setup(builder);
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1046,12 +1043,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         wait: { reason: "Read the validation question", cardId },
       });
       await reportTurn(builder, taskId, "The reproduction waits for an answer.");
-      // INF-765: the builder is at a review cap only the first mate's steer reopens.
+      // The builder is at a review cap only the GM's steer reopens.
       const capAt = Date.now();
       seedDelivery(tasks, taskId, {
         reviewRounds: 3,
         reviewCapAt: capAt,
-        reviewCapOwner: "firstmate",
+        reviewCapOwner: "gm",
       });
       seedDelivery(tasks, taskId, { validationHead: "b".repeat(40) });
       const before = supervisor.cards.snapshot().find((card) => card.id === cardId);
@@ -1065,7 +1062,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       ).toBe(true);
       await tick();
       expect(builder.promptCalls.at(-1)).toContain("fresh request with a new identity");
-      // INF-765: the app sent that notice, not the first mate, so it reopens no rounds.
+      // The app sent that notice, not the GM, so it reopens no rounds.
       const notice = tasks
         .timeline(taskId)
         .findLast((event) => event.kind === "steered" && event.text.includes("new identity"));
@@ -1073,11 +1070,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(tasks.get(taskId)?.delivery).toMatchObject({
         reviewRounds: 3,
         reviewCapAt: capAt,
-        reviewCapOwner: "firstmate",
+        reviewCapOwner: "gm",
       });
       expect(tasks.timeline(taskId).some((event) => event.kind === "cap_reset")).toBe(false);
       console.log(
-        "INF-203 stale question",
+        "HGM-203 stale question",
         JSON.stringify({
           before,
           after: supervisor.cards.snapshot().find((card) => card.id === cardId),
@@ -1088,12 +1085,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-1876: the host holds no merge on live validation; what Careful asks
+  // The host holds no merge on live validation; what Careful asks
   // of an older builder reaches it through the care guidance, not a hold.
-  it("INF-203 F3: an older Careful builder with a passed review and green checks merges; no host hold asks it for live validation", async () => {
+  it("HGM-203 F3: an older Careful builder with a passed review and green checks merges; no host hold asks it for live validation", async () => {
     const repo = gitRepo();
     try {
-      const reviewer = fakeCrewmate();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace } = setup(reviewer, {
         mergePullRequest: async (_task, _guard, boundary) => {
           const reason = boundary?.beforeDispatch(HEAD);
@@ -1108,7 +1105,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         repoId: view.id,
         repoDir: repo.dir,
         worktreeDir: repo.dir,
-        branch: "fm/task-legacy-careful",
+        branch: "heygm/task-legacy-careful",
         status: "idle",
         prompt: "Review before the pull request.",
         shape: { kind: "fix", rigor: "reviewed", rigor_ask: "reviewed" },
@@ -1131,7 +1128,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         "merge-pr",
         undefined,
         false,
-        "captain",
+        "person",
       );
       expect(held.text).not.toContain("live validation");
       expect(held.text).toContain("Merged");
@@ -1141,13 +1138,13 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("INF-125: accepts only the assigned proof pair and rejects evidence-only reuse of a review", async () => {
+  it("accepts only the assigned proof pair and rejects evidence-only reuse of a review", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1214,7 +1211,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       );
       expect(tasks.get(taskId)?.delivery?.liveValidation?.runs.at(-1)?.revision).toBe(2);
       // The revised proof is a recorded fact the reviewer reads, never a hold
-      // the host puts on the card (INF-1876): the review accepted revision 1,
+      // the host puts on the card: the review accepted revision 1,
       // the record says so, and the card goes up.
       const cardId = await specs[0]!.onCard!({
         title: "The fixture is explained",
@@ -1233,10 +1230,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  const receivedBy = (crew: ReturnType<typeof fakeCrewmate>) =>
-    [...crew.promptCalls, ...vi.mocked(crew.steer).mock.calls.map(([text]) => text)].join("\n");
+  const receivedBy = (studio: ReturnType<typeof fakeHelper>) =>
+    [...studio.promptCalls, ...vi.mocked(studio.steer).mock.calls.map(([text]) => text)].join("\n");
 
-  // INF-4338's review: while a reviewer's own card is up, its report with no
+  // A review: while a reviewer's own card is up, its report with no
   // review record is silent only when it declares nothing and its assignment
   // is the version its verdict read; and a fix the builder committed while a
   // card or reply turn took that newer version as its assignment still goes
@@ -1244,11 +1241,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   it("routes a reviewer's reports under its own card and returns a fix committed during a card turn", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, ops, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1281,7 +1278,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         ],
         risk: { level: "low", why: "one line." },
       });
-      (specs[1] as CrewmateSpec).onCard?.({
+      (specs[1] as HelperSpec).onCard?.({
         id: "review-meter",
         title: "Keep the Later copy?",
         body: "<p>Keep the Later copy?</p>",
@@ -1299,7 +1296,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       supervisor.cardActions.replyToCard(cardId, "Is this the meter's copy?");
       await tick();
       const ask = "Choose whether the copy question belongs to another task.";
-      await (specs[1] as CrewmateSpec).onReport?.(ask, undefined, { needsFirstmate: ask });
+      await (specs[1] as HelperSpec).onReport?.(ask, undefined, { needsGm: ask });
       await reportTurn(reviewer, reviewId, ask);
       expect(ops.slice(beforeCard)).toEqual([expect.stringContaining(ask)]);
 
@@ -1322,7 +1319,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(ops.slice(beforeRun)).toEqual([
         expect.stringContaining("with no typed review record"),
       ]);
-      await supervisor.steer.steerCrewmate(builderId, "Report the proof you recorded.");
+      await supervisor.steer.steerHelper(builderId, "Report the proof you recorded.");
       await tick();
       const beforeReturn = reviewer.promptCalls.length;
       await reportTurn(builder, builderId, "Recorded the proof run.");
@@ -1343,7 +1340,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(ops.slice(beforeReply)).toEqual([
         expect.stringContaining("with no typed review record"),
       ]);
-      await supervisor.steer.steerCrewmate(builderId, "Report the copy fix you committed.");
+      await supervisor.steer.steerHelper(builderId, "Report the copy fix you committed.");
       await tick();
       const prompts = reviewer.promptCalls.length;
       await reportTurn(builder, builderId, "Committed the copy fix.");
@@ -1351,7 +1348,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(reviewer.promptCalls.at(-1)).toContain(REVIEW_HANDOFF_NEXT.reread);
       expect(reviewer.promptCalls.at(-1)).toContain(fixed);
 
-      // The review passes with the card still up; the captain's choice after
+      // The review passes with the card still up; the person's choice after
       // that tells the builder to deliver a chosen change as a new version.
       seedDelivery(tasks, builderId, { liveValidation: noSurfaceProof(fixed, reviewId) });
       seedDelivery(tasks, reviewId, {
@@ -1376,16 +1373,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-4338's review (F11): a fresh review's first read is compared with its
+  // A review (F11): a fresh review's first read is compared with its
   // own assignment, never the version an earlier review's verdict read.
   it("hands a fresh review no second read of the version it is already reading", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, inbox } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1414,7 +1411,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       });
       await tick();
       const prompts = reviewer.promptCalls.length;
-      await supervisor.steer.steerCrewmate(builderId, "Report the checks on the pushed version.");
+      await supervisor.steer.steerHelper(builderId, "Report the checks on the pushed version.");
       await tick();
       await reportTurn(builder, builderId, "The checks passed on the pushed version.");
       expect(reviewer.promptCalls).toHaveLength(prompts);
@@ -1426,14 +1423,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("reads the review against the builder's words when the review spawn carries none (INF-1939)", async () => {
+  it("reads the review against the builder's words when the review spawn carries none", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, repos, workspace } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });

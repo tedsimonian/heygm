@@ -14,7 +14,7 @@ import {
 import { taskFeedLine } from "../tasks/taskFeed";
 
 /**
- * INF-16993: Automatic's line saying it chose the first mate's own computer,
+ * Automatic's line saying it chose the GM's own computer,
  * by its ordinary rules or by the decision model with no direction quoted,
  * named it by its placement row's English name, "This computer", with a
  * capital mid-sentence and in English whatever the app's language.
@@ -47,7 +47,7 @@ describe("Automatic's choice of this computer", () => {
       expect(german(line.said)).toBe(
         "Automatisch hat die Aufgabe diesem Computer zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.",
       );
-      // Another computer's window names the first mate's computer.
+      // Another computer's window names the GM's computer.
       expect(englishOf(placesAs(line.said, "Mac mini"))).toBe(
         "Automatic chose Mac mini: it can run this project and had room to start.",
       );
@@ -99,7 +99,7 @@ describe("Automatic's choice of this computer", () => {
   });
 
   it("says this computer in each catalog language's own words", () => {
-    const basis = { taskId: "plan", taskKey: "INF-1870", computerId: null };
+    const basis = { taskId: "plan", taskKey: "HGM-1870", computerId: null };
     const reasons: readonly [string, Said][] = [
       ["by the ordinary rules", placementReasonSaid({ computerId: null, computerName: HERE.This })],
       [

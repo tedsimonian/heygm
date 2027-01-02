@@ -25,15 +25,6 @@ import {
   versionsCarryingOwn,
 } from "./branchVersions";
 import { type Combined, LEFT_OUT_WORDS } from "./combine";
-import {
-  mainTold,
-  practiceCovers,
-  practiceStands,
-  practiceTold,
-  rebuildStands,
-  retold,
-  settled,
-} from "./crewTells";
 import { behindNoteWords, goesBehind, type LineBehind, lineBehind, waitingOn } from "./lineBehind";
 import { type LineLoop, lineLoops } from "./lineLoops";
 import {
@@ -60,9 +51,18 @@ import {
   withdrawnFix,
   withoutTrial,
 } from "./repairSet";
+import {
+  mainTold,
+  practiceCovers,
+  practiceStands,
+  practiceTold,
+  rebuildStands,
+  retold,
+  settled,
+} from "./studioTells";
 
-export { toldPractice } from "./crewTells";
 export { hold, promoted, release, repaired } from "./heldBatch";
+export { toldPractice } from "./studioTells";
 export {
   approvalRefused,
   awaitedJoins,
@@ -130,12 +130,12 @@ export type Standing =
   /**
    * The only change of a batch whose checks failed, or a held batch's declared fix whose
    * early run with the batch failed at this version (`repairSet.fixes[].trial`): its own
-   * crewmate repairs it in a new version.
+   * helper repairs it in a new version.
    */
   | { state: "failed"; checks: string[]; number?: number; url?: string | null }
   /**
    * Left out; `ahead` names the task of the unmerged change ahead it clashes
-   * with; `rebuild`, the version its crewmate was told to rebuild it on
+   * with; `rebuild`, the version its helper was told to rebuild it on
    * and where to fetch it: the open batch's, while that batch is open or
    * after it merged, or a practice version the open batch's changes cover
    * (`practiceCovers`).
@@ -148,13 +148,13 @@ export type Standing =
       alone?: true;
     }
   /**
-   * Sent back from its batch at this version (INF-5097 piece 1): like the
-   * only change of a failed batch, its crewmate repairs it in a new version.
+   * Sent back from its batch at this version: like the
+   * only change of a failed batch, its helper repairs it in a new version.
    */
   | { state: "sent-back"; reason: string; number?: number; url?: string | null }
   /**
    * A held batch's declared fix or member that could not be carried by a combine
-   * or early run (INF-5323): nothing was pushed and the batch stays held until
+   * or early run: nothing was pushed and the batch stays held until
    * a new version, withdrawal, re-approval or send-back ends it.
    */
   | { state: "refused"; reason: string; number?: number; url?: string | null };
@@ -277,7 +277,7 @@ export function standing(
           }
         : { state: "waiting", place: "batch", ...request };
   }
-  // A held batch's fix whose early run failed at this version, approved or not: its crewmate
+  // A held batch's fix whose early run failed at this version, approved or not: its helper
   // repairs it in a new version, and the hold stays (`repairSet.fixes[].trial`).
   const trial = repairTrialOf(record);
   if (trial?.failed && trial.task === taskId && trial.version === head)
@@ -397,7 +397,7 @@ export function batchStatus(place: Standing): BatchStatus {
         ...link(place.url),
       };
     case "left-out":
-      // A clash with a change ahead that is not merged yet, or one its crewmate is rebuilding
+      // A clash with a change ahead that is not merged yet, or one its helper is rebuilding
       // on the open batch, asks nothing more of the change itself.
       return {
         kind: place.ahead || place.rebuild ? "paused" : "failed",
@@ -674,7 +674,7 @@ export function reworded(
 
 /**
  * The formation rule: at least one change in line, no open batch of this
- * home's, new batches not paused by the captain (`BatchRecord.paused`), and
+ * home's, new batches not paused by the person (`BatchRecord.paused`), and
  * the project's batch gap (`gap`, in minutes) passed since its last batch
  * formed (docs/forge.md, "The batch gap"). With no gap, or no batch formed
  * yet, a batch forms at once. `now` is the pass's own clock.
@@ -705,7 +705,7 @@ export function resumed(record: BatchRecord): BatchRecord {
  * combines its own members again (`none`), or with the line (`line`). Once a batch has held, `join`
  * stops applying: every combine carries the held members still in the set
  * (less those sent back), then its approved fixes from the line, and nothing
- * else from the line, whatever started the combine (INF-9435 part 2).
+ * else from the line, whatever started the combine.
  */
 export function carried(
   record: BatchRecord,
@@ -842,30 +842,30 @@ function inTurn(
   return turn;
 }
 
-/** The left-out note a loop gets, such as "Waits on INF-11400, which waits on this change". */
+/** The left-out note a loop gets, such as "Waits on HGM-11400, which waits on this change". */
 export function loopNoteWords(
   loop: LineLoop,
   name: (taskId: string) => string = (id) => id,
 ): string {
-  // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
+  // i18n-exempt: a left-out reason is English the helper reads, carried in the batch check's English words beside its siblings
   return loopChain(loop, name, "Waits on");
 }
 
-/** The same note inside a sentence, as a merge answer reads it: "it waits on INF-11400, which waits on this change". */
+/** The same note inside a sentence, as a merge answer reads it: "it waits on HGM-11400, which waits on this change". */
 export function loopNotePlain(loop: LineLoop): string {
-  // i18n-exempt: served to the crewmate in the merge answer, stays English
+  // i18n-exempt: served to the helper in the merge answer, stays English
   return loopChain(loop, (id) => id, "it waits on");
 }
 
 function loopChain(loop: LineLoop, name: (taskId: string) => string, opening: string): string {
   const chain = loop.path.map((taskId, index) =>
-    // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
+    // i18n-exempt: a left-out reason is English the helper reads, carried in the batch check's English words beside its siblings
     index === 0 ? `${opening} ${name(taskId)}` : `which waits on ${name(taskId)}`,
   );
   const close = loop.returnsTo
-    ? // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
+    ? // i18n-exempt: a left-out reason is English the helper reads, carried in the batch check's English words beside its siblings
       `which waits on ${name(loop.returnsTo)}`
-    : // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
+    : // i18n-exempt: a left-out reason is English the helper reads, carried in the batch check's English words beside its siblings
       "which waits on this change";
   return [...chain, close].join(", ");
 }
@@ -1018,7 +1018,7 @@ export function merged(
   const { open, finished: _finished, ...rest } = record;
   if (!open || open.number === undefined) return record;
   const number = open.number;
-  // A rebuild told on this batch stands once it merged carrying each change the crewmate was
+  // A rebuild told on this batch stands once it merged carrying each change the helper was
   // told about, at that version: the version rebuilt on it goes in the next batch.
   const carriedAll = (told: BatchRebuild) =>
     told.members.every((carried) =>
@@ -1064,7 +1064,7 @@ export function merged(
  * The record after its open batch's pull request was closed without a
  * merge where the project lives: the members go back to the front of the
  * line, in their order, and the next batch forms from it. `stopped` marks
- * the captain's Stop (docs/forge.md, "Batch controls"): the batch ends as
+ * the person's Stop (docs/forge.md, "Batch controls"): the batch ends as
  * stopped by them, and new batches pause until they start or resume them.
  */
 export function reopened(record: BatchRecord, at?: number, stopped?: true): BatchRecord {
@@ -1152,7 +1152,7 @@ export function finishedWithin(finished: readonly FinishedBatch[], now: number):
 
 /**
  * A left-out change's clash with a change ahead that ended; `rebuilt` when
- * its crewmate was told to rebuild it on the batch that merged, and that
+ * its helper was told to rebuild it on the batch that merged, and that
  * rebuild stands (`rebuildStands`); `mainTold` when this version was already
  * told to bring it up to date with the default branch (`mainTold`), its one
  * rebuild instruction, so no second wake asks the same.
@@ -1170,7 +1170,7 @@ export type EndedClash = {
  * The left-out changes whose clash with a change ahead ended: that change
  * merged with its batch (`merged`), or it is in neither the open batch nor
  * the line any more (`left`). A merged clash is now one with the default
- * branch, so the entry keeps its place under that reason and its crewmate
+ * branch, so the entry keeps its place under that reason and its helper
  * brings the branch up to date (`conflict`, the combine's words for it); a
  * clash that left drops the entry, so the change's kept approval puts the
  * same version back in line.
@@ -1212,9 +1212,9 @@ export function clashesEnded(
 
 /**
  * The record after a change that clashes with the open batch, left out of
- * it or waiting in line, had its crewmate told to rebuild it on the batch's
+ * it or waiting in line, had its helper told to rebuild it on the batch's
  * version (docs/forge.md, "A change rebuilt on an open batch"). `fresh` is
- * true only when the crewmate has not heard it for this version of the
+ * true only when the helper has not heard it for this version of the
  * change and the same changes in the batch, so it hears once; a left-out
  * entry at that version names the version it was told. The same record
  * with no open batch to rebuild on.
@@ -1265,7 +1265,7 @@ export function toldRebuild(
 }
 
 /**
- * Whether the crewmate of `change` was already told to rebuild it on the
+ * Whether the helper of `change` was already told to rebuild it on the
  * open batch as that batch stands now, so a pass need not try it again.
  */
 export function rebuildTold(record: BatchRecord, change: Pick<BatchChange, "taskId" | "head">) {
@@ -1346,7 +1346,7 @@ export function rebuildVersions(record: BatchRecord, taskId: string): string[] {
 /**
  * Every batch or practice version the record says `taskId`'s change may
  * have been rebuilt on, whatever its version now: each version its
- * crewmate was told to rebuild on, every version the open batch's branch
+ * helper was told to rebuild on, every version the open batch's branch
  * carried while it stayed open (`openBatchVersions`), a version in line or
  * in the open batch marked rebuilt on one (`onBatch`), and the held version
  * a fix was built on. Only versions that carry other changes and none of
@@ -1377,7 +1377,7 @@ export function builtOnVersions(record: BatchRecord, taskId: string): string[] {
  * by themselves for an approval of `taskId`'s change to move there, or
  * undefined when the record names no such version for it or cannot say what
  * that version carried. None must on a version the app itself named to its
- * crewmate, to rebuild on or to build a held batch's fix on. On any other,
+ * helper, to rebuild on or to build a held batch's fix on. On any other,
  * every other change that version carried must, at the version it had there.
  * The combine brings none of their work back with this change
  * (`readFrom`, `./versionsUnder`): it takes the change's own difference, or
@@ -1430,7 +1430,7 @@ export function changeLineBatchBases(
 /**
  * Every recorded batch or practice version a version of `taskId` may be
  * built on, for its change reading (`readChangeReading`): the versions its
- * crewmate was told to rebuild on, the open batch's, and each boundary
+ * helper was told to rebuild on, the open batch's, and each boundary
  * `changeLineBatchBases` gives its versions in line and its declared fix.
  * The reading takes the nearest one each version builds on, so one list
  * serves the reviewed version and every later one.
@@ -1454,7 +1454,7 @@ export function readingBatchBases(record: BatchRecord, taskId: string): string[]
 
 /**
  * The batch version a repair declared as its new base, as the line carries
- * it (`BatchChange.onBatch`): one its crewmate was told to rebuild on or the
+ * it (`BatchChange.onBatch`): one its helper was told to rebuild on or the
  * open batch's branch carried, with every change it carried, in commit order.
  * The change's own earlier version stays among them, since the combine reads
  * that version's files from there (`ownWork`, `./ownEarlier`). Undefined for
@@ -1507,7 +1507,7 @@ export function remarked(record: BatchRecord): BatchRecord {
 
 /**
  * Whether `taskId`'s change reaches `carried` through a batch now: its
- * crewmate's current tell, still standing, names a batch version that
+ * helper's current tell, still standing, names a batch version that
  * carries `carried` at its version, or its version waiting in line or in the
  * open batch is marked as rebuilt on one (`onBatch`, read from git's history
  * by `BatchRebuilds.markRebuilt`). The part under it is then reached through
@@ -1551,9 +1551,9 @@ function carries(
 
 /**
  * The batch versions `taskId`'s change may be rebuilt on that carry
- * `carried` at its version: each version its crewmate was told to rebuild
+ * `carried` at its version: each version its helper was told to rebuild
  * on, and the open batch's. A version rebuilt on one of them is built on
- * `carried` as the batch carries it (INF-6854).
+ * `carried` as the batch carries it.
  */
 export function versionsCarrying(
   record: BatchRecord,
@@ -1578,7 +1578,7 @@ export function versionsCarrying(
  * (`repairSet.awaits` empty), until another repair's fix is approved or Try again.
  * A merged receipt a live task's rebuild instruction or rebuilt version still
  * names stays: it is how that instruction reads as standing once the batch
- * ahead merged (`practiceStands`), so dropping it would tell the crewmate
+ * ahead merged (`practiceStands`), so dropping it would tell the helper
  * again while it rebuilds.
  */
 export function pruned(record: BatchRecord, live: (taskId: string) => boolean): BatchRecord {

@@ -54,7 +54,7 @@ test("a merge card warns in words and keeps every rating in Advanced information
     await seededHome({ title: TITLE, risk: RISK, before: BEFORE, after: AFTER }),
   );
   // The window marks a card seen once it shows; the core accepts it.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(1280, 900);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

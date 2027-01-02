@@ -42,7 +42,7 @@ import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * app's own does, walled off in pages of its own: it asks first for its
  * moves, docks on its own rail, puts its board up from its header and its
  * command, and the board's journey runs on it - by keys, by drag and by
- * menu - each move landing on the task's record as the captain's, naming
+ * menu - each move landing on the task's record as the person's, naming
  * the panel it came from.
  */
 
@@ -66,11 +66,11 @@ function seedBoard(userDataDir: string): void {
   const now = Date.now();
   let clock = now - 60 * 60_000;
   seedProject(db, {
-    id: "repo-fm",
-    path: repo(join(userDataDir, "fm")),
-    name: "firstmate",
+    id: "repo-gm",
+    path: repo(join(userDataDir, "gm")),
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -80,7 +80,7 @@ function seedBoard(userDataDir: string): void {
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   const seed = (seedValue: Parameters<typeof seedTask>[1]) => {
     clock += 60_000;
-    seedTask(tasks, { repoId: "repo-fm", startPolicy: "on-request", ...seedValue });
+    seedTask(tasks, { repoId: "repo-gm", startPolicy: "on-request", ...seedValue });
   };
   // FM3K-1 .. FM3K-3: queued and started from the Backlog's menu, and
   // dropped by the tray from Queued, held so nothing starts it.
@@ -93,7 +93,7 @@ function seedBoard(userDataDir: string): void {
     startPolicy: "when-ready",
     gate: { kind: "at-time", until: now + 30 * 24 * 60 * 60_000 },
   });
-  // FM3K-4: working, its crewmate idle with its work kept.
+  // FM3K-4: working, its helper idle with its work kept.
   const worktree = join(userDataDir, "worktrees", "underway");
   mkdirSync(worktree, { recursive: true });
   seed({ id: "underway", title: "Underway", status: "idle", worktreeDir: worktree });
@@ -107,11 +107,11 @@ function seedBoard(userDataDir: string): void {
 const detail = (page: Page, id: string): Promise<TaskDetail> =>
   page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
-/** The captain's moves on the task's history that name the copy's panel. */
+/** The person's moves on the task's history that name the copy's panel. */
 async function movesFromCopy(page: Page, id: string): Promise<string[]> {
   const { events } = await detail(page, id);
   return events
-    .filter((event) => event.actor === "captain" && event.data?.panel === TITLE)
+    .filter((event) => event.actor === "person" && event.data?.panel === TITLE)
     .map((event) => event.kind);
 }
 
@@ -235,7 +235,7 @@ test("the Tasks panel's own folder, added from elsewhere under another id, runs 
       await pressInBoard(boardViewTab(page, "board", COPY));
       // The record says active before the board settles the Start: the
       // board draws FM3K-2, and FM3K-1, which started by itself once
-      // queued, as Starting in Queued above FM3K-3 until their crewmates
+      // queued, as Starting in Queued above FM3K-3 until their helpers
       // begin. Each that leaves moves FM3K-3 up the lane, and a press
       // measured before then lands on the empty lane, so the drag waits
       // until the board itself has settled.

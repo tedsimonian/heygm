@@ -11,8 +11,8 @@ import { useSyncExternalStore } from "react";
 import { z } from "zod";
 
 /**
- * A panel on its rail, from its own code (FI3-1014 piece 5; the captain's
- * answer on FI3-1014: "Its own code, in a page kept running while it is
+ * A panel on its rail, from its own code (the person's
+ * answer on an earlier task: "Its own code, in a page kept running while it is
  * collapsed"). A panel's page keeps running while its dock is collapsed,
  * until it is let go (docs/ui-plugins.md, "A panel let go"), so the panel
  * says what it holds - `rail.summarize`, drawn by the app in its header as
@@ -23,7 +23,7 @@ import { z } from "zod";
  * never knows what a page said.
  */
 
-/** The ids a panel's frame speaks to its rail through (`inf.action`). */
+/** The ids a panel's frame speaks to its rail through (`gm.action`). */
 export const PANEL_RAIL_ACTIONS = [
   "rail.summarize",
   "rail.show",
@@ -52,7 +52,7 @@ const refuseSchema = z.strictObject({
 /**
  * At most four parts, each at most 32 characters: the header is a rail wide
  * and leaves out whole each part that does not fit. Four holds the Tasks
- * panel's waiting, failed-start, working and idle counts (INF-9261).
+ * panel's waiting, failed-start, working and idle counts.
  */
 export const PANEL_SUMMARY_PARTS_MAX = 4;
 export const PANEL_SUMMARY_TEXT_MAX = 32;

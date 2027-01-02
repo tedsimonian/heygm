@@ -105,7 +105,7 @@ export function taskEvents(tasks: TaskReader, tagged?: Pick<TagWaits, "holding">
                 {
                   // The tasks alone, never the tag: another tag later found first is the same event.
                   id: `tagged:${known.map((task) => task.id).join(",")}`,
-                  // i18n-exempt: the event's item, served to the first mate in the rule's prompt
+                  // i18n-exempt: the event's item, served to the GM in the rule's prompt
                   summary: `${keys} reached tag ${holding.tag} in ${holding.project}`,
                 },
               ]

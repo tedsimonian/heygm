@@ -6,16 +6,16 @@ import { z } from "zod";
 import { keptRoot } from "./taskStops";
 
 /**
- * The home's record of the jobs the captain asked to keep running, which a
+ * The home's record of the jobs the person asked to keep running, which a
  * merged or answered close left running, or a still-open task's move off a
  * computer left running until its own close (docs/leftover-programs.md, "A job
- * the captain asked to keep"; INF-4381's approved plan, direction A): one
+ * the person asked to keep"; an approved plan, direction A): one
  * entry per job, naming the computer and account it runs as, its label,
  * the commands that check and remove it, its kept folder, the task that
  * set it up and when it was kept. Saved in `jobs.json` in the kept folder
  * beside the task folders, readable only by the user, so neither a close
- * nor retention's purge of a task removes it. Its one writer while a first
- * mate runs: a hand-over of this computer's work, and its undo, write the
+ * nor retention's purge of a task removes it. Its one writer while a
+ * GM runs: a hand-over of this computer's work, and its undo, write the
  * file while none does (`handOverKeptJobs`, `src/core/homeMove/handOver.ts`).
  */
 
@@ -51,7 +51,7 @@ export class KeptJobs {
   private readonly listeners = new Set<() => void>();
   /**
    * The file as last read or written. This class is the file's one writer
-   * while a first mate runs, and a hand-over ends before one opens it, so
+   * while a GM runs, and a hand-over ends before one opens it, so
    * after the first read every answer comes from memory: a synchronous read
    * here waits on the disk on the core's main thread, and a busy disk once
    * stalled it for seconds on this file, absent as it usually is.
@@ -154,7 +154,7 @@ export class KeptJobs {
     );
   }
 
-  /** Takes the job on that computer with that kept folder off the record, once its remove ran or the captain forgot it. */
+  /** Takes the job on that computer with that kept folder off the record, once its remove ran or the person forgot it. */
   forget(computer: string | null, folder: string): void {
     const jobs = this.list();
     const kept = jobs.filter((job) => !(job.computer === computer && job.folder === folder));
@@ -165,7 +165,7 @@ export class KeptJobs {
    * At a move's stop, before the record's last files cross: the jobs this
    * computer runs itself run on it still once it is a computer of the new
    * home, so they are named under the entry it made for itself there
-   * (docs/leftover-programs.md, "A first mate's move").
+   * (docs/leftover-programs.md, "A GM's move").
    */
   leave(movedId: string): void {
     const jobs = this.list();
@@ -228,12 +228,12 @@ export function readKeptJobs(file: string): KeptJob[] {
   }
 }
 
-/** The home's record's file beside its task folders (`crewmatesDir`): `<userData>/kept/jobs.json`. */
+/** The home's record's file beside its task folders (`helpersDir`): `<userData>/kept/jobs.json`. */
 export function keptJobsFile(tasksDir: string): string {
   return join(keptRoot(tasksDir), KEPT_JOBS_FILE);
 }
 
-/** The home's record beside its task folders (`crewmatesDir`). */
+/** The home's record beside its task folders (`helpersDir`). */
 export function keptJobsAt(tasksDir: string, now?: () => number): KeptJobs {
   return new KeptJobs(keptJobsFile(tasksDir), now);
 }

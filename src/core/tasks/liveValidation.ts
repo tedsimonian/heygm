@@ -1,4 +1,3 @@
-import type { CaptainAllowance } from "@shared/captainAllowances";
 import { STANDING_WORDS_FROM } from "@shared/holds";
 import {
   acceptedGap,
@@ -31,13 +30,14 @@ import {
   validationStateRevision,
   verdictContradiction,
 } from "@shared/liveValidation";
+import type { PersonAllowance } from "@shared/personAllowances";
 import { findingsBlock } from "@shared/rigor";
 import { appTool } from "../axi/appToolWords";
 
 /**
- * INF-3664: a review's verdict obeys the rules its run's own record obeys,
- * so a proof read never records one the run could not carry. On INF-3617 a
- * reviewer read a run whose one gap the captain had accepted and recorded
+ * A review's verdict obeys the rules its run's own record obeys,
+ * so a proof read never records one the run could not carry. On an earlier task a
+ * reviewer read a run whose one gap the person had accepted and recorded
  * go; acceptance, which needs the two verdicts to match, then sent the
  * builder back to prove again. The refusal names the run and, for an
  * accepted gap, the verdict it keeps.
@@ -96,7 +96,7 @@ export function unresolvedPublication(
   );
 }
 
-/** States in which the captain's yes to publishing a branch still stands for its later versions. */
+/** States in which the person's yes to publishing a branch still stands for its later versions. */
 const BRANCH_APPROVAL_STATES: readonly ValidationPermission["state"][] = [
   "approved",
   "succeeded",
@@ -131,23 +131,23 @@ function gapMismatchReason(
   head: string,
   scenarioRevision: number,
 ): string {
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   if (scenario.importance !== "required")
     return `Scenario ${scenario.id} has importance ${scenario.importance}, not required; an exception covers only a required scenario's gap.`;
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   if (!run)
     return `The current run recorded no gap for ${scenario.id} because no run is recorded yet. Record a run with ${scenario.id} untested first.`;
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   if (run.head !== head || run.scenarioRevision !== scenarioRevision)
     return `The latest run is for head ${run.head} at scenario revision ${run.scenarioRevision}, not current head ${head} at scenario revision ${scenarioRevision}, so the current version has no recorded gap for ${scenario.id}. Record a run for ${head} at scenario revision ${scenarioRevision} with ${scenario.id} untested first.`;
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   if (!GAP_RUN_VERDICTS.includes(run.verdict) || observation?.result !== "untested")
     return `The current run (verdict ${run.verdict}) recorded no gap for ${scenario.id} (observation result: ${observation?.result ?? "missing"}). An exception covers only a required scenario left untested in an inconclusive run, or in a no-go run whose failure is another scenario's, never a failure.`;
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   return `The current run recorded a gap for ${scenario.id} with missingCapability ${JSON.stringify(observation.missingCapability ?? "")} and reason ${JSON.stringify(observation.reason ?? "")}, which does not match request missingCapability ${JSON.stringify(request.missingCapability)} and reason ${JSON.stringify(request.reason)}. Send the exact missingCapability and reason recorded by the current run.`;
 }
 
-/** Pure transitions; TaskService is the only writer. Reports only consume consent the captain still keeps. */
+/** Pure transitions; TaskService is the only writer. Reports only consume consent the person still keeps. */
 export function recordValidation(
   previous: LiveValidation | undefined,
   input: KeptValidationInput,
@@ -165,7 +165,7 @@ export function recordValidation(
     };
     decision?: { offer: string; lifecycle?: string };
     /** Current directions, standing override and kept yeses for this task. */
-    allowances?: readonly (ValidationAllowance & Pick<CaptainAllowance, "words">)[];
+    allowances?: readonly (ValidationAllowance & Pick<PersonAllowance, "words">)[];
     /** The task's project and branch now, which a publication approval is tied to. */
     publication?: BranchPublication;
   },
@@ -186,7 +186,7 @@ export function recordValidation(
   };
   if (input.kind !== "review" && context.reviewer)
     fail("A reviewer judges proof, never records a builder's runs or permissions.");
-  // INF-3751: a record an earlier build left with an expired approval its
+  // A record an earlier build left with an expired approval its
   // plan declares again heals on its next write, before that write is judged.
   if (input.kind !== "review" && keepCheckApprovals(state))
     state.stateRevision = validationStateRevision(state) + 1;
@@ -198,7 +198,7 @@ export function recordValidation(
         );
       if (new Set(input.scenarios.map((item) => item.id)).size !== input.scenarios.length)
         fail("Scenario identities must be unique.");
-      // INF-1824: an accepted gap lasts while its check is on the list.
+      // An accepted gap lasts while its check is on the list.
       for (const permission of state.permissions) {
         if (permission.state !== "approved" || permission.request.kind !== "gap") continue;
         if (!input.scenarios.some((item) => item.id === permission.scenario.id))
@@ -264,7 +264,7 @@ export function recordValidation(
           observation?.carriedFrom !== undefined
         )
           continue;
-        // INF-17655: a failure is recorded whatever approval stands: refused,
+        // A failure is recorded whatever approval stands: refused,
         // it could only be recorded as untested, and an accepted gap would
         // stand over a failure already seen. One no approval covers names
         // none, which is how the reviewer sees it.
@@ -275,7 +275,7 @@ export function recordValidation(
         if (approval) checkApprovals.push(approval.request.id);
         else if (!failed) fail(unapprovedCheckRun(state, scenario, run.head));
       }
-      // INF-1824: an accepted gap ends only when its check runs and fails.
+      // An accepted gap ends only when its check runs and fails.
       for (const permission of state.permissions) {
         if (permission.state !== "approved" || permission.request.kind !== "gap") continue;
         const observation = run.observations.find(
@@ -302,7 +302,7 @@ export function recordValidation(
         fail("Only effects assigned to this review may be cleared.");
       if (input.coverage === "complete" && input.omitted.length)
         fail("An omitted required scenario is incomplete coverage.");
-      // The typed record is the verdict (INF-1875), so it cannot contradict
+      // The typed record is the verdict, so it cannot contradict
       // itself: a finding that blocks is not clear code, and code findings
       // rest on at least one finding.
       if (input.code === "clear" && findingsBlock(input.findings ?? []))
@@ -371,7 +371,7 @@ export function recordValidation(
       if (request.kind === "effect" && request.prerequisitePublication && request.publication) {
         const unresolved = unresolvedPublication(state, request.publication);
         if (unresolved)
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail(
             `The publication ${unresolved.request.id} of ${request.publication.branch} has no known outcome. Read the host and record its outcome before another publication; never repeat it.`,
           );
@@ -386,22 +386,22 @@ export function recordValidation(
             other.request.audience === request.audience &&
             BRANCH_APPROVAL_STATES.includes(other.state),
         );
-        // INF-11911: the captain's yes to publishing this branch covers its
+        // The person's yes to publishing this branch covers its
         // later versions, so asking again would only put up another card.
         if (covering)
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail(
             `The user's approval ${covering.request.id} already covers publishing ${request.publication.branch} to this destination and audience, at every later version, once the reviewer clears the code at that version. While nothing is open for the branch and that approval is unused or its publication failed, ${appTool("open_change")} consumes it at the cleared version. To push a branch that is already published, record effect-state started on ${covering.request.id} at the cleared version, push, then record its outcome. Ask with a new request only for another branch, project, destination or audience.`,
           );
       }
       if (request.kind === "effect" && request.diagnosticFor !== undefined) {
         if (request.prerequisitePublication)
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail(
             "A diagnostic gathers evidence for a finding and never publishes the change. Ask for prerequisite publication without diagnosticFor.",
           );
         if (!holdsOpen(currentReview(state, context.head), request.diagnosticFor))
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail(
             `diagnosticFor names a finding that blocks in the review of this version and its current evidence; that review holds no such finding ${request.diagnosticFor}.`,
           );
@@ -411,7 +411,7 @@ export function recordValidation(
           "An earlier identical write has an unknown outcome; reconcile it before asking again.",
         );
       if (carriedWrite(request)) {
-        // INF-16179: the same write asked again would only put up another card.
+        // The same write asked again would only put up another card.
         // A request that would start on a yes whose snapshot went stale, such
         // as a direction's newer revision, cannot start; asking again takes
         // the current snapshot and needs no card.
@@ -427,7 +427,7 @@ export function recordValidation(
             sameWriteRequest(other.request, request),
         );
         if (covering)
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail(
             covering.state === "approved"
               ? `The user already approved ${covering.request.id}, this same write for this same scenario, and that yes carries to every later version while its request and scenario are unchanged. Send it with validationEffect ${covering.request.id} once a review of this version clears the code and names ${covering.request.id}; ask for no new request or card.`
@@ -450,8 +450,8 @@ export function recordValidation(
           fail(
             "Your approval of this check already covers its runs while it declares the same resources and cost; run it without asking again.",
           );
-        // INF-4446: a yes the captain already gave approves the check with no
-        // new card; the crewmate judged it covers these resources and cost,
+        // A yes the person already gave approves the check with no
+        // new card; the helper judged it covers these resources and cost,
         // and the approval rests on that yes while it is kept.
         if (yes) {
           const approval: ValidationPermission = {
@@ -474,7 +474,7 @@ export function recordValidation(
       if (request.kind === "gap") {
         if (acceptedGap(state, scenario.id))
           fail(
-            // i18n-exempt: served only to the crewmate as its report tool's refusal
+            // i18n-exempt: served only to the helper as its report tool's refusal
             `The user already accepted the gap for the check ${scenario.id}, and it stays accepted at later versions; do not ask again. If the check is seen to fail at this version, record a run with its result fail and the kept evidence, whatever approval its resources have: that ends the gap.`,
           );
         if (request.planned) {
@@ -528,12 +528,12 @@ export function recordValidation(
       if (carriedWrite(permission.request)) {
         const scenario = state.scenarios.find((item) => item.id === permission.request.scenario);
         if (!scenario || !sameScenario(permission.scenario, scenario))
-          // i18n-exempt: served only to the crewmate as its card tool's refusal
+          // i18n-exempt: served only to the helper as its card tool's refusal
           fail(
             `The scenario ${permission.request.scenario} changed since ${permission.request.id} was asked; record a new request for the scenario as it reads now.`,
           );
       }
-      // INF-1824: gaps of one version share one checklist card; any other
+      // Gaps of one version share one checklist card; any other
       // request keeps its own decision.
       const shared = state.permissions.filter(
         (other) =>
@@ -587,12 +587,12 @@ export function recordValidation(
           context.publication,
         );
         if (refusal) fail(refusal);
-        // The version the captain was asked about keeps its scenario; a later
+        // The version the person was asked about keeps its scenario; a later
         // version rides the branch's approval whatever the plan now says.
         if (permission.request.head === context.head && permission.state === "approved") {
           const scenario = state.scenarios.find((item) => item.id === permission.request.scenario);
           if (!scenario || !sameScenario(permission.scenario, scenario))
-            // i18n-exempt: served only to the crewmate as its report tool's refusal
+            // i18n-exempt: served only to the helper as its report tool's refusal
             fail("The scenario changed; ask again.");
         }
       } else if (input.state === "started") {
@@ -614,7 +614,7 @@ export function recordValidation(
           );
         const scenario = state.scenarios.find((item) => item.id === permission.request.scenario);
         if (carried && (!scenario || !sameScenario(permission.scenario, scenario)))
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail("The scenario changed; ask again.");
         if (
           (named !== undefined || !permission.request.preChange) &&
@@ -622,12 +622,12 @@ export function recordValidation(
         )
           fail(
             carried
-              ? // i18n-exempt: served only to the crewmate as its report tool's refusal
+              ? // i18n-exempt: served only to the helper as its report tool's refusal
                 `The reviewer must clear this exact action ${permission.request.id} ("${permission.request.action}") before it starts: the newest review must clear the code and name it. Hand this version to review and ask for no new request or card; only when the reviewer left it out because its allowance does not cover it, record a new request without the allowance for review and a card.`
               : `The reviewer must clear this exact action ${permission.request.id} ("${permission.request.action}") at version ${context.head} before it starts. Without coverage, record a new request without the allowance for review and a card.`,
           );
         if (carried && !codeReviewAt(state, context.head))
-          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          // i18n-exempt: served only to the helper as its report tool's refusal
           fail(
             `The reviewer must clear the code at the current version ${context.head} before ${permission.request.id} starts there. Its clearance and the user's yes carry to this version while its request and scenario are unchanged, so ask for no new request or card: hand this version to review and send the write once the code is cleared.`,
           );
@@ -649,7 +649,7 @@ export function recordValidation(
     }
   }
   // An effect's lifecycle record (started, succeeded, failed, unknown)
-  // gives the reviewer nothing new to read: its request and the captain's
+  // gives the reviewer nothing new to read: its request and the person's
   // answer already moved the state, so a report after it returns nothing.
   if (input.kind !== "review" && input.kind !== "effect-state")
     state.stateRevision = validationStateRevision(state) + 1;
@@ -677,7 +677,7 @@ function runBackedBy(state: LiveValidation, permission: ValidationPermission) {
 }
 
 /**
- * INF-15072: the captain's approval of one exact action, reviewed and run
+ * The person's approval of one exact action, reviewed and run
  * once at this version with its outcome recorded, covers the run of the
  * check it started, so the run that observed it needs no check approval as
  * well. It covers that one run: a later run carries its observation. The
@@ -708,31 +708,31 @@ function unapprovedCheckRun(
   scenario: ValidationScenario,
   head: string,
 ): string {
-  // i18n-exempt: served only to the crewmate as its report tool's refusal
+  // i18n-exempt: served only to the helper as its report tool's refusal
   const ask = `The check ${scenario.id} declares what it uses, and its run needs your approval of those resources and their cost per run first, resting on a yes the user still keeps. Name a covering direction heard from the user by its d: id, a kept yes's card, or ${STANDING_WORDS_FROM} for the user's standing override as a new check request's allowance; otherwise ask through ${appTool("emit_card")}.validation_request. A run of this check that already passed at this version counts once it is approved: record that same run then, never run the check again only because it started first.`;
   const effect = checkEffects(state, scenario, head).findLast((permission) =>
     ["approved", "started", "unknown", "succeeded", "failed"].includes(permission.state),
   );
   const id = effect?.request.id;
   if (effect?.state === "approved")
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The user's approval ${id} of this check's exact action at this version is unused. Record effect-state started before running it and its outcome after; the run that observed it then counts under that approval.`;
   if (effect?.state === "started" || effect?.state === "unknown")
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The user's approved action ${id} for the check ${scenario.id} has no recorded outcome. Record effect-state succeeded or failed from what it returned, then record this run; never start the action again.`;
   if (effect && !sameCheckReach(effect.scenario, scenario))
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The check ${scenario.id}'s declared resources or cost changed since the user approved action ${id}, so that approval does not cover them. ${ask}`;
   const backed = effect && runBackedBy(state, effect);
   if (backed)
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The one run of the user's approved action ${id} is already observed in run ${backed.revision}. Carry that observation as {"scenario": "${scenario.id}", "carriedFrom": ${backed.revision}}; a new live observation of the check needs a new approval. ${ask}`;
-  // i18n-exempt: served only to the crewmate as its report tool's refusal
+  // i18n-exempt: served only to the helper as its report tool's refusal
   return `${ask} An exact action the user approved for this check at this version, run once with its outcome recorded, covers the run that observed it instead.`;
 }
 
 /**
- * INF-11899 part F: an unchanged scenario's observation carried from an
+ * An unchanged scenario's observation carried from an
  * earlier run by its revision. The copy names the run its evidence is kept
  * on, the original one when that run carried it too.
  */
@@ -744,7 +744,7 @@ function carryObservation(
   const source = state.runs.find((item) => item.revision === carried.carriedFrom);
   if (!source)
     fail(
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       `carriedFrom ${carried.carriedFrom} names no recorded run; the recorded runs are ${state.runs.map((item) => item.revision).join(", ") || "none"}. Carry from one of them, or observe ${carried.scenario} in this run.`,
     );
   const earlier = source.observations.find((item) => item.scenario === carried.scenario);
@@ -752,12 +752,12 @@ function carryObservation(
   const now = state.scenarios.find((item) => item.id === carried.scenario);
   if (!earlier || !then || !now)
     fail(
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       `Run ${source.revision} holds no observation of ${carried.scenario}; observe it in this run.`,
     );
   if (!sameScenario(then, now))
     fail(
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       `Scenario ${carried.scenario} changed since run ${source.revision} observed it (scenario revision ${source.scenarioRevision}, now ${state.scenarioRevision}), so its observation cannot be carried; observe it in this run.`,
     );
   return { ...earlier, carriedFrom: earlier.carriedFrom ?? source.revision };
@@ -766,7 +766,7 @@ function carryObservation(
 export class StaleValidationDecisionError extends Error {}
 
 /**
- * INF-4497 finding 3: whether a click is the approval of a checklist of
+ * Whether a click is the approval of a checklist of
  * several gaps with none of its rows ticked. Such a click accepts nothing,
  * so the card refuses it rather than recording every gap declined.
  */
@@ -787,7 +787,7 @@ export function checklistApprovesNothing(
   );
 }
 
-/** Only the captain's exact chrome action calls this, inside the card resolution transaction. */
+/** Only the person's exact chrome action calls this, inside the card resolution transaction. */
 export function decideValidation(
   state: LiveValidation,
   input: {
@@ -797,7 +797,7 @@ export function decideValidation(
     label: string;
     at: number;
     head: string;
-    /** INF-1824: the rows ticked on a checklist of several gaps; the rest stay held. */
+    /** The rows ticked on a checklist of several gaps; the rest stay held. */
     ticked?: readonly string[];
   },
 ): LiveValidation {
@@ -814,14 +814,14 @@ export function decideValidation(
       permission.decision?.action === input.action &&
       (!checklist || (input.ticked ?? []).includes(permission.request.id));
     if (accepting) {
-      // INF-6250 finding 2: a yes to a check covers its later runs and
+      // A yes to a check covers its later runs and
       // versions, so the version it was asked at does not bind the click; a
-      // crewmate keeps working while the card waits. A gap's click, planned
+      // helper keeps working while the card waits. A gap's click, planned
       // or from a run, counts the same way while the gap it showed still
       // stands (`standingGap`), since an accepted gap holds for every later
-      // version anyway (INF-11899 part G). An effect stays bound to one
+      // version anyway. An effect stays bound to one
       // exact version: an effect others can see is reviewed at it. A
-      // validation write is the exception (INF-16179): what it sends is
+      // validation write is the exception: what it sends is
       // its exact call, so its clearance and this click carry while its
       // scenario reads the same, and its start waits on code review there.
       if (
@@ -832,7 +832,7 @@ export function decideValidation(
         throw new StaleValidationDecisionError(
           "The validation request's version changed; ask again.",
         );
-      // INF-9366 finding 2: a check's click counts while what its card showed
+      // A check's click counts while what its card showed
       // is unchanged; a plan that changed a shown field already expired the
       // ask (`retireShownChangedChecks`). An effect or a gap is asked about
       // its whole scenario.
@@ -857,7 +857,7 @@ export function decideValidation(
     }
     permission.state = accepting ? "approved" : "declined";
     permission.answer = { at: input.at, action: input.action, label: input.label };
-    // INF-4446: the captain's yes to a check is kept with their other yeses
+    // The person's yes to a check is kept with their other yeses
     // (`TaskDeliveries.decideLiveValidation`), and the approval rests on it.
     if (accepting && permission.request.kind === "check") permission.yes = input.card;
     next.stateRevision = validationStateRevision(next) + 1;
@@ -866,14 +866,14 @@ export function decideValidation(
 }
 
 /**
- * INF-1824 and INF-3751: a check approval covers the resources and cost per
- * run the captain approved, in the check's own words. It is approved while
+ * A check approval covers the resources and cost per
+ * run the person approved, in the check's own words. It is approved while
  * the current plan declares those words for the check and expired otherwise:
  * a plan that changes them or drops the check expires it, and a plan that
- * declares them again restores it with no new question. Only the captain's
+ * declares them again restores it with no new question. Only the person's
  * own approval is restored: a check ask expires answered only from approved,
  * since an ask whose card ended unanswered expires with no answer. Never past
- * the captain's newer no to the same words. Says whether it changed anything.
+ * the person's newer no to the same words. Says whether it changed anything.
  */
 function keepCheckApprovals(state: LiveValidation): boolean {
   let changed = false;
@@ -898,10 +898,10 @@ function keepCheckApprovals(state: LiveValidation): boolean {
 }
 
 /**
- * INF-9366 finding 2: an unanswered check ask whose plan now changes what its
+ * An unanswered check ask whose plan now changes what its
  * card shows, or drops the check, expires with no answer when that plan is
- * recorded, so its crewmate learns then that it must ask again
- * (`retiredCheckAsks`) instead of at the captain's refused click. A change to
+ * recorded, so its helper learns then that it must ask again
+ * (`retiredCheckAsks`) instead of at the person's refused click. A change to
  * a field the card never showed keeps the ask.
  */
 function retireShownChangedChecks(state: LiveValidation): void {
@@ -945,7 +945,7 @@ export function retiredCheckAsks(
   });
 }
 
-/** The captain declined the same check and words at or after this approval. */
+/** The person declined the same check and words at or after this approval. */
 function newerNo(
   state: LiveValidation,
   approval: ValidationPermission,
@@ -1054,7 +1054,7 @@ function writeClearance(
 }
 
 /**
- * INF-16179: the newest review of this version, whatever evidence or plan
+ * The newest review of this version, whatever evidence or plan
  * it read, when it cleared the code. A carried write starts at a version
  * only after it: a write such as a workflow dispatch runs the branch's code
  * at that version, so the version it starts at is reviewed, as a later
@@ -1069,7 +1069,7 @@ function codeReviewAt(
 }
 
 /**
- * INF-8125: the review that clears this exact effect at this version. A
+ * The review that clears this exact effect at this version. A
  * review that clears the code clears every effect it names. A review with
  * code findings clears only a diagnostic it names whose finding it still
  * holds as one that blocks, so the evidence that answers a finding can be
@@ -1098,15 +1098,15 @@ export function validationEffectClearance(
 }
 
 /**
- * INF-15068: the exact effects asked at `head` whose next step the gate
+ * The exact effects asked at `head` whose next step the gate
  * above holds until a review at that version clears them: binding the
- * captain's card and their click, unless it is a pre-change reproduction,
+ * person's card and their click, unless it is a pre-change reproduction,
  * and a start, on the click or on a named yes. A pass carried from another
  * version (`reviewCoversHead`) records no review at `head`, so it clears
  * none of them, and the host routes a review there instead of answering
  * with that pass. Any other state has no next step the gate holds.
  *
- * INF-16179: a carried write asked at any version waits the same way while
+ * A carried write asked at any version waits the same way while
  * no review cleared it, and, once its start is all that is left, while no
  * review of `head` cleared the code there (`codeReviewAt`). One whose own
  * scenario changed waits for a new request, and one behind an identical
@@ -1124,7 +1124,7 @@ export function effectsAwaitingClearance(
       const scenario = state.scenarios.find((item) => item.id === request.scenario);
       if (!scenario || !sameScenario(permission.scenario, scenario)) return false;
       const cleared = writeClearance(state, permission) !== undefined;
-      // Binding its card and the captain's click wait on the clearance alone.
+      // Binding its card and the person's click wait on the clearance alone.
       if (permission.state === "requested" && !cleared) return true;
       const starts =
         permission.state === "approved" ||
@@ -1142,17 +1142,17 @@ export function effectsAwaitingClearance(
   });
 }
 /**
- * INF-11911: why this prerequisite publication cannot start at `head`, or
- * undefined when it can. The captain's approval is tied to the task's
+ * Why this prerequisite publication cannot start at `head`, or
+ * undefined when it can. The person's approval is tied to the task's
  * project and branch (docs/delivery-rigor.md): `current` is the branch the
  * version is published from, the one the working copy has checked out or
  * open_change names, never only the task record's. At the version the
- * captain was asked about, an unused approval starts once the reviewer
+ * person was asked about, an unused approval starts once the reviewer
  * cleared this exact effect, and a failed one may be retried once the code
  * there is cleared, since a new request for a covered branch is refused. At
  * a later version, an approval already approved, published or failed starts
  * once the reviewer clears the code there: the effect's destination and
- * audience were cleared when the captain was asked, and only the code
+ * audience were cleared when the person was asked, and only the code
  * changed. A publication of the branch with no known outcome holds it.
  */
 export function branchPublicationRefusal(
@@ -1163,15 +1163,15 @@ export function branchPublicationRefusal(
 ): string | undefined {
   const { request } = permission;
   if (request.kind !== "effect" || !request.prerequisitePublication || !request.publication)
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `${request.id} is not a prerequisite publication of a named branch.`;
   const { publication } = request;
   if (current?.repoId !== publication.repoId || current.branch !== publication.branch)
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The approval ${request.id} publishes ${publication.branch} of its project, and this version is published from ${current?.branch ?? "no branch"}${current && current.repoId !== publication.repoId ? " of another project" : ""}. Another branch or project asks with a new request.`;
   const unresolved = unresolvedPublication(state, publication);
   if (unresolved)
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The publication ${unresolved.request.id} of ${publication.branch} has no known outcome. Read the host and record its outcome before another publication; never repeat it.`;
   const asked = request.head === head;
   if (
@@ -1179,7 +1179,7 @@ export function branchPublicationRefusal(
       ? !["approved", "failed"].includes(permission.state)
       : !BRANCH_APPROVAL_STATES.includes(permission.state)
   )
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return permission.state === "succeeded"
       ? `The approval ${request.id} already published ${publication.branch} at ${head}; publish again only at a later version.`
       : `The approval ${request.id} is ${permission.state}, so it publishes nothing. Ask with a new request.`;
@@ -1188,7 +1188,7 @@ export function branchPublicationRefusal(
       ? validationEffectClearance(state, head, request)
       : validationCodeClearance(state, head);
   if (!cleared)
-    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    // i18n-exempt: served only to the helper as its report tool's refusal
     return `The reviewer must clear the code${asked && permission.state === "approved" ? ` and this exact action ${request.id}` : ""} at version ${head} before ${publication.branch} is published there under ${request.id}. Hand this version to review and start the publication once it is cleared.`;
   return undefined;
 }

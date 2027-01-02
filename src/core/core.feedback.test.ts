@@ -21,7 +21,7 @@ import type { startConnection } from "./connection/connection";
 import { claimLink } from "./devices/dial";
 import { type Core, startCore } from "./index";
 import { noticeCardId } from "./orchestrator/answerDelivery";
-import { FIRSTMATE_FAILURE_CARD_ID } from "./orchestrator/hostCards";
+import { GM_FAILURE_CARD_ID } from "./orchestrator/hostCards";
 import { FEEDBACK_REQUEST_NOTE } from "./orchestrator/wakes";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { FEEDBACK_FROM_APP_VIA } from "./storage/askStore";
@@ -30,48 +30,48 @@ import { seedTask } from "./tasks/seedTask";
 
 /**
  * Intent: the approved /feedback plan's intake - a message that starts with
- * /feedback, typed in the main message box or a task's crewmate tab, on the
- * desktop or a paired phone, reaches the first mate as a feedback request,
- * never the task's crewmate. And the captain's approved part
- * feedback-when-stuck of INF-11615's plan: "When the first mate's latest
- * turn failed, or its last answer is missing and the app shows 'Your first
- * mate may have missed your message', a /feedback message starts the
+ * /feedback, typed in the main message box or a task's helper tab, on the
+ * desktop or a paired phone, reaches the GM as a feedback request,
+ * never the task's helper. And the person's approved part
+ * feedback-when-stuck of a plan: "When the GM's latest
+ * turn failed, or its last answer is missing and the app shows 'Your
+ * GM may have missed your message', a /feedback message starts the
  * feedback task from the app ... with the words verbatim and where they were
- * typed ... A healthy first mate still handles /feedback. Every message box
+ * typed ... A healthy GM still handles /feedback. Every message box
  * and the phone take the same path." The whole core over its real
- * connection; the first mate's model is the stand-in, which answers each
+ * connection; the GM's model is the stand-in, which answers each
  * message with a note (healthy), one message in words alone (its answer
  * missing), or refuses every request (its turn failed).
  */
 
-/** A message the stand-in first mate answers only in cut words, its retry too. */
+/** A message the stand-in GM answers only in cut words, its retry too. */
 const CUT_MARKER = "what is the status of the offline reviews";
 
 const answersInCutWords: Scenario = Object.assign(
   () =>
-    ({ body, isFirstmate, wantsStream }: Parameters<ReturnType<Scenario>>[0]) => {
-      if (!isFirstmate || !wantsStream) return undefined;
+    ({ body, isGm, wantsStream }: Parameters<ReturnType<Scenario>>[0]) => {
+      if (!isGm || !wantsStream) return undefined;
       const { user } = sinceLastUser(body);
       return user.includes(CUT_MARKER) ? { text: "The next step is" } : undefined;
     },
   { answersFirst: true as const },
 );
 
-/** A message the stand-in first mate answers by starting work, a few seconds late. */
+/** A message the stand-in GM answers by starting work, a few seconds late. */
 const SLOW_MARKER = "survey the harbour once the tide turns";
 const SLOW_TASK_TITLE = "Survey the harbour";
 
 const startsWorkLate: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
     if (!user.includes(SLOW_MARKER)) return undefined;
     if (results.length > 0) return { text: "Started the survey." };
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: { title: SLOW_TASK_TITLE, goal: "Survey the harbour.", user_words: SLOW_MARKER },
         },
       ],
@@ -79,11 +79,11 @@ const startsWorkLate: Scenario =
     };
   };
 
-/** A healthy first mate: every other message gets a note, so none ends unanswered. */
+/** A healthy GM: every other message gets a note, so none ends unanswered. */
 const answersWithANote: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { results } = sinceLastUser(body);
     if (results.length > 0) return { text: "Noted." };
     return {
@@ -91,7 +91,7 @@ const answersWithANote: Scenario =
     };
   };
 
-describe("a /feedback message reaches the first mate from every message box", () => {
+describe("a /feedback message reaches the GM from every message box", () => {
   let userDataDir: string;
   let core: Core;
   let mock: MockProviderServer;
@@ -114,7 +114,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   afterAll(async () => {
     await connection?.close();
-    // A start the first mate asked for runs behind its answer and can still be making the task's
+    // A start the GM asked for runs behind its answer and can still be making the task's
     // working copy here; the core's stop does not wait for it, so it would make the worktrees
     // folder again after the user data folder is removed.
     for (const task of core?.services.tasks.list() ?? [])
@@ -127,7 +127,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     else process.env.PI_OFFLINE = offline;
   }, 30_000);
 
-  /** The first mate's requests after `from` that carry `words`, once its turn has ended. */
+  /** The GM's requests after `from` that carry `words`, once its turn has ended. */
   async function servedAfter(from: number, words: string): Promise<string[]> {
     let found: string[] = [];
     await waitFor(() => {
@@ -135,7 +135,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
         .requestBodies()
         .slice(from)
         .filter((body) => body.includes(words));
-      return found.length > 0 && !core.services.firstmate.isBusy();
+      return found.length > 0 && !core.services.gm.isBusy();
     }, 60_000);
     return found;
   }
@@ -145,34 +145,34 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   it("serves an ordinary message without the feedback note, and a /feedback one with it", async () => {
     const plain = mock.requestBodies().length;
-    await core.dispatch("inf:converse", ["the build looks slow today"]);
+    await core.dispatch("gm:converse", ["the build looks slow today"]);
     const ordinary = await servedAfter(plain, "the build looks slow today");
     expect(ordinary.some((body) => body.includes(note))).toBe(false);
 
     const typed = "/Feedback the merge card never showed its checks";
     const before = mock.requestBodies().length;
-    await core.dispatch("inf:converse", [typed]);
+    await core.dispatch("gm:converse", [typed]);
     const served = await servedAfter(before, typed);
     expect(served.some((body) => body.includes(note))).toBe(true);
-    // A healthy first mate keeps /feedback: the app starts nothing itself.
+    // A healthy GM keeps /feedback: the app starts nothing itself.
     expect(
       core.services.tasks.list().filter((task) => task.title === m.feedbackTaskTitle()),
     ).toEqual([]);
   }, 120_000);
 
-  it("sends a phone's /feedback in a task's crewmate tab to the first mate, not the crewmate", async () => {
+  it("sends a phone's /feedback in a task's helper tab to the GM, not the helper", async () => {
     seedTask(core.services.tasks, {
       id: "feedback-intake-task",
       title: "Speed up the build",
       status: "completed",
     });
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     try {
-      // An ordinary line to a closed task is refused: it would be the crewmate's.
-      const refused = await phone.invoke("inf:task:steer", [
+      // An ordinary line to a closed task is refused: it would be the helper's.
+      const refused = await phone.invoke("gm:task:steer", [
         "feedback-intake-task",
         "please try again",
       ]);
@@ -180,18 +180,18 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
       const typed = "/feedback the helper tab lost my words";
       const before = mock.requestBodies().length;
-      expect(await phone.invoke("inf:task:steer", ["feedback-intake-task", typed])).toEqual({
+      expect(await phone.invoke("gm:task:steer", ["feedback-intake-task", typed])).toEqual({
         ok: true,
       });
       const served = await servedAfter(before, typed);
       expect(served.some((body) => body.includes(note))).toBe(true);
     } finally {
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
       await phone.closed;
     }
   }, 120_000);
 
-  const firstmateServed = (words: string) =>
+  const gmServed = (words: string) =>
     mock
       .requestBodies()
       .some((body) => body.includes(words) && body.includes(FEEDBACK_REQUEST_NOTE));
@@ -217,13 +217,13 @@ describe("a /feedback message reaches the first mate from every message box", ()
     expect(ask?.delivery).toBe("covered");
     // The task is the message's own work whatever its start time, as a spawn is.
     expect(core.services.tasks.capture.askCoverage([ask?.id ?? ""]).acted.has(task.id)).toBe(true);
-    // The first mate was never handed the words; the crewmate's brief carries them.
-    expect(firstmateServed(words)).toBe(false);
+    // The GM was never handed the words; the helper's brief carries them.
+    expect(gmServed(words)).toBe(false);
   }
 
   it("starts the task once the newest message's answer went missing and its notice is up", async () => {
     const before = core.services.tasks.capture.latestAskId();
-    await core.dispatch("inf:converse", [CUT_MARKER]);
+    await core.dispatch("gm:converse", [CUT_MARKER]);
     let askId: string | undefined;
     await waitFor(() => {
       askId = core.services.tasks.capture.latestAskId();
@@ -235,7 +235,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     }, 90_000);
 
     const typed = "/feedback my GM keeps cutting its answers after the first line";
-    await core.dispatch("inf:converse", [typed]);
+    await core.dispatch("gm:converse", [typed]);
     const task = await startedFor(typed);
     expectStartedByApp(task, typed, "in the main message box");
     expect(task.intent?.constraints?.map((each) => each.text).join("\n")).toContain(
@@ -246,7 +246,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     // A reply under the notice itself takes the same path.
     const notice = noticeCardId(askId ?? "");
     const replied = "/feedback the missed-message card came back for every message";
-    core.dispatch("inf:cards:reply", [notice, { text: replied }, undefined]);
+    core.dispatch("gm:cards:reply", [notice, { text: replied }, undefined]);
     expectStartedByApp(
       await startedFor(replied),
       replied,
@@ -254,17 +254,17 @@ describe("a /feedback message reaches the first mate from every message box", ()
     );
   }, 180_000);
 
-  it("starts the task while the first mate's latest turn failed, from a phone's crewmate tab too", async () => {
-    mock.failFirstmate(true);
+  it("starts the task while the GM's latest turn failed, from a phone's helper tab too", async () => {
+    mock.failGm(true);
     try {
-      await core.dispatch("inf:converse", ["are you there"]);
+      await core.dispatch("gm:converse", ["are you there"]);
       await waitFor(
-        () => core.services.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID) !== undefined,
+        () => core.services.supervisor.cards.get(GM_FAILURE_CARD_ID) !== undefined,
         60_000,
       );
 
       const typed = "/Feedback every message I send fails";
-      await core.dispatch("inf:converse", [typed]);
+      await core.dispatch("gm:converse", [typed]);
       const task = await startedFor(typed);
       expectStartedByApp(task, typed, "in the main message box");
       expect(task.intent?.constraints?.map((each) => each.text).join("\n")).toContain(
@@ -276,13 +276,13 @@ describe("a /feedback message reaches the first mate from every message box", ()
         title: "Tidy the release notes",
         status: "completed",
       });
-      const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+      const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
       const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
       const phone = await connectClient(grant, { system: { system: "ios" } });
       try {
         const fromPhone = "/feedback the helper tab cannot reach anyone";
-        expect(await phone.invoke("inf:task:steer", ["feedback-stuck-task", fromPhone])).toEqual({
+        expect(await phone.invoke("gm:task:steer", ["feedback-stuck-task", fromPhone])).toEqual({
           ok: true,
         });
         const key = core.services.tasks.get("feedback-stuck-task")?.key;
@@ -292,33 +292,33 @@ describe("a /feedback message reaches the first mate from every message box", ()
           "from a phone or iPad (iPhone)",
         );
       } finally {
-        await core.dispatch("inf:devices:remove", [grant.deviceId]);
+        await core.dispatch("gm:devices:remove", [grant.deviceId]);
         await phone.closed;
       }
     } finally {
-      mock.failFirstmate(false);
+      mock.failGm(false);
     }
   }, 180_000);
 
   // A turn already running keeps crediting its own message, not the /feedback the app took.
   it("leaves a running turn's work on that turn's message when the app takes a /feedback", async () => {
-    mock.failFirstmate(true);
+    mock.failGm(true);
     try {
       const asked = mock.requestBodies().length;
-      await core.dispatch("inf:converse", ["anyone on deck"]);
+      await core.dispatch("gm:converse", ["anyone on deck"]);
       // The test before leaves its failure card up, so the card alone does not say this turn failed.
       await waitFor(
         () =>
           mock.requestBodies().length > asked &&
-          !core.services.firstmate.isBusy() &&
-          core.services.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID) !== undefined,
+          !core.services.gm.isBusy() &&
+          core.services.supervisor.cards.get(GM_FAILURE_CARD_ID) !== undefined,
         60_000,
       );
     } finally {
-      mock.failFirstmate(false);
+      mock.failGm(false);
     }
     const from = mock.requestBodies().length;
-    await core.dispatch("inf:converse", [SLOW_MARKER]);
+    await core.dispatch("gm:converse", [SLOW_MARKER]);
     await waitFor(
       () =>
         mock
@@ -327,40 +327,40 @@ describe("a /feedback message reaches the first mate from every message box", ()
           .some((body) => body.includes(SLOW_MARKER)),
       30_000,
     );
-    const slow = core.services.tasks.capture.latestFirstmateAsk();
+    const slow = core.services.tasks.capture.latestGmAsk();
     expect(slow?.text).toBe(SLOW_MARKER);
 
     const typed = "/feedback a turn was still running";
-    await core.dispatch("inf:converse", [typed]);
+    await core.dispatch("gm:converse", [typed]);
     await startedFor(typed);
     let spawned: TaskRecord | undefined;
     await waitFor(() => {
       spawned = core.services.tasks.list().find((task) => task.title === SLOW_TASK_TITLE);
-      return spawned !== undefined && !core.services.firstmate.isBusy();
+      return spawned !== undefined && !core.services.gm.isBusy();
     }, 60_000);
     expect(core.services.tasks.capture.getAsk(slow?.id ?? "")?.taskId).toBe(spawned?.id);
   }, 180_000);
 
   // docs/feedback.md: turning the Feedback runbook off stops feedback tasks, the command stays.
-  it("starts nothing while the Feedback runbook is off, and hands the words to the first mate", async () => {
-    await core.dispatch("inf:settings:runbooks:set", ["feedback", false]);
-    mock.failFirstmate(true);
+  it("starts nothing while the Feedback runbook is off, and hands the words to the GM", async () => {
+    await core.dispatch("gm:settings:runbooks:set", ["feedback", false]);
+    mock.failGm(true);
     try {
-      await core.dispatch("inf:converse", ["are you still there"]);
+      await core.dispatch("gm:converse", ["are you still there"]);
       await waitFor(
-        () => core.services.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID) !== undefined,
+        () => core.services.supervisor.cards.get(GM_FAILURE_CARD_ID) !== undefined,
         60_000,
       );
       const typed = "/feedback with the runbook off";
       const from = mock.requestBodies().length;
-      await core.dispatch("inf:converse", [typed]);
+      await core.dispatch("gm:converse", [typed]);
       expect(await servedAfter(from, typed)).not.toEqual([]);
       expect(core.services.tasks.list().filter((task) => task.intent?.userWords === typed)).toEqual(
         [],
       );
     } finally {
-      mock.failFirstmate(false);
-      await core.dispatch("inf:settings:runbooks:set", ["feedback", true]);
+      mock.failGm(false);
+      await core.dispatch("gm:settings:runbooks:set", ["feedback", true]);
     }
   }, 180_000);
 });

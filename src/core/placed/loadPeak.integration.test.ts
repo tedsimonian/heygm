@@ -17,7 +17,7 @@ const exec = promisify(execFile);
 
 vi.setConfig({ testTimeout: 35_000 });
 
-// INF-10486 part run-peak-line, the captain's pick "callers can size later runs from what
+// An earlier task part run-peak-line, the person's pick "callers can size later runs from what
 // they used" (#740): when a declared run's program ends, its wrapper prints one line on
 // standard error, after the program's own output, naming the peak the line measured beside
 // the declaration, and the run's release entry carries the same figure.
@@ -92,16 +92,16 @@ async function setup(readings: boolean) {
     keysDir: join(dir, "keys"),
   });
   stops.push(() => channel.close());
-  const shell = channel.grant("INF-10498", { load: line.forTask("INF-10498") });
+  const shell = channel.grant("HGM-10498", { load: line.forTask("HGM-10498") });
   const journal = () => readLoadJournal(dir);
   const groups = () =>
     line
-      .forTask("INF-10498")
+      .forTask("HGM-10498")
       .groups()
       .map((group) => group.id);
   /** Hands the line readings of the process table until one lists the task's running group. */
   const measure = async () => {
-    const [held] = line.forTask("INF-10498").groups();
+    const [held] = line.forTask("HGM-10498").groups();
     expect(held?.state).toBe("running");
     await expect
       .poll(
@@ -176,7 +176,7 @@ function run(
   };
 }
 
-/** A Mac's reading counts graphics and compressed memory (INF-17878); Linux's is resident memory. */
+/** A Mac's reading counts graphics and compressed memory; Linux's is resident memory. */
 const COUNTED =
   process.platform === "darwin"
     ? "summed memory, graphics and compressed memory included,"

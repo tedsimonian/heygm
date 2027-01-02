@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { checkCodexCli, parseCodexVersion } from "./codexCli";
 
 /**
- * The Codex CLI the person installed (INF-5478's plan, piece 1:
+ * The Codex CLI the person installed (a plan, piece 1:
  * docs/codex-client.md): found on the search path first, and refused below
  * the oldest version that names each saved reset, as an update rather than
  * an install.

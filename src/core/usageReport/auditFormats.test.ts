@@ -7,7 +7,7 @@ const OPENAI_KEY = ["sk-live", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c"].join("-");
 const GITHUB_KEY = ["ghp", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e"].join("_");
 
 /**
- * Formal verification, bounded check. The rule, from the captain's answer
+ * Formal verification, bounded check. The rule, from the person's answer
  * "follow" on what the audit stream carries (docs/audit-stream.md): a whole
  * address, a downloaded file's name or a call's input leaves only where the
  * managed setup turns on a tool's details, and even then no sign-in part or
@@ -85,7 +85,7 @@ const BASE = {
   id: "3f0c1d2e-0000-4000-8000-000000000001",
   at: Date.UTC(2026, 11, 9, 16, 0),
   task: { id: "t1", key: "ACME-12" },
-  role: "crewmate",
+  role: "helper",
   harness: "claude",
 } as const;
 

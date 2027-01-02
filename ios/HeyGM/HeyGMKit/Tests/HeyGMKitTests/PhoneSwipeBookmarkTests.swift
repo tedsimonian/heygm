@@ -2,9 +2,9 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-10660's approved bookmark: it slides out from behind the card's trailing edge with 14 points kept under the
+/// An earlier task's approved bookmark: it slides out from behind the card's trailing edge with 14 points kept under the
 /// card, and its outer end stays 10 points inside the stage measured through the lean, so the label never leaves the
-/// screen during a throw (the captain: the stamp "get[s] hidden off screen very quickly").
+/// screen during a throw (the person: the stamp "get[s] hidden off screen very quickly").
 @Suite struct PhoneSwipeBookmarkTests {
     /// Where a point of the card lands on screen once the card leans `degrees` about a foot's centre: the screen's
     /// y grows downward, so a positive angle turns the card clockwise, as SwiftUI's `rotationEffect` does.

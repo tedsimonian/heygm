@@ -535,12 +535,12 @@ export class PhonePushes {
  * only the computer's own: a phone follows its own notification setting,
  * which hands no registration while it is off. The phone
  * sender holds each moment while someone is at a computer that shows this
- * first mate and sends it once nobody is (`PhoneHold`).
+ * GM and sends it once nobody is (`PhoneHold`).
  */
 export function cardNotifiers(options: {
   remoteAccessSignal?: () => AbortSignal;
   notifications: HostNotifications;
-  /** Whether someone is at a computer that shows this first mate, and when the last word of it ends. */
+  /** Whether someone is at a computer that shows this GM, and when the last word of it ends. */
   someoneHere: Pick<SomeoneHere, "any" | "readsOwn" | "onLeft">;
   /** The Notifications switch (Settings -> General), which only the computer's own notifications follow. */
   switchedOn: () => boolean;
@@ -649,7 +649,7 @@ export function cardNotifiers(options: {
       phone.observe(cards);
       hold.observe(cards);
       // Withdrawals go whether or not someone is at a computer: that is
-      // where the captain sees the cards whose notifications the phone removes.
+      // where the person sees the cards whose notifications the phone removes.
       pushes.observe(cards);
     },
     // A home paused mid-move starts no pass, so nothing writes the record it hands on.

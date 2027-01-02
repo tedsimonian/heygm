@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LaunchMarks, StartTimings } from "./startTimings";
 
-// INF-9443 / INF-9464: write each core start step's duration to run.log
+// Write each core start step's duration to run.log
 // via `[start] <step>: <ms> ms` and `[start] total: <ms> ms`.
 
 describe("StartTimings", () => {
@@ -55,9 +55,9 @@ describe("LaunchMarks", () => {
     marks.mark("appReady");
     marks.mark("windowCreated");
     marks.mark("firstFrame");
-    marks.mark("firstMateConnected");
-    // A first mate that welcomes the window again is not the launch.
-    marks.mark("firstMateConnected");
+    marks.mark("gmConnected");
+    // A GM that welcomes the window again is not the launch.
+    marks.mark("gmConnected");
 
     expect(lines).toEqual([
       "[launch] app ready: 412 ms",

@@ -26,7 +26,7 @@ import {
 } from "./placementEngine";
 import { type RoutePreview, type RouteResult, Router } from "./router";
 
-/** INF-396: a hand-built reading takes its figure from the core function, never a typed number. */
+/** A hand-built reading takes its figure from the core function, never a typed number. */
 function figured(candidate: PlacementCandidate): PlacementCandidate {
   const reading = candidate.resources;
   if (reading.status !== "fresh") return candidate;
@@ -38,7 +38,7 @@ function figured(candidate: PlacementCandidate): PlacementCandidate {
 const KIB = 1024;
 
 /**
- * FI3-1733: a new task in an Automatic project waited for "a compatible
+ * A new task in an Automatic project waited for "a compatible
  * computer with room to start" on a 24 GiB Mac in ordinary use. The reading
  * is that Mac's own, as Electron's process.getSystemMemoryInfo() reported it
  * in KiB (SCR-380): macOS keeps almost no page empty, and hands back cached
@@ -111,7 +111,7 @@ describe("evaluatePlacement on a Mac in ordinary use", () => {
 });
 
 /**
- * INF-1456: a person added an Intel Mac mini beside their Apple-silicon
+ * A person added an Intel Mac mini beside their Apple-silicon
  * MacBook and expected Automatic to use it. Their project declared no
  * computer requirements, so the chip was filled from the MacBook's own and
  * the mini was refused at every start, with nothing said but one line in
@@ -188,8 +188,8 @@ describe("leftOutComputers on a project that declares no computer requirements",
 });
 
 /**
- * INF-25 (recreated from FI3-1762, found on FI3-1757): a wait said "room"
- * whatever refused it, so the captain looked at free memory and Firstmate
+ * An earlier task (recreated from an earlier task, found on an earlier task): a wait said "room"
+ * whatever refused it, so the person looked at free memory and GM
  * guessed at the cause. A wait now names the check, read from the same
  * evaluation that refused the start.
  */
@@ -199,7 +199,7 @@ describe("placementWait names the check that refused a start", () => {
     workingCopy: true,
   });
   const fresh = thisMac.resources as Extract<PlacementCandidate["resources"], { status: "fresh" }>;
-  /** This Mac with its reading changed as FI3-1757 measured it during another task's commands. */
+  /** This Mac with its reading changed as an earlier task measured it during another task's commands. */
   const busy = (
     cpu: Partial<typeof fresh.observation.cpu>,
     memory: Partial<typeof fresh.observation.memory> = {},
@@ -240,7 +240,7 @@ describe("placementWait names the check that refused a start", () => {
   };
 
   it("names processing capacity while another task's lint holds every core", () => {
-    // FI3-1756's tries fell inside FI3-1755's lint, which read 0% idle.
+    // An earlier task's tries fell inside an earlier task's lint, which read 0% idle.
     const { kind, words } = waitFor([busy({ idleFraction: 0 }), olderMacMini]);
     expect(kind).toBe("room");
     expect(words).toContain("processing capacity");
@@ -256,7 +256,7 @@ describe("placementWait names the check that refused a start", () => {
   });
 
   it("names the room set aside for tasks that are starting when this Mac's own reading has room", () => {
-    // FI3-1741's shape: two standard starts leave 0.8 of this Mac's 4.8 GiB.
+    // An earlier task's shape: two standard starts leave 0.8 of this Mac's 4.8 GiB.
     expect(waitFor([thisMac], [starting("prepare:footer"), starting("prepare:totals")])).toEqual(
       HELD_ROOM_WAIT,
     );
@@ -281,7 +281,7 @@ describe("placementWait names the check that refused a start", () => {
     expect(waitFor([noModel])).toEqual(MODEL_WAIT);
   });
 
-  // INF-7765: a wait reads in the person's chosen language wherever it is
+  // A wait reads in the person's chosen language wherever it is
   // shown, from the fact saved beside its English.
   it("words the wait in the person's chosen language", () => {
     const german = (wait: PlacementWait) =>
@@ -348,7 +348,7 @@ describe("a computer refused for its connection", () => {
 });
 
 /**
- * INF-213, the build approved on INF-212: count a Mac's inactive memory while
+ * The build approved on an earlier task: count a Mac's inactive memory while
  * macOS reports normal pressure, and none once it warns. The page counts are
  * the real 4:10:05 PM reading of this MacBook (16 KiB pages, 24 GiB installed).
  */
@@ -503,7 +503,7 @@ describe("evaluatePlacement does not shrink the Mac mini's room", () => {
 });
 
 /**
- * INF-396: Automatic's room starts from the figure on the reading. A missing
+ * Automatic's room starts from the figure on the reading. A missing
  * figure is refused, and a figure above installed memory is not a reading.
  */
 describe("evaluatePlacement reads the one memory figure", () => {
@@ -540,7 +540,7 @@ describe("evaluatePlacement reads the one memory figure", () => {
   });
 });
 
-/** INF-1870 approved: model-first, Automatic-only locality, never an admission bypass. */
+/** An earlier task approved: model-first, Automatic-only locality, never an admission bypass. */
 describe("the basis computer's soft preference", () => {
   const requirements = resolvePlacementRequirements({
     home: { system: "macos", chip: "arm64" },
@@ -672,8 +672,8 @@ describe("the basis computer's soft preference", () => {
   });
 });
 
-// INF-1729, direction A: the decision model picks among the computers that
-// can run the task, reading the captain's standing directions; the app keeps
+// The decision model picks among the computers that
+// can run the task, reading the person's standing directions; the app keeps
 // every hard fact and falls back to the ordinary rules.
 describe("the decision model's pick", () => {
   const requirements = resolvePlacementRequirements({
@@ -767,7 +767,7 @@ describe("the decision model's pick", () => {
 });
 
 /**
- * INF-10678's rule, checked over every case up to its bound: no answer of the
+ * An earlier task's rule, checked over every case up to its bound: no answer of the
  * computer question starts work on a computer with a hard refusal - out of
  * reach, a missing program, no project access, the wrong system, a model held
  * for its level, or a binding to another computer. Three computers, each in
@@ -874,7 +874,7 @@ describe("no pick starts work on a computer with a hard refusal", () => {
 /**
  * A premium ask whose brief carries pictures, on Automatic, when no computer
  * can serve premium now: its held route names the pictures, so Task Details
- * says no premium model reads them and the first mate hears no reset starts
+ * says no premium model reads them and the GM hears no reset starts
  * it, only when no computer's reset can start it.
  */
 describe("the route a premium ask with pictures holds on", () => {
@@ -912,11 +912,11 @@ describe("the route a premium ask with pictures holds on", () => {
   });
 });
 
-// INF-1389: the captain named Fable for a task, and Automatic started it on a
+// The person named Fable for a task, and Automatic started it on a
 // Mac mini with no Fable sign-in, on another model, with the routing record's
 // "requested pin ... is not available; ignoring it" as the only trace. A named
 // model now runs only on a computer that serves it, or the task waits.
-describe("a model the captain named", () => {
+describe("a model the person named", () => {
   const requirements = resolvePlacementRequirements({
     home: { system: "macos", chip: "arm64" },
     workingCopy: true,
@@ -964,7 +964,7 @@ describe("a model the captain named", () => {
         { placed: { work: [], samples: [], charges: {} } },
       ) ?? null;
     const exact = previewOn([{ provider: "anthropic-claude", id: "claude-fable-5" }]);
-    const collision = previewOn([{ provider: "fm-custom-0123456789abcdef", id: named }]);
+    const collision = previewOn([{ provider: "gm-custom-0123456789abcdef", id: named }]);
     expect([exact?.named?.served, collision?.named?.served]).toEqual([true, true]);
     for (const [first, second] of [
       [exact, collision],
@@ -1058,7 +1058,7 @@ describe("a model the captain named", () => {
 });
 
 /**
- * INF-9012: an Automatic task for a project whose host refused this
+ * An Automatic task for a project whose host refused this
  * computer's read for want of a sign-in waited with no card, since nothing
  * read that refusal. The computer a task waits on for its own sign-in is one
  * refused for that sign-in alone, this computer first.

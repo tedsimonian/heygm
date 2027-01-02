@@ -19,23 +19,23 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The goal's frame-timing journeys (INF-10376): "Macrobenchmark journeys record frame timing for an idle 24-crew scene,
+ * The goal's frame-timing journeys: "Macrobenchmark journeys record frame timing for an idle 24-studio scene,
  * a card swipe and a Tasks scroll". The scene draws on its own thread, outside Compose's frames, so its journey reads
- * the renderer's own `CrewScene#frame` sections; the card swipe and the Tasks scroll read Compose's frames.
+ * the renderer's own `StudioScene#frame` sections; the card swipe and the Tasks scroll read Compose's frames.
  */
 @OptIn(ExperimentalMetricApi::class)
 @RunWith(AndroidJUnit4::class)
 class HomeBenchmarks {
     @get:Rule val rule = MacrobenchmarkRule()
 
-    @Test fun idleCrewScene() {
+    @Test fun idleStudioScene() {
         TestHome.require()
         rule.measureRepeated(
             packageName = TestHome.PACKAGE,
             metrics = listOf(
-                TraceSectionMetric("CrewScene#frame", TraceSectionMetric.Mode.Average),
-                TraceSectionMetric("CrewScene#frame", TraceSectionMetric.Mode.Max),
-                TraceSectionMetric("CrewScene#frame", TraceSectionMetric.Mode.Count),
+                TraceSectionMetric("StudioScene#frame", TraceSectionMetric.Mode.Average),
+                TraceSectionMetric("StudioScene#frame", TraceSectionMetric.Mode.Max),
+                TraceSectionMetric("StudioScene#frame", TraceSectionMetric.Mode.Count),
             ),
             compilationMode = CompilationMode.Partial(),
             // Cold: a process already running when the trace starts records the renderer's sections only some of the
@@ -45,7 +45,7 @@ class HomeBenchmarks {
             iterations = 5,
             setupBlock = {
                 join()
-                // Seeds 24 crewmates and raises one card, which the journey answers so the stage holds the scene alone.
+                // Seeds 24 helpers and raises one card, which the journey answers so the stage holds the scene alone.
                 TestHome.post("scene-drift-card")
                 clearStage()
                 pressHome()
@@ -91,7 +91,7 @@ class HomeBenchmarks {
             iterations = 5,
             setupBlock = {
                 join()
-                // 24 working crewmates fill Tasks past one screen; the card it raises is answered so Home is clear.
+                // 24 working helpers fill Tasks past one screen; the card it raises is answered so Home is clear.
                 TestHome.postOnce("scene-drift-card")
                 clearStage()
                 pressHome()
@@ -108,7 +108,7 @@ class HomeBenchmarks {
     }
 
     /**
-     * INF-17652's approved plan: "a timed arrival and a sent choice on request". The UI thread's work in one frame is its
+     * An approved plan: "a timed arrival and a sent choice on request". The UI thread's work in one frame is its
      * `Choreographer#doFrame` section, whose longest is held to 16.7 ms (docs/android/ui-thread.md).
      */
     private val holds = listOf(FrameTimingMetric(), TraceSectionMetric("Choreographer#doFrame%", TraceSectionMetric.Mode.Max))

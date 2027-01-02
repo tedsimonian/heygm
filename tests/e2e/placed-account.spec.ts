@@ -3,16 +3,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { joinHome } from "../../src/core/workMode/join";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -20,14 +19,15 @@ import { served } from "./providerRequest";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { readSavedData } from "./savedData";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * The account a task started on a computer that runs work runs on (INF-8661
- * part 3; docs/helper.md, "A task's model"): one rule chooses it on every
+ * The account a task started on a computer that runs work runs on (an earlier task
+ * part 3; docs/work-mode.md, "A task's model"): one rule chooses it on every
  * computer, so a project that runs on the Mac mini starts its task on the
  * account that rule picks among the Mac mini's own sign-ins - the one
- * preferred for crew work there - never on this Mac's, and the home's
+ * preferred for studio work there - never on this Mac's, and the home's
  * record of the start names that account of that computer.
  *
  * The home is the built app; the computer is the helper as the work mode
@@ -39,14 +39,14 @@ const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) +
 const GROK = starterFor("xai", "medium");
 /** This Mac's own Grok key. */
 const HOME_KEY = "disposable-key-home";
-/** The Mac mini's two Grok keys; the second is the one it prefers for crew work. */
+/** The Mac mini's two Grok keys; the second is the one it prefers for studio work. */
 const THERE = [
   { id: "acct_there_a", label: "Studio A", key: "disposable-key-there-a" },
   { id: "acct_there_b", label: "Studio B", key: "disposable-key-there-b" },
 ] as const;
 const PREFERRED = THERE[1];
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
   await Promise.all(runs.splice(0).map((run) => run.stop()));
@@ -69,7 +69,7 @@ function projectWithOrigin(): string {
   return website;
 }
 
-/** Grok keys in `dir`'s account store, `pinned` the one preferred for crew work. */
+/** Grok keys in `dir`'s account store, `pinned` the one preferred for studio work. */
 function seedGrokKeys(
   dir: string,
   keys: readonly { id: string; label: string; key: string }[],
@@ -93,7 +93,7 @@ function seedGrokKeys(
   );
 }
 
-/** The stand-in's models, with Grok's crew model answering there too. */
+/** The stand-in's models, with Grok's studio model answering there too. */
 function grokModels(port: number): string {
   const config = JSON.parse(mockModelsJson(port));
   config.providers.xai = {
@@ -140,7 +140,7 @@ async function homeAndComputer() {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+  const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
   await expect
@@ -149,12 +149,12 @@ async function homeAndComputer() {
   return { app, page: app.page, deviceId: joined.grant.deviceId };
 }
 
-/** The captain's words, answered by a Firstmate turn that makes `calls`. */
+/** The person's words, answered by a GM turn that makes `calls`. */
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -195,10 +195,10 @@ test("a task started on a computer that runs work runs on the account the one ru
     { path: projectWithOrigin(), device: deviceId },
   );
 
-  // e2e-typed-words: the captain asks for a task in the project that runs on the Mac mini
+  // e2e-typed-words: the person asks for a task in the project that runs on the Mac mini
   await ask(app, "Fix the footer in website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the footer",
         goal: "The footer is fixed.",
@@ -241,12 +241,12 @@ test("a task started on a computer that runs work runs on the account the one ru
   });
   expect(recorded.task).toBe(PREFERRED.id);
 
-  // The ledger row: the crewmate's start compared the Mac mini's own accounts
+  // The ledger row: the helper's start compared the Mac mini's own accounts
   // once, kept by that computer's key, and picked the preferred one. Other
   // rows are this Mac's own decision models, which run here on its account.
-  const crewChoices = recorded.choices.filter((row) => row.facts.computer === deviceId);
-  expect(crewChoices).toHaveLength(1);
-  const [choice] = crewChoices;
+  const studioChoices = recorded.choices.filter((row) => row.facts.computer === deviceId);
+  expect(studioChoices).toHaveLength(1);
+  const [choice] = studioChoices;
   expect(choice?.accountId).toBe(there);
   expect(choice?.facts).toMatchObject({ kind: "account-candidates", pinned: true });
   const compared = (choice?.facts.candidates ?? []) as { accountId: string; status: string }[];
@@ -258,7 +258,7 @@ test("a task started on a computer that runs work runs on the account the one ru
     recorded.choices.filter((row) => row !== choice).map((row) => row.accountId),
   ).not.toContain(there);
 
-  // The crewmate's turn ran there on that account's own key, never on the
+  // The helper's turn ran there on that account's own key, never on the
   // Mac mini's other one.
   expect(keysAsked(app).filter((key) => key !== HOME_KEY)).toEqual([PREFERRED.key]);
 });

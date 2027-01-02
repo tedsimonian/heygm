@@ -1,12 +1,12 @@
 /**
- * INF-8232's plan, part 3 ("Give a GitHub write one tool rule and one
- * approval card"): a crewmate's github_write that the app keeps goes to the
+ * A plan, part 3 ("Give a GitHub write one tool rule and one
+ * approval card"): a helper's github_write that the app keeps goes to the
  * write action of the connection serving its sign-in, so it asks on the
  * app's approval card under the integrations' typed yeses, and the next
  * write a yes covers goes with no card through either tool. A yes from the
- * action gate passes no write; a write that asks needs the crewmate's
+ * action gate passes no write; a write that asks needs the helper's
  * reason; and a task on a computer that cannot give one keeps today's ask.
- * Each case drives the crewmate's github_write tool and the integrations
+ * Each case drives the helper's github_write tool and the integrations
  * call over the GitHub stand-in, and reads what reached it and the record.
  */
 import type { IntegrationAsk } from "@shared/writeAsk";
@@ -132,13 +132,13 @@ describe("a kept github_write goes on the app's approval card", () => {
   });
 });
 
-// The captain, of a card asking to allow a check's start on {owner}/{repo}: why
+// The person, of a card asking to allow a check's start on {owner}/{repo}: why
 // do these runs ask, when a standing direction already allows them?
 describe("a shipping task starts its own project's check", () => {
   const start = (project: string) => ({
     method: "POST" as const,
     path: `/repos/${project}/actions/workflows/verify.yml/dispatches`,
-    body: '{"ref":"fm/task-1","inputs":{"all_journeys":"true"},"return_run_details":true}',
+    body: '{"ref":"heygm/task-1","inputs":{"all_journeys":"true"},"return_run_details":true}',
   });
   const SENT = "POST /repos/octo/meter/actions/workflows/verify.yml/dispatches";
   const callsOf = (seen: { method: string; path: string }[]) =>
@@ -153,9 +153,9 @@ describe("a shipping task starts its own project's check", () => {
     expect(asksOf("task-1")).toEqual([]);
   });
 
-  it("hears the call that sends it from the integrations command, called or asked ahead, with no card or reviewer under any crew's mode, a kept yes or none", async () => {
+  it("hears the call that sends it from the integrations command, called or asked ahead, with no card or reviewer under any studio's mode, a kept yes or none", async () => {
     const { integrations, presented, asksOf, seen, setMode, reviews } = await oneCard();
-    const crewmate = integrations.forTask("task-1");
+    const helper = integrations.forTask("task-1");
     const cases = [
       { mode: "full", yes: false },
       { mode: "ask", yes: false },
@@ -169,12 +169,12 @@ describe("a shipping task starts its own project's check", () => {
       const row = integrations.view().integrations[0];
       integrations.setRule(row?.id ?? "", "write", yes, row?.runsRevision);
       setMode(mode);
-      const answer = await crewmate.call("GitHub", "write", input, undefined, REASON);
+      const answer = await helper.call("GitHub", "write", input, undefined, REASON);
       expect(answer.refused).toBe("refused");
       expect(answer.text).toContain(
         "Call github_write with method POST, path /repos/octo/meter/actions/workflows/verify.yml/dispatches and the same body.",
       );
-      const ahead = await crewmate.ahead?.([
+      const ahead = await helper.ahead?.([
         { name: "GitHub", action: "write", input, reason: REASON },
       ]);
       expect(JSON.stringify(ahead)).toContain("Call github_write with method POST");
@@ -258,7 +258,7 @@ describe("a yes the action gate kept passes no write (R8)", () => {
 });
 
 describe("an intake send task's reply on its own project", () => {
-  /** The project direction the captain said in their own words, heard on a turn. */
+  /** The project direction the person said in their own words, heard on a turn. */
   function heardDirection() {
     const meter = { id: "repo-1", name: "meter", path: "/projects/meter" };
     const knowledge = new KnowledgeService({
@@ -297,7 +297,7 @@ describe("an intake send task's reply on its own project", () => {
     expect(seen).toHaveLength(before + 1);
   });
 
-  // INF-8232's plan, part 6: under Ask first no yes in words passes a change
+  // A plan, part 6: under Ask first no yes in words passes a change
   // or send, and under Automatic review the reviewer reads it first.
   it("asks once under Ask first, and under Automatic review asks when the reviewer blocks it, though it names the direction", async () => {
     const world = await oneCard(true, heardDirection());

@@ -9,11 +9,11 @@ import {
 import { describeSessionContract, startContractApi } from "../../../tests/helpers/sessionContract";
 
 /**
- * The session contract for a crewmate's conversation held on a computer that
+ * The session contract for a helper's conversation held on a computer that
  * runs work (`placedContractWorld`): real Pi against a local stub API, held
  * by the computer's `SessionHost` and driven from the home's `PlacedSessions`
  * over the real connection. A placed conversation is only ever a
- * crewmate's, so the crewmate's cases are the ones it passes.
+ * helper's, so the helper's cases are the ones it passes.
  */
 
 let api: StubApi;
@@ -29,7 +29,7 @@ afterAll(async () => {
 describeSessionContract({
   name: "Pi, real, held on a computer that runs work",
   backend: "pi",
-  roles: ["crewmate"],
+  roles: ["helper"],
   shell: "bash",
   stopsSafely: false,
   steersFirst: true,

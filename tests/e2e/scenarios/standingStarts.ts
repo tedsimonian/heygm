@@ -3,13 +3,13 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, sinceLastUser } from "../providerRequest";
 
 /**
- * A rule's standing answers to offers to start work (INF-7712's approved plan,
+ * A rule's standing answers to offers to start work (an approved plan,
  * part 3; docs/automation.md, "Standing answers to offers to start work"): the
  * rule's run files an unsafe data reader on meterlab, which proposes one
  * reproduce step and one plan for the stand-in's open issue.
  */
 
-/** The rule's prompt; the first mate's scheduled turn carries it. */
+/** The rule's prompt; the GM's scheduled turn carries it. */
 export const STANDING_ROUND = {
   prompt: "Read meterlab's waiting issues and propose work for each",
   title: "Read meterlab's waiting issues",
@@ -33,7 +33,7 @@ export const STANDING_PLAN = {
 } as const;
 
 /**
- * The plan the reader proposes once it hears the captain kept the first one
+ * The plan the reader proposes once it hears the person kept the first one
  * for later: a later offer of the same kind, which the rule's kept answer files.
  */
 export const STANDING_PLAN_AFTER = {
@@ -44,11 +44,11 @@ export const STANDING_PLAN_AFTER = {
   start_as: "plan",
 } as const;
 
-/** The first mate's scheduled turn files the round's reader on meterlab. */
-export const standingRoundFirstmate: Scenario =
+/** The GM's scheduled turn files the round's reader on meterlab. */
+export const standingRoundGm: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
     if (!user.includes(STANDING_ROUND.prompt)) return undefined;
     if (results.length) return { text: "Filed the round's reader." };
@@ -74,12 +74,12 @@ export const standingRoundFirstmate: Scenario =
 
 /**
  * The round's reader proposes the reproduce step, then the plan, then reports;
- * told the captain filed the plan, it proposes one more plan, then ends.
+ * told the person filed the plan, it proposes one more plan, then ends.
  */
 export const standingRoundReader: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(STANDING_ROUND.goal)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(STANDING_ROUND.goal)) return undefined;
     const { user, results, tail } = sinceLastUser(body);
     if (calledTool(tail, "report")) return { text: "Done." };
     if (user.includes(`the user filed your Offer row "${STANDING_PLAN.title}"`))
@@ -129,11 +129,11 @@ export function pairPlan(reader: number, n: number) {
   } as const;
 }
 
-/** The first mate's scheduled turn files the round's two readers on meterlab. */
-export const pairRoundFirstmate: Scenario =
+/** The GM's scheduled turn files the round's two readers on meterlab. */
+export const pairRoundGm: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
     if (!user.includes(PAIR_ROUND.prompt)) return undefined;
     if (results.length) return { text: "Filed the round's readers." };
@@ -158,8 +158,8 @@ export const pairRoundFirstmate: Scenario =
 /** Each pair reader proposes its five plans, one call at a time, then reports. */
 export const pairRoundReader: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream) return undefined;
     const reader = PAIR_ROUND.readers.findIndex((one) => body.includes(one.goal));
     if (reader < 0) return undefined;
     const { user, results, tail } = sinceLastUser(body);

@@ -1,5 +1,5 @@
 /**
- * INF-14726: the app's copy of a Claude transcript is brought up to the
+ * The app's copy of a Claude transcript is brought up to the
  * client's file on a thread of its own, so the client keeps writing while a
  * pass runs. The rule, from docs/claude-client.md ("The record") and the
  * task's brief: a pass leaves the copy a byte prefix of the client's file,
@@ -47,7 +47,7 @@ const L1 = line({
     content: [{ type: "tool_result", tool_use_id: "toolu_01Gmail", content: PASSAGE }],
   },
 });
-/** A file read whole, as long as a crewmate's reads of source files often are. */
+/** A file read whole, as long as a helper's reads of source files often are. */
 const READ = line({
   type: "user",
   uuid: "9c4a5f6e-3d2b-4a1f-8e9d-4b5c6d7e8f90",
@@ -236,14 +236,14 @@ describe("a copy pass, wherever the client's writes fall", () => {
 });
 
 /**
- * INF-14946: the seat's turn close waits for its own pass on the main
+ * The seat's turn close waits for its own pass on the main
  * thread (`servedState`), so the thread is handed the passes nobody waits
- * for - every crewmate's - one at a time, in the order asked, and the
+ * for - every helper's - one at a time, in the order asked, and the
  * seat's pass waits behind one other at most (docs/claude-client.md, "The
  * record").
  */
 describe("passes handed to the copy thread", () => {
-  const CREW = [
+  const STUDIO = [
     { task: "3f9a1c2e", session: "0c1d2e3f-4a5b-4c6d-8e7f-a0b1c2d3e4f5" },
     { task: "7b2d4e6f", session: "1d2e3f4a-5b6c-4d7e-9f8a-b1c2d3e4f5a6" },
     { task: "a4c6e8f0", session: "2e3f4a5b-6c7d-4e8f-8a9b-c2d3e4f5a6b7" },
@@ -252,41 +252,41 @@ describe("passes handed to the copy thread", () => {
   ];
   const SEAT = "5b6c7d8e-9f0a-4b1c-9d2e-f5a6b7c8d9e0";
 
-  it("runs the seat's waiting pass behind one crewmate's pass at most, and every crewmate's after it", async () => {
+  it("runs the seat's waiting pass behind one helper's pass at most, and every helper's after it", async () => {
     const dir = scratchDir("heygm-copy-thread-");
-    const crew = CREW.map(({ task, session }) => ({
+    const studio = STUDIO.map(({ task, session }) => ({
       source: join(dir, "client", "projects", `-worktrees-${task}`, `${session}.jsonl`),
-      target: join(dir, "crewmates", task, "sessions", `${session}.jsonl`),
+      target: join(dir, "helpers", task, "sessions", `${session}.jsonl`),
     }));
-    for (const files of crew) {
+    for (const files of studio) {
       fs.mkdirSync(join(files.source, ".."), { recursive: true });
       fs.writeFileSync(files.source, L1 + READ + L2);
     }
     const seat = {
-      source: join(dir, "client", "projects", "-firstmate-home", `${SEAT}.jsonl`),
-      target: join(dir, "firstmate", "claude", `${SEAT}.jsonl`),
+      source: join(dir, "client", "projects", "-gm-home", `${SEAT}.jsonl`),
+      target: join(dir, "gm", "claude", `${SEAT}.jsonl`),
     };
     fs.mkdirSync(join(seat.source, ".."), { recursive: true });
     fs.writeFileSync(seat.source, L1 + L2);
 
     const thread = new SessionCopyThread();
-    const asked = crew.map((files) => thread.pass(files.source, files.target));
+    const asked = studio.map((files) => thread.pass(files.source, files.target));
     // The thread starts cold here; the order, not the wait's limit, is under test.
     expect(thread.passWaiting(seat.source, seat.target, 30_000)).toEqual({
       kind: "copied",
       bytes: Buffer.byteLength(L1 + L2),
     });
     const whole = Buffer.byteLength(L1 + READ + L2);
-    expect(crew.map((files) => read(files.target).length)).toEqual([whole, 0, 0, 0, 0]);
+    expect(studio.map((files) => read(files.target).length)).toEqual([whole, 0, 0, 0, 0]);
 
-    expect(await Promise.all(asked)).toEqual(crew.map(() => ({ kind: "copied", bytes: whole })));
-    for (const files of crew) expect(read(files.target).equals(read(files.source))).toBe(true);
+    expect(await Promise.all(asked)).toEqual(studio.map(() => ({ kind: "copied", bytes: whole })));
+    for (const files of studio) expect(read(files.target).equals(read(files.source))).toBe(true);
     expect(read(seat.target).equals(read(seat.source))).toBe(true);
   });
 
   /**
    * A bounded check on the hand-off, with a stand-in thread that answers
-   * when told: every order of up to 7 steps, each step a crewmate's pass
+   * when told: every order of up to 7 steps, each step a helper's pass
    * asked, the thread answering the pass it holds, or the thread stopping.
    * The test keeps its own line of the passes not yet answered and expects
    * the thread to be handed them in that order, one at a time, and every
@@ -308,7 +308,7 @@ describe("passes handed to the copy thread", () => {
     type Settled = { n: number; outcome: SessionMirrorOutcome } | { n: number; error: string };
     type StandIn = { events: CopyThreadEvents; held: CopyAsk[]; stopped: boolean };
     const target = (n: number) =>
-      join("/crew", "crewmates", `task-${n}`, "sessions", `${SESSION}.jsonl`);
+      join("/studio", "helpers", `task-${n}`, "sessions", `${SESSION}.jsonl`);
     // The stand-in answers each pass with a size of its own, so an answer
     // given to the wrong pass shows.
     const bytesFor = (n: number) => 1000 + n;

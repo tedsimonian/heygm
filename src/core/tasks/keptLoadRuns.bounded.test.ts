@@ -11,7 +11,7 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 // The plan for outside request #457, part heavy-runs-kept: "When a run ends,
-// the computer that ran it sends its typed facts once to the first mate's
+// the computer that ran it sends its typed facts once to the GM's
 // computer", and "a repeated or late report is kept once". The rule, in one
 // sentence: every heavy run that ends on a computer that runs work is kept on
 // its task exactly once, and never twice at any moment, whatever order runs

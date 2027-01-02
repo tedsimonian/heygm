@@ -33,7 +33,7 @@ function sample(): { id: string; context: CorrectionContext } {
       latestReply: "For later work in this project, show the proposed wording before keeping it.",
       precedingSource: "same-thread",
       preceding: [
-        { who: "captain", text: "Can this apply to future work?" },
+        { who: "person", text: "Can this apply to future work?" },
         { who: "author", text: "I can propose a project direction." },
       ],
       addressedCard: {
@@ -89,7 +89,7 @@ describe("private correction evaluation input", () => {
     if (!context) throw new Error("Missing loaded context");
     const state = correctionState(context, 10_000);
     expect(state?.facts).toEqual({
-      latest_captain_reply: row.context.latestReply,
+      latest_person_reply: row.context.latestReply,
       preceding_exchange: JSON.stringify(row.context.preceding),
       preceding_relationship: row.context.precedingSource,
       addressed_card: JSON.stringify(row.context.addressedCard),
@@ -225,7 +225,7 @@ describe("bounded correction context", () => {
     expect(Buffer.byteLength(JSON.stringify(bounded))).toBeLessThan(bytes);
   });
 
-  it("omits an oversized card whole, preserving the captain's exact conditions and project", () => {
+  it("omits an oversized card whole, preserving the person's exact conditions and project", () => {
     const { context } = sample();
     const withoutCard = {
       ...context,
@@ -236,7 +236,7 @@ describe("bounded correction context", () => {
     const budget = Buffer.byteLength(JSON.stringify(correctionState(withoutCard, 10_000)));
     const state = correctionState({ ...context, preceding: [] }, budget);
     expect(state?.facts.addressed_card).toBeNull();
-    expect(state?.facts.latest_captain_reply).toBe(context.latestReply);
+    expect(state?.facts.latest_person_reply).toBe(context.latestReply);
     expect(state?.facts.project).toBe(JSON.stringify(context.project));
     expect(state?.facts.context_missing_or_omitted).toBe(true);
   });

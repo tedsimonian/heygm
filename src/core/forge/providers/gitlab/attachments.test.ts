@@ -8,7 +8,7 @@ import {
   gitlabAttachmentUrl,
 } from "./attachments";
 
-// INF-223 / accepted INF-132: GitLab's own multipart uploads to the confirmed
+// An earlier task / accepted in an earlier task: GitLab's own multipart uploads to the confirmed
 // nested project; a private project's media must require sign-in; no fallback or blind replay.
 const API = "https://gitlab.com/api/v4";
 const SECRET = "66dbcd21ec5d24ed6ea225176098d52b";
@@ -221,7 +221,7 @@ describe("GitLab native evidence", () => {
     });
     expect(signedOut.unauthorized).toHaveBeenCalledTimes(1);
     expect(forbidden.unauthorized).not.toHaveBeenCalled();
-    // INF-290 F5: a key GitLab still answers for makes the upload's 401 a permission.
+    // An earlier task F5: a key GitLab still answers for makes the upload's 401 a permission.
     const stillAnswered = arrange({
       response: async () => Response.json({ message: "401 Unauthorized" }, { status: 401 }),
     });

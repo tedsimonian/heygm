@@ -10,11 +10,11 @@ import { openSize, openWindow } from "./window";
  * Card changes, moved from `tests/e2e/card-changes.spec.ts`: a revision
  * that changed the card's title and its buttons links to those real
  * regions, and following a link by keyboard focuses the region without
- * choosing anything; Escape returns to the link. One window with the first
- * mate's card, revised three times, the last renaming it and giving it its
+ * choosing anything; Escape returns to the link. One window with the
+ * GM's card, revised three times, the last renaming it and giving it its
  * choices.
  *
- * INF-10468: the links the app names itself drew as the English words the
+ * The links the app names itself drew as the English words the
  * core saved, whatever the window's language. Once the window speaks German,
  * a saved thread's Title and Buttons links read German, and a link named by
  * a heading keeps the card author's words.
@@ -51,7 +51,7 @@ test("title and button revision links focus their real regions without choosing 
     subscribed(
       await seededHome({
         first: { title: EARLIER_TITLE, body: FIRST_BODY },
-        captain: "Check the connected account before starting.",
+        person: "Check the connected account before starting.",
         revisions: [
           { write: { title: EARLIER_TITLE, body: ACCOUNT_BODY }, reply: REPLY },
           { write: { title: EARLIER_TITLE, body: CHECKS_BODY }, reply: REPLY },
@@ -60,7 +60,7 @@ test("title and button revision links focus their real regions without choosing 
       }),
     ),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => newestLinks().length).toBe(2);
@@ -88,6 +88,6 @@ test("title and button revision links focus their real regions without choosing 
   await expect.poll(() => document.documentElement.lang).toBe("de");
   await expect.poll(linkWords).toEqual(["Sign-in", "Checks", "Titel", "Schaltflächen"]);
 
-  expect(bridge.requests("inf:cards:act")).toEqual([]);
+  expect(bridge.requests("gm:cards:act")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

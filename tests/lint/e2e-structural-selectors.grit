@@ -1,4 +1,4 @@
-// An end-to-end spec finds what the captain sees by a hook or a role, never
+// An end-to-end spec finds what the person sees by a hook or a role, never
 // by the page's structure (docs/testing.md, "The e2e assertion contract"):
 // a bare-tag query picks whichever element of that tag comes first, and a
 // class is the stylesheet's name for a look. Both move when the page grows

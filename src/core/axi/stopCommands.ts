@@ -7,7 +7,7 @@ import type { ChannelReply } from "./protocol";
 
 /**
  * `heygm-stops-axi`, the stops command (docs/axi-commands.md, "The
- * stops command"; docs/leftover-programs.md): a crewmate registers how to stop
+ * stops command"; docs/leftover-programs.md): a helper registers how to stop
  * each thing it starts that outlives the command that started it, lists
  * them, and drops one it ran itself. The app runs what is left, newest
  * first, when the task closes.
@@ -135,17 +135,17 @@ export function stopsAxi(
     description: DESCRIPTION,
     version,
     connect,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     bare: "this task's stops and keeps, with their ids",
     home: async (connection) => output(await connection.call("stops", "stops.list", {})),
     commands: {
       list: {
         usage: "list",
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         description: "List this task's stops and keeps with their ids, as the bare command does.",
         run: async (args, connection) => {
           if (args.positional.length > 0)
-            // i18n-exempt: served to the crew in English
+            // i18n-exempt: served to the studio in English
             throw new AxiError("list takes no arguments.", "VALIDATION_ERROR", [
               `Run \`${STOPS_COMMAND}\` alone for the same list`,
             ]);

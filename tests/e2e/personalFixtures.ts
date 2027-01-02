@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { appPathsFor } from "../../src/core/paths";
 
 /**
- * INF-2394 measure 4: personal-workspace fixtures share the production path and panel format owner.
+ * An earlier task measure 4: personal-workspace fixtures share the production path and panel format owner.
  * @journey-area src/core/personal/
  * @journey-area src/core/panels/
  */
@@ -87,7 +87,7 @@ export function seedPlanUsagePanel(userDataDir: string): void {
   );
 }
 
-/** INF-2205: a real panel process wedges during spin, rather than faking the stopped signal. */
+/** A real panel process wedges during spin, rather than faking the stopped signal. */
 export function seedUnresponsivePanel(workspace: string): void {
   const spinner = join(workspace, "spinner");
   mkdirSync(spinner);
@@ -118,7 +118,7 @@ export function seedUnresponsivePanel(workspace: string): void {
 }
 
 /**
- * The captain's plan for the panel status mark: a panel whose background job
+ * The person's plan for the panel status mark: a panel whose background job
  * fails every run, as the one that showed the gap did when its connector's
  * daily read limit ran out, while the panel still drew what it last read.
  * The job runs at the shortest cadence the app allows, so two failed runs
@@ -166,8 +166,8 @@ export function seedFailingReadPanel(workspace: string): void {
 }
 
 /**
- * A panel written before the panel API's store answered asynchronously
- * (INF-2470): its manifest names no `api`, and its `server.ts` reads
+ * A panel written before the panel API's store answered asynchronously:
+ * its manifest names no `api`, and its `server.ts` reads
  * `context.db` as if it answered at once, as such panels were written.
  * `updateOlderApiPanel` makes the change its update makes: every call
  * awaited and `"api": 2`.
@@ -226,7 +226,7 @@ export function updateOlderApiPanel(workspace: string): void {
 }
 
 /**
- * INF-2817: a panel whose code writes a line each way a panel can - through
+ * A panel whose code writes a line each way a panel can - through
  * `context.log` and on both of its process's streams - and whose process
  * ends on its own once asked, printing a last line as it goes. Each line is
  * named once here, where it goes in and where a journey looks for it.

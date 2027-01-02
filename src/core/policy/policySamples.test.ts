@@ -369,7 +369,7 @@ describe("the Windows policy templates", () => {
         [...Object.keys(SAMPLE_SWITCHES), "allowManagedHooksOnly"].map((key) => [key, false]),
       ),
     );
-    // The captain's answer on what Disabled means for the remote allow list
+    // The person's answer on what Disabled means for the remote allow list
     // (review R17): Disabled limits nothing, as Not configured does, and only
     // Turn off remote access closes every kind. On a computer that never had
     // the list, the Local Group Policy Editor's Disabled (a lone `**delvals.`
@@ -456,7 +456,7 @@ describe("the Windows policy templates", () => {
 });
 
 // A sample's hook must be one the gate runs as written once its program is
-// installed: one written any other way stops every crew action it covers
+// installed: one written any other way stops every studio action it covers
 // (docs/hooks.md, "An organization's hooks"), so an administrator who keeps
 // the sample's shape and swaps only the program's path is never stopped.
 describe("the samples' organization hooks", () => {

@@ -6,10 +6,10 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 /**
- * INF-16593's approved plan, part task-markers: "a live task is found by a
+ * An approved plan, part task-markers: "a live task is found by a
  * marker exactly when it carries it, or a task closed through replaced_by
  * into it carries it, through chains", and the read names the key each
- * carried marker came from. The captain's answer to INF-16786's review adds
+ * carried marker came from. The person's answer to a review adds
  * a stronger-model move: a closed attempt carries its markers into the
  * fresh attempt whose retry-of names it. A bounded check: every record of
  * three tasks, each open, done or dropped, each with no replaced-by link or
@@ -82,7 +82,7 @@ function byOrigin(a: { from?: string }, b: { from?: string }): number {
 
 function build() {
   const db = freshDatabase();
-  seedProject(db, { id: "heygm", name: "HeyGM", path: "/fleet/heygm", key: "INF" });
+  seedProject(db, { id: "heygm", name: "HeyGM", path: "/fleet/heygm", key: "HGM" });
   const tasks = new TaskService({ db, strict: true });
   for (let g = 0; g < RECORDS; g++) {
     const r = record(g);
@@ -104,18 +104,17 @@ function build() {
       const markers = [0, 1, 2, 3, 4, 5, 6, 7].map(
         (c) => `g${g}c${c}/${carries(c, i) ? "item" : "other"}:1`,
       );
-      tasks.replaceMarkers(idOf(g, i), markers, "crewmate");
+      tasks.replaceMarkers(idOf(g, i), markers, "helper");
     }
     r.links.forEach((to, from) => {
-      if (to !== null)
-        tasks.graph.insertLink(idOf(g, from), idOf(g, to), "replaced-by", "firstmate", 1);
+      if (to !== null) tasks.graph.insertLink(idOf(g, from), idOf(g, to), "replaced-by", "gm", 1);
     });
     r.states.forEach((state, i) => {
       if (state !== "open")
         tasks.close(idOf(g, i), {
           status: state,
           reason: state === "done" ? "superseded" : "cancelled",
-          actor: "firstmate",
+          actor: "gm",
         });
     });
   }

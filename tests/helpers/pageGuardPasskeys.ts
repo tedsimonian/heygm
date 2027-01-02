@@ -8,8 +8,8 @@ import type { GuardPasskeyCase, GuardPasskeyReading } from "./browserProvided";
  * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it, with the
  * host's own answer to each ask (`answerScript`, src/main/host/pageHold.ts):
- * no, as the core answers while the crewmate drives, or yes, as the
- * captain's Use passkey is. The page's tab holds Chromium's virtual
+ * no, as the core answers while the helper drives, or yes, as the
+ * person's Use passkey is. The page's tab holds Chromium's virtual
  * authenticator, never the computer's own, with a passkey for the site
  * already on it, which answers at once with no person present. A sign-in
  * names that passkey, which the authenticator keeps only for a request that
@@ -17,7 +17,7 @@ import type { GuardPasskeyCase, GuardPasskeyReading } from "./browserProvided";
  * the quiet sign-in-field request, which Chromium's virtual authenticator
  * would otherwise answer with no prompt at all, finds none, and the quiet
  * request for a new passkey waits until its timeout. Each case
- * clicks a site's button, as the crewmate's own click does, which signs in
+ * clicks a site's button, as the helper's own click does, which signs in
  * with a passkey, makes one, asks whether the device has one, or asks
  * whether the browser offers the quiet sign-in-field request, as the case
  * says: through the page's own function, one from a frame on the page, one
@@ -113,7 +113,7 @@ export async function pageGuardPasskeys(
     for (const each of cases) {
       await holdOnlyTheSitesPasskey();
       await page.goto(`${SITE_ORIGIN}/`);
-      allow = each.who === "captain";
+      allow = each.who === "person";
       asked = [];
       await page.evaluate((chosen) => {
         (globalThis as unknown as { passkeyCase: GuardPasskeyCase }).passkeyCase = chosen;

@@ -43,8 +43,8 @@ function served(): string {
 }
 
 describe("the home's personal set on a computer that runs work", () => {
-  it("is sent once per version by the home's own triggers, never with a task, and its crew reads it and none of the computer's own", async () => {
-    // The computer's own home folder, which the home's crew must never read.
+  it("is sent once per version by the home's own triggers, never with a task, and its studio reads it and none of the computer's own", async () => {
+    // The computer's own home folder, which the home's studio must never read.
     const own = scratchDir("heygm-personal-computer-");
     put(join(own, "AGENTS.md"), "The computer's own rule.\n");
     vi.stubEnv("HOME", own);
@@ -56,7 +56,7 @@ describe("the home's personal set on a computer that runs work", () => {
     );
 
     const at = await world(undefined, { personal: { home } });
-    const sends = () => at.ordered.filter((channel) => channel === "inf:session:personal").length;
+    const sends = () => at.ordered.filter((channel) => channel === "gm:session:personal").length;
     const kept = () => personalFingerprintOf(join(at.dataDir, "personal", "current"));
     const home_ = () => personalFingerprint(personalSetFiles(home, undefined).files);
 
@@ -90,7 +90,7 @@ describe("the home's personal set on a computer that runs work", () => {
     expect(kept()).toBe(home_());
   });
 
-  // The captain's feature request: the skills of turned-on Claude Code
+  // The person's feature request: the skills of turned-on Claude Code
   // plugins reach every computer, follow plugin updates, need no links.
   it("carries the home's turned-on plugin skills there, and a plugin update once", async () => {
     const own = scratchDir("heygm-personal-computer-");
@@ -100,7 +100,7 @@ describe("the home's personal set on a computer that runs work", () => {
     const plugins = () => readEnabledClaudePlugins(pluginSettings({ [plugin.id]: true }));
 
     const at = await world(undefined, { personal: { home, plugins } });
-    const sends = () => at.ordered.filter((channel) => channel === "inf:session:personal").length;
+    const sends = () => at.ordered.filter((channel) => channel === "gm:session:personal").length;
     const keptPlugin = join(at.dataDir, "personal", "current", ".claude", "plugins", plugin.id);
     await expect.poll(sends).toBe(1);
 

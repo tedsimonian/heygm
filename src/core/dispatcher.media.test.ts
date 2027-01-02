@@ -15,10 +15,10 @@ it("returns an empty recording piece beyond the end without changing its size", 
   try {
     const recording = readFileSync("tests/fixtures/demo/moving-box.mp4");
     const name = `task-media-${"a".repeat(32)}.mp4`;
-    const directory = join(core.paths.crewmatesDir, "task-media", "cards");
+    const directory = join(core.paths.helpersDir, "task-media", "cards");
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, name), recording);
-    expect(await core.dispatch("inf:cards:media", [name, recording.length + 1, 10])).toEqual({
+    expect(await core.dispatch("gm:cards:media", [name, recording.length + 1, 10])).toEqual({
       contentType: "video/mp4",
       size: recording.length,
       data: "",
@@ -31,7 +31,7 @@ it("returns an empty recording piece beyond the end without changing its size", 
   }
 }, 20_000);
 
-// INF-3887: a view or a phone reads a merge card's proof log by its kept name,
+// A view or a phone reads a merge card's proof log by its kept name,
 // as the window's log reader reads it from the frame scheme.
 it("answers a kept proof log's text by its name, and refuses a name it never keeps", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
@@ -40,14 +40,14 @@ it("answers a kept proof log's text by its name, and refuses a name it never kee
   try {
     const text = Buffer.from(JSON.stringify({ check: "Sample chart", result: "Labels visible" }));
     const name = `task-log-${createHash("sha256").update(text).digest("hex")}.json`;
-    const directory = join(core.paths.crewmatesDir, "task-log", "cards");
+    const directory = join(core.paths.helpersDir, "task-log", "cards");
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, name), text);
-    expect(await core.dispatch("inf:cards:log", [name])).toEqual({
+    expect(await core.dispatch("gm:cards:log", [name])).toEqual({
       contentType: CARD_LOG_TYPES.json,
       data: text.toString("base64"),
     });
-    await expect(core.dispatch("inf:cards:log", ["task-log-session.jsonl"])).rejects.toThrow();
+    await expect(core.dispatch("gm:cards:log", ["task-log-session.jsonl"])).rejects.toThrow();
   } finally {
     await core.dispose();
     await catalogRefreshesSettled();

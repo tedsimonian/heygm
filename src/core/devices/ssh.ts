@@ -9,7 +9,7 @@ import { findOnPath } from "../userBin";
 import { shellWord } from "./joinCommand";
 
 /**
- * The captain's own SSH, as the home runs it to reach another Mac over
+ * The person's own SSH, as the home runs it to reach another Mac over
  * Remote Login (docs/devices.md, "Adding a computer by its address"): the Mac's
  * own `/usr/bin/ssh`, with the person's own agent from the app's
  * environment (`hostEnv`), in batch mode so it never asks anything.
@@ -19,9 +19,9 @@ import { shellWord } from "./joinCommand";
  * does - no terminal, no agent or display forwarding, no port forwarding a
  * setting asks for, no local command, no shared connection left behind -
  * and never loosens how SSH checks the other Mac is the one it reached
- * before. A yes on the check line is checked against Firstmate's own list,
+ * before. A yes on the check line is checked against GM's own list,
  * not written into the person's SSH settings. It stores no password. The one
- * run that types a password, once, to let Firstmate's own key in is
+ * run that types a password, once, to let GM's own key in is
  * `./sshPassword.ts`. An administrator step can instead answer sudo inside
  * an already authenticated session (`../terminalStep/sshStep.ts`).
  */
@@ -150,7 +150,7 @@ export function sshEnv(): NodeJS.ProcessEnv {
   return env;
 }
 
-/** Runs one remote command over the captain's own SSH; never rejects for what the other Mac answered. */
+/** Runs one remote command over the person's own SSH; never rejects for what the other Mac answered. */
 export function runSsh(options: RunSshOptions): Promise<SshResult> {
   const signal = options.ssh.remoteAccessSignal?.();
   if (signal?.aborted)
@@ -283,13 +283,13 @@ export type SshMasterOptions = {
   controlBase?: string;
   /**
    * Added after the master's own options, so a remembered check overrides the
-   * captain's known hosts for this connection alone.
+   * person's known hosts for this connection alone.
    */
   options?: readonly string[];
 };
 
 /**
- * One SSH connection the app owns: the captain's own SSH, started as the
+ * One SSH connection the app owns: the person's own SSH, started as the
  * master of a control socket only this user can reach, whose own session
  * runs a fixed remote command. Every other request - a forward, another
  * session - goes over that control socket and never opens a connection of

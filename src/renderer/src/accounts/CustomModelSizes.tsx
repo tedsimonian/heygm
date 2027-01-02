@@ -87,7 +87,7 @@ export function CustomProfileSizes({
   if (line.context || line.output || !profile?.sizes) return null;
   const { sizes } = profile;
   return (
-    <p className="fm-custom-hint fm-custom-sizes-offer" data-custom-profile-sizes>
+    <p className="gm-custom-hint gm-custom-sizes-offer" data-custom-profile-sizes>
       {m.accountsCustomApiProfileSizes({
         profile: profile.label,
         context: formatNumber(sizes.context),
@@ -95,7 +95,7 @@ export function CustomProfileSizes({
       })}{" "}
       <button
         type="button"
-        className="fm-custom-link"
+        className="gm-custom-link"
         aria-label={m.accountsCustomApiUseProfileSizesFor({ name })}
         onClick={() => {
           onUse({ context: sizes.context, output: sizes.output });

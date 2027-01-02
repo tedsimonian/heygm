@@ -96,7 +96,7 @@ import { seedPersonalWorkspace } from "./workspace";
  *
  * - at start it seeds the workspace (./workspace.ts), scans it, compiles
  *   what it finds, loads every `server.ts`, and watches for changes;
- * - a change (a crewmate saving a file, the captain editing one) rescans
+ * - a change (a helper saving a file, the person editing one) rescans
  *   after a short debounce: unchanged sources are a cache hit, an edited
  *   panel is a fresh URL the renderer re-imports (the hot reload), an
  *   edited server module is disposed and loaded again, a removed
@@ -106,11 +106,11 @@ import { seedPersonalWorkspace } from "./workspace";
  *   hears nothing for its first moment, and the system drops changes when
  *   the disk is busy without naming them. A missed save
  *   would leave the old panel drawing, so for a few seconds after each
- *   sign of activity (the watch opening, a folder event, a crewmate's
+ *   sign of activity (the watch opening, a folder event, a helper's
  *   write) the source mtimes are read again on a short clock, and once
  *   more when a window comes to the front. At rest no clock runs. A rescan
  *   that did not change the snapshot is silent - the renderer already has it;
- * - the renderer mounts from ONE snapshot (`inf:plugins:personal`): every
+ * - the renderer mounts from ONE snapshot (`gm:plugins:personal`): every
  *   extension with its title, placement, the compiled panel URL and
  *   version, what its server exports (after clamping), whether its
  *   presence rule is satisfied right now, whether a task on it is active
@@ -119,8 +119,8 @@ import { seedPersonalWorkspace } from "./workspace";
  *   rule has one home and one test.
  *
  * The store (`PersonalStore`) is shared with the dispatcher's
- * `inf:plugins:db` handler through `storeRequest`; a write from any side
- * re-evaluates presence and pushes one `inf:plugins:db` notice.
+ * `gm:plugins:db` handler through `storeRequest`; a write from any side
+ * re-evaluates presence and pushes one `gm:plugins:db` notice.
  *
  * The host-owned switch (Step 5) is the one thing above all of that:
  * `setEnabled(false)` disposes every server module, forgets every compiled
@@ -132,13 +132,13 @@ import { seedPersonalWorkspace } from "./workspace";
  * (`panels` in src/shared/preferences.ts) because turning the panels off
  * has to stop the server modules too, not just hide the rails.
  *
- * One plugin vehicle (Phase A items 2 and 5, captain's A1a and A3a): the
+ * One plugin vehicle (Phase A items 2 and 5, person's A1a and A3a): the
  * same service scans a SECOND root, `userData/plugins/<id>`, the plugins
- * the captain added (./../plugins/pluginInstaller.ts), and pushes them in
+ * the person added (./../plugins/pluginInstaller.ts), and pushes them in
  * the same snapshot, stamped `source: "installed"`. The shape and the door
  * are one; the privilege is the source's. An installed plugin's
  * `server.ts` is never loaded (the tree is refused if it has one), and it is served
- * exactly the capabilities the captain CONSENTED to, read from the record
+ * exactly the capabilities the person CONSENTED to, read from the record
  * - a tree on disk that asks for anything else mounts nothing. The switch
  * takes both roots back in the same tick, so safe mode does too.
  *
@@ -148,18 +148,18 @@ import { seedPersonalWorkspace } from "./workspace";
  * onto the manifest of each extension with uncommitted changes
  * (`origin.taskId`, which is what lights the running dot the moment a
  * file lands), and the supervisor asks it to commit the workspace when
- * the crewmate's turn ends (`commitTurn`), to lint and to capture on the
- * crewmate's behalf (`lint`, `capture`); Step 1's `remove` refuses while a
+ * the helper's turn ends (`commitTurn`), to lint and to capture on the
+ * helper's behalf (`lint`, `capture`); Step 1's `remove` refuses while a
  * live task is building the extension. The git plumbing is ./liveWorkspace.ts.
  *
  * A build runs apart from the rails (docs/personal-panels.md, "Built
- * apart"): while a crewmate is building an extension, the snapshot's
+ * apart"): while a helper is building an extension, the snapshot's
  * `extensions` carry it as its last commit holds it - compiled from a copy
  * of that commit, so the panel on the rail is the same version, its server
  * the same module, and nothing on the rail moves as files are saved - and
  * `drafts` carry the working files, compiled and run with their own store
  * slice (a copy of the panel's, taken as the build starts) and their own
- * server, for the window to draw out of sight and the crewmate's capture to
+ * server, for the window to draw out of sight and the helper's capture to
  * photograph. A new extension is on no rail until its first commit. The
  * report's commit ends the build: the working files are the last commit
  * again, the rails take the new version in one push, and the draft, its
@@ -191,7 +191,7 @@ export { PLACE_WAIT_MS };
 type Loaded = {
   id: string;
   source: PluginSource;
-  /** An added plugin's name, or the runbook's a panel comes with; null for the captain's own. */
+  /** An added plugin's name, or the runbook's a panel comes with; null for the person's own. */
   by: string | null;
   /** The runbook it comes with (docs/runbooks.md, "Panels"); null for every other panel. */
   runbook: string | null;
@@ -199,7 +199,7 @@ type Loaded = {
   project?: { id: string; name: string };
   /** A newer version of it asks for more than agreed; its status mark offers Allow. */
   asksMore?: true;
-  /** What it is served: its manifest's for the captain's own, the consent for an added one. */
+  /** What it is served: its manifest's for the person's own, the consent for an added one. */
   granted: PluginCapabilities;
   /** An added plugin's compiled panel version, for the frame realm. */
   frameVersion: string | null;
@@ -209,9 +209,9 @@ type Loaded = {
   panel: CompiledModule | null;
   server: PanelRuntime | null;
   serverHash: string | null;
-  /** The host stopped its background work, and the stop still holds (INF-2205 piece B). */
+  /** The host stopped its background work, and the stop still holds. */
   stopped: PanelStop | null;
-  /** The panel API its refused `server.ts` is written for (INF-2470); null when nothing is refused. */
+  /** The panel API its refused `server.ts` is written for; null when nothing is refused. */
   paused: number | null;
   error: PersonalError | null;
   /** The store slice its presence reads and its server writes: its id, or its draft's. */
@@ -243,16 +243,16 @@ function panelKey(entry: Pick<Loaded, "source" | "id" | "runbook" | "project" | 
 
 export class PersonalExtensions {
   private readonly loaded = new Map<string, Loaded>();
-  /** The working files of the extensions crewmates are building, run apart ("Built apart"). */
+  /** The working files of the extensions helpers are building, run apart ("Built apart"). */
   private readonly drafts = new Map<string, Loaded>();
   /** Each refused `server.ts` already logged, by id and the hash of its text: one line per code version. */
   private readonly refusalsLogged = new Set<string>();
   private refusedRunbookPanels: NonNullable<PersonalSnapshot["refused"]> = [];
   /**
-   * The panels whose Update panel the captain pressed, until their background
+   * The panels whose Update panel the person pressed, until their background
    * work is no longer refused, each with the task that took the update up
    * (null until a build starts). An update whose build closes with the panel
-   * still refused never landed: the press is free again (INF-3307 audit).
+   * still refused never landed: the press is free again (an earlier task audit).
    */
   private readonly updateAsked = new Map<string, string | null>();
   private watcher: FolderWatcher | null = null;
@@ -276,7 +276,7 @@ export class PersonalExtensions {
   /** The live tasks whose edits a reconcile stamps (Step 4, `holder`); usually one. */
   private readonly liveTasks = new Set<string>();
   /**
-   * The working trees a crewmate put on the rails with `place_panel`
+   * The working trees a helper put on the rails with `place_panel`
    * ("Placed on the rail"), by extension: the rails take each from here
    * instead of its last commit until the report's commit, the task's end,
    * or its removal.
@@ -353,8 +353,8 @@ export class PersonalExtensions {
         const draftOf = draftSliceOwner(slice);
         // A runbook panel's data is apart from its shown id, which its window hears.
         const extensionId = service.ownerOf(slice)?.id ?? (slice.includes(":") ? null : slice);
-        if (draftOf) options.emit("inf:plugins:db", { extensionId: draftOf, key, draft: true });
-        else if (extensionId) options.emit("inf:plugins:db", { extensionId, key });
+        if (draftOf) options.emit("gm:plugins:db", { extensionId: draftOf, key, draft: true });
+        else if (extensionId) options.emit("gm:plugins:db", { extensionId, key });
         service.pushIfChanged();
       }),
       options.tasks.onChange(() => service.pushIfChanged()),
@@ -481,8 +481,8 @@ export class PersonalExtensions {
    * A live task is building: from now until `endLiveTask`, a reconcile
    * stamps it onto the extensions with uncommitted changes it holds
    * (`holder`; every one while it is the only live task), so the running
-   * dot follows the crewmate's first save. Runs one pass at once,
-   * for files the crewmate wrote before the task was announced.
+   * dot follows the helper's first save. Runs one pass at once,
+   * for files the helper wrote before the task was announced.
    */
   beginLiveTask(taskId: string): void {
     this.liveTasks.add(taskId);
@@ -602,7 +602,7 @@ export class PersonalExtensions {
     return entry.manifest.title ?? entry.id;
   }
 
-  /** The captain's Ask again on a panel's turned-down or waiting integration call. */
+  /** The person's Ask again on a panel's turned-down or waiting integration call. */
   askAgain(extensionId: string, integration: string, action: string): boolean {
     const entry = this.loaded.get(extensionId) ?? this.drafts.get(extensionId);
     if (!entry || !this.options.panelAsks) return false;
@@ -642,13 +642,13 @@ export class PersonalExtensions {
     };
   }
 
-  /** The captain's Ask the first mate on a panel's failing reads; false when it told no one. */
-  askFirstmate(extensionId: string): boolean {
+  /** The person's Ask the GM on a panel's failing reads; false when it told no one. */
+  askGm(extensionId: string): boolean {
     return this.reads.ask(this.loaded.get(extensionId));
   }
 
   /**
-   * The captain's first press in a panel's page (`inf:plugins:pressed`):
+   * The person's first press in a panel's page (`gm:plugins:pressed`):
    * kept, so its pages may start sound from their next load on
    * (`PanelPresses`). False for a panel not served now, a draft, which no
    * window sends, or one pressed in before.
@@ -682,13 +682,13 @@ export class PersonalExtensions {
   }
 
   /**
-   * The captain's Retry on a stopped panel (INF-2205 piece B): the stop
+   * The person's Retry on a stopped panel: the stop
    * goes, and the panel's background work starts again from its current
    * code. Only a stopped panel of his own is retried.
    */
   /**
-   * The captain's Update panel on a panel whose background work the app
-   * refused (INF-2470): the first mate is told, once, and starts the update.
+   * The person's Update panel on a panel whose background work the app
+   * refused: the GM is told, once, and starts the update.
    * False, telling no one, when the panel is not refused, is being built,
    * or was asked already.
    */
@@ -725,10 +725,10 @@ export class PersonalExtensions {
 
   /**
    * Where a panel's compiled graph is, for the shell to serve to its frame
-   * (one plugin vehicle, Phase A item 4; INF-2205 piece C) - or null unless
+   * (one plugin vehicle, Phase A item 4) - or null unless
    * the panel is loaded from that source, drawable and at exactly this
-   * version: one the captain added, or one of his own on its rail or, with
-   * `draft`, as a crewmate is building it. So a frame can only ever be
+   * version: one the person added, or one of his own on its rail or, with
+   * `draft`, as a helper is building it. So a frame can only ever be
    * handed the code that stands now - never a removed panel's, never a
    * stale version, never one source's code under another's name - and
    * nothing while the switch is off.
@@ -787,7 +787,7 @@ export class PersonalExtensions {
   refresh(): Promise<void> {
     if (this.disposed) return Promise.resolve();
     if (!this.enabled) {
-      this.options.emit("inf:plugins:personal", this.lastSnapshot);
+      this.options.emit("gm:plugins:personal", this.lastSnapshot);
       return Promise.resolve();
     }
     if (this.refreshing) {
@@ -837,7 +837,7 @@ export class PersonalExtensions {
   }
 
   /**
-   * Forgets the captain's press in every panel whose slice `which` names,
+   * Forgets the person's press in every panel whose slice `which` names,
    * as a project or an added runbook takes its panels away: a panel that
    * comes back under the same slice waits for a press of its own.
    */
@@ -850,7 +850,7 @@ export class PersonalExtensions {
    * "Get rid of it" (talk-to-personalize Step 1, plan section 5.3 step 6):
    * the extension's directory leaves the workspace in one commit under the
    * app's identity - git keeps the history, so the removal is as reversible
-   * as any other change a crewmate made - its store slice is cleared, its
+   * as any other change a helper made - its store slice is cleared, its
    * server disposed, and the snapshot no longer carries it, which is what
    * unregisters the panel from the rail. While off, the same workspace
    * discovery used by the inventory takes the place of the loaded entries.
@@ -928,7 +928,7 @@ export class PersonalExtensions {
     }
   }
 
-  /** A piece of a file one of the captain's own panels kept (`inf:plugins:kept-file`), from its own alone. */
+  /** A piece of a file one of the person's own panels kept (`gm:plugins:kept-file`), from its own alone. */
   async keptFilePiece(id: string, fileId: string, offset: number) {
     const entry = this.loaded.get(id);
     if (!this.enabled || !this.options.keptFiles || entry?.source !== "yours")
@@ -1096,14 +1096,14 @@ export class PersonalExtensions {
     // runs still differs at the next look.
     const seen = await this.workspaceFingerprint();
     const ids = await this.discover();
-    // Built apart: what a crewmate is building, the rails take from its
-    // last commit, or not at all until it has one. While a crewmate's
+    // Built apart: what a helper is building, the rails take from its
+    // last commit, or not at all until it has one. While a helper's
     // session is live they take every panel from there, so a save landing
     // mid-scan can never reach them.
     const building = await this.liveBuilds.building(touched);
     const apart = this.liveTasks.size > 0 || building.size > 0 || this.placed.size > 0;
     const trees = apart ? await committedTrees(this.options.workspaceDir) : new Map();
-    // Placed on the rail: the tree a crewmate put there stands in for the
+    // Placed on the rail: the tree a helper put there stands in for the
     // last commit until the report's commit holds it.
     for (const [id, placed] of this.placed) trees.set(id, placed.tree);
     const live = new Map<string, string>();
@@ -1120,7 +1120,7 @@ export class PersonalExtensions {
       const dir = await this.liveBuilds.committedCopy(id, tree);
       if (dir && (await isPanelFolder(id, dir))) live.set(id, dir);
     }
-    // A draft runs while a crewmate's session does: its capture is the
+    // A draft runs while a helper's session does: its capture is the
     // draft's one reader. One whose files are on the rails as they are now
     // (placed) needs none: the capture photographs the rail.
     const drafted: string[] = [];
@@ -1150,7 +1150,7 @@ export class PersonalExtensions {
       if (this.disposed || !this.enabled || generation !== this.generation) return;
       await this.loadDraft(id, building.get(id) as string, generation);
     }
-    // The second root (Phase A item 2): the plugins the captain added, by
+    // The second root (Phase A item 2): the plugins the person added, by
     // the record. An id his own workspace also holds is his own panel's.
     const yours = new Set([...ids, ...live.keys()]);
     const installed = (this.options.installed?.list() ?? []).filter(
@@ -1252,7 +1252,7 @@ export class PersonalExtensions {
     this.loaded.set(id, next);
   }
 
-  /** The captain's Update panel press still stands: asked, and no build of it has closed since. */
+  /** The person's Update panel press still stands: asked, and no build of it has closed since. */
   private asked(id: string): boolean {
     if (!this.updateAsked.has(id)) return false;
     const by = this.updateAsked.get(id);
@@ -1298,7 +1298,7 @@ export class PersonalExtensions {
   }
 
   /**
-   * Reads, compiles and loads one extension of the captain's from `dir`,
+   * Reads, compiles and loads one extension of the person's from `dir`,
    * reusing the server `current` runs while its code is unchanged. Null
    * when the switch moved under it (Step 5), with nothing left running.
    */
@@ -1415,7 +1415,7 @@ export class PersonalExtensions {
   }
 
   /**
-   * One plugin the captain added (Phase A item 2). Nothing of it runs here:
+   * One plugin the person added (Phase A item 2). Nothing of it runs here:
    * the tree is checked the way the installer checked it - a manifest, a
    * panel whose imports the compiler admits, no server code - and must ask
    * for exactly what he agreed to, or it mounts nothing with the reason
@@ -1435,7 +1435,7 @@ export class PersonalExtensions {
   /**
    * One panel served as an added one is: an added plugin, or a panel of a
    * runbook that is on (docs/runbooks.md, "Panels"). `own` serves what its
-   * manifest asks, as a runbook of the captain's own does; `unasked` mounts
+   * manifest asks, as a runbook of the person's own does; `unasked` mounts
    * nothing.
    */
   private async loadFramed(
@@ -1487,8 +1487,8 @@ export class PersonalExtensions {
 
   /**
    * One panel's `server.ts`, started by the one owner of background work
-   * (INF-2205 piece B) in a process of its own, as this version of the
-   * captain's panel on the rail or as its draft. Its store asks reach its
+   * in a process of its own, as this version of the
+   * person's panel on the rail or as its draft. Its store asks reach its
    * slice here, through the store's one writer.
    */
   private startServer(
@@ -1628,7 +1628,7 @@ export class PersonalExtensions {
 
   private view(entry: Loaded): PersonalExtensionView {
     const presence: PersonalPresence = entry.manifest.presence ?? { always: true };
-    // Only the captain's own panels are built by a live task (Step 4); one
+    // Only the person's own panels are built by a live task (Step 4); one
     // built apart is its builder's, whatever its last commit names.
     const taskId =
       entry.source === "yours" ? (entry.builder ?? entry.manifest.origin?.taskId) : undefined;
@@ -1658,7 +1658,7 @@ export class PersonalExtensions {
       running: task?.status === "active",
       reads: (entry.granted.reads ?? []).filter(isPanelRead),
       sql: [...(entry.granted.sql ?? [])],
-      // Every panel draws in the frame realm (INF-2205 piece C): nothing is
+      // Every panel draws in the frame realm: nothing is
       // handed to the window to import, whatever its source.
       panel: null,
       frame: entry.panel
@@ -1708,7 +1708,7 @@ export class PersonalExtensions {
     return lines.length > 0 ? { integrationAsks: lines } : {};
   }
 
-  /** A draft is never pressed: only a panel on its rail carries the captain's press. */
+  /** A draft is never pressed: only a panel on its rail carries the person's press. */
   private pressed(entry: Loaded): Pick<PersonalExtensionView, "pressed"> {
     return this.options.presses?.has(panelKey(entry)) ? { pressed: true } : {};
   }
@@ -1730,7 +1730,7 @@ export class PersonalExtensions {
   private push(): void {
     this.reads.sweep();
     this.lastSnapshot = this.build();
-    this.options.emit("inf:plugins:personal", this.lastSnapshot);
+    this.options.emit("gm:plugins:personal", this.lastSnapshot);
   }
 
   /** Presence and running are derived from data that moves without a file changing. */
@@ -1740,7 +1740,7 @@ export class PersonalExtensions {
     const next = this.build();
     if (JSON.stringify(next) === JSON.stringify(this.lastSnapshot)) return;
     this.lastSnapshot = next;
-    this.options.emit("inf:plugins:personal", next);
+    this.options.emit("gm:plugins:personal", next);
   }
 }
 

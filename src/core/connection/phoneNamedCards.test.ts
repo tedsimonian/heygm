@@ -4,11 +4,11 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { signInAgainCard } from "../orchestrator/hostCards";
 
-// INF-14374's approved plan, part 1: "this computer" means only the computer whose screen shows
-// it, so the cards the first mate's computer wrote itself reach a phone naming that computer, as a
-// window on another computer already names them; that window and the first mate's own still get
+// An approved plan, part 1: "this computer" means only the computer whose screen shows
+// it, so the cards the GM's computer wrote itself reach a phone naming that computer, as a
+// window on another computer already names them; that window and the GM's own still get
 // the words as written.
-describe("the first mate's own cards on a phone", () => {
+describe("the GM's own cards on a phone", () => {
   it("name its computer for a phone and stay as written for a computer's window", async () => {
     const at = await home({ name: () => "Mac mini" });
     const phone = await connectClient(await at.join("view", "Kun's iPhone"), {
@@ -26,12 +26,12 @@ describe("the first mate's own cards on a phone", () => {
       status: "ready",
       createdAt: 1000,
     });
-    at.events.emit("inf:cards", [card]);
-    const [onPhone] = (await phone.push((push) => push.channel === "inf:cards")).payload as {
+    at.events.emit("gm:cards", [card]);
+    const [onPhone] = (await phone.push((push) => push.channel === "gm:cards")).payload as {
       title: string;
       body: string;
     }[];
-    const [onLaptop] = (await laptop.push((push) => push.channel === "inf:cards")).payload as {
+    const [onLaptop] = (await laptop.push((push) => push.channel === "gm:cards")).payload as {
       title: string;
       body: string;
     }[];

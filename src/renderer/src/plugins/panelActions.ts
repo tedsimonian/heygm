@@ -34,21 +34,21 @@ import { frameTasksAction, PANEL_TASKS_ACTIONS, panelTasks } from "./panelTasks"
  * panel asked for (docs/ui-plugins.md, "A panel's cards"): the card actions
  * every panel has, `card.keep` on a card's own page, the pointing a panel
  * that reads `tasks.board` gets, the draft and the Settings opening every
- * panel has, `tasks.run` for one the captain agreed may move his tasks,
+ * panel has, `tasks.run` for one the person agreed may move his tasks,
  * `settings.change` for one he agreed may change named settings, the
  * rail actions and `panel.body` on the panel's own page, and
  * `server.invoke` and `files.show` for one with background work of its own,
- * `integrations` for a panel the captain added or made, whose calls the core
+ * `integrations` for a panel the person added or made, whose calls the core
  * checks against its own manifest, and `keys.clicked`, a mouse click on one
  * of its controls marked with one of its own commands, for the key reminder
  * (docs/keyboard.md, "The key reminder"). The frame's
  * controller refuses any other id, and each handler checks its value like
  * any input from a panel.
  *
- * A page drawn for a crewmate's build (`draft`, docs/personal-panels.md
+ * A page drawn for a helper's build (`draft`, docs/personal-panels.md
  * "Built apart") is declared the same actions bound apart: its rail is its
  * own out-of-sight copy's, its cards reach no stack, and its pointing and
- * moves never count, since no click or key of the captain's is ever on it.
+ * moves never count, since no click or key of the person's is ever on it.
  */
 export type FramePanelPage = {
   /** The panel; `own` for one of the app's own, which names no panel on a task's record. */
@@ -71,13 +71,13 @@ export type FramePanelPage = {
    */
   showFile?: (fileId: string) => Promise<boolean>;
   /**
-   * Its calls on the captain's integrations (docs/integrations.md,
+   * Its calls on the person's integrations (docs/integrations.md,
    * "Panels"); absent for one of the app's own, which reaches none.
    */
   integrations?: (request: PanelIntegrationsRequest) => Promise<unknown>;
   /** Hears how the panel's body fared on its own page (`panel.body`). */
   onBody?: (said: PanelBodySaid) => void;
-  /** Drawn for a crewmate's build, out of the captain's sight, under this id. */
+  /** Drawn for a helper's build, out of the person's sight, under this id. */
   draft?: { id: string };
 };
 
@@ -112,7 +112,7 @@ async function draftCardAction(id: string, value: unknown): Promise<unknown> {
   return undefined;
 }
 
-/** A draft is out of the captain's sight: no click or key of the captain's is ever on it. */
+/** A draft is out of the person's sight: no click or key of the person's is ever on it. */
 const never = async () => false;
 
 export function framePanelActions(page: FramePanelPage): {
@@ -120,7 +120,7 @@ export function framePanelActions(page: FramePanelPage): {
   onAction: (id: string, value: unknown) => Promise<unknown>;
 } {
   const { panel, frame, card, draft } = page;
-  // The captain's own click or key holds this page only while its frame holds the window's focus.
+  // The person's own click or key holds this page only while its frame holds the window's focus.
   const gate = draft ? never : () => frameHoldsFocus(frame);
   const cardActions = draft ? draftCardAction : framePanelCardAction(panel.id, frame, card);
   const points = page.reads.includes("tasks.board");
@@ -153,7 +153,7 @@ export function framePanelActions(page: FramePanelPage): {
     ...(server ? [PANEL_SERVER_ACTION] : []),
     ...(showFile ? [PANEL_FILES_SHOW_ACTION] : []),
     ...(integrations ? [PANEL_INTEGRATIONS_ACTION] : []),
-    // A draft is out of the captain's sight: no click of the captain's is ever on it.
+    // A draft is out of the person's sight: no click of the person's is ever on it.
     ...(draft ? [] : [PANEL_KEY_CLICK_ACTION]),
   ];
   return {
@@ -165,7 +165,7 @@ export function framePanelActions(page: FramePanelPage): {
       }
       if (id === PANEL_FILES_SHOW_ACTION && showFile) {
         const { id: fileId } = fileShowSchema.parse(value);
-        // The viewer covers the window: only the captain's own click or key in this page opens it.
+        // The viewer covers the window: only the person's own click or key in this page opens it.
         if (!(await gate())) return false;
         return showFile(fileId);
       }
@@ -174,7 +174,7 @@ export function framePanelActions(page: FramePanelPage): {
       }
       if (id === PANEL_KEY_CLICK_ACTION && !draft) {
         const command = keyClickSchema.parse(value);
-        // The click was the captain's own only while the page's frame holds the window's focus.
+        // The click was the person's own only while the page's frame holds the window's focus.
         if (await gate()) remindOfPanelClick(panel.id, command);
         return undefined;
       }

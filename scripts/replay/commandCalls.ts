@@ -1,10 +1,10 @@
 /**
- * Translates a crewmate's recorded bridged task-command shell call
+ * Translates a helper's recorded bridged task-command shell call
  * (`heygm-task-axi`, `heygm-card-axi`, etc.) back into the
  * underlying app tool name and parsed parameter object using the bridge's own
  * flag and parameter parser (`src/core/axi/appToolCommands.ts`), so the replay
  * harness plays command calls through the same hooks as direct tool calls
- * (INF-9584 part 4, `replay-and-checks`).
+ * (`replay-and-checks`).
  */
 
 import { decode } from "@toon-format/toon";
@@ -23,13 +23,13 @@ import {
 import { parseAxiArguments, type TaskAxiCli } from "../../src/core/axi/cli.ts";
 import { SEAT_COMMAND_TOOL_NAME } from "../../src/core/axi/seatCommands.ts";
 import { SEAT_TOOL_NAMES, seatCommandWords } from "../../src/core/axi/seatRegistry.ts";
-import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools.ts";
+import { HELPER_TOOLS } from "../../src/core/pi/helperTaskTools.ts";
 import type { BoundTool } from "../../src/core/session/tools.ts";
 import { cardIdFromEmitResult } from "../dispatch-corpus/cards.ts";
 import type { JsonRecord } from "./recording.ts";
 
 const BRIDGED_SPECS_BY_TOOL = new Map<string, BridgeToolSpec>(
-  CREWMATE_TOOLS.filter((tool) => isBridgedAppTool(tool.name)).map((tool) => [
+  HELPER_TOOLS.filter((tool) => isBridgedAppTool(tool.name)).map((tool) => [
     tool.name,
     {
       name: tool.name,
@@ -43,8 +43,8 @@ const BRIDGED_SPECS_BY_TOOL = new Map<string, BridgeToolSpec>(
 export type PlayedTool = Pick<BoundTool, "run">;
 
 /**
- * The tools a first mate's recorded calls play into, by the name the recording gives them. A
- * first mate served commands (docs/axi-commands.md, "The first mate's commands") holds one tool, so
+ * The tools a GM's recorded calls play into, by the name the recording gives them. A
+ * GM served commands (docs/axi-commands.md, "The GM's commands") holds one tool, so
  * each recorded call is written as its command's line and run through that tool.
  *
  * A recording may carry a field its tool has since lost. Played as a typed call, the tool's
@@ -188,11 +188,11 @@ export function tokenizeShellCommand(commandLine: string): string[] | null {
 }
 
 /**
- * If a recorded crewmate tool call is a `bash` invocation of one of the six
+ * If a recorded helper tool call is a `bash` invocation of one of the six
  * bridged app-tool commands with a valid verb and flags, returns the
  * underlying app tool name and parsed arguments; otherwise `undefined`.
  */
-export function resolveCrewCommandCall(
+export function resolveStudioCommandCall(
   partName: string,
   partArgs: JsonRecord,
   cwd = "",

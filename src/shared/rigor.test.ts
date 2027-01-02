@@ -15,7 +15,7 @@ import {
 } from "./rigor";
 
 describe("rigorFor: the derivation order", () => {
-  // One row per rule of the captain's revised order (2026-09-19), each with
+  // One row per rule of the person's revised order (2026-09-19), each with
   // every LOWER rule's input set the other way, so the row proves which
   // rule won rather than that several agreed.
   const table: Array<{ why: string; input: RigorInput; rigor: string; reason: string }> = [
@@ -87,7 +87,7 @@ describe("the evidence contract", () => {
   });
 });
 
-describe("the typed finding and the blocking rule (INF-1875)", () => {
+describe("the typed finding and the blocking rule", () => {
   it("renders a finding as one line: id, severity, where, text and action", () => {
     expect(
       renderFinding({
@@ -151,7 +151,7 @@ describe("the typed finding and the blocking rule (INF-1875)", () => {
 });
 
 describe("reportEvidenceHeadings: the contract where it is required (contract v3.6)", () => {
-  it("reads a heading however the crewmate marked it up, and only on a line of its own", () => {
+  it("reads a heading however the helper marked it up, and only on a line of its own", () => {
     const report = [
       "## Intent",
       "Make the meter test steady.",

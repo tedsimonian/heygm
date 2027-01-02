@@ -3,11 +3,11 @@ import type { RequiredAction } from "@shared/requiredActions";
 import type { TerminalStepResult } from "@shared/terminalStep";
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { asAView } from "../askedFromAView";
 import { TERMINAL_STEP } from "../connection/terminalStepCompatibility";
@@ -16,9 +16,9 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskGraph } from "../tasks/taskGraph";
 import { startTerminalSteps } from "./startTerminalSteps";
 
-// INF-11667's race (docs/required-actions.md, "A step that runs in your
-// terminal" and "A step's waits"): the first mate puts a wait on a step while
-// the captain's Run in Terminal for it may still be out. The rule, from that
+// An earlier task's race (docs/required-actions.md, "A step that runs in your
+// terminal" and "A step's waits"): the GM puts a wait on a step while
+// the person's Run in Terminal for it may still be out. The rule, from that
 // finding and those pages: whatever order the run's end, the wait and its
 // clearing come in, once all have happened the step is done with no card left
 // up, because its command exited 0 while nothing held it, or its card is up
@@ -31,7 +31,7 @@ import { startTerminalSteps } from "./startTerminalSteps";
 // the three events, and each way a run ends. The app's sweep runs after each
 // event, as its tick would.
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const BUILD_BOX = { id: "dev-1", name: "Build box", kind: "work", system: "macos" };
 
@@ -70,7 +70,7 @@ function doneExpected(order: Order, outcome: Outcome): boolean {
 }
 
 async function stepOnTheBuildBox() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   let finish: (result: TerminalStepResult) => void = () => {};
   const terminalSteps = () =>
     startTerminalSteps({
@@ -93,7 +93,7 @@ async function stepOnTheBuildBox() {
     { cardId: "card-nix-1", offerId: "offer-1", actions: [REBUILD] },
     true,
   );
-  const step = h.tasks.listOpen().find((row) => row.delivery?.captainAction);
+  const step = h.tasks.listOpen().find((row) => row.delivery?.personAction);
   if (!step) throw new Error("the step filed no task");
   const card = () => h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
   const record = () => {
@@ -105,7 +105,7 @@ async function stepOnTheBuildBox() {
   await sweep();
   const shown = card();
   if (!shown) throw new Error("the step's card did not go up");
-  // The captain presses Run in Terminal in the window on the build box.
+  // The person presses Run in Terminal in the window on the build box.
   asAView(() => h.supervisor.cardActions.act(shown.id, REQUIRED_ACTION_TERMINAL), {
     view: BUILD_BOX.id,
   });
@@ -121,7 +121,7 @@ async function stepOnTheBuildBox() {
 
 type Step = Awaited<ReturnType<typeof stepOnTheBuildBox>>;
 
-/** How the first mate puts each wait on the filed step, and what clears it. */
+/** How the GM puts each wait on the filed step, and what clears it. */
 const PUT: Record<
   Wait,
   { put: (f: Step) => Promise<void> | void; clear: (f: Step) => Promise<void> | void }
@@ -129,7 +129,7 @@ const PUT: Record<
   "linked work": {
     put: (f) => {
       seedTask(f.h.tasks, { id: "flake-fix", title: "Fix the flake's input", status: "queued" });
-      f.h.tasks.graph.link("flake-fix", f.step.id, "blocks", "firstmate");
+      f.h.tasks.graph.link("flake-fix", f.step.id, "blocks", "gm");
     },
     clear: (f) => f.h.tasks.close("flake-fix", { status: "done", reason: "merged", actor: "host" }),
   },
@@ -138,8 +138,8 @@ const PUT: Record<
       seedTask(f.h.tasks, { id: "flake-fix", title: "Fix the flake's input", status: "queued" });
       seedDelivery(f.h.tasks, "flake-fix", { mergedSha: "a".repeat(40) });
       f.h.tasks.close("flake-fix", { status: "done", reason: "merged", actor: "host" });
-      f.h.tasks.graph.link("flake-fix", f.step.id, "blocks", "firstmate");
-      f.h.tasks.updateFields(f.step.id, { sideEffect: true, moment: "tag" }, "firstmate");
+      f.h.tasks.graph.link("flake-fix", f.step.id, "blocks", "gm");
+      f.h.tasks.updateFields(f.step.id, { sideEffect: true, moment: "tag" }, "gm");
     },
     // The tag watcher's look: a tag now holds exactly the merged work the step waits on.
     clear: (f) => {
@@ -153,7 +153,7 @@ const PUT: Record<
   },
   "outside event": {
     put: (f) => f.h.supervisor.holdRules.awaitEvent(f.record(), "the runtime library's release"),
-    // The first mate's hold null, which lifts it back to the step's own card's wait as the event's rule does.
+    // The GM's hold null, which lifts it back to the step's own card's wait as the event's rule does.
     clear: async (f) => {
       expect((await f.h.supervisor.holdRules.hold(f.step.id, null)).ok).toBe(true);
     },
@@ -164,12 +164,12 @@ const CASES = WAITS.flatMap((wait) =>
   ORDERS.flatMap((order) => OUTCOMES.map((outcome) => ({ wait, order, outcome }))),
 );
 
-describe("a wait put on a step around its Run in Terminal (bounded check, INF-11667)", () => {
+describe("a wait put on a step around its Run in Terminal (bounded check, HGM-11667)", () => {
   it.each(CASES)(
     "$wait, in the order $order, with the run $outcome",
     async ({ wait, order, outcome }) => {
       const f = await stepOnTheBuildBox();
-      const run = f.record().delivery?.captainAction?.opened;
+      const run = f.record().delivery?.personAction?.opened;
       expect(run?.computer).toBe(BUILD_BOX.id);
       let ended = false;
       let holds = false;
@@ -182,14 +182,14 @@ describe("a wait put on a step around its Run in Terminal (bounded check, INF-11
           await PUT[wait].put(f);
           holds = true;
           // A wait's write keeps the run on the step until the run ends.
-          if (!ended) expect(f.record().delivery?.captainAction?.opened).toEqual(run);
+          if (!ended) expect(f.record().delivery?.personAction?.opened).toEqual(run);
         } else if (event === "clear" && open) {
           await PUT[wait].clear(f);
           holds = false;
         }
         await f.sweep();
         if (!ended) continue;
-        expect(f.record().delivery?.captainAction?.opened).toBeUndefined();
+        expect(f.record().delivery?.personAction?.opened).toBeUndefined();
         if (f.record().status !== "open") continue;
         if (holds) expect(f.card()).toBeUndefined();
         else expect(f.card()?.title).toBe(REBUILD.title);

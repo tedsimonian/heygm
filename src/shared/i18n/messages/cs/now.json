@@ -190,8 +190,8 @@
     "many": "nespuštěno: {count}",
     "other": "nespuštěno: {count}"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "nalezeno v úkolu {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "zadrženo",
   "nowPanelRowMaintainers": "správci",
   "nowPanelRowNewCount": {

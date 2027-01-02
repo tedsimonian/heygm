@@ -1,0 +1,464 @@
+/* The task card's Helper tab (docs/task-card-tabs.md, "The Helper tab";
+   the design skill's components/cards/TaskHelper): the helper's session
+   in Claude Code's shape - a mark column, mono calls with their results
+   folded under them, its own words in the UI face - then a status line and
+   a boxed > prompt pinned under the transcript. Tokens only. */
+/* The transcript gives up its room first, down to one line, then the middle
+   scrolls the heading and this floor away while the top row and foot stay. */
+.gm-studio-log {
+  flex: 1 1 auto;
+  min-height: 1.6em;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: var(--space-3) var(--space-3) var(--space-3) 20px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.gm-studio-log:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-inset);
+}
+.gm-studio-earlier,
+.gm-studio-empty {
+  font-family: var(--font-ui);
+  color: var(--fg-3);
+  margin-bottom: var(--space-2);
+}
+/* One line: its mark, then what it says. */
+.gm-studio-line {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: start;
+}
+/* Each transcript line sits in a row of its own, measured whole with its gap above
+   (`useWindowedRows`): a row holds its lines' margins, and the gap between two rows is its
+   first line's. */
+.gm-studio-row {
+  display: flow-root;
+}
+.gm-studio-line + .gm-studio-line,
+:where(.gm-studio-row + .gm-studio-row) > .gm-studio-line:first-child {
+  margin-top: 2px;
+}
+.gm-studio-line[data-studio-line="said"],
+.gm-studio-line[data-studio-line="sent"],
+.gm-studio-line[data-studio-line="brief"],
+.gm-studio-line[data-studio-line="tool"] {
+  margin-top: var(--space-2);
+}
+.gm-studio-mark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 1.6em;
+  color: var(--fg-3);
+}
+.gm-studio-mark[data-tone="hot"] {
+  color: var(--hot);
+}
+.gm-studio-mark[data-tone="person"] {
+  color: var(--person);
+}
+.gm-studio-mark[data-tone="danger"] {
+  color: var(--danger);
+}
+.gm-studio-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* The helper's own words, in the face the app speaks in. */
+.gm-studio-said {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg-1);
+  white-space: pre-wrap;
+}
+.gm-studio-live::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -0.15em;
+  background: var(--hot);
+}
+/* A call: the tool, its target, and the line the helper wrote. */
+.gm-studio-call .name {
+  color: var(--fg-1);
+}
+.gm-studio-call .target {
+  color: var(--fg-2);
+}
+.gm-studio-call .reading {
+  color: var(--fg-3);
+  margin-inline-start: 1ch;
+}
+.gm-studio-result {
+  color: var(--fg-3);
+}
+.gm-studio-result[data-error] {
+  color: var(--danger);
+}
+.gm-studio-fold {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+}
+.gm-studio-fold:hover {
+  text-decoration: underline;
+}
+.gm-studio-fold:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* What a fold opens to: the result's text, or what an edit changed. */
+.gm-studio-out {
+  margin: var(--space-1) 0 var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-s);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 320px;
+  overflow: auto;
+}
+.gm-studio-diff {
+  margin: var(--space-1) 0 var(--space-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+.gm-studio-diff > div {
+  padding: 0 var(--space-2);
+  white-space: pre-wrap;
+  color: var(--fg-3);
+}
+.gm-studio-diff > [data-diff="added"] {
+  color: var(--ok);
+  background: var(--ok-dim);
+}
+.gm-studio-diff > [data-diff="removed"] {
+  color: var(--danger);
+  background: var(--danger-dim);
+}
+.gm-studio-diff > [data-diff="gap"] {
+  height: 1px;
+  padding: 0;
+  margin: var(--space-1) 0;
+  background: var(--line-1);
+}
+.gm-studio-diff > [data-diff="more"] {
+  background: var(--bg-1);
+}
+.gm-studio-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-1) 0;
+}
+.gm-studio-picture {
+  appearance: none;
+  padding: 0;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-s);
+  background: var(--bg-1);
+  cursor: zoom-in;
+  overflow: hidden;
+  display: block;
+}
+.gm-studio-picture[data-large] {
+  cursor: zoom-out;
+}
+.gm-studio-picture img {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+}
+.gm-studio-picture[data-large] img {
+  max-height: none;
+}
+.gm-studio-picture:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* A line someone sent it: the person's in his color, the others quieter. */
+.gm-studio-sent {
+  white-space: pre-wrap;
+}
+.gm-studio-sent[data-studio-from="person"] {
+  color: var(--fg-1);
+}
+.gm-studio-who {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-inline-end: var(--space-2);
+}
+.gm-studio-queued {
+  margin-inline-start: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--warn);
+}
+.gm-studio-note {
+  font-family: var(--font-ui);
+  color: var(--fg-3);
+}
+/* The app's own tools as blocks: the plan, a report, a card, the pull request. */
+.gm-studio-block {
+  margin: var(--space-1) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--fg-2);
+}
+.gm-studio-block .k {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.gm-studio-block .ti {
+  color: var(--fg-1);
+  margin-top: 2px;
+}
+.gm-studio-block .text {
+  margin-top: var(--space-1);
+  white-space: pre-wrap;
+}
+.gm-studio-block .act {
+  margin-top: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+}
+.gm-studio-block .items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-1);
+}
+.gm-studio-block .item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.gm-studio-block .item[data-plan-item="current"] {
+  color: var(--fg-1);
+}
+.gm-studio-block .item[data-plan-item="next"],
+.gm-studio-block .item[data-plan-item="skipped"] {
+  color: var(--fg-3);
+}
+.gm-studio-block a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.gm-studio-block a:hover {
+  text-decoration: underline;
+}
+.gm-studio-block .dot {
+  flex: none;
+}
+/* Under the transcript: the status line, then the boxed prompt. */
+.gm-studio-foot {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) 20px;
+  border-top: 1px solid var(--line-1);
+}
+.gm-studio-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+.gm-studio-status .state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-2);
+}
+.gm-studio-status[data-studio-status="working"] .state {
+  color: var(--hot);
+}
+.gm-studio-status .stop {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+}
+.gm-studio-status .stop:hover {
+  text-decoration: underline;
+}
+.gm-studio-status .stop:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.gm-studio-status .stop:disabled {
+  color: var(--fg-3);
+  cursor: default;
+  text-decoration: none;
+}
+.gm-studio-compose {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  background: var(--surface-input);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.gm-studio-compose[data-focus] {
+  border-color: var(--line-2);
+  box-shadow: var(--focus-ring);
+}
+.gm-studio-compose .prompt {
+  flex: none;
+  /* Level with the field's first line, which sits under the field's own 2px of padding. */
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--accent);
+}
+.gm-studio-compose .add {
+  flex: none;
+  align-self: center;
+  display: flex;
+}
+.gm-studio-compose .to {
+  flex: none;
+  align-self: center;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+/* The box: the pictures and files waiting to leave with its line, then the line. A drop lands
+   anywhere in it. */
+.gm-studio-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-radius: var(--radius-m);
+}
+.gm-studio-box[data-file-drop="over"] .gm-studio-compose {
+  border-color: var(--accent);
+}
+.gm-studio-held {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  overflow-x: auto;
+}
+.gm-studio-limit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-2);
+}
+/* The notes on the task's running page, waiting above the box they leave from. */
+.gm-studio-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  /* Short enough that the box they leave from stays in sight in the column beside a page. */
+  max-height: min(30vh, 13rem);
+  overflow-y: auto;
+}
+.gm-studio-notes:empty {
+  display: none;
+}
+.gm-studio-refusal {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+.gm-studio-closed {
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+}
+
+.gm-studio-browser-cue {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-3);
+}
+.gm-studio-browser-cue [data-thread-cue-who] {
+  flex: none;
+}
+.gm-studio-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+.gm-studio-browser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--line-1);
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}
+.gm-studio-browser .gm-studio-log {
+  flex-basis: 0;
+}
+/* The column is as tall as the page beside it. Notes that wait give up their room, down to one
+   note's first lines, before the box they leave from is cut off; they scroll in what is left. */
+.gm-studio-browser .gm-studio-foot:has(> .gm-studio-notes:not(:empty)) {
+  flex-shrink: 1;
+  min-height: 0;
+}
+.gm-studio-browser .gm-studio-foot > :not(.gm-studio-notes) {
+  flex-shrink: 0;
+}
+.gm-studio-browser .gm-studio-notes {
+  flex: 0 1 auto;
+  min-height: 3.5rem;
+}
+.gm-studio-browser .gm-studio-compose {
+  flex-wrap: wrap;
+}
+.gm-studio-browser .gm-studio-compose .to {
+  flex-basis: 100%;
+  text-align: end;
+}

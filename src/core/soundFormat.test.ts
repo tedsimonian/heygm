@@ -5,7 +5,7 @@ import { readSoundClip } from "./soundFormat";
 
 /**
  * The sound clips a card may carry (docs/card-authoring.md "Sound clips"):
- * the captain's ruling on INF-4543 takes M4A, MP3 and WAV, the three a
+ * the person's ruling on an earlier task takes M4A, MP3 and WAV, the three a
  * local voice tool writes, held by size alone. The fixtures are real
  * two-second clips the encoder made at the voice tool's 24 kHz mono
  * (`tests/fixtures/sound/`).

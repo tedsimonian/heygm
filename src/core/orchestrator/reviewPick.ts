@@ -2,13 +2,13 @@ import { englishOf, type Said, said, saidPart } from "@shared/i18n/said";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { RouteOptions, RouteResult, Router } from "../routing/router";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import {
   chooseReviewModel,
   modelWords,
   type ReviewerPick,
   type ReviewStart,
 } from "./reviewerChoice";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import type { TaskPlacement } from "./taskPlacement";
 
 /** How carefully the builder ships, in the names the person sees. */
@@ -22,13 +22,13 @@ const RIGOR_WORDS: Record<string, string> = {
 export type ReviewPick = ReviewerPick & { name: string; usual: string | null };
 
 /**
- * The reviewer question for one review start (INF-5021): the builder's
+ * The reviewer question for one review start: the builder's
  * facts, the usual pick and the models where the review would run, read
  * by the app; the answer is the decision model's. Undefined, the usual
  * pick reviews.
  */
 export function reviewPick(
-  options: Pick<CrewSupervisorOptions, "reviewerChooser" | "router" | "repos" | "tasks">,
+  options: Pick<StudioSupervisorOptions, "reviewerChooser" | "router" | "repos" | "tasks">,
   placement: Pick<TaskPlacement, "reviewerModels">,
   args: {
     builder: TaskRecord;
@@ -69,7 +69,7 @@ export function reviewPick(
     name,
   }).catch((caught: unknown) => {
     // A failed reading is no pick: the usual start decides, as before.
-    console.warn("[crew] the reviewer question could not be asked:", caught);
+    console.warn("[studio] the reviewer question could not be asked:", caught);
     return undefined;
   });
 }

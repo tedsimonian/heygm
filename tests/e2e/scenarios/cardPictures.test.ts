@@ -13,7 +13,7 @@ import {
 } from "./cardPictures";
 
 /**
- * INF-1128: on main's loaded Mac lane, `card-picture-fit.spec.ts` waited for
+ * On main's loaded Mac lane, `card-picture-fit.spec.ts` waited for
  * a stack of four picture cards and got three. A write that outlasts the
  * shell's limit answers with its job's receipt while the file is still being
  * written, and a card naming that file is refused. Replay the slow writes at
@@ -27,7 +27,7 @@ import {
 for (const picture of WORKING_COPY_PICTURES) picture.bytes ??= Buffer.from(picture.path);
 
 for (const slow of ["one slow write", "two slow writes that end in one wake turn"] as const) {
-  test(`the pictures crewmate waits for ${slow} before attaching its pictures`, () => {
+  test(`the pictures helper waits for ${slow} before attaching its pictures`, () => {
     const answerer = cardPictures();
     const messages: { role: string; content: unknown }[] = [
       { role: "user", content: `commission a helper: ${CARD_PICTURES_PROMPT_MARKER}` },
@@ -37,7 +37,7 @@ for (const slow of ["one slow write", "two slow writes that end in one wake turn
       const body = JSON.stringify({ messages });
       last = answerer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body,
         hasToolResults: messages.length > 1,
@@ -82,7 +82,7 @@ for (const slow of ["one slow write", "two slow writes that end in one wake turn
             body: renderWake({
               facts: {
                 kind: "job-exit",
-                to: "crewmate",
+                to: "helper",
                 jobId: job,
                 command: "mkdir -p shots && printf",
                 exitCode: 0,

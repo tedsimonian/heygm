@@ -18,7 +18,7 @@ public enum PhoneContract {
     public static let secretsBring = "secrets-bring"
     public static let secretBringCardPrefix = "card-secrets-bring-"
     public static let cardAnswerSkipped = "card-answer-skipped"
-    public static let cardAnsweredByCrewmate = "card-answered-by-crewmate"
+    public static let cardAnsweredByHelper = "card-answered-by-helper"
     public static let settingsCurrent = "settings-current"
     public static let cardDrafts = "card-drafts"
     public static let feedPushStamp = "feed-push-stamp"
@@ -46,13 +46,13 @@ public enum PhoneContract {
     public static let callVoiceCardIds = "call-voice-card-ids"
     public static let callOutput = "call-output"
     public static let callBetweenParts = "call-between-parts"
-    public static let callLive = "inf:call:live"
+    public static let callLive = "gm:call:live"
     public static let callAudioInRate = 16000
     public static let callAudioOutRate = 24000
     public static let takeBackMessage = "take-back-message"
     public static let ownThemesWorked = "own-themes-worked"
-    public static let crewGrouping = "crew-grouping"
-    public static let crewGroupingNone = "crew-grouping-none"
+    public static let studioGrouping = "studio-grouping"
+    public static let studioGroupingNone = "studio-grouping-none"
     public static let automationSeveralTimes = "automation-several-times"
     public static let automationPreviewRule = "automation-preview-rule"
     public static let projectFileRules = "project-file-rules"
@@ -60,9 +60,9 @@ public enum PhoneContract {
     public static let sentPictures = "sent-pictures"
     public static let sentFiles = "sent-files"
     public static let pictureSets = "message-picture-sets"
-    public static let crewmateTabFiles = "crewmate-tab-files"
-    public static let crewmateTranscriptHeld = "crewmate-transcript-held"
-    public static let crewmateTranscriptTails = "crewmate-transcript-tails"
+    public static let helperTabFiles = "helper-tab-files"
+    public static let helperTranscriptHeld = "helper-transcript-held"
+    public static let helperTranscriptTails = "helper-transcript-tails"
     public static let cardLabelFacts = "card-label-facts"
     public static let pastCardFiles = "past-card-files"
     public static let homeMoveReachPhone = "home-move-reach-phone"
@@ -78,129 +78,129 @@ public enum PhoneContract {
     public static let shareHiddenWord = 200
     public static let shareName = 60
     public static let takeBackWindowMs: Double = 60000
-    public static let cards = "inf:cards:list"
-    public static let feed = "inf:feed:recent"
+    public static let cards = "gm:cards:list"
+    public static let feed = "gm:feed:recent"
     public static let hereWords = ["This computer","this computer"]
     public static let placeThis = "placeThisComputer"
     public static let placeHere = "placeHere"
-    public static let welcomeBodyMark = "data-inf-app-body=\"welcome\""
-    public static let mergeHeldMark = "data-inf-merge-held"
+    public static let welcomeBodyMark = "data-gm-app-body=\"welcome\""
+    public static let mergeHeldMark = "data-gm-merge-held"
     public static let welcomeTitle = "How we work"
-    public static let cardWordsMark = "data-inf-card-words"
+    public static let cardWordsMark = "data-gm-card-words"
     public static let saidList = "[list]"
     public static let saidTally = "[tally]"
     public static let placeOn = "placeOn"
 }
 
 public enum PhoneCardRequest: String, Sendable {
-    case `act` = "inf:cards:act"
-    case `close` = "inf:cards:close"
-    case `seen` = "inf:cards:seen"
-    case `seenUpdate` = "inf:cards:seen-update"
-    case `thread` = "inf:cards:thread"
-    case `past` = "inf:cards:past"
-    case `reply` = "inf:cards:reply"
-    case `picture` = "inf:cards:picture"
-    case `typeface` = "inf:cards:typeface"
-    case `media` = "inf:cards:media"
-    case `data` = "inf:cards:data"
-    case `library` = "inf:cards:library"
-    case `log` = "inf:cards:log"
-    case `minimize` = "inf:cards:minimize"
-    case `noteDone` = "inf:cards:note-done"
-    case `drafts` = "inf:cards:drafts"
-    case `draft` = "inf:cards:draft"
-    case `file` = "inf:cards:file"
-    case `show` = "inf:cards:show"
+    case `act` = "gm:cards:act"
+    case `close` = "gm:cards:close"
+    case `seen` = "gm:cards:seen"
+    case `seenUpdate` = "gm:cards:seen-update"
+    case `thread` = "gm:cards:thread"
+    case `past` = "gm:cards:past"
+    case `reply` = "gm:cards:reply"
+    case `picture` = "gm:cards:picture"
+    case `typeface` = "gm:cards:typeface"
+    case `media` = "gm:cards:media"
+    case `data` = "gm:cards:data"
+    case `library` = "gm:cards:library"
+    case `log` = "gm:cards:log"
+    case `minimize` = "gm:cards:minimize"
+    case `noteDone` = "gm:cards:note-done"
+    case `drafts` = "gm:cards:drafts"
+    case `draft` = "gm:cards:draft"
+    case `file` = "gm:cards:file"
+    case `show` = "gm:cards:show"
     public var changes: Bool {
         switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft, .show: true; default: false }
     }
 }
 
 public enum PhoneRequest: String, Sendable {
-    case converse = "inf:converse"
-    case lastTurn = "inf:conversation:last-turn"
-    case board = "inf:tasks:board"
-    case conversation = "inf:conversation:thread"
-    case detail = "inf:tasks:detail"
-    case search = "inf:tasks:search"
-    case crew = "inf:tasks:crewmate"
-    case live = "inf:tasks:crewmate:live"
-    case result = "inf:tasks:crewmate:result"
-    case run = "inf:task:run"
-    case pin = "inf:task:pin"
-    case steer = "inf:task:steer"
-    case interrupt = "inf:task:interrupt"
-    case notifications = "inf:settings:notifications:get"
-    case conversationState = "inf:conversation:state"
-    case computers = "inf:computers:presence"
-    case secretApprovals = "inf:secrets:approvals"
-    case secretEnroll = "inf:secrets:enroll"
-    case secretDecide = "inf:secrets:decide"
-    case secretKeep = "inf:secrets:keep"
-    case secretBring = "inf:secrets:bring"
-    case integrations = "inf:integrations:list"
-    case signIn = "inf:integrations:sign-in"
-    case signInReturn = "inf:integrations:sign-in-return"
-    case signInCancel = "inf:integrations:sign-in-cancel"
-    case integrationRemove = "inf:integrations:remove"
-    case keepClient = "inf:integrations:client"
-    case integrationCheck = "inf:integrations:check"
-    case otherAccount = "inf:integrations:other-account"
-    case accounts = "inf:accounts:list"
-    case quota = "inf:quota:snapshot"
-    case providers = "inf:auth:providers"
-    case devicesShown = "inf:devices:shown"
-    case deviceSignIns = "inf:devices:sign-ins"
-    case firstmateAccount = "inf:settings:firstmate-account:get"
-    case automations = "inf:automation:list"
-    case automationHistory = "inf:automation:history"
-    case automationPreview = "inf:automation:preview"
-    case automationProjects = "inf:projects:list"
-    case automationApply = "inf:automation:apply"
-    case automationState = "inf:automation:state"
-    case automationPauseAll = "inf:automation:pause-all"
-    case automationSave = "inf:automation:save"
-    case usageSummary = "inf:usage:summary"
-    case projects = "inf:repos:list"
-    case projectsFolder = "inf:repos:folder"
-    case projectConfigure = "inf:repos:configure"
-    case runbooks = "inf:settings:runbooks:get"
-    case runbookSet = "inf:settings:runbooks:set"
-    case runbookApply = "inf:settings:runbooks:apply"
-    case homeUpdate = "inf:home-update:status"
-    case homeUpdateInstall = "inf:home-update:install"
-    case homeUpdateLater = "inf:home-update:later"
-    case homeUpdateCheck = "inf:home-update:check"
-    case devicesPush = "inf:devices:push"
-    case devicesPhoneTailscale = "inf:devices:phone-tailscale"
-    case takeBack = "inf:conversation:take-back"
-    case liveVoice = "inf:settings:live-voice"
-    case callShown = "inf:call:shown"
-    case callStart = "inf:call:start"
-    case callAudio = "inf:call:audio"
-    case callCard = "inf:call:card"
-    case callEnd = "inf:call:end"
-    case callMoved = "inf:call:moved"
-    case callOutput = "inf:call:output"
-    case crewGrouping = "inf:settings:crew-grouping:get"
-    case ownThemes = "inf:settings:own-themes:get"
-    case sentPicture = "inf:pictures:sent"
-    case firstRun = "inf:app:first-run"
-    case viewAnswer = "inf:view:answer"
-    case devicesAddedAddressAdd = "inf:devices:added-address:add"
-    case reportPreview = "inf:settings:sharing:report-preview"
-    case report = "inf:settings:sharing:report"
-    case cardLinks = "inf:card-links:get"
-    case cardLinkCard = "inf:card-links:card"
-    case cardLinkPreview = "inf:card-links:preview"
-    case cardLinkCreate = "inf:card-links:create"
-    case cardLinkUpdate = "inf:card-links:update"
-    case cardLinkEnd = "inf:card-links:end"
-    case cardLinkDecision = "inf:card-links:show-decision"
-    case cardLinkCounts = "inf:card-link-input:counts"
-    case cardLinkInput = "inf:card-link-input:card"
-    case cardLinkRemove = "inf:card-link-input:remove"
+    case converse = "gm:converse"
+    case lastTurn = "gm:conversation:last-turn"
+    case board = "gm:tasks:board"
+    case conversation = "gm:conversation:thread"
+    case detail = "gm:tasks:detail"
+    case search = "gm:tasks:search"
+    case studio = "gm:tasks:helper"
+    case live = "gm:tasks:helper:live"
+    case result = "gm:tasks:helper:result"
+    case run = "gm:task:run"
+    case pin = "gm:task:pin"
+    case steer = "gm:task:steer"
+    case interrupt = "gm:task:interrupt"
+    case notifications = "gm:settings:notifications:get"
+    case conversationState = "gm:conversation:state"
+    case computers = "gm:computers:presence"
+    case secretApprovals = "gm:secrets:approvals"
+    case secretEnroll = "gm:secrets:enroll"
+    case secretDecide = "gm:secrets:decide"
+    case secretKeep = "gm:secrets:keep"
+    case secretBring = "gm:secrets:bring"
+    case integrations = "gm:integrations:list"
+    case signIn = "gm:integrations:sign-in"
+    case signInReturn = "gm:integrations:sign-in-return"
+    case signInCancel = "gm:integrations:sign-in-cancel"
+    case integrationRemove = "gm:integrations:remove"
+    case keepClient = "gm:integrations:client"
+    case integrationCheck = "gm:integrations:check"
+    case otherAccount = "gm:integrations:other-account"
+    case accounts = "gm:accounts:list"
+    case quota = "gm:quota:snapshot"
+    case providers = "gm:auth:providers"
+    case devicesShown = "gm:devices:shown"
+    case deviceSignIns = "gm:devices:sign-ins"
+    case gmAccount = "gm:settings:gm-account:get"
+    case automations = "gm:automation:list"
+    case automationHistory = "gm:automation:history"
+    case automationPreview = "gm:automation:preview"
+    case automationProjects = "gm:projects:list"
+    case automationApply = "gm:automation:apply"
+    case automationState = "gm:automation:state"
+    case automationPauseAll = "gm:automation:pause-all"
+    case automationSave = "gm:automation:save"
+    case usageSummary = "gm:usage:summary"
+    case projects = "gm:repos:list"
+    case projectsFolder = "gm:repos:folder"
+    case projectConfigure = "gm:repos:configure"
+    case runbooks = "gm:settings:runbooks:get"
+    case runbookSet = "gm:settings:runbooks:set"
+    case runbookApply = "gm:settings:runbooks:apply"
+    case homeUpdate = "gm:home-update:status"
+    case homeUpdateInstall = "gm:home-update:install"
+    case homeUpdateLater = "gm:home-update:later"
+    case homeUpdateCheck = "gm:home-update:check"
+    case devicesPush = "gm:devices:push"
+    case devicesPhoneTailscale = "gm:devices:phone-tailscale"
+    case takeBack = "gm:conversation:take-back"
+    case liveVoice = "gm:settings:live-voice"
+    case callShown = "gm:call:shown"
+    case callStart = "gm:call:start"
+    case callAudio = "gm:call:audio"
+    case callCard = "gm:call:card"
+    case callEnd = "gm:call:end"
+    case callMoved = "gm:call:moved"
+    case callOutput = "gm:call:output"
+    case studioGrouping = "gm:settings:studio-grouping:get"
+    case ownThemes = "gm:settings:own-themes:get"
+    case sentPicture = "gm:pictures:sent"
+    case firstRun = "gm:app:first-run"
+    case viewAnswer = "gm:view:answer"
+    case devicesAddedAddressAdd = "gm:devices:added-address:add"
+    case reportPreview = "gm:settings:sharing:report-preview"
+    case report = "gm:settings:sharing:report"
+    case cardLinks = "gm:card-links:get"
+    case cardLinkCard = "gm:card-links:card"
+    case cardLinkPreview = "gm:card-links:preview"
+    case cardLinkCreate = "gm:card-links:create"
+    case cardLinkUpdate = "gm:card-links:update"
+    case cardLinkEnd = "gm:card-links:end"
+    case cardLinkDecision = "gm:card-links:show-decision"
+    case cardLinkCounts = "gm:card-link-input:counts"
+    case cardLinkInput = "gm:card-link-input:card"
+    case cardLinkRemove = "gm:card-link-input:remove"
     public var changes: Bool {
         switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .callOutput, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
     }
@@ -520,7 +520,7 @@ public enum PhoneTaskRowWords {
     public static let held = PhoneMessages.`nowPanelRowHeld`()
     public static let maintainers = PhoneMessages.`nowPanelRowMaintainers`()
     public static let putOff = PhoneMessages.`nowPanelRowPutOff`()
-    public static let firstmate = PhoneMessages.`nowPanelRowFirstmate`()
+    public static let gm = PhoneMessages.`nowPanelRowGm`()
     public static let reachConnecting = PhoneMessages.`nowPanelRowConnecting`()
     public static let reachUpdating = PhoneMessages.`nowPanelRowUpdating`()
     public static let reachRestarting = PhoneMessages.`nowPanelRowRestarting`()
@@ -551,26 +551,26 @@ public enum PhoneRecordWords {
     public static let info = PhoneMessages.`taskTabInfo`()
     public static let cards = PhoneMessages.`taskTabCards`()
     public static let activity = PhoneMessages.`taskTabActivity`()
-    public static let crewmate = PhoneMessages.`taskTabCrewmate`()
+    public static let helper = PhoneMessages.`taskTabHelper`()
     public static let next = ["start": PhoneMessages.`recordStart`(), "try-again": PhoneMessages.`recordTryAgain`(), "starting": PhoneMessages.`recordStarting`(), "start-again": PhoneMessages.`recordStartAgain`(), "continue": PhoneMessages.`recordContinue`(), "show-card": PhoneMessages.`recordShowCard`(), "answer-done": PhoneMessages.`cardAnswerDone`()]
     public static let dropTask = PhoneMessages.`recordDropTask`()
     public static let dropCancel = PhoneMessages.`recordDropCancel`()
     public static let dropReviewStale = PhoneMessages.`recordDropReviewStale`()
-    public static let crewWorking = PhoneMessages.`crewmateWorking`()
-    public static let crewStop = PhoneMessages.`crewmateStop`()
-    public static let crewStopping = PhoneMessages.`crewmateStopping`()
-    public static let crewIdle = PhoneMessages.`crewmateIdle`()
-    public static let crewWaiting = PhoneMessages.`crewmateWaiting`()
-    public static let crewPaused = PhoneMessages.`crewmatePaused`()
-    public static let crewClosed = PhoneMessages.`crewmateClosed`()
-    public static let crewField = PhoneMessages.`crewmateField`()
-    public static let crewPlaceholderWorking = PhoneMessages.`crewmatePlaceholderWorking`()
-    public static let crewPlaceholderIdle = PhoneMessages.`crewmatePlaceholderIdle`()
-    public static let crewEmpty = PhoneMessages.`crewmateEmpty`()
-    public static let crewUnreadable = PhoneMessages.`crewmateUnreadable`()
-    public static let crewBrief = PhoneMessages.`crewmateBrief`()
-    public static let crewFirstmate = PhoneMessages.`crewmateFirstmate`()
-    public static let crewApp = PhoneMessages.`crewmateApp`()
+    public static let studioWorking = PhoneMessages.`helperWorking`()
+    public static let studioStop = PhoneMessages.`helperStop`()
+    public static let studioStopping = PhoneMessages.`helperStopping`()
+    public static let studioIdle = PhoneMessages.`helperIdle`()
+    public static let studioWaiting = PhoneMessages.`helperWaiting`()
+    public static let studioPaused = PhoneMessages.`helperPaused`()
+    public static let studioClosed = PhoneMessages.`helperClosed`()
+    public static let studioField = PhoneMessages.`helperField`()
+    public static let studioPlaceholderWorking = PhoneMessages.`helperPlaceholderWorking`()
+    public static let studioPlaceholderIdle = PhoneMessages.`helperPlaceholderIdle`()
+    public static let studioEmpty = PhoneMessages.`helperEmpty`()
+    public static let studioUnreadable = PhoneMessages.`helperUnreadable`()
+    public static let studioBrief = PhoneMessages.`helperBrief`()
+    public static let studioGm = PhoneMessages.`helperGm`()
+    public static let studioApp = PhoneMessages.`helperApp`()
     public static let care = ["quick": PhoneMessages.`feedCareQuick`(), "standard": PhoneMessages.`feedCareStandard`(), "reviewed": PhoneMessages.`feedCareReviewed`()]
     public static let policyDelivery = ["direct-pr": PhoneMessages.`cardRecordDeliveryDirectPr`(), "queue-pr": PhoneMessages.`cardRecordDeliveryQueuePr`(), "local-only": PhoneMessages.`cardRecordDeliveryLocalOnly`()]
     public static let policyMergesOn = PhoneMessages.`mergesOnItsOwn`()
@@ -583,11 +583,11 @@ public enum PhoneRecordWords {
 public enum PhonePastEnding {
     public static func words(_ ending: PhoneJSON) -> String {
         let label = ending["label"].text ?? PhoneMessages.`pastEndingAnOption`()
-        return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {
+        return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "person") {
         case ("chose", _) where ending["actionId"].text == "settled-by-reply": PhoneMessages.`pastEndingSettledByReply`()
         case ("chose", _) where ending["actionId"].text == "put-off-by-reply": PhoneMessages.`pastEndingPutOffByReply`()
-        case ("chose", "firstmate"): PhoneMessages.`pastEndingFirstmateChose`(label: label)
-        case ("chose", "crewmate"): PhoneMessages.`pastEndingCrewmateChose`(label: label)
+        case ("chose", "gm"): PhoneMessages.`pastEndingGmChose`(label: label)
+        case ("chose", "helper"): PhoneMessages.`pastEndingHelperChose`(label: label)
         case ("chose", "host"): PhoneMessages.`pastEndingChosenAutomatically`(label: label)
         case ("chose", _): PhoneMessages.`pastEndingYouChose`(label: label)
         case ("dismissed", _): PhoneMessages.`pastEndingDismissed`()
@@ -604,7 +604,7 @@ public enum PhonePastEnding {
 public enum PhoneSSHCommand {
     public static let header = "heygm-phone-link"
     public static let version = "1"
-    public static let link = "/bin/sh -c 'h=heygm-phone-link; set -- \"$HEYGM_USER_DATA_DIR\" \"$HOME/Library/Application Support/heygm\" \"${XDG_CONFIG_HOME:-$HOME/.config}/heygm\" \"$HOME/.config/heygm\" \"$HOME/Library/Application Support/heygm-dev\" \"${XDG_CONFIG_HOME:-$HOME/.config}/heygm-dev\"; d=; for c do if [ -n \"$c\" ] && [ -r \"$c/phone-door/key\" ] && [ -r \"$c/phone-door/address\" ]; then d=$c; break; fi; done; if [ -z \"$d\" ]; then for c in \"$@\" \"$HOME/Library/Application Support/firstmate-3000\" \"$HOME/.config/firstmate-3000\"; do l=$(readlink \"$c/SingletonLock\" 2>/dev/null) && [ -n \"$c\" ] && kill -0 \"${l##*-}\" 2>/dev/null && { echo \"$h 1 none too-old\"; exit 0; }; done; echo \"$h 1 none not-open\"; exit 0; fi; read -r a < \"$d/phone-door/address\"; case $a in 127.0.0.1:*) ;; *) echo \"$h 1 none not-open\"; exit 0 ;; esac; u=/usr/bin/curl; [ -x \"$u\" ] || u=$(command -v curl) || { echo \"$h 1 none no-curl\"; exit 0; }; r=$(\"$u\" -q -s --noproxy \"*\" --max-time 30 -X POST -H \"@$d/phone-door/key\" \"http://$a/phone-link\") || { echo \"$h 1 none not-open\"; exit 0; }; echo \"$r\"'"
+    public static let link = "/bin/sh -c 'h=heygm-phone-link; set -- \"$HEYGM_USER_DATA_DIR\" \"$HOME/Library/Application Support/heygm\" \"${XDG_CONFIG_HOME:-$HOME/.config}/heygm\" \"$HOME/.config/heygm\" \"$HOME/Library/Application Support/heygm-dev\" \"${XDG_CONFIG_HOME:-$HOME/.config}/heygm-dev\"; d=; for c do if [ -n \"$c\" ] && [ -r \"$c/phone-door/key\" ] && [ -r \"$c/phone-door/address\" ]; then d=$c; break; fi; done; if [ -z \"$d\" ]; then for c in \"$@\" \"$HOME/Library/Application Support/gm-3000\" \"$HOME/.config/gm-3000\"; do l=$(readlink \"$c/SingletonLock\" 2>/dev/null) && [ -n \"$c\" ] && kill -0 \"${l##*-}\" 2>/dev/null && { echo \"$h 1 none too-old\"; exit 0; }; done; echo \"$h 1 none not-open\"; exit 0; fi; read -r a < \"$d/phone-door/address\"; case $a in 127.0.0.1:*) ;; *) echo \"$h 1 none not-open\"; exit 0 ;; esac; u=/usr/bin/curl; [ -x \"$u\" ] || u=$(command -v curl) || { echo \"$h 1 none no-curl\"; exit 0; }; r=$(\"$u\" -q -s --noproxy \"*\" --max-time 30 -X POST -H \"@$d/phone-door/key\" \"http://$a/phone-link\") || { echo \"$h 1 none not-open\"; exit 0; }; echo \"$r\"'"
     public static let placeKey = "/bin/sh -c 'h=heygm-phone-link; umask 077; S=\"$HOME/.ssh\"; F=\"$S/authorized_keys\"; mkdir -p \"$S\" || exit 3; chmod go-w \"$S\" 2>/dev/null; touch \"$F\" || exit 3; chmod go-w \"$F\" 2>/dev/null; grep -qxF -- \"$1\" \"$F\" || { if [ -s \"$F\" ] && [ -n \"$(tail -c 1 \"$F\")\" ]; then echo >> \"$F\" || exit 3; fi; echo \"$1\" >> \"$F\" || exit 3; }; echo \"$h 1 placed\"' heygm-phone-link"
     public static let placed = "heygm-phone-link 1 placed"
     public static let notOpen = "not-open"
@@ -629,7 +629,7 @@ public enum PhoneDiagnosticEvent: String, Sendable, CaseIterable {
     case `messageSent` = "ios_message_sent"
     case `cardAnswered` = "ios_card_answered"
     case `sceneLevel` = "ios_scene_level"
-    public static let request = "inf:settings:sharing:phone"
+    public static let request = "gm:settings:sharing:phone"
     public static let change = "phone-diagnostics"
 }
 
@@ -646,7 +646,7 @@ public enum PhoneDecision {
     public static let allowWords = PhoneMessages.`secretsAllowOnce`()
     public static let denyWords = PhoneMessages.`secretsDeny`()
     /// A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds `rowValue`.
-    public static let rowField = "inf-secret-allow-"
+    public static let rowField = "gm-secret-allow-"
     public static let rowValue = "allow"
     /// The exact bytes the home's verifier checks, one binding per line in its order.
     public static func message(home: String, device: String, generation: Int, request: String, digest: String, nonce: String, expires: Int64) -> String {
@@ -699,78 +699,78 @@ public enum PhoneGoogleWords {
 }
 
 public enum PhonePanelRequest: String, Sendable, CaseIterable {
-    case `automationHistory` = "inf:automation:history"
-    case `automationKept` = "inf:automation:kept"
-    case `automationList` = "inf:automation:list"
-    case `automationNotes` = "inf:automation:notes"
-    case `batchesList` = "inf:batches:list"
-    case `cardsList` = "inf:cards:list"
-    case `computersResources` = "inf:computers:resources"
-    case `crewCounts` = "inf:crew:counts"
-    case `feedRecent` = "inf:feed:recent"
-    case `forgesChanges` = "inf:forges:changes"
-    case `knowledgeCollections` = "inf:knowledge:collections"
-    case `knowledgeConcepts` = "inf:knowledge:concepts"
-    case `knowledgeDirection` = "inf:knowledge:direction"
-    case `knowledgeDirections` = "inf:knowledge:directions"
-    case `knowledgeEntry` = "inf:knowledge:entry"
-    case `knowledgeFindings` = "inf:knowledge:findings"
-    case `knowledgeGraph` = "inf:knowledge:graph"
-    case `knowledgeRefs` = "inf:knowledge:refs"
-    case `knowledgeUses` = "inf:knowledge:uses"
-    case `pluginsAllow` = "inf:plugins:allow"
-    case `pluginsAppPanelFiles` = "inf:plugins:app-panel-files"
-    case `pluginsAppPanels` = "inf:plugins:app-panels"
-    case `pluginsAskAgain` = "inf:plugins:ask-again"
-    case `pluginsAskFirstmate` = "inf:plugins:ask-firstmate"
-    case `pluginsDb` = "inf:plugins:db"
-    case `pluginsFetch` = "inf:plugins:fetch"
-    case `pluginsFiles` = "inf:plugins:files"
-    case `pluginsIntegrations` = "inf:plugins:integrations"
-    case `pluginsInvoke` = "inf:plugins:invoke"
-    case `pluginsKeptFile` = "inf:plugins:kept-file"
-    case `pluginsLibrary` = "inf:plugins:library"
-    case `pluginsPersonalList` = "inf:plugins:personal:list"
-    case `pluginsPressed` = "inf:plugins:pressed"
-    case `pluginsRetry` = "inf:plugins:retry"
-    case `pluginsSettingsChange` = "inf:plugins:settings:change"
-    case `pluginsUpdate` = "inf:plugins:update"
-    case `projectsList` = "inf:projects:list"
-    case `quotaSnapshot` = "inf:quota:snapshot"
-    case `reposList` = "inf:repos:list"
-    case `settingsCurrent` = "inf:settings:current"
-    case `shellPreferences` = "inf:shell:preferences"
-    case `sqlQuery` = "inf:sql:query"
-    case `taskPin` = "inf:task:pin"
-    case `taskRun` = "inf:task:run"
-    case `tasksAsks` = "inf:tasks:asks"
-    case `tasksBoard` = "inf:tasks:board"
-    case `tasksCrewmate` = "inf:tasks:crewmate"
-    case `tasksCrewmateLive` = "inf:tasks:crewmate:live"
-    case `tasksDetail` = "inf:tasks:detail"
-    case `tasksKeys` = "inf:tasks:keys"
-    case `tasksSearch` = "inf:tasks:search"
-    case `usageReporting` = "inf:usage:reporting"
-    case `usageSummary` = "inf:usage:summary"
-    case `usageTaskCosts` = "inf:usage:task-costs"
-    case `usageTasks` = "inf:usage:tasks"
-    case `usageTools` = "inf:usage:tools"
-    case `usageWrapped` = "inf:usage:wrapped"
+    case `automationHistory` = "gm:automation:history"
+    case `automationKept` = "gm:automation:kept"
+    case `automationList` = "gm:automation:list"
+    case `automationNotes` = "gm:automation:notes"
+    case `batchesList` = "gm:batches:list"
+    case `cardsList` = "gm:cards:list"
+    case `computersResources` = "gm:computers:resources"
+    case `studioCounts` = "gm:studio:counts"
+    case `feedRecent` = "gm:feed:recent"
+    case `forgesChanges` = "gm:forges:changes"
+    case `knowledgeCollections` = "gm:knowledge:collections"
+    case `knowledgeConcepts` = "gm:knowledge:concepts"
+    case `knowledgeDirection` = "gm:knowledge:direction"
+    case `knowledgeDirections` = "gm:knowledge:directions"
+    case `knowledgeEntry` = "gm:knowledge:entry"
+    case `knowledgeFindings` = "gm:knowledge:findings"
+    case `knowledgeGraph` = "gm:knowledge:graph"
+    case `knowledgeRefs` = "gm:knowledge:refs"
+    case `knowledgeUses` = "gm:knowledge:uses"
+    case `pluginsAllow` = "gm:plugins:allow"
+    case `pluginsAppPanelFiles` = "gm:plugins:app-panel-files"
+    case `pluginsAppPanels` = "gm:plugins:app-panels"
+    case `pluginsAskAgain` = "gm:plugins:ask-again"
+    case `pluginsAskGm` = "gm:plugins:ask-gm"
+    case `pluginsDb` = "gm:plugins:db"
+    case `pluginsFetch` = "gm:plugins:fetch"
+    case `pluginsFiles` = "gm:plugins:files"
+    case `pluginsIntegrations` = "gm:plugins:integrations"
+    case `pluginsInvoke` = "gm:plugins:invoke"
+    case `pluginsKeptFile` = "gm:plugins:kept-file"
+    case `pluginsLibrary` = "gm:plugins:library"
+    case `pluginsPersonalList` = "gm:plugins:personal:list"
+    case `pluginsPressed` = "gm:plugins:pressed"
+    case `pluginsRetry` = "gm:plugins:retry"
+    case `pluginsSettingsChange` = "gm:plugins:settings:change"
+    case `pluginsUpdate` = "gm:plugins:update"
+    case `projectsList` = "gm:projects:list"
+    case `quotaSnapshot` = "gm:quota:snapshot"
+    case `reposList` = "gm:repos:list"
+    case `settingsCurrent` = "gm:settings:current"
+    case `shellPreferences` = "gm:shell:preferences"
+    case `sqlQuery` = "gm:sql:query"
+    case `taskPin` = "gm:task:pin"
+    case `taskRun` = "gm:task:run"
+    case `tasksAsks` = "gm:tasks:asks"
+    case `tasksBoard` = "gm:tasks:board"
+    case `tasksHelper` = "gm:tasks:helper"
+    case `tasksHelperLive` = "gm:tasks:helper:live"
+    case `tasksDetail` = "gm:tasks:detail"
+    case `tasksKeys` = "gm:tasks:keys"
+    case `tasksSearch` = "gm:tasks:search"
+    case `usageReporting` = "gm:usage:reporting"
+    case `usageSummary` = "gm:usage:summary"
+    case `usageTaskCosts` = "gm:usage:task-costs"
+    case `usageTasks` = "gm:usage:tasks"
+    case `usageTools` = "gm:usage:tools"
+    case `usageWrapped` = "gm:usage:wrapped"
     public var changes: Bool {
-        switch self { case .pluginsAllow, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsDb, .pluginsFetch, .pluginsIntegrations, .pluginsInvoke, .pluginsPressed, .pluginsRetry, .pluginsSettingsChange, .pluginsUpdate, .taskPin, .taskRun: true; default: false }
+        switch self { case .pluginsAllow, .pluginsAskAgain, .pluginsAskGm, .pluginsDb, .pluginsFetch, .pluginsIntegrations, .pluginsInvoke, .pluginsPressed, .pluginsRetry, .pluginsSettingsChange, .pluginsUpdate, .taskPin, .taskRun: true; default: false }
     }
     /// The pushes the phone hears for its panels: what a page hears, and the panel list's own.
-    public static let pushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
+    public static let pushes: Set<String> = ["gm:cards", "gm:computers:resources", "gm:event", "gm:forges", "gm:plugins:app-panels", "gm:plugins:db", "gm:plugins:personal", "gm:quota", "gm:shell:preferences", "gm:tasks", "gm:tasks:delta"]
     /// The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's.
-    public static let pagePushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
-    /// The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work.
+    public static let pagePushes: Set<String> = ["gm:cards", "gm:computers:resources", "gm:event", "gm:forges", "gm:plugins:db", "gm:quota", "gm:shell:preferences", "gm:tasks", "gm:tasks:delta"]
+    /// The asks a helper card's page may make for its live reads: only reads, never a panel's store, files or work.
     public static let cardReads: Set<PhonePanelRequest> = [.automationKept, .automationList, .batchesList, .cardsList, .computersResources, .feedRecent, .forgesChanges, .knowledgeCollections, .knowledgeConcepts, .knowledgeDirection, .knowledgeDirections, .knowledgeEntry, .knowledgeFindings, .knowledgeGraph, .quotaSnapshot, .settingsCurrent, .sqlQuery, .tasksAsks, .tasksBoard, .tasksDetail, .tasksSearch]
     public static let change = "panels-on-the-phone"
     public static let appPanelsChange = "app-panels-on-the-phone"
     public static let settingsChange = "panel-settings-from-a-view"
     public static let pressedChange = "panel-pressed-once"
-    /// The settings a panel may be granted that a phone may change: those that live with the first mate.
-    public static let sharedChanges: Set<String> = ["account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point"]
+    /// The settings a panel may be granted that a phone may change: those that live with the GM.
+    public static let sharedChanges: Set<String> = ["account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "studio-reasoning", "studio-slots", "studio-slots-reset", "studio-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "gm-account", "gm-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point"]
 }
 
 public enum PhonePanelWords {
@@ -819,7 +819,7 @@ public enum PhoneStandbyContract {
     public static let change = "standby-phone"
     public static let path = "/phone"
     public static let maxFrameBytes = 65536
-    public static let offer = "inf:standby:offer"
-    public static let takeOver = "inf:standby:take-over"
-    public static let routes = "inf:home:routes"
+    public static let offer = "gm:standby:offer"
+    public static let takeOver = "gm:standby:take-over"
+    public static let routes = "gm:home:routes"
 }

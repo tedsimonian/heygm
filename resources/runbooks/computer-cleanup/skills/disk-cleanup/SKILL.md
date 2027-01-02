@@ -10,7 +10,7 @@ Confirm the press or accepted choice in the brief along with the reporting compu
 For a move, use the free, needed and short figures in the brief; the short figure is the target.
 For a warning, use its warning ID, the reported free space and the affected volume’s typed location and volume identity, not a move target.
 Permission to look is not permission to delete anything.
-Use the computer named in the brief; a shell on another computer cannot measure it, so {{tool:report}} needs_firstmate to coordinate a helper there rather than guessing from local readings.
+Use the computer named in the brief; a shell on another computer cannot measure it, so {{tool:report}} needs_gm to coordinate a helper there rather than guessing from local readings.
 Keep one move look per computer and one warning look per computer and volume identity, with no project; reuse only a scope that matches.
 
 ## Read without changing anything
@@ -77,8 +77,8 @@ Show what is never offered separately, as information, so the user sees where th
 Use short plain labels and a compact table or still figure; follow the app’s card and design rules, not a new screen.
 
 Give every candidate a stable checkbox value and an associated label, all under a fieldset whose legend asks what to delete.
-Leave every checkbox unchecked; mark finished tasks’ leftovers data-inf-recommended, and never mark anything of the other kinds recommended.
-This is a closed list of measured candidates, so use data-inf-options-only.
+Leave every checkbox unchecked; mark finished tasks’ leftovers data-gm-recommended, and never mark anything of the other kinds recommended.
+This is a closed list of measured candidates, so use data-gm-options-only.
 The footer offers Delete selected and Leave everything; the body’s controls send nothing and delete nothing.
 Mark Delete selected with allows, naming the offered items and what deleting them costs, and that the permission covers only the user’s explicit picks for the rest of this task.
 An empty selection deletes nothing.

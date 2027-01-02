@@ -1,8 +1,8 @@
 /**
- * The first mate's integration approval card as `IntegrationAsks` holds
+ * The GM's integration approval card as `IntegrationAsks` holds
  * it (docs/integrations.md).
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  */
 import {
   cardReaderAsksTitle,
@@ -18,7 +18,7 @@ import {
   integrationsConfirmStepLine,
   integrationsConfirmStepTitle,
   integrationsConfirmTitle,
-  integrationsConfirmWhyCrewmate,
+  integrationsConfirmWhyHelper,
 } from "@shared/i18n/messages.generated";
 import { INTEGRATION_APPROVAL_WORDS, integrationApprovalsTitle } from "@shared/integrations";
 import {
@@ -30,15 +30,15 @@ import {
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { CardStore } from "../storage/cardStore";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { TaskService } from "../tasks/taskService";
 import { CardChoiceUnavailableError } from "./cardActions";
 import { escapeCardText } from "./cardText";
@@ -48,18 +48,18 @@ import { integrationAheadCard } from "./integrationAheadCard";
 import { integrationApprovalCard } from "./integrationApprovalCard";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-1108: the first mate's held integration call waits on the app's own
-// card, whose row the host files, and its outcome wakes the first mate once.
-// The captain's q1: "Yes, like any action, but its card highlights Only this
+// The GM's held integration call waits on the app's own
+// card, whose row the host files, and its outcome wakes the GM once.
+// The person's q1: "Yes, like any action, but its card highlights Only this
 // time, so Always allow takes a deliberate click".
-describe("the first mate's integration approval card (INF-1108)", () => {
+describe("the GM's integration approval card", () => {
   function heldCall(id: string): IntegrationAsk {
     return {
       id,
       kind: "integration",
-      by: "firstmate",
+      by: "gm",
       integration: "mcp-notes",
       connection: "mcp-notes#1",
       place: "Notes",
@@ -74,9 +74,9 @@ describe("the first mate's integration approval card (INF-1108)", () => {
     };
   }
 
-  function firstmateSetup() {
+  function gmSetup() {
     const sent: { rowId: string; askId: string | null; choice: string }[] = [];
-    const harness = setup(fakeCrewmate(), {
+    const harness = setup(fakeHelper(), {
       sendTakenIntegrationAsk: async (rowId, taken, choice) => {
         sent.push({ rowId, askId: "ask" in taken ? taken.ask.id : null, choice });
         if (!("ask" in taken))
@@ -105,24 +105,24 @@ describe("the first mate's integration approval card (INF-1108)", () => {
       },
     });
     // The real agent's notifyOp is the inbox's deduped wake path.
-    harness.supervisor.setFirstmateHooks({
+    harness.supervisor.setGmHooks({
       notifyOp: (wake, origin, ref) => {
-        harness.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref);
+        harness.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref);
       },
       retryConverse: vi.fn(),
     });
     const wakes = () =>
       harness.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .map((row) => renderWake(row))
         .filter((text) => text.includes(WRITE_ANSWERED_LEAD) || text.includes("sent nothing"));
     return { ...harness, sent, wakes };
   }
 
-  it("keeps the call on the card's own row, runs it once on the click, and wakes the first mate once", async () => {
-    const { supervisor, tasks, sent, wakes } = firstmateSetup();
+  it("keeps the call on the card's own row, runs it once on the click, and wakes the GM once", async () => {
+    const { supervisor, tasks, sent, wakes } = gmSetup();
     const ask = heldCall("ia0000000001");
-    const cardId = supervisor.integrationAsks.askIntegrationForFirstmate(ask);
+    const cardId = supervisor.integrationAsks.askIntegrationForGm(ask);
     const card = supervisor.cards.snapshot().find((shown) => shown.id === cardId);
     expect(card).toMatchObject({ author: "host", title: "Allow Add a note on Notes?" });
     expect(card?.taskId).toBeUndefined();
@@ -151,10 +151,10 @@ describe("the first mate's integration approval card (INF-1108)", () => {
     expect(wakes()).toHaveLength(1);
   });
 
-  it("INF-1879: putting consent away waits; only Not now refuses it", async () => {
-    const { supervisor, tasks, sent, wakes } = firstmateSetup();
+  it("putting consent away waits; only Not now refuses it", async () => {
+    const { supervisor, tasks, sent, wakes } = gmSetup();
     const ask = heldCall("ia0000000002");
-    const cardId = supervisor.integrationAsks.askIntegrationForFirstmate(ask);
+    const cardId = supervisor.integrationAsks.askIntegrationForGm(ask);
     const row = tasks.capture.openCardTaskFor(cardId);
     supervisor.close(cardId);
     await tick();
@@ -170,13 +170,13 @@ describe("the first mate's integration approval card (INF-1108)", () => {
   });
 });
 
-// INF-2993: Allow for this task is a crewmate's choice only; the first
-// mate's and a panel's cards keep their three buttons, and Only this time
-// stays the default for a change. INF-7339 piece 1, the captain's pick
+// Allow for this task is a helper's choice only; the
+// GM's and a panel's cards keep their three buttons, and Only this time
+// stays the default for a change. The person's pick
 // "Answer in the footer": the card names the project and the request in
 // plain words, folds the exact call, and says beside each yes how far it
 // reaches, with one quiet line for what still asks.
-describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
+describe("the approval card's Allow for this task", () => {
   const scope = {
     key: "changes /repos/octo/queue-proof-4ca5",
     words: "adds and changes in octo/queue-proof-4ca5",
@@ -212,7 +212,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
   /** The card's body with its fold of the whole request taken out. */
   const open = (body: string) => body.replace(/<details[\s\S]*?<\/details>/, "");
 
-  it("offers it on a crewmate's card that names its place, with each yes's reach beside it", () => {
+  it("offers it on a helper's card that names its place, with each yes's reach beside it", () => {
     const card = integrationApprovalCard(ask, task);
     expect(labels(card)).toEqual([
       INTEGRATION_APPROVAL_WORDS.deny,
@@ -223,21 +223,21 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     expect(card.title).toBe("Allow a change on GitHub?");
     const body = card.body ?? "";
     expect(body).toContain(
-      '<dt>Project</dt><dd><span class="inf-mono">octo/queue-proof-4ca5</span></dd>',
+      '<dt>Project</dt><dd><span class="gm-mono">octo/queue-proof-4ca5</span></dd>',
     );
     expect(body).toContain(
-      '<dt>Request</dt><dd>Add or change <span class="inf-mono">contents/total.txt</span>',
+      '<dt>Request</dt><dd>Add or change <span class="gm-mono">contents/total.txt</span>',
     );
     expect(body).toContain("<dt>Helper’s reason</dt><dd>Write the total the task asks for.</dd>");
     expect(body).toContain(
-      '<dl class="inf-asks-buttons" data-inf-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</dd></dl>',
+      '<dl class="gm-asks-buttons" data-gm-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</dd></dl>',
     );
     expect(body).toContain(
-      '<p class="inf-grants-note" data-inf-ask-still>Deleting anything in it still asks. ',
+      '<p class="gm-grants-note" data-gm-ask-still>Deleting anything in it still asks. ',
     );
     // The method and the exact call show only once the fold opens.
     expect(body).toMatch(
-      /<details class="inf-grants-more" data-inf-ask-whole><summary>The whole request<\/summary>[\s\S]*PUT/,
+      /<details class="gm-grants-more" data-gm-ask-whole><summary>The whole request<\/summary>[\s\S]*PUT/,
     );
     expect(open(body)).not.toContain("PUT");
     expect(open(body)).not.toContain("/repos/");
@@ -260,7 +260,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
       task,
     );
     expect(card.title).toBe("Allow a removal on GitHub?");
-    expect(card.body).toContain('Remove <span class="inf-mono">contents/total.txt</span>');
+    expect(card.body).toContain('Remove <span class="gm-mono">contents/total.txt</span>');
     expect(card.body).toContain("<dt>Allow for this task</dt><dd>Any removal in this project</dd>");
     expect(card.body).toContain("Adding or changing anything in it still asks.");
   });
@@ -285,7 +285,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     expect(card.body).toContain("Anything else still asks.");
   });
 
-  it("shows a path the crewmate gave as written, escaped around the catalog's own words", () => {
+  it("shows a path the helper gave as written, escaped around the catalog's own words", () => {
     for (const [path, shown] of [
       ["contents/<b>.txt", "contents/&lt;b&gt;.txt"],
       ["contents/a$$b$&$'.txt", "contents/a$$b$&amp;$'.txt"],
@@ -294,11 +294,11 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
         { ...ask, scope: { ...scope, forge: { ...scope.forge, path } } },
         task,
       );
-      expect(card.body).toContain(`Add or change <span class="inf-mono">${shown}</span>`);
+      expect(card.body).toContain(`Add or change <span class="gm-mono">${shown}</span>`);
     }
   });
 
-  // INF-7339 review: a scope off a forge names its place on the task's line;
+  // An earlier task review: a scope off a forge names its place on the task's line;
   // only the whole action's own words say every use.
   it("names a scope off a forge on the task's line, and the whole action only by its own words", () => {
     const docs = { ...ask, integration: "google", place: "Google", action: "create_document" };
@@ -315,11 +315,11 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     ).toBe("This action for events in the primary calendar, notifying nobody");
   });
 
-  it("keeps three buttons for an ask with no place, the first mate's and a panel's", () => {
+  it("keeps three buttons for an ask with no place, the GM's and a panel's", () => {
     const { scope: _none, ...unscoped } = ask;
     for (const card of [
       integrationApprovalCard(unscoped, task),
-      integrationApprovalCard({ ...ask, by: "firstmate" }),
+      integrationApprovalCard({ ...ask, by: "gm" }),
       integrationApprovalCard({
         ...ask,
         by: "panel",
@@ -332,10 +332,10 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
   });
 });
 
-// INF-7339 piece 2, the captain's pick "The same place only; the whole action
+// The person's pick "The same place only; the whole action
 // stays a Settings choice": Always allow keeps the ask's place where it may,
 // and a removal or the project itself offers no lasting yes.
-describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
+describe("the approval card's Always allow here", () => {
   const scope = {
     key: "changes /repos/octo/meterlab",
     words: "adds and changes in octo/meterlab",
@@ -377,7 +377,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
   const labels = (card: ReturnType<typeof integrationApprovalCard>) =>
     (card.actions ?? []).map((action) => `${action.id}: ${action.label}`);
   const reach = (card: ReturnType<typeof integrationApprovalCard>) =>
-    /<dl class="inf-asks-buttons" data-inf-ask-reach>(.*?)<\/dl>/.exec(card.body ?? "")?.[1];
+    /<dl class="gm-asks-buttons" data-gm-ask-reach>(.*?)<\/dl>/.exec(card.body ?? "")?.[1];
 
   it("labels a change's Always allow for its place, beside the task's yes", () => {
     const card = integrationApprovalCard(ask, task);
@@ -392,22 +392,22 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     );
   });
 
-  it("offers a removal no Always allow, on the crewmate's card and the first mate's", () => {
-    const crewmate = integrationApprovalCard(removal, task);
-    expect(labels(crewmate)).toEqual([
+  it("offers a removal no Always allow, on the helper's card and the GM's", () => {
+    const helper = integrationApprovalCard(removal, task);
+    expect(labels(helper)).toEqual([
       "deny: Not now",
       "once: Only this time",
       "task: Allow for this task",
     ]);
-    expect(crewmate.body).not.toContain("Always allow");
-    const firstmate = integrationApprovalCard({ ...removal, by: "firstmate" });
-    expect(labels(firstmate)).toEqual(["deny: Not now", "once: Only this time"]);
-    expect(firstmate.body).not.toContain("Always allow");
+    expect(helper.body).not.toContain("Always allow");
+    const gm = integrationApprovalCard({ ...removal, by: "gm" });
+    expect(labels(gm)).toEqual(["deny: Not now", "once: Only this time"]);
+    expect(gm.body).not.toContain("Always allow");
   });
 
-  it("names the place on the first mate's and a panel's card, which offer no task yes", () => {
+  it("names the place on the GM's and a panel's card, which offer no task yes", () => {
     for (const card of [
-      integrationApprovalCard({ ...ask, by: "firstmate" }),
+      integrationApprovalCard({ ...ask, by: "gm" }),
       integrationApprovalCard({
         ...ask,
         by: "panel",
@@ -442,7 +442,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     };
     for (const card of [
       integrationApprovalCard(read, task),
-      integrationApprovalCard({ ...read, by: "firstmate" }),
+      integrationApprovalCard({ ...read, by: "gm" }),
     ]) {
       expect(labels(card)).toContain("always: Always allow");
       expect(labels(card)).not.toContain("always: Always allow here");
@@ -471,11 +471,11 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
   });
 });
 
-// INF-2993 piece 2, the captain's pick "Every ask that arrives while the card
-// waits": a crewmate's asks to one connection share its waiting card.
-// INF-7712's approved plan, part 5: "A ninth waits in a fold and shows after
+// The person's pick "Every ask that arrives while the card
+// waits": a helper's asks to one connection share its waiting card.
+// An approved plan, part 5: "A ninth waits in a fold and shows after
 // an answer."
-describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", () => {
+describe("a helper's asks folded into one waiting card", () => {
   const ask = (n: number): IntegrationAsk => ({
     id: `pr-${n}`,
     kind: "integration",
@@ -497,13 +497,13 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     at: n,
   });
 
-  // INF-7339's card spec: "A card that groups several asks keeps its ticked
+  // An earlier task's card spec: "A card that groups several asks keeps its ticked
   // rows, and takes the same choices and the same muted line."
   it("names under its rows what the task's yes leaves asking", () => {
     const task = { id: "task-1", title: "Prove the queue" };
     // Its first sentence; the next, on what a decision model may run, is owned below.
     const still = (listed: IntegrationAsk[]) =>
-      /<p class="inf-grants-note" data-inf-ask-still>([^.<]*\.)/.exec(
+      /<p class="gm-grants-note" data-gm-ask-still>([^.<]*\.)/.exec(
         integrationApprovalCard(listed, task).body ?? "",
       )?.[1];
     expect(still([ask(1), ask(2)])).toBe("Deleting anything in it still asks.");
@@ -527,14 +527,14 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     expect(still([ask(1), removal])).toBe("Anything else still asks.");
   });
 
-  // INF-7339 piece 6, review findings scope-of-approval-copy and
+  // Review findings scope-of-approval-copy and
   // pending-card-screening-copy: a forge's card says a decision model may run
   // an add or change that belongs to the job while Screen approval requests is
   // on, in words that stay true while the card waits and the switch changes.
   it("qualifies what still asks on every forge card, naming the switch it depends on", () => {
     const task = { id: "task-1", title: "Prove the queue" };
     const still = (card: { body?: string }) =>
-      /<p class="inf-grants-note" data-inf-ask-still>([^<]*)<\/p>/.exec(card.body ?? "")?.[1];
+      /<p class="gm-grants-note" data-gm-ask-still>([^<]*)<\/p>/.exec(card.body ?? "")?.[1];
     const screened =
       "With Screen approval requests on, a decision model may also run an add or change in another project when it plainly belongs to a job you allowed this task.";
     expect(still(integrationApprovalCard(ask(1), task))).toBe(
@@ -551,13 +551,13 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
   });
 
   it("keeps a ninth waiting ask on a card of its own behind the fold, and brings that card up before the click's writes finish", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const sent: string[] = [];
     let release = () => {};
     const held = new Promise<void>((resolve) => {
       release = resolve;
     });
-    const h = setup(crewmate, {
+    const h = setup(helper, {
       sendTakenIntegrationAsk: async (_taskId, taken) => {
         if (!("ask" in taken))
           return {
@@ -589,11 +589,11 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
       return h.supervisor.integrationAsks.askIntegration(taskId, kept);
     };
     for (let n = 1; n <= WRITE_ASK_CAP; n++) arrive(n);
-    await endTurn(crewmate, taskId, "The pull requests wait on the user's click.");
-    const prompts = crewmate.promptCalls.length;
+    await endTurn(helper, taskId, "The pull requests wait on the user's click.");
+    const prompts = helper.promptCalls.length;
     const card = () => h.supervisor.cards.get("integration-ask-pr-1");
     const rows = (id: string) =>
-      [...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-inf-ask-row="([^"]+)"/g)].map(
+      [...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-gm-ask-row="([^"]+)"/g)].map(
         (match) => match[1],
       );
     const firstPage = Array.from({ length: WRITE_ASK_CAP }, (_, n) => `pr-${n + 1}`);
@@ -606,11 +606,11 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
 
     expect(card()?.title).toBe(integrationApprovalsTitle(WRITE_ASK_CAP, "GitHub"));
     expect(rows("integration-ask-pr-1")).toEqual(firstPage);
-    expect(card()?.body).toContain('data-inf-asks-more="1"');
+    expect(card()?.body).toContain('data-gm-asks-more="1"');
     // The ninth names its own card, so no click on the first card covers it.
     expect(keptCard(ninth)).toBe(`integration-ask-${ninth}`);
     expect(h.supervisor.cards.get(`integration-ask-${ninth}`)).toBeUndefined();
-    expect(crewmate.promptCalls.slice(prompts).join("\n")).not.toContain("ask pr-1");
+    expect(helper.promptCalls.slice(prompts).join("\n")).not.toContain("ask pr-1");
 
     h.supervisor.cardActions.act(
       "integration-ask-pr-1",
@@ -641,9 +641,9 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
   });
 
   async function nineWaiting() {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const sent: string[] = [];
-    const h = setup(crewmate, {
+    const h = setup(helper, {
       sendTakenIntegrationAsk: async (_taskId, taken) => {
         if ("ask" in taken) sent.push(taken.ask.id);
         return "ask" in taken
@@ -663,10 +663,10 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     for (let n = 1; n <= WRITE_ASK_CAP + 1; n++) arrive(n);
     await tick();
     const rows = (cards: { get: (id: string) => { body: string } | undefined }, id: string) =>
-      [...(cards.get(id)?.body ?? "").matchAll(/data-inf-ask-row="([^"]+)"/g)].map(
+      [...(cards.get(id)?.body ?? "").matchAll(/data-gm-ask-row="([^"]+)"/g)].map(
         (match) => match[1],
       );
-    return { h, crewmate, sent, taskId, arrive, rows, ninth: `pr-${WRITE_ASK_CAP + 1}` };
+    return { h, helper, sent, taskId, arrive, rows, ninth: `pr-${WRITE_ASK_CAP + 1}` };
   }
 
   it("brings the waiting card up at start when the app stopped after a click took the card before it", async () => {
@@ -679,7 +679,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     const replayed: string[] = [];
     const restarted = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      async () => fakeCrewmate(),
+      async () => fakeHelper(),
       {
         sendTakenIntegrationAsk: async (_taskId, taken) => {
           replayed.push("ask" in taken ? taken.ask.id : "refused");
@@ -687,12 +687,12 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
         },
       },
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
 
     const card = restarted.cards.get(`integration-ask-${ninth}`);
     expect(card?.body).toContain(`throwaway pull request ${WRITE_ASK_CAP + 1} for`);
-    expect(card?.body).not.toContain("data-inf-asks-more");
+    expect(card?.body).not.toContain("data-gm-asks-more");
     expect(restarted.cards.get("integration-ask-pr-1")).toBeUndefined();
     expect(sent).toEqual([]);
     expect(replayed).toEqual([]);
@@ -731,28 +731,28 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     for (let n = 1; n <= WRITE_ASK_CAP; n++) h.tasks.delivery.takeWriteAsk(taskId, `pr-${n}`);
 
     const restarted = reboot({ paths: h.paths, db: h.db, workspace: h.workspace }, async () =>
-      fakeCrewmate(),
+      fakeHelper(),
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
 
     const body = restarted.cards.get(`integration-ask-${ninth}`)?.body ?? "";
-    expect([...body.matchAll(/data-inf-ask-row="([^"]+)"/g)].map((m) => m[1])).toEqual([
+    expect([...body.matchAll(/data-gm-ask-row="([^"]+)"/g)].map((m) => m[1])).toEqual([
       ninth,
       `pr-${WRITE_ASK_CAP + 2}`,
     ]);
     await restarted.disposeAll();
   });
 
-  it("brings the next card up once its crewmate withdraws the card before it, whose asks never run", async () => {
+  it("brings the next card up once its helper withdraws the card before it, whose asks never run", async () => {
     const { h, sent, taskId, arrive, rows, ninth } = await nineWaiting();
 
-    h.supervisor.closeCard("integration-ask-pr-1", { kind: "crewmate", taskId }, "Not needed.");
+    h.supervisor.closeCard("integration-ask-pr-1", { kind: "helper", taskId }, "Not needed.");
     await tick();
 
     const alone = h.supervisor.cards.get(`integration-ask-${ninth}`)?.body;
     expect(alone).toContain(`throwaway pull request ${WRITE_ASK_CAP + 1} for`);
-    expect(alone).not.toContain("data-inf-asks-more");
+    expect(alone).not.toContain("data-gm-asks-more");
     expect(arrive(WRITE_ASK_CAP + 2)).toBe(true);
     await tick();
     expect(rows(h.supervisor.cards, `integration-ask-${ninth}`)).toEqual([
@@ -777,15 +777,15 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     expect(h.supervisor.cards.get("integration-ask-pr-1")).toBeUndefined();
   });
 
-  // Review INF-7935: a Not now kept its turn-downs only once the click's
+  // Review an earlier task: a Not now kept its turn-downs only once the click's
   // writes ran, so a stop first, or the capped list dropping the taken rows
-  // first, lost them and a decision model could screen what the captain
-  // declined (INF-7339 piece 6). Review INF-7941: the turn-downs commit or
+  // first, lost them and a decision model could screen what the person
+  // declined. Review an earlier task: the turn-downs commit or
   // roll back with the card's own resolution, and are written once.
   it("keeps every row's turn-down in the write that resolves a Not now, past a stop and the capped list", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const send = vi.fn(() => new Promise<never>(() => {}));
-    const h = setup(crewmate, { sendTakenIntegrationAsk: send });
+    const h = setup(helper, { sendTakenIntegrationAsk: send });
     const { taskId } = await h.supervisor.intake.commission({
       title: "Ship the queue's GitHub part",
       intent: intentOf("ship the queue's GitHub part"),
@@ -801,11 +801,11 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
       h.tasks.delivery.keepWriteAsk(taskId, kept);
       h.supervisor.integrationAsks.askIntegration(taskId, kept);
     }
-    await endTurn(crewmate, taskId, "The pull requests wait on the user's click.");
+    await endTurn(helper, taskId, "The pull requests wait on the user's click.");
     expect(
       [
         ...(h.supervisor.cards.get("integration-ask-pr-1")?.body ?? "").matchAll(
-          /data-inf-ask-row="([^"]+)"/g,
+          /data-gm-ask-row="([^"]+)"/g,
         ),
       ].map((match) => match[1]),
     ).toEqual(["pr-1", "pr-2", "pr-3"]);
@@ -867,10 +867,10 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     await tick();
     expect(send).not.toHaveBeenCalled();
     const heard = [
-      ...crewmate.promptCalls,
-      ...crewmate.steer.mock.calls.map(([text]) => String(text)),
+      ...helper.promptCalls,
+      ...helper.steer.mock.calls.map(([text]) => String(text)),
     ].join("\n");
-    // The crewmate hears every row once, in the card's order.
+    // The helper hears every row once, in the card's order.
     expect(
       [
         ...heard.matchAll(/click on ask (pr-\d) \((\w+)\) sent nothing: (.+?)(?= To ask again)/g),
@@ -888,10 +888,10 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     const reopened = new TaskService({ db: h.db, strict: true });
     const restarted = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      async () => fakeCrewmate(),
+      async () => fakeHelper(),
       { tasks: reopened },
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
     expect(declines(reopened).sort()).toEqual(["c-github comment", "c-github write"]);
     await restarted.disposeAll();
@@ -905,12 +905,12 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
         more: 2,
       },
     );
-    expect(card.body).toContain('data-inf-asks-more="2"');
+    expect(card.body).toContain('data-gm-asks-more="2"');
   });
 });
 
 // An unsafe data reader's web pages (docs/agents-reach.md, "Web pages"): the
-// captain's plan put a page it waits to open on the reader's one approval
+// person's plan put a page it waits to open on the reader's one approval
 // card, as a row showing its whole address.
 describe("a reader's web pages on its approval card", () => {
   const write: ForgeWriteAsk = {
@@ -933,9 +933,9 @@ describe("a reader's web pages on its approval card", () => {
   };
 
   async function reader(answer: (ask: WebReadAsk) => WriteAskSent) {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const sent: { askId: string | null; choice: string }[] = [];
-    const h = setup(crewmate, {
+    const h = setup(helper, {
       sendTakenIntegrationAsk: async (_taskId, taken, choice) => {
         sent.push({ askId: "ask" in taken ? taken.ask.id : null, choice });
         if (!("ask" in taken) || taken.ask.kind !== "web")
@@ -948,7 +948,7 @@ describe("a reader's web pages on its approval card", () => {
       intent: intentOf("triage the waiting issues"),
     });
     await tick();
-    return { ...h, crewmate, sent, taskId };
+    return { ...h, helper, sent, taskId };
   }
 
   it("lists a page alone with its whole address under its own title", async () => {
@@ -967,8 +967,8 @@ describe("a reader's web pages on its approval card", () => {
   });
 
   it("joins a reader's waiting integration call on its one card, whose title names the calls and the pages", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Triage the waiting issues",
       intent: {
@@ -1019,14 +1019,14 @@ describe("a reader's web pages on its approval card", () => {
     h.supervisor.integrationAsks.askForge(h.taskId, write);
     h.tasks.delivery.keepWriteAsk(h.taskId, page);
     expect(h.supervisor.integrationAsks.askForge(h.taskId, page)).toBe(true);
-    await endTurn(h.crewmate, h.taskId, "A write and a page wait on the user.");
-    const prompts = h.crewmate.promptCalls.length;
+    await endTurn(h.helper, h.taskId, "A write and a page wait on the user.");
+    const prompts = h.helper.promptCalls.length;
     const cardId = `write-ask-${write.id}`;
     const card = h.supervisor.cards.get(cardId);
     expect(card?.title).toBe(cardReaderAsksTitle({ place: "GitHub" }));
     const rows = [
       ...(card?.body ?? "").matchAll(
-        /data-inf-ask-row="([^"]+)"[\s\S]*?inf-ask-call inf-mono">([^<]+)</g,
+        /data-gm-ask-row="([^"]+)"[\s\S]*?gm-ask-call gm-mono">([^<]+)</g,
       ),
     ].map((match) => [match[1], match[2]]);
     expect(rows).toEqual([
@@ -1050,7 +1050,7 @@ describe("a reader's web pages on its approval card", () => {
       { askId: write.id, choice: "once" },
       { askId: page.id, choice: "once" },
     ]);
-    const heard = h.crewmate.promptCalls.slice(prompts).join("\n");
+    const heard = h.helper.promptCalls.slice(prompts).join("\n");
     expect(heard).toContain(
       `${WRITE_ANSWERED_LEAD} ${page.id} (GET ${page.url}): the page opened once, signed out, and answered 200.`,
     );
@@ -1058,8 +1058,8 @@ describe("a reader's web pages on its approval card", () => {
   });
 });
 
-// INF-7012's approved plan, piece 1: "Google's elicitation prompt is relayed
-// to the captain on a card and never answered by the host".
+// An approved plan, piece 1: "Google's elicitation prompt is relayed
+// to the person on a card and never answered by the host".
 describe("a place's own question on its confirmation card", () => {
   const ask = (id: string, at: number): IntegrationAsk => ({
     id,
@@ -1090,13 +1090,13 @@ describe("a place's own question on its confirmation card", () => {
     asker: "Gmail",
   };
 
-  // INF-7092's approved spec: "One footer button per Google choice, with
+  // An earlier task's approved spec: "One footer button per Google choice, with
   // Google's labels, Allow once as the default and Don't allow as the
   // declining button", one click answering, and the card naming Gmail.
   it("raises its own card naming Gmail, with one button per Google choice, and a click sends that pick once", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const sent: { askId: string | null; choice: string; picked?: string }[] = [];
-    const h = setup(crewmate, {
+    const h = setup(helper, {
       sendTakenIntegrationAsk: async (_taskId, taken, choice, picked) => {
         sent.push({ askId: "ask" in taken ? taken.ask.id : null, choice, picked });
         return { ok: false, call: "", place: "", outcome: { kind: "refused", why: "unused" } };
@@ -1118,14 +1118,14 @@ describe("a place's own question on its confirmation card", () => {
     const later = ask("ia-later", 3);
     h.tasks.delivery.keepWriteAsk(taskId, later);
     expect(h.supervisor.integrationAsks.askIntegration(taskId, later)).toBe(true);
-    await endTurn(crewmate, taskId, "Google's question waits on the user.");
+    await endTurn(helper, taskId, "Google's question waits on the user.");
 
     const cardId = `integration-ask-${confirm.id}`;
     const card = h.supervisor.cards.get(cardId);
     expect(h.supervisor.cards.get(`integration-ask-${waiting.id}`)?.body).toContain(
-      `data-inf-ask-row="${later.id}"`,
+      `data-gm-ask-row="${later.id}"`,
     );
-    expect(card?.body).not.toContain("data-inf-ask-row");
+    expect(card?.body).not.toContain("data-gm-ask-row");
     expect(card?.title).toBe(integrationsConfirmTitle({ asker: "Gmail", action: "Send an email" }));
     // Google's Markdown bold shows as bold, and its other words as text, never markup.
     expect(card?.body).toContain(
@@ -1166,14 +1166,14 @@ describe("a place's own question on its confirmation card", () => {
     expect(sent).toEqual([{ askId: confirm.id, choice: "once", picked: "ALLOW_TOOL_ALWAYS" }]);
   });
 
-  // INF-9048, the captain's answer "Always allow this tool: one question per send after one
+  // The person's answer "Always allow this tool: one question per send after one
   // click": on Gmail's question about the send itself, Always allow this tool is the default
   // while HeyGM asks before each send, and Allow once while the action is Always allowed;
-  // the card is drawn again when the captain changes that rule.
+  // the card is drawn again when the person changes that rule.
   it("makes Always allow this tool the default on a send's own question while the action asks, and follows the rule", async () => {
     let rule: "ask" | "allow" = "ask";
     const asked: [string, string | undefined, string][] = [];
-    const h = setup(fakeCrewmate(), {
+    const h = setup(fakeHelper(), {
       integrations: {
         forTask: () => {
           throw new Error("no helper calls here");
@@ -1225,11 +1225,11 @@ describe("a place's own question on its confirmation card", () => {
       "Always allow this tool ghost",
       "Don't allow secondary",
     ]);
-    // INF-10361: at Always allowed nothing of HeyGM's asks, so the Always line says
+    // At Always allowed nothing of HeyGM's asks, so the Always line says
     // that after an Always choice nothing asks before the send.
     expect(drawn().body).toContain(escapeCardText(integrationsConfirmNothingAsks(words)));
-    // INF-10361: Google's question is the only one before the call, so it shows the crewmate's reason.
-    expect(drawn().body).toContain(escapeCardText(integrationsConfirmWhyCrewmate()));
+    // Google's question is the only one before the call, so it shows the helper's reason.
+    expect(drawn().body).toContain(escapeCardText(integrationsConfirmWhyHelper()));
     expect(drawn().body).toContain(escapeCardText("Tell Lena the invoice is paid."));
 
     rule = "ask";
@@ -1239,11 +1239,11 @@ describe("a place's own question on its confirmation card", () => {
     );
   });
 
-  // INF-9048: "Reads and step questions keep Allow once", and so does a question kept before
-  // the app named the call it asks about, whatever the action's rule. The captain's answer on
+  // "Reads and step questions keep Allow once", and so does a question kept before
+  // the app named the call it asks about, whatever the action's rule. The person's answer on
   // its review: "Keep Allow once when HeyGM did not ask about that send".
   it("keeps Allow once the default on a read step's question, a read's, one kept before it named its call, and a send the app ran with no card of its own", async () => {
-    const h = setup(fakeCrewmate(), {
+    const h = setup(fakeHelper(), {
       integrations: {
         forTask: () => {
           throw new Error("no helper calls here");
@@ -1281,14 +1281,14 @@ describe("a place's own question on its confirmation card", () => {
     }
   });
 
-  // INF-7093's review: a panel's Don't allow turns its ask down as Not now
+  // A review: a panel's Don't allow turns its ask down as Not now
   // does on any approval card, so a panel calling on a timer is not asked
   // again, and the panel's card names the panel, since Google's words name
   // no asker.
   it("names the panel on its card, and a panel's Don't allow or Not now turns the panel's ask down", async () => {
     const sent: { askId: string | null; choice: string; picked?: string }[] = [];
     const panelAskAnswered = vi.fn();
-    const h = setup(fakeCrewmate(), {
+    const h = setup(fakeHelper(), {
       sendTakenIntegrationAsk: async (_rowId, taken, choice, picked) => {
         sent.push({ askId: "ask" in taken ? taken.ask.id : null, choice, picked });
         return { ok: false, call: "", place: "", outcome: { kind: "refused", why: "unused" } };
@@ -1335,13 +1335,13 @@ describe("a place's own question on its confirmation card", () => {
     ]);
   });
 
-  // Review INF-8386: Sheets asked before naming a new sheet's tabs, after Drive made
-  // the file. The crewmate's Not now never reaches the service, so the card's own
-  // turn-down must still tell the crew the sheet exists, or it may make a second one.
-  it("tells the crewmate what already ran when the captain says Not now to a question asked partway through", async () => {
-    const crewmate = fakeCrewmate();
+  // Review an earlier task: Sheets asked before naming a new sheet's tabs, after Drive made
+  // the file. The helper's Not now never reaches the service, so the card's own
+  // turn-down must still tell the studio the sheet exists, or it may make a second one.
+  it("tells the helper what already ran when the person says Not now to a question asked partway through", async () => {
+    const helper = fakeHelper();
     const send = vi.fn();
-    const h = setup(crewmate, { sendTakenIntegrationAsk: send });
+    const h = setup(helper, { sendTakenIntegrationAsk: send });
     const { taskId } = await h.supervisor.intake.commission({
       title: "Track lens rentals",
       intent: intentOf("track lens rentals"),
@@ -1366,7 +1366,7 @@ describe("a place's own question on its confirmation card", () => {
     };
     h.tasks.delivery.keepWriteAsk(taskId, tabs);
     h.supervisor.integrationAsks.askIntegration(taskId, tabs);
-    await endTurn(crewmate, taskId, "Google's question waits on the user.");
+    await endTurn(helper, taskId, "Google's question waits on the user.");
 
     const cardId = `integration-ask-${tabs.id}`;
     const notNow = h.supervisor.cards.get(cardId)?.actions.find((action) => action.declines);
@@ -1383,13 +1383,13 @@ describe("a place's own question on its confirmation card", () => {
       declined: true,
     });
     const heard = [
-      ...crewmate.promptCalls,
-      ...crewmate.steer.mock.calls.map(([text]) => String(text)),
+      ...helper.promptCalls,
+      ...helper.steer.mock.calls.map(([text]) => String(text)),
     ].join("\n");
     expect(heard).toContain(ran);
   });
 
-  // INF-7092's approved spec: "Not now goes when Google offers Don't allow
+  // An earlier task's approved spec: "Not now goes when Google offers Don't allow
   // ... It stays only for a question without a deny choice."
   it("keeps Not now only for a question with no Don't allow, and names the place on a question kept before its asker", () => {
     const { asker: _asker, ...older } = question;
@@ -1417,7 +1417,7 @@ describe("a place's own question on its confirmation card", () => {
     ]);
   });
 
-  // INF-8374: every card in the captain's chain read Gmail asks before “Send a message”,
+  // Every card in the person's chain read Gmail asks before “Send a message”,
   // including those where Google asked only to read the mail being answered. The task
   // asked that such a card name what Google asks to run.
   it("names the read Google asks about as a step of the action, not as the send", () => {

@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { ActionPlaceKept } from "./IntegrationPlaces";
 
 /**
- * INF-9048: Settings -> Integrations shows under an action that Gmail stopped
+ * Settings -> Integrations shows under an action that Gmail stopped
  * asking, and once the action is Always allowed it says sends go with no
  * question, since Gmail keeps the choice and HeyGM no longer asks.
  */
@@ -47,7 +47,7 @@ describe("the Always choice a place keeps, under its action in Settings", () => 
     expect(allowed).not.toContain(settingsIntegrationsPlaceKeptAsks({ ...said, date }));
   });
 
-  // INF-10361: on a connection whose place asks itself, Always allowed reads as that place
+  // On a connection whose place asks itself, Always allowed reads as that place
   // asking, so the line under a kept choice names the rule as Settings draws it.
   it("names the rule as Google asks on a connection where Google asks itself", () => {
     const date = formatDate(KEPT.at, { dateStyle: "medium" });

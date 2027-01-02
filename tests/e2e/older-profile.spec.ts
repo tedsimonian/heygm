@@ -17,7 +17,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { startCustomApiFixture } from "./customApiFixture";
 import { justTalkFromStart } from "./firstLaunch";
 import { STUB_LOGIN, startGitHubStub } from "./githubStub";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import {
@@ -38,7 +38,7 @@ import {
   GITHUB_SERVER_NAME,
   githubNames,
 } from "./scenarios/githubNames";
-import { firstmateFields, taskWriters } from "./scenarios/olderProfileReads";
+import { gmFields, taskWriters } from "./scenarios/olderProfileReads";
 import { upgradedRelationshipsRead } from "./scenarios/upgradedRelationshipsRead";
 import {
   UPGRADED_TASK_FIELDS,
@@ -48,7 +48,7 @@ import {
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards } from "./stack";
-import { seedCrewTranscript } from "./transcriptFixtures";
+import { seedStudioTranscript } from "./transcriptFixtures";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 // A profile an older release saved, opened in this build: the upgrade a
@@ -56,8 +56,8 @@ import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 // release"). Each journey sets the profile up on this build, quits, rewrites
 // it into the older release's form, and opens it again.
 
-const FIRSTMATE_MODEL = "operator-model";
-const CREW_MODEL = "operator-large-model";
+const GM_MODEL = "operator-model";
+const STUDIO_MODEL = "operator-large-model";
 
 let launched: LaunchedApp | undefined;
 let api: Awaited<ReturnType<typeof startCustomApiFixture>> | undefined;
@@ -69,7 +69,7 @@ test.afterEach(async () => {
       JSON.stringify(
         await launched.page.evaluate(async () => ({
           firstRun: await window.heygm.app.firstRun(),
-          firstmateModel: await window.heygm.settings.getFirstmateModel(),
+          gmModel: await window.heygm.settings.getGmModel(),
           available: await window.heygm.models.available(),
           slots: await window.heygm.models.slots(),
           custom: await window.heygm.accounts.custom.list(),
@@ -86,7 +86,7 @@ test.afterEach(async () => {
   model = undefined;
 });
 
-/** The crew slots a model holds, none while it is not offered. */
+/** The studio slots a model holds, none while it is not offered. */
 function placements(page: Page, provider: string, id: string): Promise<Slot[]> {
   return page.evaluate(
     async ({ provider, id }) => {
@@ -111,8 +111,8 @@ async function gateOpen(page: Page): Promise<boolean> {
 
 /**
  * A connection to the custom API fixture and nothing else, set up through the
- * calls Settings makes: both models checked and saved, the Firstmate on one,
- * a crew slot on each.
+ * calls Settings makes: both models checked and saved, the GM on one,
+ * a studio slot on each.
  */
 async function connectCustomOnly(
   page: Page,
@@ -141,7 +141,7 @@ async function connectCustomOnly(
       for (const id of models) await custom.check(draft.draftId, id);
       return custom.save(draft.draftId, false);
     },
-    { baseUrl, protocol, models: [FIRSTMATE_MODEL, CREW_MODEL] },
+    { baseUrl, protocol, models: [GM_MODEL, STUDIO_MODEL] },
   );
   const account = (await page.evaluate(() => window.heygm.accounts.list())).find(
     (entry) => entry.id === saved.accountId,
@@ -150,18 +150,18 @@ async function connectCustomOnly(
   const { providerId } = account;
   await expect
     .poll(() => offered(page, providerId))
-    .toEqual(expect.arrayContaining([FIRSTMATE_MODEL, CREW_MODEL]));
+    .toEqual(expect.arrayContaining([GM_MODEL, STUDIO_MODEL]));
   for (const [id, slot] of [
-    [FIRSTMATE_MODEL, "medium"],
-    [CREW_MODEL, "high"],
+    [GM_MODEL, "medium"],
+    [STUDIO_MODEL, "high"],
   ] as const)
     await page.evaluate(({ key, slot }) => window.heygm.models.setSlotMembership(key, slot, true), {
       key: `${providerId}/${id}`,
       slot,
     });
-  await page.evaluate((model) => window.heygm.settings.setFirstmateModel(model), {
+  await page.evaluate((model) => window.heygm.settings.setGmModel(model), {
     provider: providerId,
-    id: FIRSTMATE_MODEL,
+    id: GM_MODEL,
   });
   // The window re-reads the gate on a quota push; a model choice pushes none.
   await page.evaluate(() => window.heygm.quota.refresh());
@@ -200,7 +200,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     const account = await test.step("set up: only a custom connection, in use", async () => {
       const connected = await connectCustomOnly(page, server.baseUrl, protocol);
       await expect.poll(() => gateOpen(page)).toBe(false);
-      await askFirstmate(page, "Please pause the work for now", undefined, justTalkFromStart);
+      await askGm(page, "Please pause the work for now", undefined, justTalkFromStart);
       return connected;
     });
 
@@ -212,14 +212,14 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       app = await launchApp({ ...options, userDataDir: app.userDataDir, homeDir: app.homeDir });
       launched = app;
       page = app.page;
-      // Right after the upgrade the gate names the connection the Firstmate
+      // Right after the upgrade the gate names the connection the GM
       // was chosen on and asks for its fresh check in place, never for a
       // subscription.
       const [connection] = await page.evaluate(() => window.heygm.accounts.custom.list());
       const label = connection?.label ?? "";
       const fresh = (await page.evaluate(() => window.heygm.app.firstRun())).freshCheck;
       expect(fresh?.accountId).toBe(account.id);
-      expect(fresh?.models).toEqual(expect.arrayContaining([FIRSTMATE_MODEL, CREW_MODEL]));
+      expect(fresh?.models).toEqual(expect.arrayContaining([GM_MODEL, STUDIO_MODEL]));
       // A card on the stage covers the gate; the welcome the setup earned
       // may still be up.
       await closeOpenCards(page);
@@ -233,7 +233,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       await page.screenshot({ path: test.info().outputPath(`${protocol}-upgraded.png`) });
     });
 
-    await test.step("one fresh check, from the gate: Firstmate's model and the crew's are offered again", async () => {
+    await test.step("one fresh check, from the gate: GM's model and the studio's are offered again", async () => {
       const { action, failure } = freshCheckAsk(page, account.id);
       // A server that refuses keeps the ask, with its reason beside it.
       server.refuse(503);
@@ -245,42 +245,42 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       await expect.poll(() => gateOpen(page)).toBe(false);
       await expect(page.locator('[data-first-run-gate="open"]')).toHaveCount(0);
       expect(await offered(page, account.providerId)).toEqual(
-        expect.arrayContaining([FIRSTMATE_MODEL, CREW_MODEL]),
+        expect.arrayContaining([GM_MODEL, STUDIO_MODEL]),
       );
-      // The crew slots chosen before the upgrade come back with the models.
-      expect(await placements(page, account.providerId, FIRSTMATE_MODEL)).toContain("medium");
-      expect(await placements(page, account.providerId, CREW_MODEL)).toContain("high");
+      // The studio slots chosen before the upgrade come back with the models.
+      expect(await placements(page, account.providerId, GM_MODEL)).toContain("medium");
+      expect(await placements(page, account.providerId, STUDIO_MODEL)).toContain("high");
     });
 
-    await test.step("crew use takes a click on the Models board", async () => {
+    await test.step("studio use takes a click on the Models board", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await openSettingsPlace(page, "accounts");
       const models = await openModelsBoard(page);
-      const panel = await openModelPanel(page, levelLane(models, "high"), CREW_MODEL);
-      await setLevelInPanel(panel, CREW_MODEL, "low", true);
+      const panel = await openModelPanel(page, levelLane(models, "high"), STUDIO_MODEL);
+      await setLevelInPanel(panel, STUDIO_MODEL, "low", true);
       await closeModelPanel(models);
-      await expect.poll(() => placements(page, account.providerId, CREW_MODEL)).toContain("low");
-      await page.screenshot({ path: test.info().outputPath(`${protocol}-crew.png`) });
+      await expect.poll(() => placements(page, account.providerId, STUDIO_MODEL)).toContain("low");
+      await page.screenshot({ path: test.info().outputPath(`${protocol}-studio.png`) });
     });
 
-    await test.step("Firstmate answers", async () => {
+    await test.step("GM answers", async () => {
       await page.keyboard.press("Escape");
-      await askFirstmate(page, "Resume the work please");
+      await askGm(page, "Resume the work please");
       await page.screenshot({ path: test.info().outputPath(`${protocol}-answered.png`) });
     });
   });
 }
 
 /**
- * INF-882, captain's automatic-name choice: preserve GitHub sign-in and explain the server's new name.
+ * Person's automatic-name choice: preserve GitHub sign-in and explain the server's new name.
  * Promised result: an older server named GitHub gets a distinct name, the name is reserved while signed
- * out, sign-in still completes, and the crew's reads by both names reach the right connections.
+ * out, sign-in still completes, and the studio's reads by both names reach the right connections.
  * Data: the real MCP binding's discovery from the notes stand-in and GitHub's device-flow stand-in.
- * Completion: Settings and its explanation survive restart, project discovery works, and a real crew
+ * Completion: Settings and its explanation survive restart, project discovery works, and a real studio
  * command reports GitHub's account and the server's notes. No outward write is made.
  * Prerequisites: the hermetic launcher. Shared resources: none; folders, servers and ports are private.
  */
-test("GitHub sign-in keeps distinct integration names and the crew reaches both", async () => {
+test("GitHub sign-in keeps distinct integration names and the studio reaches both", async () => {
   const userDataDir = scratchDir("heygm-integration-names-");
   const notes = await serveNotesHttp("modern");
   const github = await startGitHubStub();
@@ -352,7 +352,7 @@ test("GitHub sign-in keeps distinct integration names and the crew reaches both"
       GITHUB_SERVER_NAME,
     );
     await expect(tab.locator('[data-integration-renamed="mcp-github"]')).toHaveText(explanation);
-    // INF-950: older connections also start asking. This naming journey grants
+    // Older connections also start asking. This naming journey grants
     // the two reads by keyboard before testing their routing across the restart.
     for (const [id, action] of [
       ["github", "read"],
@@ -400,7 +400,7 @@ const NEWER = { kept: "flush", runs: 12 };
 /**
  * A finished task's history as this build writes it, through its own
  * writers: its brief, an update, a decision card with a thread and the
- * captain's choice, the report that carried its typed result, and its close.
+ * person's choice, the report that carried its typed result, and its close.
  */
 function seedHistory(userDataDir: string): string {
   const { db, tasks, cards } = taskWriters(userDataDir);
@@ -413,7 +413,7 @@ function seedHistory(userDataDir: string): string {
     });
     tasks.recordBrief(HISTORY_ID, ["Goal: The practice release passes."]);
     tasks.noteProgress(HISTORY_ID, "The rerun failed on a different journey; reading its log.");
-    const card = cards.emitCrewmateCard(
+    const card = cards.emitHelperCard(
       HISTORY_ID,
       {
         id: "which-fix",
@@ -426,11 +426,11 @@ function seedHistory(userDataDir: string): string {
       },
       "Rerun",
     );
-    const asked = cards.addMessage(card, "captain", "does the flush cover windows too?");
-    // The crewmate's line names the captain's message, which is what answers it.
+    const asked = cards.addMessage(card, "person", "does the flush cover windows too?");
+    // The helper's line names the person's message, which is what answers it.
     cards.addMessage(
       card,
-      "crewmate",
+      "helper",
       "Yes: the flush runs on every platform.",
       undefined,
       undefined,
@@ -486,10 +486,10 @@ function savedRows(userDataDir: string) {
   });
 }
 
-/** The first mate's `tasks` read by key, one field per call, as the tool returned them. */
-async function firstmateRead(app: LaunchedApp, key: string): Promise<Record<string, unknown>> {
+/** The GM's `tasks` read by key, one field per call, as the tool returned them. */
+async function gmRead(app: LaunchedApp, key: string): Promise<Record<string, unknown>> {
   const prompt = `${UPGRADED_TASK_PROMPT} ${key}`;
-  await askFirstmate(app.page, prompt);
+  await askGm(app.page, prompt);
   const read = (app.mockProvider?.requestBodies() ?? [])
     .map(sinceLastUser)
     .filter((turn) => turn.user.includes(prompt))
@@ -509,16 +509,16 @@ async function firstmateRead(app: LaunchedApp, key: string): Promise<Record<stri
 }
 
 /**
- * INF-1296 piece 1, the captain's "i want to make sure this gets good e2e
+ * The person's "i want to make sure this gets good e2e
  * test coverage to ensure exsiting users don't get regressed during this
  * migration". Promised result: a task's history an older release saved - a
  * result copied onto the task's delivery facts and a card choice that names
  * no card evidence - reads the same after the upgrade and a restart, in the
- * record and through the first mate's `tasks` read, and a report this build
+ * record and through the GM's `tasks` read, and a report this build
  * writes later takes over the result without rewriting the older copy.
  * Data: a task written through the app's own writers, rewritten into the
- * older release's form (`asSavedByOlderRelease`). Completion: the first
- * mate's answer after its four reads, and the saved rows read back after
+ * older release's form (`asSavedByOlderRelease`). Completion: the
+ * GM's answer after its four reads, and the saved rows read back after
  * the app quits. Prerequisites: the hermetic launcher. Shared resources:
  * none.
  */
@@ -577,12 +577,12 @@ test("a task's history an older release saved reads the same after the upgrade",
         .map((event) => event.id)
         .sort((a, b) => a - b),
     );
-    expect(await firstmateRead(app, key)).toEqual({
+    expect(await gmRead(app, key)).toEqual({
       reports: rows
         .filter((event) => event.kind === "report")
         .map((event) => ({ event_id: event.id, text: event.text })),
       result,
-      // INF-2828: the read names who ended each card, from the saved choice's actor.
+      // The read names who ended each card, from the saved choice's actor.
       decisions: decisions.map((event) => ({
         event_id: event.id,
         text: event.text,
@@ -597,7 +597,7 @@ test("a task's history an older release saved reads the same after the upgrade",
   let app: LaunchedApp | undefined = await launch();
   try {
     const upgraded =
-      await test.step("upgrade: the record and the first mate's read show what the older release saved", async () => {
+      await test.step("upgrade: the record and the GM's read show what the older release saved", async () => {
         if (!app) throw new Error("The app did not launch.");
         const detail = await expectAsSaved(app, KEPT);
         await openGroup(app.page, "landed");
@@ -713,7 +713,7 @@ function seedRelationships(userDataDir: string): Record<keyof typeof RELATED, st
       prompt: "",
       repoId: null,
       startPolicy: "on-request",
-      actor: "captain",
+      actor: "person",
     });
     tasks.create({
       id: RELATED.waiting,
@@ -723,7 +723,7 @@ function seedRelationships(userDataDir: string): Record<keyof typeof RELATED, st
       shape: { kind: "implement", basis: UNNAMED_BASIS },
       blockedBy: [RELATED.wip],
       startPolicy: "on-request",
-      actor: "firstmate",
+      actor: "gm",
     });
     for (const id of [RELATED.plan, RELATED.first, RELATED.retry, RELATED.parent])
       tasks.close(id, { status: "done", reason: "merged", actor: "host" });
@@ -763,7 +763,7 @@ function savedRelationships(userDataDir: string) {
   }));
 }
 
-/** The relationship fields the first mate reads of each task, by role. */
+/** The relationship fields the GM reads of each task, by role. */
 const RELATIONSHIP_FIELDS = {
   retry: ["parent", "basis", "branch_from", "earlier_attempt"],
   plan: ["built_on_by"],
@@ -771,11 +771,11 @@ const RELATIONSHIP_FIELDS = {
   waiting: ["status", "basis", "blocked_by"],
 } as const;
 
-function builtOnKeys(firstmate: Record<string, Record<string, unknown>>): string[] {
-  return ((firstmate.plan?.built_on_by ?? []) as { key: string }[]).map((row) => row.key);
+function builtOnKeys(gm: Record<string, Record<string, unknown>>): string[] {
+  return ((gm.plan?.built_on_by ?? []) as { key: string }[]).map((row) => row.key);
 }
 
-/** What the window and the first mate read of every seeded task's relationships. */
+/** What the window and the GM read of every seeded task's relationships. */
 async function relationshipsAsRead(app: LaunchedApp, keys: Record<keyof typeof RELATED, string>) {
   const details = await app.page.evaluate(
     (ids) => Promise.all(ids.map((id) => window.heygm.tasks.detail(id))),
@@ -792,24 +792,24 @@ async function relationshipsAsRead(app: LaunchedApp, keys: Record<keyof typeof R
       },
     ]),
   );
-  const firstmate: Record<string, Record<string, unknown>> = {};
+  const gm: Record<string, Record<string, unknown>> = {};
   for (const [role, fields] of Object.entries(RELATIONSHIP_FIELDS))
-    firstmate[role] = await firstmateFields(app, keys[role as keyof typeof RELATED], fields);
-  return { window: shown, firstmate };
+    gm[role] = await gmFields(app, keys[role as keyof typeof RELATED], fields);
+  return { window: shown, gm };
 }
 
 /**
- * INF-1296 piece 2, the captain's "i want to make sure this gets good e2e
+ * The person's "i want to make sure this gets good e2e
  * test coverage to ensure exsiting users don't get regressed during this
  * migration". Promised result: tasks an older release related through
  * names in their work shape - a basis, the task a retry branches from and
  * the attempt it retries - beside a parent and a dependency, read the same
  * after the upgrade moves the names into relationships and after a
- * restart, in the window and through the first mate's `tasks` reads; the
+ * restart, in the window and through the GM's `tasks` reads; the
  * waiting task stays unstarted; and a basis set after the upgrade reads
  * back as verified. Data: tasks written through the app's own writer,
  * rewritten into the older release's form (`asSavedByOlderRelease`).
- * Completion: the first mate's answers after its reads, and the saved rows
+ * Completion: the GM's answers after its reads, and the saved rows
  * read back after the app quits. Prerequisites: the hermetic launcher.
  * Shared resources: none.
  */
@@ -823,14 +823,14 @@ test("tasks an older release related by name read the same after the upgrade", a
   try {
     const before = await relationshipsAsRead(app, keys);
     // The reads name what was seeded, or a match below would compare nothing.
-    expect(before.firstmate.retry).toEqual({
+    expect(before.gm.retry).toEqual({
       parent: keys.parent,
       basis: keys.plan,
       branch_from: keys.first,
       earlier_attempt: keys.first,
     });
-    expect(builtOnKeys(before.firstmate)).toEqual([keys.retry]);
-    expect(before.firstmate.waiting).toEqual({
+    expect(builtOnKeys(before.gm)).toEqual([keys.retry]);
+    expect(before.gm.waiting).toEqual({
       status: "open",
       basis: UNNAMED_BASIS,
       blocked_by: [keys.wip],
@@ -860,7 +860,7 @@ test("tasks an older release related by name read the same after the upgrade", a
       escalate_from: keys.first,
     });
 
-    await test.step("upgrade: the window and the first mate read every relationship as before", async () => {
+    await test.step("upgrade: the window and the GM read every relationship as before", async () => {
       app = await launch();
       expect(await relationshipsAsRead(app, keys)).toEqual(before);
       await app.close();
@@ -885,7 +885,7 @@ test("tasks an older release related by name read the same after the upgrade", a
     await test.step("a basis set after the upgrade reads back verified, and the plan lists it", async () => {
       const { db, tasks } = taskWriters(userDataDir, Date.now());
       try {
-        tasks.updateFields(RELATED.waiting, { basis: keys.plan }, "firstmate");
+        tasks.updateFields(RELATED.waiting, { basis: keys.plan }, "gm");
       } finally {
         db.close();
       }
@@ -895,8 +895,8 @@ test("tasks an older release related by name read the same after the upgrade", a
         ...before.window[RELATED.waiting],
         basis: { ref: keys.plan, verified: true },
       });
-      expect(after.firstmate.waiting).toEqual({ ...before.firstmate.waiting, basis: keys.plan });
-      expect(builtOnKeys(after.firstmate).sort()).toEqual([keys.retry, keys.waiting].sort());
+      expect(after.gm.waiting).toEqual({ ...before.gm.waiting, basis: keys.plan });
+      expect(builtOnKeys(after.gm).sort()).toEqual([keys.retry, keys.waiting].sort());
     });
   } finally {
     await app?.close();
@@ -934,7 +934,7 @@ function miniPlacement() {
     physicalComputerId: "b".repeat(64),
     orderId: `prepare:${RUNNING.placed}`,
     demand: PLACEMENT_DEMANDS.standard,
-    model: { provider: "fm-mock", id: "mock-1" },
+    model: { provider: "gm-mock", id: "mock-1" },
     acceptedFallback: false,
     requirements: { tools: ["git"], systems: ["macos"], profile: "standard" },
     candidateCount: 1,
@@ -944,23 +944,23 @@ function miniPlacement() {
 
 /**
  * Running work and policy inputs as this build writes them, through its own
- * writer: an idle task waiting on the captain with a timed check-back and
+ * writer: an idle task waiting on the person with a timed check-back and
  * its conversation recorded, with the delivery,
  * merging and care asked at filing and two edits since (one a reset to the
  * project); a finished task whose resume token no conversation records,
- * its file still in its crewmate's folder; and a finished task Automatic
+ * its file still in its helper's folder; and a finished task Automatic
  * placed on another computer. Nothing here starts on its own.
  */
 function seedRunningWork(userDataDir: string): Record<keyof typeof RUNNING, string> {
   const { db, tasks } = taskWriters(userDataDir);
   const sessionFile = (id: string, name: string) => {
-    return seedCrewTranscript(userDataDir, id, `${name}.jsonl`, []);
+    return seedStudioTranscript(userDataDir, id, `${name}.jsonl`, []);
   };
   const facts = (file: string) => ({
     file,
     computer: "this-mac",
     device_id: null,
-    provider: "fm-mock",
+    provider: "gm-mock",
     model: "mock-1",
     account_id: null,
     began: "start" as const,
@@ -979,11 +979,7 @@ function seedRunningWork(userDataDir: string): Record<keyof typeof RUNNING, stri
     });
     const waitingFile = sessionFile(RUNNING.waiting, "colors-1");
     tasks.turns.setSessionFile(RUNNING.waiting, waitingFile, facts(waitingFile));
-    tasks.updateFields(
-      RUNNING.waiting,
-      { policies: { delivery: null, autonomy: true } },
-      "firstmate",
-    );
+    tasks.updateFields(RUNNING.waiting, { policies: { delivery: null, autonomy: true } }, "gm");
     tasks.turns.recordReport(RUNNING.waiting, {
       text: "Two palettes both pass contrast. Which one should the chart use?",
       declared: {
@@ -1007,10 +1003,10 @@ function seedRunningWork(userDataDir: string): Record<keyof typeof RUNNING, stri
       title: "Render the chart on the mini",
       prompt: "",
       repoId: null,
-      actor: "captain",
+      actor: "person",
     });
     tasks.placement.commitPlacement(RUNNING.placed, () => miniPlacement());
-    const placedFile = `/Users/mini/heygm/crewmates/${RUNNING.placed}/sessions/render-1.jsonl`;
+    const placedFile = `/Users/mini/heygm/helpers/${RUNNING.placed}/sessions/render-1.jsonl`;
     tasks.turns.setSessionFile(RUNNING.placed, placedFile, {
       ...facts(placedFile),
       computer: MINI.name,
@@ -1076,14 +1072,14 @@ function savedRunningWork(userDataDir: string) {
   });
 }
 
-/** The running-work fields the first mate reads of each task, by role. */
+/** The running-work fields the GM reads of each task, by role. */
 const RUNNING_FIELDS = {
   waiting: ["status", "policies", "sessions"],
   legacy: ["status", "policies", "sessions"],
   placed: ["status", "computer", "sessions"],
 } as const;
 
-/** What the window and the first mate read of every seeded task's running work. */
+/** What the window and the GM read of every seeded task's running work. */
 async function runningWorkAsRead(app: LaunchedApp, keys: Record<keyof typeof RUNNING, string>) {
   const details = await app.page.evaluate(
     (ids) => Promise.all(ids.map((id) => window.heygm.tasks.detail(id))),
@@ -1097,7 +1093,7 @@ async function runningWorkAsRead(app: LaunchedApp, keys: Record<keyof typeof RUN
         activity: detail.activity,
         workPosture: detail.workPosture,
         needsYou: detail.flags.needsYou,
-        captainWait: detail.captainWait,
+        personWait: detail.personWait,
         delivery: detail.delivery,
         executionDeviceId: detail.executionDeviceId,
         policies: detail.policies,
@@ -1106,10 +1102,10 @@ async function runningWorkAsRead(app: LaunchedApp, keys: Record<keyof typeof RUN
       },
     ]),
   );
-  const firstmate: Record<string, Record<string, unknown>> = {};
+  const gm: Record<string, Record<string, unknown>> = {};
   for (const [role, fields] of Object.entries(RUNNING_FIELDS))
-    firstmate[role] = await firstmateFields(app, keys[role as keyof typeof RUNNING], fields);
-  return { window: shown, firstmate };
+    gm[role] = await gmFields(app, keys[role as keyof typeof RUNNING], fields);
+  return { window: shown, gm };
 }
 
 function currentConversation(read: Record<string, unknown> | undefined): unknown {
@@ -1119,19 +1115,19 @@ function currentConversation(read: Record<string, unknown> | undefined): unknown
 }
 
 /**
- * INF-1296 piece 3, the captain's "i want to make sure this gets good e2e
+ * The person's "i want to make sure this gets good e2e
  * test coverage to ensure exsiting users don't get regressed during this
  * migration". Promised result: running work and policy inputs an older
  * release kept on the task row, its delivery facts and its work shape - a
  * resume token its conversation records and one none records, the idle
- * clock, a captain wait and a check-back, a placement on another
+ * clock, a person wait and a check-back, a placement on another
  * computer, the asks made at filing and the edits since, and a finished
  * task's closed policies - read the same after the upgrade moves them into
  * their own records and after a restart, in the window and through the
- * first mate's `tasks` reads; and a policy edit and a new turn after the
+ * GM's `tasks` reads; and a policy edit and a new turn after the
  * upgrade read back. Data: tasks written through the app's own writer,
  * rewritten into the older release's form (`asSavedByOlderRelease`).
- * Completion: the first mate's answers after its reads, and the saved rows
+ * Completion: the GM's answers after its reads, and the saved rows
  * read back after the app quits. Prerequisites: the hermetic launcher.
  * Shared resources: none.
  */
@@ -1153,10 +1149,10 @@ test("running work and policy inputs an older release saved read the same after 
     expect(before.window[RUNNING.legacy]?.policies).toBeTruthy();
     expect(before.window[RUNNING.placed]?.placement?.computerId).toBe(MINI.id);
     expect(before.window[RUNNING.placed]?.executionDeviceId).toBe(MINI.id);
-    expect(before.window[RUNNING.waiting]).toMatchObject({ needsYou: true, captainWait: true });
-    expect(currentConversation(before.firstmate.waiting)).toBe("colors-1");
-    expect(currentConversation(before.firstmate.legacy)).toBe("axis-older");
-    expect(currentConversation(before.firstmate.placed)).toBe("render-1");
+    expect(before.window[RUNNING.waiting]).toMatchObject({ needsYou: true, personWait: true });
+    expect(currentConversation(before.gm.waiting)).toBe("colors-1");
+    expect(currentConversation(before.gm.legacy)).toBe("axis-older");
+    expect(currentConversation(before.gm.placed)).toBe("render-1");
     await app.close();
     app = undefined;
     const recorded = savedRunningWork(userDataDir);
@@ -1166,7 +1162,7 @@ test("running work and policy inputs an older release saved read the same after 
     expect(older.policies).toEqual([RUNNING.waiting]);
     expect(older.execution).toEqual(
       expect.arrayContaining([
-        { taskId: RUNNING.waiting, turn: ["captainWait", "checkBack"] },
+        { taskId: RUNNING.waiting, turn: ["personWait", "checkBack"] },
         { taskId: RUNNING.legacy, turn: expect.any(Array) },
         { taskId: RUNNING.placed, turn: expect.any(Array) },
       ]),
@@ -1179,7 +1175,7 @@ test("running work and policy inputs an older release saved read the same after 
     // The idle clock this build's launch kept, now on the task row.
     expect(olderWaiting?.idle_since).toEqual(expect.any(Number));
     expect(JSON.parse(String(olderWaiting?.delivery_json))).toMatchObject({
-      captainWait: { reason: WAITING_REASON },
+      personWait: { reason: WAITING_REASON },
     });
     expect(JSON.parse(String(olderWaiting?.shape_json))).toMatchObject({
       delivery_ask: "local-only",
@@ -1187,7 +1183,7 @@ test("running work and policy inputs an older release saved read the same after 
       policies: { delivery: null, autonomy: true },
     });
 
-    await test.step("upgrade: the window and the first mate read all running work as before", async () => {
+    await test.step("upgrade: the window and the GM read all running work as before", async () => {
       app = await launch();
       expect(await runningWorkAsRead(app, keys)).toEqual(before);
       await app.close();
@@ -1203,7 +1199,7 @@ test("running work and policy inputs an older release saved read the same after 
           null,
           null,
         ]);
-        expect(String(row.delivery_json ?? "")).not.toMatch(/captainWait|checkBack/);
+        expect(String(row.delivery_json ?? "")).not.toMatch(/personWait|checkBack/);
         expect(String(row.shape_json ?? "")).not.toMatch(/delivery_ask|autonomy_ask|rigor_ask/);
       }
     });
@@ -1218,7 +1214,7 @@ test("running work and policy inputs an older release saved read the same after 
     await test.step("a policy edit and a new turn after the upgrade read back", async () => {
       const { db, tasks } = taskWriters(userDataDir, Date.now());
       try {
-        tasks.updateFields(RUNNING.waiting, { policies: { rigor: "quick" } }, "firstmate");
+        tasks.updateFields(RUNNING.waiting, { policies: { rigor: "quick" } }, "gm");
         tasks.turns.recordReport(RUNNING.waiting, {
           text: "I used the first palette.",
           declared: { finished: true },
@@ -1235,8 +1231,8 @@ test("running work and policy inputs an older release saved read the same after 
         rigor: { requested: "quick", source: "task" },
         revision: (policies?.revision ?? 0) + 1,
       });
-      expect(after.firstmate.legacy).toEqual(before.firstmate.legacy);
-      expect(after.firstmate.placed).toEqual(before.firstmate.placed);
+      expect(after.gm.legacy).toEqual(before.gm.legacy);
+      expect(after.gm.placed).toEqual(before.gm.placed);
       await app.close();
       app = undefined;
       const saved = savedRunningWork(userDataDir);

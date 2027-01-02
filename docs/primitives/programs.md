@@ -1,46 +1,46 @@
 # Programs
 
-A program is a task whose steps a script decides: a crewmate writes plain JavaScript, and the host runs it, filing each part as a child task and handing the script each part's checked result.
+A program is a task whose steps a script decides: a helper writes plain JavaScript, and the host runs it, filing each part as a child task and handing the script each part's checked result.
 
 ## Intended use
 
 Compose loops, parallel fan-outs, retries and typed answers when a script can decide the steps, as one task the host runs.
-The shapes a crewmate is served are the workflow,
+The shapes a helper is served are the workflow,
 the loop,
 the audit,
 deep research,
 the migration and the gather;
-a crewmate starts one on its own when its goal needs a few parts that need nothing from each other,
-each needing a crewmate of its own (`start_program`'s description);
+a helper starts one on its own when its goal needs a few parts that need nothing from each other,
+each needing a helper of its own (`start_program`'s description);
 for "use a workflow",
 a loop toward a stop condition,
 an audit,
 deep research and a migration of each item,
-the first mate spawns one crewmate nudged to use `start_program`,
-and the crewmate writes and starts the program,
+the GM spawns one helper nudged to use `start_program`,
+and the helper writes and starts the program,
 when-ready with no parent.
-A program is the agent's reach, not a sequence runner: the host learns no workflow's name, runs what the crewmate wrote, and checks only typed facts.
+A program is the agent's reach, not a sequence runner: the host learns no workflow's name, runs what the helper wrote, and checks only typed facts.
 
 ## When to use it, and when not
 
 Use a program when the next step follows mechanically from earlier results: a fixed loop, a fan-out with `Promise.all`, a chain of parts that each continue the last one's commits.
 When the steps need judgment between them,
-or the captain's choice between them,
+or the person's choice between them,
 instructions alone suffice:
-a parent with child steps the first mate starts on each wake ([tasks.md](tasks.md),
+a parent with child steps the GM starts on each wake ([tasks.md](tasks.md),
 [sequences](../sequences.md)).
 When one piece of work suffices, spawn one task; a program with one part adds nothing.
-Do not build a feature-specific runner, step table or scheduler for a repeated shape: write the shape in the Programs crew skill and let a crewmate start it as a program.
-Do not ask a program to classify or judge in code: `ask()` is a typed model read ([decision-questions.md](decision-questions.md)), and a part is a crewmate.
+Do not build a feature-specific runner, step table or scheduler for a repeated shape: write the shape in the Programs studio skill and let a helper start it as a program.
+Do not ask a program to classify or judge in code: `ask()` is a typed model read ([decision-questions.md](decision-questions.md)), and a part is a helper.
 Task relation semantics (parent, `blocks`, basis, `branch_from`, typed results) are owned by [tasks.md](tasks.md); a program only uses them.
 
 ## Owner and entry points
 
 `ProgramRunner` ([`../src/core/program/programRunner.ts`](../../src/core/program/programRunner.ts)) runs each program and answers its host-function messages through a `ProgramHost`,
-which the crew's `CrewPrograms`,
+which the studio's `StudioPrograms`,
 in the same file,
 supplies;
-the crew supervisor composes both.
+the studio supervisor composes both.
 Filing checks:
 `programRefusal` and `callDigest` in [`../src/core/program/programScript.ts`](../../src/core/program/programScript.ts),
 and `programShape` in [`../src/core/program/programRunner.ts`](../../src/core/program/programRunner.ts).
@@ -55,21 +55,21 @@ with messages in [`../src/core/program/programProtocol.ts`](../../src/core/progr
 The fact on the task:
 `shape.program` (`{script, args?, bound}`) in [`../src/shared/routingPolicy.ts`](../../src/shared/routingPolicy.ts);
 the start is `start_program`,
-answered by `CrewmatePrograms` in [`../src/core/orchestrator/crewmatePrograms.ts`](../../src/core/orchestrator/crewmatePrograms.ts);
-when a crewmate starts one on its own is the standing rule in `start_program`'s description in [`../src/core/pi/crewmateTaskTools.ts`](../../src/core/pi/crewmateTaskTools.ts);
+answered by `HelperPrograms` in [`../src/core/orchestrator/helperPrograms.ts`](../../src/core/orchestrator/helperPrograms.ts);
+when a helper starts one on its own is the standing rule in `start_program`'s description in [`../src/core/pi/helperTaskTools.ts`](../../src/core/pi/helperTaskTools.ts);
 the dialect,
-the shapes and the bound have their one home in the Programs runbook's crew skill,
+the shapes and the bound have their one home in the Programs runbook's studio skill,
 [`../resources/runbooks/programs/skills/programs/SKILL.md`](../../resources/runbooks/programs/skills/programs/SKILL.md),
 read on demand;
-and where the first mate sends the ask is its guide.
+and where the GM sends the ask is its guide.
 
 ## Operations and lifecycle
 
 The dialect, in HeyGM's own names (a Claude workflow script is not promised to run unchanged):
 
 - `task(prompt, {label, schema, from, after, intelligence, model})` files one part and resolves to its checked result, its report text, or `null` when the part was dropped.
-- `intelligence` chooses a slot per part; with neither it nor `model`, ordinary routing chooses, and premium needs the captain's `premium_ask` on the program.
-- `model` names the captain's model for a part instead,
+- `intelligence` chooses a slot per part; with neither it nor `model`, ordinary routing chooses, and premium needs the person's `premium_ask` on the program.
+- `model` names the person's model for a part instead,
   routed as `override_model_id` (R0);
   never beside `intelligence`,
   and a model placed at premium needs the program's `premium_ask`,
@@ -79,7 +79,7 @@ The dialect, in HeyGM's own names (a Claude workflow script is not promised to r
 - `ask(prompt, schema)` is one tool-less typed read; `log(text)` and `phase(name)` write the program's timeline; `args` is the JSON it was filed with.
 
 A program is open on the graph like any task,
-found on the task of the crewmate that started it,
+found on the task of the helper that started it,
 which waits on it until it closes,
 start and merge alike,
 and starts by its start policy;
@@ -99,13 +99,13 @@ Its branch is only the part its script names in the returned `branch`; the host 
 
 ## Authority
 
-Starting a program is consent like a follow-up: the captain's ask that led to the crewmate's task is its consent, and no card is put up per run.
-`bound` is the captain's consent to the total number of `task()` calls; the crewmate proposes it, and asks the captain on its own card first when it is large, which is the crewmate's judgment.
+Starting a program is consent like a follow-up: the person's ask that led to the helper's task is its consent, and no card is put up per run.
+`bound` is the person's consent to the total number of `task()` calls; the helper proposes it, and asks the person on its own card first when it is large, which is the helper's judgment.
 A call past the bound is held under the `program-bound` soft hold ([`../src/shared/holds.ts`](../../src/shared/holds.ts));
-the crewmate that started it hears it and,
-on the captain's words,
+the helper that started it hears it and,
+on the person's words,
 raises it with `start_program`,
-or the first mate with `update_task program_bound` on a turn carrying the captain's words.
+or the GM with `update_task program_bound` on a turn carrying the person's words.
 A program's part starts no program.
 Parts open at once follow this computer's processors (`PROGRAM_PARTS_CAP`), a physical limit, not a verdict.
 The realm bounds the script but is not a security boundary, since its author is the app's own agent.
@@ -134,8 +134,8 @@ A thrown error,
 a result that does not fit,
 or a `branch` naming no part that finished done closes the program dropped as failed,
 with the reason;
-the crewmate waiting on it hears the end once as its wait's end,
-or the first mate (`program-ended`) when none waits.
+the helper waiting on it hears the end once as its wait's end,
+or the GM (`program-ended`) when none waits.
 A quit reruns the program at the next start and replays its journal; compaction never folds the journal.
 `update_task drop` stops the process, drops started parts with their work saved, and drops the program.
 
@@ -152,8 +152,8 @@ A quit reruns the program at the next start and replays its journal; compaction 
 - [`../src/core/program/programRunner.test.ts`](../../src/core/program/programRunner.test.ts): answers, the realm's missing clock, replay after a quit, the bound and its raise.
 - [`../src/core/program/programAsk.test.ts`](../../src/core/program/programAsk.test.ts): parsing and the retry.
 - [`../src/core/orchestrator/reportSort.test.ts`](../../src/core/orchestrator/reportSort.test.ts) (row 2b),
-  [`../src/core/orchestrator/crewPrograms.test.ts`](../../src/core/orchestrator/crewPrograms.test.ts) and [`../src/core/orchestrator/crewmatePrograms.test.ts`](../../src/core/orchestrator/crewmatePrograms.test.ts) (a crewmate's start).
-- [`../tests/e2e/program-run.spec.ts`](../../tests/e2e/program-run.spec.ts) and [`../tests/firstmate-fixed-context.test.ts`](../../tests/firstmate-fixed-context.test.ts) (the served guide's size).
+  [`../src/core/orchestrator/studioPrograms.test.ts`](../../src/core/orchestrator/studioPrograms.test.ts) and [`../src/core/orchestrator/helperPrograms.test.ts`](../../src/core/orchestrator/helperPrograms.test.ts) (a helper's start).
+- [`../tests/e2e/program-run.spec.ts`](../../tests/e2e/program-run.spec.ts) and [`../tests/gm-fixed-context.test.ts`](../../tests/gm-fixed-context.test.ts) (the served guide's size).
 
 ## Where the detail lives
 
@@ -162,7 +162,7 @@ Sections of [programs](../programs.md):
 "Starting a program",
 "Filing a program",
 "The dialect",
-"The shapes a crewmate is served",
+"The shapes a helper is served",
 "The runner",
 "Parts",
 "The journal and replay",

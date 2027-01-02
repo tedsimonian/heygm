@@ -2,14 +2,14 @@ import { PRIVATE_SITES_WORDS, type PrivateSitesView } from "@shared/privateSites
 import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
-import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
+import { useGmPlace, useHereAs } from "../devices/useGmPlace";
 import { plusIcon } from "./ForgeSection";
 import "../accounts/connectChips.css";
 import "./forges.css";
 import "./integrations.css";
 
 /**
- * The captain's private sites list for task browsers on every computer
+ * The person's private sites list for task browsers on every computer
  * (docs/task-browser.md, "Private sites"; design skill
  * `components/integrations/IntegrationRow`): one box in Settings ›
  * Integrations that holds the title, the lead, one row per name or suffix
@@ -71,22 +71,22 @@ export function PrivateSitesSectionView({
       ref={box}
       tabIndex={-1}
       aria-label={PRIVATE_SITES_WORDS.title}
-      className="fm-forges-box fm-private-sites"
+      className="gm-forges-box gm-private-sites"
       data-private-sites=""
     >
       {view.sites.length > 0 && (
-        <p className="fm-integrations-door-lead fm-private-sites-head">
+        <p className="gm-integrations-door-lead gm-private-sites-head">
           {PRIVATE_SITES_WORDS.everywhere}
         </p>
       )}
       {view.sites.length > 0 && (
-        <ul className="fm-private-sites-list" aria-label={PRIVATE_SITES_WORDS.title}>
+        <ul className="gm-private-sites-list" aria-label={PRIVATE_SITES_WORDS.title}>
           {view.sites.map((site) => (
-            <li key={site} className="fm-private-sites-row" data-private-site={site}>
-              <span className="fm-private-sites-name">
+            <li key={site} className="gm-private-sites-row" data-private-site={site}>
+              <span className="gm-private-sites-name">
                 {site}
                 {site.startsWith(".") && (
-                  <span className="fm-private-sites-suffix"> {PRIVATE_SITES_WORDS.suffix}</span>
+                  <span className="gm-private-sites-suffix"> {PRIVATE_SITES_WORDS.suffix}</span>
                 )}
               </span>
               <Button
@@ -103,10 +103,10 @@ export function PrivateSitesSectionView({
         </ul>
       )}
       {onOpen && (
-        <div className="fm-private-sites-foot">
+        <div className="gm-private-sites-foot">
           {adding ? (
             <form
-              className="fm-private-sites-form"
+              className="gm-private-sites-form"
               data-private-sites-form=""
               aria-label={PRIVATE_SITES_WORDS.openLabel}
               onSubmit={submit}
@@ -117,7 +117,7 @@ export function PrivateSitesSectionView({
                 onCancel();
               }}
             >
-              <div className="fm-forges-field">
+              <div className="gm-forges-field">
                 <label htmlFor={`${ids}-field`}>{PRIVATE_SITES_WORDS.field}</label>
                 <Input
                   mono
@@ -137,12 +137,12 @@ export function PrivateSitesSectionView({
                 id={`${ids}-hint`}
                 role="status"
                 aria-live="polite"
-                className={error ? "fm-private-sites-error" : "fm-private-sites-hint"}
+                className={error ? "gm-private-sites-error" : "gm-private-sites-hint"}
                 data-private-sites-error={error ? "" : undefined}
               >
                 {error ?? PRIVATE_SITES_WORDS.hint}
               </p>
-              <div className="fm-forges-aside-actions">
+              <div className="gm-forges-aside-actions">
                 <Button
                   type="submit"
                   variant="primary"
@@ -160,15 +160,15 @@ export function PrivateSitesSectionView({
           ) : (
             <>
               {error && (
-                <p role="status" className="fm-private-sites-error" data-private-sites-error="">
+                <p role="status" className="gm-private-sites-error" data-private-sites-error="">
                   {error}
                 </p>
               )}
-              <div className="fm-connect-chips">
+              <div className="gm-connect-chips">
                 <button
                   ref={chip}
                   type="button"
-                  className="fm-connect-chip"
+                  className="gm-connect-chip"
                   aria-label={PRIVATE_SITES_WORDS.openLabel}
                   aria-expanded={false}
                   data-private-sites-open=""
@@ -187,7 +187,7 @@ export function PrivateSitesSectionView({
 }
 
 export function PrivateSitesSection() {
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   const here = useHereAs();
   const arriving = useShellStore((s) => s.pendingPrivateSite);
   const disabled = useShellStore((s) => s.browserDisabled);
@@ -224,7 +224,7 @@ export function PrivateSitesSection() {
   useEffect(() => {
     void load();
   }, [load]);
-  // The captain's Allow click on the app's card: the site it names is added once,
+  // The person's Allow click on the app's card: the site it names is added once,
   // and the box comes into view with the focus on it.
   useEffect(() => {
     if (!arriving) return;

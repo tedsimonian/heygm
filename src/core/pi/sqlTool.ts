@@ -3,7 +3,7 @@ import type { SqlAnswer } from "@shared/personal/contracts";
 import { isSqlRefusal, SQL_AGENT_VIEWS, SQL_LIMITS } from "@shared/sql";
 import { type Static, Type } from "typebox";
 import { appTool } from "../axi/appToolWords";
-import { boundTool, callWithSignal, crewmateTool } from "../session/tools";
+import { boundTool, callWithSignal, helperTool } from "../session/tools";
 import type { AgentSql, AgentSqlInput } from "../sql/agentSql";
 import {
   CELL_CHARACTERS,
@@ -15,10 +15,10 @@ import {
 import { PUBLISHED_VIEWS } from "../storage/views";
 
 /**
- * `sql`: one read-only SELECT over the record's views, for the first mate and
- * crewmates (docs/ui-plugins.md, "Agents' queries"). It is served only as a
- * command, `heygm-task-axi sql`, never as a typed tool: a crewmate on
- * tools holds it in its shell alone (`COMMAND_ONLY_TOOLS`), and the first mate holds it
+ * `sql`: one read-only SELECT over the record's views, for the GM and
+ * helpers (docs/ui-plugins.md, "Agents' queries"). It is served only as a
+ * command, `heygm-task-axi sql`, never as a typed tool: a helper on
+ * tools holds it in its shell alone (`COMMAND_ONLY_TOOLS`), and the GM holds it
  * only where its seat serves commands, as it does its project reads. When to
  * call it, rather than the tasks query, is said once, in its description.
  */
@@ -80,10 +80,10 @@ function parameters(files: boolean) {
   });
 }
 
-const CREWMATE_PARAMETERS = parameters(true);
-const FIRSTMATE_PARAMETERS = parameters(false);
+const HELPER_PARAMETERS = parameters(true);
+const GM_PARAMETERS = parameters(false);
 
-/** Where a crewmate's `--out` may write: its working copy and its temporary folder. */
+/** Where a helper's `--out` may write: its working copy and its temporary folder. */
 export type SqlOutPlaces = { cwd?: string | undefined; tempDir?: string | undefined };
 
 async function answered(
@@ -108,36 +108,36 @@ function inputOf(params: { query: string; param?: string[] | undefined }): Agent
 }
 
 /**
- * The crewmate's `sql`, bound where the task has an `onSql`: on this Mac the
+ * The helper's `sql`, bound where the task has an `onSql`: on this Mac the
  * agents' query, on a computer that runs work the home asked for its rows
- * (`inf:work:sql`), which that computer then shows or writes itself.
+ * (`gm:work:sql`), which that computer then shows or writes itself.
  */
-export const SQL_TOOL = crewmateTool({
+export const SQL_TOOL = helperTool({
   name: SQL_TOOL_NAME,
   // i18n-exempt: a tool label served to agents
   label: "Query the record",
   description: DESCRIPTION(),
-  parameters: CREWMATE_PARAMETERS,
+  parameters: HELPER_PARAMETERS,
   bind: ({ onSql, cwd, tempDir }) =>
     onSql &&
-    (async (params: Static<typeof CREWMATE_PARAMETERS>, signal) => {
+    (async (params: Static<typeof HELPER_PARAMETERS>, signal) => {
       const ask = (input: AgentSqlInput) => callWithSignal(onSql, [input], signal);
       const out =
         typeof params.out === "string" ? { path: params.out, places: { cwd, tempDir } } : undefined;
-      return { text: await answered(ask, inputOf(params), "crewmate", out) };
+      return { text: await answered(ask, inputOf(params), "helper", out) };
     }),
 });
 
-/** The first mate's `sql`, which writes no file: it counts in SQL or hands an export to a crewmate. */
-export function createFirstmateSqlTool(sql: Pick<AgentSql, "query">) {
+/** The GM's `sql`, which writes no file: it counts in SQL or hands an export to a helper. */
+export function createGmSqlTool(sql: Pick<AgentSql, "query">) {
   return boundTool({
     name: SQL_TOOL_NAME,
     // i18n-exempt: a tool label served to agents
     label: "Query the record",
     description: DESCRIPTION(),
-    parameters: FIRSTMATE_PARAMETERS,
-    run: async (params: Static<typeof FIRSTMATE_PARAMETERS>) => ({
-      text: await answered((input) => sql.query(input), inputOf(params), "firstmate"),
+    parameters: GM_PARAMETERS,
+    run: async (params: Static<typeof GM_PARAMETERS>) => ({
+      text: await answered((input) => sql.query(input), inputOf(params), "gm"),
     }),
   });
 }

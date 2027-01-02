@@ -6,18 +6,18 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-viewport-height";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; body: string };
 
-/** A crewmate's note whose body is as tall as the viewport, at the width the core decides for it. */
+/** A helper's note whose body is as tall as the viewport, at the width the core decides for it. */
 export default function seed(userDataDir: string, { title, body }: Words): void {
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 15,
       title,
       body,

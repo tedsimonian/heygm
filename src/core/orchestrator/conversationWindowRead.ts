@@ -4,11 +4,11 @@ import type { TaskService } from "../tasks/taskService";
 import type { CardThreads } from "./cardThreads";
 
 /**
- * The person's rounds as a crewmate reads them (docs/axi-commands.md,
+ * The person's rounds as a helper reads them (docs/axi-commands.md,
  * "Reading a review window"): their own words whole, and a card's title and
  * button words marked where an unsafe data reader's task owns the card, as
  * every agent read of a reader's card marks them (docs/agents-reach.md).
- * Any card on a reader's task is marked, the first mate's own included:
+ * Any card on a reader's task is marked, the GM's own included:
  * marking words that need none costs a reminder, leaving a reader's unmarked
  * would serve a stranger's words as the person's.
  */
@@ -21,7 +21,7 @@ export function servedConversationRounds(
     card.taskId !== undefined && tasks.get(card.taskId)?.shape?.unsafe_data_reader === true;
   const served = (card: ConversationCard, words: string) =>
     fromReader(card)
-      ? threads.servedCardWords({ id: card.id, author: "crewmate", taskId: card.taskId }, words)
+      ? threads.servedCardWords({ id: card.id, author: "helper", taskId: card.taskId }, words)
       : words;
   const cardOf = (card: ConversationCard) => ({
     title: served(card, card.title),

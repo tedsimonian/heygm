@@ -37,7 +37,7 @@ const closeIcon = (
  * The create-your-own-panel slot (docs/first-launch.md): an empty outline
  * at the top of the left rail, the app's own chrome with no title row,
  * chevron or attribution. A click starts the ask in the message box; Hide
- * takes it away for good, as "hide it" to the Firstmate does. It docks the
+ * takes it away for good, as "hide it" to the GM does. It docks the
  * rail like a panel (design/styles.css) and is one of the window's parts
  * F6 moves between (app/regions.ts). Its look lives in design/styles.css,
  * keyed on the data attributes set here.

@@ -8,7 +8,7 @@ import { openWindow } from "./window";
 
 /**
  * A card never shrinks while a reply that wrapped onto several lines leaves
- * its field (outside issue #1055, measured by INF-12548): the field emptied
+ * its field (outside issue #1055, measured by an earlier task): the field emptied
  * as the reply left, and the sent line painted in the thread only once the
  * core had kept it, so for a frame or two the card dropped by the lines the
  * field gave back and then grew again.
@@ -24,20 +24,20 @@ const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => r
 test("a card keeps its height every frame while a wrapped reply leaves its field, until the sent line paints", async () => {
   const home = await seededHome({ title: TITLE });
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  const [card] = home["inf:cards:list"] as Card[];
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  const [card] = home["gm:cards:list"] as Card[];
   if (!card) throw new Error("The seeded home lists no helper card");
-  const seeded = home["inf:cards:thread"];
+  const seeded = home["gm:cards:thread"];
   const messages: CardMessage[] = [
     ...((typeof seeded === "function" ? await seeded(card.id) : seeded) as CardThread).messages,
   ];
   // The core keeps the reply and answers with the thread holding it. The
-  // desktop app's answer took about 26 ms, two frames, in INF-12548's run.
-  bridge.answer("inf:cards:reply", async (_cardId, reply) => {
+  // desktop app's answer took about 26 ms, two frames, in an earlier task's run.
+  bridge.answer("gm:cards:reply", async (_cardId, reply) => {
     messages.push({
       id: Math.max(0, ...messages.map((message) => message.id)) + 1,
       cardId: card.id,
-      who: "captain",
+      who: "person",
       text: typeof reply === "string" ? reply : (reply.text ?? ""),
       at: Date.now(),
     });
@@ -54,7 +54,7 @@ test("a card keeps its height every frame while a wrapped reply leaves its field
   const replyRow = () => inShown("[data-card-reply]").getBoundingClientRect().height;
   const sent = () =>
     inShown("[data-card-thread] [data-thread-messages]").querySelectorAll(
-      '[data-thread-message="captain"]',
+      '[data-thread-message="person"]',
     ).length;
   const emptyRow = replyRow();
   const sentBefore = sent();

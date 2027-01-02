@@ -12,8 +12,8 @@
  * `--dry-run` is the whole path at no spend: the fixture task under
  * `fixtures/mock-task`, the e2e mock provider, and the stub verifier.
  * `--relay`, with `--mock`, lets an outside AI answer for the model (`race/README.md`).
- * Without `--mock` the attempt runs on the Claude login of the crewmate's
- * client whose shell started it (`crewLogin.ts`).
+ * Without `--mock` the attempt runs on the Claude login of the helper's
+ * client whose shell started it (`studioLogin.ts`).
  */
 
 import { execFileSync } from "node:child_process";
@@ -132,7 +132,7 @@ async function main(): Promise<void> {
   // A raced helper gets no rules plain AI was not given.
   const repoInstructions = values.relay
     ? "Run and test the project on this machine.\n"
-    : readFileSync(join(HERE, "crew-instructions.md"), "utf8").replaceAll("{{BRIDGE}}", bridge);
+    : readFileSync(join(HERE, "studio-instructions.md"), "utf8").replaceAll("{{BRIDGE}}", bridge);
 
   let pin: AttemptOptions["pin"];
   if (values.pin) {
@@ -149,10 +149,10 @@ async function main(): Promise<void> {
   try {
     let provider: AttemptOptions["provider"];
     if (!mock) {
-      const { crewLogin } = await runner.import<typeof import("./crewLogin.ts")>(
-        join(HERE, "crewLogin.ts"),
+      const { studioLogin } = await runner.import<typeof import("./studioLogin.ts")>(
+        join(HERE, "studioLogin.ts"),
       );
-      provider = { kind: "live", login: crewLogin() };
+      provider = { kind: "live", login: studioLogin() };
     } else {
       const mockModule = await runner.import<MockModule>(
         join(REPO_ROOT, "tests/e2e/mockProvider.ts"),
@@ -182,7 +182,7 @@ async function main(): Promise<void> {
     );
     const { toolArmOf } = await runner.import<ToolArmModule>(join(REPO_ROOT, "scripts/evals/toolArm.ts"));
     const toolArm = toolArmOf(values["tool-arm"]);
-    // Both arms get the task commands every crewmate has in the app; the arm decides whether the
+    // Both arms get the task commands every helper has in the app; the arm decides whether the
     // app's own tools are among them.
     const { bundleAxiProcess } = await runner.import<AxiBundleModule>(
       join(REPO_ROOT, "tests/helpers/axiProcessBundle.ts"),

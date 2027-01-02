@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
 import { catalogLimits } from "../../../tests/helpers/piStubRuntime";
-import { compactionTrigger, firstmateCompaction, summaryCompaction } from "./compaction";
+import { compactionTrigger, gmCompaction, summaryCompaction } from "./compaction";
 
 /**
- * INF-17701's approved plan, the rule to check in every case: the first
- * mate's point under Automatic is its measured reload plus 250,000 tokens,
+ * An approved plan, the rule to check in every case: the
+ * GM's point under Automatic is its measured reload plus 250,000 tokens,
  * never under 300,000 or over 500,000; it never drops as the reload grows,
  * never passes a price step and never changes a number the person picked.
  *
@@ -13,7 +13,7 @@ import { compactionTrigger, firstmateCompaction, summaryCompaction } from "./com
  */
 const LARGEST = 1_000_000;
 const TOOLS_SEAT = { maxContextTokens: 300_000, belowPriceStep: true } as const;
-/** A seat served commands summarizes about 9,000 tokens sooner (INF-15538). */
+/** A seat served commands summarizes about 9,000 tokens sooner. */
 const COMMANDS_SEAT = { maxContextTokens: 291_000, belowPriceStep: true } as const;
 
 /** Every reload at which `broken` holds, a few at most, so one run names them without a million assertions. */
@@ -29,7 +29,7 @@ it.each([TOOLS_SEAT, COMMANDS_SEAT])(
   (floor) => {
     let last = 0;
     const broken = reloadsWhere((reload) => {
-      const point = firstmateCompaction(reload, floor).maxContextTokens ?? 0;
+      const point = gmCompaction(reload, floor).maxContextTokens ?? 0;
       const dropped = point < last;
       last = point;
       const room = point - reload;
@@ -42,7 +42,7 @@ it.each([TOOLS_SEAT, COMMANDS_SEAT])(
       );
     });
     expect(broken).toEqual([]);
-    expect(firstmateCompaction(undefined, floor)).toEqual(floor);
+    expect(gmCompaction(undefined, floor)).toEqual(floor);
   },
 );
 
@@ -51,7 +51,7 @@ it.each([
   [158_000, 408_000],
   [400_000, 500_000],
 ])("a reload of %i sets the point at %i", (reload, point) => {
-  expect(firstmateCompaction(reload, TOOLS_SEAT)).toEqual({
+  expect(gmCompaction(reload, TOOLS_SEAT)).toEqual({
     maxContextTokens: point,
     belowPriceStep: true,
   });
@@ -65,18 +65,18 @@ it("never passes a model's price step, whatever the reload", () => {
   expect(steps).toEqual([272_000]);
   const broken = reloadsWhere(
     (reload) =>
-      compactionTrigger(firstmateCompaction(reload, TOOLS_SEAT), steps, 40_000, 16_384) !== 255_616,
+      compactionTrigger(gmCompaction(reload, TOOLS_SEAT), steps, 40_000, 16_384) !== 255_616,
   );
   expect(broken).toEqual([]);
   // A step only a raised point can reach still holds it back.
-  expect(
-    compactionTrigger(firstmateCompaction(200_000, TOOLS_SEAT), [400_000], 40_000, 16_384),
-  ).toBe(383_616);
+  expect(compactionTrigger(gmCompaction(200_000, TOOLS_SEAT), [400_000], 40_000, 16_384)).toBe(
+    383_616,
+  );
 });
 
 it("never changes a number the person picked, or each model's own limit", () => {
   const broken = reloadsWhere((reload) => {
-    const automatic = firstmateCompaction(reload, TOOLS_SEAT);
+    const automatic = gmCompaction(reload, TOOLS_SEAT);
     return (
       ([150_000, 200_000, 300_000, 500_000] as const).some((picked) => {
         const rule = summaryCompaction(picked, automatic);

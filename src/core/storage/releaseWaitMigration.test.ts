@@ -16,18 +16,18 @@ import { type ScheduleRecord, ScheduleStore } from "./scheduleStore";
 import type { TaskDelivery } from "./taskRecords";
 
 /**
- * INF-7716's approved plan, Part 3, "Saved data": rules and holds on
+ * An approved plan, Part 3, "Saved data": rules and holds on
  * tasks/task_released move to tasks/task_tagged with no expression, side-effect
  * tasks with moment release move to tag, and old first releases stay saved
  * untouched. The rows are what the release before this step saved: a hold the
- * first mate put on a side-effect task, a release moment, an open release
+ * GM put on a side-effect task, a release moment, an open release
  * check with the in_place facts its filing wrote and a card it showed, a
  * merged task's recorded first release, and a release watch that already
- * delivered its release. The review of this step (INF-7806) asked that the
+ * delivered its release. The review of this step asked that the
  * delivered watch stay quiet, a pending one or one that delivered for the task it named before an edit stay due, and the dropped
  * check's cards come down.
  */
-describe("moving release waits to tags (INF-7716 Part 3)", () => {
+describe("moving release waits to tags (HGM-7716 Part 3)", () => {
   it("moves each release rule, hold and moment to tags, pauses a delivered watch with its history, drops an open release check with its cards, and keeps first releases saved", async () => {
     const dir = tmpUserData();
     const older = openDatabase(dir, RELEASE_WAITS_TO_TAGS_VERSION - 1);
@@ -104,7 +104,7 @@ describe("moving release waits to tags (INF-7716 Part 3)", () => {
     rule("rule-closed", "task_closed");
     rule("rule-delivered", "task_released");
     rule("rule-retargeted", "task_released");
-    // The old build saved a key as typed, padded or in lower case, and resolved it (INF-7806).
+    // The old build saved a key as typed, padded or in lower case, and resolved it.
     rule("rule-typed-key", "task_released", {}, `  ${fixKey.toLowerCase()} `);
     rule("rule-screened", "task_released");
     rule("rule-recalled", "task_released");
@@ -124,7 +124,7 @@ describe("moving release waits to tags (INF-7716 Part 3)", () => {
         releaseRun(scheduleId, task),
         { nextFire: 2_000, state: "enabled" },
         2_000,
-        () => inbox.enqueue("firstmate", "Tell the issue the fix shipped."),
+        () => inbox.enqueue("gm", "Tell the issue the fix shipped."),
       );
     };
     // A delivery a turn handled, as the old build settled it.
@@ -135,21 +135,21 @@ describe("moving release waits to tags (INF-7716 Part 3)", () => {
     // The old build delivered this watch's release and left it enabled.
     fired("rule-delivered", "fix");
     handled("rule-delivered");
-    // This one delivered for an earlier task, then was edited to name the fix (INF-7806).
+    // This one delivered for an earlier task, then was edited to name the fix.
     fired("rule-retargeted", "earlier-fix");
     handled("rule-retargeted");
     fired("rule-typed-key", "fix");
     handled("rule-typed-key");
-    // Still queued for the first mate's next turn: its message waits in the inbox.
+    // Still queued for the GM's next turn: its message waits in the inbox.
     rule("rule-queued", "task_released");
     fired("rule-queued", "fix");
-    // A cleared conversation took this one's message before the scheduler recalled the run (INF-7806).
+    // A cleared conversation took this one's message before the scheduler recalled the run.
     rule("rule-orphaned", "task_released");
     fired("rule-orphaned", "fix");
     older
       .prepare("DELETE FROM inbox WHERE id = ?")
       .run(schedules.runs("rule-orphaned", 1)[0]?.inboxId ?? 0);
-    // Neither of these reached the first mate: the event screen kept one, an edit recalled the other.
+    // Neither of these reached the GM: the event screen kept one, an edit recalled the other.
     schedules.recordScreened(
       {
         ...releaseRun("rule-screened", "fix"),
@@ -172,8 +172,8 @@ describe("moving release waits to tags (INF-7716 Part 3)", () => {
         id,
         taskId,
         title: "First release of merged work",
-        author: "crewmate",
-        meta: "crewmate",
+        author: "helper",
+        meta: "helper",
         priority: 30,
         createdAt: 1_000,
         status: "ready",
@@ -277,7 +277,7 @@ describe("moving release waits to tags (INF-7716 Part 3)", () => {
     });
 
     // A delivered watch resumed stays quiet on its task's tag; one pointed at
-    // new work, and one whose message never reached a turn, each run once (INF-7806).
+    // new work, and one whose message never reached a turn, each run once.
     const notify = vi.fn();
     const scheduler = new Scheduler({
       store: after,

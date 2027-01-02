@@ -38,11 +38,11 @@ export const PHONE_PANEL_ID = "phone-tally";
 export const PHONE_SHY_ID = "phone-shy";
 
 /**
- * The desk fixture (tests/fixtures/phone-panels/phone-desk): a panel of the captain's own granted the computer's
+ * The desk fixture (tests/fixtures/phone-panels/phone-desk): a panel of the person's own granted the computer's
  * notifications setting and task moves, which tries a change as it opens and queues a task on a tap.
  */
 export const PHONE_DESK_ID = "phone-desk";
-/** The task the desk queues: waiting for the captain's word. */
+/** The task the desk queues: waiting for the person's word. */
 export const PHONE_DESK_TASK = "phone-desk-task";
 /** The task the computer makes while the desk is out of sight. */
 export const PHONE_DESK_LATER = "phone-desk-later";
@@ -108,7 +108,7 @@ export function harbourTidesPdf(): Buffer {
   return Buffer.from(text);
 }
 
-/** A runbook of the captain's own whose one panel is the panel-cards fixture (docs/runbooks.md, "Panels"). */
+/** A runbook of the person's own whose one panel is the panel-cards fixture (docs/runbooks.md, "Panels"). */
 export const PHONE_RUNBOOK_ID = "phone-desk";
 /** That panel's id: its runbook's and its folder's. */
 export const PHONE_RUNBOOK_PANEL_ID = `${PHONE_RUNBOOK_ID}-reading`;
@@ -117,10 +117,10 @@ export const PHONE_RUNBOOK_PANEL_ID = `${PHONE_RUNBOOK_ID}-reading`;
 export const PHONE_AUTOMATION_RULE = "Morning summary";
 
 /**
- * INF-3830 piece 2's phone part: the computer's side of the Panels journey
+ * An earlier task's phone part: the computer's side of the Panels journey
  * (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift). The real core
  * serves its panels, files and library to the phone; these put the fixture
- * panel in the captain's workspace and take it away, write its data and its
+ * panel in the person's workspace and take it away, write its data and its
  * note card's from the computer, end its background work, change a library
  * file the build made and read what the computer holds.
  */
@@ -133,7 +133,7 @@ export function phonePanelControls(
   const runbook = join(core.paths.personalWorkspaceDir, "runbooks", PHONE_RUNBOOK_ID);
   const reports = join(core.paths.personalWorkspaceDir, PHONE_REPORTS_ID);
   const listedAs = async (id: string): Promise<PersonalExtensionView | undefined> =>
-    ((await core.dispatch("inf:plugins:personal:list", [])) as PersonalSnapshot).extensions.find(
+    ((await core.dispatch("gm:plugins:personal:list", [])) as PersonalSnapshot).extensions.find(
       (extension) => extension.id === id,
     );
   const listed = () => listedAs(PHONE_PANEL_ID);
@@ -165,7 +165,7 @@ export function phonePanelControls(
     check: (panel: PersonalExtensionView | undefined) => boolean,
     failure: string,
     id = PHONE_PANEL_ID,
-  ) => whenHeard("inf:plugins:personal", () => listedAs(id), check, failure);
+  ) => whenHeard("gm:plugins:personal", () => listedAs(id), check, failure);
   // The library file the journey changes: the boot module every panel's frame loads first.
   const boot = join(frameLib.dir, "boot.mjs");
   let built: Promise<Buffer> | undefined;
@@ -179,7 +179,7 @@ export function phonePanelControls(
   let automationRule: string | undefined;
   return {
     /**
-     * The controls a route names (`POST panel-runbook-on`): a runbook of the captain's own shows its panel while it is
+     * The controls a route names (`POST panel-runbook-on`): a runbook of the person's own shows its panel while it is
      * on (docs/runbooks.md, "Panels"), the app's own Automation panel shows while a rule is saved, and the Batches
      * panel's controls and a panel's granted change and moves on the phone (docs/ios.md, "Panels"); undefined for
      * any other route.
@@ -236,7 +236,7 @@ export function phonePanelControls(
       );
       mkdirSync(dirname(made), { recursive: true });
       writeFileSync(made, report);
-      const kept = (await core.dispatch("inf:plugins:invoke", [
+      const kept = (await core.dispatch("gm:plugins:invoke", [
         PHONE_REPORTS_ID,
         "keep",
         { path: made },
@@ -275,7 +275,7 @@ export function phonePanelControls(
     },
     /** The computer writes whether the shy panel shows; its own code reads it and says so. */
     async showShy(show: boolean) {
-      await core.dispatch("inf:plugins:db", [
+      await core.dispatch("gm:plugins:db", [
         { op: "set", extensionId: PHONE_SHY_ID, key: "show", value: show },
       ]);
       return { ok: true };
@@ -287,19 +287,19 @@ export function phonePanelControls(
     async shySaid(shown: boolean) {
       const said = async () =>
         (
-          (await core.dispatch("inf:plugins:db", [
+          (await core.dispatch("gm:plugins:db", [
             { op: "get", extensionId: PHONE_SHY_ID, key: "said" },
           ])) as { value?: unknown }
         ).value;
       await whenHeard(
-        "inf:plugins:db",
+        "gm:plugins:db",
         said,
         (value) => value === shown,
         "The shy panel's page never said",
       );
       return { ok: true };
     },
-    /** The captain's own runbook, written off and then turned on, so its panel shows only while it is on. */
+    /** The person's own runbook, written off and then turned on, so its panel shows only while it is on. */
     async runbookOn() {
       await library();
       cpSync(
@@ -319,7 +319,7 @@ export function phonePanelControls(
           startsOff: true,
         }),
       );
-      await core.dispatch("inf:settings:runbooks:set", [PHONE_RUNBOOK_ID, true]);
+      await core.dispatch("gm:settings:runbooks:set", [PHONE_RUNBOOK_ID, true]);
       await until(
         (panel) => Boolean(panel?.frame),
         "The runbook's panel was not built",
@@ -328,7 +328,7 @@ export function phonePanelControls(
       return { ok: true };
     },
     async runbookOff() {
-      await core.dispatch("inf:settings:runbooks:set", [PHONE_RUNBOOK_ID, false]);
+      await core.dispatch("gm:settings:runbooks:set", [PHONE_RUNBOOK_ID, false]);
       await until(
         (panel) => panel === undefined,
         "The runbook's panel stayed after it was turned off",
@@ -343,7 +343,7 @@ export function phonePanelControls(
      */
     async automationOn() {
       await library();
-      const rule = await core.dispatch("inf:automation:save", [
+      const rule = await core.dispatch("gm:automation:save", [
         {
           name: PHONE_AUTOMATION_RULE,
           spec: { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
@@ -355,17 +355,17 @@ export function phonePanelControls(
       return { ok: true };
     },
     async automationOff() {
-      if (automationRule) await core.dispatch("inf:automation:delete", [automationRule]);
+      if (automationRule) await core.dispatch("gm:automation:delete", [automationRule]);
       automationRule = undefined;
       return { ok: true };
     },
     /**
-     * The desk fixture, notifications on, and one task waiting for the captain's word, so its page's unasked change and
+     * The desk fixture, notifications on, and one task waiting for the person's word, so its page's unasked change and
      * a tap's move each show on the computer.
      */
     async deskSeed() {
       await library();
-      await core.dispatch("inf:settings:notifications:set", [true]);
+      await core.dispatch("gm:settings:notifications:set", [true]);
       seedTask(core.services.tasks, {
         id: PHONE_DESK_TASK,
         title: "Sort the harbour readings",
@@ -387,7 +387,7 @@ export function phonePanelControls(
         .timeline(PHONE_DESK_TASK)
         .findLast((event) => typeof event.data?.panel === "string");
       return {
-        notifications: await core.dispatch("inf:settings:notifications:get", []),
+        notifications: await core.dispatch("gm:settings:notifications:get", []),
         startPolicy: task?.startPolicy ?? null,
         panel: moved?.data?.panel ?? null,
       };
@@ -467,7 +467,7 @@ export function phonePanelControls(
           version: 1,
           id: "approval-parser",
           generation: 1,
-          issuer: "captain",
+          issuer: "person",
           at: now - 60 * 60_000,
           card: { id: "card-parser", offerId: "offer-parser", actionId: "merge" },
           target: {
@@ -500,28 +500,28 @@ export function phonePanelControls(
         receipts: [],
         leftOut: [],
       });
-      await core.dispatch("inf:settings:runbooks:set", ["batches", true]);
+      await core.dispatch("gm:settings:runbooks:set", ["batches", true]);
       return { ok: true };
     },
     /** The batched project's changes going in one by one and the Batches runbook off, so its panel leaves. */
     async batchesRemove() {
       // The runbook stays on while a project still batches, so the project stops batching first.
       core.services.repos.configure(PHONE_BATCHED_REPO, { delivery: "direct-pr" });
-      await core.dispatch("inf:settings:runbooks:set", ["batches", false]);
+      await core.dispatch("gm:settings:runbooks:set", ["batches", false]);
       return { ok: true };
     },
     /** Since when the computer's own record says the batched project's new batches are paused, or null. */
     async batchesState() {
-      const repos = (await core.dispatch("inf:repos:list", [])) as {
+      const repos = (await core.dispatch("gm:repos:list", [])) as {
         id: string;
         batch?: { paused?: { at: number } };
       }[];
       const repo = repos.find((each) => each.id === PHONE_BATCHED_REPO);
-      // Activity's lines that name the Batches panel as where the captain set it, as a Mac window's press writes them.
+      // Activity's lines that name the Batches panel as where the person set it, as a Mac window's press writes them.
       const named = englishOf(
-        said("feedCaptainSetInPanel", { text: "", panel: batchesManifest.title }),
+        said("feedPersonSetInPanel", { text: "", panel: batchesManifest.title }),
       );
-      const lines = (await core.dispatch("inf:feed:recent", [])) as { text: string }[];
+      const lines = (await core.dispatch("gm:feed:recent", [])) as { text: string }[];
       return {
         listed: repo !== undefined,
         paused: repo?.batch?.paused?.at ?? null,
@@ -531,9 +531,9 @@ export function phonePanelControls(
     /**
      * The Batches panel's own words for the seeded waiting change, in every catalog language, from the catalog its
      * compiled messages word them from, English where a language lacks one as there: its Start now and Pause, and the
-     * Change column of the card its Show button puts up on Home (INF-16933's goal, docs/i18n.md, "The app's own panels");
-     * its title, which the phone words by the panel's id (INF-16922's goal) and which that card reads too, being the
-     * panel opened wide; and the Show button's name, which the phone words by the button's id (INF-16928's goal).
+     * Change column of the card its Show button puts up on Home (an earlier task's goal, docs/i18n.md, "The app's own panels");
+     * its title, which the phone words by the panel's id (an earlier task's goal) and which that card reads too, being the
+     * panel opened wide; and the Show button's name, which the phone words by the button's id (an earlier task's goal).
      */
     batchesWords() {
       const catalogs = Object.fromEntries(
@@ -572,21 +572,21 @@ export function phonePanelControls(
     },
     /** The computer writes the panel's tally itself, as its own background work would. */
     async write(tally: number) {
-      await core.dispatch("inf:plugins:db", [
+      await core.dispatch("gm:plugins:db", [
         { op: "set", extensionId: PHONE_PANEL_ID, key: "tally", value: tally },
       ]);
       return { ok: true };
     },
     /** The computer writes what the panel's note card shows (`noted`), while the card shows on the phone's Home. */
     async note(noted: number) {
-      await core.dispatch("inf:plugins:db", [
+      await core.dispatch("gm:plugins:db", [
         { op: "set", extensionId: PHONE_PANEL_ID, key: "noted", value: noted },
       ]);
       return { ok: true };
     },
     /** Its background work ends on its own; the computer records the stop. */
     async quit() {
-      await core.dispatch("inf:plugins:invoke", [PHONE_PANEL_ID, "quit", null]);
+      await core.dispatch("gm:plugins:invoke", [PHONE_PANEL_ID, "quit", null]);
       await until(
         (panel) => panel?.stopped?.reason === "exited",
         "The panel's background work did not stop",
@@ -604,7 +604,7 @@ export function phonePanelControls(
     },
     async state() {
       const panel = await listed();
-      const tally = (await core.dispatch("inf:plugins:db", [
+      const tally = (await core.dispatch("gm:plugins:db", [
         { op: "get", extensionId: PHONE_PANEL_ID, key: "tally" },
       ])) as { value?: unknown };
       return {

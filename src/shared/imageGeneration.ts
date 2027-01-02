@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 /**
- * The Image generation list in Settings → Intelligence (INF-11689's approved
- * plan; docs/image-generation.md): the places a crewmate's `generate_image`
+ * The Image generation list in Settings → Intelligence (an earlier task's approved
+ * plan; docs/image-generation.md): the places a helper's `generate_image`
  * may make a picture. Codex is the person's own Codex plan, Grok their own
- * Grok subscription (INF-12002's approved plan), each shown while an
+ * Grok subscription (an approved plan), each shown while an
  * account of it that can make pictures is connected here or on a computer
  * that runs work.
  */
@@ -14,7 +14,7 @@ export const imageGenerationRowSchema = z.enum(IMAGE_GENERATION_ROWS);
 
 /**
  * The choice: each row's switch, a row never switched absent. An absent
- * switch is on: the captain's `image_default` answer on the plan, "On, like
+ * switch is on: the person's `image_default` answer on the plan, "On, like
  * the Web search rows", which the Grok row keeps.
  */
 export const imageGenerationChoiceSchema = z
@@ -131,7 +131,7 @@ export function imageAccountDraws(
 
 /**
  * The accounts one call may try, in order: only those that may draw, the
- * crewmate's own account first, then Codex accounts with allowance left,
+ * helper's own account first, then Codex accounts with allowance left,
  * then Codex accounts on credits, then Grok accounts, each group in the
  * order given.
  */

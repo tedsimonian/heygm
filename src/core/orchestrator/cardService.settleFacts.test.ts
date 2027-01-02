@@ -7,8 +7,8 @@ import { seedTask } from "../tasks/seedTask";
 import { cardEmitter } from "./cardEmit";
 
 /**
- * Guardrails for a merge card's facts (INF-2625's plan, cardService's row:
- * the settle-card facts become `settleCardFacts`, which the crew supervisor
+ * Guardrails for a merge card's facts (a plan, cardService's row:
+ * the settle-card facts become `settleCardFacts`, which the studio supervisor
  * later reuses): the merge's words and Merge anyway follow the record, not
  * an author's revision, and an emitter reads its open cards, oldest first,
  * with who put each up.
@@ -47,8 +47,8 @@ describe("a merge card's facts", () => {
       mergeLabel: () => label,
       mergeAnyway: () => (anyway ? MERGE_ANYWAY_ACTION : undefined),
     });
-    const id = cards.emitCrewmateCard("t1", completion, "Fix the meter", "model");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", completion, "Fix the meter", "model");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const labels = () => cards.get(id)?.actions.map((action) => [action.id, action.label]);
     // The body's refresh is cardService.test.ts's fact; this case owns the actions.
     expect(labels()).toEqual([["merge", "Merge and close the task"]]);
@@ -93,8 +93,8 @@ describe("a merge card's facts", () => {
     seedTask(tasks, { id: "t1", title: "Fix the meter", status: "idle" });
     seedTask(tasks, { id: "t2", title: "Fix the footer", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", completion, "Fix the meter", "model");
-    cards.emitCrewmateCard(
+    const id = cards.emitHelperCard("t1", completion, "Fix the meter", "model");
+    cards.emitHelperCard(
       "t1",
       { id: "progress", title: "Halfway", body: "<p>Half done.</p>", actions: [] },
       "Fix the meter",
@@ -113,9 +113,9 @@ describe("a merge card's facts", () => {
     const { tasks, make } = setup(undefined, () => clock);
     seedTask(tasks, { id: "t1", title: "Fix the meter", status: "idle" });
     const cards = make();
-    const crew = cards.emitCrewmateCard("t1", completion, "Fix the meter", "model");
+    const studio = cards.emitHelperCard("t1", completion, "Fix the meter", "model");
     clock = 2000;
-    const fm = cards.addFirstmateCard({
+    const gm = cards.addGmCard({
       title: "Ship the meter fix?",
       body: "<p>It is ready.</p>",
       actions: [{ id: "ship", label: "Ship", default: true }],
@@ -130,29 +130,29 @@ describe("a merge card's facts", () => {
       body: "<p>Merging now.</p>",
       actions: [],
     });
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     expect(
       cards.openCardDigests("t1").map(({ id, emitter, createdAt }) => [id, emitter, createdAt]),
     ).toEqual([
-      [crew, "crewmate", 1000],
-      [fm, "firstmate", 2000],
+      [studio, "helper", 1000],
+      [gm, "gm", 2000],
       ["card-host-t1", "host", 3000],
     ]);
-    expect(cards.openCardsFor("t1").map((card) => card.id)).toEqual([crew, fm, "card-host-t1"]);
+    expect(cards.openCardsFor("t1").map((card) => card.id)).toEqual([studio, gm, "card-host-t1"]);
     expect(cards.shownCards("t1")).toEqual([
-      { id: crew, word: expect.any(String), title: "The meter reads in watts" },
+      { id: studio, word: expect.any(String), title: "The meter reads in watts" },
     ]);
-    expect([crew, fm, "card-host-t1"].map((id) => cardEmitter(id, "t1"))).toEqual([
-      "crewmate",
-      "firstmate",
+    expect([studio, gm, "card-host-t1"].map((id) => cardEmitter(id, "t1"))).toEqual([
+      "helper",
+      "gm",
       "host",
     ]);
-    cards.close(crew, { kind: "crewmate", taskId: "t1" }, "superseded");
-    expect(cards.openCardsFor("t1").map((card) => card.id)).toEqual([fm, "card-host-t1"]);
+    cards.close(studio, { kind: "helper", taskId: "t1" }, "superseded");
+    expect(cards.openCardsFor("t1").map((card) => card.id)).toEqual([gm, "card-host-t1"]);
     cards.dispose();
   });
 
-  // INF-6958: a check watch pass whose readings landed in one turn rebuilt
+  // A check watch pass whose readings landed in one turn rebuilt
   // the whole stack once per reading, to see whether the board's view of
   // the cards moved; on a record with 34 open cards, 27 readings held the
   // main thread about a quarter of a second.
@@ -166,8 +166,8 @@ describe("a merge card's facts", () => {
     for (const id of watched) {
       seedTask(tasks, { id, title: `Fix the ${id}`, status: "idle" });
       seedDelivery(tasks, id, { ci: "pending", ciAt: 1000 });
-      cards.emitCrewmateCard(id, { ...completion, id: `${id}-fix` }, `Fix the ${id}`, "model");
-      cards.closeOut({ kind: "crewmate", taskId: id }, "report");
+      cards.emitHelperCard(id, { ...completion, id: `${id}-fix` }, `Fix the ${id}`, "model");
+      cards.closeOut({ kind: "helper", taskId: id }, "report");
     }
     vi.runAllTimers();
     moved.mockClear();
@@ -205,7 +205,7 @@ describe("a merge card's facts", () => {
       number: 8,
       headSha: "head0008",
       base: "main",
-      branch: "fm/task-next",
+      branch: "heygm/task-next",
       method: "squash" as const,
       title: "Second PR",
       at: 2000,
@@ -216,13 +216,13 @@ describe("a merge card's facts", () => {
       checkTarget: rev8,
       mergeReviews: [rev8],
     });
-    const id1 = cards.emitCrewmateCard(
+    const id1 = cards.emitHelperCard(
       "t1",
       { ...completion, id: "pr-7", title: "PR 7 ready" },
       "Two pull requests",
       "model",
     );
-    const id2 = cards.emitCrewmateCard(
+    const id2 = cards.emitHelperCard(
       "t1",
       {
         id: "pr-8",
@@ -240,7 +240,7 @@ describe("a merge card's facts", () => {
       "Two pull requests",
       "model",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const offer1 = cards.get(id1)?.offerId ?? "";
     const offer2 = cards.get(id2)?.offerId ?? "";
     seedDelivery(tasks, "t1", {

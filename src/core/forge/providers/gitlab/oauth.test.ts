@@ -6,8 +6,8 @@ import { ForgeSignInStore, ForgeSignIns } from "../../signIns";
 import { createGitLabServer } from "./signIn";
 
 /**
- * The captain could not start GitLab browser sign-in and saw one generic
- * message whatever GitLab answered (INF-1671). Each answer below is the one
+ * The person could not start GitLab browser sign-in and saw one generic
+ * message whatever GitLab answered. Each answer below is the one
  * GitLab gives a device request (`POST /oauth/authorize_device`): read live
  * from gitlab.com (the 200 and the plain-text 404 for an ID it does not
  * know) or from GitLab's Doorkeeper device patch (a 400 `access_denied`

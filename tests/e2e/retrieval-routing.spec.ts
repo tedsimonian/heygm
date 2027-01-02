@@ -121,7 +121,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
     const task = board.tasks.find((row) => row.title === RETRIEVAL_TASK_TITLE);
     if (!task) throw new Error("Lookup task missing");
     const row = () => tasks.get(task.id);
-    await expect.poll(() => row()?.delivery?.captainWait).toBeTruthy();
+    await expect.poll(() => row()?.delivery?.personWait).toBeTruthy();
     expect(row()?.shape).toMatchObject({
       kind: "retrieval",
       kind_source: `classifier:xai/${lookupModel}`,
@@ -143,7 +143,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
     expect(git("rev-parse", "HEAD")).toBe(originalHead);
     expect(git("status", "--porcelain")).toBe("");
     const bodies = launched.mockProvider?.requestBodies() ?? [];
-    // The classifier is offered only the answer's kinds (INF-1430), and the brief draws its boundary.
+    // The classifier is offered only the answer's kinds, and the brief draws its boundary.
     const answerOffer = `(one of: ${[...KINDS_BY_DELIVERABLE.answer, "unclear"].join(", ")})`;
     expect(
       bodies.some((body) => body.includes(KIND_CLASSIFIER_OPENING) && body.includes(answerOffer)),
@@ -196,7 +196,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
       ),
     ).toBe(false);
 
-    // INF-1879: the saved marked answer still offers an explicit Done after restart.
+    // The saved marked answer still offers an explicit Done after restart.
     await shownEntry(launched.page).getByRole("button", { name: "Done", exact: true }).click();
     await expect.poll(() => row()?.closedReason, { timeout: 30_000 }).toBe("answered");
     expect(row()?.delivery?.prUrl ?? null).toBeNull();

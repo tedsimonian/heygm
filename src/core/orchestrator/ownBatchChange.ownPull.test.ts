@@ -5,8 +5,8 @@ import { ForgeError, presentationCommitMessage } from "../forge";
 import { BATCH_OPEN_WORDS } from "./changePublication";
 import { MERGE_CARD_WORDS } from "./mergeCardSteps";
 
-// Intent (INF-10854): a change of a project that gets batches of the person's own whose
-// crewmate first published its story on a pull request of the change's own, as INF-10524's
+// Intent: a change of a project that gets batches of the person's own whose
+// helper first published its story on a pull request of the change's own, as an earlier task's
 // did by passing open_change a base, confirms that story on its pushed branch for its batch
 // once that pull request is closed without merging, and leaves no binding to it behind;
 // while that pull request is open, or once it merged, the change stays its pull request's.

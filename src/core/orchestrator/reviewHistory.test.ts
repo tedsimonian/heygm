@@ -1,8 +1,8 @@
-// INF-993, the captain's direction B ("the app writes the history only"):
-// INF-812's reviewer lost the captain's F5 and F6 answers when the first
-// mate's retyped list said "none", and read an approved gap as unanswered.
+// The person's direction B ("the app writes the history only"):
+// A reviewer lost the person's F5 and F6 answers when the
+// GM's retyped list said "none", and read an approved gap as unanswered.
 // The app now writes every round, answer and gap answer into each reviewer
-// turn and the first mate's findings wake. The fixture is INF-812's record.
+// turn and the GM's findings wake. The fixture is an earlier task's record.
 import type { LiveValidation, ValidationScenario } from "@shared/liveValidation";
 import { type ReviewFinding, renderFinding } from "@shared/rigor";
 import { describe, expect, it } from "vitest";
@@ -138,7 +138,7 @@ function proof(observedReason: string): LiveValidation {
   };
 }
 
-function inf812(observedReason: string) {
+function hgm812(observedReason: string) {
   let now = 1_000;
   const tasks = new TaskService({ db: freshDatabase(), now: () => now, strict: true });
   const tick = (ms = 1_000) => (now += ms);
@@ -163,11 +163,11 @@ function inf812(observedReason: string) {
   tasks.capture.recordCardRaised("builder", {
     cardId: "card-review-f5-f6",
     kind: "decision",
-    title: "Review of INF-812: two findings",
+    title: "Review of HGM-812: two findings",
   });
   tasks.capture.recordCardResolved("builder", {
     cardId: "card-review-f5-f6",
-    title: "Review of INF-812: two findings",
+    title: "Review of HGM-812: two findings",
     action: "decide",
     answers: [
       {
@@ -197,16 +197,16 @@ function inf812(observedReason: string) {
   return { tasks, builder };
 }
 
-describe("the review history the app writes (INF-993)", () => {
-  it("keeps the captain's answers on earlier findings in a later round, oldest first", () => {
-    const { tasks, builder } = inf812(approvedReason);
+describe("the review history the app writes", () => {
+  it("keeps the person's answers on earlier findings in a later round, oldest first", () => {
+    const { tasks, builder } = hgm812(approvedReason);
     const text = renderReviewHistory(reviewHistory(tasks, builder));
     const review = tasks.get("review")?.key;
     const order = [
       `Review ${review} returned findings at ${FIRST.slice(0, 7)}:`,
       F5,
       F6,
-      'The user chose "decide" on card "Review of INF-812: two findings"',
+      'The user chose "decide" on card "Review of HGM-812: two findings"',
       `"The program's branch is only the one its script returns" (keep)`,
       `"Leave them out, and correct the comments that claim them" (drop)`,
       "The gap request gap-real-model",
@@ -220,24 +220,24 @@ describe("the review history the app writes (INF-993)", () => {
     );
   });
 
-  // INF-1824 (the captain's answer to its question 6): an accepted gap is
-  // kept by the check's id, so INF-812's reworded reason no longer ends it.
-  it("says an approved gap still covers the latest run after its reason is reworded, as INF-812's was", () => {
-    const { tasks, builder } = inf812("The only model sign-ins here are the user's own accounts.");
+  // An earlier task (the person's answer to its question 6): an accepted gap is
+  // kept by the check's id, so an earlier task's reworded reason no longer ends it.
+  it("says an approved gap still covers the latest run after its reason is reworded, as HGM-812's was", () => {
+    const { tasks, builder } = hgm812("The only model sign-ins here are the user's own accounts.");
     expect(renderReviewHistory(reviewHistory(tasks, builder))).toContain(
       'is approved ("Proceed without live proof"); it covers the latest run.',
     );
   });
 
-  it("rides the reviewer's assignment and the first mate's findings wake", () => {
-    const { tasks, builder } = inf812(approvedReason);
+  it("rides the reviewer's assignment and the GM's findings wake", () => {
+    const { tasks, builder } = hgm812(approvedReason);
     const history = reviewHistory(tasks, builder);
     const brief = renderReviewBrief(
       { goal: "Review", userWords: "run a program as a task" },
       "direct-pr",
       {
         builderTitle: builder.title,
-        branch: "fm/task-builder",
+        branch: "heygm/task-builder",
         headSha: SECOND,
         builderReport: "Fixed F7.",
         changedFiles: ["src/core/programs/journal.ts"],
@@ -250,7 +250,7 @@ describe("the review history the app writes (INF-993)", () => {
         kind: "review-verdict",
         task: { id: "review", title: "Review: Run programs as tasks" },
         builder: { id: "builder", title: builder.title },
-        crewmate: "helper 2",
+        helper: "helper 2",
         verdict: "findings",
         excerpt: `verdict: findings ${F7}`,
         cards: [],
@@ -262,7 +262,7 @@ describe("the review history the app writes (INF-993)", () => {
   });
 
   it("keeps the rounds of a record written before reviews were typed, with no findings", () => {
-    const { tasks } = inf812(approvedReason);
+    const { tasks } = hgm812(approvedReason);
     seedDelivery(tasks, "builder", { liveValidation: { ...proof(approvedReason), reviews: [] } });
     const builder = tasks.get("builder");
     if (!builder) throw new Error("the builder was not seeded");
@@ -271,11 +271,11 @@ describe("the review history the app writes (INF-993)", () => {
     expect(rounds.map((round) => round.findings)).toEqual([[], []]);
   });
 
-  // INF-16241: the captain chose on INF-16668's card, an investigation built
-  // on INF-16241, to judge its replay against runs without the change. Its
+  // The person chose on an earlier task's card, an investigation built
+  // on an earlier task, to judge its replay against runs without the change. Its
   // reviewer was never told, so its proof review could not accept that.
-  it("carries the captain's answer on a card of a task built on the change", () => {
-    const { tasks, builder } = inf812(approvedReason);
+  it("carries the person's answer on a card of a task built on the change", () => {
+    const { tasks, builder } = hgm812(approvedReason);
     seedTask(tasks, {
       id: "replay-failures",
       title: "Find why Gemini and OpenRouter Grok fail the call replay",
@@ -319,7 +319,7 @@ describe("the review history the app writes (INF-993)", () => {
     expect(reviewHistory(tasks, builder)).toEqual([]);
     const brief = renderReviewBrief({ goal: "Review", userWords: "do it" }, "direct-pr", {
       builderTitle: "New work",
-      branch: "fm/task-b",
+      branch: "heygm/task-b",
       headSha: SECOND,
       builderReport: "Done.",
       changedFiles: [],

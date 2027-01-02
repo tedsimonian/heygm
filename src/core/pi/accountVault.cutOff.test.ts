@@ -19,7 +19,7 @@ import type {
 } from "../accounts/credentialHealth";
 import { CredentialHealthService } from "../accounts/credentialHealthService";
 import { checkMissingLogin } from "../accounts/loginMissing";
-import { createNormalizerState, fmEventsFromClaudeMessage } from "../claude/claudeEvents";
+import { createNormalizerState, gmEventsFromClaudeMessage } from "../claude/claudeEvents";
 import { claudeAvailableModels } from "../claude/claudeModels";
 import { appPathsFor } from "../paths";
 import { createQuotaFetcher } from "../quota/fetchQuota";
@@ -228,7 +228,7 @@ describe("a typed cut-off on the account", () => {
     expect((await vault.views())[0]?.cutOff).toBeUndefined();
   });
 
-  // INF-443 piece 1, question 2: credits added before the reset end the hold.
+  // Question 2: credits added before the reset end the hold.
   it("ends a spent allowance early when a later reading shows more left than at the refusal, and not before", async () => {
     const world = claudeWorld();
     const { vault, id } = await signedInClaude(world);
@@ -255,7 +255,7 @@ describe("a typed cut-off on the account", () => {
     expect(heard).toEqual([id]);
   });
 
-  // INF-4104 piece 2: Keep going on credits, and a top-up ending the hold.
+  // Keep going on credits, and a top-up ending the hold.
   it("saves Keep going on credits on the account and ends a spent allowance's hold when credits answer again", async () => {
     const world = claudeWorld();
     const { vault, id } = await signedInClaude(world);
@@ -285,7 +285,7 @@ describe("a typed cut-off on the account", () => {
     expect(vault.keepsGoingOnCredits(account.id)).toBe(false);
   });
 
-  // INF-5478's plan, piece 2: Use saved resets on their own is a Codex account's switch, off unless turned on.
+  // A plan, piece 2: Use saved resets on their own is a Codex account's switch, off unless turned on.
   it("saves Use saved resets on their own on a Codex account only, off by default", async () => {
     const vault = AccountVault.create(freshPaths());
     const codex = await vault.add("openai-codex", "oauth", bridge());
@@ -421,7 +421,7 @@ describe("a typed cut-off on the account", () => {
         modelUsage: {},
       },
     ]) {
-      const out = fmEventsFromClaudeMessage(message, "task-1", state);
+      const out = gmEventsFromClaudeMessage(message, "task-1", state);
       // homeQuota's recordClaudeRateLimit and noteCutOff.
       if (out.rateLimit?.windowId) {
         pushed.record(id, {
@@ -504,7 +504,7 @@ describe("a typed cut-off on the account", () => {
     expect(reopened.availableModels()).toEqual([]);
   });
 
-  // INF-8330: the Settings row names a credits refusal only if the vault
+  // The Settings row names a credits refusal only if the vault
   // keeps that it was one, across a restart, on the view it sends.
   it("keeps that a refusal asked for credits, across a restart and on the account view", async () => {
     const world = claudeWorld();
@@ -557,7 +557,7 @@ describe("a typed cut-off on the account", () => {
     });
   });
 
-  it("clears a refusal on a changed client or login, or the captain's word - never on a renewal's rewrite or the clock", async () => {
+  it("clears a refusal on a changed client or login, or the person's word - never on a renewal's rewrite or the clock", async () => {
     const world = claudeWorld();
     const { vault, id } = await signedInClaude(world);
     vault.noteCutOff(id, { class: "refused" });
@@ -587,7 +587,7 @@ describe("a typed cut-off on the account", () => {
     await vault.health(id, { refresh: true });
     expect(vault.cutOff(id)).toBeUndefined();
 
-    // The captain's "Try Claude again" clears it with nothing else changed.
+    // The person's "Try Claude again" clears it with nothing else changed.
     vault.noteCutOff(id, { class: "refused" });
     await vault.health(id, { refresh: true });
     expect(vault.tryAgain(id)).toBe(true);
@@ -754,7 +754,7 @@ describe("a typed cut-off on the account", () => {
     expect(vault.servesSync(id)).toBe(true);
   });
 
-  // The captain's answer to review finding F5: a Claude account's sign-in
+  // The person's answer to review finding F5: a Claude account's sign-in
   // holds its new login against the login the row last read.
   it("gives a Claude sign-in the login the account last read", async () => {
     const world = claudeWorld();
@@ -859,8 +859,8 @@ describe("a typed cut-off on the account", () => {
     expect(world.open().cutOff(id)).toBeUndefined();
   });
 
-  // INF-1079: the captain switches Claude's login elsewhere when one runs out.
-  // INF-2318: the next store reading owns Claude's row, not its old saved label.
+  // The person switches Claude's login elsewhere when one runs out.
+  // The next store reading owns Claude's row, not its old saved label.
   it("updates Claude's label from health or allowance and keeps it through an unreadable read", async () => {
     const world = claudeWorld({
       health: { state: "healthy", authType: "oauth", identity: { label: "alex.one@example.com" } },
@@ -884,7 +884,7 @@ describe("a typed cut-off on the account", () => {
     expect(world.open().get(id)?.label).toBe("alex.two@example.com");
   });
 
-  it("INF-3307 audit: one failed registry write during a health read does not break later reads", async () => {
+  it("HGM-3307 audit: one failed registry write during a health read does not break later reads", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
       const world = claudeWorld({
@@ -956,7 +956,7 @@ describe("a typed cut-off on the account", () => {
     await vi.waitFor(() => expect(afterRestart).toEqual([id]));
   });
 
-  // INF-8652 part 1: Claude's 429 wait is kept on the account's own row on
+  // Claude's 429 wait is kept on the account's own row on
   // this computer, survives a restart, ends with a login change and never
   // touches a sibling account.
   it("keeps Claude's saved wait on the account's row across a restart until the login changes", async () => {

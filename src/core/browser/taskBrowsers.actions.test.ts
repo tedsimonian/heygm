@@ -23,7 +23,7 @@ import type { BrowserNode } from "./outline";
 /**
  * Each task's own browser, against the stand-in host whose page records every
  * effect it is asked for (tests/helpers/taskBrowserStandIn.ts): the browser
- * actions a crewmate takes on a page: its actions, a page that asks for a file
+ * actions a helper takes on a page: its actions, a page that asks for a file
  * and downloads. The host's real page is the desktop's
  * (src/main/host/taskBrowser.ts), driven end to end by the task browser
  * journeys (tests/e2e/task-browser*.spec.ts).
@@ -105,7 +105,7 @@ describe("piece 4 browser actions", () => {
     expect(page.effects).not.toContain("insert second");
   });
 
-  it("captures an element but keeps whole-page privacy and captain-control guards", async () => {
+  it("captures an element but keeps whole-page privacy and person-control guards", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173" });
@@ -141,10 +141,10 @@ describe("piece 4 browser actions", () => {
   });
 });
 
-// The captain's words (INF-1454): "shouldn't task browser be invisible on my
+// The person's words: "shouldn't task browser be invisible on my
 // desktop?" A page's file request goes to no picker on the page's hidden
-// window: the captain's own pick when they hold it, and otherwise, by their
-// choice, a file the crewmate attaches from its own working copy.
+// window: the person's own pick when they hold it, and otherwise, by their
+// choice, a file the helper attaches from its own working copy.
 describe('a frame on the page (docs/task-browser.md, "Frames")', () => {
   /**
    * The stand-in sign-up form with a sign-in check from Cloudflare in a
@@ -188,7 +188,7 @@ describe('a frame on the page (docs/task-browser.md, "Frames")', () => {
     page.boxes.set(2 ** 31 + 9, { x: 600, y: 300, width: 20, height: 20 });
   }
 
-  it("reads a human check's frame and never lets the crewmate answer it", async () => {
+  it("reads a human check's frame and never lets the helper answer it", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173" });
@@ -230,7 +230,7 @@ describe("a page that asks for a file", () => {
     return { root, outside };
   }
 
-  it("tells the crewmate, which attaches a file from its working copy and nothing outside it", async () => {
+  it("tells the helper, which attaches a file from its working copy and nothing outside it", async () => {
     const { root, outside } = workingCopy();
     const h = harness({ workingCopy: root });
     const browser = h.browsers.forTask("t1");
@@ -272,12 +272,12 @@ describe("a page that asks for a file", () => {
     ).toContain("has not asked for a file");
   });
 
-  it("opens the app's own picker for the captain, and the crewmate is told nothing of it", async () => {
+  it("opens the app's own picker for the person, and the helper is told nothing of it", async () => {
     const picks: boolean[] = [];
     const h = harness({
       chooseFiles: async ({ multiple }) => {
         picks.push(multiple);
-        return ["/Users/captain/receipt.pdf", "/Users/captain/other.pdf"];
+        return ["/Users/person/receipt.pdf", "/Users/person/other.pdf"];
       },
     });
     const browser = h.browsers.forTask("t1");
@@ -288,13 +288,13 @@ describe("a page that asks for a file", () => {
     page.opened.onFileChooser({ target: 40, multiple: false });
     await expect
       .poll(() => page.effects.filter((effect) => effect.startsWith("files")))
-      .toEqual(["files 40 /Users/captain/receipt.pdf"]);
+      .toEqual(["files 40 /Users/person/receipt.pdf"]);
     expect(picks).toEqual([false]);
     await h.browsers.returnControl("t1", handle);
     expect((await browser.inspect({})).text).not.toContain("asks for a file");
   });
 
-  it("leaves a request on another computer's browser to the crewmate, and says so on the record", async () => {
+  it("leaves a request on another computer's browser to the helper, and says so on the record", async () => {
     const h = harness();
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -307,7 +307,7 @@ describe("a page that asks for a file", () => {
     expect((await browser.inspect({})).text).toContain("The page asks for a file");
   });
 
-  it("tells the crewmate a page asked to print or opened a color picker, which never open", async () => {
+  it("tells the helper a page asked to print or opened a color picker, which never open", async () => {
     const h = harness();
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -320,10 +320,10 @@ describe("a page that asks for a file", () => {
   });
 });
 
-// The captain's pick on INF-2442's card, "Attachments, downloads, large
+// The person's pick on an earlier task's card, "Attachments, downloads, large
 // recordings and the other Mac's record reach the hand-over folder", and
-// INF-1734's goal: a file the task's browser downloads, such as an IRS
-// letter, lands where the crewmate can read it and hand it on.
+// an earlier task's goal: a file the task's browser downloads, such as an IRS
+// letter, lands where the helper can read it and hand it on.
 describe('a page downloads a file (docs/task-browser.md, "A download")', () => {
   function hostSaves(page: FakePage, url: string, name: string, content: string) {
     const target = page.opened.onDownload({ url, name, bytes: content.length });
@@ -333,7 +333,7 @@ describe('a page downloads a file (docs/task-browser.md, "A download")', () => {
     return target.path;
   }
 
-  it("saves it in the evidence folder under its own name, never over another, and tells the crewmate", async () => {
+  it("saves it in the evidence folder under its own name, never over another, and tells the helper", async () => {
     const { browsers, pages, notes, evidence } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -426,7 +426,7 @@ describe('a page downloads a file (docs/task-browser.md, "A download")', () => {
     expect(after.text).not.toContain("nothing was kept");
   });
 
-  it("tells the crewmate of a file the captain downloaded while holding the page", async () => {
+  it("tells the helper of a file the person downloaded while holding the page", async () => {
     const h = harness();
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });

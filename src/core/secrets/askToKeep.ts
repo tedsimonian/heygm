@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import {
   SECRET_ASK_CARD_WORDS,
@@ -89,13 +89,13 @@ export type AskHost = {
 };
 
 /**
- * Asking the captain to keep a secret (docs/secrets.md, "Asking to keep a
+ * Asking the person to keep a secret (docs/secrets.md, "Asking to keep a
  * secret"), for Settings' controller (`SecretsSettings`): each ask is
  * answered here, raised on HeyGM's own card and kept with the values
  * typed on it. The controller holds the passes; this owns the waiting asks.
  */
 export class SecretAsks {
-  /** The asks waiting for the captain to keep a secret, by the asker and its id. */
+  /** The asks waiting for the person to keep a secret, by the asker and its id. */
   private readonly asks: SecretAskBook;
   /** Each ask's latest raise, so one that waited on the screen reading yields to a newer one. */
   private readonly raises = new Map<string, number>();
@@ -115,7 +115,7 @@ export class SecretAsks {
    * secret"): names, places and a reason, never a value. It answers at once:
    * unavailable where Secrets is not offered, kept when every secret it names
    * is already kept under that name and place, or waiting while HeyGM's
-   * own card asks the captain. Asking again with a waiting ask's id raises
+   * own card asks the person. Asking again with a waiting ask's id raises
    * nothing new.
    */
   async askToKeep(task: string | null, input: SecretAskInput): Promise<SecretAskAnswer> {
@@ -130,7 +130,7 @@ export class SecretAsks {
       await this.raiseAsItStands(waiting);
       return { ask: copied.id, state: "waiting" };
     }
-    // Nothing new a crewmate could use is asked for where no use can be
+    // Nothing new a helper could use is asked for where no use can be
     // allowed; an ask already waiting above can still be kept from its card.
     if (owner && (await secretAllowsWhere(owner.protected)) === "nowhere")
       return { ask: copied.id, state: "unavailable", help: SECRET_ASK_WORDS.cannotConfirm };
@@ -332,13 +332,13 @@ export class SecretAsks {
     if (noScreen) notice = words.noScreen(this.host.options.homeName?.() ?? HOME.The);
     const taskTitle = ask.task ? (this.host.options.taskTitle?.(ask.task) ?? null) : null;
     // Whoever asked answers a reply under the card, and its head names them:
-    // a crewmate's ask heads with its task, the first mate's with the first mate.
+    // a helper's ask heads with its task, the GM's with the GM.
     this.host.options.raise({
       id: this.askCardId(ask),
       title: secretAskTitle(ask),
       body: secretAskBody(ask, taskTitle, notice, unlock ? lock : undefined),
-      meta: taskTitle ?? FIRSTMATE_CARD_META,
-      answeredBy: ask.task ? "crewmate" : "firstmate",
+      meta: taskTitle ?? GM_CARD_META,
+      answeredBy: ask.task ? "helper" : "gm",
       ...(ask.task ? { taskId: ask.task } : {}),
       actions: [
         {
@@ -421,7 +421,7 @@ export class SecretAsks {
   }
 
   /**
-   * Keep on an ask card (`inf:secrets:keep`), from the window that shows
+   * Keep on an ask card (`gm:secrets:keep`), from the window that shows
    * it: here, another Mac or the phone. Its pass is spent once, and only
    * with one value for every field the card asked for; each value goes
    * straight to the protected owner, as Settings' Add secret does, and is

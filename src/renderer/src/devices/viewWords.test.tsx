@@ -16,8 +16,8 @@ import {
   changesOff,
   changesOffWords,
   doneThereWords,
-  firstMatePlace,
   fromHomeWords,
+  gmPlace,
   googleUpdateThereWords,
   joinRefusalWords,
   joinRunsWorkWords,
@@ -33,7 +33,7 @@ import {
 } from "./viewWords";
 
 /**
- * An app controlling Firstmate on another Mac, as the person reads it
+ * An app controlling GM on another Mac, as the person reads it
  * (design skill components/devices/RemoteControl and JoinAnotherMac): the
  * top line, why changes are off, the words kept in the input, Leave, and the
  * join aside's steps. That Mac is named by its own name and never as a
@@ -60,7 +60,7 @@ const noop = () => {};
 const NEVER = /\b(home|server|host|offline|connection|socket|sync)\b/i;
 
 describe("controlling another Mac", () => {
-  // INF-4207 piece 2: live, catching up, or out of reach since a time that names the day; and a
+  // Live, catching up, or out of reach since a time that names the day; and a
   // person's report that the line was too long: live is the dot alone after the name.
   it("says nothing after the name while live, catching up while either catch-up runs, or out of reach since a time that names the day", () => {
     expect(topLine(PRO, null, NOW)).toEqual({
@@ -127,7 +127,7 @@ describe("controlling another Mac", () => {
     expect(pillWords({ ...PRO, readOnly: "newer-there" })).toBe(
       "MacBook Pro has a newer HeyGM. Update HeyGM on this computer to make changes.",
     );
-    // INF-4012 piece 2: a first mate there that still hears plain words says so, naming the side to update.
+    // A GM there that still hears plain words says so, naming the side to update.
     expect(pillWords({ ...PRO, readOnly: "older-there", messagesWhileReading: true })).toBe(
       "MacBook Pro has an older HeyGM. Your GM still hears your messages, and buttons come back once HeyGM there is updated.",
     );
@@ -153,9 +153,9 @@ describe("controlling another Mac", () => {
     expect(words).not.toMatch(NEVER);
   });
 
-  // The captain's answer on the review of one rule for every view: an older first mate gets
+  // The person's answer on the review of one rule for every view: an older GM gets
   // words before anything is asked of it, and a card that would need it is never sent.
-  it("says the other computer needs an update when its first mate is too old", () => {
+  it("says the other computer needs an update when its GM is too old", () => {
     const older: ViewMac = { ...PRO, needsUpdateThere: true };
     const words = "Update HeyGM on MacBook Pro to do this from here.";
     for (const target of ["subscriptions", "projects", "settings"] as const)
@@ -163,19 +163,19 @@ describe("controlling another Mac", () => {
     expect(
       doneThereWords(older, { effect: { kind: "host", op: "restore-account", arg: "a1" } }),
     ).toBe(words);
-    // A task's saved sign-in needs nothing new of that first mate, so it is still sent.
+    // A task's saved sign-in needs nothing new of that GM, so it is still sent.
     expect(
       doneThereWords(older, { effect: { kind: "open", target: "browser", savedSignIn: true } }),
     ).toBeNull();
     expect(doneThereWords(older, {})).toBeNull();
     expect(sectionWaitsForUpdate(older, {})).toBe(true);
-    expect(sectionWaitsForUpdate(older, { onAnOlderFirstMate: true })).toBe(false);
+    expect(sectionWaitsForUpdate(older, { onAnOlderGm: true })).toBe(false);
     expect(sectionWaitsForUpdate(PRO, {})).toBe(false);
   });
 
-  // INF-3454's plan, the captain's answer direction=catch-here: a first mate too old to take
+  // A plan, the person's answer direction=catch-here: a GM too old to take
   // Google's return from here is named, before any page opens, and so is the paste.
-  it("names the first mate's computer to update for Google, and the address to paste", () => {
+  it("names the GM's computer to update for Google, and the address to paste", () => {
     expect(googleUpdateThereWords(PRO)).toContain("Update HeyGM on MacBook Pro");
     for (const words of [
       googleUpdateThereWords(PRO),
@@ -187,9 +187,9 @@ describe("controlling another Mac", () => {
     expect(RETURN_PASTE_WORDS.send(PRO)).toContain("MacBook Pro");
   });
 
-  // INF-1352's plan, the captain's answer one_rule=every-view: a button that opens Settings
-  // opens it here on any view, Devices too (piece 2), unless the first mate there is too old to
-  // answer it. Its piece 3 shows a task's browser on every view, unless the first mate there is
+  // A plan, the person's answer one_rule=every-view: a button that opens Settings
+  // opens it here on any view, Devices too (piece 2), unless the GM there is too old to
+  // answer it. Its piece 3 shows a task's browser on every view, unless the GM there is
   // too old to send its pictures.
   it("does a card's Settings button here and says what cannot be done yet", () => {
     const open = (target: "subscriptions" | "projects" | "settings" | "devices") => ({
@@ -212,14 +212,14 @@ describe("controlling another Mac", () => {
       lead: "Update HeyGM on MacBook Pro to show this task's browser here.",
       detail: "Until then, only a window on MacBook Pro can show it.",
     });
-    expect(firstMatePlace(PRO)).toEqual({ this: "MacBook Pro", This: "MacBook Pro" });
-    expect(firstMatePlace(null)).toEqual(HERE);
+    expect(gmPlace(PRO)).toEqual({ this: "MacBook Pro", This: "MacBook Pro" });
+    expect(gmPlace(null)).toEqual(HERE);
     for (const words of [updateThereWords(PRO), browserNotHereWords(PRO)])
       expect(words).not.toMatch(NEVER);
   });
 
-  // Without move-from-a-view the handover must stay available on the first mate's computer.
-  it("names the first mate's computer for a Devices handover on an older pairing", () => {
+  // Without move-from-a-view the handover must stay available on the GM's computer.
+  it("names the GM's computer for a Devices handover on an older pairing", () => {
     const fromHome = {
       effect: { kind: "open", target: "devices", item: "mini", fromHome: true } as const,
     };
@@ -316,7 +316,7 @@ describe("joining another Mac at first launch", () => {
     const closed = render({ step: "closed" });
     expect(closed).toContain("Your GM is on another computer");
     expect(closed).toContain("Paste its link");
-    // INF-1827: Join by its address sits beside it, a button of its own, so Tab reaches both.
+    // Join by its address sits beside it, a button of its own, so Tab reaches both.
     expect(closed).toMatch(
       /<button type="button"[^>]*data-join-address-chip=""[^>]*>.*Join by its address/,
     );
@@ -353,7 +353,7 @@ describe("joining another Mac at first launch", () => {
     );
   });
 
-  // INF-9920's spec, part 2: a link made with Can control off says it only takes work.
+  // An earlier task's spec, part 2: a link made with Can control off says it only takes work.
   it("asks a link that only takes work to take work for it, with no Control it from here", () => {
     const html = render({
       step: "confirm",
@@ -397,7 +397,7 @@ describe("joining another Mac at first launch", () => {
 });
 
 /**
- * INF-1827's accepted plan, with the captain's answers: Join by its address
+ * An accepted plan, with the person's answers: Join by its address
  * at first launch - the account and computer, an optional port, Your account
  * above the computers nearby, the key line, the password once, and one
  * warning line per refusal with the address kept.

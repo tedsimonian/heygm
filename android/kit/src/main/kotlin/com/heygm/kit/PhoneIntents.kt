@@ -95,7 +95,7 @@ sealed interface PhoneSnapshot {
     data class Board(val board: PhoneBoard) : PhoneSnapshot
     data class Task(val task: JsonElement) : PhoneSnapshot
     data class Turn(val turn: JsonElement?) : PhoneSnapshot
-    data class Crew(val crew: PhoneCrew) : PhoneSnapshot
+    data class Studio(val studio: PhoneStudio) : PhoneSnapshot
 }
 
 /** The person's pending intents and the rules that settle them; pure, so the session only wires it. */
@@ -207,7 +207,7 @@ class PhoneIntentLedger {
                 if (snapshot.cards.any { it.id == kind.card }) null else IntentEvidence.Void
             kind is PhoneIntent.Kind.Reply && snapshot is PhoneSnapshot.Thread ->
                 if (snapshot.card != kind.card) null
-                else if (captainMessages(snapshot.thread) > kind.before) IntentEvidence.Holds else IntentEvidence.Lacks
+                else if (personMessages(snapshot.thread) > kind.before) IntentEvidence.Holds else IntentEvidence.Lacks
             kind is PhoneIntent.Kind.Send && snapshot is PhoneSnapshot.Turn -> {
                 val turn = snapshot.turn?.takeUnless { it is JsonNull }
                 if (turn == null) IntentEvidence.Lacks
@@ -226,9 +226,9 @@ class PhoneIntentLedger {
                 snapshot.board.tasks.firstOrNull { it.id == kind.task }?.let { stopped(it.status, it.activity) } ?: IntentEvidence.Void
             kind is PhoneIntent.Kind.Interrupt && snapshot is PhoneSnapshot.Task ->
                 if (snapshot.task["id"].text == kind.task) stopped(snapshot.task["status"].text, snapshot.task["activity"].text) else null
-            kind is PhoneIntent.Kind.Steer && snapshot is PhoneSnapshot.Crew ->
-                if (snapshot.crew.taskId != kind.task) null
-                else if (captainSteers(snapshot.crew) > kind.before) IntentEvidence.Holds else IntentEvidence.Lacks
+            kind is PhoneIntent.Kind.Steer && snapshot is PhoneSnapshot.Studio ->
+                if (snapshot.studio.taskId != kind.task) null
+                else if (personSteers(snapshot.studio) > kind.before) IntentEvidence.Holds else IntentEvidence.Lacks
             // A last turn that no longer holds the message moved past it; a message it holds settles by its mark.
             kind is PhoneIntent.Kind.TakeBack && snapshot is PhoneSnapshot.Turn -> {
                 val turn = snapshot.turn?.takeUnless { it is JsonNull }
@@ -245,9 +245,9 @@ class PhoneIntentLedger {
         /** An identity the phone did not hold matches any; one it held must match. */
         private fun same(now: String?, then: String?) = then == null || now == then
 
-        fun captainMessages(thread: JsonElement?): Int = thread["messages"].list.count { it["who"].text == "captain" }
+        fun personMessages(thread: JsonElement?): Int = thread["messages"].list.count { it["who"].text == "person" }
 
-        fun captainSteers(crew: PhoneCrew?): Int = crew?.lines.orEmpty().count { it.kind == "sent" && it.from == "captain" }
+        fun personSteers(studio: PhoneStudio?): Int = studio?.lines.orEmpty().count { it.kind == "sent" && it.from == "person" }
 
         private fun started(task: JsonElement, move: String): IntentEvidence {
             val moves = task["moves"] as? JsonObject
@@ -306,7 +306,7 @@ object PhoneIntentFold {
             val held = threads[kind.card] as? JsonObject
                 ?: JsonObject(mapOf("cardId" to JsonPrimitive(kind.card), "messages" to JsonArray(emptyList())))
             val message = PhoneJson.obj(
-                "who" to JsonPrimitive("captain"), "text" to JsonPrimitive(kind.text),
+                "who" to JsonPrimitive("person"), "text" to JsonPrimitive(kind.text),
                 "at" to JsonPrimitive(intent.atMillis), "sending" to JsonPrimitive(true),
             )
             threads[kind.card] = JsonObject(held + ("messages" to JsonArray(held["messages"].list + message)))
@@ -350,21 +350,21 @@ object PhoneIntentFold {
     }
 
     /** A steer's words show at the end of its transcript as the person's sent line, under an id the home never writes. */
-    fun crew(synced: PhoneCrew, intents: List<PhoneIntent>): PhoneCrew {
+    fun studio(synced: PhoneStudio, intents: List<PhoneIntent>): PhoneStudio {
         val lines = intents.mapNotNull { intent ->
             val kind = intent.kind as? PhoneIntent.Kind.Steer
             if (kind == null || kind.task != synced.taskId) null
-            else PhoneCrew.Line("$SENDING_PREFIX${intent.id}", "sent", kind.text, from = "captain")
+            else PhoneStudio.Line("$SENDING_PREFIX${intent.id}", "sent", kind.text, from = "person")
         }
         return if (lines.isEmpty()) synced else synced.copy(lines = synced.lines + lines)
     }
 
-    /** The id prefix of a steer the home has not shown yet (the iPhone's `PhoneCrew.Line.sendingPrefix`). */
+    /** The id prefix of a steer the home has not shown yet (the iPhone's `PhoneStudio.Line.sendingPrefix`). */
     const val SENDING_PREFIX = "sending-"
 }
 
-/** A steer drawn at the tap that the home's transcript does not carry yet ([PhoneIntentFold.crew]). */
-val PhoneCrew.Line.sending: Boolean get() = id.startsWith(PhoneIntentFold.SENDING_PREFIX)
+/** A steer drawn at the tap that the home's transcript does not carry yet ([PhoneIntentFold.studio]). */
+val PhoneStudio.Line.sending: Boolean get() = id.startsWith(PhoneIntentFold.SENDING_PREFIX)
 
 /** The same card, put aside or brought back, as the home writes `minimized`. */
 internal fun PhoneCard.minimizing(minimized: Boolean): PhoneCard =
