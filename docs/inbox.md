@@ -27,26 +27,88 @@ A task lane has nowhere else to go, exactly as the GM's lane has none.
 
 - A `turn_failed` that `src/shared/authFailure.ts` does not classify as a sign-in problem releases its rows through `InboxStore.releaseAfterProviderFailure`: the attempt is given back, `failures` counts one more, `failing_since` remembers when the row first failed, and `next_attempt_at` is the backoff - 90 s, 3 min, 5 min, 10 min, then every 15 min, forever (`INBOX_BACKOFF_MS`).
   Nothing is ever parked for a provider failure; the row is delivered on the first attempt after the provider answers.
-  The person's guidance marks are read in the order of their marks, whatever wraps them - pictures, a tracked answer's request or its cancellation (`guidanceMarkOf`) - and whatever their row order: a marked row waits behind a lower mark the conversation has not taken - one waiting out its backoff, spent, stuck at its provider, or carried by a native steer the session has not read yet, one still being sent (`StudioSteer.steering`) or one a computer that runs work answered undelivered, whose rows go back only at the turn's end (`StudioTurn.carriesUnread`) - both in the sweep (`StudioFacts.deliverableRows`) and as a new steer is recorded (`StudioFacts.markedBehind`), so a helper never declares a newer mark first; unmarked rows go on as before.
+  The person's guidance marks are read in the order of their marks,
+  whatever wraps them - pictures,
+  a tracked answer's request or its cancellation (`guidanceMarkOf`) - and whatever their row order:
+  a marked row waits behind a lower mark the conversation has not taken - one waiting out its backoff,
+  spent,
+  stuck at its provider,
+  or carried by a native steer the session has not read yet,
+  one still being sent (`StudioSteer.steering`) or one a computer that runs work answered undelivered,
+  whose rows go back only at the turn's end (`StudioTurn.carriesUnread`) - both in the sweep (`StudioFacts.deliverableRows`) and as a new steer is recorded (`StudioFacts.markedBehind`),
+  so a helper never declares a newer mark first;
+  unmarked rows go on as before.
   One delivery takes what one prompt or steer carries as a prefix of that order, and the rest stays due for the next: the pending selection's 50 rows, the pictures one model request takes (`oneRequestOfRows`, below), and, for a computer that runs work, the rows' words and base64 pictures up to its link's 64 MiB frame less the room the order's envelope keeps (`SESSION_ORDER_ROOM`); a session on this Mac takes no frame limit.
   A prompt to a computer that runs work is then measured whole, the turn's context and the invoke envelope included (`ModelSession.promptOverflow`): while it would pass the frame, its last row leaves it unspent and stays due for the next prompt, down to its first row.
   The connection refuses an order longer than one frame before sending it (`Connection.ask`, `OrderTooLongError`), so it never cuts the link; a refused steer's rows go back on their retry ladder.
   A refused prompt ends its turn with the task open, and its rows spend an attempt as a refusal does rather than wait on the provider backoff, since the same words are refused however long a retry waits: a row no frame can carry is set aside, whole, after its last attempt, and the rows beside it go meanwhile.
   A Helper tab line or card reply always fits a frame; the GM's message has no such bound.
-  A marked row whose order a computer's link refused with it alone keeps the refusal on the row (`refused`, `StudioWatch.releaseTooLong`): the refused order's length; a renewed conversation's reason the prompt led with is its context, not a row beside it.
+  A marked row whose order a computer's link refused with it alone keeps the refusal on the row (`refused`,
+  `StudioWatch.releaseTooLong`):
+  the refused order's length;
+  a renewed conversation's reason the prompt led with is its context,
+  not a row beside it.
   The refusal and the attempt its claim spent commit together, so a restart keeps both or neither.
   Every framed link has the same limit, so another work computer changes nothing for a row longer than any frame alone, though a row whose fit turns on its link's spelling can fit a computer whose link speaks a shorter one: a send fits once the whole order that would carry the row now fits one frame, rebuilt by the same writer as a sent order and framed as the connection frames it, pictures and invoke envelope included, without claiming or writing anything (`candidateFrameBytes`, `composePrompt`, `promptOrderArgs`).
-  While a turn that takes steers runs there, that order is a native steer of the row's line alone, as the sweep sends the rows put back (`StudioWatch.sweepTaskLane`); otherwise it is the next prompt with its summary rule and context, which fits once fewer pending requests ride beside the row or the summary setting writes a shorter rule.
-  A row whose line alone, in a steer in the shortest spelling a link may speak under the shortest request id, passes the frame is longer than any frame alone, and this computer's sessions have no frame at all (`StudioFacts.guidanceUnfit`, `shortestChannel`).
+  While a turn that takes steers runs there,
+  that order is a native steer of the row's line alone,
+  as the sweep sends the rows put back (`StudioWatch.sweepTaskLane`);
+  otherwise it is the next prompt with its summary rule and context,
+  which fits once fewer pending requests ride beside the row or the summary setting writes a shorter rule.
+  A row whose line alone,
+  in a steer in the shortest spelling a link may speak under the shortest request id,
+  passes the frame is longer than any frame alone,
+  and this computer's sessions have no frame at all (`StudioFacts.guidanceUnfit`,
+  `shortestChannel`).
   The rebuilt order is the row as it goes back (`InboxStore.putBack`), without the replay note a cut turn adds, under the mark it would go back under; it counts a review assignment as last served and the backlog's lead line as part of the row.
-  It frames the order as the task's computer's link would frame it now, its next request id and channel spelling included, read from the connection that owns the count whether or not a conversation is open there, so a task with no runtime is weighed the same way (`HomeConnection.framing`, `StudioMachines.frameRoom`); while no link reaches that computer it weighs the order in the shortest envelope any link gives, the shortest id and spelling, so missing link facts never keep a row out that a link could take.
+  It frames the order as the task's computer's link would frame it now,
+  its next request id and channel spelling included,
+  read from the connection that owns the count whether or not a conversation is open there,
+  so a task with no runtime is weighed the same way (`HomeConnection.framing`,
+  `StudioMachines.frameRoom`);
+  while no link reaches that computer it weighs the order in the shortest envelope any link gives,
+  the shortest id and spelling,
+  so missing link facts never keep a row out that a link could take.
   The refusal keeps only the bytes refused, never the link's allowance then.
   The count belongs to the home's one connection, shared by every work computer's link (`startConnection`): a work computer that reconnects may speak another spelling but finds the count where it was, and only a new home connection, as when this app starts again, counts from one, so an order a long-running home refused can fit after a restart.
   A row put back is marked `tried`, since the count can still grow before it goes; if the link refuses it again, the refusal is unsent, the row's ladder is spent at once and it is set aside again, still holding, and `again` keeps the attempts it had made, which its wake tells.
-  Set aside, such a row stays set aside through the GM's next message, still holding the kept merge, until the order that would carry it then can pass; the merge's wait reads that current fit, never a copy kept on the approval, and the GM's wake, read later than it was queued, tells the refusal rather than the fit when it was queued (`refusedKind`): its message puts back only the rows the order that would carry them then can take, a row longer than any frame alone needs a move, and one too long only with what its order carried, or with its link's framing, goes once the next order that would carry it fits, as a steer into a running turn, a prompt with less beside it, a link that speaks a shorter spelling or this app's restart, which counts its orders from one again, can.
+  Set aside,
+  such a row stays set aside through the GM's next message,
+  still holding the kept merge,
+  until the order that would carry it then can pass;
+  the merge's wait reads that current fit,
+  never a copy kept on the approval,
+  and the GM's wake,
+  read later than it was queued,
+  tells the refusal rather than the fit when it was queued (`refusedKind`):
+  its message puts back only the rows the order that would carry them then can take,
+  a row longer than any frame alone needs a move,
+  and one too long only with what its order carried,
+  or with its link's framing,
+  goes once the next order that would carry it fits,
+  as a steer into a running turn,
+  a prompt with less beside it,
+  a link that speaks a shorter spelling or this app's restart,
+  which counts its orders from one again,
+  can.
   The prompt a task resumed with no runtime takes is chosen and measured the same way (`StudioWatch.sweepTaskLane`).
   Within that order each GM's message comes after every row it put back (`leads`), even when a newer person mark sorts one of those rows behind it, so no prefix carries the message without them.
-  Marked guidance the lane sets aside after its attempts leaves the kept merge approval standing and holds its merge on each such row (`KeptApproval.strandGuidance`, in the transaction of `StudioWatch.escalateTaskGuidance` that sets the rows aside and queues the GM's wake): later messages go on, and no later mark the helper declares lifts that hold - the GM's next message to the task puts those rows back on the lane, ahead of it, under new marks the helper then reads and declares; that message goes through the lane with them, and each row put back names that message's row (`leads`), so that message waits until the rows it put back go - also when they go over several deliveries, wait out a retry or are set aside again until a later message puts them back, when a waiting message that carries a mark takes a new one after theirs - while other rows go their own way, and a prompt lists none of those messages' tracked requests as pending meanwhile, nor the request of any row still unread, on its way or set aside, which arrives with its own row (`docs/delivery-rigor.md`, "Kept merge approval").
+  Marked guidance the lane sets aside after its attempts leaves the kept merge approval standing and holds its merge on each such row (`KeptApproval.strandGuidance`,
+  in the transaction of `StudioWatch.escalateTaskGuidance` that sets the rows aside and queues the GM's wake):
+  later messages go on,
+  and no later mark the helper declares lifts that hold - the GM's next message to the task puts those rows back on the lane,
+  ahead of it,
+  under new marks the helper then reads and declares;
+  that message goes through the lane with them,
+  and each row put back names that message's row (`leads`),
+  so that message waits until the rows it put back go - also when they go over several deliveries,
+  wait out a retry or are set aside again until a later message puts them back,
+  when a waiting message that carries a mark takes a new one after theirs - while other rows go their own way,
+  and a prompt lists none of those messages' tracked requests as pending meanwhile,
+  nor the request of any row still unread,
+  on its way or set aside,
+  which arrives with its own row (`docs/delivery-rigor.md`,
+  "Kept merge approval").
 - A helper's retry never adds words its conversation already holds (`HeldWords`, `src/core/orchestrator/heldWords.ts`).
   A conversation keeps a failed turn's input - Pi drops only the failed reply when it next sends - so the rows of a provider-failed turn whose input the session read (`input_read`) stay held for that conversation, by its session id.
   The retry leaves their words out and opens with one short line saying the provider failed an earlier turn (`PROVIDER_FAILED_RETRY_LINE`); rows that arrived since go as usual, and a row the session never read goes whole.
@@ -54,7 +116,11 @@ A task lane has nowhere else to go, exactly as the GM's lane has none.
   A held row waits for the next turn rather than being steered into a running one, a renewed conversation holds none of them, and any other end of the turn that carried a row lets it go.
   Held rows live in memory only, so after a restart of this app each goes once more, whole.
   The GM's own lane keeps its own retry.
-- A review's current assignment and the pending-requests snapshot are held the same way as the standing directions (`studioDirections.ts`): a turn sends each again only when it changed, or when its conversation never read it, started over or folded (`heldAssignment`, `heldPending`).
+- A review's current assignment and the pending-requests snapshot are held the same way as the standing directions (`studioDirections.ts`):
+  a turn sends each again only when it changed,
+  or when its conversation never read it,
+  started over or folded (`heldAssignment`,
+  `heldPending`).
   A review assignment that changed after its conversation read it is sent as only what changed since that read (`heldReview`, `docs/review-handoffs.md`).
 - Before a GM's or helper's Pi prompt is sent,
   its conversation and the prompt are measured against the model's context window,
@@ -64,15 +130,31 @@ A task lane has nowhere else to go, exactly as the GM's lane has none.
   as a local model's always were (`localInputFits`).
   One that cannot fit is shortened by Pi's compactor first; one that still cannot fit, or whose conversation alone already passes the window, ends the turn as the context limit with no request built (`contextOverflow`), since a summary request would carry the whole conversation.
   When the provider fails the summary request itself, the turn ends with that request's own failure and no context limit, so it takes the same retry or sign-in path as any provider failure; only Pi's refusal to compact (nothing older to fold, or already folded), a summary request the provider refuses as too long (Pi's `isContextOverflow`, or a connection closed as too big, `isMessageTooBig`), a summary request Pi's output clamp trimmed for room that stopped for length (`ObservedRequest.trimmed`), and a summary request that failed once its timeout had passed (`ObservedRequest.timedOut`), whose retry would send the same request again, count as the context limit (`summaryAtLimit`, `src/core/pi/summaryLimit.ts`).
-  A prompt that fits is still preceded by a summary when Pi's next summary would no longer have room to be written (`summaryCrowded`, `docs/gm-runaway-hardening.md`, "Conversation length"); that summary failing fails nothing, and one failing at the limit, or cut by the GM's watched request bound, lets that prompt be answered and ends the conversation as the context limit at the next one (`SummaryGuard.early`, `src/core/pi/summaryLimit.ts`).
+  A prompt that fits is still preceded by a summary when Pi's next summary would no longer have room to be written (`summaryCrowded`,
+  `docs/gm-runaway-hardening.md`,
+  "Conversation length");
+  that summary failing fails nothing,
+  and one failing at the limit,
+  or cut by the GM's watched request bound,
+  lets that prompt be answered and ends the conversation as the context limit at the next one (`SummaryGuard.early`,
+  `src/core/pi/summaryLimit.ts`).
   A model with no known window is not measured.
 - A turn that failed on the model's context limit (`contextOverflow`) takes no honest retry: its conversation would only fail again, with its rows appended once more each time.
-  Its helper continues once in a fresh conversation, and a second such failure there wakes the GM instead, and the task's next wake opens a new conversation (`docs/gm-runaway-hardening.md`, "Conversation length").
+  Its helper continues once in a fresh conversation,
+  and a second such failure there wakes the GM instead,
+  and the task's next wake opens a new conversation (`docs/gm-runaway-hardening.md`,
+  "Conversation length").
 - A provider error Pi retries inside the same prompt is not a `turn_failed` until that retry fails or is cancelled (`holdingRecoverableAttempt`, `src/core/pi/failedTurns.ts`).
   A retry that succeeds is a clean turn: its report is kept, and the guidance is acknowledged.
   Each attempt's measured usage is recorded either way; only the provisional failure and its closing text are withheld.
 - A turn the client began by itself, such as a Claude helper's turn after a background command ended (`docs/claude-client.md`), carries no lane row.
-  When the provider fails it, the host leaves one carry-on row on the lane (`turn-resumed`, `stopped: "provider"`) and releases it through `releaseAfterProviderFailure` at once, so it rides the same backoff, wakes the GM once as an outage, and goes out as the helper's next turn when it is due; a carry-on row already waiting from such a failure counts one more failure instead of a second row (`StudioTurns.endTurn`).
+  When the provider fails it,
+  the host leaves one carry-on row on the lane (`turn-resumed`,
+  `stopped: "provider"`) and releases it through `releaseAfterProviderFailure` at once,
+  so it rides the same backoff,
+  wakes the GM once as an outage,
+  and goes out as the helper's next turn when it is due;
+  a carry-on row already waiting from such a failure counts one more failure instead of a second row (`StudioTurns.endTurn`).
   A lost sign-in, a turn too long for its model and a context-limit failure leave no row and keep their own paths.
   The restart's carry-on notice does not count that row, since it waits on the provider, not on a restart (`StudioWatch.announceCarryOn`).
 - The provider answering on a lane - any clean turn - ends its outage (`InboxStore.endOutage`): every row still backing off is due at once.
@@ -83,31 +165,70 @@ A task lane has nowhere else to go, exactly as the GM's lane has none.
   A refusal's row is due one `INBOX_GRACE_MS` after its attempt began; `pending` reads `next_attempt_at` instead of a fixed grace.
   A development or end-to-end run may shorten that grace with `HEYGM_INBOX_GRACE_MS`, so a journey that quits mid-turn sees its redelivery without waiting 90 s; a packaged build always uses `INBOX_GRACE_MS`.
   The sweep that delivers it runs on the app's tick, which such a run shortens too (`HEYGM_TICK_PERIOD_MS`, `docs/architecture.md` "One clock").
-- Wakes to the GM, per outage: one at its first failure, one if it is still failing fifteen minutes in (the person: "'30 minute still down' is too late. can we make it 15?"), and one when an attempt succeeds after two or more failures.
+- Wakes to the GM,
+  per outage:
+  one at its first failure,
+  one if it is still failing fifteen minutes in (the person:
+  "'30 minute still down' is too late. can we make it 15?"),
+  and one when an attempt succeeds after two or more failures.
   A failure to reach the provider at all is told once for its computer instead ("A computer that cannot reach the provider" below).
   The still-down wake is once per outage even across a restart (its once-identity, "The wake envelope" below).
   A lane whose model has answered since its last failure is not still down, though its outage ends only when that turn does: a retry that is working now, such as one a computer that runs work took up again after it quit, sends no still-down wake (`IdleLadder.checkStillDown` reads the runtime's `answeredAt` against its `failedAt`).
   A spent allowance gets no still-down wake: a lane whose newest failure reads as its plan's allowance running out (`isSpentAllowance`, the feed line's own reading of a typed class or a prose backend's words, `TaskTurns.lastFailure`) waits for the reset, so its first wake says it is told again only when it answers (outside issue #2037).
   Each failure is still its own line on the task's timeline, and identical repeats keep deduping as they always have.
-- The feed says what happened and that the app tries again on its own, never asking anyone to try again: each failure the retry takes records its outage on its timeline row (`data.retry`: how many tries failed and since when), and the outage's rows share one fold (`providerOutageFold`, by when it began), so Activity shows one line per outage, updated by each failure and by the helper answering again (`answeringAgainLine`).
+- The feed says what happened and that the app tries again on its own,
+  never asking anyone to try again:
+  each failure the retry takes records its outage on its timeline row (`data.retry`:
+  how many tries failed and since when),
+  and the outage's rows share one fold (`providerOutageFold`,
+  by when it began),
+  so Activity shows one line per outage,
+  updated by each failure and by the helper answering again (`answeringAgainLine`).
   A helper's turn the provider refused, its 400, reads "the provider refused the helper's request" (`studioProblem`); the GM's own failure and a forge's answer keep `plainProblem`'s words.
-  A failure the retry does not take tells the GM instead, so its line never asks anyone to try again either: a task that fails closes, or closes as its merge when its change already merged, and its helper's failure is sent to the GM (`StudioSessions.finish`); a failed turn on a task that lives on, such as a report set aside, a lost sign-in or a turn too long for its model, wakes it with that failure (`StudioTurns.turnComplete`), and a cut-off's account wake tells it once for every helper on that account.
+  A failure the retry does not take tells the GM instead,
+  so its line never asks anyone to try again either:
+  a task that fails closes,
+  or closes as its merge when its change already merged,
+  and its helper's failure is sent to the GM (`StudioSessions.finish`);
+  a failed turn on a task that lives on,
+  such as a report set aside,
+  a lost sign-in or a turn too long for its model,
+  wakes it with that failure (`StudioTurns.turnComplete`),
+  and a cut-off's account wake tells it once for every helper on that account.
   A turn that failed on the model's context limit says instead that the helper goes on in a new conversation, whatever words the provider used (`contextOverflow` on its record).
-  Words no rule names read "something went wrong - your GM is told" on both a Failed and a Problem line, and a program's task, which has no helper, reads "something went wrong" on its Failed line (`unretriedProblemSaid`).
+  Words no rule names read "something went wrong - your GM is told" on both a Failed and a Problem line,
+  and a program's task,
+  which has no helper,
+  reads "something went wrong" on its Failed line (`unretriedProblemSaid`).
   A named line that would ask to try again, such as "could not reach the provider", ends "your GM is told" instead, and a program's task keeps only what happened.
-  The task's record and its stall card read the same choice as its newest Activity line (`failureProblem`): a failure the retry took says the app tries again on its own, or that it stopped and the GM is choosing what to do.
+  The task's record and its stall card read the same choice as its newest Activity line (`failureProblem`):
+  a failure the retry took says the app tries again on its own,
+  or that it stopped and the GM is choosing what to do.
   A Problem line keeps naming the GM after its task goes back to the queue and loses its assignee, since only a helper's turn or merge leaves a failure on a task that lives on.
   While a task lane retries between turns its status reads "Retrying at its provider" (`workPosture.atProvider` `retrying`), on the desktop and the phone alike.
 - Boot's `resetInFlight` already re-delivers, so a quit during an outage heals on its own.
-- The Claude helper's provider error (a `result` the client marks as an error) is a `turn_failed` too: the session settles the turn the way Pi does and stays steerable, so its lane rows take the same retry instead of the task closing as failed.
+- The Claude helper's provider error (a `result` the client marks as an error) is a `turn_failed` too:
+  the session settles the turn the way Pi does and stays steerable,
+  so its lane rows take the same retry instead of the task closing as failed.
   A transport that throws - the client process ending - still closes the task as failed.
-  A task whose change has already merged closes as that merge instead, merged or landed, with the failure on its timeline as a problem (#574): a client that cannot launch on the turn that hears the merge never turns delivered work into a failed task (`TaskClosing.closeRecord`), and the GM's `task-failed` wake says it closed as merged.
-- The GM's lane takes the same retry (W1 S9): a seat turn that failed at the provider releases its batch through `releaseAfterProviderFailure` instead of spending an attempt, and a clean turn ends the lane's outage.
+  A task whose change has already merged closes as that merge instead,
+  merged or landed,
+  with the failure on its timeline as a problem (#574):
+  a client that cannot launch on the turn that hears the merge never turns delivered work into a failed task (`TaskClosing.closeRecord`),
+  and the GM's `task-failed` wake says it closed as merged.
+- The GM's lane takes the same retry (W1 S9):
+  a seat turn that failed at the provider releases its batch through `releaseAfterProviderFailure` instead of spending an attempt,
+  and a clean turn ends the lane's outage.
   A spent allowance's rows are never due before its reset (`notBefore`, the cut-off's `resetsAt`).
   The spent-start and spent-allowance cut-off wakes name known reset times in the person’s local zone; the stored `resetsAt` remains an absolute instant.
   A turn that threw still spends its attempt and is due one grace later.
-  A typed cut-off pauses the seat instead of retrying (`docs/architecture.md` §16.8): the person's live words are parked on the lane as theirs, nothing is attempted while it is paused, and the rows are due at once when it serves again or the person chooses "Try again".
-  Any other failed seat turn puts the person's live and steered words on the lane through the same backoff, so the row is their one copy: the failure card's Retry makes the lane due now instead of re-sending them.
+  A typed cut-off pauses the seat instead of retrying (`docs/architecture.md` §16.8):
+  the person's live words are parked on the lane as theirs,
+  nothing is attempted while it is paused,
+  and the rows are due at once when it serves again or the person chooses "Try again".
+  Any other failed seat turn puts the person's live and steered words on the lane through the same backoff,
+  so the row is their one copy:
+  the failure card's Retry makes the lane due now instead of re-sending them.
 
 ## Stuck at its provider
 
@@ -115,7 +236,15 @@ Approved by the person ("Ask the GM, and stop the retry after three identical re
 The same provider refusal in a row is no outage that waiting ends: the retry would ask the same refused request every fifteen minutes with no end.
 
 - Each task-lane row counts the provider refusals in a row that met the same words (`refusal`, their hash, and `refusals`, migration `addProviderRefusals`); a failure in other words starts the count again, and a turn that goes through clears it (`endOutage`).
-  A refusal is a request the provider refused (`isProviderRefusal`, the same reading as the helper's feed line, `studioProblem`), compared without the provider's per-response request id (`refusalWords`): an outage, such as an overloaded provider, keeps the honest retry however often its words repeat, and a sign-in failure, a typed cut-off and a full conversation keep their own ways back.
+  A refusal is a request the provider refused (`isProviderRefusal`,
+  the same reading as the helper's feed line,
+  `studioProblem`),
+  compared without the provider's per-response request id (`refusalWords`):
+  an outage,
+  such as an overloaded provider,
+  keeps the honest retry however often its words repeat,
+  and a sign-in failure,
+  a typed cut-off and a full conversation keep their own ways back.
   It is read by its HTTP status where the client reports one, in Pi's words or the Claude client's: a 4xx other than those with a way back of their own (401, 403 and 407 a sign-in, 408 a timeout, 413 the context limit, 429 slow down).
   A client that drops the status, as Pi's Codex client throws only the body's message ("The '<model>' model is not supported when using Codex with a ChatGPT account."), is read by its words that the model is not available to the signed-in account: not supported, not found, does not exist, or no access to it.
   A request too big for the provider's connection ("WebSocket closed 1009 message too big", `isMessageTooBig`) is the whole conversation, so it takes the context limit's path (`contextOverflow` on `turn_failed`), never the outage retry.
@@ -123,12 +252,22 @@ The same provider refusal in a row is no outage that waiting ends: the retry wou
   The recorded failure keeps that fact (`TypedFailure.refused`), so its feed line reads the provider refusing the helper's request, as a refused 400's does.
   The same words without that fact, such as a prose backend's, keep the honest retry.
   A custom connection's refused request carries the server's own reason beside its words (`serverReason` on `turn_failed`, [custom connections](custom-api.md), "P1: guarded transport"), which the count and the same-account record compare with the words (`refusalWords`), and which the wakes quote.
-  A Claude Code policy under which the client runs a helper in neither permission bypass nor auto mode (`bypassWithheld` on `turn_failed`, [the Claude client](claude-client.md), "A policy that turns bypass off") is compared as one fixed fact (`turnRefusalWords`) and sticks the lane at its first refusal, since no retry can pass it.
-- At `STUCK_REFUSAL_LIMIT` (three, the person's "after the third identical failure") the lane is stuck (`InboxStore.holdStuck`): its rows are kept and never attempted (`stuck_at`), so there is no fourth try and no still-failing wake.
+  A Claude Code policy under which the client runs a helper in neither permission bypass nor auto mode (`bypassWithheld` on `turn_failed`,
+  [the Claude client](claude-client.md),
+  "A policy that turns bypass off") is compared as one fixed fact (`turnRefusalWords`) and sticks the lane at its first refusal,
+  since no retry can pass it.
+- At `STUCK_REFUSAL_LIMIT` (three,
+  the person's "after the third identical failure") the lane is stuck (`InboxStore.holdStuck`):
+  its rows are kept and never attempted (`stuck_at`),
+  so there is no fourth try and no still-failing wake.
   Its status reads "Stuck at its provider" (`workPosture.atProvider` `stuck`, the `idle` state), the task record opens with that sentence and what happens next (`recordAttentionOf`), and the outage's feed line says it is stuck.
 - The GM is told once (`provider-stuck`), with the provider's words, how many times and since when, and only the ways that can work:
   - a steer, which unsticks the lane so its kept rows go with the new words (`StudioSteer`, `InboxStore.unstick`);
-  - `update_task unstick restart`, which lets the conversation go and opens a fresh one on the restart path the context limit uses, told why (`HelperRestart` `refused`), serving its brief and the kept rows (`StudioRenewals.unstick`); it also replaces a conversation the context limit filled twice (`changed: "context"`);
+  - `update_task unstick restart`,
+    which lets the conversation go and opens a fresh one on the restart path the context limit uses,
+    told why (`HelperRestart` `refused`),
+    serving its brief and the kept rows (`StudioRenewals.unstick`);
+    it also replaces a conversation the context limit filled twice (`changed: "context"`);
   - `update_task unstick move`, named only when the app has another model to move it to, which moves it in place to the app's pick with the refusing provider left out (`TaskMoves.requestMove`, "Moving a started task to another provider" in `docs/task-record.md`).
     While a spent allowance holds the lane too, it carries the task on at its own level instead ("A lane on a withheld account" below).
     A model the GM names itself still takes the person's words.
@@ -158,7 +297,11 @@ The host does not judge which kind a refusal is: it compares the account that se
 ## A computer that cannot reach the provider
 
 The person's "Start a task now to build it" on the session audit's third finding: one night's lost network sent the GM about 250 wakes, one for each helper's failure, still-down and recovery.
-A computer that loses its network fails every helper's turn there the same way, so the host tells it once per computer (`ComputerOutages`, `src/core/orchestrator/computerOutages.ts`), keyed by the computer the task runs on and the failure's class, both facts it holds.
+A computer that loses its network fails every helper's turn there the same way,
+so the host tells it once per computer (`ComputerOutages`,
+`src/core/orchestrator/computerOutages.ts`),
+keyed by the computer the task runs on and the failure's class,
+both facts it holds.
 The class is a failure to reach the provider at all, read from the failure's words (`isConnectionFailure`, the "could not reach the provider" line of `plainProblem`): no name lookup, no connection or a connection dropped, such as the Claude client's "Can't reach the API server" (ENOTFOUND) and Pi's "fetch failed".
 A sign-in failure, a cut-off, the context limit and a conversation too long keep their own ways back.
 
@@ -167,26 +310,55 @@ A sign-in failure, a cut-off, the context limit and a conversation too long keep
   Its words say a failure to reach the provider there wakes nobody until a turn there goes through, and that the first one that does wakes it once.
 - A later such failure there wakes nobody, whichever task meets it, and its failure still lands on that task's timeline; the lanes keep the honest retry.
   Only the lane the first wake named says it is still down (`IdleLadder.checkStillDown`).
-- The first turn on the computer that goes through ends the outage and wakes the GM once (`connection-back`), naming the other tasks that failed during it, whose kept guidance is due at once and goes on (`InboxStore.retryNow`).
+- The first turn on the computer that goes through ends the outage and wakes the GM once (`connection-back`),
+  naming the other tasks that failed during it,
+  whose kept guidance is due at once and goes on (`InboxStore.retryNow`).
   Their own lanes' recoveries that follow wake nobody (`IdleLadder.endOutage`'s `spokenFor`), and each still says on its timeline that it answers again.
 - The record is in memory: after a restart the next such failure is told once more, and a recovery the lost record spoke for is told on its own.
 
 ## A refusal in a helper's report
 
 The person's pick on the session audit's first finding ("Start a task now to build it").
-A provider can refuse an account and say so only in words: Antigravity's studio turns end normally with the provider's notice as the helper's whole answer, and no usage, which healthy Antigravity studio turns also carry.
-Its program meets a typed refusal inside (a 403 with `PERMISSION_DENIED` in its own log), but sends the studio turn only the words and an ordinary end, so the host holds no typed fact and the lane is never stuck.
+A provider can refuse an account and say so only in words:
+Antigravity's studio turns end normally with the provider's notice as the helper's whole answer,
+and no usage,
+which healthy Antigravity studio turns also carry.
+Its program meets a typed refusal inside (a 403 with `PERMISSION_DENIED` in its own log),
+but sends the studio turn only the words and an ordinary end,
+so the host holds no typed fact and the lane is never stuck.
 Whether such a report is a refusal is the GM's judgment, and the host acts on its reading.
 
-- `update_task unstick move` with `refusal`, the provider's words quoted from the report, takes any started task, stuck or not (`StudioRenewals.moveOffRefused`); `refusal` with `restart` is refused, since a fresh conversation stays on the refusing account.
-- The account the task's turns run on (`AccountHolds.accountOf`) is held as refused where it lives: the home's own through `AccountVault.noteCutOff`, a computer that runs work's own through the order `gm:sign-ins:hold-refused` (`computer-account-refusal`; docs/work-mode.md, "Its own sign-ins").
-  It is the same `refused` cut-off a typed refusal records (docs/quota.md, "The cut-off on the account"), so routing starts no new studio work there and work still on it waits on its lane ("A lane on a withheld account" below), and the GM hears it once for the account.
+- `update_task unstick move` with `refusal`,
+  the provider's words quoted from the report,
+  takes any started task,
+  stuck or not (`StudioRenewals.moveOffRefused`);
+  `refusal` with `restart` is refused,
+  since a fresh conversation stays on the refusing account.
+- The account the task's turns run on (`AccountHolds.accountOf`) is held as refused where it lives:
+  the home's own through `AccountVault.noteCutOff`,
+  a computer that runs work's own through the order `gm:sign-ins:hold-refused` (`computer-account-refusal`;
+  docs/work-mode.md,
+  "Its own sign-ins").
+  It is the same `refused` cut-off a typed refusal records (docs/quota.md,
+  "The cut-off on the account"),
+  so routing starts no new studio work there and work still on it waits on its lane ("A lane on a withheld account" below),
+  and the GM hears it once for the account.
 - The task then moves to the app's pick off that provider, as a plain `unstick move` does; a hold that could not be recorded, such as on a computer without the change or a task no account can be held for, is said in the answer and the task still moves.
   The call answers as done when the hold took effect, even if the move was refused.
-- Once the move answers, one card per account quotes the provider's words and says whether the task moved or stayed (`studioRefusedCard`), so its words never name a move that did not happen; Keep it held is its default, and Resume studio work there ends the hold where the account lives (`try-again` with the `studio-refused:` argument, `StudioRenewals.resumeRefused`; `gm:sign-ins:try-again` on another computer).
+- Once the move answers,
+  one card per account quotes the provider's words and says whether the task moved or stayed (`studioRefusedCard`),
+  so its words never name a move that did not happen;
+  Keep it held is its default,
+  and Resume studio work there ends the hold where the account lives (`try-again` with the `studio-refused:` argument,
+  `StudioRenewals.resumeRefused`;
+  `gm:sign-ins:try-again` on another computer).
   The card comes down once no refused cut-off stands on its account, however the hold ended: the seat's own try-again, a new sign-in, a new client, or the account removed (`IdleLadder.checkCutOffs`).
 - The task's record keeps one line saying the GM read its report as a refusal (`taskRecordStudioRefusedNote`).
-- The account the GM's own seat runs on is never held this way (`refusals.seat`), the person's pick on the review of this change: a seat on a truly refused account meets the refusal on its own turn, and a wrong reading would otherwise stop the GM and all studio work on a shared account; the task still moves and the answer says the account was not held.
+- The account the GM's own seat runs on is never held this way (`refusals.seat`),
+  the person's pick on the review of this change:
+  a seat on a truly refused account meets the refusal on its own turn,
+  and a wrong reading would otherwise stop the GM and all studio work on a shared account;
+  the task still moves and the answer says the account was not held.
 - The reading never pauses a sign-in or signs it out: the account's switch stays the person's.
   A wrong reading costs the account's studio work until the person's Resume, which the card offers in one click.
 
@@ -215,7 +387,16 @@ Otherwise Pi reads its queue once more after a running tool returns and writes t
   the copy is due at once.
   An idle client that has not read it within a tick is stopped, so the copy goes out once no reader is left.
 - **A helper's lane.**
-  The runtime's `StudioTurn` owns its phase and the inbox batch each turn carries, including the rows and words of each live steer, and finds each steer the session gave back by its words among the steers its session has not said it read (`StudioTurn.takeUnheard`, `StudioTurn.noteHeard`), a read counting only for the hand-off it names, never a later steer that carries one of its rows again; where more unread steers share the words than came back, all of them go back, so the helper may read one twice but never misses one, and words that match none fall back to the newest steers still unmatched.
+  The runtime's `StudioTurn` owns its phase and the inbox batch each turn carries,
+  including the rows and words of each live steer,
+  and finds each steer the session gave back by its words among the steers its session has not said it read (`StudioTurn.takeUnheard`,
+  `StudioTurn.noteHeard`),
+  a read counting only for the hand-off it names,
+  never a later steer that carries one of its rows again;
+  where more unread steers share the words than came back,
+  all of them go back,
+  so the helper may read one twice but never misses one,
+  and words that match none fall back to the newest steers still unmatched.
   Those rows are re-parked, not acked (`InboxStore.reparkUndelivered`): due at once with the attempt given back, so the next turn reads them.
   A task that finishes re-parks them before it lists anything as never delivered.
 - **Known tail race.**
@@ -257,23 +438,47 @@ The row counts the cut instead (`cuts`, migration 74), so quitting three times i
 It stays due one grace after its cut attempt began, so the next launch's sweep delivers it once that grace has passed.
 
 - **The replay says what it is.**
-  On a helper's lane, each cut row opens the turn that serves it with `RESTART_REPLAY_NOTE` (`laneTurnText`, `src/core/orchestrator/wakes.ts`): the app closed while the turn on it was running, that turn may already have done part of it, and the helper checks what took effect before it repeats a step.
+  On a helper's lane,
+  each cut row opens the turn that serves it with `RESTART_REPLAY_NOTE` (`laneTurnText`,
+  `src/core/orchestrator/wakes.ts`):
+  the app closed while the turn on it was running,
+  that turn may already have done part of it,
+  and the helper checks what took effect before it repeats a step.
   The message follows word for word; a row the turn carries beside it that no quit cut has no note.
   The excerpts that quote a lane's guidance (`laneText`: guidance set aside, guidance never delivered) carry no note.
 - **The GM's lane** gets its attempts back the same way; its served turn is unchanged.
   A drain the quit catches before its turn starts stops there, so the rows it read stay on the lane undelivered and the next launch serves them.
 - **A lane whose turn runs on a computer that runs work** stays in flight at boot, its attempt spent ("A lane on a withheld account", below).
-  A stop or crash of that computer cuts its turn the same way: the turn's end says so (`turn_failed` with `cut`), and `InboxStore.releaseCut` puts its rows back by the same rule, attempt given back and the cut counted, so the replay carries the same note (`docs/work-mode.md`, "That computer restarts").
+  A stop or crash of that computer cuts its turn the same way:
+  the turn's end says so (`turn_failed` with `cut`),
+  and `InboxStore.releaseCut` puts its rows back by the same rule,
+  attempt given back and the cut counted,
+  so the replay carries the same note (`docs/work-mode.md`,
+  "That computer restarts").
 - **A turn no row was serving.**
-  A quit cuts a Claude client's own continuation with nothing in flight to replay, so the quit leaves a `turn-resumed` row on its lane (`disposeAll`), and the next launch's sweep carries the helper on with it: its last turn stopped part way when the app closed, and it checks what took effect before it repeats a step.
+  A quit cuts a Claude client's own continuation with nothing in flight to replay,
+  so the quit leaves a `turn-resumed` row on its lane (`disposeAll`),
+  and the next launch's sweep carries the helper on with it:
+  its last turn stopped part way when the app closed,
+  and it checks what took effect before it repeats a step.
   The same row carries on a turn the app paused for an update of the computer it runs on (`docs/devices.md`, "Updating").
   An update of this computer's own copy writes one before it stops the turn, naming no computer, and leaves the turn's input where it was: the words the turn read are in its conversation, and words its model never took go back on the lane (`docs/alpha.md`, "Saving work before an update").
   It is a turn of its own, served after a renewed conversation's reason and before the rest (`laneTurnText`), and never steered into a running turn (`deliverableRows`).
 - **The launch names the interrupted studio, without claiming recovery before observing it.**
-  Before the boot sweep, one feed line names each unfinished task whose lane holds a cut row or a `turn-resumed` row, and a turn still running on another computer (`StudioWatch.announceCarryOn`); a launch with none says nothing.
+  Before the boot sweep,
+  one feed line names each unfinished task whose lane holds a cut row or a `turn-resumed` row,
+  and a turn still running on another computer (`StudioWatch.announceCarryOn`);
+  a launch with none says nothing.
   Each task keeps timestamped recovery observations as host notes on its existing timeline, protected from compaction by `journal`.
-  The model taking in its input, a reply beginning or an observed continuation records that the helper carried on by itself; a withheld account, an unreachable computer, an unavailable conversation or a failed reopen records why it has not.
-  While an update holds the lane, this computer's own or that of the computer the task runs on, the reason is that update in the words its pause recorded, so a lane sweep meanwhile names no other (`StudioUpdates.updateWait`).
+  The model taking in its input,
+  a reply beginning or an observed continuation records that the helper carried on by itself;
+  a withheld account,
+  an unreachable computer,
+  an unavailable conversation or a failed reopen records why it has not.
+  While an update holds the lane,
+  this computer's own or that of the computer the task runs on,
+  the reason is that update in the words its pause recorded,
+  so a lane sweep meanwhile names no other (`StudioUpdates.updateWait`).
   Repeated observations of the same state write nothing, while a later automatic continuation records the changed outcome.
   `studio_status.restart` and the GM's next ordinary context read the latest observation and its time without starting or steering either agent.
   Pending recovery is not proof of a running turn, and neither writing nor reading these facts sends a wake.
@@ -302,7 +507,11 @@ A helper turn can be what takes the app down, such as one that runs the computer
   A row that reaches the held lane afterwards, such as the end of a job the crash cut, a check's result or a timed wait's end, waits with the held rows, never attempted (`InboxStore.pending` and `deliverable`), so no turn runs on the lane until a steer, an unstick or a move answers it.
   Its account serving again (`InboxStore.endOutage`) leaves the hold in place, and so does every account switch (`switchTaskAccount`, `movedProvider` with `keepCrashHold`): the host's own off an account that ran out, the switch card's Move or Make active, a pin, and one handed on to another provider's model (`MoveAsk.keepCrashHold`); a move asked for this task, such as `unstick move`, the sign-in card's Move or a carry-on move, whose account way switches with the ask (`TaskMoves.requestMove`), answers it.
   The account-back wake leaves a held task out, since the crash-held wake speaks for it.
-  Start from the backlog takes a held task out of the backlog and holds its left-the-backlog line with the held rows: `start_now` answers that the turn stays held until the GM steers it, restarts it or moves it, and the record's Activity line says the same (`HostOps.startFromBacklog`, `leaveBacklog` with `crashHeld`).
+  Start from the backlog takes a held task out of the backlog and holds its left-the-backlog line with the held rows:
+  `start_now` answers that the turn stays held until the GM steers it,
+  restarts it or moves it,
+  and the record's Activity line says the same (`HostOps.startFromBacklog`,
+  `leaveBacklog` with `crashHeld`).
   Its status reads "The app stopped unexpectedly twice during its turn" (`workPosture.crashHeld`, the `idle` state, on the phone too), its record opens with the same words and what happens next (`recordAttentionOf`), its bar, the task board's menu and the phone's row menu offer no Continue, since Continue would run the held turn again (`recordBarOf`, `boardMenuOf`), the idle ladder's stall card comes up without its Nudge, and the host refuses a Continue sent another way, such as `task continue` or that card's earlier Nudge (`HostOps.continueStuckTask`), and the boot's carry-on line leaves it out.
   Its timeline says it was held rather than carried on, once per hold, so the record's Now line no longer reads the carry-on of the launch before (`StudioRenewals.tellCrashHeld`).
   Other lanes, including other tasks on the same computer, go on as before.
@@ -319,13 +528,17 @@ A helper turn can be what takes the app down, such as one that runs the computer
   while a spent allowance holds the lane too,
   that move carries it on at its own level (`StudioRenewals.unstickMove`),
   and the wake names the model that way picks.
-  The boot tells it from the held rows themselves (`StudioRenewals.tellCrashHolds`), so a launch that ends before the wake is queued tells it at the next one; a hold on a computer that runs work is told as its cut turn ends.
+  The boot tells it from the held rows themselves (`StudioRenewals.tellCrashHolds`),
+  so a launch that ends before the wake is queued tells it at the next one;
+  a hold on a computer that runs work is told as its cut turn ends.
 - An answer keeps the count, so an answer whose turn the app stops under again holds the lane at once and tells the GM again.
 - A quit, an update, a restart the home asked and a computer going out of reach keep the rules of "A turn a quit or crash cut" above.
 
 ## A report a failed turn kept
 
-A helper's report counts as its turn's result only when the turn ends clean, but the record keeps its words from the moment the report tool is called (`TaskTurns.holdReport`, a `note` with `data.heldReport` and no feed line).
+A helper's report counts as its turn's result only when the turn ends clean,
+but the record keeps its words from the moment the report tool is called (`TaskTurns.holdReport`,
+a `note` with `data.heldReport` and no feed line).
 Both copies, the kept one and the counted one (`TaskTurns.recordReport`), hold the report's text and summary redacted, as a card reply's are; the helper's saved session keeps them as written.
 So a turn the provider fails after the call, or a quit or a crash cuts, no longer loses the report.
 Nothing routes on the kept copy: it wakes nobody, closes nothing and is not the record's outcome.
@@ -334,7 +547,11 @@ Nothing routes on the kept copy: it wakes nobody, closes nothing and is not the 
 - **The GM hears it.**
   The failed turn's wake (`outage-failed`, or `turn-failed` when no guidance rode the turn) names the report's headline, says it did not count, and says the helper's next turn names it.
 - **The helper's next turn names it, once.**
-  That turn opens with `keptReportNote` (`src/core/orchestrator/wakes.ts`), after a renewed conversation's reason and before the message: the report is kept but did not count, the helper checks what already took effect before it repeats a step, and reports again if the report still stands.
+  That turn opens with `keptReportNote` (`src/core/orchestrator/wakes.ts`),
+  after a renewed conversation's reason and before the message:
+  the report is kept but did not count,
+  the helper checks what already took effect before it repeats a step,
+  and reports again if the report still stands.
   The honest retry's own message follows word for word.
   A runtime names each kept report once (`keptReportTold`), so a restart names it again.
 - **Nothing is replayed for it.**
@@ -344,15 +561,39 @@ Nothing routes on the kept copy: it wakes nobody, closes nothing and is not the 
 ## A lane of a started task in the backlog
 
 A started task that went back to the backlog (`docs/task-board.md`, "A started task in the backlog") keeps its lane until Start (`StudioFacts.inBacklog`).
-The host's own rows - a job's result, a check's, a timed wait's end, a closed dependency, a cut turn's carry-on - wait there: a host steer answers `recorded-held`, the sweep serves the lane only up to what a send let through (`StudioFacts.admit`), and the reopen does not announce or carry its turn on.
+The host's own rows - a job's result,
+a check's,
+a timed wait's end,
+a closed dependency,
+a cut turn's carry-on - wait there:
+a host steer answers `recorded-held`,
+the sweep serves the lane only up to what a send let through (`StudioFacts.admit`),
+and the reopen does not announce or carry its turn on.
 A steer the person or the GM sends still goes out, as a turn that opens with a line that the task waits in the backlog, and carries what waited with it.
 Start delivers what waited, with one line that the task left the backlog, in the same conversation, unless its turn is crash-held, when everything stays held ("A turn the app stops under twice").
 
 ## A lane of a resting builder
 
 An approved change whose kept approval waits at the task's current version on something that moves without its builder ends the builder's conversation (`docs/report-sort.md`, "The idle ladder"; `docs/forge.md`, "A requested merge").
-While no conversation is open, `StudioFacts.keepRestingQuiet` runs before every read of what the lane delivers (`deliverableRows`), before a host steer opens the conversation (`StudioSteer.steerInWords`) and before a job's result does (`StudioWatch.deliverJobResult`): each row still due whose kind asks nothing of a resting builder (`quietWhileResting`, `src/core/orchestrator/restingBuilder.ts`) gets one timeline line naming what it said and is acknowledged, never delivered.
-A row already in a turn's hands, words with no kind, and every other kind stay on the lane and open a conversation: a host row a fresh repair (one answering the rested conversation's own work, or a priority notice, reopens it, `OWN_WORK_ROWS`; `docs/forge.md`), the person's words the builder's own and the GM's the one that worked last (`docs/forge.md`, "A repair of an approved change"); while a conversation is open, or once the version moves or the approval ends, nothing is kept back.
+While no conversation is open,
+`StudioFacts.keepRestingQuiet` runs before every read of what the lane delivers (`deliverableRows`),
+before a host steer opens the conversation (`StudioSteer.steerInWords`) and before a job's result does (`StudioWatch.deliverJobResult`):
+each row still due whose kind asks nothing of a resting builder (`quietWhileResting`,
+`src/core/orchestrator/restingBuilder.ts`) gets one timeline line naming what it said and is acknowledged,
+never delivered.
+A row already in a turn's hands,
+words with no kind,
+and every other kind stay on the lane and open a conversation:
+a host row a fresh repair (one answering the rested conversation's own work,
+or a priority notice,
+reopens it,
+`OWN_WORK_ROWS`;
+`docs/forge.md`),
+the person's words the builder's own and the GM's the one that worked last (`docs/forge.md`,
+"A repair of an approved change");
+while a conversation is open,
+or once the version moves or the approval ends,
+nothing is kept back.
 A background job's end is such a row, reopening the conversation the record names: its end can come after the rest, told at the next start after an app quit or crash, or sent by a computer that runs work after it reported the job count at zero.
 A kind the list does not name is delivered, so a new wake never stalls an approved change in silence.
 A kept row says its news in the catalog's words for its kind, never the wake's own text, which is written for the model (`restingNotedLine`).
@@ -360,46 +601,113 @@ Checks still running when the check watch stops at its bound are kept too, and w
 
 ## A lane behind a hand-over of files
 
-A GM `steer_helper` with `files_from` records its message on the task's lane when it is sent, after a line about the files, and holds the lane while the files cross (`StudioSteer.handingOver`, read by `StudioFacts.laneHeld`).
+A GM `steer_helper` with `files_from` records its message on the task's lane when it is sent,
+after a line about the files,
+and holds the lane while the files cross (`StudioSteer.handingOver`,
+read by `StudioFacts.laneHeld`).
 Until the files arrive, that line says they did not, so a quit or a failed hand-over leaves a message that says so rather than none.
 A task that has not started takes the files once it has, and one whose start failed waits open for its retry, so the files wait for that start too (`StartsBehind.nextStart`).
 A task whose start has claimed it, its helper's conversation still opening, takes them in its folder at once, as a started task does.
-Once they arrive, the line is revised to say where they are (`InboxStore.revise`), and the lane goes on: the helper reads the line, the message and every message recorded behind it, the person's too (`after-files`), together, in the order sent.
+Once they arrive,
+the line is revised to say where they are (`InboxStore.revise`),
+and the lane goes on:
+the helper reads the line,
+the message and every message recorded behind it,
+the person's too (`after-files`),
+together,
+in the order sent.
 A failed hand-over leaves the line as it is and wakes the GM once (`handover-failed`).
 
-A steer whose message carried more pictures than ride with it crosses the same way (`StudioSteer.steerInternal`): it is recorded when it is accepted, with its place on the lane and any mark that holds the person's kept merge, saying its other pictures did not reach the hand-over folder, and it holds the lane while their copies cross.
+A steer whose message carried more pictures than ride with it crosses the same way (`StudioSteer.steerInternal`):
+it is recorded when it is accepted,
+with its place on the lane and any mark that holds the person's kept merge,
+saying its other pictures did not reach the hand-over folder,
+and it holds the lane while their copies cross.
 Once they cross, its row is revised to name each copy that arrived by its path and to count those that did not (`withHandedNamed`); the send stays accepted, and the feed says once that the message is kept and how many did not arrive.
-Until then its row also keeps what is still to cross, its pictures and attached files (`crossing`), so a quit or crash cannot leave the helper reading that they did not arrive: the next launch's recovery holds each such lane first, before job ends and the sweeps (`StudioSteer.resumeCrossing`, `recoverAtBoot`), and copies them again once the task's computer is in reach; a lane whose computer is away stays held, and the first sweep of it once the computer is back copies them before anything on it is read (`StudioSteer.resumeOwed`).
-A person's reply under a card whose files cross (`StudioSteer.steerReplyWithFiles`, `docs/task-card-tabs.md`, "Typing") keeps them on its row the same way until its `files` fact names them (`filesCrossing`, beneath any wrapper), and the same recovery copies them again; on a row that also has pictures crossing, its files cross after them, as its first send copied them.
+Until then its row also keeps what is still to cross,
+its pictures and attached files (`crossing`),
+so a quit or crash cannot leave the helper reading that they did not arrive:
+the next launch's recovery holds each such lane first,
+before job ends and the sweeps (`StudioSteer.resumeCrossing`,
+`recoverAtBoot`),
+and copies them again once the task's computer is in reach;
+a lane whose computer is away stays held,
+and the first sweep of it once the computer is back copies them before anything on it is read (`StudioSteer.resumeOwed`).
+A person's reply under a card whose files cross (`StudioSteer.steerReplyWithFiles`,
+`docs/task-card-tabs.md`,
+"Typing") keeps them on its row the same way until its `files` fact names them (`filesCrossing`,
+beneath any wrapper),
+and the same recovery copies them again;
+on a row that also has pictures crossing,
+its files cross after them,
+as its first send copied them.
 A copy that fails leaves the row saying the files did not arrive and the feed saying why the reply could not be delivered (`CardActions.replyNotDelivered`); the lane goes on, and while the row is unread a later launch tries the copy again.
-A GM steer naming the person's messages to a task not yet placed for its start crosses nothing and holds nothing: its row counts the pictures past those that ride as the brief's, which delivers them on the computer the task starts on (`docs/task-capture.md`, "Pictures stay with the task").
+A GM steer naming the person's messages to a task not yet placed for its start crosses nothing and holds nothing:
+its row counts the pictures past those that ride as the brief's,
+which delivers them on the computer the task starts on (`docs/task-capture.md`,
+"Pictures stay with the task").
 While any hand-over holds the lane, every steer to the task is recorded behind it and read after it, whoever sent it.
 
 ## A lane on a withheld account
 
-The cut-off contract on studio lanes (W1 S8; `docs/quota.md`, "Typed cut-offs"): a typed cut-off is a fact on the account, and a helper on a cut-off login waits without spending model turns until a fact changes.
+The cut-off contract on studio lanes (W1 S8;
+`docs/quota.md`,
+"Typed cut-offs"):
+a typed cut-off is a fact on the account,
+and a helper on a cut-off login waits without spending model turns until a fact changes.
 
 - **Held before delivery, on one predicate.**
   A task lane is held while a typed cut-off stands on its account (`AccountHolds.cutOffHolds` in `src/core/orchestrator/idleAccountHolds.ts`, over `AccountVault.cutOff`): a refusal, a lost sign-in, or a spent allowance until the vault clears it at its reset.
   The wakes below read the same predicate, so a lane is held exactly when the GM has been told.
   A held lane is not attempted at all - no attempt spent, no backoff advanced, no session resumed.
-  Every path that delivers a lane checks it: the idle boundary, the tick's sweep, a steer (which answers `recorded-held`: kept, goes out when the account answers again, and the GM will hear it; a person reply's card thread says so in its waiting line, `docs/card-threads.md`), a job's result, and a resume.
+  Every path that delivers a lane checks it:
+  the idle boundary,
+  the tick's sweep,
+  a steer (which answers `recorded-held`:
+  kept,
+  goes out when the account answers again,
+  and the GM will hear it;
+  a person reply's card thread says so in its waiting line,
+  `docs/card-threads.md`),
+  a job's result,
+  and a resume.
   A resumed task keeps its account even when it is withheld (`AccountSelector.reselectForResume` reads only `connectedSync`), so the record's account is read too, and the durable fact holds from the first read after a restart.
-  The hold is a witness (`accountHeld`) of the helper's own turn only: the idle ladder neither nudges it nor wakes about it, but a card the GM owes (a person gate with no card up) is still owed, and its reminders still come.
+  The hold is a witness (`accountHeld`) of the helper's own turn only:
+  the idle ladder neither nudges it nor wakes about it,
+  but a card the GM owes (a person gate with no card up) is still owed,
+  and its reminders still come.
   No new gate kind: the `quota-reset` gate clears only queued rows, and the lane predicate needs no sweep branch.
 - **A model held for usage credits holds the lanes on that model.**
-  While a hold on one model stands on the account (`docs/quota.md`, "A hold on one model"), the same predicate holds each task lane whose routed model is that one (`AccountServeability.modelHeld`, over `AccountVault.modelHolds`, or the row a computer that runs work said of its own account, `docs/work-mode.md` "Its own sign-ins"), as a spent allowance until its reset, on every path above; lanes on the account's other models go on.
+  While a hold on one model stands on the account (`docs/quota.md`,
+  "A hold on one model"),
+  the same predicate holds each task lane whose routed model is that one (`AccountServeability.modelHeld`,
+  over `AccountVault.modelHolds`,
+  or the row a computer that runs work said of its own account,
+  `docs/work-mode.md` "Its own sign-ins"),
+  as a spent allowance until its reset,
+  on every path above;
+  lanes on the account's other models go on.
 - **A computer out of reach holds its lanes the same way.**
-  A task whose helper runs on a computer that runs work is held while that computer is out of reach or back and not yet caught up (`StudioFacts.outOfReach`, read inside the same `laneHeld`), on every path above; a steer to its running turn answers `recorded-held` too, and goes into that turn once it is back (`docs/work-mode.md`, "The home's side").
+  A task whose helper runs on a computer that runs work is held while that computer is out of reach or back and not yet caught up (`StudioFacts.outOfReach`,
+  read inside the same `laneHeld`),
+  on every path above;
+  a steer to its running turn answers `recorded-held` too,
+  and goes into that turn once it is back (`docs/work-mode.md`,
+  "The home's side").
   The boot's `resetInFlight` leaves such a task's in-flight rows in flight, because its turn went on there; once that computer is back and caught up, a row no turn there took goes back on the lane.
 - **A kept steer names its hold.**
   A lane is held for one of several reasons: a cut-off on its account, its computer out of reach, an update, a move to another computer, a hand-over of files still crossing, or a cost limit on it or a task above it (`docs/usage.md`, "The cost limit").
   `StudioFacts.laneHold` names which one, and `laneHeld` is only whether it names any.
-  A GM steer that answers `recorded-held` says that hold (`heldSteerText`), and for a cost limit the task it stands on and the card whose answer releases it, so a spending limit is never reported as an account that is not answering.
+  A GM steer that answers `recorded-held` says that hold (`heldSteerText`),
+  and for a cost limit the task it stands on and the card whose answer releases it,
+  so a spending limit is never reported as an account that is not answering.
 - **A task on another computer is held by that computer's own account.**
   Its helper runs on that computer's own sign-in (`docs/work-mode.md`, "Its own sign-ins"), so no cut-off on this Mac's accounts holds it.
   A cut-off its turn meets there is recorded on that computer's own account, and that computer tells this Mac with its sign-ins, whose rows carry it (`AccountView.cutOff`).
-  The one predicate reads the account the task's conversation there is bound to (`StudioMachines.accountOf`, keyed `<account>@<computer>` so it never meets one of this Mac's ids) and the cut-off that computer last said stands on it (`cutOffOf`), so its lane is held on every path above, the same way.
+  The one predicate reads the account the task's conversation there is bound to (`StudioMachines.accountOf`,
+  keyed `<account>@<computer>` so it never meets one of this Mac's ids) and the cut-off that computer last said stands on it (`cutOffOf`),
+  so its lane is held on every path above,
+  the same way.
   Before such a turn ends here, this Mac asks that computer its sign-ins again (`DeviceSignIns.refresh`), so the turn ends held even when the word that computer sends unasked comes late.
   The wakes below name it with where it is, "Claude on Mac mini", and a cut-off that computer has said nothing of since this Mac started is neither held nor called over (`known`).
 - **Every other reason an account serves nothing holds nothing.**
@@ -418,7 +726,11 @@ The cut-off contract on studio lanes (W1 S8; `docs/quota.md`, "Typed cut-offs"):
   so the GM is told to spawn no follow-up for them;
   it replaces the failed turn's own wake (the sign-in card still goes up for a lost sign-in),
   and the lane's still-down wake does not fire while it stands.
-  `provider-back {provider, since, tasks}` goes out once when that cut-off is gone - the same one predicate; a failure after it speaks for itself (`once: provider-back:<account>:<since>`): the lanes' kept rows are due at once (`endOutage`) and delivered, and the sign-in card a held task's turn raised comes down, since nothing is left to sign in to (`studioSignInCardId`).
+  `provider-back {provider, since, tasks}` goes out once when that cut-off is gone - the same one predicate;
+  a failure after it speaks for itself (`once: provider-back:<account>:<since>`):
+  the lanes' kept rows are due at once (`endOutage`) and delivered,
+  and the sign-in card a held task's turn raised comes down,
+  since nothing is left to sign in to (`studioSignInCardId`).
   The cut-offs already told are read back from their once-names (`InboxStore.wokenNames`), so a restart neither repeats the first nor loses the second.
   Both go out under no task ref, so a task closing never purges them.
   Each writes one `sort` row per task it names, with its facts (`rule:provider-cut-off`, `rule:provider-back`).
@@ -466,10 +778,17 @@ A GM message sent through `steer_helper` expects a response by default (`respons
 Dispatch briefs, person messages and host operational wakes retain their existing semantics.
 `InboxStore.requestResponse` commits the original message and its expectation together, before dispatch, retaining request identity, source message and session, target task and session, and original words.
 A delivery failure retains that same inbox row and request identity; it never claims the helper read the request.
-An optional `response_context` names a card and a person message on it; the host records it in the card's current lifecycle, which the GM is never shown, and validates that reference on request and answer.
+An optional `response_context` names a card and a person message on it;
+the host records it in the card's current lifecycle,
+which the GM is never shown,
+and validates that reference on request and answer.
 Pending expectations survive task closure, restart and compaction and remain readable in a by-key `tasks` read as `response_requests`.
 The next host-started turn serves each current request in its guidance once and carries other pending requests in a recovery-context snapshot, selected by inbox identity rather than words.
-That snapshot lists only requests whose rows the helper was handed: a request whose row waits unread, on the lane or set aside, rides only with that row, so its words never reach the helper before the row does.
+That snapshot lists only requests whose rows the helper was handed:
+a request whose row waits unread,
+on the lane or set aside,
+rides only with that row,
+so its words never reach the helper before the row does.
 The snapshot has an explicit end marker before any refreshed review assignment: earlier requests are context, not another current command, and the complete provider input remains intact.
 The GM may explicitly cancel named pending requests for that task with `cancel_response_requests`; neither a report nor closing a task silently cancels one.
 The cancellation rides its durable guidance as a typed fact, so the helper knows which expectations ended.
@@ -480,8 +799,17 @@ No ordinary report, next-report ordering, id mentioned in prose, or punctuation 
 Multiple references in one report commit together or not at all.
 `not-yet-answered` notifies the GM and leaves the request pending; a final answer clears only its explicitly named request.
 Retries reuse the response identity and return its saved record; a correction uses a new identity and appends rather than replacing the earlier answer.
-A helper's `reply` may carry the same correlated response: the card line is then its exact answer, saved with the line's message id (`studio_responses.card_message_id`), so a report naming that response identity afterwards is the same response, kept once with one notification (`docs/card-threads.md`, "Shared cards").
-When the line is on an open card, that notification names the line, which is the person's answer to the message the request was asked for, so the GM does not write it again and the message ends on that card (`docs/task-capture.md`, "Waiting for an answer").
+A helper's `reply` may carry the same correlated response:
+the card line is then its exact answer,
+saved with the line's message id (`studio_responses.card_message_id`),
+so a report naming that response identity afterwards is the same response,
+kept once with one notification (`docs/card-threads.md`,
+"Shared cards").
+When the line is on an open card,
+that notification names the line,
+which is the person's answer to the message the request was asked for,
+so the GM does not write it again and the message ends on that card (`docs/task-capture.md`,
+"Waiting for an answer").
 An authenticated contributor may answer a named request for another task; that alone executes no effect, and its words on the card follow the shared-card rules (`docs/card-threads.md`, "Shared cards").
 Long answers stay exact in the database and use the existing overflow owner in served wakes.
 The wake has no task ref, so the originating worker's close cannot purge it.
@@ -513,8 +841,16 @@ A sender may take back or rewrite a message no turn was handed yet, and never on
 - `InboxStore.get(id)` reads one row, in flight or not, so its sender can tell where it stands.
 
 Automation uses them (`docs/automation.md`, "Deliveries"): a pause, an edit or a delete takes back a scheduled prompt the GM has not read, and a later occurrence folds into the one still waiting.
-The GM's close as done is another (`docs/task-record.md`, "One close as done"): its `drop_waiting` takes back guidance an idle helper no longer needs, first letting go a row a turn was handed and never finished with, since no turn runs to acknowledge it.
-The person's own take back of their newest message is a third (`docs/task-capture.md`, "Taking back a message"): its words leave the GM's lane while no turn was handed them, and its undo wake rides `InboxStore.enqueuePersonOnce`, with the person's origin and a once-name.
+The GM's close as done is another (`docs/task-record.md`,
+"One close as done"):
+its `drop_waiting` takes back guidance an idle helper no longer needs,
+first letting go a row a turn was handed and never finished with,
+since no turn runs to acknowledge it.
+The person's own take back of their newest message is a third (`docs/task-capture.md`,
+"Taking back a message"):
+its words leave the GM's lane while no turn was handed them,
+and its undo wake rides `InboxStore.enqueuePersonOnce`,
+with the person's origin and a once-name.
 A helper's priority notice is a fourth (`docs/report-sort.md`, "The priority notice"): a later change of its task's priority rewrites the unread notice, and a change back takes it off the lane.
 A review's findings verdict is a fifth (`docs/delivery-rigor.md`): it takes back the handoff of the very version it read, still waiting for the reviewer's turn to end (`Reviews.takeBackRead`).
 
@@ -524,7 +860,13 @@ The primitives review's P3 (person-approved 2026-09-26): a wake carries typed fa
 The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` and `ref` are the existing columns (the origin is the wake's kind for the reader), and the `payload` column holds `{v, facts, ways}` for a wake whose family has moved onto typed facts, or `{v, text}` for prose (`src/core/orchestrator/wakes.ts`, whose `WAKE_WORDS` gathers each family file's words, such as `idleWakes.ts`; the store's side is `InboxStore`).
 
 - **One renderer.**
-  `renderWake` turns an envelope into its prose, and nothing else composes a wake's sentence: the one drain (`drainWakes`, which the GM's `servedTurn` frames row by row and a helper's lane joins with `laneText`), the steer path's live steer, and the whose-turn ledger row, whose text the replay scorer matches against the served turn.
+  `renderWake` turns an envelope into its prose,
+  and nothing else composes a wake's sentence:
+  the one drain (`drainWakes`,
+  which the GM's `servedTurn` frames row by row and a helper's lane joins with `laneText`),
+  the steer path's live steer,
+  and the whose-turn ledger row,
+  whose text the replay scorer matches against the served turn.
   It is pure, so every copy is the same bytes.
   `facts.kind` names the template; a fact the host computed with a side effect (an excerpt that spills to an overflow file) is computed once, by the emitter, and carried as the fact.
 - **Byte-identical.**
@@ -539,7 +881,10 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   The tries the app makes by itself while a failed start leaves the task in line, on every sweep or when its computer's sign-ins change, are one attempt, so the dedupe keeps them to one wake.
   A start someone asks for, a failure that takes the task out of line, or an app restart begins a new one.
 - **An asked start's wait names its start.**
-  An `asked-start-waits` wake carries `attempt`, a new one for each start the GM asks for (`StartsBehind.startBehind`), so a `start_now` that ends in the same wait as the start before it still reaches the GM, as its answer said it would.
+  An `asked-start-waits` wake carries `attempt`,
+  a new one for each start the GM asks for (`StartsBehind.startBehind`),
+  so a `start_now` that ends in the same wait as the start before it still reaches the GM,
+  as its answer said it would.
 - **Migration 48** wrapped every queued row as `{v: 1, text}`; no hash changed and no published view reads the inbox.
   A payload that is not an envelope reads as the prose it is.
   Reversible: each payload back to its rendered prose, with the text's hash.
@@ -555,23 +900,52 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   Reversible: dropping the table undoes migration 49.
   A host steer on a task lane can name one too (the check watch's, and a browser return's, by its run, browser and count of returns): `enqueueSteerOnce` records it with the row, about the task, and the emitter reads `woken` before it steers.
 - **A person's Start is a wake (`person-start`).**
-  Start, a drag to Working, Start again and a host card's start-task press hold the task as Starting (`HostOps.askGmFirst`) and queue `person-start {move: "start"}` on the GM's lane with the press's `via` and `panel`.
+  Start,
+  a drag to Working,
+  Start again and a host card's start-task press hold the task as Starting (`HostOps.askGmFirst`) and queue `person-start {move: "start"}` on the GM's lane with the press's `via` and `panel`.
   A held Start bypasses the operational wake-coalescing window, so an idle GM reads it without the three-second batching delay.
-  A Start on a task assigned to the GM is held by no one and queues no `person-start`: it hands the task to the GM at once and queues `gm-task-handed` (`docs/task-graph.md`, "A task assigned to the GM"), which bypasses the window the same way.
-  With the merge decision use on, Start leaves standing merge directions for the merge offer, except one heard from the person whose item names this task's kind, which the GM cites with `direction` and `direction_item` to set merging before the task starts (`docs/delivery-rigor.md`, "Merging set at start from a direction"); otherwise only the person’s explicit words set merging for this task.
-  The GM applies the other standing directions that bear on the task with `update_task` (`direction` names each one on the history line), then `start_now`, which finishes the held Start as the person's own.
+  A Start on a task assigned to the GM is held by no one and queues no `person-start`:
+  it hands the task to the GM at once and queues `gm-task-handed` (`docs/task-graph.md`,
+  "A task assigned to the GM"),
+  which bypasses the window the same way.
+  With the merge decision use on,
+  Start leaves standing merge directions for the merge offer,
+  except one heard from the person whose item names this task's kind,
+  which the GM cites with `direction` and `direction_item` to set merging before the task starts (`docs/delivery-rigor.md`,
+  "Merging set at start from a direction");
+  otherwise only the person’s explicit words set merging for this task.
+  The GM applies the other standing directions that bear on the task with `update_task` (`direction` names each one on the history line),
+  then `start_now`,
+  which finishes the held Start as the person's own.
   The inbox row is the saved copy: after a quit the next shared tick (`resumePendingStarts`) shows the task Starting again, and the row is redelivered as every in-flight row is.
-  Once `start_now` has finished it, the start runs behind the GM's answer with the task queued (`docs/task-board.md`), so a quit before the helper begins leaves it for the next launch's ready sweep after its row is spent.
-  The app starts the task as it is, and the record's Activity says why, in each case where the GM cannot answer: its seat is paused or its lane waits out a provider outage when the press happens (typed facts, `GmAgent.cannotAnswerNow`); the turn that read the wake failed or broke; that turn ended clean without starting the task; or the row is gone.
+  Once `start_now` has finished it,
+  the start runs behind the GM's answer with the task queued (`docs/task-board.md`),
+  so a quit before the helper begins leaves it for the next launch's ready sweep after its row is spent.
+  The app starts the task as it is,
+  and the record's Activity says why,
+  in each case where the GM cannot answer:
+  its seat is paused or its lane waits out a provider outage when the press happens (typed facts,
+  `GmAgent.cannotAnswerNow`);
+  the turn that read the wake failed or broke;
+  that turn ended clean without starting the task;
+  or the row is gone.
   A busy GM is none of these: the Start waits for its turn, no timer decides, and unreadable directions hold it as they hold all new work (`docs/knowledge.md`).
-  A task that closes while its Start waits, such as one dropped from a terminal's `task stop` before the GM reads the wake, ends its Starting with the close and is never started as it is (`RecordCloses.close`, `HostOps.startPendingAsIs`).
+  A task that closes while its Start waits,
+  such as one dropped from a terminal's `task stop` before the GM reads the wake,
+  ends its Starting with the close and is never started as it is (`RecordCloses.close`,
+  `HostOps.startPendingAsIs`).
   The ready sweep skips a held Start.
   A drag to Queued that waits sends the same wake with `move: "queue"`: directions apply to the record, nothing is held, and the sweep starts the task later.
   That notification still shares the operational batching window.
 - **A queued task's first start is a wake (`ready-start`).**
   The ready sweep's first start of a task nobody asked to start shows it Starting and queues `ready-start` on the GM's lane (`docs/task-graph.md`, "A queued task's go").
   It shares the batching window, so one sweep's starts reach the GM as one turn.
-  The GM applies the bearing directions, then `start_now`, or holds the task on a direction that says when such work starts; the cases where it cannot answer start the task as it is, as for a person's Start, and a turn that held it starts nothing.
+  The GM applies the bearing directions,
+  then `start_now`,
+  or holds the task on a direction that says when such work starts;
+  the cases where it cannot answer start the task as it is,
+  as for a person's Start,
+  and a turn that held it starts nothing.
   The inbox row is the saved copy: after a quit the launch's first start or shared tick shows the task Starting again from the row, which is redelivered (`HostOps.restoreSavedStarts`).
 - **Every wake the host composes is typed.**
   The idle ladder - the nudge (`idle-nudge`,
@@ -744,17 +1118,35 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   `docs/delivery-rigor.md`).
   A computer's heavy-run line with a new choice queues `line-wait`, at most once per line in 30 minutes, including across restarts (`docs/heavy-runs.md`, "Capacity and pressure").
   A row from an older build that could not keep them is `attachments-dropped` and still says so.
-  The person's own turn, live or parked on the GM's lane, is framed the same way (`person-turn`: the person's words under `[user]`, and the pictures' copies it names in `attachments`; a parked copy carries its message's id, `askId`, so the turn that serves it judges that message).
+  The person's own turn,
+  live or parked on the GM's lane,
+  is framed the same way (`person-turn`:
+  the person's words under `[user]`,
+  and the pictures' copies it names in `attachments`;
+  a parked copy carries its message's id,
+  `askId`,
+  so the turn that serves it judges that message).
   The answer-delivery retry (`answer-missing`, `docs/task-capture.md` "Answer delivery") quotes the person's words once for the message nothing took effect after.
   It goes out once per message (once-name `answer-repair:<askId>`), skips the coalescing window, and is served alone: never batched with another row and never carried on a person's turn.
-  A message the person took back (`taken-back`, `docs/task-capture.md` "Taking back a message") is told at stage `held` as a steer into the turn that holds it, and at stage `ended` as one row of the person's origin per message (once-name `taken-back:<askId>`) listing what to undo.
-  A helper's answer to a request the GM asked for a person's message that still waits on it (`requested-response`, `AnswerDeliveryCheck.waitingOn`) is served alone the same way, so the turn that reads it reads only that message, or every message one steer's request was asked for when the steer named several (`docs/task-capture.md` "Waiting for an answer").
+  A message the person took back (`taken-back`,
+  `docs/task-capture.md` "Taking back a message") is told at stage `held` as a steer into the turn that holds it,
+  and at stage `ended` as one row of the person's origin per message (once-name `taken-back:<askId>`) listing what to undo.
+  A helper's answer to a request the GM asked for a person's message that still waits on it (`requested-response`,
+  `AnswerDeliveryCheck.waitingOn`) is served alone the same way,
+  so the turn that reads it reads only that message,
+  or every message one steer's request was asked for when the steer named several (`docs/task-capture.md` "Waiting for an answer").
   The answer of a command that outlived its turn (`command-answered`,
   `docs/gm-runaway-hardening.md`,
   "A command that does not answer") is served alone the same way while a person's message still waits on it.
-  A person's message sent while such a turn runs is parked for a turn of its own, as during the retry, and parked person words are served ahead of such an answer, with the answers left out of their batch.
+  A person's message sent while such a turn runs is parked for a turn of its own,
+  as during the retry,
+  and parked person words are served ahead of such an answer,
+  with the answers left out of their batch.
   The seams a wake reaches the GM's lane by (`GmAgent.notifyOp`, `GmHooks.notifyOp`, the ladder's `notifyOp` and `steer`) take only a typed wake.
-- **What stays prose** is what an agent wrote, never a sentence the host composed: the GM's steer and a dispatch brief - and the recorded job result the replay hands `deliverJobResult`, the one seam left wide for it.
+- **What stays prose** is what an agent wrote,
+  never a sentence the host composed:
+  the GM's steer and a dispatch brief - and the recorded job result the replay hands `deliverJobResult`,
+  the one seam left wide for it.
 - **A row an older build queued** is served as it was: prose as itself, and a `review-cap` from before its findings were typed by its `report` prose.
   The retired round caps' rows - the CI cap's `ci-cap`, the review cap's `review-cap` with the `review-verdict` facts it rode as `findings`, and an `idle-owed` held on either - still read, as an earlier count hold that places no hold, followed by the findings a review cap rode; no build since queues them.
   A known kind whose facts this build cannot word is served as data, never thrown, so one row cannot wedge its lane's drain.
@@ -767,8 +1159,17 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- The durable inbox (person-approved design `gm/data/fm3000-inbox-supervision-port-s1/report.md`; a port of gm's inbox-doorbell steering, adapted - NOT copied - to the in-process transport).
-  The `inbox` table (`src/core/storage/inboxStore.ts`) is gm_inbox generalized to a lane per recipient (gm | task id; the `supervision` lane retired with its reader, and rows a previous version parked there are reassigned to the GM's lane at boot) with ack-AFTER-handling: rows delete only when the consuming turn ends clean, failed turns release for a 90s-grace retry (3 attempts, then task lanes escalate loudly and stop; the GM's lane waits forever; since 2026-09-26 a turn the PROVIDER failed spends no attempt - "The honest retry" above), and boot resets in-flight rows (at-least-once - a rare duplicate over a silent loss), giving the cut turn's attempt back ("A turn a quit or crash cut" above).
+- The durable inbox (person-approved design `gm/data/inbox-supervision-port-s1/report.md`; a port of gm's inbox-doorbell steering, adapted - NOT copied - to the in-process transport).
+  The `inbox` table (`src/core/storage/inboxStore.ts`) is gm_inbox generalized to a lane per recipient (gm | task id;
+  the `supervision` lane retired with its reader,
+  and rows a previous version parked there are reassigned to the GM's lane at boot) with ack-AFTER-handling:
+  rows delete only when the consuming turn ends clean,
+  failed turns release for a 90s-grace retry (3 attempts,
+  then task lanes escalate loudly and stop;
+  the GM's lane waits forever;
+  since 2026-09-26 a turn the PROVIDER failed spends no attempt - "The honest retry" above),
+  and boot resets in-flight rows (at-least-once - a rare duplicate over a silent loss),
+  giving the cut turn's attempt back ("A turn a quit or crash cut" above).
   Every steer path rides it:
   the dispatch-time brief is the task's first row,
   a followup-queue backend's guidance and the person's busy-session turns are durable,
@@ -787,20 +1188,92 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   or its start has claimed it while its helper's conversation is still opening (`StudioSteer.opensNow`) - which stays on its lane and reaches the helper right after its brief,
   and `after-files` for a GM message sent while its earlier message with files is still being handed over,
   which waits on the lane behind it so the two arrive in the order sent).
-  A wake carries new information or it does not fire (interaction P0, WI-1/WI-2): a helper turn is routed only when it REPORTED - the helper `report` tool, else the turn's final message text (never a quiet look's, "A quiet look's row" above, or a priority notice's, `docs/report-sort.md`, "The priority notice"), which is its session's closing words (`turn_closed`: on Claude, the client's final assistant text, never what its earlier messages streamed), never an earlier turn's text re-sent - so an empty-text end (job result, card click) wakes nobody and the quiet watchdog covers a stuck turn; a report failing `reportPlausibility.ts` is a failed turn, never an outcome.
+  A wake carries new information or it does not fire (interaction P0,
+  WI-1/WI-2):
+  a helper turn is routed only when it REPORTED - the helper `report` tool,
+  else the turn's final message text (never a quiet look's,
+  "A quiet look's row" above,
+  or a priority notice's,
+  `docs/report-sort.md`,
+  "The priority notice"),
+  which is its session's closing words (`turn_closed`:
+  on Claude,
+  the client's final assistant text,
+  never what its earlier messages streamed),
+  never an earlier turn's text re-sent - so an empty-text end (job result,
+  card click) wakes nobody and the quiet watchdog covers a stuck turn;
+  a report failing `reportPlausibility.ts` is a failed turn,
+  never an outcome.
   Closing a task purges its lane and every wake whose `ref` names it (`InboxStore.purgeTask`, in the close's own transaction via `closeAndPurge`), a wake already in flight for a closed task is acked into a feed line, and a job outliving its task is a feed line; the replays in `tests/fixtures/replay/` pin the counts.
   A wake repeating its lane's last one (same recipient and ref: the newest row, or the newest ack inside `INBOX_DEDUPE_WINDOW_MS`) is not recorded (WI-3, `InboxStore.enqueueWake`, migration 22) - only wake paths use it; steers, briefs, and job results always `enqueue`, a job's end once by its job's id (`InboxStore.enqueueOnce`), and delivery attempts are never deduped.
-  The wake diet (P3, WI-13, `WAKE_COALESCE_MS`): the GM's drain holds the first pending wake 3s for its siblings, then drains pending operational rows as ONE turn (reports, studio failures/stalls, script-fired card choices, queued-task changes, host settles - the five families, `routeStudioEvent` the one router for everything but a report, which `sortReport` answers first); a person turn is never delayed and carries the pending rows before its `[user]` line, except a Chrome click on a GM card: that closing choice is its own person turn with the card id/title and task id, separate from pending operational wakes.
-  The `project-setup` wake, which tells how the person's explicit Start, Add project or Not now choice came out, a held `person-start {move: "start"}` and a `gm-task-handed` from the person's Start bypass that window: the person is waiting on them.
+  The wake diet (P3,
+  WI-13,
+  `WAKE_COALESCE_MS`):
+  the GM's drain holds the first pending wake 3s for its siblings,
+  then drains pending operational rows as ONE turn (reports,
+  studio failures/stalls,
+  script-fired card choices,
+  queued-task changes,
+  host settles - the five families,
+  `routeStudioEvent` the one router for everything but a report,
+  which `sortReport` answers first);
+  a person turn is never delayed and carries the pending rows before its `[user]` line,
+  except a Chrome click on a GM card:
+  that closing choice is its own person turn with the card id/title and task id,
+  separate from pending operational wakes.
+  The `project-setup` wake,
+  which tells how the person's explicit Start,
+  Add project or Not now choice came out,
+  a held `person-start {move: "start"}` and a `gm-task-handed` from the person's Start bypass that window:
+  the person is waiting on them.
   The window is read from the clock, not a wall-timer, so a replay coalesces from its own frozen clock; `coalesceMs` injects it (0 = immediate) in tests.
   A job's end reaches its owner once, on whichever computer it ran and across any restart of either (`JobEnds`, `src/core/session/conversationRules.ts`): its row stays until its owner's lane kept the end, and the lane keeps each job's end once by its id.
-  A helper's job a stop or crash cut off is its `job-exit` wake, once, saying it never exited (`quit` or `crash`); the GM's own is a feed line, not a wake (WI-13, `bootRecovery.ts`), and so is one whose task ended first.
-  So is each background task a Claude client still ran when the client ended - by itself, or let go of by the quit, here or on that computer - so its helper never waits on it: a client that ends while its computer runs on tells it at once (`interrupted: client`), and the quit marks its row stopped, which the next boot tells (`quit`); a crash leaves the row unmarked, which the next boot tells as one that may have run on (`crash`).
+  A helper's job a stop or crash cut off is its `job-exit` wake,
+  once,
+  saying it never exited (`quit` or `crash`);
+  the GM's own is a feed line,
+  not a wake (WI-13,
+  `bootRecovery.ts`),
+  and so is one whose task ended first.
+  So is each background task a Claude client still ran when the client ended - by itself,
+  or let go of by the quit,
+  here or on that computer - so its helper never waits on it:
+  a client that ends while its computer runs on tells it at once (`interrupted: client`),
+  and the quit marks its row stopped,
+  which the next boot tells (`quit`);
+  a crash leaves the row unmarked,
+  which the next boot tells as one that may have run on (`crash`).
   The replay measures `op_wakes_per_person_turn` as op TURNS (the report's "turns on operations") and still counts a person-carried escalation.
-  Operational chatter is a feed line, never an `[gm-op]` (WI-5): queued guidance going out as the next turn (a bookkeeping `note` on the task that Activity shows once per task, its newest, through `data.feedOnce`), guidance a close left undelivered (kept on the task's timeline as a `note` with `data.undelivered`, the person's words with a line saying text files rode them, never their start or full-copy path, which stay on the row for the helper alone, or, where they never reached the helper's computer, a line saying so: `withoutFiles`, which the GM's set-aside excerpt uses too), a job outliving its task, and the receipt of an interrupt the GM itself requested (fable review Q4a).
+  Operational chatter is a feed line,
+  never an `[gm-op]` (WI-5):
+  queued guidance going out as the next turn (a bookkeeping `note` on the task that Activity shows once per task,
+  its newest,
+  through `data.feedOnce`),
+  guidance a close left undelivered (kept on the task's timeline as a `note` with `data.undelivered`,
+  the person's words with a line saying text files rode them,
+  never their start or full-copy path,
+  which stay on the row for the helper alone,
+  or,
+  where they never reached the helper's computer,
+  a line saying so:
+  `withoutFiles`,
+  which the GM's set-aside excerpt uses too),
+  a job outliving its task,
+  and the receipt of an interrupt the GM itself requested (fable review Q4a).
   An ordinary note read or duplicate closure can notify its live helper author through `card-closed`; that author notification is not a gm operational wake.
   Putting a card aside writes no closing feed line and sends no author or outcome notification; reading a marked saved answer also sends no author notification.
-  Apart from Start and setup outcomes, the person's own clicks wake nobody either: the GM learns of every real person resolution - dismiss or Chrome choice - and of every click on a task card's own buttons (Start, Continue, Drop task before or after the start, Close as done, and the task board's queue and unqueue, written on the task's history with `via: "task-card"`) from the bounded "what the person did outside this conversation since your last turn" section of its next context block (`renderPersonResolutions`: one list, newest first, the newest 32 within six hours and a count of the rest); a script-fired choice is recorded with `script:` on the card row and cannot masquerade as that person resolution.
+  Apart from Start and setup outcomes,
+  the person's own clicks wake nobody either:
+  the GM learns of every real person resolution - dismiss or Chrome choice - and of every click on a task card's own buttons (Start,
+  Continue,
+  Drop task before or after the start,
+  Close as done,
+  and the task board's queue and unqueue,
+  written on the task's history with `via: "task-card"`) from the bounded "what the person did outside this conversation since your last turn" section of its next context block (`renderPersonResolutions`:
+  one list,
+  newest first,
+  the newest 32 within six hours and a count of the rest);
+  a script-fired choice is recorded with `script:` on the card row and cannot masquerade as that person resolution.
 
 ## Pictures ride the row by reference
 
@@ -810,16 +1283,33 @@ When the row is served - a prompt, a steer, a resumed task, a drained parked tur
 A helper's brief row keeps the person's pictures its task came with the same way (`docs/task-capture.md`, "Pictures stay with the task").
 A row rides at most `TURN_IMAGES_MAX` pictures; a steer's pictures past them are delivered into the task's hand-over folder while the row holds the lane, and named on it by path once they arrive, so a queued or retried row carries them as words.
 A GM steer to a task not yet placed for its start leaves those to the task's brief instead, and its row says so.
-One turn or steer serves the lane's due rows in order only as far as their pictures fit one model request (`oneRequestOfRows`, read by `StudioFacts.deliverableRows`); the rest wait, in order, for the next turn or the lane's sweep.
-A send admits its row and every row before it when it is recorded (`StudioFacts.admit`): a task in the backlog or stopped takes turns for those rows, across the bound's batches, a hand-over's wait and a reopened conversation, and for no row added after them, such as the host's own wake.
+One turn or steer serves the lane's due rows in order only as far as their pictures fit one model request (`oneRequestOfRows`,
+read by `StudioFacts.deliverableRows`);
+the rest wait,
+in order,
+for the next turn or the lane's sweep.
+A send admits its row and every row before it when it is recorded (`StudioFacts.admit`):
+a task in the backlog or stopped takes turns for those rows,
+across the bound's batches,
+a hand-over's wait and a reopened conversation,
+and for no row added after them,
+such as the host's own wake.
 A newer send extends what is admitted, and a stop or a move to the backlog ends it, leaving the rows for Start.
 The lane's sweep serves those rows on a task in the backlog too, such as once its computer is back in reach, and nothing after them.
 A new steer to a running turn waits behind due rows still on the lane rather than passing them.
 A copy that is missing or changed does not become words alone: the row stays on its lane, the feed says once that the message is waiting and which picture is unavailable, and it is served when the copy is back.
 Delivery is at least once per app message (the row is the one message; a retry never makes a second), with no promise of exactly-once provider inference.
 A model that says it takes no pictures refuses them by name (`refuseUnreadablePictures`), keeping the words and the row.
-The GM never meets that refusal for the person's own message (`GmPictures`): while its model's description says it reads words only, a message with pictures waits on the lane, steered or not, and messages without pictures go on being served.
-One host card, `card-gm-pictures-unread` "Your GM's model cannot read pictures", says so: its default moves the GM to the model that reads pictures the automatic pick would choose (host op `move-flagship` with `provider/model`), and with no such model it opens Settings.
+The GM never meets that refusal for the person's own message (`GmPictures`):
+while its model's description says it reads words only,
+a message with pictures waits on the lane,
+steered or not,
+and messages without pictures go on being served.
+One host card,
+`card-gm-pictures-unread` "Your GM's model cannot read pictures",
+says so:
+its default moves the GM to the model that reads pictures the automatic pick would choose (host op `move-flagship` with `provider/model`),
+and with no such model it opens Settings.
 The move, or a model that reads pictures picked in Settings, serves the waiting message with its pictures, and the card comes down once the lane holds no such message; another words-only model revises the card to name it.
 
 Migration 73 freezes every outstanding `card-explain` envelope as its original prose before removing the live wake kind.

@@ -1,5 +1,6 @@
 import type { ConversationPageRequest, ConversationRound } from "@shared/conversation";
-import { HELPER_WORDS } from "@shared/studioTranscript";
+import { helperName } from "@shared/helperNames";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { HELPER_FILES_TASK as TASK_ID } from "../fixtures/helperTabFiles";
@@ -137,7 +138,11 @@ test("a long conversation draws the rounds near its box and keeps Find and the r
   await frames();
   const left = anchor();
   useShellStore.getState().openHelperView(TASK_ID);
-  await expect.element(page.getByRole("textbox", { name: HELPER_WORDS.field })).toBeVisible();
+  await expect
+    .element(
+      page.getByRole("textbox", { name: m.helperFieldNamed({ helper: helperName("random") }) }),
+    )
+    .toBeVisible();
   await expect.poll(list).toBeNull();
   useShellStore.getState().closeHelperView(TASK_ID);
   await expect.poll(() => roundAt(left.id) !== null).toBe(true);

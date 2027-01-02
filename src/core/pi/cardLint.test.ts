@@ -740,10 +740,10 @@ describe("lintCardShape (both boundaries)", () => {
       ]);
     });
 
-    it("reads the marks in GM 3000's spelling too, as a helper told them before the rename writes them", () => {
-      const older = (body: string) => body.replaceAll("data-gm-", "data-gm-");
+    it("reads the marks in HeyGM's spelling too, as a helper told them before the rename writes them", () => {
+      const older = (body: string) => body.replaceAll("data-gm-", "data-inf-");
       expect(writeInGaps(older(ASKED))).toEqual([]);
-      const marked = radio("").replace("<fieldset>", "<fieldset data-gm-options-only>");
+      const marked = radio("").replace("<fieldset>", "<fieldset data-inf-options-only>");
       expect(lintCardShape(asking(marked))).toBeUndefined();
     });
 

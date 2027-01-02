@@ -6,7 +6,7 @@ import { git } from "./git";
 import { OPERATION_UNDER_WAY } from "./operationUnderWay";
 
 /**
- * The warm worktree pool (scout fm3000-warm-worktree-pool-s1, person's
+ * The warm worktree pool (scout warm-worktree-pool-s1, person's
  * board answer 2026-09-23: "Hybrid - HeyGM code, treehouse design"). A
  * closed task's working copy is not deleted: once its work is saved (the
  * kept ref, #270), it is reset clean - every tracked change and every

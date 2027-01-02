@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { openDatabase } from "@core/storage/db";
 import { seedTask } from "@core/tasks/seedTask";
@@ -16,7 +16,7 @@ import {
   summarize,
 } from "../scripts/derive-miss-candidates.ts";
 import { defaultUserDataDir } from "../scripts/dispatch-corpus/userData.ts";
-import { RELEASE_USER_DATA_FOLDER, USER_DATA_FOLDERS } from "../src/shared/userDataFolders";
+import { RELEASE_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
 import { scratchDir } from "./helpers/scratchDirs";
 import { withScratchHome } from "./helpers/scratchHome";
 
@@ -698,14 +698,8 @@ describe("miss deriver - CLI", () => {
     process.env.HEYGM_USER_DATA_DIR = "/tmp/override";
     expect(defaultUserDataDir()).toBe("/tmp/override");
     delete process.env.HEYGM_USER_DATA_DIR;
-    // The folder the release app really opens (src/shared/userDataFolders.ts),
-    // or, before the one-time move, GM 3000's (the HeyGM rename's
-    // step 10), read under a scratch home rather than this computer's.
+    // The folder the release app really opens (src/shared/userDataFolders.ts), read under a scratch home rather than this computer's.
     withScratchHome((appData) => {
-      expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
-      mkdirSync(join(appData, USER_DATA_FOLDERS.gm.release), { recursive: true });
-      expect(defaultUserDataDir()).toBe(join(appData, USER_DATA_FOLDERS.gm.release));
-      mkdirSync(join(appData, RELEASE_USER_DATA_FOLDER));
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
     });
     if (previous !== undefined) process.env.HEYGM_USER_DATA_DIR = previous;

@@ -55,7 +55,7 @@ import { setThemeViaSettings } from "./theme";
  * way a helper and the person would - through the store, a server
  * action, and a file saved on disk.
  */
-type Snapshot = Awaited<ReturnType<Window["gm"]["plugins"]["personal"]["list"]>>;
+type Snapshot = Awaited<ReturnType<Window["heygm"]["plugins"]["personal"]["list"]>>;
 
 /** The line tests/fixtures/personal/shaky/panel.tsx draws, and the one the spec saves over it. */
 const SHAKY_LINE = "steady as she goes";

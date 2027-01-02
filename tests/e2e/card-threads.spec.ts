@@ -90,7 +90,7 @@ import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * Cards as threads (person-approved 2026-09-20; the design is R4 of
- * `fm3000-card-close-decision-model-s1`). Binding evidence through the real
+ * `card-close-decision-model-s1`). Binding evidence through the real
  * path: a real GM turn, a real helper session on the mock
  * provider, the real `reply` tool and the real card chrome.
  *

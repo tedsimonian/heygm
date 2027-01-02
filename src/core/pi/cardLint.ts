@@ -620,7 +620,7 @@ function unmarkedSkipRefusal(body: string): string | undefined {
 /**
  * Consent: the mark on a question's Something else row, as a
  * refusal names it. Every hook is read in either spelling (`hasHook`), so a
- * card a helper on the other side of the HeyGM rename writes passes
+ * card a helper writes in the other spelling passes
  * too.
  */
 const WRITE_IN_MARK = "data-gm-write-in";

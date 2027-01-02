@@ -380,12 +380,12 @@ describe("ipc contract", () => {
       "gm:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
       "gm:devices:control-from-here",
-      // The approved plan for several GMs on a desktop: the list this computer
-      // keeps and the switch between them (docs/view.md, "Several GMs").
-      "gm:devices:gms",
       // Following along once this computer's GM's computer added it, at the first
       // launch (docs/view.md, "Following along").
       "gm:devices:follow-added",
+      // The approved plan for several GMs on a desktop: the list this computer
+      // keeps and the switch between them (docs/view.md, "Several GMs").
+      "gm:devices:gms",
       "gm:devices:join",
       "gm:devices:join-at",
       "gm:devices:join-held",
@@ -643,7 +643,6 @@ describe("ipc contract", () => {
       "gm:conversation:take-back",
       "gm:conversation:thread",
       "gm:converse",
-      "gm:studio:counts",
       "gm:decisions:key:remove",
       "gm:decisions:key:set",
       "gm:decisions:use:set",
@@ -869,10 +868,6 @@ describe("ipc contract", () => {
       "gm:settings:appearance:get",
       "gm:settings:cost-limit:get",
       "gm:settings:cost-limit:set",
-      "gm:settings:studio-actions:get",
-      "gm:settings:studio-actions:set",
-      "gm:settings:studio-grouping:get",
-      "gm:settings:studio-grouping:set",
       "gm:settings:current",
       "gm:settings:decisions",
       "gm:settings:decisions:set",
@@ -922,6 +917,10 @@ describe("ipc contract", () => {
       "gm:settings:sharing:report-preview",
       "gm:settings:sharing:set",
       "gm:settings:sharing:viewed",
+      "gm:settings:studio-actions:get",
+      "gm:settings:studio-actions:set",
+      "gm:settings:studio-grouping:get",
+      "gm:settings:studio-grouping:set",
       "gm:settings:summary-point:get",
       "gm:settings:summary-point:set",
       "gm:settings:usage-connection:get",
@@ -955,6 +954,7 @@ describe("ipc contract", () => {
       "gm:story:write",
       "gm:story:writer:get",
       "gm:story:writer:set",
+      "gm:studio:counts",
       "gm:task:abort",
       "gm:task:close-done",
       "gm:task:delete",
@@ -973,11 +973,11 @@ describe("ipc contract", () => {
       // Your asks (docs/task-board.md): another computer's board draws the view as the home's does.
       "gm:tasks:asks",
       "gm:tasks:board",
+      "gm:tasks:detail",
       "gm:tasks:helper",
       "gm:tasks:helper:live",
       "gm:tasks:helper:picture",
       "gm:tasks:helper:result",
-      "gm:tasks:detail",
       "gm:tasks:keys",
       "gm:tasks:opened",
       "gm:tasks:search",

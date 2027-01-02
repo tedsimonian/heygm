@@ -159,7 +159,7 @@ describe("StudioSupervisor", () => {
     expect(supervisor.facts.taskAutonomy(taskId)).toBe(true);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "gm-3000 heygm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -193,7 +193,7 @@ describe("StudioSupervisor", () => {
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "gm-3000 heygm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -479,7 +479,7 @@ describe("StudioSupervisor", () => {
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "gm-3000 heygm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -518,7 +518,7 @@ describe("StudioSupervisor", () => {
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "gm-3000 heygm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),

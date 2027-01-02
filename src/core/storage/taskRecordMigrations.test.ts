@@ -39,7 +39,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     expect(appliedVersions(db).at(-1)).toBe(16);
     db.prepare(
       "INSERT INTO repos (id, path, name, added_at, setup_kind, origin, delivery, autonomy) VALUES (?, ?, ?, ?, 'adopt', NULL, 'local-only', 0)",
-    ).run("r1", "/tmp/heygm-fixture/gm-3000", "gm-3000", 100);
+    ).run("r1", "/tmp/heygm-fixture/heygm", "heygm", 100);
     const insert = db.prepare(
       `INSERT INTO tasks (id, kind, title, prompt, repo_id, repo_dir, worktree_dir, branch, session_file, account_id, difficulty, gate_kind, gate_ref, gate_until, gate_reason, status, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -192,7 +192,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
       archived_at: number | null;
     }[];
     expect(projects.map((p) => [p.id, p.key, p.kind, p.repo_id])).toEqual([
-      ["proj-r1", "PI3", "repo", "r1"],
+      ["proj-r1", "HEYG", "repo", "r1"],
       ["scratch", "SCR", "scratch", null],
     ]);
     expect(projects.every((p) => p.archived_at === null)).toBe(true);
@@ -214,7 +214,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     };
     expect(mapped("running1")).toEqual([
       "proj-r1",
-      "PI3-1",
+      "HEYG-1",
       "work",
       "active",
       "running",
@@ -223,7 +223,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     ]);
     expect(mapped("idle1")).toEqual([
       "proj-r1",
-      "PI3-2",
+      "HEYG-2",
       "work",
       "active",
       "idle",
@@ -243,7 +243,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     // it maps straight to done/finished, its worktree flag untouched.
     expect(mapped("done1")).toEqual([
       "proj-r1",
-      "PI3-3",
+      "HEYG-3",
       "work",
       "done",
       null,
@@ -263,7 +263,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     ]);
     expect(mapped("fail1")).toEqual([
       "proj-r1",
-      "PI3-4",
+      "HEYG-4",
       "work",
       "dropped",
       null,
@@ -271,8 +271,8 @@ describe("migrations 17-19 (the task record, P0)", () => {
       "present",
     ]);
     expect(mapped("done2")).toEqual(["scratch", "SCR-3", "work", "done", null, "finished", "none"]);
-    expect(mapped("q-time")).toEqual(["proj-r1", "PI3-5", "work", "open", null, null, "none"]);
-    expect(mapped("q-after")).toEqual(["proj-r1", "PI3-6", "work", "open", null, null, "none"]);
+    expect(mapped("q-time")).toEqual(["proj-r1", "HEYG-5", "work", "open", null, null, "none"]);
+    expect(mapped("q-after")).toEqual(["proj-r1", "HEYG-6", "work", "open", null, null, "none"]);
     expect(mapped("q-gone")).toEqual(["scratch", "SCR-4", "work", "open", null, null, "none"]);
     // The park row P1 made of a deferred decision is closed by migration 28
     // (cards/tasks/agents P0): parked decisions are retired.

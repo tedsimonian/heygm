@@ -145,14 +145,14 @@ function expectEveryBodyAllowlisted(stub: StubEndpoint, appVersion: string): voi
     expect(payload).toMatchObject({
       website: "e2e-site",
       hostname: "app",
-      title: "GM 3000",
-      url: `app://gm-3000/${payload.name}`,
+      title: "HeyGM",
+      url: `app://heygm/${payload.name}`,
     });
     expect(payload.id).toMatch(DIAGNOSTIC_INSTALL_ID_PATTERN);
     expect(Number.isInteger(payload.timestamp)).toBe(true);
     // The request carries no cookie and names only the build.
     expect(headers.cookie).toBeUndefined();
-    expect(headers["user-agent"]).toBe(`gm-3000/${appVersion} telemetry`);
+    expect(headers["user-agent"]).toBe(`heygm/${appVersion} telemetry`);
   }
 }
 

@@ -1,10 +1,8 @@
 import { sep } from "node:path";
 import type Database from "better-sqlite3";
 import { PERSONAL_WORKSPACE_NAME } from "../paths";
-import { type SqliteStatement, sqliteThread } from "../storage/sqliteThread";
-import { pathsOf } from "./due";
+import type { SqliteStatement } from "../storage/sqliteThread";
 import { type Froms, foreignDataFolder, movedJson, pathRulesOf } from "./pathRules";
-import { readMoveRecord } from "./record";
 
 function columns(db: Database.Database, table: string): Set<string> {
   const rows = db.prepare(`PRAGMA table_info(${JSON.stringify(table)})`).all() as {
@@ -59,13 +57,11 @@ function taskFolderRewrites(
 }
 
 /**
- * The whole-path columns of the main database (docs/saved-data-compatibility.md,
- * "The one-time move"): a project's folder, a task's project and working
+ * The whole-path columns of the main database (docs/saved-data-compatibility.md): a project's folder, a task's project and working
  * copy and a Pi helper's session file. A task held on another computer
  * keeps its conversation file, which names that computer's file. Its project
  * folder and working copy name this Mac's, so they are rewritten with every
- * other task's (`taskFolderRewrites`). A home that already moved is repaired
- * the next time it opens (`repairMovedTaskFolders`).
+ * other task's (`taskFolderRewrites`).
  */
 export function rewriteRecordPaths(
   db: Database.Database,
@@ -97,72 +93,6 @@ export function rewriteRecordPaths(
     }
     const moved = JSON.stringify(movedJson(parsed, froms, to, fromSep));
     if (moved !== JSON.stringify(parsed)) write.run(moved, row.key);
-  }
-}
-
-/** The settings row naming the move whose repair is done, by the time in that move's record. */
-const REPAIRED_MOVE = "folder-move-repaired";
-
-/**
- * A home that already moved still names the older folder on a task held
- * elsewhere: that move skipped the row. These statements apply the same
- * rewrite from the move's record. There are none for a folder the person kept
- * or a move that has not committed.
- *
- * The repair reads every task's row, so each move is repaired once: the last
- * statement marks it, in the same transaction. The mark is in the database,
- * not in the move's record, so it stays with the rows it speaks for, and
- * older builds, which refuse a record with a field they do not know, still
- * read the record.
- */
-function movedTaskFolderRepair(userDataDir: string, db: Database.Database): SqliteStatement[] {
-  const record = readMoveRecord(userDataDir);
-  if (record?.state !== "done" && record?.state !== "committed") return [];
-  // i18n-exempt: SQL
-  const repaired = db.prepare("SELECT value FROM settings WHERE key = ?").pluck();
-  const mark = JSON.stringify(record.at);
-  if (repaired.get(REPAIRED_MOVE) === mark) return [];
-  return [
-    ...taskFolderRewrites(db, pathsOf(record.from), record.to),
-    [
-      // i18n-exempt: SQL
-      "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-      REPAIRED_MOVE,
-      mark,
-    ],
-  ];
-}
-
-/** Makes the repair (`movedTaskFolderRepair`) on the calling thread. */
-export function repairMovedTaskFolders(userDataDir: string, db: Database.Database): void {
-  const repair = movedTaskFolderRepair(userDataDir, db);
-  if (repair.length > 0) db.transaction(() => runAll(db, repair))();
-}
-
-/**
- * Makes the repair on the database thread, for a start: with the record in no
- * cache, reading every task's row held the main thread for about 2 s.
- * Nothing may read a task's folders until it answers. A thread
- * that fails keeps none of it, and the repair is then made here.
- */
-export async function repairMovedTaskFoldersOffThread(
-  userDataDir: string,
-  db: Database.Database,
-): Promise<void> {
-  const repair = movedTaskFolderRepair(userDataDir, db);
-  if (repair.length === 0) return;
-  const thread = sqliteThread();
-  try {
-    const handle = await thread.open(db.name, "");
-    try {
-      await thread.write(handle, repair);
-    } finally {
-      await thread.close(handle);
-    }
-  } catch (error) {
-    // i18n-exempt: a log line, never shown to a person
-    console.warn(`[start] the moved folders' repair runs on the main thread: ${String(error)}`);
-    repairMovedTaskFolders(userDataDir, db);
   }
 }
 

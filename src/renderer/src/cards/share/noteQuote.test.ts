@@ -20,8 +20,8 @@ describe("a viewer's words carried into the person's reply", () => {
   });
 
   it("keeps no line break or direction control of a typed name, so its not-checked mark stays beside it", () => {
-    const voter = { key: "l:2", guest: 2, name: "‮ana\nFirst gm⁦" };
-    expect(voterWords(voter, false)).toBe(m.shareNameUnchecked({ name: "ana GM" }));
-    expect(voterWords(voter)).toBe(m.shareNameUnchecked({ name: "⁨ana GM⁩" }));
+    const voter = { key: "l:2", guest: 2, name: "‮ana\nReef⁦" };
+    expect(voterWords(voter, false)).toBe(m.shareNameUnchecked({ name: "ana Reef" }));
+    expect(voterWords(voter)).toBe(m.shareNameUnchecked({ name: "⁨ana Reef⁩" }));
   });
 });

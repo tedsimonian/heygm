@@ -122,7 +122,7 @@ for (const operation of ["download", "fallback"] as const) {
         const kept = keepApp(standIn("the copy it kept"), dataDir);
         writeInstalled(dataDir, {
           service: {
-            label: "com.kunchenguid.gm3000.dev.work",
+            label: "com.kunchenguid.heygm.dev.work",
             file: join(dataDir, "agent.plist"),
           },
           app: kept,

@@ -87,14 +87,13 @@ async function commandDataDir(): Promise<string> {
 
 async function commandDataChoice() {
   const { app } = await import("electron");
-  const { chooseUserDataDir, folderSpellingFor, readPackageJsonAt } = await import("./userDataDir");
+  const { chooseUserDataDir, readPackageJsonAt } = await import("./userDataDir");
   const choice = chooseUserDataDir({
     packaged: app.isPackaged,
     env: process.env,
     hasUserDataDirSwitch: app.commandLine.hasSwitch("user-data-dir"),
     appData: app.getPath("appData"),
     readAppPackageJson: readPackageJsonAt(app.getAppPath()),
-    spelling: folderSpellingFor({ packaged: app.isPackaged, env: process.env }),
   });
   return { choice, dataDir: choice.kind === "switch" ? app.getPath("userData") : choice.dir };
 }

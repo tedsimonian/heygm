@@ -46,21 +46,12 @@ describe("the build-time Diagnostics destination", () => {
     }
   }
 
-  it("is baked from the release variables under either name", async () => {
+  it("is baked from the release variables", async () => {
     const host = "https://umami.example.test";
     const id = "11111111-2222-3333-4444-555555555555";
-    for (const prefix of ["HEYGM_", "FM3000_"]) {
-      const code = await built({
-        [`${prefix}UMAMI_HOST`]: host,
-        [`${prefix}UMAMI_WEBSITE_ID`]: id,
-      });
-      expect(code, prefix).toMatch(
-        new RegExp(`getBuildTimeUmamiHost\\(\\) \\{\\s+return "${host}"`),
-      );
-      expect(code, prefix).toMatch(
-        new RegExp(`getBuildTimeUmamiWebsiteID\\(\\) \\{\\s+return "${id}"`),
-      );
-    }
+    const code = await built({ HEYGM_UMAMI_HOST: host, HEYGM_UMAMI_WEBSITE_ID: id });
+    expect(code).toMatch(new RegExp(`getBuildTimeUmamiHost\\(\\) \\{\\s+return "${host}"`));
+    expect(code).toMatch(new RegExp(`getBuildTimeUmamiWebsiteID\\(\\) \\{\\s+return "${id}"`));
   });
 });
 
@@ -149,7 +140,7 @@ describe("createTelemetryClient", () => {
     expect(calls[0]?.url).toBe("https://a.example.com/api/send");
     expect(JSON.parse(calls[0]?.body ?? "")).toEqual(body);
     // The header names the build, the same on every install of it.
-    expect(calls[0]?.userAgent).toBe("gm-3000/1.0.0 telemetry");
+    expect(calls[0]?.userAgent).toBe("heygm/1.0.0 telemetry");
   });
 
   it("refuses, unsent, any body outside the policy - whoever built it", async () => {
@@ -178,7 +169,7 @@ describe("createTelemetryClient", () => {
       },
       {
         ...body,
-        payload: { ...payload, name: "conversation", url: "app://gm-3000/conversation" },
+        payload: { ...payload, name: "conversation", url: "app://heygm/conversation" },
       },
       { ...body, payload: { ...payload, id: "kun@example.com" } },
       { ...body, payload: { ...payload, language: "en-US" } },
@@ -213,8 +204,8 @@ describe("buildDiagnosticBody", () => {
       payload: {
         website: "site-1",
         hostname: "app",
-        title: "GM 3000",
-        url: "app://gm-3000/main_agent_turn_failed",
+        title: "HeyGM",
+        url: "app://heygm/main_agent_turn_failed",
         name: "main_agent_turn_failed",
         data: { trigger: "operation", reason: "time_limit", version: "0.1.0" },
         timestamp: Math.floor(at / 1000),
@@ -248,8 +239,8 @@ describe("buildDiagnosticBody", () => {
       at,
     ).payload as Record<string, unknown>;
     for (const swapped of [
-      { ...payload, hostname: "app", title: "GM 3000" },
-      { ...payload, url: "app://gm-3000/ios_launch" },
+      { ...payload, hostname: "app", title: "HeyGM" },
+      { ...payload, url: "app://heygm/ios_launch" },
       { ...computer, hostname: "ios", title: "HeyGM" },
     ])
       expect(diagnosticBodyViolation({ ...body, payload: swapped })).not.toBeNull();

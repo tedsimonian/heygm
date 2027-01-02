@@ -261,7 +261,7 @@
     {
       "name": "folderMove",
       "path": "src/core/folderMove",
-      "about": "The one-time move of the data folder",
+      "about": "Rewriting saved paths when a data folder moves",
       "group": "Saved state"
     },
     {
@@ -1903,11 +1903,6 @@
       "from": "main",
       "to": "devices",
       "why": "joins a home, signs in to one by its address, and names the computer"
-    },
-    {
-      "from": "main",
-      "to": "folderMove",
-      "why": "runs the one-time move"
     },
     {
       "from": "main",

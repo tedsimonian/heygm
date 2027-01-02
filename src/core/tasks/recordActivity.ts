@@ -19,6 +19,7 @@ import {
   saidPartSchema,
   verbatim,
 } from "@shared/i18n/said";
+import { inTodaysWords } from "@shared/olderWords";
 import {
   HELPER_TAB_VIA,
   type ReviewHandoffData,
@@ -333,7 +334,7 @@ export function condenseActivity(
       case "dispatched": {
         // A name the person gave is shown as given; the app's own numbered one goes by its work.
         const who =
-          typeof data.assignee === "string" && !/^(?:helper|helper)( \d+)?$/.test(data.assignee)
+          typeof data.assignee === "string" && !/^helper( \d+)?$/.test(inTodaysWords(data.assignee))
             ? data.assignee
             : undefined;
         const model =

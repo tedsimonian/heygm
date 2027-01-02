@@ -9,6 +9,7 @@ import {
   safeDisplayName,
   stripControlChars,
 } from "@shared/attachments";
+import { OLDER_GM_NAME } from "@shared/olderWords";
 import { cutText, cutTextEnd } from "@shared/textCut";
 
 /**
@@ -211,9 +212,12 @@ export const REFERENCED_FILE_GM_HINT =
 
 /** A GM's copy of cut or attached files as a helper reads it: without the hint lines. */
 export function withoutGmHint(files: string): string {
-  // Messages saved before the GM had its name open with "GM".
   return files.replace(
-    /\n\[(?:GM|GM): (?:only the part above reached you|you cannot open attached files)\.[^\]\n]*\]/g,
+    // i18n-exempt: matched in a model's text, never shown to a person
+    new RegExp(
+      `\\n\\[(?:GM|${OLDER_GM_NAME}): (?:only the part above reached you|you cannot open attached files)\\.[^\\]\\n]*\\]`,
+      "g",
+    ),
     "",
   );
 }

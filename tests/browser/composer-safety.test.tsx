@@ -9,7 +9,7 @@ import { openWindow } from "./window";
 
 /**
  * Nothing the person typed or pasted disappears without being sent
- * (fm3000-multiline-input-s1, PR 1). The test drives the real message box
+ * (multiline-input-s1, PR 1). The test drives the real message box
  * and reads what the window sent the core: a draft the app refused is still
  * in the field, the quiet line under it says why, and no turn carried it.
  * One window, as the person keeps one: each part leaves the box empty.

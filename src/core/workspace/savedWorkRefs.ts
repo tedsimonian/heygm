@@ -4,7 +4,7 @@ import { join, relative, sep } from "node:path";
 import type { SavedWorkPage } from "../storage/savedWork";
 import { git, gitFailure } from "./git";
 import { GC_LOCK, MAINTENANCE_LOCK, maySweepUnnamed } from "./gitCleanup";
-import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./workspaceService";
+import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX } from "./workspaceService";
 
 /**
  * Saved work named again (docs/task-record.md, "Saved work named again"): a
@@ -26,7 +26,7 @@ const PAGE = 2_000;
 const MAX_REFUSED = 20;
 
 /** Where the record's saves live, and no other ref does. */
-const SAVED_WORK = [KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
+const SAVED_WORK = [KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
 /** A task's id and, on an away copy's ref, the moment it moved. */
 const SAVE = /^[A-Za-z0-9_-]+(?:\/[0-9]+)?$/;
 const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;

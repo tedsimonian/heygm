@@ -91,21 +91,13 @@ export const PACKAGE_NAMES: Record<Channel, { arch: string; nix: string }> = {
   alpha: { arch: "heygm-beta-bin", nix: "heygm-beta" },
 };
 
-/** Each channel's Arch package as GM 3000 named it, which that channel's recipe replaces. */
-const GM_ARCH_NAMES: Record<Channel, string> = {
-  stable: "gm-3000-bin",
-  alpha: "gm-3000-alpha-bin",
-};
-
 function channelOf(version: string): Channel {
   return version.includes("-") ? "alpha" : "stable";
 }
 
 /**
  * Each channel is its own Arch package, and the two cannot be installed
- * together. Each takes the place of GM 3000's packages, which
- * provided gm-3000, and replaces its own channel's
- * (docs/linux-packages.md, "Arch, Omarchy and NixOS"). Each recipe names
+ * together (docs/linux-packages.md, "Arch, Omarchy and NixOS"). Each recipe names
  * its package and its channel in the app's resources folder, which the
  * update notice reads (docs/alpha.md "Updates on Linux").
  */
@@ -128,8 +120,7 @@ export function renderRecipes(input: RecipeInput): { pkgbuild: string; nix: stri
     // Arch versions take no hyphen.
     PKGVER: input.version.replace("-", "_"),
     ARCH: chipFields.arch,
-    CONFLICTS: `'heygm' 'gm-3000' '${PACKAGE_NAMES[other].arch}'`,
-    REPLACES: `'gm-3000' '${GM_ARCH_NAMES[channel]}'`,
+    CONFLICTS: `'heygm' '${PACKAGE_NAMES[other].arch}'`,
     DEBNAME: input.debName,
     URL: input.url,
     SHA256: input.sha256,

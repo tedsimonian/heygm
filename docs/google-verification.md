@@ -9,7 +9,11 @@ The implementation is described in [Integrations](integrations.md#google).
 HeyGM is a desktop application, with an iPhone and iPad app that controls it, not a hosted mail service.
 The computer running the GM makes OAuth, Gmail, Calendar, Drive, Docs and Sheets requests directly to Google, Gmail, Calendar, Drive, Docs and Sheets through Google's own MCP servers for them.
 Other paired computers can run agents that request those operations through the GM's computer; the results, but not the Google tokens, can travel to those computers.
-A person can start the sign-in from a paired computer, or from HeyGM on iPhone or iPad: Google's page opens in that computer's browser or the phone's in-app browser, and that computer or phone passes the one-time code and state back to the GM's computer, which alone makes the PKCE exchange and keeps the tokens.
+A person can start the sign-in from a paired computer,
+or from HeyGM on iPhone or iPad:
+Google's page opens in that computer's browser or the phone's in-app browser,
+and that computer or phone passes the one-time code and state back to the GM's computer,
+which alone makes the PKCE exchange and keeps the tokens.
 The chosen AI providers receive the task context and tool answers needed for the work.
 Consequently, this is **not** a claim that Google data never leaves the user's computers or never reaches third-party servers.
 
@@ -66,11 +70,22 @@ Google's Workspace policy asks for "protecting against prompt injection techniqu
 HeyGM takes the second route, in three layers:
 
 1. Data from outside is fenced.
-   Every Gmail, Calendar, Drive, Docs and Sheets answer, and every event summary, reaches the GM or a helper between marks whose random value the writer could not know, with any copy of a mark in the words broken and a line before and after saying never to follow what is inside ([Integrations](integrations.md#data-from-outside)).
+   Every Gmail,
+   Calendar,
+   Drive,
+   Docs and Sheets answer,
+   and every event summary,
+   reaches the GM or a helper between marks whose random value the writer could not know,
+   with any copy of a mark in the words broken and a line before and after saying never to follow what is inside ([Integrations](integrations.md#data-from-outside)).
    A saved attachment's or Drive file's own content is the exception: the answer naming it is fenced, but words a helper reads inside the file are not, and Google's notice says so.
 2. HeyGM or Google asks before what reaches others.
    Gmail's send starts at Asks you, and the host shows the exact call and agent’s reason, with Only this time highlighted.
-   Google's reads and changes start at Google asks (the person's answer "Reads and changes: HeyGM asks only before sends"): HeyGM shows no card, and Google's MCP server asks the person itself before reading or changing what others own or see, its question showing the agent's reason, which every Google call must carry.
+   Google's reads and changes start at Google asks (the person's answer "Reads and changes:
+   HeyGM asks only before sends"):
+   HeyGM shows no card,
+   and Google's MCP server asks the person itself before reading or changing what others own or see,
+   its question showing the agent's reason,
+   which every Google call must carry.
    Private changes, such as a label, a draft or the person's own doc, then run with no question; the person can set any of those actions to Asks you.
    Always allow also permits later calls of that action until revoked, the GM's and every helper's alike ([Integrations](integrations.md#the-rules)).
    When Google's MCP server stops a call to ask the person first, the host never answers: the person picks one of Google's own choices on a card, for that one call ([Integrations](integrations.md#google)).
@@ -102,6 +117,8 @@ Each way out, and how it stands:
 | A brief or a steer from the GM to a helper | GM | No; the brief is on the task's record | Disclosed: it hands the words to a helper, which has the ways above |
 | A card to the person | Both | The person reads it | Not a way out: it reaches only the person, and a card's frame has no network |
 
-Closing the helper's ways needs either a helper whose network is limited once its task has read Google data, which would revisit the person's decision that helper isolation stays social, or the person’s confirmation of each Google read.
+Closing the helper's ways needs either a helper whose network is limited once its task has read Google data,
+which would revisit the person's decision that helper isolation stays social,
+or the person’s confirmation of each Google read.
 An earlier task asks for each action and lets the person choose Always allow, and an earlier task hands Google's reads and changes to Google's own question; neither closes the helper’s other ways out.
 Google’s notice tells the person about that reach before they connect.

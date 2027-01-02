@@ -142,14 +142,14 @@ heygm-app-axi web-read url: description 66 characters
 heygm-card-axi emit answers_message: description 179 characters
 heygm-card-axi emit body_file: description 385 characters
 heygm-card-axi emit reply: description 67 characters
+heygm-forge-axi read fields: description 172 characters
+heygm-forge-axi read path: description 92 characters
+heygm-forge-axi write allowance: description 450 characters
 heygm-studio-axi spawn ask_id: description 109 characters
 heygm-studio-axi spawn goal: description 116 characters
 heygm-studio-axi spawn short_title: description 156 characters
 heygm-studio-axi spawn title: description 116 characters
 heygm-studio-axi spawn user_words: description 115 characters
-heygm-forge-axi read fields: description 172 characters
-heygm-forge-axi read path: description 92 characters
-heygm-forge-axi write allowance: description 450 characters
 heygm-task-axi conversation since: description 65 characters
 heygm-task-axi create basis: description 164 characters
 heygm-task-axi create blocked_by: description 65 characters
@@ -162,7 +162,7 @@ heygm-task-axi followup why: description 126 characters
 heygm-task-axi report needs_gm: description 294 characters
 heygm-task-axi report summary: description 129 characters
 heygm-task-axi settle closing_sentence: description 241 characters
-heygm-task-axi sql query: description 2044 characters
+heygm-task-axi sql query: description 2042 characters
 heygm-task-axi tasks field: description 74 characters
 heygm-task-axi update project: description 71 characters
 heygm-task-axi update repository: description 67 characters

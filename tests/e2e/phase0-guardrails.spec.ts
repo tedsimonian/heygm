@@ -72,7 +72,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
   const { page } = launched;
   const probe = await page.evaluate(() => {
     const win = window as unknown as Record<string, unknown>;
-    // The bridge under HeyGM's name, and under GM 3000's beside
+    // The bridge under HeyGM's name, and under HeyGM's beside
     // it: the same keys, and neither can be swapped out.
     let reassigned = false;
     for (const name of ["heygm", "gm"]) {
@@ -87,7 +87,6 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
       processAbsent: typeof win.process === "undefined",
       requireAbsent: typeof win.require === "undefined",
       apiKeys: Object.keys(window.heygm ?? {}),
-      olderKeys: Object.keys(window.gm ?? {}),
       repoKeys: Object.keys(window.heygm.repos),
       deviceKeys: Object.keys(window.heygm.devices),
       forgeKeys: Object.keys(window.heygm.forges),
@@ -253,7 +252,6 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "save",
     "setFile",
   ]);
-  expect(probe.olderKeys.sort()).toEqual(probe.apiKeys.sort());
   expect(probe.reassigned).toBe(false);
 });
 

@@ -67,8 +67,6 @@ export type Arch = (typeof ARCHES)[number];
 /** One platform's archive in dugite's manifest. */
 export type ManifestEntry = { name: string; url: string; checksum: string };
 const STAMP = ".heygm-source";
-/** The stamp GM 3000's tooling wrote before the rename: a tree it placed still counts. */
-const OLDER_STAMP = ".fm3000-source";
 
 export function manifestEntry(arch: Arch, cwd: string = root): ManifestEntry {
   const require = createRequire(join(cwd, "package.json"));
@@ -126,12 +124,10 @@ async function cachedArchive(entry: ManifestEntry, cacheDir: string): Promise<st
 }
 
 function isStamped(tree: string, entry: ManifestEntry): boolean {
-  return [STAMP, OLDER_STAMP].some((name) => {
-    const stamp = join(tree, name);
-    return (
-      existsSync(stamp) && readFileSync(stamp, "utf8").trim() === `${entry.name} ${entry.checksum}`
-    );
-  });
+  const stamp = join(tree, STAMP);
+  return (
+    existsSync(stamp) && readFileSync(stamp, "utf8").trim() === `${entry.name} ${entry.checksum}`
+  );
 }
 
 export function unpackTree(archive: string, entry: ManifestEntry, target: string): void {

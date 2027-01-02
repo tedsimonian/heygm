@@ -347,9 +347,8 @@ export const connectionCursorSchema = z.strictObject({
 export type ConnectionCursor = z.infer<typeof connectionCursorSchema>;
 
 /**
- * The spellings of channel names a side reads (`@shared/codeNames`; the
- * HeyGM rename, docs/connection.md "Two spellings"): `gm` for
- * `gm:cards`, `gm` for `gm:cards`. Each side writes a name in its own
+ * The spellings of channel names a side reads (`@shared/codeNames`;
+ * docs/connection.md "Two spellings"): `gm` for `gm:cards`. Each side writes a name in its own
  * spelling when the other reads it, and in `gm` otherwise; a side that says
  * nothing reads only `gm`. Open strings, so a later spelling still parses.
  */

@@ -6,19 +6,36 @@ Purge task data, the row above it, removes tasks alone and keeps projects, sign-
 ## The row
 
 The row resets the computer whose window shows it, and on a computer that controls another's GM it resets both ("From a computer that controls the GM").
-Pressing Reset turns the row into its question, as Secrets' Forget does: what it deletes, including kept working files and their size when there are any (`docs/task-retention.md`, "Keeping working files longer"), how many open card links end first and how many open tasks stop (`gm:app:reset-scope`), and that projects in the person's own folders keep every file and commit, with Purge task data named for clearing tasks only.
+Pressing Reset turns the row into its question,
+as Secrets' Forget does:
+what it deletes,
+including kept working files and their size when there are any (`docs/task-retention.md`,
+"Keeping working files longer"),
+how many open card links end first and how many open tasks stop (`gm:app:reset-scope`),
+and that projects in the person's own folders keep every file and commit,
+with Purge task data named for clearing tasks only.
 Keep everything has focus, so Enter never resets; it changes nothing and gives focus back to Reset.
 The danger button, Reset HeyGM, asks the system's own confirmation of the person at this computer, the one Secrets uses: Touch ID or the account password on a Mac, Windows Hello, or the Linux system prompt.
 Cancelling it, or a confirmation that fails, changes nothing and gives focus back to Reset; where the system has none to ask, such as an isolated folder, or a Windows PC without Windows Hello once an empty entry showed that its account has no password (`docs/secrets.md`, "Trusted approvals"), the row's question alone confirms.
 Once confirmed, the app quits and starts again.
 
 No agent can start a reset.
-`gm:app:reset` is a host channel only the window's page reaches, and the GM's side, `gm:app:reset-prepare`, and a controlling computer's ask, `gm:home-reset:start`, are program-only channels (`PROGRAM_ONLY_CHANNELS`) that neither the page nor `heygm-axi` reaches; all three are destructive exceptions in the app actions coverage (`src/shared/actionCoverage.ts`).
+`gm:app:reset` is a host channel only the window's page reaches,
+and the GM's side,
+`gm:app:reset-prepare`,
+and a controlling computer's ask,
+`gm:home-reset:start`,
+are program-only channels (`PROGRAM_ONLY_CHANNELS`) that neither the page nor `heygm-axi` reaches;
+all three are destructive exceptions in the app actions coverage (`src/shared/actionCoverage.ts`).
 The reset command and the screens below ask the system's own confirmation the same way, and the command refuses where there is none to ask.
 
 ## From a computer that controls the GM
 
-A computer that controls another computer's GM, the home, shows the row once the home lists the contract change `home-reset` (`ThisMac.homeResets`); an older home shows no row, since it cannot be reset from here.
+A computer that controls another computer's GM,
+the home,
+shows the row once the home lists the contract change `home-reset` (`ThisMac.homeResets`);
+an older home shows no row,
+since it cannot be reset from here.
 The row and its question name the home: Reset HeyGM on the home and this computer, which deletes everything HeyGM keeps on both, and the counts are the home's open tasks.
 The person confirms at this computer with its system's own confirmation, which names both computers.
 
@@ -32,7 +49,13 @@ A home that does not answer, or refuses, resets nothing on either computer: the 
 
 ### A GM with no window
 
-A home whose GM a command started (`<app> run`, at boot, by its service or behind a window opened beside it; `docs/run.md`) takes the reset in that run, as a window would, with three differences (`resetsFor`'s `endRun`, `src/main/reset/wiring.ts`):
+A home whose GM a command started (`<app> run`,
+at boot,
+by its service or behind a window opened beside it;
+`docs/run.md`) takes the reset in that run,
+as a window would,
+with three differences (`resetsFor`'s `endRun`,
+`src/main/reset/wiring.ts`):
 
 - On a Mac or Linux its own start-at-boot entry is not turned off through the service manager, whose stop would end the run partway: the run takes the entry's files away and goes on (`bootEntryOff`, `src/main/reset/ownEntries.ts`), and the mark leaves the entry to the next start too.
   On Windows the run removes its task through Task Scheduler, after the mark is written, so a removal that ended the run still leaves the next start to finish the reset.
@@ -49,15 +72,26 @@ A reset starts in three places, each confirmed by the person at this computer:
   The refusals of a folder an older name left behind and of a move in progress offer no reset, since a reset there would delete what the person is still moving.
 - **The reset command**, `<app> reset`, below.
 
-The screens and the command reset with no GM running (`resetWithoutGm`, `src/main/reset/withoutGm.ts`): the program clears what it reaches outside the folder, writes the mark, ends every program still holding a file in the folder and restarts, so the next start wipes the folder as after the row.
-What only a running GM undoes stays as a plain wipe leaves it: paired devices are not told, open tasks' stops do not run, accounts are not signed out with their providers and projects keep the settings HeyGM wrote into them.
+The screens and the command reset with no GM running (`resetWithoutGm`,
+`src/main/reset/withoutGm.ts`):
+the program clears what it reaches outside the folder,
+writes the mark,
+ends every program still holding a file in the folder and restarts,
+so the next start wipes the folder as after the row.
+What only a running GM undoes stays as a plain wipe leaves it:
+paired devices are not told,
+open tasks' stops do not run,
+accounts are not signed out with their providers and projects keep the settings HeyGM wrote into them.
 
 A screen's Reset HeyGM turns the screen into the row's question, with Keep everything focused, then asks the system's confirmation; where the system has none to ask, the question alone confirms, as on the row.
 A reset that is not confirmed goes back to the screen and says nothing was reset.
 
 ### HeyGM could not start
 
-A window start on its own folder counts itself in `<folder>.start-attempts`, beside the folder and never in it (`src/main/reset/startAttempts.ts`), once it holds the folder's lock; the count goes once a window is ready to show or the GM or the view started.
+A window start on its own folder counts itself in `<folder>.start-attempts`,
+beside the folder and never in it (`src/main/reset/startAttempts.ts`),
+once it holds the folder's lock;
+the count goes once a window is ready to show or the GM or the view started.
 A start that finds two earlier starts that never got that far shows HeyGM could not start instead of trying again (`showCouldNotStart`, `src/main/reset/couldNotStart.ts`), with Try again, which clears the count and starts the app once more, Reset HeyGM, and Quit, which leaves the count so the next start shows the screen again.
 A start with no window, a move and a run beside a command count nothing, a person's own Quit at a startup question (Linux git or sandbox, Windows Git setup) clears the count, and a reset deletes the count with the folder.
 
@@ -71,7 +105,26 @@ It refuses, changing nothing, where the system has no confirmation to ask, as on
 
 The window's program runs the reset (`runReset`, `src/main/reset/running.ts`) once the system confirmed the person, each step capped so a remote service never holds it up, and none stops the next:
 
-1. The GM undoes what its own side set up elsewhere (`prepareReset`, `src/core/reset/prepare.ts`): it ends every open card link first, so its copy, votes and notes leave the share service (a link the service cannot be reached to end lasts until its days pass; `docs/card-links.md`, "Open links"); it keeps a removal record of each paired computer no connection reaches now ("Computers out of reach"), then removes its paired phones and computers while the connection still runs, so a connected one hears it was removed; discards each open task, so its registered stops and keeps run, and waits for them and for the working copies those closes handed back to the worktree pool; removes each kept job with its own remove; undoes what it set in projects outside its folder ("Your projects"); signs out its accounts; removes its integrations, revoking a sign-in where the service offers it; and signs the built-in Tailscale device out when enabled, expiring its key so it can no longer connect (its entry stays listed in the Tailscale admin console until someone removes it there).
+1. The GM undoes what its own side set up elsewhere (`prepareReset`,
+   `src/core/reset/prepare.ts`):
+   it ends every open card link first,
+   so its copy,
+   votes and notes leave the share service (a link the service cannot be reached to end lasts until its days pass;
+   `docs/card-links.md`,
+   "Open links");
+   it keeps a removal record of each paired computer no connection reaches now ("Computers out of reach"),
+   then removes its paired phones and computers while the connection still runs,
+   so a connected one hears it was removed;
+   discards each open task,
+   so its registered stops and keeps run,
+   and waits for them and for the working copies those closes handed back to the worktree pool;
+   removes each kept job with its own remove;
+   undoes what it set in projects outside its folder ("Your projects");
+   signs out its accounts;
+   removes its integrations,
+   revoking a sign-in where the service offers it;
+   and signs the built-in Tailscale device out when enabled,
+   expiring its key so it can no longer connect (its entry stays listed in the Tailscale admin console until someone removes it there).
 2. It writes the mark beside the folder, naming every outside kind still to clear, before anything that could end this program.
 3. On the person's own folder of a flavor, the program clears what it reaches outside the folder now ("Outside the folder"), and leaves the home this computer runs work for (`leaveWorkHome`, `src/main/reset/workHome.ts`): it stops the work's run, tells that home Leave, as a device's own Leave does, so the home takes this computer off its list instead of keeping it as out of reach, and removes what was set up here for it.
    The work's working copies sit inside the data folder, so the next start deletes them with it, unmerged work included.
@@ -111,7 +164,7 @@ Then, by the mark's stage:
 The mark goes last, so a start cut off at any step carries on at the next; each step can run twice, and a fresh folder is never wiped by an old mark.
 The outside kinds are cleared once, at the start that wipes the folder, and a kind that cannot be cleared then is left: a later start may already run the fresh install, whose own Secrets, start entries and preferences a retry would delete.
 A folder renamed aside that cannot be deleted keeps the mark at `moved` for up to three starts, which delete the renamed folders and the older copies again, never the fresh folder, then the mark goes anyway.
-The older copies are the person's own folder's of a flavor alone: an older name's folder (GM 3000's), a folder a move set aside or was still building, the hand-over's throwaway profile and the move's lock files.
+The older copies are the person's own folder's of a flavor alone: a folder a move set aside or was still building, the hand-over's throwaway profile and the move's lock files.
 An isolated or chosen folder (`HEYGM_USER_DATA_DIR`, `--user-data-dir`) is wiped alone, with no older copies and nothing outside it.
 The removal record beside the folder is neither, and stays for the fresh GM.
 
@@ -124,21 +177,45 @@ A run with no window says so on its terminal and ends.
 ## Computers out of reach
 
 A paired computer the reset cannot reach - none of its connections is up, neither its work nor its window - cannot hear it was removed.
-Before removing any device, the GM writes each such computer to the removal record, `<folder>.reset-removals.json` beside the folder (`src/core/reset/removals.ts`, its one writer), readable by this account alone: its id, its name as Devices showed it, the pin of its key, and the address and checked host key of its Remote Login, if the GM reached it that way.
+Before removing any device,
+the GM writes each such computer to the removal record,
+`<folder>.reset-removals.json` beside the folder (`src/core/reset/removals.ts`,
+its one writer),
+readable by this account alone:
+its id,
+its name as Devices showed it,
+the pin of its key,
+and the address and checked host key of its Remote Login,
+if the GM reached it that way.
 The record keeps the old GM's key, used only to answer such a computer's dial with a removal.
 Phones and the computer that asked the reset are never written, and a reset that reached every computer writes no record.
 A second reset keeps the first's computers, each reset under its own key and date, up to eight resets; the running GM adds it to the record it holds, so its next save keeps both.
 
 The fresh GM (`ResetFarewells`, `src/core/devices/resetFarewells.ts`) never treats such a computer as paired:
 
-- **Its dial**: while the record waits, the connection listens even with nothing paired, and shows the newest reset's old key until the fresh GM pairs anything, so it makes no key of its own meanwhile.
+- **Its dial**:
+  while the record waits,
+  the connection listens even with nothing paired,
+  and shows the newest reset's old key until the fresh GM pairs anything,
+  so it makes no key of its own meanwhile.
   Once it pairs something, it shows its own key; an address whose dial gave up on a key it did not expect is shown the next one - its own, then each waiting reset's from the newest - from its next dial (`identityFor`, `docs/connection.md`), and an address shown an old key whose dial shows no key of its own, such as a computer's join probe, is shown its own key again.
   A waiting computer's dial shown its old key is refused, which it reads as removed at the second time in a row (`docs/devices.md`, "Remove"); one refused twice in a row that then dials no more for 30 seconds is removed, since one not removed dials again within seconds.
-- **Over Remote Login**: one the old GM reached that way has the old GM's removal asked there (`work remove --from-home`, with the old GM's pin and its id), on the Mac's own SSH and only the host key the person checked, at once, then after 1, 5 and 15 minutes and every 30 after, and at once when this computer wakes.
+- **Over Remote Login**:
+  one the old GM reached that way has the old GM's removal asked there (`work remove --from-home`,
+  with the old GM's pin and its id),
+  on the Mac's own SSH and only the host key the person checked,
+  at once,
+  then after 1,
+  5 and 15 minutes and every 30 after,
+  and at once when this computer wakes.
   Nothing of the GM's own SSH key is kept, so this works only where the person's own SSH signs in there.
 
 Each computer removed is said once on the feed and leaves the record; the last takes the record and its keys with it.
-30 days after a reset, its computers still waiting are said once on the feed to have stayed, and go from the record with that reset's key, and the connection stops listening for them: what the old GM set up there stays until the person removes it there.
+30 days after a reset,
+its computers still waiting are said once on the feed to have stayed,
+and go from the record with that reset's key,
+and the connection stops listening for them:
+what the old GM set up there stays until the person removes it there.
 Nothing answers a waiting computer while no GM runs on this computer.
 
 ## Outside the folder

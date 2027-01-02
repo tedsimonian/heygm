@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, realpath, stat, writeFile } from "node:fs/promises";
 import { builtinModules, createRequire } from "node:module";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
-import { ownHostModule } from "@shared/codeNames";
 import {
   type HostModuleKey,
   PERSONAL_CONTRACTS_MODULE,
@@ -368,16 +367,14 @@ async function rewriteImports(input: RewriteInput): Promise<{ output: string; lo
       });
       continue;
     }
-    // Another spelling's name for a host module is the same module (`@heygm/ui`).
-    const named = ownHostModule(specifier);
-    if (named === PERSONAL_CONTRACTS_MODULE) {
+    if (specifier === PERSONAL_CONTRACTS_MODULE) {
       refuse(`${where} imports "${specifier}" as a value; it is type-only (use \`import type\`)`);
     }
     if (input.kind === "server") {
       if (specifier.startsWith("node:") || builtinModules.includes(specifier)) continue;
       refuse(`${where} imports "${specifier}", which a server module cannot use (${allowed})`);
     }
-    const key = (PERSONAL_HOST_MODULES as Record<string, HostModuleKey | undefined>)[named];
+    const key = (PERSONAL_HOST_MODULES as Record<string, HostModuleKey | undefined>)[specifier];
     if (!key) {
       refuse(`${where} imports "${specifier}", which a panel cannot use (${allowed})`);
     }

@@ -6,8 +6,7 @@
  * the search path of every child it starts (src/core/hostEnv.ts), so `git`
  * in a helper's shell, and in whatever Claude's client runs, is the app's
  * own git, and every other program the computer has stays visible behind it.
- * HEYGM_GIT_DIR (or the older FM3000_GIT_DIR) names the app's git
- * tree. That git is built to be told where its parts are: these are the
+ * HEYGM_GIT_DIR names the app's git tree. That git is built to be told where its parts are: these are the
  * three variables dugite's setupEnvironment gives the app's own git calls on
  * macOS (src/core/workspace/bundledGit.ts; git.test.ts holds the two
  * together).
@@ -26,10 +25,8 @@
 #include <mach-o/dyld.h>
 #endif
 
-static const char *named(const char *name, const char *older) {
+static const char *named(const char *name) {
   const char *value = getenv(name);
-  if (value && *value) return value;
-  value = getenv(older);
   return value ? value : "";
 }
 
@@ -62,7 +59,7 @@ static int ownDir(char *out) {
 
 int main(int argc, char **argv) {
   (void)argc;
-  const char *dir = named("HEYGM_GIT_DIR", "FM3000_GIT_DIR");
+  const char *dir = named("HEYGM_GIT_DIR");
   if (*dir) {
     char binary[PATH_MAX];
     int length = snprintf(binary, sizeof binary, "%s/bin/git", dir);
@@ -80,7 +77,7 @@ int main(int argc, char **argv) {
   }
 
   /* No app git named: step aside for the next git on the search path. */
-  if (*named("HEYGM_GIT_STEPPED_ASIDE", "FM3000_GIT_STEPPED_ASIDE")) return missing();
+  if (*named("HEYGM_GIT_STEPPED_ASIDE")) return missing();
   setenv("HEYGM_GIT_STEPPED_ASIDE", "1", 1);
   char here[PATH_MAX];
   if (!ownDir(here)) return missing();

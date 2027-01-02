@@ -51,8 +51,6 @@ import type { SavedSpecification } from "../storage/taskSpecificationStore";
  */
 
 export const TASK_EXPORT_FORMAT = "heygm-tasks/1";
-/** The same lines as GM 3000 named them before the HeyGM rename: still imported. */
-const OLDER_TASK_EXPORT_FORMAT = "fm3000-tasks/1";
 
 const nullableNumber = z.number().nullable();
 const nullableString = z.string().nullable();
@@ -208,7 +206,7 @@ const askLineSchema = z.object({
 
 const headerLineSchema = z.object({
   kind: z.literal("header"),
-  format: z.enum([TASK_EXPORT_FORMAT, OLDER_TASK_EXPORT_FORMAT]),
+  format: z.literal(TASK_EXPORT_FORMAT),
   exportedAt: z.number(),
   counts: z.object({
     projects: z.number().int(),

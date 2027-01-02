@@ -10,7 +10,11 @@ A helper's search of the whole disk or the home folder is what walks into those 
 A helper names a folder instead of searching for it:
 
 - A helper's `tasks` with `projects` true lists every project's key, name and folder on the computer where the GM lives (`TaskQueryReach.projectFolder`, `src/core/tasks/taskQuery.ts`).
-- A by-key `tasks` read names `computer`, the computer the task's helper ran on, and `evidence_folder`, its evidence folder there (`StudioToolHooks.taskQueryReach`), so a file on another computer is a gap to report rather than a search.
+- A by-key `tasks` read names `computer`,
+  the computer the task's helper ran on,
+  and `evidence_folder`,
+  its evidence folder there (`StudioToolHooks.taskQueryReach`),
+  so a file on another computer is a gap to report rather than a search.
 - The helper's evidence note says to search only folders it can name, never the whole disk or the home folder (`helperEvidenceNote`, `src/core/pi/piResources.ts`).
   It sits in the per-task note, outside the helper's fixed context (`tests/helper-fixed-context.test.ts`).
 

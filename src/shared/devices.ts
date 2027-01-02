@@ -193,13 +193,6 @@ export const DOWNLOAD_COMMAND_LINK_TTL_MS = 30 * 60 * 1000;
 export const PAIRING_LINK_PREFIX = "heygm://join?";
 
 /**
- * Every scheme a pasted link may carry: HeyGM's, which this build
- * writes, and GM 3000's, which a computer from before the HeyGM
- * rename wrote and still shows. Both read the same link.
- */
-export const PAIRING_LINK_PREFIXES = [PAIRING_LINK_PREFIX, "gm3000://join?"] as const;
-
-/**
  * 32 bytes as base64url, unpadded: a link's random code, and a pin (SHA-256
  * of a public key) both have this shape.
  */
@@ -335,7 +328,7 @@ export function buildPairingLink(link: PairingLink): string {
  */
 export function parsePairingLink(text: string): PairingLink {
   const trimmed = text.trim();
-  const prefix = PAIRING_LINK_PREFIXES.find((known) => trimmed.startsWith(known));
+  const prefix = trimmed.startsWith(PAIRING_LINK_PREFIX) ? PAIRING_LINK_PREFIX : undefined;
   if (!prefix) throw new Error(`This is not a link to join HeyGM on another ${COMPUTER.one}.`);
   const query = new URLSearchParams(trimmed.slice(prefix.length));
   const parts: Record<string, string> = {};

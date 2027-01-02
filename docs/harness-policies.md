@@ -31,11 +31,36 @@ An existing Codex policy is written again in HeyGM's, and until it is, a Codex m
 ## What Claude Code and Antigravity still enforce
 
 - **The Claude Code client** reads its managed tier in every session, whatever `settingSources` says (`docs/claude-client.md`, "Access a company set up"): its `deny` and `ask` rules, its sandbox, its auto mode's own rules (`autoMode`) and the modes it accepts.
-  `claudeBypassPolicy.integration.test.ts` holds on the real client that its `deny` rules, `ask` rules, its auto mode's reviewer and, on a Mac, its sandbox keep holding in each mode the app asks for (under bypass the app passes no permission prompt, so the client refuses an action its `ask` rule holds on its own), and that its MCP server lists leave the app's own tools, an in-process server neither list names, and a helper's commands running.
-  It also measures a helper served the app's tools as commands: in auto mode the client's reviewer reads each command once and its block holds, and its sandbox refuses the commands' call to the app (`docs/axi-commands.md`, "The switch").
-  Where its sandbox lets no command out, the sandbox refuses the call a helper's command makes to the app on 127.0.0.1, so a Claude helper is then served its commands through one tool of the app's own, with no sandbox setting loosened (`docs/axi-commands.md`, "Under a sandbox policy").
-  The app carries those commands out in its own process, as it does a shell's, so the task's browser, integrations and the files a command names stay outside the sandbox's network and file rules, and the tool refuses each command that would have the app start a program outside the sandbox, as does every other way the helper holds to start a program there.
-- **Antigravity** runs its own agent loop and answers to the person's Google account and Google's terms (`docs/antigravity-client.md`); a helper's program asks before every call, and HeyGM answers each question through the action gate, with allow-once or a refusal (`docs/action-gate.md`, "Antigravity"); whatever the program refuses on its own stays refused.
+  `claudeBypassPolicy.integration.test.ts` holds on the real client that its `deny` rules,
+  `ask` rules,
+  its auto mode's reviewer and,
+  on a Mac,
+  its sandbox keep holding in each mode the app asks for (under bypass the app passes no permission prompt,
+  so the client refuses an action its `ask` rule holds on its own),
+  and that its MCP server lists leave the app's own tools,
+  an in-process server neither list names,
+  and a helper's commands running.
+  It also measures a helper served the app's tools as commands:
+  in auto mode the client's reviewer reads each command once and its block holds,
+  and its sandbox refuses the commands' call to the app (`docs/axi-commands.md`,
+  "The switch").
+  Where its sandbox lets no command out,
+  the sandbox refuses the call a helper's command makes to the app on 127.0.0.1,
+  so a Claude helper is then served its commands through one tool of the app's own,
+  with no sandbox setting loosened (`docs/axi-commands.md`,
+  "Under a sandbox policy").
+  The app carries those commands out in its own process,
+  as it does a shell's,
+  so the task's browser,
+  integrations and the files a command names stay outside the sandbox's network and file rules,
+  and the tool refuses each command that would have the app start a program outside the sandbox,
+  as does every other way the helper holds to start a program there.
+- **Antigravity** runs its own agent loop and answers to the person's Google account and Google's terms (`docs/antigravity-client.md`);
+  a helper's program asks before every call,
+  and HeyGM answers each question through the action gate,
+  with allow-once or a refusal (`docs/action-gate.md`,
+  "Antigravity");
+  whatever the program refuses on its own stays refused.
 
 A program's policy that breaks the studio is named in Settings, never loosened: HeyGM passes no setting that weakens a company's managed tier, and never runs a refused action another way.
 
@@ -51,7 +76,10 @@ Before each client starts, the session reads the managed tier with the client li
 
 It keeps the sandbox's `enabled` and `allowUnsandboxedCommands` too, which turn no mode off: `true` and `false` mean the policy requires every command to run in the client's sandbox with no way out (`sandboxesCommands`); where the sandbox cannot start, such as on Linux without bubblewrap or on a platform it does not support, and the policy leaves `sandbox.failIfUnavailable` unset, its default, the client warns and runs commands unsandboxed instead.
 
-The session then asks for the mode its role takes under the policy (`claudeRequestedMode`): bypass when allowed, otherwise auto mode for a helper, and ask-first mode for the GM and the question unless the policy accepts only its own rules.
+The session then asks for the mode its role takes under the policy (`claudeRequestedMode`):
+bypass when allowed,
+otherwise auto mode for a helper,
+and ask-first mode for the GM and the question unless the policy accepts only its own rules.
 A helper asks for the same mode whatever Studio actions is, since the action gate decides each of its calls in every client mode (`docs/action-gate.md`, "Claude"):
 
 | Policy | A helper asks for | The GM and the question ask for |
@@ -63,33 +91,77 @@ A helper asks for the same mode whatever Studio actions is, since the action gat
 `claudePermissionMode.bounded.test.ts` checks every managed tier over the four places those keys live, each absent or set to one of five values, for both roles: a session never asks for a mode its policy forbids, and asks for the one the table names.
 
 The client says which mode it runs in only in its init message, and in a status message when it moves to another; the rolling session compares that with the mode it asked for (`notePermissionMode`, `claudeRollingSession.ts`; `claudeModeVerdict`, `claudePermissionMode.ts`).
-Bypass and auto mode work; ask-first mode works for a helper that asked for auto or ask-first mode, whose action gate answers each prompt, and for a session of the app's own tools whose allow rule counts.
-A session that asked for bypass and runs in another mode met a policy its read did not hold: a helper's client moves to auto mode, and every later client of the session asks for the mode a policy turning bypass off allows.
-A client that runs in a mode that does not work after the session asked for auto or ask-first mode is treated as the policy refusing the session: a helper's turn stops and the note goes up ("A policy that turns bypass off", `docs/claude-client.md`).
+Bypass and auto mode work;
+ask-first mode works for a helper that asked for auto or ask-first mode,
+whose action gate answers each prompt,
+and for a session of the app's own tools whose allow rule counts.
+A session that asked for bypass and runs in another mode met a policy its read did not hold:
+a helper's client moves to auto mode,
+and every later client of the session asks for the mode a policy turning bypass off allows.
+A client that runs in a mode that does not work after the session asked for auto or ask-first mode is treated as the policy refusing the session:
+a helper's turn stops and the note goes up ("A policy that turns bypass off",
+`docs/claude-client.md`).
 `claudePermissionMode.bounded.test.ts` checks that verdict for every mode the client can report, every mode asked for, both roles and every managed tier above.
 
 In auto mode the client's own reviewer decides each action under the company's rules.
-An action it holds for a person's yes reaches the session's permission prompt (`canUseTool`): a helper's action gate holds it for the person's yes on a consent card ([action gate](action-gate.md), "Claude"), and a session of the app's own tools refuses it with `CLAUDE_AUTO_ASK_REFUSED_APP_TEXT`.
+An action it holds for a person's yes reaches the session's permission prompt (`canUseTool`):
+a helper's action gate holds it for the person's yes on a consent card ([action gate](action-gate.md),
+"Claude"),
+and a session of the app's own tools refuses it with `CLAUDE_AUTO_ASK_REFUSED_APP_TEXT`.
 Neither answer interrupts the turn, so the model reads why and goes on.
 
 ## Claude Code's hooks
 
-The client runs its managed tier's command hooks in every session, the app's helpers included, whatever the session's own settings say: the session's own `disableAllHooks` stops other hooks but not those, the tier's `allowManagedHooksOnly` runs only those, and the tier's own `disableAllHooks` runs none (read from the 0.3.234 SDK's client).
-Hooks given to the client with `--managed-settings` never run: that flag's tier keeps only keys that restrict, and `hooks` is not one, measured on the real client in a helper's session and with the plain command line.
+The client runs its managed tier's command hooks in every session,
+the app's helpers included,
+whatever the session's own settings say:
+the session's own `disableAllHooks` stops other hooks but not those,
+the tier's `allowManagedHooksOnly` runs only those,
+and the tier's own `disableAllHooks` runs none (read from the 0.3.234 SDK's client).
+Hooks given to the client with `--managed-settings` never run:
+that flag's tier keeps only keys that restrict,
+and `hooks` is not one,
+measured on the real client in a helper's session and with the plain command line.
 The client's `allowManagedHooksOnly` and `disableAllHooks` leave the app's own gate callbacks running, so neither turns off HeyGM's action gate or the hooks it runs.
 
 So an organization's hooks reach a Claude helper through HeyGM's `hooks` key, run by the action gate as on every model, apart from the ones the client's managed tier also holds.
-`readClaudeWorkSettings` also keeps the managed tier's command hooks (`clientHooks`, `claudeModePolicy`), and a Claude helper leaves out each organization's hook with the same event, matcher and command, which the client runs already, unless that tier sets `disableAllHooks` (`clientRunsOnce`); a tier hook marked `async`, `asyncRewake` or `once`, or limited by `if`, stops no call or only some, so it leaves nothing out.
-A hook left to the client follows Claude Code's own answers, not the gate's: a time limit or a program that cannot start (exit 126 or 127) lets the call run, its ask is not held for the person's yes under Full access, it runs beside the person's hooks rather than before them, and its stop writes no action-gate line (`docs/hooks.md`, "An organization's hooks").
-A company that keeps its hooks in Claude Code's managed settings alone has them run on Claude helpers by the client and on no other model; written again in HeyGM's policy, they run on every model, once on Claude.
+`readClaudeWorkSettings` also keeps the managed tier's command hooks (`clientHooks`,
+`claudeModePolicy`),
+and a Claude helper leaves out each organization's hook with the same event,
+matcher and command,
+which the client runs already,
+unless that tier sets `disableAllHooks` (`clientRunsOnce`);
+a tier hook marked `async`,
+`asyncRewake` or `once`,
+or limited by `if`,
+stops no call or only some,
+so it leaves nothing out.
+A hook left to the client follows Claude Code's own answers,
+not the gate's:
+a time limit or a program that cannot start (exit 126 or 127) lets the call run,
+its ask is not held for the person's yes under Full access,
+it runs beside the person's hooks rather than before them,
+and its stop writes no action-gate line (`docs/hooks.md`,
+"An organization's hooks").
+A company that keeps its hooks in Claude Code's managed settings alone has them run on Claude helpers by the client and on no other model;
+written again in HeyGM's policy,
+they run on every model,
+once on Claude.
 
 ## In Settings
 
-Settings, General shows a Claude Code policy section when a policy on the GM's computer turns permission bypass off (`ClaudePolicySection.tsx`): one read-only row says whether Claude helpers there work in auto mode or in ask-first mode, and a second appears when the GM's own tools are refused.
+Settings,
+General shows a Claude Code policy section when a policy on the GM's computer turns permission bypass off (`ClaudePolicySection.tsx`):
+one read-only row says whether Claude helpers there work in auto mode or in ask-first mode,
+and a second appears when the GM's own tools are refused.
 The window reads it over `gm:claude-policy:get` each time Settings opens; nothing in the app changes it.
-A computer that runs work reads its own Claude Code policy for the studio it runs, and a helper stopped there puts up that computer's own note (`docs/claude-client.md`, "A policy that turns bypass off").
+A computer that runs work reads its own Claude Code policy for the studio it runs,
+and a helper stopped there puts up that computer's own note (`docs/claude-client.md`,
+"A policy that turns bypass off").
 
 ## In a journey
 
-An unpackaged run with `HEYGM_CLAUDE_POLICY_FIXTURE` set reads that JSON file as the Claude organization's server-managed settings, for the GM's computer's Claude sessions and its Settings rows (`src/core/standIns.ts`); a packaged app never reads it.
+An unpackaged run with `HEYGM_CLAUDE_POLICY_FIXTURE` set reads that JSON file as the Claude organization's server-managed settings,
+for the GM's computer's Claude sessions and its Settings rows (`src/core/standIns.ts`);
+a packaged app never reads it.
 The boxed client gets the same policy through its own `--managed-settings` flag, the way an administrator's managed settings reach it.

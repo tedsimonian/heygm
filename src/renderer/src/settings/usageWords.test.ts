@@ -179,7 +179,7 @@ describe("Usage's models and places", () => {
           ],
         },
         {
-          project: { id: "p-gm", name: "gm-3000" },
+          project: { id: "p-gm", name: "heygm" },
           amount: amount(700, 2),
           kinds: [
             { kind: null, amount: amount(300, 1) },
@@ -204,14 +204,14 @@ describe("Usage's models and places", () => {
     };
     // Largest first in the unit; a tie goes by name.
     expect(listed("tokens")).toEqual([
-      ["gm-3000", "Fixes", "Other task work", "Issue reproduction"],
+      ["heygm", "Fixes", "Other task work", "Issue reproduction"],
       ["Website", "Implementation", "Plans"],
       ["Project unavailable", "Maintenance"],
     ]);
     // In dollars, what has no estimate follows what has one.
     expect(listed("usd")).toEqual([
       ["Website", "Plans", "Implementation"],
-      ["gm-3000", "Fixes", "Other task work", "Issue reproduction"],
+      ["heygm", "Fixes", "Other task work", "Issue reproduction"],
       ["Project unavailable", "Maintenance"],
     ]);
     expect(whereRows(where, "tokens", true).other).toBe(where.other);
@@ -457,7 +457,7 @@ describe("Usage's cost per task", () => {
   });
 
   it("offers each project and kind the period finished, the most tasks first, and keeps a pick the period lost", () => {
-    const gm = { id: "repo-gm", name: "gm-3000" };
+    const gm = { id: "repo-gm", name: "heygm" };
     const web = { id: "repo-web", name: "Website" };
     const task = (
       daysAgo: number,
@@ -479,7 +479,7 @@ describe("Usage's cost per task", () => {
     const since = NOW - 30 * DAY;
     const projects = costProjectOptions(tasks, since, new Set([null]));
     expect(projects.map((option) => [option.name, option.tasks])).toEqual([
-      ["gm-3000", 2],
+      ["heygm", 2],
       ["Website", 1],
       ["Project unavailable", 0],
     ]);
@@ -490,7 +490,7 @@ describe("Usage's cost per task", () => {
     ]);
     expect(costFilterValue(projects, null, "All projects")).toBe("All projects");
     expect(costFilterValue(projects, new Set(["repo-gm", "repo-web"]), "All projects")).toBe(
-      "gm-3000 and Website",
+      "heygm and Website",
     );
     expect(costFilterValue(projects, new Set(["repo-gm", "repo-web", null]), "All projects")).toBe(
       "3 picked",

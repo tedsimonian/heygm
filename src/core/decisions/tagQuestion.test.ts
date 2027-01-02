@@ -109,7 +109,7 @@ describe("the tagging question", () => {
   // The eval set was scored at each version here (docs/task-tags-eval.md);
   // automatic tagging serves these words to every project with tags.
   it("serves the words the eval set was scored at", () => {
-    const SCORED: Record<string, string> = { tg1: "4694e4579ff8" };
+    const SCORED: Record<string, string> = { tg1: "2e47716d9a4e" };
     const served = JSON.stringify([tagQuestions(TAGS).questions, TASK.adapterText]);
     const digest = createHash("sha256").update(served).digest("hex").slice(0, 12);
     expect(

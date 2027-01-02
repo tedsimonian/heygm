@@ -30,7 +30,10 @@ A project's view (`projectViewSchema`, `src/shared/tasks.ts`) carries its tags i
   Remove turns its row into one question with Cancel focused, so Enter never removes.
   The form refuses an empty name, an empty description and a name the project already has in the person's own words before anything is sent.
 - **The GM.**
-  The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends, `gm:projects:tags`, on the person's ask; its current value lists every project's tags with their descriptions and how many tasks carry each.
+  The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends,
+  `gm:projects:tags`,
+  on the person's ask;
+  its current value lists every project's tags with their descriptions and how many tasks carry each.
   The `project-tag-check` line starts or stops Check existing tasks, `gm:projects:tag-check`, on the person's ask; its current value is every project's check as `gm:projects:tag-checks` reads it.
 
 ## The tags a task carries
@@ -84,7 +87,15 @@ With no project in focus, other projects' tasks count and list under No tag.
 - **Group tasks.**
   Tasks' third header button, drawn while the panel is open, opens a menu of By status (the default), By tag and By priority; the choice is kept in the panel's store across restarts.
   By tag lists Pinned, one group per tag that has tasks, No tag, then Done · 7d (`gatheredNavGroupsOf`, `tagGroupsOf`); it has no Waiting on you group.
-  Tag groups start folded and keep each fold; inside one, rows rank by priority first, then waiting on you, working, queued and backlog, oldest first, read as in their own groups, and a task with two tags lists under both.
+  Tag groups start folded and keep each fold;
+  inside one,
+  rows rank by priority first,
+  then waiting on you,
+  working,
+  queued and backlog,
+  oldest first,
+  read as in their own groups,
+  and a task with two tags lists under both.
   A folded tag group draws a bar of one segment per task, waiting on you in blue and working in ember, that rests and presses as a folded parent task's bar does (`gatheredGroupBarOf`), and still lists its rows waiting on you under the bar (`foldedGatheredRowsOf`).
   By priority shares that machinery (`gatheredRowsOf`, `priorityGroupsOf`): Pinned, urgent, high, normal, low, then Done · 7d, each level listing every unfinished task at it once, urgent and high open until a press, each press kept (`openPriorityGroupsOf`); it needs no tags, so it is never dim.
   While a tag is pressed only its group shows, open; where no tags apply, By tag is dim with a line saying why and the list stays by status.
@@ -143,8 +154,16 @@ While a project has no tags and no form is open, Suggest tags, a small primary b
 It is a Tab stop like any button and has no window command, since a person presses it once per project.
 While the main message refuses (`mainMessageRefusal`, `src/renderer/src/app/composer.ts`), the button is held and the quiet line says why.
 
-The press sends `gm:projects:suggest-tags` (`src/shared/tagSuggestion.ts`) with the project and the words "Suggest tags for <project>" in the person's language, and the window goes home, where the words show as the person's own message.
-Any window may press it, a view on another computer included, and the press counts as the person's input like a message (`PERSON_INPUT_CHANNELS`, `docs/devices.md`, "Where the person is"); it names no project focus, since the note names the project.
+The press sends `gm:projects:suggest-tags` (`src/shared/tagSuggestion.ts`) with the project and the words "Suggest tags for <project>" in the person's language,
+and the window goes home,
+where the words show as the person's own message.
+Any window may press it,
+a view on another computer included,
+and the press counts as the person's input like a message (`PERSON_INPUT_CHANNELS`,
+`docs/devices.md`,
+"Where the person is");
+it names no project focus,
+since the note names the project.
 The home refuses an unknown or removed project, one that already has a tag, and a start before tagging is ready, answering the reason; the window says it under the button, and nothing is sent.
 The GM's turn carries the words and one note, `[tag suggestion request]` (`tagSuggestionNote`, `src/core/orchestrator/tagSuggestionNote.ts`), which the press adds and the words never do.
 The note names the project; how many tasks each check reach holds, read by `TagWork.tasksIn`; whether Tag tasks automatically asks now and who answers; and the steps.

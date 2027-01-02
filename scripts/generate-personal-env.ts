@@ -37,21 +37,9 @@ export function renderHeyGMEnv(
   if (blocks.length === 0) throw new Error("contracts.ts exports no type alias or interface");
   return (
     `${PREAMBLE}\ndeclare module "@heygm/contracts" {\n${blocks.join("\n\n")}\n}\n` +
-    OLDER_CONTRACTS_MODULE +
     STYLESHEET_MODULE
   );
 }
-
-/**
- * The same types under GM 3000's name for them (src/shared/codeNames.ts),
- * which the compiler admits as the same module, so a panel written before
- * the rename type-checks here too.
- */
-const OLDER_CONTRACTS_MODULE = `
-declare module "@gm/contracts" {
-  export * from "@heygm/contracts";
-}
-`;
 
 /** A panel's own stylesheet, as the compiler admits it: its text, by one default import. */
 const STYLESHEET_MODULE = `

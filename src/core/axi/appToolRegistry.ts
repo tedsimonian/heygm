@@ -1,5 +1,3 @@
-import { ownTaskCommand } from "./names.ts";
-
 /**
  * The task commands that carry the studio's app tools: six bridge 22 helper
  * app tools onto the task channel (`command-bridge`), and
@@ -302,14 +300,14 @@ export function appCommandDescription(def: AppToolCommandDef, verbs: readonly st
 }
 
 export function isAppToolCommand(name: string): boolean {
-  return BY_COMMAND.has(ownTaskCommand(name));
+  return BY_COMMAND.has(name);
 }
 
 export function appToolCommandSpec(
   command: string,
   table: AppToolTable = STUDIO_COMMAND_TABLE,
 ): AppToolCommandDef | undefined {
-  return table.byCommand.get(ownTaskCommand(command));
+  return table.byCommand.get(command);
 }
 
 export function appCommandForTool(
@@ -338,7 +336,7 @@ export function bridgedToolFromShellCommand(
   const rawFirst = (tokens[0] ?? "").replace(/^["']|["']$/g, "");
   const base = rawFirst.slice(Math.max(rawFirst.lastIndexOf("/"), rawFirst.lastIndexOf("\\")) + 1);
   const stripped = base.toLowerCase().endsWith(".cmd") ? base.slice(0, -4) : base;
-  const command = ownTaskCommand(stripped);
+  const command = stripped;
   if (!BY_COMMAND.has(command)) return undefined;
   const rawSecond = tokens[1]?.replace(/^["']|["']$/g, "");
   if (rawSecond && /^[a-z][a-z-]*$/.test(rawSecond)) {

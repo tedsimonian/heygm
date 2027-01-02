@@ -1,5 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { OLDER_PROMPT_OPENINGS } from "../../shared/olderWords";
 import { GM_PERSONA } from "../pi/piResources";
 import { redactDeep, redactObserveText } from "./redact";
 
@@ -209,20 +210,8 @@ describe("redactObserveText", () => {
   });
 
   it("never returns a system prompt saved under the older words", () => {
-    expect(
-      redactObserveText("You are GM 3000, the user's calm desktop first officer. Extra."),
-    ).toBe("[system prompt redacted]");
-    expect(redactObserveText("You are a helper: a background worker aboard GM 3000.")).toBe(
-      "[system prompt redacted]",
-    );
-    expect(
-      redactObserveText(
-        "You are the GM aboard HeyGM, the user's calm desktop first officer. Extra.",
-      ),
-    ).toBe("[system prompt redacted]");
-    expect(
-      redactObserveText("You are a helper: a background worker aboard HeyGM, working for the GM."),
-    ).toBe("[system prompt redacted]");
+    for (const opening of OLDER_PROMPT_OPENINGS)
+      expect(redactObserveText(`${opening}, and more. Extra.`)).toBe("[system prompt redacted]");
   });
 });
 

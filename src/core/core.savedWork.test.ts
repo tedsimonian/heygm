@@ -20,7 +20,7 @@ import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
 import { cleanupsSettled, git } from "./workspace/git";
 import { seedProject } from "./workspace/seedProject";
-import { awayCopyRefFor, keptRefFor, OLDER_KEPT_REF_PREFIX } from "./workspace/workspaceService";
+import { awayCopyRefFor, keptRefFor } from "./workspace/workspaceService";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -97,7 +97,7 @@ it("makes the saved-work refs a move left behind again at launch, and never move
   userDataDir = scratchDir("heygm-saved-work-");
   quotaDir = quotaFixture("heygm-saved-work-quota-");
   process.env.PI_OFFLINE = "1";
-  const older = `${OLDER_KEPT_REF_PREFIX}older`;
+  const older = keptRefFor("older");
   const away = awayCopyRefFor("twice", 7);
   const shopSaves = await projectWith(join(before, "shop"), [
     keptRefFor("twice"),

@@ -5,7 +5,6 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AXI_ADDRESS_ENV, AXI_BASH_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../../src/core/axi/channel.ts";
-import { ownTaskCommand } from "../../src/core/axi/names.ts";
 import { AXI_KEY_HEADER } from "../../src/core/axi/protocol.ts";
 import type { TaskShell } from "../../src/core/session/session.ts";
 
@@ -24,9 +23,6 @@ const TASK_CHANNEL_ENV = [
   AXI_KEY_ENV,
   AXI_VERSION_ENV,
   AXI_BASH_ENV,
-  "FM3000_AXI_ADDRESS",
-  "FM3000_AXI_KEY",
-  "FM3000_AXI_VERSION",
 ];
 
 /**
@@ -99,7 +95,7 @@ export async function openCaseChannel(dir: string, version: string, run: CaseCom
     }
     const form = new URLSearchParams(Buffer.concat(chunks).toString("utf8"));
     try {
-      return await run(ownTaskCommand(form.get("tool") ?? ""), form.getAll("arg"), form.get("cwd") ?? "");
+      return await run(form.get("tool") ?? "", form.getAll("arg"), form.get("cwd") ?? "");
     } catch (error) {
       return refused(error instanceof Error ? error.message : String(error), "FAILED");
     }

@@ -36,13 +36,6 @@ export const MANAGED_FILES: readonly ManagedFile[] = [
   { path: "tsconfig.json", content: PERSONAL_TSCONFIG_JSON },
 ];
 
-/**
- * Managed files the app no longer ships, removed at the next seed:
- * `gm-env.d.ts` is `heygm-env.d.ts` since the HeyGM rename,
- * and the two side by side would declare every type twice.
- */
-export const RETIRED_MANAGED_FILES: readonly string[] = ["gm-env.d.ts"];
-
 export type SeedResult = {
   /** The directory (or its git repo) did not exist before this boot. */
   created: boolean;
@@ -93,16 +86,6 @@ export async function seedPersonalWorkspace(options: SeedOptions): Promise<SeedR
     await writeFile(target, file.content, "utf8");
     healed.push(file.path);
   }
-  // Only with the default managed set, whose files replaced them.
-  const retired: string[] = [];
-  if (managed === MANAGED_FILES)
-    for (const path of RETIRED_MANAGED_FILES) {
-      const target = join(dir, path);
-      if ((await readFile(target).catch(() => null)) === null) continue;
-      await rm(target, { force: true });
-      // Committed only when the repo held it; an untracked copy just goes.
-      if (await git(dir, ["ls-files", "--", path]).catch(() => "")) retired.push(path);
-    }
   if (options.skillsSourceDir !== undefined) {
     const skills = await seedWorkspaceSkills({
       sourceDir: options.skillsSourceDir,
@@ -113,12 +96,12 @@ export async function seedPersonalWorkspace(options: SeedOptions): Promise<SeedR
       log(`personal workspace: no source for skills ${skills.missing.join(", ")}`);
     }
   }
-  const written = [...healed, ...retired];
+  const written = healed;
   if (written.length === 0) return { created, healed };
   const commit = () =>
     commitHeal(dir, written, {
       created,
-      changed: healed.length > 0 || retired.length > 0,
+      changed: healed.length > 0,
       log,
     });
   if (options.commitLater && !created) options.commitLater(commit);

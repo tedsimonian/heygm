@@ -5,6 +5,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -32,7 +33,6 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
-import { pathsOf } from "../folderMove/due";
 import { rewriteDatabases } from "../folderMove/rewrite";
 import { recordUnpushed, unpushedCommits } from "../orchestrator/checkedOutHead";
 import { helperCardPicturesDir } from "../paths";
@@ -80,8 +80,7 @@ placedWorldHooks({
 });
 
 /**
- * The home's one-time move into HeyGM's folder (docs/saved-data-compatibility.md,
- * "The one-time move"), for a project's folder: with the home stopped, the
+ * A move of the home's folder, for a project's folder: with the home stopped, the
  * folder is copied to a new one, the older one staying as it was, and the
  * move's own rewrite re-points the home's records, including a task held on
  * another computer. Answers the new folder.
@@ -94,7 +93,7 @@ async function moveProjectFolder(
   const { userData } = at.home().paths;
   await at.restartHome(() => {
     cpSync(from, to, { recursive: true, verbatimSymlinks: true });
-    rewriteDatabases(userData, pathsOf(from), to);
+    rewriteDatabases(userData, [from, realpathSync(from)], to);
   });
   return to;
 }
@@ -1050,7 +1049,7 @@ describe("a task that runs on a computer that runs work", () => {
   // An earlier task started on the Mac mini before its home moved GM
   // 3000's folder into HeyGM's. A reviewed open_change read the branch
   // in the older folder's copy of the project, which never received it:
-  // "git -C .../gm-3000/fleet/heygm rev-parse heygm/task-68b12f57
+  // "git -C .../heygm/fleet/heygm rev-parse heygm/task-68b12f57
   // ... unknown revision". The move now rewrites the task's record of this
   // Mac's project folder, and the open still reads the project's folder now.
   it("opens a reviewed change from the project's folder once the home's folder has moved, never from the older copy", async () => {

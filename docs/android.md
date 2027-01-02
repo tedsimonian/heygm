@@ -20,7 +20,10 @@ The person's phone principles hold on both phone apps (`docs/principles.md`):
 
 ### Approved exceptions
 
-Each feature the person approved for the iPhone beyond the desktop has an Android form, built in Phase 3, except the sample, which Phase 1 builds so Play's reviewers can see the app without a computer:
+Each feature the person approved for the iPhone beyond the desktop has an Android form,
+built in Phase 3,
+except the sample,
+which Phase 1 builds so Play's reviewers can see the app without a computer:
 
 | iPhone | Android |
 | --- | --- |
@@ -85,7 +88,13 @@ Each time Your computer opens, the app comes to the front or the network changes
 Each kept computer keeps its own session while the app runs, so its cards and card drafts wait for it while another shows, and its own tab, open record and message draft, kept by its pin; only the shown computer's connection stays open.
 Leave and Forget act on the computer their question named; forgetting the shown one shows the computer shown most recently next, or the first screen when none is left.
 A computer that removes the phone is forgotten alone: while another is kept, that one shows with a line saying the removed one removed this device; otherwise the removed screen shows as before.
-A GM moved to another computer (`docs/devices.md`, "Moving the GM") is followed as the iPhone follows it (`PhoneHomeMove`): each welcome names its home's number, a phone keeps the highest it heard and refuses a welcome with a lower one, and the live frame `gm:home:moved` with a higher number puts the new home's addresses first, keeps the old ones behind them and the same pinned key, and ends the connection so the next dial reaches the new home.
+A GM moved to another computer (`docs/devices.md`,
+"Moving the GM") is followed as the iPhone follows it (`PhoneHomeMove`):
+each welcome names its home's number,
+a phone keeps the highest it heard and refuses a welcome with a lower one,
+and the live frame `gm:home:moved` with a higher number puts the new home's addresses first,
+keeps the old ones behind them and the same pinned key,
+and ends the connection so the next dial reaches the new home.
 `PhoneHomeMoveTest` checks that rule on `PhoneHomeMove` across every sequence of up to four welcomes and moves, and two of its examples check that the session refuses a lower welcome and follows a move.
 The Settings button tells TalkBack the computer shown and its reach, as Your computer's row in Settings reads, such as Test Mac mini · Live.
 The `homes` part (`HomesJourney`) joins the test home and a second real home (`tests/helpers/phoneSecondHome.ts`) by its pasted link, checks each shows only its own cards, follows the other computer's mark as its home goes offline and back with no switch, switches with Enter, keeps both through a relaunch and leaves each in turn to the first screen; `PhoneKeptMacsTest` checks the list's order across every sequence of up to five joins, shows and forgets of three computers, and `JoinedStoreTest` the saved list and the move from `joined.json`.
@@ -127,7 +136,13 @@ A join by link that fails before any route answers its preflight, from a link ca
 Coming back from the sign-in page without signing in, while no computer is kept, turns it back off and forgets the link.
 
 The phone tells the computer it shows whether it is on Tailscale (`PhoneTailscaleReporter`; `docs/devices.md`, "Who is on Tailscale"): whether Tailscale in this app runs, and whether the phone holds an address in `100.64.0.0/10` on a VPN tunnel interface (`tun*`), which only the Tailscale app gives it.
-It sends `gm:devices:phone-tailscale`, a read, so a view-only phone sends it too, at each welcome of a computer whose welcome lists `phone-tailscale`, then again whenever its reading changes, looking every 15 seconds, and nothing while the device is still starting.
+It sends `gm:devices:phone-tailscale`,
+a read,
+so a view-only phone sends it too,
+at each welcome of a computer whose welcome lists `phone-tailscale`,
+then again whenever its reading changes,
+looking every 15 seconds,
+and nothing while the device is still starting.
 `PhoneTailscaleTest` and `TailscalePairingTest` in the kit hold the status mapping, the address rule, the dial round's lead, the report, and the never-twice join rule: every combination of the direct join's outcome, whether its preflight answered, whether Tailscale is on and running, the link's addresses and the Tailscale pairing's outcome, and, through the real transports, a link whose direct pairing reached the computer and then broke; the `tailscale` part (`TailscaleJourney`) joins the test home through a stand-in device (`PhoneTailscaleStandIn`) whose SOCKS5 port is real, and checks the offer, Live over Tailscale, the device list, the section's states and a direct route winning over Tailscale.
 On that direct link the journey holds the device's turn (`tailscaleTurn` of `PhoneHome`) until the direct answer arrives, since an emulator can bring one up to 1.8 s after the round began, past the lead; a device dialed without its turn, or still dialed once the direct answer won, fails the journey's count, and `PhoneTailscaleTest` holds the lead's length.
 
@@ -136,24 +151,56 @@ On that direct link the journey holds the device's turn (`tailscaleTurn` of `Pho
 The first screen says the app works with HeyGM on a computer, links the downloads page, and offers **Look around a sample**, which opens a made-up computer, as on the iPhone (`docs/ios.md`, "The sample").
 `PhoneSampleHome` in the kit answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity.
 Its words are the catalog's `phoneSample*` messages in the phone's language, its data is the iPhone's three cards and four tasks, and it dials nothing and keeps nothing: no key in Android Keystore, no saved computer, no notification ask and nothing in the home screen widget, which keeps saying no computer is joined.
-Answering a card takes it off the stack and moves its task to Done; a reply under a card joins its thread; a message to the GM gets one fixed reply saying it stayed on the phone; a started task's Helper tab reads an empty session; any other ask is refused with a line saying the sample cannot do it.
+Answering a card takes it off the stack and moves its task to Done;
+a reply under a card joins its thread;
+a message to the GM gets one fixed reply saying it stayed on the phone;
+a started task's Helper tab reads an empty session;
+any other ask is refused with a line saying the sample cannot do it.
 A line under the bar says it is a sample with **Leave the sample**, Settings' Your computer row reads Sample computer · Sample, and Your computer shows only the sample with the same control, which has focus as the page opens from a keyboard, while Enter or Space on the sheet itself leaves after a tap has put the phone in touch mode; leaving, or joining a computer, returns to the first screen, and opening it again starts over.
 The first screen itself holds focus as it opens, so a hardware keyboard's first Tab rings the downloads link, then the three ways in (scan, paste and join by its address) and the sample row.
 Each way in and the sample row, here and under Add another computer, ends in a Settings row's arrow (`RowChevron`), which points the way a line reads: right, and left in a right-to-left language such as Arabic, as the iPhone's row chevron does; `PhoneScreensTest` reads each arrow's way from the drawn pixels in English and Arabic.
 Play's reviewers open the sample from the first screen, since the app needs no sign-in.
-The `sample` part (`SampleJourney`) drives it from the first screen, by keys, through a message, a card, Tasks, a refused move, a task's Helper tab, Activity, Settings and both ways out; it reads the downloads link's address without visiting the site.
+The `sample` part (`SampleJourney`) drives it from the first screen,
+by keys,
+through a message,
+a card,
+Tasks,
+a refused move,
+a task's Helper tab,
+Activity,
+Settings and both ways out;
+it reads the downloads link's address without visiting the site.
 
 ### Home
 
 Home is the row of cards:
 one card shown with its neighbours' edges beside it and a pager under it,
 which on a compact phone stands as a pill beside the message box (`docs/android/reading-nearly-full-screen.md`).
-A computer whose GM has not had its first turn shows the stage greeting on the empty Home stage, read from `gm:app:first-run` (`PhoneFirstRun`, `StageGreeting.kt`), as the iPhone does (`docs/first-launch.md`, "The stage greeting"): a starter's press, or Enter once Tab reaches it, puts its words in front of anything typed in the message box and focuses it, sending nothing.
+A computer whose GM has not had its first turn shows the stage greeting on the empty Home stage,
+read from `gm:app:first-run` (`PhoneFirstRun`,
+`StageGreeting.kt`),
+as the iPhone does (`docs/first-launch.md`,
+"The stage greeting"):
+a starter's press,
+or Enter once Tab reaches it,
+puts its words in front of anything typed in the message box and focuses it,
+sending nothing.
 Each card's body runs the generated card runtime in its own Android System WebView page, served from the app's assets with no network; the card shown keeps its page, and its neighbours keep theirs only on a phone whose memory class is 192 MB or more.
 Those pages stay loaded while another tab shows on a compact window, as the iPhone keeps its card bodies, so each card comes back with what it drew (`CardBodyKeeper`); a page whose card leaves the stage or the row's window closes.
-A sideways swipe anywhere on the card pages the row, except one that starts on the body's own sideways controls, as on the iPhone (`docs/ios.md`): a document-start script in the body's frame reports the rectangles of sliders, canvases, draggable elements, elements whose `touch-action` keeps sideways panning or whose cursor grabs, and sideways scrollers, which the trusted page passes on in the view's pixels (`CardBody`).
+A sideways swipe anywhere on the card pages the row,
+except one that starts on the body's own sideways controls,
+as on the iPhone (`docs/ios.md`):
+a document-start script in the body's frame reports the rectangles of sliders,
+canvases,
+draggable elements,
+elements whose `touch-action` keeps sideways panning or whose cursor grabs,
+and sideways scrollers,
+which the trusted page passes on in the view's pixels (`CardBody`).
 A drag that starts inside one of them and goes sideways stays the body's, so the control moves and the row stays; one that goes up or down still scrolls the card.
-Chromium sets a range input to wherever a touch lands on it as the touch starts, while the iPhone's WebKit moves a slider only for a touch that starts on its thumb, so a touch that lands on a slider reaches the body only once its drag goes sideways or the finger lifts, and a drag up or down from it scrolls the card and leaves the slider's value (`CardBodyTouches`).
+Chromium sets a range input to wherever a touch lands on it as the touch starts,
+while the iPhone's WebKit moves a slider only for a touch that starts on its thumb,
+so a touch that lands on a slider reaches the body only once its drag goes sideways or the finger lifts,
+and a drag up or down from it scrolls the card and leaves the slider's value (`CardBodyTouches`).
 Android has no content world of its own for that script, so it runs beside the body's scripts, which can change only the rectangles and slider marks it reports.
 The WebView at times keeps a stale list of an element's children in the page's or the body's accessibility tree once they are built, so words on screen never reach TalkBack or a journey's reads.
 So the page passes `rebuildsAccessibility` with the mount, and as the body first reports drawn the page and the body's bridge (`rebuildAccessibility` on `initialize`) each set and restore `aria-hidden` on their root element, which makes Chromium rebuild that document's accessibility tree; nothing on screen changes.
@@ -162,14 +209,32 @@ It counts only while the card is at the front of the row, its page loaded and it
 WebView runs a body's frame on its page's thread and every page of the app on one renderer, so a body whose script loops stops its page answering, and so can another page's long script.
 In the body's place the stopped card says it stopped responding, says its choices use the last saved answers when the body gave any, and offers Retry, which builds the body again from the card's draft; it stays stopped through a new look or a renderer Android ended until Retry or a new version of the card, as the iPhone keeps a body by its offer.
 A stopped card keeps no page while another tab shows on a compact window, so its body is built again when Home comes back.
-A block of text to take out shows the bridge's Copy in its corner, as on the iPhone (`docs/card-authoring.md`, "Text to take out"); a tap copies its shown text through the WebView, and where the WebView refuses the copy the page hands the text to the `ClipboardManager` inside the person's own tap (`copy` in `CardBody`).
+A block of text to take out shows the bridge's Copy in its corner,
+as on the iPhone (`docs/card-authoring.md`,
+"Text to take out");
+a tap copies its shown text through the WebView,
+and where the WebView refuses the copy the page hands the text to the `ClipboardManager` inside the person's own tap (`copy` in `CardBody`).
 A choice or reply on a stopped card carries the body's last answers as a fallback reading with the gap `no-fresh-reading`, and a stopped body that gave none says the card is not ready and sends nothing until Retry.
 While an accessibility service such as TalkBack is on, a body starts its WebView's accessibility before its page loads: Android System WebView 133 remembers which nodes it shows as leaves by their memory address and forgets them only when a node's children change in a WebView whose accessibility has started, so a body started later could take a closed body's answers and read as its title alone (`PressWebView`; the Android check's `card-body-read` part).
-A card keeps one 48 dp bar in place, as the iPhone does (`CardBar`): its kind, a review finding, the quick mark, its task's key, where its helper runs, a shared card's count of what came in from its link and the card menu ("Sharing a card as a link" below), Report's flag on a card the GM or a helper wrote ("Reporting a model's words" below) and the minus that puts it aside, all centred on one line.
+A card keeps one 48 dp bar in place,
+as the iPhone does (`CardBar`):
+its kind,
+a review finding,
+the quick mark,
+its task's key,
+where its helper runs,
+a shared card's count of what came in from its link and the card menu ("Sharing a card as a link" below),
+Report's flag on a card the GM or a helper wrote ("Reporting a model's words" below) and the minus that puts it aside,
+all centred on one line.
 The task's key opens that task's record when the board holds the task, as the iPhone's does, and reads as words otherwise.
 Under the bar, a card that declares its risk shows the seven dots in their levels' colors, and a press opens a sheet with each dimension's level and why (`CardRiskDots`).
 Under the title, a card revised since it opened says when and how many parts changed, and a card made from the person's words says who asked and when, the words in a bubble folded past two lines, its label opening the card those words answered (`CardAskedLine`, the kit's `PhoneAsked`).
-A merge card lists under its body the steps only the person can take, then the steps the studio starts after the merge, in one box (`CardSteps`, the kit's `PhoneCard.personSteps` and `afterMerge`); a plan card lists them above its body, unless its body draws its own steps.
+A merge card lists under its body the steps only the person can take,
+then the steps the studio starts after the merge,
+in one box (`CardSteps`,
+the kit's `PhoneCard.personSteps` and `afterMerge`);
+a plan card lists them above its body,
+unless its body draws its own steps.
 A card with a browser attached says, over its thread's latest line, the site and who drives it, read from its task's record, and Open browser says to do it on the computer, where the browser runs (`CardBrowserStrip`, the kit's `browserLine`).
 The line reads that record again each time the board shows a change to its task and each time the computer comes in reach, so it shows whatever order the first reads answer in.
 `CardBrowserLineTest` answers the first reads in every order and checks the line after each, then drops the connection and checks it again.
@@ -213,7 +278,11 @@ A press on it, or Ctrl+backslash, turns the card over to its back (`CardBack`): 
 Card starts with an arrow pointing toward the face it turns back to: left, and right in a right-to-left language such as Arabic, as the iPhone's `chevron.backward` does (`BackChevron`); `CardBackTest` reads its way from the drawn pixels in English and Arabic.
 The back's foot keeps the answers count and its stepper, and a step from the back turns the card to its face, where the question is; Ctrl+J and Ctrl+Shift+J step only while the face shows, as on the iPhone.
 Each line of the thread names who wrote it in their color and the time it came, or Sending… while the computer has not carried a reply yet, then its words, the app's own in the quiet color, as the iPhone's `PhoneThreadMessage` draws it.
-A web address in its words is a link, a line another helper wrote names it under the words, and the settings a reply carried fold into one line, ending in its arrow as on the iPhone, that opens to each key and value (the kit's `PhoneLinkedWords` and `PhoneThreadSettings`).
+A web address in its words is a link,
+a line another helper wrote names it under the words,
+and the settings a reply carried fold into one line,
+ending in its arrow as on the iPhone,
+that opens to each key and value (the kit's `PhoneLinkedWords` and `PhoneThreadSettings`).
 A card its author ended carries the computer's own line saying so among its thread's lines by when it ended (`PhoneCard.messages`), so a line written after it reads under it; the line reads in the app's language from the fact saved beside it (`PhoneCard.endedLine`).
 A live ask to keep a secret has a back from the start: its face holds no plain field beside the masked ones, and Chat leads its choices and turns it to its back with the caret in the back's field, as Chat opens the Mac's thread.
 A caret in the reply field of the side turning away goes on to the other side's field, and so does a hardware keyboard's focus anywhere on that side; a touch turn with nothing focused leaves the keyboard down.
@@ -225,12 +294,18 @@ Lines that come while the reader's own scroll is under way, a finger still dragg
 While the reply on a card's face or its back, or a text box in its body, holds the on-screen keyboard, the pager and the message box step aside, the box keeping its draft and photos, and the card grows down to the keyboard; they come back as the keyboard closes.
 The card's scroller keeps the field wholly in view with 16 dp under it wherever its shown height holds both (`PhoneTyping.rest`), and a person's own scroll while typing stays where they put it; the reply sits above the card's choices, so it always has room to rest by that margin.
 A reply holding the keyboard grows no taller than the card shows, scrolling its own lines past that.
-While the reply holds the software keyboard with words or a photo in it, the card's choices and Got it draw quiet in their places and a tap on one only puts the keyboard down, as the iPhone's do, so a tap meant for send never decides the card.
+While the reply holds the software keyboard with words or a photo in it,
+the card's choices and Got it draw quiet in their places and a tap on one only puts the keyboard down,
+as the iPhone's do,
+so a tap meant for send never decides the card.
 While a field types in a card that runs past its scroller, the card runs 16 dp further at its end, so a field at the foot can rest with that margin too.
 The body's focused text box comes from a script WebView starts in every frame of the card's page, as the iPhone's `CardFocus` reads it (`CardBody.FOCUS`); the trusted page adds where the frame sits and passes it to native code.
 On a phone on its side the keyboard leaves Home about two lines, so while it is up there the status bar, the bar, the reach line and the focus row step aside too, as an iPhone on its side shows no status bar, the pager steps aside, the card drops the 8 dp above and under it, and the message box drops its update controls and grows to two lines at most; a swipe from the screen's edge shows the status bar for a moment.
 Turning the phone makes the window again, and a reply that held the keyboard as it turned takes it back in the new window.
-While a card's reply or the message box holds the software keyboard, a keyboard-down button sits inside the field just before send, on send's center line, as the iPhone's does (`PhoneHideKeyboard.swift`).
+While a card's reply or the message box holds the software keyboard,
+a keyboard-down button sits inside the field just before send,
+on send's center line,
+as the iPhone's does (`PhoneHideKeyboard.swift`).
 That button, a flick or pull down anywhere on the card's face or back, a tap on the head of either side and Back each put the keyboard down and keep the typed words; only a finger's drag counts, never the card following the caret, and a press held for text selection or a sideways swipe to the next card is no pull (`KeyboardDown.kt`).
 The focus then returns to the workspace, so its keys keep working.
 Android 16 can lose the keyboard of a field that takes the focus about three quarters of a second after the keyboard closed, and then ignores every further ask until it is told to hide it, so when a field's keyboard is down 0.7 s after the field took the focus, the app hides and shows it once; a keyboard the person closes after that stays closed (`KeyboardComesUp.kt`).
@@ -254,7 +329,20 @@ Each press shows the first new card in the stack's order that it has not shown o
 The walk starts over, as the row's place does, when Home's row is built again, such as after another tab showed on a compact window.
 When the shown card leaves the row, an unread card comes up first, else the card after it, else the one before it, by the Mac's rule (`PhoneCardDeparture`).
 The row knows its shown card by the page its pager last measured, since the pager moves a card's page to its new place only at its next measure, so a row that shrinks and has its cards replaced before it draws again still brings the first new card up.
-A closed card the computer opens again (`gm:cards:show-past`, heard as `past_card_shown`), or one a task record opens ("Tasks, Activity and the record"), is read with `gm:cards:past` into `PhoneSession.pastCards` and then shown, standing alone on Home, read-only, as the iPhone's past card does (`PastCard.kt`): the Past mark, how it ended and when, the answers and the words its closing choice sent, its thread as it closed, and its choices with no press, the one chosen drawn with an accent edge.
+A closed card the computer opens again (`gm:cards:show-past`,
+heard as `past_card_shown`),
+or one a task record opens ("Tasks,
+Activity and the record"),
+is read with `gm:cards:past` into `PhoneSession.pastCards` and then shown,
+standing alone on Home,
+read-only,
+as the iPhone's past card does (`PastCard.kt`):
+the Past mark,
+how it ended and when,
+the answers and the words its closing choice sent,
+its thread as it closed,
+and its choices with no press,
+the one chosen drawn with an accent edge.
 Each show turns one window once (`PhoneSession.answerShow`), so a past card that Hide let go stays hidden in a window opened after the last one closed.
 Above its choices it shows what went with its closing choice from the card's field (`PastCarried`): "Sent with your choice:" with the words, each note naming its part with its comment, the pictures small and the files; the computer sends that `carried` only to a phone whose hello lists `choice-attachments`, as this one's does.
 It has no reply field and is not marked seen; its minus is Hide, which gives the row back on the card it covered, and it also goes once another card is shown or the stack holds it again.
@@ -266,12 +354,26 @@ A frame sent to an address of another kind, such as a `data:` address, still lea
 Safe Browsing is off for a body's page, since it loads nothing from the web, and its warning page would otherwise take the body's place.
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
 A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
-A body's `gm.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the computer's copy as text, up to 8 MB, each time it is asked (`gm:cards:data`, `docs/card-authoring.md`, "Data by reference").
-A card's own script reads live what its author declared, the helper or the GM, as on the iPhone (`docs/ui-plugins.md`, "A card's reads"): native code grants the card's `reads` and `sql` to its body only while the card is neither past nor ended, and never to a cover (the kit's `PhoneCardReads`).
+A body's `gm.data(src)` reaches native code only for a data file the body names;
+native code checks the minted name again and reads the computer's copy as text,
+up to 8 MB,
+each time it is asked (`gm:cards:data`,
+`docs/card-authoring.md`,
+"Data by reference").
+A card's own script reads live what its author declared,
+the helper or the GM,
+as on the iPhone (`docs/ui-plugins.md`,
+"A card's reads"):
+native code grants the card's `reads` and `sql` to its body only while the card is neither past nor ended,
+and never to a cover (the kit's `PhoneCardReads`).
 The page's `ask` goes to the computer only on a read's channel (`PhonePanelRequest.cardReads`) through `PhoneSession.panelAsk`, and while the body grants any read it hears the session's pushes and reloads (`PhoneSession.hearReads`), so it redraws as the record changes.
 A card its author ended keeps its offer, so its body stays, shown or beside the shown card: each read it no longer grants ends with `read_not_declared` and the body keeps what it drew; a past card's body is granted nothing.
 A tap on a picture or a diagram opens it full screen in a web view with no script and no message listener: fitted, a pinch up to eight times fitted, a double-tap to its own size centred where tapped and back, and Done, a swipe down while fitted, Back or Escape to close; a diagram carries the bundled faces it names inside it.
-A part that opens live, such as the architecture map, opens instead in a full-screen cover titled Card diagram (`CardDiagramCover`): in the card one finger on the map scrolls the card, and a tap on it or on its Full screen asks for the cover with where the map stands.
+A part that opens live,
+such as the architecture map,
+opens instead in a full-screen cover titled Card diagram (`CardDiagramCover`):
+in the card one finger on the map scrolls the card,
+and a tap on it or on its Full screen asks for the cover with where the map stands.
 The cover is a second host of the same body, with no choices, draft or sound, opened at that place with its frame filling the cover; a drag moves the map, a pinch zooms and a tap chooses a box, and Done, Back or Escape hands the last place back to the card's map, which goes there.
 The cover and its last place are kept in the activity's saved state, so turning the phone or a change to dark rebuilds the cover where its part stood instead of closing it.
 The card's body under the cover is drawn again then too, and a place handed back before that body is ready waits for it: the card body keeps it until its page mounts, and the page until the body first draws (`cardHost.ts`), since the bridge finds the part only once the body is in.
@@ -281,7 +383,10 @@ Every viewer and sheet that closes with Done shares one head (`ViewerHead`): the
 A sound clip plays in the strip under the body (Play, Pause or Replay, a seek slider and the time), pauses when the app leaves the screen, and stops when its card leaves the front or can no longer be answered.
 A proof log opens in a sheet of its own, in the mono face and selectable, drawn in blocks of whole lines so a half-megabyte log scrolls.
 Home says Out of reach and Catching up as the iPhone does, and gives one soft haptic when the computer accepts a footer choice, a note's button or a reply, or comes back after Out of reach; a choice made inside a card's body plays none.
-A trip away keeps the connection for 30 seconds after the app's last window stops (`PhoneSession.AWAY_KEEP_MS`), about the background time iOS gives the iPhone app (`docs/ios.md`), so a short trip comes back in reach on the same connection with what changed meanwhile already read, and a longer one closes it and catches up on the return.
+A trip away keeps the connection for 30 seconds after the app's last window stops (`PhoneSession.AWAY_KEEP_MS`),
+about the background time iOS gives the iPhone app (`docs/ios.md`),
+so a short trip comes back in reach on the same connection with what changed meanwhile already read,
+and a longer one closes it and catches up on the return.
 The app counts its windows' starts and stops (`PhoneOnScreen`), since Android can start a window made again, such as a relaunch over the shown one, before the old one stops; only the last stop sends the connection away.
 
 #### Swipe to decide
@@ -296,10 +401,18 @@ The card that comes up is the one drawn underneath when the throw began, and a c
 A thrown choice or a menu row waits 4 seconds with an Undo capsule in the count's place (the undo mark, the choice and a draining ring), which Undo or Ctrl+Z takes back; leaving the app, the next throw, a button's tap or turning the switch off sends it at once, and a changed or closed card or losing reach drops it unsent, the card coming back with a line saying why.
 A button that discards the task is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
 Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
-The card follows the finger in a right-to-left language: it moves by its physical offset, a throw to the right is toward the main choice only where the main choice sits on the right, and the bookmark and menu are placed by the screen's left and right, unlike the iPhone, whose card moves the other way there.
+The card follows the finger in a right-to-left language:
+it moves by its physical offset,
+a throw to the right is toward the main choice only where the main choice sits on the right,
+and the bookmark and menu are placed by the screen's left and right,
+unlike the iPhone,
+whose card moves the other way there.
 A drag that starts inside Android's edge Back gesture strip on either side stays the system's (`WindowInsets.systemGestures`), so a throw never takes Back.
 With animations removed in the system's settings the card stays put and darkens while a chip names the choice or the reason, and each change is a cut.
-While the deck moves it asks the display for the rate the studio scene's level allows (`View.requestedFrameRate` on Android 15 and later, "The studio scene"), at most 30 a second on the still level, and the Undo ring redraws no faster.
+While the deck moves it asks the display for the rate the studio scene's level allows (`View.requestedFrameRate` on Android 15 and later,
+"The studio scene"),
+at most 30 a second on the still level,
+and the Undo ring redraws no faster.
 `PhoneSwipeToDecideTest` checks the resolver on real card shapes with bounded checks of both safety rules, `PhoneCardDeckOrderTest` a bounded check of the deck's order and of cancelled flights, `CardDeckTest` the switch and a throw held, taken back and sent in light, dark and Arabic, and the `cards-swipe` part (`CardsSwipeJourney`) the iPhone journey's steps on a phone and the tablet.
 
 ### Tasks, Activity and the record
@@ -308,7 +421,15 @@ The bar's strip is Material 3's connected button group: Home, Tasks and Activity
 On a compact window the strip switches the screen; on a wide one (`PhoneLayout.wide`) Home stays on the right and a sidebar on the left holds Tasks or Activity.
 Tasks draws the kit's `PhoneTaskList` sections with their marks, words and wait lines, a search that also reads older closed work from the computer, and the tag row; Backlog and Done fold.
 An urgent, high or low open or active task adds the Mac's priority mark between the status mark and the key (`TaskPriorityMark`, read by `PhoneTaskList.priority` as the Mac's `taskPriorityMarkOf` reads it), and its word ends the row's spoken label.
-The board follows the computer's deltas (`PhoneBoard.applying`) and reads it whole again past a gap; a delta that arrives while a board read is out folds onto that read's answer, and only a gap it leaves there reads the board again, as on the iPhone; a catch-up whose replayed delta has such a gap keeps the board it showed, which the board's `StateFlow` passes over as unchanged, and changes it once when the read answers (`docs/ios.md`); closed rows are read only when Done is opened, a search runs or a closed task's key is pressed.
+The board follows the computer's deltas (`PhoneBoard.applying`) and reads it whole again past a gap;
+a delta that arrives while a board read is out folds onto that read's answer,
+and only a gap it leaves there reads the board again,
+as on the iPhone;
+a catch-up whose replayed delta has such a gap keeps the board it showed,
+which the board's `StateFlow` passes over as unchanged,
+and changes it once when the read answers (`docs/ios.md`);
+closed rows are read only when Done is opened,
+a search runs or a closed task's key is pressed.
 A list resting at its top stays there when rows arrive above what it shows, as the iPhone's list does, so new work lands in view; a list scrolled away from its top keeps the rows it showed (`TasksListTopTest`).
 Pressing a row follows `PhoneBoard.opening`: a card waiting on the person comes forward on Home, otherwise the task's record opens.
 A row's Start sits on it as on the Mac (`PhoneRowMoves.rowStart`), and a long press, or the keyboard's context-menu key, offers the Mac's row moves (`PhoneRowMoves.longPress`), asking first where the Mac asks.
@@ -318,15 +439,41 @@ The open record reads itself again each second while the computer is in reach, a
 Its top row is the Mac's status pill, then the pill's reason, the priority mark of an urgent, high or low open or active task named by its word, and the key.
 Timeline draws the detail read's `time` (`PhoneTaskTime`) as the iPhone's does: one row per lane on one shared track with its total, and a press on a lane lists its stretches; a home that sends no `time` shows no Timeline tab.
 Info folds the person's words, why the task was filed and why it has no plan under the goal, shows its tags, and closes the helper, branch and policies in a More row.
-Above More, under a rule, Info sets the iPhone's row of facts (`FactStrip`): the model with its level, the reasoning level, the change and its checks with their counts and time, a review's verdict, how the work lands and where it runs, then why that reasoning level was picked; the change opens its page, and the studio summary leaves the reasoning and the counts to this row.
-Its bar offers Drop, Dismiss and the next step (Start, Try again, Continue, Start again, Show the card or Done), and the Helper tab shows the transcript, Stop and the Steer box with photos; a steer's sent pictures and files show under its words.
+Above More,
+under a rule,
+Info sets the iPhone's row of facts (`FactStrip`):
+the model with its level,
+the reasoning level,
+the change and its checks with their counts and time,
+a review's verdict,
+how the work lands and where it runs,
+then why that reasoning level was picked;
+the change opens its page,
+and the studio summary leaves the reasoning and the counts to this row.
+Its bar offers Drop,
+Dismiss and the next step (Start,
+Try again,
+Continue,
+Start again,
+Show the card or Done),
+and the Helper tab shows the transcript,
+Stop and the Steer box with photos;
+a steer's sent pictures and files show under its words.
 The record's own read names the computer as the board's rows do (`PhoneTask.read`'s `home`), so why a start could not begin, a failed or interrupted task's newest problem under what needs attention, and the Activity lines in the computer's own words name it where they say this computer, as the iPhone's do (`docs/i18n.md`, "On the phone").
 Info's Now row carries its age, and Progress counts the done items against those not skipped, marks a skipped item as skipped, gives each done item its age and folds past eight items the finished ones before the last finished one under Show earlier, as `PhoneTaskFacts.foldPlan` reads it.
 Activity shows the task's last eight rows, oldest first, with Show earlier for the rest; each row has its age and words, a row that came from another task links that task's key, and a row with events or actions folded under it counts them and opens them in time order on a press or Enter.
-A tool's line in the Helper tab shows how many lines its result has with its first ones, and opens the whole result on a press or Enter through `gm:tasks:helper:result`, saying when the result was cut.
-The phone lists `helper-transcript-tails` in its hello, as the iPhone does, so a home answers a moved transcript with only the lines after the revision the record holds; a tail that does not follow those lines is read again whole (`PhoneStudioRead`).
+A tool's line in the Helper tab shows how many lines its result has with its first ones,
+and opens the whole result on a press or Enter through `gm:tasks:helper:result`,
+saying when the result was cut.
+The phone lists `helper-transcript-tails` in its hello,
+as the iPhone does,
+so a home answers a moved transcript with only the lines after the revision the record holds;
+a tail that does not follow those lines is read again whole (`PhoneStudioRead`).
 A steer shows at the end of the transcript marked Sending… as its draft clears (`PhoneIntentFold.studio`), until the transcript read carries it, as the iPhone's does.
-The Helper tab opens at its end and follows it while the reader stays there, keeping the newest line in sight as the keyboard shortens the record, and stays where the reader scrolled otherwise; the other tabs open at their top.
+The Helper tab opens at its end and follows it while the reader stays there,
+keeping the newest line in sight as the keyboard shortens the record,
+and stays where the reader scrolled otherwise;
+the other tabs open at their top.
 Predictive back draws the record following the gesture and closes it when the gesture commits.
 A press of a Back key, on the navigation bar or a keyboard, closes the record when the key is let go and leaves the app open, however long it was held.
 Tasks above the record, its way back, starts with an arrow pointing toward the list it returns to: left, and right in a right-to-left language such as Arabic, as Card on a card's back and Settings' Back turn over (`BackChevron`); `PhoneScreensTest` reads its way from the drawn pixels in English and Arabic.
@@ -335,7 +482,11 @@ Cards lists every card the task showed, newest first, as the iPhone's record doe
 Each Cards row names the card's kind, Note or Decision, and where it stands: On Home, Put aside, or for a closed card how it ended and when, in the app's language, worded from the fact the Mac saved beside its English (`endingSaid`, read by `PhoneTask.CardRow.read`), or in that English from an older Mac.
 Files shows when the task's cards carry any, with their count (`PhoneTaskFiles.list`, as the Mac's `TaskFilesView` lists them): one group per card, newest first, under a link that shows that card on Home as its Cards row does; a group's files are its card's rows with Open, its pictures and recordings thumbnails that open the picture viewer or play, the viewer paging every picture of the list, and its sound clips rows whose Listen plays in a strip that stops when another tab shows.
 Activity lists the computer's lines, newest at the bottom, follows new lines while the reader is at the bottom, and opens a line's summary or its task's record.
-The project filter (`PhoneProjectFocus`) narrows Tasks, Activity and Home's cards to one project, lights that project's studio in the scene and dims the rest, is saved on the phone per computer, and says how many tasks wait elsewhere.
+The project filter (`PhoneProjectFocus`) narrows Tasks,
+Activity and Home's cards to one project,
+lights that project's studio in the scene and dims the rest,
+is saved on the phone per computer,
+and says how many tasks wait elsewhere.
 A card that arrives while the app is open raises the iPhone's new-card notice, which, like the phone's notifications, does not follow the computer's Notifications switch (`PhoneSession.notice`): a pill at the top of a compact window's Tasks and Activity, under the reach line and the focus row, with New card and the card's title.
 Its tap, or Enter once Tab reaches it, opens the card on Home, letting a card the project filter holds back through until the focus changes, as a Tasks row's card does, and a swipe up or to the side dismisses it.
 The first read after joining or a reload learns the cards without announcing them, a card put aside is not news, and a new card's notice stays until its card is read on Home, the pill is tapped or swiped, or the connection stops, and Home and a wide window count a new card beside the pager instead of showing its pill.
@@ -367,9 +518,27 @@ while a card is on the stage only the newest round shows,
 and only while the box is focused,
 as on the iPhone;
 a live call's words stay above the box at rest.
-As on the iPhone (`docs/ios.md`, "Talk and tasks"), a round is a message, the person's press of a card's own button or a line typed under a card: the session reads the newest two from the computer's paged conversation (`gm:conversation:thread`, limit 2) on reach, when the cards, a card's thread or the last turn change, and when the project focus moves, and takes each message's reply line from the last turn (`PhoneSession.stripRounds`, `PhoneConversation.strip`); a computer that refuses the read gets the last turn's two messages.
+As on the iPhone (`docs/ios.md`,
+"Talk and tasks"),
+a round is a message,
+the person's press of a card's own button or a line typed under a card:
+the session reads the newest two from the computer's paged conversation (`gm:conversation:thread`,
+limit 2) on reach,
+when the cards,
+a card's thread or the last turn change,
+and when the project focus moves,
+and takes each message's reply line from the last turn (`PhoneSession.stripRounds`,
+`PhoneConversation.strip`);
+a computer that refuses the read gets the last turn's two messages.
 A round's bubble reads as the iPhone's and the Mac's (`docs/composer.md`, "The last turn"): a message that sent only pictures reads "A picture", and one that sent only files names its first file.
-A card round is one row, clear of the GM's 24 dp mark column: the card mark and title, 8 dp, then Chose “…” or the typed words in the bubble, which keeps up to 55% of the row; while the GM works on a newest card round that was no message, its ember mark stands in that column with no words.
+A card round is one row,
+clear of the GM's 24 dp mark column:
+the card mark and title,
+8 dp,
+then Chose “…” or the typed words in the bubble,
+which keeps up to 55% of the row;
+while the GM works on a newest card round that was no message,
+its ember mark stands in that column with no words.
 Home's stage draws above the message box, so a round's touch area, which Android widens to 48 dp, never takes the bottom of the card pager's own.
 On a phone on its side the message box draws no rounds, as an iPhone on its side shows none, so the card keeps the little height there is.
 While a stylus is in use, the message box moves to the top of Home's column with room for four lines, as the iPad's does for Apple Pencil (`docs/ios.md`, "Native shell and component ownership"; `PhoneStylus.kt`): a stylus touching or held over the window moves it, and a finger on a field, or a hardware key that focuses one, puts it back at the foot.
@@ -390,19 +559,47 @@ There is no larger look on the way, since touch has no hover; from a hardware ke
 A message is shown at the tap and comes back into the box when the computer refuses it.
 The newest message may be taken back for its first minute by the Mac's rules, as on the iPhone (`docs/ios.md`, "Talk and tasks"; `docs/task-capture.md`, "Taking back a message"), once the computer lists `take-back-message` and while changes are on (`PhoneSession.canTakeBack`, `PhoneTakeBack` in the kit).
 While it may, a revert icon with no words of its own stands just left of its bubble in a 44 by 32 dp touch area, labeled Revert your last message, and a long press on the bubble, or the context-menu key or Shift+F10 on its round, offers Revert your last message and Edit your last message; both leave when the minute ends, and never stand on the older round, a card round or a message still sending.
-Revert sends `gm:conversation:take-back` and the round reads Reverted at the tap (`PhoneIntent.Kind.TakeBack`, folded over the last turn by `PhoneIntentFold.lastTurn`), settling on the last turn the phone then reads again, since no push follows; a refusal takes it back and says why.
+Revert sends `gm:conversation:take-back` and the round reads Reverted at the tap (`PhoneIntent.Kind.TakeBack`,
+folded over the last turn by `PhoneIntentFold.lastTurn`),
+settling on the last turn the phone then reads again,
+since no push follows;
+a refusal takes it back and says why.
 Edit puts the message's words in the box, in front of anything typed and with the cursor after them, marked Replaces your last message with a cross that drops the mark and keeps the words, so the next send goes as a new message; an emptied box drops the mark too, and a mark already shown stays past the minute until that message is no longer the newest or is taken back (`PhoneTakeBack.replaces`).
 The send carries `replaces` (`PhoneSession.replace`), so the computer takes the old message back as it keeps the new one, and the strip shows the old one Reverted under the new one at the tap.
 A message taken back reads Reverted before its faint bubble, its words struck, on the strip and in the Conversation, where a replacement folds the words it replaced under Edited.
 A message names the computer's card shown on Home as `visibleCardId`, a hint and never its topic, as the iPhone's does (`docs/ios.md`, "Talk and tasks"; `PhoneMessageHint`); a panel's own card names nothing.
 While a task's record shows beside Home on a wide window, the message names that task as `taskId` instead, the task a related key opened in the record included, and no card goes.
 On a computer that lets the phone only read, the box sends plain words to a home that hears messages while reading, and stays closed otherwise.
-Pressing the rounds opens the Conversation sheet: Everything reads the computer's pages of 30 rounds oldest first, with day and time marks, and Cards lists the cards waiting on the person and those they answered.
-A card's tile opens it on Home as the iPhone's does (`docs/ios.md`, "Talk and tasks"; `ConversationKept.openOnHome`): one on the stage comes forward and one put aside comes back first, while one no longer live, answered or ended, is read again with `gm:cards:past` and stands alone as a past card; one the computer no longer keeps opens nothing.
+Pressing the rounds opens the Conversation sheet:
+Everything reads the computer's pages of 30 rounds oldest first,
+with day and time marks,
+and Cards lists the cards waiting on the person and those they answered.
+A card's tile opens it on Home as the iPhone's does (`docs/ios.md`,
+"Talk and tasks";
+`ConversationKept.openOnHome`):
+one on the stage comes forward and one put aside comes back first,
+while one no longer live,
+answered or ended,
+is read again with `gm:cards:past` and stands alone as a past card;
+one the computer no longer keeps opens nothing.
 The sheet steps away while the card shows, and once Home showed it and shows it no more, as when it is hidden, put aside, answered or swiped past, the Conversation comes back on the view it was left on; leaving Home for another tab lets it go, and a press on the rounds opens it afresh on Everything.
 While it is open it reads its newest page again each time the session reads a newest page for the message area unlike the one it held (`PhoneSession.conversationRevision`, the iPhone's `conversationRevision`), so a card answered meanwhile shows there.
 A computer from before the Conversation answers no read, so the last turn stands in and the sheet says so.
-The pictures and files the person sent show under their words in the Conversation, a card's thread and a steer (`SentRows`, `docs/composer.md`, "Pictures you sent" and "Files you sent"): each picture is read small with `gm:pictures:sent` once its row draws, and again each time contact comes back In reach (`PhoneSession.follow`) for a picture whose read failed; a read a reconnect cuts off is asked again on the next reach, as a card's own files are, even when the reach line never left In reach; a press opens the picture viewer titled Pictures you sent, which reads each picture in full only while it is open and pages the pictures read when it opened, so one read later joins the next time it opens; a copy that is gone draws a dashed tile that says so once the viewer closes, and a paste is a row named Pasted text with its size, never its words.
+The pictures and files the person sent show under their words in the Conversation,
+a card's thread and a steer (`SentRows`,
+`docs/composer.md`,
+"Pictures you sent" and "Files you sent"):
+each picture is read small with `gm:pictures:sent` once its row draws,
+and again each time contact comes back In reach (`PhoneSession.follow`) for a picture whose read failed;
+a read a reconnect cuts off is asked again on the next reach,
+as a card's own files are,
+even when the reach line never left In reach;
+a press opens the picture viewer titled Pictures you sent,
+which reads each picture in full only while it is open and pages the pictures read when it opened,
+so one read later joins the next time it opens;
+a copy that is gone draws a dashed tile that says so once the viewer closes,
+and a paste is a row named Pasted text with its size,
+never its words.
 
 ### Reporting a model's words
 
@@ -439,9 +636,25 @@ The controls are buttons on the bar that Tab and the arrow keys reach and Enter 
 
 ### Files on a card
 
-A card draws its latest version's files for the person (`docs/card-authoring.md`, "Files for the person") as the iPhone does (`docs/ios.md`, "Files on a card"; `CardFileRows`): the micro label, the name in mono and its size, folding at five files into three rows and a counting row with Show all and Show fewer, and no Save all; a reference's `kind` is the desktop's, which the phone ignores (`card-file-kind`).
+A card draws its latest version's files for the person (`docs/card-authoring.md`,
+"Files for the person") as the iPhone does (`docs/ios.md`,
+"Files on a card";
+`CardFileRows`):
+the micro label,
+the name in mono and its size,
+folding at five files into three rows and a counting row with Show all and Show fewer,
+and no Save all;
+a reference's `kind` is the desktop's,
+which the phone ignores (`card-file-kind`).
 A past card draws them too.
-Open reads the file a piece of 1 MB at a time through `gm:cards:file`, with a progress bar and Cancel, and a folded list keeps the row of a file still opening; each piece and the whole file are checked against the card's size and sha256, and a mismatch, a refusal or Cancel removes everything written, the row saying why in the refusal's own words (`PhoneCardFileFetch`, `PhoneCardFileOpening`).
+Open reads the file a piece of 1 MB at a time through `gm:cards:file`,
+with a progress bar and Cancel,
+and a folded list keeps the row of a file still opening;
+each piece and the whole file are checked against the card's size and sha256,
+and a mismatch,
+a refusal or Cancel removes everything written,
+the row saying why in the refusal's own words (`PhoneCardFileFetch`,
+`PhoneCardFileOpening`).
 The copy waits in a folder of its own inside `card-files` in the app's private cache (`PhoneCardFileStore`) and is shown through the app's FileProvider with a read grant, in the app that views its type or, where none does, the share sheet (`CardFileViewer`).
 The viewer is started for a result, so its return removes the copy.
 The share sheet's close sends the app no signal it can trust, since it starts through launchers that answer, pause and refocus the app before it shows, so its copy stays until the next open or until the rows go, and the rows are free again at once.
@@ -470,10 +683,25 @@ the kit's `PhonePanels`,
 Each panel is one System WebView (`PanelPage`) holding the trusted parent page that runs only the generated `PanelHost.generated.js`, which frames the panel's own code in a sandboxed frame at its own host.
 A System WebView frame at a custom scheme runs no module script, so Android serves each host the iPhone names `app-frame://<host>/` at `https://<host>.appassets.androidplatform.net/` instead, through the WebView's request interception and never the network; the page is told that site and maps the panel's addresses, its import map, pins and frame policy there.
 Every other address answers not found, the WebView reads no file and no content address, and only the panel's own frame may navigate, to its own host.
-The parent page reaches native code only through a web message listener (`WebViewCompat.addWebMessageListener`) limited to the page's own origin and its main frame, never a JavaScript interface, and native code passes an ask to the computer only on the channels `PhonePanelGate` allows: the iPhone's `PhonePanelRequest` list, an ask that names a panel naming this one, `gm:plugins:settings:change` only for a panel handed a setting, and task moves only for a panel that moves tasks; the channels native code asks for itself, `gm:plugins:kept-file` among them, are refused to the page.
+The parent page reaches native code only through a web message listener (`WebViewCompat.addWebMessageListener`) limited to the page's own origin and its main frame,
+never a JavaScript interface,
+and native code passes an ask to the computer only on the channels `PhonePanelGate` allows:
+the iPhone's `PhonePanelRequest` list,
+an ask that names a panel naming this one,
+`gm:plugins:settings:change` only for a panel handed a setting,
+and task moves only for a panel that moves tasks;
+the channels native code asks for itself,
+`gm:plugins:kept-file` among them,
+are refused to the page.
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Card bodies, Share previews and panels use `PressWebView`, which starts accessibility before loading when a service such as TalkBack is on ("Home").
-A panel the person has tapped in once starts sound on its later pages with no tap, by the iPhone's rule (`docs/ios.md`, "Panels"): `PressWebView` hears the finger lift on the page, where a column scroll ends in a cancel, and `PanelPage` sends the panel's first lift as its press and turns `mediaPlaybackRequiresUserGesture` off for a pressed panel as it makes the view (`PhonePanel.playsUntapped`, `PhoneSession.keepsPanelPresses`).
+A panel the person has tapped in once starts sound on its later pages with no tap,
+by the iPhone's rule (`docs/ios.md`,
+"Panels"):
+`PressWebView` hears the finger lift on the page,
+where a column scroll ends in a cancel,
+and `PanelPage` sends the panel's first lift as its press and turns `mediaPlaybackRequiresUserGesture` off for a pressed panel as it makes the view (`PhonePanel.playsUntapped`,
+`PhoneSession.keepsPanelPresses`).
 A page hears only the pushes an iPhone's page hears (`PhonePanelRequest.pagePushes`), never the panel list's own, which `PanelsModel` alone reads.
 Only the height-capped Share preview keeps the default scroll bars.
 Their clients serve or refuse requests locally, so Safe Browsing is off.
@@ -494,13 +722,26 @@ Any other section, such as Secrets or a plugin's, a page whose row is hidden, or
 
 ### Files a panel shows
 
-A panel's `files.show` opens a kept file as the iPhone's does (`docs/ios.md`, "Files a panel shows"): native code reads it through `gm:plugins:kept-file` a piece of 1 MB at a time, the first piece naming the file the panel asked for, each piece and the whole file checked against its size and sha256 (`PhonePanelKeptFile`, `PhoneCardFileOpening.startKept`).
+A panel's `files.show` opens a kept file as the iPhone's does (`docs/ios.md`,
+"Files a panel shows"):
+native code reads it through `gm:plugins:kept-file` a piece of 1 MB at a time,
+the first piece naming the file the panel asked for,
+each piece and the whole file checked against its size and sha256 (`PhonePanelKeptFile`,
+`PhoneCardFileOpening.startKept`).
 The strip under the panel, or under its card on Home, shows Waiting for and the computer's name with Cancel, then the file's row with how much arrived, a progress bar and Cancel, and a refusal or mismatch in the computer's own words; the copy is kept, shown and removed as a card's file's is ("Files on a card").
 
 ### Settings
 
 Settings opens from the bar's leading button and shows one of two sides under a switch at its top, as the iPhone's does (`docs/ios.md`, "Native shell and component ownership").
-**GM** opens first: the computer's row, titled with its name, saying its reach and how many other computers the phone keeps, then the computer's own Projects, Intelligence, Runbooks, Usage and Automation once it has answered them ("Settings pages in the computer's words"), and Integrations once the computer in use answered its connections.
+**GM** opens first:
+the computer's row,
+titled with its name,
+saying its reach and how many other computers the phone keeps,
+then the computer's own Projects,
+Intelligence,
+Runbooks,
+Usage and Automation once it has answered them ("Settings pages in the computer's words"),
+and Integrations once the computer in use answered its connections.
 **This phone** holds Notifications ("Card alerts"), saying On or Off, Appearance, Secrets approvals while the computer offers it, and About, with the app's version.
 No row carries an icon save the computer's.
 Each Settings row that opens another page, here, on Your computer and on the computer's own pages, ends in an arrow pointing the way a line reads, toward the side it opens: right, and left in a right-to-left language such as Arabic, as the iPhone's row chevron does (`PhoneIcons.rowChevron`); `PhoneSettingsScreensTest` reads each arrow's way from the drawn pixels in English and Arabic.
@@ -541,8 +782,16 @@ Every row, button, switch and choice is a keyboard stop: the arrows and Tab move
 
 Settings → Integrations has the computer's Google row, the iPhone's (`docs/ios.md`, "Google in Settings"): who is signed in there, the person's own client set up from its file, Google's notice before anything is asked, Sign in, the client's states with Google Cloud's steps, and Sign out (`PhoneGoogle`, `GoogleSection.kt`).
 The sign-in runs on the computer and its keys stay there.
-On `gm:app:sign-in-page` the phone listens on the same port of its own loopback address (`PhoneSignInReturnListener`) and opens the page in a Custom Tab, the phone's own browser over the app, since Google refuses its sign-in in an app's own web view; a phone with no browser that offers Custom Tabs opens it in the browser it has.
-The listener passes only GET, as its path, to `gm:integrations:sign-in-return` and answers the browser with the page the computer said; when it cannot listen, or the return could not reach the computer, the row asks for the address the browser ended on.
+On `gm:app:sign-in-page` the phone listens on the same port of its own loopback address (`PhoneSignInReturnListener`) and opens the page in a Custom Tab,
+the phone's own browser over the app,
+since Google refuses its sign-in in an app's own web view;
+a phone with no browser that offers Custom Tabs opens it in the browser it has.
+The listener passes only GET,
+as its path,
+to `gm:integrations:sign-in-return` and answers the browser with the page the computer said;
+when it cannot listen,
+or the return could not reach the computer,
+the row asks for the address the browser ended on.
 The browser sends the app away, so while a sign-in waits the session keeps its connection past its away wait (`holdsWhileAway`), until the computer stops waiting for the browser after 15 minutes (`SIGN_IN_WAIT_MS`, carried as `PhoneGoogleWords.signInWaitMs`); the row stops waiting then too, since a computer that restarted never says the sign-in ended.
 The row belongs to the joined session in `PhoneHome`, not to a window, so a waiting sign-in outlives a rotation or theme change that makes the window again.
 Back from Google Cloud the app's next resume asks the computer to check Google again, as the iPhone's scene does.
@@ -565,7 +814,10 @@ HeyGM has no Firebase config of its own yet, so alerts stay off (`docs/android/f
   It calls the phone this phone, never its Settings name, which a translation cannot fit into its grammar (`CardAlertAskTest`).
   Not now stays until Settings' Turn on.
 - **The registration.**
-  `PhonePushes` keeps one FCM token and the relay's grant for every kept computer, and a sealing key of its own for each; each welcome hands that computer `gm:devices:push` with `service: "fcm"` only when its hello lists `phone-push-fcm`, and null while alerts are off.
+  `PhonePushes` keeps one FCM token and the relay's grant for every kept computer,
+  and a sealing key of its own for each;
+  each welcome hands that computer `gm:devices:push` with `service: "fcm"` only when its hello lists `phone-push-fcm`,
+  and null while alerts are off.
   A new token asks the relay for a grant, which arrives through FCM, and each kept computer gets a renew letter; leaving or forgetting a computer writes it a stop letter, and forgetting the last gives up the token.
   The keys, token and grant are kept in one file in the no-backup folder, sealed under an AES key Android Keystore makes and never lets out (`CardAlertStore`).
 - **An alert.**
@@ -595,8 +847,22 @@ The gate passes once three such runs pass with no retries and the Phase 2 journe
 
 ### The home screen widget
 
-HeyGM's home screen widget shows what Home shows, as the iPhone's does (`docs/ios.md`, "The Home Screen widget"): the computer shown and the time its facts were true, how many tasks wait and how many studio work now, up to four waiting cards and up to three working tasks.
-It is drawn with Jetpack Glance 1.2 (`HeyGMWidget`), in three sizes Android picks by the room the launcher gives it: small, two cells by two, with the count and the first waiting card in Home's order; medium, with two cards beside the count or the GM beside two working tasks; and large, with three cards, three working tasks and the message box.
+HeyGM's home screen widget shows what Home shows,
+as the iPhone's does (`docs/ios.md`,
+"The Home Screen widget"):
+the computer shown and the time its facts were true,
+how many tasks wait and how many studio work now,
+up to four waiting cards and up to three working tasks.
+It is drawn with Jetpack Glance 1.2 (`HeyGMWidget`),
+in three sizes Android picks by the room the launcher gives it:
+small,
+two cells by two,
+with the count and the first waiting card in Home's order;
+medium,
+with two cards beside the count or the GM beside two working tasks;
+and large,
+with three cards,
+three working tasks and the message box.
 At Android's largest text sizes, 130% and above, each size draws fewer rows so every word it draws stays whole and the time stays: small shows the count without a card, medium one card of one line, and large one card and, while cards wait, one working task, with the computer and the time on a line of their own under the count.
 With no card waiting it shows the GM at rest with a dot for each working task, and before a join, with only the sample open or after Leave, it says to open HeyGM and join a computer.
 It draws in the phone's Theme and the computer's color theme, in light and dark as Android switches them, from the colors the record keeps; a record with none draws in the app's own palette.
@@ -618,7 +884,12 @@ The small widget is one tap target, its first waiting card or Home; the medium a
 The app's activity is exported, so another app can send it such a link too; it opens nothing more than a tap would, since a link carries ids only and opens only on a kept computer.
 Titles must not show on a locked phone, so the widget is a home screen widget only, and on Android 16 and later it also declares `not_keyguard`, which keeps it off the lock screen's widget area.
 
-Glance draws at most ten children in a row or column and leaves the rest out without a word, so the large size nests its rows in columns of their own; it takes no tint on a background picture, so the message box's outline is a box in the line color around a box in the widget's color; and it has no canvas, so the GM is three tinted bitmaps.
+Glance draws at most ten children in a row or column and leaves the rest out without a word,
+so the large size nests its rows in columns of their own;
+it takes no tint on a background picture,
+so the message box's outline is a box in the line color around a box in the widget's color;
+and it has no canvas,
+so the GM is three tinted bitmaps.
 `PhoneGlanceTest` covers the record's shape and version, its limits, what it holds of the recorded board and in what order, which slot the widget draws, that the push slot keeps only newer facts of the computer shown, and the links; `PhoneGlanceRulesTest` runs every case up to a small bound of which slot the widget draws, which push the slot keeps, and that each card and task link reads back as its ids; `PhonePushesTest` covers the facts a sealed push and withdrawal carry; `PhoneGlanceWriterTest` covers the sealed file, a key that no longer opens it, the stamp, one redraw for the same facts, and what Leave and forgetting another computer write.
 `WidgetPicturesTest` draws each size in light, dark, Arabic and 200% text, the GM at rest, the join line and the picker's preview.
 The `widget` part (`WidgetJourney`) reads Android's record of the provider, places the widget through the emulator's own launcher, sees it say to join before a join and with the sample open, reads a waiting card's title and the waiting total from it once joined, opens that card with a tap, sees a new card reach it with no refresh, opens the card, task and message links, refuses a card link naming an unknown computer, checks that the sealed file holds no title, and sees Leave empty it.
@@ -626,7 +897,12 @@ The launcher places the widget at its small size, so the journey opens the task 
 
 ### App shortcuts
 
-A press and hold on the app's icon offers three app shortcuts, the iPhone's Shortcuts in Android's form (`docs/ios.md`, "Shortcuts"): Message your GM, Check what's waiting and Open a waiting card, declared in `res/xml/shortcuts.xml` with the same words.
+A press and hold on the app's icon offers three app shortcuts,
+the iPhone's Shortcuts in Android's form (`docs/ios.md`,
+"Shortcuts"):
+Message your GM,
+Check what's waiting and Open a waiting card,
+declared in `res/xml/shortcuts.xml` with the same words.
 An app shortcut opens an activity, so Message and Check open `ShortcutActivity`, a small panel in the app's look over a dimmed screen, in a task of its own that stays out of Recents, so the app in use stays under it and comes back when it closes.
 A tap outside the panel, Back or Escape closes it, and Ctrl or Meta with Enter sends, as in the message box; a long answer scrolls inside it.
 The panel holds the connection only while it shows, so one left with Home, another app or the screen turning off lets it go as the app's own window does.
@@ -676,13 +952,24 @@ the kit's `ApprovalTest` checks the Kotlin `PhoneDecision` bytes against the iPh
 
 ### Take over
 
-Out of reach, Your computer offers Take over with each computer that keeps a copy of the record, as the welcome lists them, read live over that computer's own `/phone` link pinned to its key (`gm:standby:offer`), as on the iPhone (`docs/devices.md`, "Taking over from a phone"; `TakeOverSection.kt`, `PhoneTakeOver.kt`).
+Out of reach,
+Your computer offers Take over with each computer that keeps a copy of the record,
+as the welcome lists them,
+read live over that computer's own `/phone` link pinned to its key (`gm:standby:offer`),
+as on the iPhone (`docs/devices.md`,
+"Taking over from a phone";
+`TakeOverSection.kt`,
+`PhoneTakeOver.kt`).
 Take over asks once in place, then the fingerprint, face or screen lock, and sends `gm:standby:take-over`; the phone then finds the home on that computer with no new code.
 The `take-over` part (`TakeOverJourney`) starts a standby with `tests/helpers/phoneTakeOver.ts`, stops the home, takes over and checks the phone is live at the new home while the old one and a second new one are refused; the journey runner forwards each port the standby lists in `standby-state` while the class runs.
 
 ### Reaching a computer at another address
 
-The phone checks the computer a move goes to, as every other device does (`docs/ios.md`, "Moving the GM"): its hello lists `home-move-reach-phone`, so the old home asks it `gm:devices:reach` by `gm:view:ask` and the phone answers by `gm:view:answer` (`PhoneMoveReach`).
+The phone checks the computer a move goes to,
+as every other device does (`docs/ios.md`,
+"Moving the GM"):
+its hello lists `home-move-reach-phone`,
+so the old home asks it `gm:devices:reach` by `gm:view:ask` and the phone answers by `gm:view:answer` (`PhoneMoveReach`).
 Each address is dialed at once, as one TLS 1.3 handshake pinned to the pin the ask carries, for 5 seconds (`PinnedTransport.dial`), and through the phone's Tailscale device too for a tailnet address while it is on.
 Another key reads as `other-key`, a refused or dropped connection as `refused` and no answer as `no-answer`.
 Out of reach, the computer's row on Your computer offers Reach <name> at another address under the out-of-reach line (`ReachAnother.kt`): the link opens a field, Cancel and Try it, where a host alone takes port 47623.
@@ -753,13 +1040,31 @@ The studio scene draws on its own `SurfaceView` with its own render thread and `
 Its painters port the iPhone's (`PhoneCharacter`, `PhoneStudioPainter`, `Character*`, `PhoneScene*`) and keep replaying the desktop's traces from `generate-phone-scene.ts`.
 A GLES 3.0 pen ports the iPhone's GPU pen and its shaders, and an `android.graphics.Canvas` pen is its reference; the two agree on at least 99.5% of pixels within 4/255, as on the iPhone.
 The scene asks for its frame rate with `Surface.setFrameRate`, reports its work to an ADPF performance hint session on Android 12 and later, and reads the thermal headroom on Android 11 and later, or the thermal status on Android 10 and on a phone that gives no headroom forecast.
-Home shows the scene under the whole window while no card is on its stage, as the iPhone does; `SceneRenderer` owns the thread, `StudioSceneHost` keeps it for as long as Home lives, and `SceneRendererThreadTest` holds that a stalled main thread never stops it.
+Home shows the scene under the whole window while no card is on its stage,
+as the iPhone does;
+`SceneRenderer` owns the thread,
+`StudioSceneHost` keeps it for as long as Home lives,
+and `SceneRendererThreadTest` holds that a stalled main thread never stops it.
 The first second after the surface arrives is never judged late, while the pen builds its programs, and neither is the first frame after the scene rested.
 The GM's state reaches accessibility as the iPhone's does: idle or working once the computer has said which, and Activity unknown until it has, such as on an older computer that sends no scene state.
 The phone drops that state as a connection ends and asks for it on each new one, one that missed nothing included, since a replay says it only when it changed (`PhoneSceneFactsTest`).
 While a call with the GM is on, the GM holds its listening pose, and its ember burns while its turn runs, as on the desktop and the iPhone (`CharacterState.of`).
-Each helper and program the last frame drew is a part a person can press, this computer's and another's: a tap finds the one the frame on screen drew under the finger as it landed, and while an accessibility service listens each also stands as a button named by its key and title and read with its state (`studio-task-<id>`), refreshed ten times a second; with none listening, no control is laid out per helper.
-A press opens the helper's summary in a sheet, as the iPhone's `PhoneStudioSummary` (`StudioSummary`): the board row at once, then the task record's own read polled each second and at once each time contact comes back (`PhoneSession.follow`), in the desktop's words, with a program's parts counted; a key in it shows that task in the same sheet, and Open task opens the task's record over Home, or in the sidebar on a wide window.
+Each helper and program the last frame drew is a part a person can press,
+this computer's and another's:
+a tap finds the one the frame on screen drew under the finger as it landed,
+and while an accessibility service listens each also stands as a button named by its key and title and read with its state (`studio-task-<id>`),
+refreshed ten times a second;
+with none listening,
+no control is laid out per helper.
+A press opens the helper's summary in a sheet,
+as the iPhone's `PhoneStudioSummary` (`StudioSummary`):
+the board row at once,
+then the task record's own read polled each second and at once each time contact comes back (`PhoneSession.follow`),
+in the desktop's words,
+with a program's parts counted;
+a key in it shows that task in the same sheet,
+and Open task opens the task's record over Home,
+or in the sidebar on a wide window.
 In it a person's or a helper's words,
 such as a task's title and what it is doing now,
 keep their own direction (`docs/android-build.md`,
@@ -768,8 +1073,17 @@ keep their own direction (`docs/android-build.md`,
 in English and Arabic.
 While a summary is open the scene stands still, its brackets on the helper, and the scene lights that helper's project.
 With more than one group on the scene each computer's name sits under its formation, Activity unknown under one out of reach, and a press on the name lists that computer's studio.
-A pinch, or a mouse wheel about the pointer, shows more of the scene and stops at the opening size; a right-click on the empty scene goes back to it, as 0 does, and Ctrl+Shift+C browses the studio from the keyboard, as Shift-Command-C does on the iPhone ("Keyboard").
-As on the iPhone, the first character a person sees after joining greets them, the scene a person's own presses uncover by emptying the stage fidgets once, and every shown character plays the emotes the computer's GM plays.
+A pinch,
+or a mouse wheel about the pointer,
+shows more of the scene and stops at the opening size;
+a right-click on the empty scene goes back to it,
+as 0 does,
+and Ctrl+Shift+C browses the studio from the keyboard,
+as Shift-Command-C does on the iPhone ("Keyboard").
+As on the iPhone,
+the first character a person sees after joining greets them,
+the scene a person's own presses uncover by emptying the stage fidgets once,
+and every shown character plays the emotes the computer's GM plays.
 The level it settles at is kept in the app's preferences for the next start and handed to the computer's diagnostics where sharing is on (`docs/sharing.md`).
 
 The scene steps through four quality levels by measured frame time and heat, never by a list of phone models.
@@ -804,8 +1118,16 @@ as on the iPhone (`docs/ios.md`,
 Three pills sit under its name with the line "Set on this {device} only.
 Your computer and your other devices keep their own choice.", one Tab stop whose left and right arrows move the choice.
 The row shows while the computer lists `studio-grouping` and has two projects of the person's own, a second computer runs work, or the choice is other than By computer.
-A phone with no saved choice takes the computer's current choice once: it reads it at each reach and from the preferences push, and saves the first it hears as its own (`PhoneStudioGrouping.seed`), so later readings change nothing it draws; it lists `studio-grouping-none`, so it hears No grouping as it is.
-The studio stage seats each helper as the desktop's rule does (`PhoneStudioGroups`, replayed in `PhoneStudioGroupsTest`): with No grouping, every helper in reach on the GM's unnamed ring and an away computer's studio in that computer's group.
+A phone with no saved choice takes the computer's current choice once:
+it reads it at each reach and from the preferences push,
+and saves the first it hears as its own (`PhoneStudioGrouping.seed`),
+so later readings change nothing it draws;
+it lists `studio-grouping-none`,
+so it hears No grouping as it is.
+The studio stage seats each helper as the desktop's rule does (`PhoneStudioGroups`,
+replayed in `PhoneStudioGroupsTest`):
+with No grouping,
+every helper in reach on the GM's unnamed ring and an away computer's studio in that computer's group.
 
 ### Floating surfaces
 
@@ -841,7 +1163,16 @@ No paid cloud phone lab runs; adding one waits for a new answer from the person.
 2. **Screen pictures** are taken with Roborazzi in light and dark, in Arabic, at 200% font size, and at compact, wide and folded sizes, on every Android change; they are the before and after pictures each changed view needs (`docs/testing.md`, "Capturing pictures of a change").
 3. **Emulator journeys** drive whole flows with Compose UI tests against a disposable desktop home launched through `tests/e2e/launch.ts`, on request, dealt into jobs by the parts a change reaches.
 4. **The release launch check** installs the release bundle, shrunk and renamed by R8 as Play's is, on an emulator, walks the sample's first steps and holds that the app keeps running, wherever the journeys run and before every upload (`docs/android-build.md`, "The release launch check").
-5. **Emulator tiers** stand in for a low, mid, high, foldable and tablet phone by memory, screen size and refresh rate, run the tablet's journeys and fold the foldable, and hold the studio scene to a frame budget; an emulator draws with neither a real phone's graphics driver nor its heat, so a pass catches regressions, not every phone's behavior ("The emulator tiers").
+5. **Emulator tiers** stand in for a low,
+   mid,
+   high,
+   foldable and tablet phone by memory,
+   screen size and refresh rate,
+   run the tablet's journeys and fold the foldable,
+   and hold the studio scene to a frame budget;
+   an emulator draws with neither a real phone's graphics driver nor its heat,
+   so a pass catches regressions,
+   not every phone's behavior ("The emulator tiers").
 6. **Play's pre-launch report** installs every uploaded build on Google's own phones and reports crashes, ANRs, accessibility warnings and screenshots.
 7. **The closed test** brings people from issue #201 onto the app from Phase 1, and Android vitals report their crash and ANR rates.
 
@@ -876,10 +1207,19 @@ The foldable's postures are 1 closed, 2 half-opened and 3 opened; the emulator a
 
 ### What a pass proves
 
-`SceneTierJourney` joins, opens the 24-helper drift scene and watches the studio scene for 60 seconds, reading the `StudioScene` log: a window of frame counts and frame work every 5 seconds and each level the governor keeps.
+`SceneTierJourney` joins,
+opens the 24-helper drift scene and watches the studio scene for 60 seconds,
+reading the `StudioScene` log:
+a window of frame counts and frame work every 5 seconds and each level the governor keeps.
 The scene draws on Home's empty stage from the join until the drift card takes the stage, for as long as the test home and the runner take to raise it, and stops while the card holds the stage, so the journey judges only the windows logged after it presses the card's Got it and leaves out the first two of those, the scene's start back on the stage.
 The journey watches with no accessibility service listening, as on a phone with none turned on, and fails if one listens during the minute.
-UiAutomator is itself an accessibility service, and while one listens the stage lays out a control per helper ten times a second ("The studio scene"), each a frame of the whole window that the emulator draws in software beside the scene; with it on, the scene drew a quarter to a half fewer frames, each with up to twice the work, and on a busy runner a few slow seconds took phone-high past its budget.
+UiAutomator is itself an accessibility service,
+and while one listens the stage lays out a control per helper ten times a second ("The studio scene"),
+each a frame of the whole window that the emulator draws in software beside the scene;
+with it on,
+the scene drew a quarter to a half fewer frames,
+each with up to twice the work,
+and on a busy runner a few slow seconds took phone-high past its budget.
 So for the minute the journey's UiAutomation lets go of accessibility (`UiAutomation.FLAG_DONT_USE_ACCESSIBILITY`), and UiAutomator's next call takes it back.
 An emulator draws in software (SwiftShader) with two cores: a frame's work takes 40 to 550 ms where a phone's GPU takes a few, the scene starts at Light and steps down to Lean within four seconds on every shape, and the display reads 45 Hz where the shape asks for 90 and 60 Hz where it asks for 120.
 So a pass proves that:
@@ -940,7 +1280,9 @@ Each move asks the person first, as TestFlight's external groups and the App Sto
 The move job captures and validates the localized listing before it publishes the supported assets and moves the build.
 Play reviews the build before testers or people get it.
 Foldable pictures are staged separately in Play Console ("The listing").
-The closed test's testers are the people from issue #201, as a Google Group the studio makes and adds to the closed track in Play Console in the task's browser, after the person signs in and on their yes.
+The closed test's testers are the people from issue #201,
+as a Google Group the studio makes and adds to the closed track in Play Console in the task's browser,
+after the person signs in and on their yes.
 
 A view-breaking desktop release waits for the Android build as well as the iPhone's (`docs/alpha.md`, "The phone goes first").
 A stable reads the builds Play has published on the production track itself, so a production move made in Play Console counts as the move job's does.
@@ -951,12 +1293,31 @@ The studio does the setup after merge; the person gives only the sign-ins and th
 
 1. The person signs in to Play Console and Google Cloud in the task's browser.
 2. In Play Console, the studio creates the app **HeyGM** with the package `com.heygm.app`, and accepts Play App Signing on the person's yes.
-3. The studio makes the upload key, a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store, inside an `heygm-secrets-axi bring` run, which keeps the keystore and its password in HeyGM's Secrets without any agent seeing them.
-4. In Google Cloud, the studio makes a service account and keeps its JSON key in Secrets the same way, then invites it in Play Console's Users and permissions for this app only, allowed to release to testing tracks and production and to manage the store presence, since a move publishes the listing.
-5. On the repository, the studio creates the `android-release` environment through GitHub's API, allows deployments only from `main`, and sets `ANDROID_UPLOAD_KEYSTORE` (the keystore in base64), `ANDROID_UPLOAD_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON` from Secrets with `heygm-secrets-axi inject`.
-6. Play takes a new app's first bundle only from Play Console: the studio dispatches with `hand_upload`, which builds, checks and keeps the signed bundle without sending it, and uploads that bundle to the internal track in the task's browser.
+3. The studio makes the upload key,
+   a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store,
+   inside an `heygm-secrets-axi bring` run,
+   which keeps the keystore and its password in HeyGM's Secrets without any agent seeing them.
+4. In Google Cloud,
+   the studio makes a service account and keeps its JSON key in Secrets the same way,
+   then invites it in Play Console's Users and permissions for this app only,
+   allowed to release to testing tracks and production and to manage the store presence,
+   since a move publishes the listing.
+5. On the repository,
+   the studio creates the `android-release` environment through GitHub's API,
+   allows deployments only from `main`,
+   and sets `ANDROID_UPLOAD_KEYSTORE` (the keystore in base64),
+   `ANDROID_UPLOAD_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON` from Secrets with `heygm-secrets-axi inject`.
+6. Play takes a new app's first bundle only from Play Console:
+   the studio dispatches with `hand_upload`,
+   which builds,
+   checks and keeps the signed bundle without sending it,
+   and uploads that bundle to the internal track in the task's browser.
    Every later upload goes through the workflow.
-7. Once Play App Signing holds the app's signing key, the studio downloads its certificates from Play Console's App signing page and adds each one's SHA-1, beside the debug certificate's, to the Firebase Android API key's Android app restriction in Google Cloud's Credentials page, so builds Play signs get FCM tokens ("Card alerts").
+7. Once Play App Signing holds the app's signing key,
+   the studio downloads its certificates from Play Console's App signing page and adds each one's SHA-1,
+   beside the debug certificate's,
+   to the Firebase Android API key's Android app restriction in Google Cloud's Credentials page,
+   so builds Play signs get FCM tokens ("Card alerts").
    A quantum-ready signing key brings more than one: the deployment certificate, which the Digital Asset Links snippet names, and the hybrid key's classical and post-quantum certificates.
 
 ### The listing

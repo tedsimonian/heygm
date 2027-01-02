@@ -12,7 +12,7 @@ import {
   DISTINCTIVE_BRIDGED_APP_TOOLS,
 } from "../../src/core/axi/appToolWords.ts";
 import type { BoundTool } from "../../src/core/session/tools.ts";
-import { SETTING_PREFIXES } from "../../src/shared/envSettings.ts";
+import { SETTING_PREFIX } from "../../src/shared/envSettings.ts";
 import { SEAT_COMMAND_TOOL_NAME, seatCommandsNote } from "../../src/core/axi/seatCommands.ts";
 import { SEAT_COMMAND_TABLE, seatCommandWords } from "../../src/core/axi/seatRegistry.ts";
 import { inSeatCommands } from "../../src/core/axi/appToolWords.ts";
@@ -37,8 +37,8 @@ export function toolArmOf(word: string | undefined): ToolArm {
 
 /** The environment setting each arm runs under: `none` serves every runtime tools, `all` commands. */
 export const ARM_ENV: Readonly<Record<ToolArm, Readonly<Record<string, string>>>> = {
-  tools: { [`${SETTING_PREFIXES[0]}${APP_TOOL_COMMANDS_SETTING}`]: "none" },
-  commands: { [`${SETTING_PREFIXES[0]}${APP_TOOL_COMMANDS_SETTING}`]: "all" },
+  tools: { [`${SETTING_PREFIX}${APP_TOOL_COMMANDS_SETTING}`]: "none" },
+  commands: { [`${SETTING_PREFIX}${APP_TOOL_COMMANDS_SETTING}`]: "all" },
 };
 
 /**
@@ -55,7 +55,7 @@ export function armSwitch(arm: ToolArm): (backend: string) => boolean {
  * inherits a commands setting from the shell that started it.
  */
 export function applyToolArm(arm: ToolArm, env: NodeJS.ProcessEnv = process.env): void {
-  for (const prefix of SETTING_PREFIXES) delete env[`${prefix}${APP_TOOL_COMMANDS_SETTING}`];
+  delete env[`${SETTING_PREFIX}${APP_TOOL_COMMANDS_SETTING}`];
   Object.assign(env, ARM_ENV[arm]);
 }
 

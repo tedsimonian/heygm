@@ -404,27 +404,11 @@ export function speaksResources(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, RESOURCE_OBSERVATIONS_SINCE);
 }
 
-/**
- * The first contract a computer that runs work knows the code names of the
- * HeyGM rename on (step 8 of a plan): a task's starting work
- * fetched into `refs/heygm/sources/`, from a kept ref under
- * `refs/heygm/kept/` (`gm:working-copy:source-ref`, src/shared/work.ts).
- * One that speaks an older one knows only GM 3000's names (`refs/fm3000/`),
- * so the home names those to it. The browser command is not
- * swapped: `gm-browser-axi`, GM 3000's command, stays an alias of
- * `heygm-browser-axi` (src/core/axi/names.ts).
- */
-export const HEYGM_NAMES_SINCE = "8.4.0";
-
 /** A copy order may refresh the executing computer's client-owned session tail first. */
 const SESSION_RECORD_REFRESH_SINCE = "8.15.0";
 
 export function speaksRecordRefresh(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, SESSION_RECORD_REFRESH_SINCE);
-}
-
-export function speaksHeyGMNames(deviceVersion: string): boolean {
-  return speaksSince(deviceVersion, HEYGM_NAMES_SINCE);
 }
 
 /**

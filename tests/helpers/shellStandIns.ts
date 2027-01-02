@@ -345,7 +345,7 @@ export function ownCore(): OwnCore {
 /** The version the public tap offers this Mac's alpha installation. */
 export const OFFERED = buildUpdateTarget({
   version: "0.1.30-alpha.5",
-  assetName: "Gm-3000-0.1.30-alpha.5-universal.zip",
+  assetName: "HeyGM-0.1.30-alpha.5-universal.zip",
   sha256: "5".repeat(64),
   sourceCommit: "7".repeat(40),
 });

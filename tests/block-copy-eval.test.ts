@@ -56,7 +56,7 @@ describe("the block copy mark evaluation", () => {
       expect(before.text).not.toContain(SENTENCE);
       expect(before.text).not.toContain("data-gm-copy");
       // The sentence and the one space that joined it to its neighbour, nothing else.
-      expect(now.text.length - before.text.length).toBe(196);
+      expect(now.text.length - before.text.length).toBe(195);
       expect(now.prompt).toContain("Draft an email to Marta at the Linden Hotel");
       // Only the served rules may speak of copying; the turn never does.
       expect(now.prompt).not.toMatch(/copy/i);

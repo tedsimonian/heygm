@@ -10,7 +10,7 @@ import { homedir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import type { Card } from "@shared/cards";
 import type { Rigor } from "@shared/rigor";
-import { userDataFoldersNewestFirst } from "../../src/shared/userDataFolders.ts";
+import { USER_DATA_FOLDERS } from "../../src/shared/userDataFolders.ts";
 
 /** The benchmark's rigor levels, named as the chart names them. */
 export const CARE_LEVELS = ["quick", "default", "careful"] as const;
@@ -31,13 +31,7 @@ export function protectedStateDirs(home = homedir()): string[] {
       : process.platform === "win32"
         ? (process.env.APPDATA ?? join(home, "AppData", "Roaming"))
         : (process.env.XDG_CONFIG_HOME ?? join(home, ".config"));
-  // Every name the app's folders had, newest first, the release's before the
-  // dev run's: HeyGM's, and GM 3000's, which stays on disk after
-  // the one-time move.
-  const devs = userDataFoldersNewestFirst("dev");
-  return userDataFoldersNewestFirst("release")
-    .flatMap((release, at) => [release, devs[at] as string])
-    .map((folder) => join(appData, folder));
+  return USER_DATA_FOLDERS.map((folder) => join(appData, folder));
 }
 
 /**

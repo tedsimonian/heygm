@@ -47,7 +47,7 @@ if [ "${1:-}" = _receipt ]; then
   [ -n "$birth" ] || exit 0
   while kill -0 "$payload" 2>/dev/null; do
     request=starting
-    HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+    HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
       /bin/sh "$launcher" receipt --hold "$hold" --pid "$leader" --payload "$payload" --started "$birth" >"$answerFile" 2>&1 &
     request=$!
     [ -z "$canceled" ] || finish_receipt
@@ -260,7 +260,7 @@ done
 # here would first wait for this declaration and then let it ride that one.
 # An app that answers no list, or a failed request, leaves the wait as it was.
 if [ -z "$group" ]; then
-  listed=$(HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+  listed=$(HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
     /bin/sh "${0%/*}/heygm-load-axi" own 2>/dev/null) || listed=
   while IFS= read -r line; do
     words=()
@@ -350,7 +350,7 @@ if [ -z "$group" ] && [ -z "${HEYGM_LOAD_HOLD:-}" ]; then
       asker=$$
       windows=
       if [ -r "/proc/$$/winpid" ]; then read -r asker < "/proc/$$/winpid"; windows=1; fi
-      peak=$(HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+      peak=$(HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
         /bin/sh "${0%/*}/heygm-load-axi" peak --caller "$asker" 2>/dev/null) || peak=
       case $peak in
         cancelled:*)
@@ -401,7 +401,7 @@ while :; do
   # own answer rather than park one for an unrelated command in this task.
   # /bin/sh starts the launcher rather than its path: macOS 26 keeps a 1 KB
   # kernel buffer each time a script starts another script by path.
-  answer=$(HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+  answer=$(HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
     /bin/sh "$launcher" claim --pid "$self" --processors "$cpu" --memory-mib "$memory" "${parent[@]}" "${caller[@]}" 2>&1)
   code=$?
   state=

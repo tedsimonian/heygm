@@ -1,6 +1,6 @@
 /**
  * WI-20 - the duplicate-candidate deriver (interaction-system program P3;
- * plan `fm3000-interaction-sys-improve-s1/implementation-plan.md` section 3).
+ * plan `interaction-sys-improve-s1/implementation-plan.md` section 3).
  *
  * For every card on a task, look back over the cards the same task showed
  * earlier inside a window (default 30 minutes). A pair whose title or whole

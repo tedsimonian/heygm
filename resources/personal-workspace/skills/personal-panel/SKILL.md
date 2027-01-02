@@ -509,7 +509,7 @@ your note says nothing about projects.
 - An emoji, anywhere, including the manifest's title.
 - An external URL in panel code: the renderer half loads nothing from the
   network. Fetch in `server.ts`, write the store, render the store.
-- A direct reach for `window.heygm` (or its older name, `window.gm`): the panel is handed `store`,
+- A direct reach for `window.heygm`: the panel is handed `store`,
   `invoke`, `reads`, `id` and `theme`.
 - An import that is not on the compiler's list in this skill.
 

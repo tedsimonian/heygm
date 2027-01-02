@@ -1,6 +1,6 @@
 /**
  * WI-21 - the interaction metrics (interaction-system program P3; plan
- * `fm3000-interaction-sys-improve-s1/implementation-plan.md` section 4).
+ * `interaction-sys-improve-s1/implementation-plan.md` section 4).
  *
  * The ONE place the section-4 numbers are computed, so the replay harness
  * (`scripts/replay-person-session.ts`) and the duplicate-candidate deriver

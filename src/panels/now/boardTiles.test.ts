@@ -62,8 +62,8 @@ function project(overrides: Partial<PanelProject> = {}): PanelProject {
   return {
     id: "proj-r1",
     key: "PI3",
-    name: "gm-3000",
-    repo: { name: "gm-3000" },
+    name: "heygm",
+    repo: { name: "heygm" },
     archived: false,
     counts: { needsYou: 0, waitingOnYou: 0, open: 0, active: 1, doneRecent: 0 },
     ...overrides,

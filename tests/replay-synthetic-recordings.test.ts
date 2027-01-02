@@ -965,7 +965,7 @@ describe("the person's labels and surfaces in a recording", () => {
           at(5, 5),
           "f7",
           "record_knowledge",
-          "Recorded concept c-release-day (revision 1) in gm-3000.",
+          "Recorded concept c-release-day (revision 1) in heygm.",
         ),
         said(at(5, 6), "Kept."),
       ],

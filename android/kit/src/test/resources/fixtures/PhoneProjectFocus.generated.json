@@ -4,7 +4,7 @@
     "tasks": [
       {
         "id": "t-1",
-        "key": "INF-1",
+        "key": "HGM-1",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -45,7 +45,7 @@
       },
       {
         "id": "t-2",
-        "key": "INF-2",
+        "key": "HGM-2",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -86,7 +86,7 @@
       },
       {
         "id": "t-3",
-        "key": "INF-3",
+        "key": "HGM-3",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -127,7 +127,7 @@
       },
       {
         "id": "t-4",
-        "key": "INF-4",
+        "key": "HGM-4",
         "projectId": "p-gm",
         "parentId": "t-3",
         "kind": "work",
@@ -369,7 +369,7 @@
       },
       {
         "id": "t-10",
-        "key": "INF-10",
+        "key": "HGM-10",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -406,7 +406,7 @@
       },
       {
         "id": "t-11",
-        "key": "INF-11",
+        "key": "HGM-11",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -490,7 +490,7 @@
       },
       {
         "id": "t-13",
-        "key": "INF-13",
+        "key": "HGM-13",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -632,7 +632,7 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-2"
+          "HGM-2"
         ],
         "blocks": [],
         "children": {
@@ -657,7 +657,7 @@
       },
       {
         "id": "t-17",
-        "key": "INF-17",
+        "key": "HGM-17",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -739,7 +739,7 @@
       },
       {
         "id": "t-19",
-        "key": "INF-19",
+        "key": "HGM-19",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -779,7 +779,7 @@
     "projects": [
       {
         "id": "p-gm",
-        "key": "INF",
+        "key": "HGM",
         "name": "HeyGM",
         "archived": false,
         "repo": {
@@ -915,7 +915,7 @@
     "tasks": [
       {
         "id": "t-1",
-        "key": "INF-1",
+        "key": "HGM-1",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -956,7 +956,7 @@
       },
       {
         "id": "t-2",
-        "key": "INF-2",
+        "key": "HGM-2",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -997,7 +997,7 @@
       },
       {
         "id": "t-3",
-        "key": "INF-3",
+        "key": "HGM-3",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -1038,7 +1038,7 @@
       },
       {
         "id": "t-4",
-        "key": "INF-4",
+        "key": "HGM-4",
         "projectId": "p-gm",
         "parentId": "t-3",
         "kind": "work",
@@ -1079,7 +1079,7 @@
       },
       {
         "id": "t-10",
-        "key": "INF-10",
+        "key": "HGM-10",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -1116,7 +1116,7 @@
       },
       {
         "id": "t-11",
-        "key": "INF-11",
+        "key": "HGM-11",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -1158,7 +1158,7 @@
       },
       {
         "id": "t-13",
-        "key": "INF-13",
+        "key": "HGM-13",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -1199,7 +1199,7 @@
       },
       {
         "id": "t-17",
-        "key": "INF-17",
+        "key": "HGM-17",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -1240,7 +1240,7 @@
       },
       {
         "id": "t-19",
-        "key": "INF-19",
+        "key": "HGM-19",
         "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
@@ -1280,7 +1280,7 @@
     "projects": [
       {
         "id": "p-gm",
-        "key": "INF",
+        "key": "HGM",
         "name": "HeyGM",
         "archived": false,
         "repo": {
@@ -1301,7 +1301,7 @@
   "lines": [
     {
       "kind": "spawn",
-      "taskKey": "INF-2",
+      "taskKey": "HGM-2",
       "text": "Started: Port the row's word",
       "at": 1793983860000
     },
@@ -1318,13 +1318,13 @@
     },
     {
       "kind": "spawn",
-      "taskKey": "INFRA-3",
-      "text": "Started: a key that only begins with INF",
+      "taskKey": "HGMX-3",
+      "text": "Started: a key that only begins with HGM",
       "at": 1793984040000
     },
     {
       "kind": "done",
-      "taskKey": "INF-77",
+      "taskKey": "HGM-77",
       "text": "Merged: a task the board no longer lists",
       "at": 1793984100000
     }
@@ -1333,7 +1333,7 @@
     "projects": [
       {
         "id": "p-gm",
-        "key": "INF",
+        "key": "HGM",
         "name": "HeyGM",
         "waiting": 1,
         "working": 3,
@@ -1504,7 +1504,7 @@
         "Started: Port the row's word",
         "GM answered you",
         "Reported: Relight the lamp",
-        "Started: a key that only begins with INF",
+        "Started: a key that only begins with HGM",
         "Merged: a task the board no longer lists"
       ]
     },
