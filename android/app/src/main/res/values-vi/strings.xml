@@ -9130,6 +9130,8 @@
     <string name="settingsImageGenerationGrokWhere">Câu lệnh và hình ảnh được gửi tới xAI</string>
     <string name="settingsImageGenerationHeading">Tạo hình ảnh</string>
     <string name="settingsImageGenerationIntro">Trợ thủ tạo hình ảnh bằng các nguồn này khi công việc cần, chẳng hạn một biểu tượng, một sprite hay một hình minh họa.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Số dư OpenRouter của bạn, mỗi hình tốn vài xu Mỹ</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Câu lệnh và hình ảnh được gửi tới OpenRouter và OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">Không lưu được danh sách tạo hình ảnh. Hãy thử lại.</string>
     <string name="settingsInnerAccounts">Tài khoản AI</string>
     <string name="settingsInnerAccountsAbout">HeyGM dùng gói AI bạn đã có sẵn.</string>

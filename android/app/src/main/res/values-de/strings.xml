@@ -9415,6 +9415,8 @@
     <string name="settingsImageGenerationGrokWhere">Prompts und Bilder gehen an xAI</string>
     <string name="settingsImageGenerationHeading">Bilderzeugung</string>
     <string name="settingsImageGenerationIntro">Helfer erstellen hiermit Bilder, wenn ihre Arbeit eines braucht, etwa ein Symbol, ein Sprite oder eine Illustration.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Dein OpenRouter-Guthaben, jedes Bild kostet ein paar Cent</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Prompts und Bilder gehen an OpenRouter und OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">Die Liste für die Bilderzeugung konnte nicht gespeichert werden. Versuch es noch einmal.</string>
     <string name="settingsInnerAccounts">KI-Konten</string>
     <string name="settingsInnerAccountsAbout">HeyGM nutzt das KI-Abo, das du schon hast.</string>

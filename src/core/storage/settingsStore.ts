@@ -239,6 +239,7 @@ type SavedWebSearch = z.infer<typeof savedWebSearchSchema>;
 const savedImageGenerationSchema = z.looseObject({
   codex: z.boolean().optional(),
   grok: z.boolean().optional(),
+  openrouter: z.boolean().optional(),
 });
 
 /**
@@ -1146,8 +1147,8 @@ export class SettingsStore {
   /**
    * The Image generation list's switches (Settings → Intelligence;
    * docs/image-generation.md), the one writer of the choice under the key
-   * `image-generation`: a row never switched is absent, which reads as on.
-   * A saved value this build cannot read reads as none switched.
+   * `image-generation`: a row never switched is absent, which reads as on,
+   * or as off for OpenRouter (`imageRowAllowed`). A saved value this build cannot read reads as none switched.
    */
   getImageGeneration(): ImageGenerationChoice {
     const parsed = savedImageGenerationSchema.safeParse(this.get("image-generation"));
@@ -1155,6 +1156,7 @@ export class SettingsStore {
     return {
       ...(saved.codex !== undefined ? { codex: saved.codex } : {}),
       ...(saved.grok !== undefined ? { grok: saved.grok } : {}),
+      ...(saved.openrouter !== undefined ? { openrouter: saved.openrouter } : {}),
     };
   }
 

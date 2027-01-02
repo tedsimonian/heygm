@@ -9700,6 +9700,8 @@
     <string name="settingsImageGenerationGrokWhere">Os prompts e as imagens vão para a xAI</string>
     <string name="settingsImageGenerationHeading">Geração de imagens</string>
     <string name="settingsImageGenerationIntro">Os ajudantes criam imagens com estas fontes quando o trabalho precisa de uma, como um ícone, um sprite ou uma ilustração.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Seu saldo do OpenRouter, cada imagem custa alguns centavos</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Os prompts e as imagens vão para o OpenRouter e a OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">Não foi possível salvar a lista de geração de imagens. Tente de novo.</string>
     <string name="settingsInnerAccounts">Contas de IA</string>
     <string name="settingsInnerAccountsAbout">O HeyGM usa o plano de IA que você já tem.</string>

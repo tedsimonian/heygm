@@ -23,8 +23,9 @@ import {
  * allowance is spent while Keep going on credits is off; none reaches a Grok
  * subscription whose switch is off, whose meter was not read or shows its
  * shared credits spent, or for a picture Grok cannot make (a PNG or a
- * transparent background); and none reaches an account that is off or that
- * a refusal for its plan marked until its plan changes. Checked here on the
+ * transparent background); none reaches an OpenRouter account unless its
+ * switch was turned on, or once its spending budget is spent; and none
+ * reaches an account that is off or that a refusal for its plan marked until its plan changes. Checked here on the
  * real `generateImage`, with stand-ins for the picture requests that record
  * which account each reached.
  */
@@ -41,6 +42,7 @@ function mayReach(choice: ImageGenerationChoice, account: ImageAccount, asked: A
     const free = account.plan === "free" || account.plan === "free_workspace";
     return choice.codex !== false && !free && (!account.spent || account.onCredits);
   }
+  if (account.row === "openrouter") return choice.openrouter === true && !account.spent;
   const grokMakes = asked.path === "jpg" && asked.background !== "transparent";
   return choice.grok !== false && grokMakes && account.metered === true && !account.spent;
 }
@@ -86,12 +88,25 @@ function grokKinds(id: string): ImageAccount[] {
   return kinds;
 }
 
+/** Every OpenRouter account its budget and the vault can describe. */
+function openRouterKinds(id: string): ImageAccount[] {
+  return [true, false].flatMap((enabled) =>
+    [false, true].map((spent) => ({
+      id,
+      row: "openrouter" as const,
+      enabled,
+      spent,
+      onCredits: false,
+    })),
+  );
+}
+
 const CHOICES: ImageGenerationChoice[] = [
   {},
   { codex: false },
   { grok: false },
   { codex: false, grok: false },
-  { codex: true, grok: true },
+  { codex: true, grok: true, openrouter: true },
 ];
 const ASKED: Asked[] = [
   { path: "png" },
@@ -109,6 +124,9 @@ function folder() {
 const plus = { row: "codex" as const, enabled: true, plan: "plus", spent: false, onCredits: false };
 /** A Grok subscription whose meter shows credits left. */
 const grok = { row: "grok" as const, enabled: true, metered: true, spent: false, onCredits: false };
+
+/** An OpenRouter account with no spending budget, or one with some left. */
+const openrouter = { row: "openrouter" as const, enabled: true, spent: false, onCredits: false };
 
 /**
  * A call's world: the switches and accounts as given, each request
@@ -147,14 +165,21 @@ function world(
       const { usage: _codexUsage, ...outcome } = answer(id);
       return outcome;
     },
+    runOpenRouter: async (input, request) => {
+      const id = (input.runtime as unknown as { accountId: string }).accountId;
+      reached.push(id);
+      formats.push(request.format);
+      const { usage: _codexUsage, ...outcome } = answer(id);
+      return outcome;
+    },
   };
   return { reached, formats, options };
 }
 
 describe("generate_image's accounts", () => {
-  it("sends no request to an account the switches, its plan, a plan refusal, its allowance or the picture asked rules out, in every case up to two Codex or Grok accounts", async () => {
+  it("sends no request to an account the switches, its plan, a plan refusal, its allowance or the picture asked rules out, in every case up to two accounts", async () => {
     const cwd = folder();
-    const kinds = (id: string) => [...codexKinds(id), ...grokKinds(id)];
+    const kinds = (id: string) => [...codexKinds(id), ...grokKinds(id), ...openRouterKinds(id)];
     const sets: ImageAccount[][] = [];
     for (const a of kinds("acct-a")) {
       sets.push([a]);
@@ -188,8 +213,8 @@ describe("generate_image's accounts", () => {
             if (allowed.length === 0) expect(answer.isError).toBe(true);
             cases += 1;
           }
-    // 80 Codex and 16 Grok kinds: 96 single accounts and 96 x 96 ordered pairs.
-    expect(cases).toBe(CHOICES.length * ASKED.length * (96 + 96 * 96) * 2);
+    // 80 Codex, 16 Grok and 4 OpenRouter kinds: 100 single accounts and 100 x 100 ordered pairs.
+    expect(cases).toBe(CHOICES.length * ASKED.length * (100 + 100 * 100) * 2);
     // Five times the fastest measured run (60 s), as docs/test-cohorts.md "Budgets" sizes it.
   }, 300_000);
 
@@ -227,6 +252,53 @@ describe("generate_image's accounts", () => {
       { prompt: "A fox", path: "fox.jpg" },
     );
     expect(reached).toEqual(["own-grok", "codex"]);
+  });
+
+  it("tries an OpenRouter account last, the helper's own one too, and only once it was turned on", async () => {
+    const cwd = folder();
+    const accounts = () => [
+      { id: "own-openrouter", ...openrouter },
+      { id: "grok", ...grok },
+      { id: "codex", ...plus },
+    ];
+    const call = async (choice: ImageGenerationChoice) => {
+      const { reached, options } = world(() => choice, accounts);
+      await generateImage(
+        options,
+        { taskId: "task-1", cwd, roots: [cwd], own: "own-openrouter" },
+        { prompt: "A fox", path: "fox.jpg" },
+      );
+      return reached;
+    };
+    expect(await call({ openrouter: true })).toEqual(["codex", "grok", "own-openrouter"]);
+    expect(await call({})).toEqual(["codex", "grok"]);
+  });
+
+  it("passes the call on when an OpenRouter balance is too low or its key refused, and stops on a declined prompt", async () => {
+    const cwd = folder();
+    const call = async (failure: ImageFailure) => {
+      const { reached, options } = world(
+        () => ({ openrouter: true }),
+        () => [
+          { id: "first", ...openrouter },
+          { id: "second", ...openrouter },
+        ],
+        () => ({ failure }),
+      );
+      const answer = await generateImage(
+        options,
+        { taskId: "task-1", cwd, roots: [cwd] },
+        { prompt: "A fox", path: "fox.png" },
+      );
+      return { reached, text: answer.text };
+    };
+    const balance = await call("balance");
+    expect(balance.reached).toEqual(["first", "second"]);
+    expect(balance.text).toContain("the OpenRouter balance is too low");
+    const key = await call("key");
+    expect(key.reached).toEqual(["first", "second"]);
+    expect(key.text).toContain("OpenRouter did not accept the key");
+    expect((await call("refused")).reached).toEqual(["first"]);
   });
 
   // Review finding: a Codex account with no Codex model in use passes the call to Grok.
@@ -411,6 +483,21 @@ describe("generate_image's accounts", () => {
         [{ ...xai, planRefused: true }],
         "fox.jpg",
         "xAI refused pictures for the Grok subscription here",
+      ],
+      [
+        {},
+        [
+          { ...codex, plan: "free" },
+          { id: "acct-o", ...openrouter },
+        ],
+        "fox.png",
+        "the Codex plan here is a Free plan, which makes no pictures; OpenRouter is off under Image generation in Settings > Intelligence",
+      ],
+      [
+        { openrouter: true },
+        [{ id: "acct-o", ...openrouter, spent: true }],
+        "fox.png",
+        "the spending budget set for the OpenRouter account is spent",
       ],
       [
         { grok: false },

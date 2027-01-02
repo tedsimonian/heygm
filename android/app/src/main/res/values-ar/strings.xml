@@ -10555,6 +10555,8 @@
     <string name="settingsImageGenerationGrokWhere">تذهب الطلبات والصور إلى xAI</string>
     <string name="settingsImageGenerationHeading">إنشاء الصور</string>
     <string name="settingsImageGenerationIntro">يصنع المساعدون الصور بهذه المصادر عندما يحتاج عملهم إلى صورة، مثل أيقونة أو رسم لشخصية أو رسم توضيحي.</string>
+    <string name="settingsImageGenerationOpenrouterUses">رصيدك في OpenRouter، تكلّف كل صورة بضعة سنتات</string>
+    <string name="settingsImageGenerationOpenrouterWhere">تذهب الطلبات والصور إلى OpenRouter وOpenAI</string>
     <string name="settingsImageGenerationSaveFailed">تعذّر حفظ قائمة إنشاء الصور. حاول مرة أخرى.</string>
     <string name="settingsInnerAccounts">حسابات الذكاء الاصطناعي</string>
     <string name="settingsInnerAccountsAbout">يستخدم HeyGM اشتراك الذكاء الاصطناعي الذي لديك.</string>

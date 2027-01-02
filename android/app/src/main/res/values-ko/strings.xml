@@ -9130,6 +9130,8 @@
     <string name="settingsImageGenerationGrokWhere">프롬프트와 그림은 xAI로 가요</string>
     <string name="settingsImageGenerationHeading">이미지 생성</string>
     <string name="settingsImageGenerationIntro">도우미는 아이콘, 스프라이트, 일러스트처럼 작업에 그림이 필요할 때 이 목록으로 그림을 만들어요.</string>
+    <string name="settingsImageGenerationOpenrouterUses">내 OpenRouter 잔액, 그림 한 장에 몇 센트가 들어요</string>
+    <string name="settingsImageGenerationOpenrouterWhere">프롬프트와 그림은 OpenRouter와 OpenAI로 가요</string>
     <string name="settingsImageGenerationSaveFailed">이미지 생성 목록을 저장하지 못했어요. 다시 시도해 주세요.</string>
     <string name="settingsInnerAccounts">AI 계정</string>
     <string name="settingsInnerAccountsAbout">이미 쓰고 있는 AI 요금제를 HeyGM가 사용해요.</string>

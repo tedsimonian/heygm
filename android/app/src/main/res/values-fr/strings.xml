@@ -9700,6 +9700,8 @@
     <string name="settingsImageGenerationGrokWhere">Les consignes et les images vont à xAI</string>
     <string name="settingsImageGenerationHeading">Génération d’images</string>
     <string name="settingsImageGenerationIntro">Les assistants créent des images avec ces sources quand leur travail en demande une, comme une icône, un sprite ou une illustration.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Votre solde OpenRouter, chaque image coûte quelques centimes</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Les consignes et les images vont à OpenRouter et OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">La liste de génération d’images n’a pas pu être enregistrée. Réessayez.</string>
     <string name="settingsInnerAccounts">Comptes IA</string>
     <string name="settingsInnerAccountsAbout">HeyGM utilise l’abonnement IA que vous avez déjà.</string>

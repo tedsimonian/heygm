@@ -157071,7 +157071,8 @@
                   "type": "string",
                   "enum": [
                     "codex",
-                    "grok"
+                    "grok",
+                    "openrouter"
                   ]
                 },
                 "allowed": {
@@ -157100,7 +157101,8 @@
             "type": "string",
             "enum": [
               "codex",
-              "grok"
+              "grok",
+              "openrouter"
             ]
           },
           {
@@ -157123,7 +157125,8 @@
                   "type": "string",
                   "enum": [
                     "codex",
-                    "grok"
+                    "grok",
+                    "openrouter"
                   ]
                 },
                 "allowed": {
@@ -198151,6 +198154,9 @@
                 "type": "boolean"
               },
               "grok": {
+                "type": "boolean"
+              },
+              "openrouter": {
                 "type": "boolean"
               }
             }

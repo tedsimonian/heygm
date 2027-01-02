@@ -9985,6 +9985,8 @@
     <string name="settingsImageGenerationGrokWhere">Запросы и изображения уходят в xAI</string>
     <string name="settingsImageGenerationHeading">Создание изображений</string>
     <string name="settingsImageGenerationIntro">Помощники создают с их помощью изображения, когда работе нужно, например, значок, спрайт или иллюстрация.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Ваш баланс OpenRouter, каждое изображение стоит несколько центов</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Запросы и изображения уходят в OpenRouter и OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">Не удалось сохранить список создания изображений. Попробуйте ещё раз.</string>
     <string name="settingsInnerAccounts">Аккаунты ИИ</string>
     <string name="settingsInnerAccountsAbout">HeyGM использует подписку на ИИ, которая у вас уже есть.</string>

@@ -1389,6 +1389,8 @@
   "settingsImageGenerationGrokWhere": "提示詞和圖片傳送給 xAI",
   "settingsImageGenerationHeading": "圖像生成",
   "settingsImageGenerationIntro": "當工作需要圖片時，例如圖示、精靈圖或插圖，助手用這些來源生成圖片。",
+  "settingsImageGenerationOpenrouterUses": "你的 OpenRouter 餘額，每張圖片花費幾美分",
+  "settingsImageGenerationOpenrouterWhere": "提示詞和圖片傳送給 OpenRouter 和 OpenAI",
   "settingsImageGenerationSaveFailed": "無法儲存圖像生成清單。請再試一次。",
   "settingsInnerAccounts": "AI 帳號",
   "settingsInnerAccountsAbout": "HeyGM 使用你已有的 AI 方案。",

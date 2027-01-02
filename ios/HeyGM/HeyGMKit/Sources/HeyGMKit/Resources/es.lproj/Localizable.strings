@@ -8272,6 +8272,8 @@
 "settingsImageGenerationGrokWhere" = "Las indicaciones y las imágenes van a xAI";
 "settingsImageGenerationHeading" = "Generación de imágenes";
 "settingsImageGenerationIntro" = "Los ayudantes crean imágenes con estas fuentes cuando su trabajo necesita una, como un icono, un sprite o una ilustración.";
+"settingsImageGenerationOpenrouterUses" = "Tu saldo de OpenRouter, cada imagen cuesta unos centavos";
+"settingsImageGenerationOpenrouterWhere" = "Las indicaciones y las imágenes van a OpenRouter y OpenAI";
 "settingsImageGenerationSaveFailed" = "No se pudo guardar la lista de generación de imágenes. Inténtalo de nuevo.";
 "settingsInnerAccounts" = "Cuentas de IA";
 "settingsInnerAccountsAbout" = "HeyGM usa el plan de IA que ya tienes.";

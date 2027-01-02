@@ -5,11 +5,12 @@ import {
   type ImageGenerationChoice,
   type ImageGenerationRow,
   type ImageGenerationView,
+  imageAccountAble,
   imageAccountServes,
   imageGenerationView,
   imageRowAllowed,
 } from "@shared/imageGeneration";
-import { CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
+import { CODEX_PROVIDER_ID } from "@shared/providers";
 import type { CatalogModelView, QuotaSnapshotView, Slot } from "@shared/quota";
 import type { AccountNow } from "../computers/computers";
 import { orderCandidates } from "../routing/candidates";
@@ -19,6 +20,7 @@ import type { ToolOutput } from "../session/tools";
 import {
   type GenerateImageInput,
   generateImage,
+  IMAGE_ROW_PROVIDERS,
   type ImageCaller,
   imageAccountsOf,
   PlanRefusals,
@@ -27,7 +29,7 @@ import {
 /**
  * The home's image generation (docs/image-generation.md): the Image
  * generation switches are the home's, a helper here makes pictures on
- * this home's Codex and Grok accounts, and a helper on a computer that
+ * this home's Codex, Grok and OpenRouter accounts, and a helper on a computer that
  * runs work makes them there, on that computer's accounts, asking the home
  * only the switches and the model (`gm:work:image-choice`).
  */
@@ -52,6 +54,8 @@ export type HomeImagesOptions = {
   catalog(): CatalogModelView[];
   /** xAI's API, or a stand-in's. */
   grokUrl?: string;
+  /** OpenRouter's API, or a stand-in's. */
+  openRouterUrl?: string;
   recordUsage(input: {
     taskId: string;
     accountId?: string;
@@ -71,7 +75,7 @@ export class HomeImages {
     return (this.options.now ?? Date.now)();
   }
 
-  /** The Codex and Grok accounts of one computer, read now: this home's own, or what that computer last said. */
+  /** The Codex, Grok and OpenRouter accounts of one computer, read now: this home's own, or what that computer last said. */
   accountsOn(machineId: string): ImageAccount[] {
     const now = this.options.signIns(machineId);
     // Only this home's own pictures mark an account, so another computer's
@@ -84,7 +88,8 @@ export class HomeImages {
    * `generate_image`: that computer has an account that is on, whose row's
    * switch is on and, for Codex, whose plan is not Free. `rows` names the
    * rows that computer can make pictures for: a computer that runs work
-   * makes Grok pictures only once its hello lists `grok-pictures`. The
+   * makes Grok pictures only once its hello lists `grok-pictures`, and
+   * OpenRouter ones only once it lists `openrouter-pictures`. The
    * allowance is read at each call.
    */
   served(machineId: string, rows: readonly ImageGenerationRow[] = IMAGE_GENERATION_ROWS): boolean {
@@ -94,11 +99,11 @@ export class HomeImages {
     );
   }
 
-  /** The list as Settings draws it: each row while any computer has an account of it that may be served. */
+  /** The list as Settings draws it: each row while any computer has an account of it that can make pictures. */
   view(): ImageGenerationView {
     const choice = this.options.choice();
     const serves = (row: ImageGenerationRow) => (account: ImageAccount) =>
-      account.row === row && imageAccountServes({}, account);
+      account.row === row && imageAccountAble(account);
     return imageGenerationView(
       choice,
       (row) =>
@@ -121,7 +126,7 @@ export class HomeImages {
     return model && { provider: model.provider, id: model.id };
   }
 
-  /** A picture for a helper here, on this home's Codex and Grok accounts. */
+  /** A picture for a helper here, on this home's own accounts. */
   generate(
     caller: ImageCaller,
     input: GenerateImageInput,
@@ -131,16 +136,13 @@ export class HomeImages {
       {
         choice: () => this.options.choice(),
         accounts: () => this.accountsOn(LOCAL_MACHINE_ID),
-        bind: (account) =>
-          this.options.bindAccount(
-            account.id,
-            account.row === "grok" ? GROK_PROVIDER_ID : CODEX_PROVIDER_ID,
-          ),
+        bind: (account) => this.options.bindAccount(account.id, IMAGE_ROW_PROVIDERS[account.row]),
         open: this.options.sessions.pi?.open,
         model: () => this.model(),
         recordUsage: (spent) => this.options.recordUsage(spent),
         onPlanRefused: (account) => this.refusals.mark(account),
         ...(this.options.grokUrl ? { grokUrl: this.options.grokUrl } : {}),
+        ...(this.options.openRouterUrl ? { openRouterUrl: this.options.openRouterUrl } : {}),
       },
       caller,
       input,

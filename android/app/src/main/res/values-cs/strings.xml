@@ -9985,6 +9985,8 @@
     <string name="settingsImageGenerationGrokWhere">Prompty a obrázky jdou do xAI</string>
     <string name="settingsImageGenerationHeading">Generování obrázků</string>
     <string name="settingsImageGenerationIntro">Pomocníci s nimi vytvářejí obrázky, když je jejich práce potřebuje, například ikonu, sprite nebo ilustraci.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Váš kredit OpenRouter, každý obrázek stojí několik centů</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Prompty a obrázky jdou do OpenRouter a OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">Seznam „Generování obrázků“ se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="settingsInnerAccounts">Účty AI</string>
     <string name="settingsInnerAccountsAbout">HeyGM používá tarif AI, který už máte.</string>

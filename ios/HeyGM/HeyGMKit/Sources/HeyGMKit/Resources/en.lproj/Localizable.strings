@@ -8272,6 +8272,8 @@
 "settingsImageGenerationGrokWhere" = "Prompts and pictures go to xAI";
 "settingsImageGenerationHeading" = "Image generation";
 "settingsImageGenerationIntro" = "Helpers make pictures with these when their work needs one, such as an icon, a sprite or an illustration.";
+"settingsImageGenerationOpenrouterUses" = "Your OpenRouter balance, each picture costs a few cents";
+"settingsImageGenerationOpenrouterWhere" = "Prompts and pictures go to OpenRouter and OpenAI";
 "settingsImageGenerationSaveFailed" = "The Image generation list could not be saved. Try again.";
 "settingsInnerAccounts" = "AI accounts";
 "settingsInnerAccountsAbout" = "HeyGM uses the AI plan you already have.";

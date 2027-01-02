@@ -9415,6 +9415,8 @@
     <string name="settingsImageGenerationGrokWhere">Prompts and pictures go to xAI</string>
     <string name="settingsImageGenerationHeading">Image generation</string>
     <string name="settingsImageGenerationIntro">Helpers make pictures with these when their work needs one, such as an icon, a sprite or an illustration.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Your OpenRouter balance, each picture costs a few cents</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Prompts and pictures go to OpenRouter and OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">The Image generation list could not be saved. Try again.</string>
     <string name="settingsInnerAccounts">AI accounts</string>
     <string name="settingsInnerAccountsAbout">HeyGM uses the AI plan you already have.</string>

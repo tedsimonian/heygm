@@ -1455,6 +1455,8 @@
   "settingsImageGenerationGrokWhere": "Os prompts e as imagens vão para a xAI",
   "settingsImageGenerationHeading": "Geração de imagens",
   "settingsImageGenerationIntro": "Os ajudantes criam imagens com estas fontes quando o trabalho precisa de uma, como um ícone, um sprite ou uma ilustração.",
+  "settingsImageGenerationOpenrouterUses": "Seu saldo do OpenRouter, cada imagem custa alguns centavos",
+  "settingsImageGenerationOpenrouterWhere": "Os prompts e as imagens vão para o OpenRouter e a OpenAI",
   "settingsImageGenerationSaveFailed": "Não foi possível salvar a lista de geração de imagens. Tente de novo.",
   "settingsInnerAccounts": "Contas de IA",
   "settingsInnerAccountsAbout": "O HeyGM usa o plano de IA que você já tem.",

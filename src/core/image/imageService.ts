@@ -1,3 +1,4 @@
+import { OPENROUTER_PROVIDER_ID } from "@shared/budgetProviders";
 import type { GmUsage } from "@shared/events";
 import {
   type ImageAccount,
@@ -24,6 +25,7 @@ import { GROK_CREDITS_WINDOW } from "../quota/providers/grok";
 import { LOCAL_MACHINE_ID, type SessionBinding, type SessionFactory } from "../session/session";
 import type { ToolOutput } from "../session/tools";
 import { GROK_IMAGE_MODEL, runGrokImage } from "./grokImage";
+import { OPENROUTER_IMAGE_MODEL, runOpenRouterImage } from "./openRouterImage";
 import {
   MAX_REFERENCE_MB,
   MAX_REFERENCES,
@@ -52,7 +54,7 @@ export type GenerateImageInput = {
   background?: ImageBackground;
 };
 
-/** Who asks: the helper's task and folders, and its own account when it runs on one that makes pictures. */
+/** Who asks: the helper's task and folders, and its own plan's account when it runs on one that makes pictures. */
 export type ImageCaller = {
   taskId: string;
   cwd: string;
@@ -68,7 +70,7 @@ export type ImageServiceOptions = {
    * there); it throws when the home cannot be asked, and then nothing is sent.
    */
   choice(): ImageGenerationChoice | Promise<ImageGenerationChoice>;
-  /** This computer's Codex and Grok accounts as they stand, read at each call. */
+  /** This computer's Codex, Grok and OpenRouter accounts as they stand, read at each call. */
   accounts(): readonly ImageAccount[] | Promise<readonly ImageAccount[]>;
   /** The account bound on this computer; undefined when it cannot be. */
   bind(account: ImageAccount): Promise<SessionBinding | undefined>;
@@ -91,6 +93,9 @@ export type ImageServiceOptions = {
   runGrok?: typeof runGrokImage;
   /** xAI's API, or a stand-in's. */
   grokUrl?: string;
+  runOpenRouter?: typeof runOpenRouterImage;
+  /** OpenRouter's API, or a stand-in's. */
+  openRouterUrl?: string;
 };
 
 /**
@@ -122,7 +127,18 @@ export class PlanRefusals {
 
 /** Each service's name in the words a helper reads. */
 // i18n-exempt: served to a helper model; the services' own names
-const SERVICE_NAMES: Record<ImageGenerationRow, string> = { codex: "Codex", grok: "Grok" };
+const SERVICE_NAMES: Record<ImageGenerationRow, string> = {
+  codex: "Codex",
+  grok: "Grok",
+  openrouter: "OpenRouter",
+};
+
+/** The provider whose account each row draws on. */
+export const IMAGE_ROW_PROVIDERS: Record<ImageGenerationRow, string> = {
+  codex: CODEX_PROVIDER_ID,
+  grok: GROK_PROVIDER_ID,
+  openrouter: OPENROUTER_PROVIDER_ID,
+};
 
 /** The fixed words for why no account of a row drew. */
 // i18n-exempt: served to a helper model
@@ -146,6 +162,15 @@ const REFUSAL_WORDS: Record<ImageGenerationRow, Record<ImageRefusal, string>> = 
     unread:
       "the Grok allowance has not been read yet, and Grok pictures are made only while it shows credits left",
     spent: "the Grok allowance is spent",
+  },
+  openrouter: {
+    off: "OpenRouter is off under Image generation in Settings > Intelligence",
+    none: "no OpenRouter account is connected and on on this computer",
+    format: "OpenRouter cannot make this picture",
+    free: "the OpenRouter account here makes no pictures",
+    plan: "the OpenRouter account here makes no pictures",
+    unread: "the OpenRouter account has not been read",
+    spent: "the spending budget set for the OpenRouter account is spent",
   },
 };
 
@@ -177,11 +202,26 @@ const UNBOUND_WORDS = "no account here that makes pictures could be signed in";
 const UNREACHABLE_WORDS =
   "the computer that holds the Image generation switches could not be asked, so nothing was sent";
 
+/** OpenRouter's failures that a person fixes in their OpenRouter account, in words of their own. */
+// i18n-exempt: served to a helper model
+const OPENROUTER_FAILURE_WORDS: Partial<Record<ImageFailure, string>> = {
+  refused:
+    "OpenRouter refused this request: the key may have reached its own limit or may not use this model, or the prompt was declined",
+  limited: "OpenRouter takes no more requests for now; try again later",
+  unsupported:
+    "OpenRouter did not accept the picture request; change the prompt or its reference pictures, or check that the privacy settings at openrouter.ai allow OpenAI",
+  balance:
+    "the OpenRouter balance is too low: OpenRouter makes a picture only while more than $1 is left, and the person can add credits at openrouter.ai",
+  key: "OpenRouter did not accept the key of the account connected in Settings",
+};
+
 /** The fixed words for a failure a picture request met, by the service that met it. */
 function failureWords(row: ImageGenerationRow, failure: ImageFailure): string {
+  const own = row === "openrouter" ? OPENROUTER_FAILURE_WORDS[failure] : undefined;
+  if (own) return own;
   const name = SERVICE_NAMES[row];
   // i18n-exempt: served to a helper model
-  const company = row === "codex" ? "OpenAI" : "xAI";
+  const company = { codex: "OpenAI", grok: "xAI", openrouter: "OpenRouter" }[row];
   // i18n-exempt: served to a helper model
   const words: Record<ImageFailure, string> = {
     refused: `${company} declined this prompt or its reference pictures; change them and try again`,
@@ -194,6 +234,8 @@ function failureWords(row: ImageGenerationRow, failure: ImageFailure): string {
       row === "codex"
         ? "the Codex plan does not include image generation"
         : "xAI refused pictures for this Grok subscription",
+    balance: `the ${name} balance is too low for a picture`,
+    key: `${name} did not accept the sign-in`,
     "no-picture": `${name} answered without making a picture`,
     timeout: "the picture took longer than 5 minutes",
     stopped: "the call was stopped",
@@ -320,6 +362,22 @@ export async function generateImage(
         { prompt, references: images, size: input.size ?? "auto" },
         signal,
       );
+    } else if (now.row === "openrouter") {
+      model = { provider: OPENROUTER_PROVIDER_ID, id: OPENROUTER_IMAGE_MODEL };
+      outcome = await (options.runOpenRouter ?? runOpenRouterImage)(
+        {
+          runtime: binding.runtime,
+          ...(options.openRouterUrl ? { url: options.openRouterUrl } : {}),
+        },
+        {
+          prompt,
+          references: images,
+          size: input.size ?? "auto",
+          background,
+          format: target.format,
+        },
+        signal,
+      );
     } else {
       const open = options.open;
       if (!open) continue;
@@ -373,8 +431,9 @@ export async function generateImage(
     const failure = outcome.failure ?? "no-picture";
     last = { row: now.row, failure };
     if (failure === "plan") options.onPlanRefused?.(now);
-    // Only a limit passes the call to the next account; any other failure is the picture's own.
-    if (failure !== "limited" || signal?.aborted) break;
+    // Only an account's own limit, balance or key passes the call to the next; any other failure is the picture's own.
+    const passesOn = failure === "limited" || failure === "balance" || failure === "key";
+    if (!passesOn || signal?.aborted) break;
   }
   if (last) return failed(failureWords(last.row, last.failure));
   // i18n-exempt: served to a helper model
@@ -394,7 +453,9 @@ export async function generateImage(
  * plan, whether its allowance is spent and whether it keeps going on
  * credits; and each Grok subscription sign-in on or off, whether its meter's
  * shared credits window was read and whether those credits are spent. A
- * Grok API-key sign-in is left out: xAI bills its pictures in dollars.
+ * Grok API-key sign-in is left out: xAI bills its pictures in dollars. Each
+ * OpenRouter account is on or off, and spent once its spending budget, if
+ * the person gave it one, is.
  */
 export function imageAccountsOf(
   accounts: readonly {
@@ -441,6 +502,18 @@ export function imageAccountsOf(
           spent: left === undefined || left <= 0 || (remaining !== undefined && remaining <= 0),
           onCredits: false,
           metered: left !== undefined,
+        },
+      ];
+    }
+    if (account.providerId === OPENROUTER_PROVIDER_ID) {
+      const remaining = effectiveFromProvider(row, now).effectivePercentRemaining;
+      return [
+        {
+          id: account.id,
+          row: "openrouter",
+          enabled: account.enabled,
+          spent: remaining !== undefined && remaining <= 0,
+          onCredits: false,
         },
       ];
     }

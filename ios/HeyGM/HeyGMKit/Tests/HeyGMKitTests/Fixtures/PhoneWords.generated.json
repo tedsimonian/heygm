@@ -7756,6 +7756,8 @@
   {"said":{"m":"settingsImageGenerationGrokWhere"},"words":"Prompts and pictures go to xAI"},
   {"said":{"m":"settingsImageGenerationHeading"},"words":"Image generation"},
   {"said":{"m":"settingsImageGenerationIntro"},"words":"Helpers make pictures with these when their work needs one, such as an icon, a sprite or an illustration."},
+  {"said":{"m":"settingsImageGenerationOpenrouterUses"},"words":"Your OpenRouter balance, each picture costs a few cents"},
+  {"said":{"m":"settingsImageGenerationOpenrouterWhere"},"words":"Prompts and pictures go to OpenRouter and OpenAI"},
   {"said":{"m":"settingsImageGenerationSaveFailed"},"words":"The Image generation list could not be saved. Try again."},
   {"said":{"m":"settingsInnerAccounts"},"words":"AI accounts"},
   {"said":{"m":"settingsInnerAccountsAbout"},"words":"HeyGM uses the AI plan you already have."},

@@ -8272,6 +8272,8 @@
 "settingsImageGenerationGrokWhere" = "プロンプトと画像は xAI に送られます";
 "settingsImageGenerationHeading" = "画像生成";
 "settingsImageGenerationIntro" = "ヘルパーは、アイコンやスプライト、イラストなど、作業に画像が必要なときにこれらで画像を作ります。";
+"settingsImageGenerationOpenrouterUses" = "OpenRouter の残高、画像 1 枚につき数セントかかります";
+"settingsImageGenerationOpenrouterWhere" = "プロンプトと画像は OpenRouter と OpenAI に送られます";
 "settingsImageGenerationSaveFailed" = "画像生成のリストを保存できませんでした。もう一度お試しください。";
 "settingsInnerAccounts" = "AI アカウント";
 "settingsInnerAccountsAbout" = "すでにお持ちの AI プランを HeyGM が使います。";

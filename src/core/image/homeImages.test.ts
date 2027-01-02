@@ -203,7 +203,7 @@ describe("where Grok pictures are served", () => {
 
   it("answers a computer that runs work every row's switch, a row never switched as on", () => {
     expect(home({ choice: () => ({ grok: false }) }).answer()).toEqual({
-      choice: { codex: true, grok: false },
+      choice: { codex: true, grok: false, openrouter: false },
     });
   });
 
@@ -234,6 +234,54 @@ describe("where Grok pictures are served", () => {
         binding,
       ),
     ).toMatchObject({ images: true });
+  });
+});
+
+describe("where OpenRouter pictures are served", () => {
+  const OPENROUTER_ACCOUNT = {
+    id: "acct-openrouter",
+    providerId: "openrouter",
+    enabled: true,
+    kind: "api_key" as const,
+  };
+
+  it("shows its row, off, while an account is connected, and serves it only once turned on", () => {
+    const accounts = () => [OPENROUTER_ACCOUNT];
+    const off = home({ accounts });
+    expect(off.view()).toEqual({ rows: [{ id: "openrouter", allowed: false }] });
+    expect(off.served(LOCAL_MACHINE_ID)).toBe(false);
+    const on = home({ accounts, choice: () => ({ openrouter: true }) });
+    expect(on.view()).toEqual({ rows: [{ id: "openrouter", allowed: true }] });
+    expect(on.served(LOCAL_MACHINE_ID)).toBe(true);
+    const paused = home({ accounts: () => [{ ...OPENROUTER_ACCOUNT, enabled: false }] });
+    expect(paused.view()).toEqual({ rows: [] });
+  });
+
+  it("serves a computer that runs work only where its contract has the change", () => {
+    const images = home({
+      choice: () => ({ openrouter: true }),
+      computers: () => [
+        { deviceId: MINI, signIns: { accounts: [OPENROUTER_ACCOUNT], quota: null } },
+      ],
+    });
+    const served = (changes: string[]) =>
+      studioImages(
+        {
+          images,
+          machines: {
+            listsChange: (_machine: string, change: string) => changes.includes(change),
+          } as never,
+        },
+        "task-1",
+        {
+          machineId: MINI,
+          cwd: "/work/task-1",
+          model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
+        } as HelperSpec,
+        { backend: "pi", accountId: "acct-x", runtime: {} } as unknown as SessionBinding,
+      );
+    expect(served(["image-generation", "grok-pictures"])).toEqual({});
+    expect(served(["image-generation", "openrouter-pictures"])).toMatchObject({ images: true });
   });
 });
 

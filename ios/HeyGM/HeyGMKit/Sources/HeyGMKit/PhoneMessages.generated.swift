@@ -8562,6 +8562,8 @@ public enum PhoneMessages {
     public static func `settingsImageGenerationGrokWhere`() -> String { PhoneWords.format("settingsImageGenerationGrokWhere", []) }
     public static func `settingsImageGenerationHeading`() -> String { PhoneWords.format("settingsImageGenerationHeading", []) }
     public static func `settingsImageGenerationIntro`() -> String { PhoneWords.format("settingsImageGenerationIntro", []) }
+    public static func `settingsImageGenerationOpenrouterUses`() -> String { PhoneWords.format("settingsImageGenerationOpenrouterUses", []) }
+    public static func `settingsImageGenerationOpenrouterWhere`() -> String { PhoneWords.format("settingsImageGenerationOpenrouterWhere", []) }
     public static func `settingsImageGenerationSaveFailed`() -> String { PhoneWords.format("settingsImageGenerationSaveFailed", []) }
     public static func `settingsInnerAccounts`() -> String { PhoneWords.format("settingsInnerAccounts", []) }
     public static func `settingsInnerAccountsAbout`() -> String { PhoneWords.format("settingsInnerAccountsAbout", []) }
@@ -20794,6 +20796,8 @@ extension PhoneWords {
         "settingsImageGenerationGrokWhere": [],
         "settingsImageGenerationHeading": [],
         "settingsImageGenerationIntro": [],
+        "settingsImageGenerationOpenrouterUses": [],
+        "settingsImageGenerationOpenrouterWhere": [],
         "settingsImageGenerationSaveFailed": [],
         "settingsInnerAccounts": [],
         "settingsInnerAccountsAbout": [],

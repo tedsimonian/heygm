@@ -29,7 +29,7 @@ import {
 } from "./cardCompatibility";
 import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
-import { grokPicturesFor } from "./grokPicturesCompatibility";
+import { pictureRowsFor } from "./grokPicturesCompatibility";
 import { resultText } from "./heldAnswers";
 import { liveVoiceCatalogFor } from "./liveVoiceCatalogCompatibility";
 import { liveVoiceSourcesFor } from "./liveVoiceSourcesCompatibility";
@@ -209,7 +209,7 @@ export async function answerRequest(
             channel,
             reposFor(
               channel,
-              grokPicturesFor(
+              pictureRowsFor(
                 channel,
                 webSearchServicesFor(
                   channel,

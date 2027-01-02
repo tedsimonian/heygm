@@ -1554,6 +1554,8 @@
   "settingsImageGenerationGrokWhere": "تذهب الطلبات والصور إلى xAI",
   "settingsImageGenerationHeading": "إنشاء الصور",
   "settingsImageGenerationIntro": "يصنع المساعدون الصور بهذه المصادر عندما يحتاج عملهم إلى صورة، مثل أيقونة أو رسم لشخصية أو رسم توضيحي.",
+  "settingsImageGenerationOpenrouterUses": "رصيدك في OpenRouter، تكلّف كل صورة بضعة سنتات",
+  "settingsImageGenerationOpenrouterWhere": "تذهب الطلبات والصور إلى OpenRouter وOpenAI",
   "settingsImageGenerationSaveFailed": "تعذّر حفظ قائمة إنشاء الصور. حاول مرة أخرى.",
   "settingsInnerAccounts": "حسابات الذكاء الاصطناعي",
   "settingsInnerAccountsAbout": "يستخدم HeyGM اشتراك الذكاء الاصطناعي الذي لديك.",

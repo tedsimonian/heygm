@@ -9130,6 +9130,8 @@
     <string name="settingsImageGenerationGrokWhere">プロンプトと画像は xAI に送られます</string>
     <string name="settingsImageGenerationHeading">画像生成</string>
     <string name="settingsImageGenerationIntro">ヘルパーは、アイコンやスプライト、イラストなど、作業に画像が必要なときにこれらで画像を作ります。</string>
+    <string name="settingsImageGenerationOpenrouterUses">OpenRouter の残高、画像 1 枚につき数セントかかります</string>
+    <string name="settingsImageGenerationOpenrouterWhere">プロンプトと画像は OpenRouter と OpenAI に送られます</string>
     <string name="settingsImageGenerationSaveFailed">画像生成のリストを保存できませんでした。もう一度お試しください。</string>
     <string name="settingsInnerAccounts">AI アカウント</string>
     <string name="settingsInnerAccountsAbout">すでにお持ちの AI プランを HeyGM が使います。</string>

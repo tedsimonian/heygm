@@ -8272,6 +8272,8 @@
 "settingsImageGenerationGrokWhere" = "Opisy i obrazy trafiają do xAI";
 "settingsImageGenerationHeading" = "Generowanie obrazów";
 "settingsImageGenerationIntro" = "Pomocnicy tworzą nimi obrazy, gdy wymaga tego ich praca – na przykład ikonę, sprite’a albo ilustrację.";
+"settingsImageGenerationOpenrouterUses" = "Twoje saldo OpenRouter, każdy obraz kosztuje kilka centów";
+"settingsImageGenerationOpenrouterWhere" = "Opisy i obrazy trafiają do OpenRouter i OpenAI";
 "settingsImageGenerationSaveFailed" = "Nie udało się zapisać listy „Generowanie obrazów”. Spróbuj ponownie.";
 "settingsInnerAccounts" = "Konta AI";
 "settingsInnerAccountsAbout" = "HeyGM używa planu AI, który już masz.";

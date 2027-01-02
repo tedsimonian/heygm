@@ -66,6 +66,10 @@ export type ImageFailure =
   | "limited"
   | "unsupported"
   | "plan"
+  /** A service paid from a balance: too little is left for a picture. */
+  | "balance"
+  /** The service refused the account's key. */
+  | "key"
   | "no-picture"
   | "timeout"
   | "stopped"
