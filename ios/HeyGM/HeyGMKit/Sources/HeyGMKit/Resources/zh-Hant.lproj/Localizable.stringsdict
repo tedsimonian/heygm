@@ -1487,6 +1487,34 @@
       <string>已將 %1$ld 個檔案路徑加為文字</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>你最近 %1$ld 個初版大約用了 %3$@ 到 %2$@。</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>這個遊戲最近完成的 %1$ld 個部分，每個大約用了 %3$@ 到 %2$@。</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

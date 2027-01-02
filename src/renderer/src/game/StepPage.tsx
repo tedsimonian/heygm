@@ -641,7 +641,7 @@ function IdeaPage({ game }: PageProps) {
         {journey.answers.pitch && (
           <blockquote className="gm-start-quote">{journey.answers.pitch}</blockquote>
         )}
-        {waits && told && <CostNote repoId={game.repoId} first />}
+        {waits && told && <CostNote repoId={game.repoId} work="first" />}
       </Now>
       <GameName key={journey.name} name={journey.name} />
       <GameFiles game={game} />
@@ -801,7 +801,7 @@ function PrototypePage({ game, work }: PageProps) {
             </>
           }
         >
-          <CostNote repoId={game.repoId} first />
+          <CostNote repoId={game.repoId} work="first" />
         </Now>
       )}
       <StoryNote game={game} />
@@ -1141,7 +1141,7 @@ function BuildPage({ game, work, all }: PageProps) {
             </>
           }
         >
-          {round && <CostNote repoId={game.repoId} />}
+          {round && <CostNote repoId={game.repoId} work="part" />}
         </Now>
       )}
       {/* Only a plan's parts follow each other, and they stand under their plan. */}

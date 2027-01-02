@@ -2845,9 +2845,12 @@ gameConnectFirst
 gameConsoleNote		
 gameContinue		
 gameCostChange		
-gameCostFirst	high,low	
+gameCostFirst	deep,high,low	
 gameCostLimit	limit	
 gameCostNoLimit		
+gameCostOnlyFirst	usd	
+gameCostOwnFirst	count,high,low	count
+gameCostParts	count,high,low	count
 gameCostUses		
 gameCutEpic		
 gameCutGooglePlay		

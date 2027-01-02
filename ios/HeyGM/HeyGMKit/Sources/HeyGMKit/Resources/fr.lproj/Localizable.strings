@@ -2740,9 +2740,10 @@
 "gameConsoleNote" = "Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.";
 "gameContinue" = "Continuer";
 "gameCostChange" = "Changer ce montant";
-"gameCostFirst" = "Dans nos tests, une petite première version a coûté environ %2$@ à %1$@. Un jeu plus grand coûte plus.";
+"gameCostFirst" = "Dans nos tests, un petit jeu 2D a coûté environ %3$@ à %2$@. Un jeu 3D riche a coûté environ %1$@, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.";
 "gameCostLimit" = "Je m’arrête et je te demande à environ %1$@.";
 "gameCostNoLimit" = "La limite de coût est désactivée : je ne m’arrête pas pour demander.";
+"gameCostOnlyFirst" = "La première version de ce jeu a coûté environ %1$@. Aucune autre partie n’est encore mesurée.";
 "gameCostUses" = "Cela utilise le compte d’IA que tu as connecté.";
 "gameCutEpic" = "Rien sur le premier million de dollars de chaque année, puis 12 %%.";
 "gameCutGooglePlay" = "Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, plus au-delà, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.";

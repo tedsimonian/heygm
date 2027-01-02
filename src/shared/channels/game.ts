@@ -14,6 +14,7 @@ import {
   gameRunSchema,
 } from "../editors/gamePage";
 import { GAME_WAYS } from "../game/answers";
+import { gameBillsSchema } from "../game/bills";
 import { gameDiarySchema } from "../game/diary";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
 import { freshAskSchema, freshChoiceSchema } from "../game/ownAnswers";
@@ -117,6 +118,14 @@ export const gameChannels = {
     reach: "views",
     request: z.tuple([repoId, z.string().min(1).max(40)]),
     response: gameViewSchema,
+  },
+  // What each game's finished work cost (docs/game-path.md, "The cost comes first").
+  "gm:game:bills": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(gameBillsSchema),
   },
   // How each round of building went (docs/game-path.md, "How a round went").
   "gm:game:rounds": {

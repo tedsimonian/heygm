@@ -2123,6 +2123,46 @@
       <string>Přidáno %1$ld cest k souborům jako text</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Vaše poslední první verze spotřebovala asi %2$@.</string>
+      <key>few</key>
+      <string>Vaše poslední %1$ld první verze spotřebovaly asi %3$@ až %2$@.</string>
+      <key>many</key>
+      <string>Vašich posledních %1$ld první verze spotřebovalo asi %3$@ až %2$@.</string>
+      <key>other</key>
+      <string>Vašich posledních %1$ld prvních verzí spotřebovalo asi %3$@ až %2$@.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Poslední hotová část této hry spotřebovala asi %2$@.</string>
+      <key>few</key>
+      <string>Poslední %1$ld hotové části této hry spotřebovaly asi %3$@ až %2$@ každá.</string>
+      <key>many</key>
+      <string>Posledních %1$ld hotové části této hry spotřebovalo asi %3$@ až %2$@ každá.</string>
+      <key>other</key>
+      <string>Posledních %1$ld hotových částí této hry spotřebovalo asi %3$@ až %2$@ každá.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
