@@ -2740,7 +2740,7 @@
 "gameConsoleNote" = "A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.";
 "gameContinue" = "Continue";
 "gameCostChange" = "Change this amount";
-"gameCostFirst" = "In our tests, a small 2D game used about %3$@ to %2$@. A rich 3D game used about %1$@, with the extra check HeyGM started. Yours can use more.";
+"gameCostFirst" = "In our tests, a small 2D game used about %3$@ to %2$@. A rich 3D game used about %1$@. Yours can use more.";
 "gameCostLimit" = "I stop and ask you at about %1$@.";
 "gameCostNoLimit" = "The cost limit is off, so I do not stop to ask.";
 "gameCostOnlyFirst" = "The first version of this game used about %1$@. No other part is measured yet.";

@@ -2740,7 +2740,7 @@
 "gameConsoleNote" = "Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.";
 "gameContinue" = "Dalej";
 "gameCostChange" = "Zmień tę kwotę";
-"gameCostFirst" = "W naszych testach mała gra 2D zużyła około %3$@ do %2$@. Bogata gra 3D zużyła około %1$@, razem z dodatkowym sprawdzeniem, które uruchomił HeyGM. Twoja może zużyć więcej.";
+"gameCostFirst" = "W naszych testach mała gra 2D zużyła około %3$@ do %2$@. Bogata gra 3D zużyła około %1$@. Twoja może zużyć więcej.";
 "gameCostLimit" = "Przy około %1$@ zatrzymam się i zapytam cię.";
 "gameCostNoLimit" = "Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.";
 "gameCostOnlyFirst" = "Pierwsza wersja tej gry zużyła około %1$@. Innych części jeszcze nie zmierzono.";

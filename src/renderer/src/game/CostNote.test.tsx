@@ -18,7 +18,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("what a start says about its cost", () => {
   it("names what a first version cost before, and only there", () => {
-    const cost = m.gameCostFirst({ low: "$3", high: "$6", deep: "$16" });
+    const cost = m.gameCostFirst({ low: "$3", high: "$6", deep: "$8" });
     expect(renderToStaticMarkup(<CostNote work="first" />)).toContain(cost);
     const next = renderToStaticMarkup(<CostNote />);
     expect(next).toContain(m.gameCostUses());

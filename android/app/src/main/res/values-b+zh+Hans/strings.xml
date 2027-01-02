@@ -3061,7 +3061,7 @@
     <string name="gameConsoleNote">任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。</string>
     <string name="gameContinue">继续</string>
     <string name="gameCostChange">更改这个金额</string>
-    <string name="gameCostFirst">在我们的测试中，一个小的 2D 游戏大约用了 %3$s 到 %2$s。一个精致的 3D 游戏大约用了 %1$s，包括 HeyGM 启动的额外检查。你的游戏可能会用得更多。</string>
+    <string name="gameCostFirst">在我们的测试中，一个小的 2D 游戏大约用了 %3$s 到 %2$s。一个精致的 3D 游戏大约用了 %1$s。你的游戏可能会用得更多。</string>
     <string name="gameCostLimit">花到大约 %1$s 时，我会停下来问你。</string>
     <string name="gameCostNoLimit">花费上限已关闭，所以我不会停下来问你。</string>
     <string name="gameCostOnlyFirst">这个游戏的初版大约用了 %1$s。其他部分还没有测量过。</string>

@@ -3273,7 +3273,7 @@
     <string name="gameConsoleNote">Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.</string>
     <string name="gameContinue">Continuer</string>
     <string name="gameCostChange">Changer ce montant</string>
-    <string name="gameCostFirst">Dans nos tests, un petit jeu 2D a coûté environ %3$s à %2$s. Un jeu 3D riche a coûté environ %1$s, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.</string>
+    <string name="gameCostFirst">Dans nos tests, un petit jeu 2D a coûté environ %3$s à %2$s. Un jeu 3D riche a coûté environ %1$s. Le vôtre peut coûter plus.</string>
     <string name="gameCostLimit">Je m’arrête et je te demande à environ %1$s.</string>
     <string name="gameCostNoLimit">La limite de coût est désactivée : je ne m’arrête pas pour demander.</string>
     <string name="gameCostOnlyFirst">La première version de ce jeu a coûté environ %1$s. Aucune autre partie n’est encore mesurée.</string>

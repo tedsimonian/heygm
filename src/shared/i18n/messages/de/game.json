@@ -62,7 +62,7 @@
   "gameConsoleNote": "Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.",
   "gameContinue": "Weiter",
   "gameCostChange": "Betrag ändern",
-  "gameCostFirst": "In unseren Tests hat ein kleines 2D-Spiel etwa {low} bis {high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa {deep} verbraucht, mit der zusätzlichen Prüfung, die HeyGM gestartet hat. Deins kann mehr brauchen.",
+  "gameCostFirst": "In unseren Tests hat ein kleines 2D-Spiel etwa {low} bis {high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa {deep} verbraucht. Deins kann mehr brauchen.",
   "gameCostLimit": "Bei etwa {limit} halte ich an und frage dich.",
   "gameCostNoLimit": "Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.",
   "gameCostOnlyFirst": "Die erste Version dieses Spiels hat etwa {usd} verbraucht. Andere Teile sind noch nicht gemessen.",
