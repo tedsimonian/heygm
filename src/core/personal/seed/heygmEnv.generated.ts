@@ -1016,7 +1016,7 @@ declare module "@heygm/contracts" {
     | PanelKnowledgeUnavailable;
 
   /**
-   * Where the person's own words for a revision of a direction were heard: their words to the 
+   * Where the person's own words for a revision of a direction were heard: their words to the
    * GM, their reply or click on a card (by id and title), a line they typed in a task's Helper tab,
    * their standing reply on a task (by key), or their own change in the window.
    */
@@ -1528,7 +1528,7 @@ declare module "@heygm/contracts" {
      * The task the pointer or the keyboard rests on anywhere in the window - a
      * Tasks row or tile, a helper, a task key in a card, a thread, an
      * Activity line - or null. A panel draws it as its own rest, without the
-     * summary (INF-237).
+     * summary.
      */
     litTaskId: string | null;
     /**
@@ -1738,7 +1738,7 @@ declare module "@heygm/contracts" {
     /**
      * What it holds, drawn by the app in its header while it is collapsed: at most four parts of at
      * most 32 characters, such as \`[{ text: "2 waiting", strong: true }, { text: "1 working" }]\`. One
-     * of them may be a line instead (\`PanelSummaryLine\`), such as \`[{ line: "merged", lead: "FI3-12",
+     * of them may be a line instead (\`PanelSummaryLine\`), such as \`[{ line: "merged", lead: "PI3-12",
      * tone: "ok" }, { text: "now" }]\`: it takes the title's place while it shows. A part may be an
      * age instead (\`PanelSummaryAge\`, such as \`{ since: line.at }\`), which the app keeps current. Null
      * clears it.
@@ -2128,10 +2128,6 @@ declare module "@heygm/contracts" {
     /** The task that built this extension; while it is active the panel's header shows a running dot. */
     origin?: { taskId?: string };
   };
-}
-
-declare module "@gm/contracts" {
-  export * from "@heygm/contracts";
 }
 
 declare module "*.css" {
