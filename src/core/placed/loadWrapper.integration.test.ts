@@ -221,7 +221,8 @@ describe("the load wrapper's status after an outside signal", () => {
     child.stderr.on("data", (chunk) => {
       errors += chunk;
     });
-    const ended = once(child, "exit").then(([code]) => code as number | null);
+    // Node can report an exit before it has read the last words; close comes after them.
+    const ended = once(child, "close").then(([code]) => code as number | null);
     return {
       child,
       mark,
