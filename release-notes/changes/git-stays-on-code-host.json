@@ -5,8 +5,8 @@
       "id": "git-stays-on-code-host",
       "kind": "fix",
       "area": "projects",
-      "title": "Stricter handling of answers from your code host",
-      "body": "HeyGM now checks the web addresses your code host sends for large files and test logs more strictly, and more quickly.",
+      "title": "Stricter checks on what comes from outside",
+      "body": "HeyGM now checks scripts in cards and panels, and the web addresses your code host sends, more strictly and more quickly.",
       "noPicture": "Nothing on a screen changes.",
       "noDocsSite": "It keeps what the docs already promise.",
       "provenance": {
