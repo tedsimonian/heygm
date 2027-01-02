@@ -314,9 +314,6 @@ test("a task key in a card body opens its task's summary on a rest and the task 
       await restOnRow(page, seeded.ledger);
       const summary = rowSummary(page).locator("[data-studio-summary]");
       await expect(summary).toHaveAttribute("data-studio-summary", seeded.ids[seeded.ledger] ?? "");
-      await expect
-        .poll(async () => (await shownTaskFacts(summary)).map(([id]) => id))
-        .toContain("project");
       fromRow = await shownTaskFacts(summary);
       await page.mouse.move(4, 400);
       await expect(rowSummary(page)).toHaveCount(0);
@@ -329,7 +326,6 @@ test("a task key in a card body opens its task's summary on a rest and the task 
         seeded.ids[seeded.ledger] ?? "",
       );
       const summary = keySummary(page).locator("[data-studio-summary]");
-      await expect(summary.locator("[data-studio-summary-key]")).toHaveText(seeded.ledger);
       await expect(taskFact(summary, "task")).toHaveText(LEDGER_TITLE);
       await expect.poll(() => shownTaskFacts(summary)).toEqual(fromRow);
       await expectClearOf(
@@ -1010,8 +1006,13 @@ test("a task key in Settings › Usage opens its summary there, and a click open
     await expect(link).toHaveText([key]);
     await restOnTaskKey(page, link);
     const summary = keySummary(page);
-    await expect(summary.locator("[data-studio-summary-key]")).toHaveText(key);
-    const taskId = (await summary.getAttribute("data-key-summary")) ?? "";
+    const taskId = await page.evaluate(
+      async (wanted) =>
+        (await window.heygm.tasks.board()).tasks.find((task) => task.key === wanted)?.id ?? "",
+      key,
+    );
+    expect(taskId).not.toBe("");
+    await expect(summary).toHaveAttribute("data-key-summary", taskId);
     await link.click();
     await expect(tab.section).toHaveCount(0);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", taskId);

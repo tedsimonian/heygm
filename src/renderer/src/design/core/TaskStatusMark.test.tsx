@@ -3,6 +3,7 @@ import type { TaskView } from "@shared/tasks";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { RecordPaneChrome } from "../../cards/RecordPaneChrome";
+import { restState } from "../../character/studio/restWords";
 import { StudioSummary } from "../../character/studio/StudioSummary";
 import { TaskStatusMark } from "./TaskStatusMark";
 
@@ -67,9 +68,11 @@ describe("the shared task mark", () => {
         expect(surface).toContain(`data-task-mark="${reading.mark}"`);
         expect(surface).toContain(`aria-label="${taskStatusLabel(reading)}"`);
         expect(surface).not.toContain(`<title>${taskStatusLabel(reading)}</title>`);
-        expect(surface).toContain(reading.word);
-        if (reading.reason) expect(surface).toContain(reading.reason);
       }
+      expect(record).toContain(reading.word);
+      if (reading.reason) expect(record).toContain(reading.reason);
+      // The pop-up says the same state in its own, plainer words.
+      expect(summary).toContain(`data-task-fact="status">${restState(reading.mark)}<`);
     },
   );
   // The person's direction A, and an earlier task, the person's answer:

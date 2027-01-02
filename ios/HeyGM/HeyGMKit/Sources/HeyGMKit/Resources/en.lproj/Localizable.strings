@@ -11319,6 +11319,15 @@
 "studioPreviousProjects" = "Previous projects";
 "studioProgramsAndParts" = "Programs and their parts";
 "studioProjectGroups" = "Project groups";
+"studioRestAfter" = "Starts after: %1$@";
+"studioRestAsks" = "It has a question for you";
+"studioRestChecks" = "Checks: %1$@";
+"studioRestMidway" = "Stopped midway";
+"studioRestPartOf" = "Part of: %1$@";
+"studioRestStarting" = "Getting started";
+"studioRestStep" = "Step %1$@ of %2$@";
+"studioRestTurn" = "Waits its turn";
+"studioRestWaitsFor" = "Waits for: %1$@";
 "studioResting" = "Resting";
 "studioStateIdle" = "Idle";
 "studioStateWorking" = "Working";

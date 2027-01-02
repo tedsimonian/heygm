@@ -6,7 +6,7 @@ import { shortTaskTitle } from "../../src/shared/taskTitle";
 import { type LaunchedApp, launchApp } from "./launch";
 import { CANCEL_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { expandDock, expectRecordBody, hideRecord, pressRow, recordCard, taskFact } from "./rails";
+import { expandDock, expectRecordBody, hideRecord, pressRow, recordCard } from "./rails";
 import { openSettingsPlace } from "./settingsPlaces";
 import {
   studioModelName,
@@ -79,11 +79,10 @@ test("studio labels default to short titles, change at once and survive restart 
       animations: "disabled",
       path: test.info().outputPath("studio-model-labels/default-dark.png"),
     });
-    // Pointing at a name is pointing at its helper: its summary carries
-    // the complete model name, and leaving it or Esc closes it.
+    // Pointing at a name is pointing at its helper: its job's pop-up opens,
+    // and leaving it or Esc closes it.
     await studioModelName(page, "label-studio-1").hover();
     await expect(studioSummary(page)).toHaveAttribute("data-studio-summary", "label-studio-1");
-    await expect(taskFact(studioSummary(page), "model")).toHaveText(expected[1]);
     await page.mouse.move(12, 12);
     await expect(studioSummary(page)).toHaveCount(0);
     await studioModelName(page, "label-studio-1").hover();

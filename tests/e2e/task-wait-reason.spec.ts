@@ -9,6 +9,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { SCRATCH_PROJECT_NAME } from "../../src/core/storage/projectStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { restState } from "../../src/renderer/src/character/studio/restWords";
 import { taskHoldWords } from "../../src/shared/taskHold";
 import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation";
 import { taskWaitText } from "../../src/shared/taskWaits";
@@ -388,12 +389,13 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
     await expect(tile.locator("[data-board-wait]")).toContainText(owner.key);
     await expect(tile.locator("[data-board-wait]")).toContainText(startEvent);
     await focusOn(tile);
-    // The person's direction B: the preview names the blocker by
-    // its key and keeps the short status; every wait's wording and time is
-    // the task card's, read below.
-    await expect(rowSummary(page).locator("[data-studio-blocked-wait]")).toHaveText(owner.key);
+    // The pop-up names the job it waits for by its title; every wait's
+    // wording and time is the task card's, read below.
+    await expect(rowSummary(page).locator(`[data-studio-blocked="${owner.key}"]`)).toContainText(
+      owner.title,
+    );
     await expect(rowSummary(page).locator("[data-task-fact=status]")).toHaveText(
-      taskStatusLabel(taskStatusOf(waiter)),
+      restState(taskStatusOf(waiter).mark),
     );
     await expect(rowSummary(page).locator("[data-studio-summary]")).not.toContainText(startEvent);
     await pressKey(tile, "Enter");

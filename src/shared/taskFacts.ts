@@ -46,7 +46,7 @@ import {
 } from "./vocabulary";
 
 /**
- * The facts every view of a task reads, in the order the studio summary
+ * The facts every view of a task reads, in the order the task record
  * draws them (piece 2; the design skill's NowPanel
  * "Shared task facts"). A surface may show fewer of them, never different
  * ones. The model, its intelligence and reasoning, the change, its checks
@@ -86,7 +86,7 @@ export type TaskChange = {
 /**
  * The task's own browser on this Mac (docs/task-browser.md, "The view"): the
  * site, then who is driving it or what stopped it. The record's line ends
- * in Open; the studio summary, a smaller surface, has none.
+ * in Open.
  */
 export type TaskBrowserLine = {
   site: string;
@@ -280,7 +280,7 @@ function modelWhyOf(
   };
 }
 
-/** One projection for the studio summary and the task record, so one task reads the same on both. */
+/** One projection for the task record and the cards, so one task reads the same on each. */
 export function taskFactsOf(task: TaskFactsInput, modelName: (model: string) => string): TaskFacts {
   const model = task.model ? modelName(task.model) : null;
   return {

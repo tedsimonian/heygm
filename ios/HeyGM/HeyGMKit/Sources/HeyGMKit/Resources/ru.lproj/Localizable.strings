@@ -11319,6 +11319,15 @@
 "studioPreviousProjects" = "Предыдущие проекты";
 "studioProgramsAndParts" = "Программы и их части";
 "studioProjectGroups" = "Группы проектов";
+"studioRestAfter" = "Начнётся после: %1$@";
+"studioRestAsks" = "Есть вопрос к вам";
+"studioRestChecks" = "Проверяет: %1$@";
+"studioRestMidway" = "Остановлено на полпути";
+"studioRestPartOf" = "Входит в: %1$@";
+"studioRestStarting" = "Начинается";
+"studioRestStep" = "Шаг %1$@ из %2$@";
+"studioRestTurn" = "Ждёт своей очереди";
+"studioRestWaitsFor" = "Ждёт: %1$@";
 "studioResting" = "Отдыхают";
 "studioStateIdle" = "Свободен";
 "studioStateWorking" = "Работает";

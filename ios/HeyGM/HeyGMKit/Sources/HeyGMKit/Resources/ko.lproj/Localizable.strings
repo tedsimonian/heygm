@@ -11321,6 +11321,15 @@
 "studioPreviousProjects" = "이전 프로젝트";
 "studioProgramsAndParts" = "프로그램과 그 부분";
 "studioProjectGroups" = "프로젝트 그룹";
+"studioRestAfter" = "다음 작업 후 시작: %1$@";
+"studioRestAsks" = "질문이 있습니다";
+"studioRestChecks" = "확인 중: %1$@";
+"studioRestMidway" = "중간에 멈춤";
+"studioRestPartOf" = "상위 작업: %1$@";
+"studioRestStarting" = "시작하는 중";
+"studioRestStep" = "%2$@단계 중 %1$@단계";
+"studioRestTurn" = "차례를 기다림";
+"studioRestWaitsFor" = "기다리는 작업: %1$@";
 "studioResting" = "쉬는 중";
 "studioStateIdle" = "대기";
 "studioStateWorking" = "작업 중";

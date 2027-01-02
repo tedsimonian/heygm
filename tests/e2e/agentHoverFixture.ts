@@ -11,8 +11,10 @@ export const HOVER_PLAN: PlanItem[] = [
   { label: "Check both input routes", short: "Verify", state: "next" },
 ];
 
+/** The first job every helper of the tall fixture waits for. */
+export const HOVER_WAIT = "Collect the search-field logs";
 const DEPENDENCIES = [
-  "Collect the search-field logs",
+  HOVER_WAIT,
   "Reproduce the refresh interruption",
   "Record the focused result",
   "Check the keyboard route",

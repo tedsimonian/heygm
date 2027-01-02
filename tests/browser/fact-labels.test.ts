@@ -13,12 +13,11 @@ import { answerStack, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * "In every language, the desktop studio summary's and task
- * record's row labels show whole and never run into the value beside them."
+ * "In every language, the task record's row labels show whole and never run
+ * into the value beside them, and a job's pop-up keeps its words inside."
  * A column sized for the English PROGRESS draws the German FORTSCHRITT and
  * the French AVANCEMENT over the value's first letters. A column wide enough
- * for them leaves the values less room, where a summary's value that stays on
- * one line, such as the Portuguese parts counts, runs past the panel's edge.
+ * for them leaves the values less room.
  *
  * Data: one program and its finished part, seeded through the core's own task
  * writers, whose records and summary draw nearly every labelled row between them.
@@ -39,16 +38,6 @@ const RECORD_LABELS = [
   m.cardRecordParts,
 ];
 const ASKED_LABELS = [m.cardRecordGoal, m.uiTaskFactsProject, m.recordFactTags];
-const SUMMARY_LABELS = [
-  m.studioSummaryParts,
-  m.studioSummaryRunning,
-  m.uiTaskFactsTask,
-  m.uiTaskFactsProject,
-  m.recordFactTags,
-  m.uiTaskFactsNow,
-  m.uiTaskFactsProgress,
-];
-
 /** What is wrong with `root`'s labelled rows: nothing, when each label is whole in its column beside its value. */
 function labelFaults(root: Element): string[] {
   const starts = new Set<number>();
@@ -85,7 +74,7 @@ function labelFaults(root: Element): string[] {
 const labelsOf = (root: Element) =>
   [...root.querySelectorAll(".row > [data-task-fact-label]")].map((label) => label.textContent);
 
-test("every row label shows whole beside its value, in the record and the summary, in every language", {
+test("every row label shows whole beside its value, in the record, and the pop-up holds its words, in every language", {
   timeout: 90_000,
 }, async () => {
   const home = subscribed(await seededHome());
@@ -141,20 +130,18 @@ test("every row label shows whole beside its value, in the record and the summar
     read(`${tag} finished record`, finished);
     read(`${tag} what the finished part was asked`, pulls.closest("[data-task-facts]"));
 
-    // The part's record names its program, and resting on that key opens the program's summary.
+    // The part's record names its program, and resting on that key opens the program's pop-up,
+    // whose words have no labels and stay inside its edge.
     await userEvent.hover(key);
     const plan = await shown(
       '[data-key-summary]:not([aria-hidden]) [data-studio-summary="chart"] [data-task-fact="plan"]',
     );
     await afterNextFrame();
     const summary = plan.closest("[data-studio-summary]");
-    expect(summary && labelsOf(summary)).toEqual(SUMMARY_LABELS.map((label) => label()));
-    read(`${tag} summary`, summary);
-    // The summary alone: the record's values wrap, and its part rows reach past its edge for their hover tint.
-    const panel = plan.closest("[data-task-facts]");
-    if (!panel) throw new Error("The summary's rows are in no panel");
-    const past = panel.scrollWidth - panel.clientWidth;
-    if (past > 0) faults.push(`${tag} summary: a value runs ${past}px past the panel's edge`);
+    if (!summary) throw new Error("The steps are in no pop-up");
+    expect(labelsOf(summary)).toEqual([]);
+    const past = summary.scrollWidth - summary.clientWidth;
+    if (past > 0) faults.push(`${tag} summary: words run ${past}px past the pop-up's edge`);
     await userEvent.unhover(key);
   }
 

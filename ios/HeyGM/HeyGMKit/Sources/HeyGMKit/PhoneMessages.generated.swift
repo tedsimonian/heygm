@@ -11674,6 +11674,15 @@ public enum PhoneMessages {
     public static func `studioPreviousProjects`() -> String { PhoneWords.format("studioPreviousProjects", []) }
     public static func `studioProgramsAndParts`() -> String { PhoneWords.format("studioProgramsAndParts", []) }
     public static func `studioProjectGroups`() -> String { PhoneWords.format("studioProjectGroups", []) }
+    public static func `studioRestAfter`(`jobs`: String) -> String { PhoneWords.format("studioRestAfter", [`jobs`]) }
+    public static func `studioRestAsks`() -> String { PhoneWords.format("studioRestAsks", []) }
+    public static func `studioRestChecks`(`job`: String) -> String { PhoneWords.format("studioRestChecks", [`job`]) }
+    public static func `studioRestMidway`() -> String { PhoneWords.format("studioRestMidway", []) }
+    public static func `studioRestPartOf`(`job`: String) -> String { PhoneWords.format("studioRestPartOf", [`job`]) }
+    public static func `studioRestStarting`() -> String { PhoneWords.format("studioRestStarting", []) }
+    public static func `studioRestStep`(`at`: String, `total`: String) -> String { PhoneWords.format("studioRestStep", [`at`, `total`]) }
+    public static func `studioRestTurn`() -> String { PhoneWords.format("studioRestTurn", []) }
+    public static func `studioRestWaitsFor`(`jobs`: String) -> String { PhoneWords.format("studioRestWaitsFor", [`jobs`]) }
     public static func `studioResting`() -> String { PhoneWords.format("studioResting", []) }
     public static func `studioShowAll`(`count`: Int) -> String { PhoneWords.format("studioShowAll", [`count`]) }
     public static func `studioStateIdle`() -> String { PhoneWords.format("studioStateIdle", []) }
@@ -24117,6 +24126,15 @@ extension PhoneWords {
         "studioPreviousProjects": [],
         "studioProgramsAndParts": [],
         "studioProjectGroups": [],
+        "studioRestAfter": ["jobs"],
+        "studioRestAsks": [],
+        "studioRestChecks": ["job"],
+        "studioRestMidway": [],
+        "studioRestPartOf": ["job"],
+        "studioRestStarting": [],
+        "studioRestStep": ["at", "total"],
+        "studioRestTurn": [],
+        "studioRestWaitsFor": ["jobs"],
         "studioResting": [],
         "studioShowAll": ["count"],
         "studioStateIdle": [],

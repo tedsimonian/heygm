@@ -11319,6 +11319,15 @@
 "studioPreviousProjects" = "Předchozí projekty";
 "studioProgramsAndParts" = "Programy a jejich části";
 "studioProjectGroups" = "Skupiny projektů";
+"studioRestAfter" = "Začne po: %1$@";
+"studioRestAsks" = "Má na vás otázku";
+"studioRestChecks" = "Kontroluje: %1$@";
+"studioRestMidway" = "Zastaveno v půli";
+"studioRestPartOf" = "Součást: %1$@";
+"studioRestStarting" = "Začíná se";
+"studioRestStep" = "Krok %1$@ z %2$@";
+"studioRestTurn" = "Čeká, až přijde na řadu";
+"studioRestWaitsFor" = "Čeká na: %1$@";
 "studioResting" = "Odpočívají";
 "studioStateIdle" = "Nečinný";
 "studioStateWorking" = "Pracuje";

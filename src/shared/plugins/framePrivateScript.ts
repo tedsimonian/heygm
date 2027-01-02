@@ -184,7 +184,7 @@ ${FRAME_PRIVATE_FINDER}
       var label = document.createElement("div");
       label.setAttribute("data-gm-private-label", "");
       label.setAttribute("aria-hidden", "true");
-      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));overflow-wrap:anywhere;white-space:pre-line";
+      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:4px 10px;border-radius:var(--radius-m);border:2px solid var(--line-2);background:var(--bg-2);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));overflow-wrap:anywhere;white-space:pre-line";
       (document.body || document.documentElement).appendChild(label);
       privacy.label = label;
     }

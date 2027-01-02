@@ -11319,6 +11319,15 @@
 "studioPreviousProjects" = "Vorherige Projekte";
 "studioProgramsAndParts" = "Programme und ihre Teile";
 "studioProjectGroups" = "Projektgruppen";
+"studioRestAfter" = "Beginnt nach: %1$@";
+"studioRestAsks" = "Hat eine Frage an dich";
+"studioRestChecks" = "Prüft: %1$@";
+"studioRestMidway" = "Mittendrin gestoppt";
+"studioRestPartOf" = "Teil von: %1$@";
+"studioRestStarting" = "Legt gleich los";
+"studioRestStep" = "Schritt %1$@ von %2$@";
+"studioRestTurn" = "Wartet, bis es dran ist";
+"studioRestWaitsFor" = "Wartet auf: %1$@";
 "studioResting" = "In Ruhe";
 "studioStateIdle" = "Frei";
 "studioStateWorking" = "Arbeitet";

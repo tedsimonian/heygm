@@ -1109,8 +1109,8 @@ clip and show,
 never refuse a shape):
 the host keeps every word and every item,
 the record lists them whole,
-and the summary's line cuts what it cannot hold - a short label by its width,
-with the full name on hover,
+the desktop summary draws one block for each,
+and a phone's line cuts what it cannot hold - a short label by its width,
 and past twelve dots the items after the current one,
 folded into one (`clipPlanLine`).
 A note that omits the list is written and leaves the last list standing; only a list no surface could draw - an item with no words, a state outside the four, an empty list - is refused, in words and writing nothing.
@@ -1130,7 +1130,14 @@ which leaves the saved plan as it is.
 A task with no saved list, which includes every unsafe data reader, hears none of it, and nothing is refused for omitting the list.
 The list rides the `progress` event's data (`TaskService.noteProgress`), never a column of its own, and `tasks.detail` reads the newest note that carried one as `plan` (`planOf`, `src/core/tasks/taskDetail.ts`): the items as declared plus `since`, when each first read its state in an unbroken run of notes, matched by label, so a finished item shows when it finished and a folded item reads from the note that folded it.
 Null when no note ever carried one; the board row carries none, so the studio summary shows the plan once the record answers, as it shows Now.
-The shared task facts carry it as `plan` after `now` (`taskFactsOf`), labelled Progress, with the newest list note’s short age at the right edge as on Now, drawn as dots on the summary and as the list on the record (the design skill's NowPanel, Shared task facts); `foldPlan`, `clipPlanLine` and `planCounts` are the one home of the fold past eight items, the line's cut past twelve dots and the count.
+The shared task facts carry it as `plan` after `now` (`taskFactsOf`),
+labelled Progress,
+with the newest list note’s short age at the right edge as on Now,
+drawn as blocks on the summary and as the list on the record (the design skill's NowPanel,
+Shared task facts);
+`foldPlan`,
+`clipPlanLine` and `planCounts` are the one home of the fold past eight items,
+the line's cut past twelve dots and the count.
 
 ## What Activity holds
 
@@ -2239,7 +2246,7 @@ Persistent is kept as `override_reasoning` max plus `override_persistent`, so a 
 A change between Max and Persistent reopens nothing: the conversation's next request takes it.
 Finished and dropped work, and a question, decision or operation, refuse the edit in words that say which tasks take it.
 The task query names it as `reasoning`;
-the helper summary shows the level the session opened at,
+the task record shows the level the session opened at,
 or the level the newest reopen for a change of effort opened at,
 or what the newest Persistent note says the conversation runs at:
 Persistent,
@@ -2376,7 +2383,7 @@ A studio filing (docs/task-graph.md,
 "Waits for your Start" after,
 saved with its fact so the phone words it in its own language.
 Its row stays one line in Backlog;
-the hover summary shows the GM's verdict whole under its project,
+the hover summary shows the GM's verdict as its one line,
 the board tile names the same wait and adds the verdict as one dim line cut with an ellipsis,
 and the record keeps its why and verdict.
 Prerequisites name each task, including a dropped prerequisite that cannot clear the wait.

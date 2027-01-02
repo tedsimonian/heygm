@@ -11319,6 +11319,15 @@
 "studioPreviousProjects" = "المشاريع السابقة";
 "studioProgramsAndParts" = "البرامج وأجزاؤها";
 "studioProjectGroups" = "مجموعات المشاريع";
+"studioRestAfter" = "يبدأ بعد: %1$@";
+"studioRestAsks" = "لديه سؤال لك";
+"studioRestChecks" = "يفحص: %1$@";
+"studioRestMidway" = "توقف في المنتصف";
+"studioRestPartOf" = "جزء من: %1$@";
+"studioRestStarting" = "يبدأ الآن";
+"studioRestStep" = "الخطوة %1$@ من %2$@";
+"studioRestTurn" = "بانتظار الدور";
+"studioRestWaitsFor" = "ينتظر: %1$@";
 "studioResting" = "في استراحة";
 "studioStateIdle" = "خامل";
 "studioStateWorking" = "يعمل";

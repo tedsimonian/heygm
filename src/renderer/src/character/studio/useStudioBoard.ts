@@ -1,6 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StudioLabels } from "@shared/preferences";
-import { type TaskFacts, taskFactsOf } from "@shared/taskFacts";
 import type { ProjectView, TaskBoard, TaskDetail, TaskView } from "@shared/tasks";
 import { taskShortTitle } from "@shared/taskTitle";
 import { useEffect, useMemo, useState } from "react";
@@ -9,8 +8,8 @@ import { appReadExecutor } from "../../plugins/reads/appExecutor";
 import { projectFact } from "./projectFact";
 
 /**
- * What a helper's summary projects (`taskFactsOf`): its board row, and the
- * one model-name lookup the stage's names and the task record read too.
+ * What a mark on the board stands for: its board row, and the one model-name
+ * lookup the stage's names and the task record read too.
  */
 export type StudioFacts = { task: TaskView; modelName: (model: string) => string };
 
@@ -162,13 +161,10 @@ export function studioFacts(
 }
 
 /**
- * The summary's facts while someone is looking at that helper: the board
- * row's at once, then the task record's own read (`tasks.detail`), live -
- * the same projection, from the same read, as the task record card. Now is
- * held open (undefined) until the read answers, and null when the record has
- * no row or cannot be read.
+ * The record of the job someone is resting on, live: undefined until the
+ * read answers, and null when it cannot be read.
  */
-export function useStudioRecord(taskId: string, facts: StudioFacts): TaskFacts {
+export function useStudioRecord(taskId: string): TaskDetail | null | undefined {
   const [read, setRead] = useState<{ id: string; detail: TaskDetail | null }>();
   useEffect(
     () =>
@@ -182,9 +178,5 @@ export function useStudioRecord(taskId: string, facts: StudioFacts): TaskFacts {
       ),
     [taskId],
   );
-  const answered = read?.id === taskId ? read : undefined;
-  return taskFactsOf(
-    answered ? (answered.detail ?? { ...facts.task, activityLog: [] }) : facts.task,
-    facts.modelName,
-  );
+  return read?.id === taskId ? read.detail : undefined;
 }

@@ -101,7 +101,6 @@ With no project in focus, other projects' tasks count and list under No tag.
   While a tag is pressed only its group shows, open; where no tags apply, By tag is dim with a line saying why and the list stays by status.
 - **The task board.**
   Its own tag row and By tag view (`docs/task-board.md`).
-- **The hover summary** names the tags a task carries under its project.
 - **Command search.**
   Filter tasks by tag, Show tasks by tag and Group tasks, with no default keys; the first two say why they cannot run while no tags apply (`rail.refuse`, `docs/ui-plugins.md`).
 - **The phone.**

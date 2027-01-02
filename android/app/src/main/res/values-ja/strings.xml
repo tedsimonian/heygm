@@ -12372,6 +12372,15 @@
     <string name="studioPreviousProjects">前のプロジェクト</string>
     <string name="studioProgramsAndParts">プログラムとそのパート</string>
     <string name="studioProjectGroups">プロジェクトのグループ</string>
+    <string name="studioRestAfter">次の後に開始：%1$s</string>
+    <string name="studioRestAsks">あなたに質問があります</string>
+    <string name="studioRestChecks">確認中：%1$s</string>
+    <string name="studioRestMidway">途中で停止</string>
+    <string name="studioRestPartOf">所属：%1$s</string>
+    <string name="studioRestStarting">開始しています</string>
+    <string name="studioRestStep">ステップ %1$s / %2$s</string>
+    <string name="studioRestTurn">順番待ち</string>
+    <string name="studioRestWaitsFor">待っている作業：%1$s</string>
     <string name="studioResting">休憩中</string>
     <plurals name="studioShowAll">
         <item quantity="other">%1$s件すべて表示</item>

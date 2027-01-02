@@ -395858,6 +395858,327 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Project groups`;
   }
+  function studioRestAfter(input2) {
+    const jobs = input2.jobs;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ بعد: ${jobs}`;
+      case "cs":
+        return `Začne po: ${jobs}`;
+      case "de":
+        return `Beginnt nach: ${jobs}`;
+      case "es":
+        return `Empieza después de: ${jobs}`;
+      case "fr":
+        return `Commence après : ${jobs}`;
+      case "ja":
+        return `次の後に開始：${jobs}`;
+      case "ko":
+        return `다음 작업 후 시작: ${jobs}`;
+      case "pl":
+        return `Zacznie się po: ${jobs}`;
+      case "pt-BR":
+        return `Começa depois de: ${jobs}`;
+      case "ru":
+        return `Начнётся после: ${jobs}`;
+      case "vi":
+        return `Bắt đầu sau: ${jobs}`;
+      case "zh-Hans":
+        return `在这之后开始：${jobs}`;
+      case "zh-Hant":
+        return `在這之後開始：${jobs}`;
+      case "en-XA":
+        return `[Šţáŕţš áƒţéŕ: ${jobs} ~~~~~]`;
+      case "ar-XB":
+        return `‮Starts after: ‬${jobs}`;
+    }
+    return `Starts after: ${jobs}`;
+  }
+  function studioRestAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديه سؤال لك`;
+      case "cs":
+        return `Má na vás otázku`;
+      case "de":
+        return `Hat eine Frage an dich`;
+      case "es":
+        return `Tiene una pregunta para ti`;
+      case "fr":
+        return `A une question pour vous`;
+      case "ja":
+        return `あなたに質問があります`;
+      case "ko":
+        return `질문이 있습니다`;
+      case "pl":
+        return `Ma do ciebie pytanie`;
+      case "pt-BR":
+        return `Tem uma pergunta para você`;
+      case "ru":
+        return `Есть вопрос к вам`;
+      case "vi":
+        return `Có câu hỏi dành cho bạn`;
+      case "zh-Hans":
+        return `有问题要问你`;
+      case "zh-Hant":
+        return `有問題要問你`;
+      case "en-XA":
+        return `[Îţ ĥáš á ǫûéšţîöñ ƒöŕ ýöû ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It has a question for you‬`;
+    }
+    return `It has a question for you`;
+  }
+  function studioRestChecks(input2) {
+    const job = input2.job;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفحص: ${job}`;
+      case "cs":
+        return `Kontroluje: ${job}`;
+      case "de":
+        return `Prüft: ${job}`;
+      case "es":
+        return `Revisa: ${job}`;
+      case "fr":
+        return `Vérifie : ${job}`;
+      case "ja":
+        return `確認中：${job}`;
+      case "ko":
+        return `확인 중: ${job}`;
+      case "pl":
+        return `Sprawdza: ${job}`;
+      case "pt-BR":
+        return `Confere: ${job}`;
+      case "ru":
+        return `Проверяет: ${job}`;
+      case "vi":
+        return `Đang kiểm tra: ${job}`;
+      case "zh-Hans":
+        return `正在检查：${job}`;
+      case "zh-Hant":
+        return `正在檢查：${job}`;
+      case "en-XA":
+        return `[Çĥéçķš: ${job} ~~~]`;
+      case "ar-XB":
+        return `‮Checks: ‬${job}`;
+    }
+    return `Checks: ${job}`;
+  }
+  function studioRestMidway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف في المنتصف`;
+      case "cs":
+        return `Zastaveno v půli`;
+      case "de":
+        return `Mittendrin gestoppt`;
+      case "es":
+        return `Se detuvo a medias`;
+      case "fr":
+        return `Arrêt en cours de route`;
+      case "ja":
+        return `途中で停止`;
+      case "ko":
+        return `중간에 멈춤`;
+      case "pl":
+        return `Zatrzymane w połowie`;
+      case "pt-BR":
+        return `Parou no meio`;
+      case "ru":
+        return `Остановлено на полпути`;
+      case "vi":
+        return `Dừng giữa chừng`;
+      case "zh-Hans":
+        return `中途停止`;
+      case "zh-Hant":
+        return `中途停止`;
+      case "en-XA":
+        return `[Šţöþþéð ɱîðŵáý ~~~~~]`;
+      case "ar-XB":
+        return `‮Stopped midway‬`;
+    }
+    return `Stopped midway`;
+  }
+  function studioRestPartOf(input2) {
+    const job = input2.job;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جزء من: ${job}`;
+      case "cs":
+        return `Součást: ${job}`;
+      case "de":
+        return `Teil von: ${job}`;
+      case "es":
+        return `Parte de: ${job}`;
+      case "fr":
+        return `Fait partie de : ${job}`;
+      case "ja":
+        return `所属：${job}`;
+      case "ko":
+        return `상위 작업: ${job}`;
+      case "pl":
+        return `Część zadania: ${job}`;
+      case "pt-BR":
+        return `Parte de: ${job}`;
+      case "ru":
+        return `Входит в: ${job}`;
+      case "vi":
+        return `Một phần của: ${job}`;
+      case "zh-Hans":
+        return `隶属于：${job}`;
+      case "zh-Hant":
+        return `隸屬於：${job}`;
+      case "en-XA":
+        return `[Þáŕţ öƒ: ${job} ~~~]`;
+      case "ar-XB":
+        return `‮Part of: ‬${job}`;
+    }
+    return `Part of: ${job}`;
+  }
+  function studioRestStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ الآن`;
+      case "cs":
+        return `Začíná se`;
+      case "de":
+        return `Legt gleich los`;
+      case "es":
+        return `Empezando`;
+      case "fr":
+        return `Démarrage`;
+      case "ja":
+        return `開始しています`;
+      case "ko":
+        return `시작하는 중`;
+      case "pl":
+        return `Zaczyna się`;
+      case "pt-BR":
+        return `Começando`;
+      case "ru":
+        return `Начинается`;
+      case "vi":
+        return `Đang bắt đầu`;
+      case "zh-Hans":
+        return `正在开始`;
+      case "zh-Hant":
+        return `正在開始`;
+      case "en-XA":
+        return `[Ĝéţţîñĝ šţáŕţéð ~~~~~]`;
+      case "ar-XB":
+        return `‮Getting started‬`;
+    }
+    return `Getting started`;
+  }
+  function studioRestStep(input2) {
+    const at = input2.at;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة ${at} من ${total}`;
+      case "cs":
+        return `Krok ${at} z ${total}`;
+      case "de":
+        return `Schritt ${at} von ${total}`;
+      case "es":
+        return `Paso ${at} de ${total}`;
+      case "fr":
+        return `Étape ${at} sur ${total}`;
+      case "ja":
+        return `ステップ ${at} / ${total}`;
+      case "ko":
+        return `${total}단계 중 ${at}단계`;
+      case "pl":
+        return `Krok ${at} z ${total}`;
+      case "pt-BR":
+        return `Etapa ${at} de ${total}`;
+      case "ru":
+        return `Шаг ${at} из ${total}`;
+      case "vi":
+        return `Bước ${at} / ${total}`;
+      case "zh-Hans":
+        return `第 ${at} 步，共 ${total} 步`;
+      case "zh-Hant":
+        return `第 ${at} 步，共 ${total} 步`;
+      case "en-XA":
+        return `[Šţéþ ${at} öƒ ${total} ~~~]`;
+      case "ar-XB":
+        return `‮Step ‬${at}‮ of ‬${total}`;
+    }
+    return `Step ${at} of ${total}`;
+  }
+  function studioRestTurn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار الدور`;
+      case "cs":
+        return `Čeká, až přijde na řadu`;
+      case "de":
+        return `Wartet, bis es dran ist`;
+      case "es":
+        return `Espera su turno`;
+      case "fr":
+        return `Attend son tour`;
+      case "ja":
+        return `順番待ち`;
+      case "ko":
+        return `차례를 기다림`;
+      case "pl":
+        return `Czeka na swoją kolej`;
+      case "pt-BR":
+        return `Espera a vez`;
+      case "ru":
+        return `Ждёт своей очереди`;
+      case "vi":
+        return `Đang chờ đến lượt`;
+      case "zh-Hans":
+        return `等待轮到它`;
+      case "zh-Hant":
+        return `等待輪到它`;
+      case "en-XA":
+        return `[Ŵáîţš îţš ţûŕñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Waits its turn‬`;
+    }
+    return `Waits its turn`;
+  }
+  function studioRestWaitsFor(input2) {
+    const jobs = input2.jobs;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر: ${jobs}`;
+      case "cs":
+        return `Čeká na: ${jobs}`;
+      case "de":
+        return `Wartet auf: ${jobs}`;
+      case "es":
+        return `Espera a: ${jobs}`;
+      case "fr":
+        return `Attend : ${jobs}`;
+      case "ja":
+        return `待っている作業：${jobs}`;
+      case "ko":
+        return `기다리는 작업: ${jobs}`;
+      case "pl":
+        return `Czeka na: ${jobs}`;
+      case "pt-BR":
+        return `Espera por: ${jobs}`;
+      case "ru":
+        return `Ждёт: ${jobs}`;
+      case "vi":
+        return `Đang chờ: ${jobs}`;
+      case "zh-Hans":
+        return `正在等待：${jobs}`;
+      case "zh-Hant":
+        return `正在等待：${jobs}`;
+      case "en-XA":
+        return `[Ŵáîţš ƒöŕ: ${jobs} ~~~~]`;
+      case "ar-XB":
+        return `‮Waits for: ‬${jobs}`;
+    }
+    return `Waits for: ${jobs}`;
+  }
   function studioResting() {
     switch (currentLanguage()) {
       case "ar":
@@ -436667,6 +436988,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     studioPreviousProjects,
     studioProgramsAndParts,
     studioProjectGroups,
+    studioRestAfter,
+    studioRestAsks,
+    studioRestChecks,
+    studioRestMidway,
+    studioRestPartOf,
+    studioRestStarting,
+    studioRestStep,
+    studioRestTurn,
+    studioRestWaitsFor,
     studioResting,
     studioShowAll,
     studioStateIdle,
@@ -447694,6 +448024,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "studioPreviousProjects": [],
     "studioProgramsAndParts": [],
     "studioProjectGroups": [],
+    "studioRestAfter": ["jobs"],
+    "studioRestAsks": [],
+    "studioRestChecks": ["job"],
+    "studioRestMidway": [],
+    "studioRestPartOf": ["job"],
+    "studioRestStarting": [],
+    "studioRestStep": ["at", "total"],
+    "studioRestTurn": [],
+    "studioRestWaitsFor": ["jobs"],
     "studioResting": [],
     "studioShowAll": ["count"],
     "studioStateIdle": [],
@@ -454771,7 +455110,7 @@ ${FRAME_PRIVATE_FINDER}
       var label = document.createElement("div");
       label.setAttribute("data-gm-private-label", "");
       label.setAttribute("aria-hidden", "true");
-      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));overflow-wrap:anywhere;white-space:pre-line";
+      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:4px 10px;border-radius:var(--radius-m);border:2px solid var(--line-2);background:var(--bg-2);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));overflow-wrap:anywhere;white-space:pre-line";
       (document.body || document.documentElement).appendChild(label);
       privacy.label = label;
     }
@@ -456716,7 +457055,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-aretsG+SO9eyQdl3KYeZmBba4XbA4Kga4jO9kwwtuwA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-10ywnC9HhiomYqIiZ9Qa/a0IEMQiIvgxRuLPD7X5Oww=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

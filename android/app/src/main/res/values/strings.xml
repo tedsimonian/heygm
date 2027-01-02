@@ -12722,6 +12722,15 @@
     <string name="studioPreviousProjects">Previous projects</string>
     <string name="studioProgramsAndParts">Programs and their parts</string>
     <string name="studioProjectGroups">Project groups</string>
+    <string name="studioRestAfter">Starts after: %1$s</string>
+    <string name="studioRestAsks">It has a question for you</string>
+    <string name="studioRestChecks">Checks: %1$s</string>
+    <string name="studioRestMidway">Stopped midway</string>
+    <string name="studioRestPartOf">Part of: %1$s</string>
+    <string name="studioRestStarting">Getting started</string>
+    <string name="studioRestStep">Step %1$s of %2$s</string>
+    <string name="studioRestTurn">Waits its turn</string>
+    <string name="studioRestWaitsFor">Waits for: %1$s</string>
     <string name="studioResting">Resting</string>
     <plurals name="studioShowAll">
         <item quantity="one">Show all %1$s</item>

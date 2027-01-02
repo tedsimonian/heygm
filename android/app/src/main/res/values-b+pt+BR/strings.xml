@@ -13072,6 +13072,15 @@
     <string name="studioPreviousProjects">Projetos anteriores</string>
     <string name="studioProgramsAndParts">Programas e suas partes</string>
     <string name="studioProjectGroups">Grupos de projetos</string>
+    <string name="studioRestAfter">Começa depois de: %1$s</string>
+    <string name="studioRestAsks">Tem uma pergunta para você</string>
+    <string name="studioRestChecks">Confere: %1$s</string>
+    <string name="studioRestMidway">Parou no meio</string>
+    <string name="studioRestPartOf">Parte de: %1$s</string>
+    <string name="studioRestStarting">Começando</string>
+    <string name="studioRestStep">Etapa %1$s de %2$s</string>
+    <string name="studioRestTurn">Espera a vez</string>
+    <string name="studioRestWaitsFor">Espera por: %1$s</string>
     <string name="studioResting">Em descanso</string>
     <plurals name="studioShowAll">
         <item quantity="one">Mostrar %1$s</item>

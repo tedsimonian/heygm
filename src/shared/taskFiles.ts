@@ -132,3 +132,8 @@ export function taskFilesOf(cards: readonly HoldingCard[]): TaskFilesList {
     list.files.length + list.pictures.length + list.recordings.length + list.sounds.length;
   return list;
 }
+
+/** The newest picture of the work itself, rather than of how it looked before. */
+export function newestPicture(pictures: TaskFilesList["pictures"]) {
+  return pictures.find(({ picture }) => !picture.before) ?? pictures[0];
+}

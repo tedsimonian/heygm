@@ -1,237 +1,144 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { newestPicture, taskFilesOf } from "@shared/taskFiles";
 import { PINNED_MARK_LABEL } from "@shared/taskPin";
-import { taskStatusLabel } from "@shared/taskPresentation";
+import type { TaskPlan } from "@shared/taskPlan";
+import { taskStatusOf } from "@shared/taskPresentation";
+import type { TaskDetail, TaskView } from "@shared/tasks";
+import { useMemo } from "react";
 import { PinGlyph } from "../../design/core/PinGlyph";
-import { TaskFactRows } from "../../design/core/TaskFacts";
 import { TaskStatusMark } from "../../design/core/TaskStatusMark";
-import { TaskKey } from "../../design/panel/TaskKey";
-import { openTaskFromKey } from "../../plugins/point/openTask";
+import { helperTitle } from "../cartridge/helperOf";
 import { programProgress } from "./programProgress";
 import { partsCountWords } from "./programWords";
-import { type StudioFacts, useBoardTasks, useProjectName, useStudioRecord } from "./useStudioBoard";
+import { restLine, restState, restWaits, waitsLine } from "./restWords";
+import { type StudioFacts, useBoardTasks, useStudioRecord } from "./useStudioBoard";
 import "./summary.css";
 
 /**
- * What a helper is and what it is doing (laid out again in
- * earlier tasks): its key and state now, then the shared task facts
- * - its task, and the newest row of its record's Activity
- * with that row's age, each beside its label; under a hairline, one row:
- * its model with the intelligence level it is served on, then its change
- * with its checks as one state and its time (the person's
- * direction B: "the preview should remain concise and only the most
- * critical information. more details should be shown in the task card").
- * The status keeps its short reason, the Tasks row's, except that a lone
- * wait names where its line stops and that task's hold, with its time
- * (the person kept it, since the Tasks row shows no reason);
- * Blocked by names keys only, and reasoning, check counts and every
- * wait's recorded times are the task card's. Key, title, state, model, level and change come from the board
- * and paint at once; once the record answers, the whole projection is the
- * record's, the same one its task record shows, and it stays live while
- * the summary is open. Read-only: the record a click opens has the full
- * text of a note cut short here. The status, the task title, the project
- * and the tags wrap in full. How it comes and goes is its holder's
- * (./summaryMotion.ts).
- * A pinned task wears the Tasks row's filled pin beside its key:
- * its helper is a fixed star on the stage, and this says why. The tags
- * the task carries sit under its project, and then a studio
- * filing's verdict.
+ * What resting on a job shows, wherever it stands: its newest picture, how it
+ * goes and who works on it, its title, one line, and a block for each step.
+ * The state, the title and the helper come from the board and paint at once;
+ * the picture and the newest word follow from the job's record, and stay live
+ * while the pop-up is open. Its AI, number, checks and cost stand inside the
+ * job, one press away. Read-only, and never under the pointer. How it comes
+ * and goes is its holder's (./summaryMotion.ts).
  */
 export function StudioSummary({ taskId, facts }: { taskId: string; facts: StudioFacts }) {
-  const shown = useStudioRecord(taskId, facts);
-  const dependencies = facts.task.waits?.filter((wait) => wait.kind === "dependency");
-  const blocked = dependencies
-    ? dependencies.flatMap((wait) => wait.taskKeys ?? [])
-    : facts.task.blockedBy;
-  // Where another computer runs it, after the project, as its Tasks row says it.
-  const project = [useProjectName(facts.task.projectId), facts.task.place?.where]
-    .filter(Boolean)
-    .join(" · ");
+  return <RestCard row={facts.task} detail={useStudioRecord(taskId)} board={useBoardTasks()} />;
+}
+
+/** The pop-up itself, from a job's board row, its record once read, and the board's other rows. */
+export function RestCard({
+  row: atOnce,
+  detail,
+  board,
+}: {
+  row: TaskView;
+  detail: TaskDetail | null | undefined;
+  board: readonly TaskView[];
+}) {
+  const task: TaskView = detail ?? atOnce;
+  const reading = taskStatusOf(task);
+  const picture = useMemo(
+    () => (detail?.cards ? newestPicture(taskFilesOf(detail.cards).pictures)?.picture : undefined),
+    [detail?.cards],
+  );
+  const closed = task.status === "done" || task.status === "dropped";
+  const waits = closed ? [] : restWaits(task);
+  const titled = (key: string) => board.find((row) => row.key === key)?.title ?? key;
+  const line = task.program ? null : restLine(task, reading, detail);
+  const reviewed = task.reviewOf && board.find((row) => row.id === task.reviewOf);
+  const program = task.parentId && board.find((row) => row.id === task.parentId && row.program);
   return (
-    <div className="gm-studio-summary" data-studio-summary={taskId} role="status">
-      <div className="head">
-        <span className="key" data-studio-summary-key="">
-          {shown.key}
-        </span>
-        {facts.task.pinnedAt !== undefined && (
-          <span
-            className="pin"
-            data-studio-summary-pinned=""
-            role="img"
-            aria-label={PINNED_MARK_LABEL}
-          >
-            <PinGlyph pinned size={12} />
-          </span>
+    <div className="gm-studio-summary gm-rest" data-studio-summary={task.id} role="status">
+      {picture && (
+        <div className="picture" data-studio-summary-picture="">
+          <img src={picture.src} alt="" draggable={false} />
+        </div>
+      )}
+      <div className="in">
+        <div className="how">
+          <TaskStatusMark reading={reading} nativeTitle={false} />
+          <b data-task-fact="status">{restState(reading.mark)}</b>
+          <span>{[helperTitle(task), task.place?.where].filter(Boolean).join(" · ")}</span>
+          {task.pinnedAt !== undefined && (
+            <span
+              className="pin"
+              data-studio-summary-pinned=""
+              role="img"
+              aria-label={PINNED_MARK_LABEL}
+            >
+              <PinGlyph pinned size={12} />
+            </span>
+          )}
+        </div>
+        <h3 data-task-fact="task" dir="auto">
+          {task.title}
+        </h3>
+        {reviewed && (
+          <p data-studio-reviewing="" dir="auto">
+            {m.studioRestChecks({ job: reviewed.title })}
+          </p>
         )}
-        <TaskStatusMark reading={shown.status} nativeTitle={false} />
-        <span className="state" data-task-fact="status">
-          {taskStatusLabel(shown.status)}
-        </span>
-      </div>
-      {facts.task.reviewOf && <Reviewing builderId={facts.task.reviewOf} />}
-      {facts.task.parentId && <PartOf parentId={facts.task.parentId} />}
-      {(blocked?.length ?? 0) > 0 && <BlockedBy keys={blocked} />}
-      <TaskFactRows
-        facts={shown}
-        lead={facts.task.program && <ProgramParts programId={taskId} />}
-        withTask
-        project={project}
-        afterProject={
-          <>
-            <SummaryTags names={(facts.task.tags ?? []).map((tag) => tag.name)} />
-            <FilingVerdict verdict={facts.task.studioFiling?.verdict} />
-          </>
-        }
-        strip="summary"
-        // A closed task's plan is the record's to keep; the summary draws none.
-        planView={
-          shown.status.mark === "done" || shown.status.mark === "dropped" ? undefined : "dots"
-        }
-      />
-    </div>
-  );
-}
-
-/** The tags a task carries, under its project (docs/task-tags.md); none, no line. */
-function SummaryTags({ names }: { names: readonly string[] }) {
-  if (names.length === 0) return null;
-  return (
-    <div className="row">
-      <div className="label" data-task-fact-label="">
-        {m.recordFactTags()}
-      </div>
-      <div className="title" data-task-fact="tags" style={{ fontFamily: "var(--font-mono)" }}>
-        {names.join(", ")}
+        {program && (
+          <p data-studio-part-of="" dir="auto">
+            {m.studioRestPartOf({ job: program.title })}
+          </p>
+        )}
+        {task.program && <ProgramParts programId={task.id} board={board} />}
+        {waits.length > 0 && reading.mark !== "waiting" ? (
+          <p className="line" data-studio-blocked={waits.join(" ")} dir="auto">
+            {waitsLine(task, waits.map(titled))}
+          </p>
+        ) : (
+          line !== null && (
+            // Held open while the record is read, so the pop-up does not jump.
+            <p className="line" data-task-fact="now" dir="auto">
+              {line ?? "\u00a0"}
+            </p>
+          )
+        )}
+        {!closed && detail?.plan && <StepBlocks plan={detail.plan} />}
       </div>
     </div>
   );
 }
 
-/**
- * The GM's verdict on a studio filing it left for the person's Start
- * (docs/task-graph.md, "The quiet ledger"), whole, under its project: the
- * Tasks row stays one line and the status says only that it waits for Start.
- */
-function FilingVerdict({ verdict }: { verdict: string | undefined }) {
-  if (!verdict) return null;
+/** One block for each step the helper named: done, being worked on, or still to come. */
+function StepBlocks({ plan }: { plan: TaskPlan }) {
+  const items = plan.items.filter(({ state }) => state !== "skipped");
+  if (items.length === 0) return null;
+  const done = items.filter(({ state }) => state === "done").length;
   return (
-    <div className="row">
-      <div className="label" data-task-fact-label="">
-        {m.studioSummaryGm()}
-      </div>
-      <div className="title" data-task-fact="filing-verdict">
-        {verdict}
-      </div>
-    </div>
-  );
-}
-
-/** The task a reviewer is reading, named whether or not the stage can draw its circle. */
-function Reviewing({ builderId }: { builderId: string }) {
-  const builder = useBoardTasks().find((row) => row.id === builderId);
-  return (
-    <div className="blocked" data-studio-reviewing="">
-      <span className="label">{m.studioSummaryReviewing()}</span>
-      {builder ? (
-        <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(builder)}>
-          {builder.key}
-        </TaskKey>
-      ) : (
-        <span className="key" data-studio-reviewing-key="">
-          {m.studioSummaryAnotherTask()}
-        </span>
-      )}
-    </div>
-  );
-}
-
-/**
- * The program a part belongs to, so a part seated in a constellation is
- * named as the part it is. Only a program the host runs draws one.
- */
-function PartOf({ parentId }: { parentId: string }) {
-  const program = useBoardTasks().find((row) => row.id === parentId && row.program);
-  if (!program) return null;
-  return (
-    <div className="blocked" data-studio-part-of="">
-      <span className="label">{m.studioSummaryPartOf()}</span>
-      <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(program)}>
-        {program.key}
-      </TaskKey>
-    </div>
-  );
-}
-
-/**
- * How far a program has got, on its ring's summary: the stage
- * draws only its running parts, so the ring counts every part by state,
- * shows the share of each on one bar, and names each running part by its
- * key with the computer it runs on, as a Tasks row says it.
- */
-function ProgramParts({ programId }: { programId: string }) {
-  const { finished, running, waiting } = programProgress(useBoardTasks(), programId);
-  const total = finished + running.length + waiting;
-  if (total === 0) return null;
-  const counts = partsCountWords(finished, running.length, waiting);
-  return (
-    <div className="parts" data-studio-program-parts="">
-      <div className="row">
-        <div className="label" data-task-fact-label="">
-          {m.studioSummaryParts()}
-        </div>
-        <div data-studio-parts-count="">{counts}</div>
-      </div>
-      <div className="parts-bar" aria-hidden="true">
-        {finished > 0 && <i data-part="finished" style={{ flexGrow: finished }} />}
-        {running.length > 0 && <i data-part="running" style={{ flexGrow: running.length }} />}
-        {waiting > 0 && <i data-part="waiting" style={{ flexGrow: waiting }} />}
-      </div>
-      {running.length > 0 && (
-        <div className="row">
-          <div className="label" data-task-fact-label="">
-            {m.studioSummaryRunning()}
-          </div>
-          <div className="running" data-studio-program-running="">
-            {running.map((part) => (
-              <span key={part.id} className="part">
-                <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(part)}>
-                  {part.key}
-                </TaskKey>
-                {part.place?.where && <span className="where"> {part.place.where}</span>}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/**
- * Named record links for a wait an edge cannot draw, and the complete list:
- * each task's key only. When each wait was recorded is the task
- * card's.
- */
-function BlockedBy({ keys }: { keys: readonly string[] }) {
-  const tasks = useBoardTasks();
-  return (
-    <div className="blocked" data-studio-blocked="">
-      <span className="label">{m.studioSummaryBlockedBy()}</span>
-      {keys.map((key) => {
-        const task = tasks.find((row) => row.key === key);
-        return (
-          <span key={key} className="wait" data-studio-blocked-wait={key}>
-            {task ? (
-              <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(task)}>
-                {key}
-              </TaskKey>
-            ) : (
-              <span className="key" data-studio-blocked-key="">
-                {key}
-              </span>
-            )}
-          </span>
-        );
+    <div
+      className="blocks"
+      data-task-fact="plan"
+      role="img"
+      aria-label={m.studioRestStep({
+        at: formatNumber(Math.min(done + 1, items.length)),
+        total: formatNumber(items.length),
       })}
+    >
+      {items.map(({ label, state }) => (
+        <i key={label} data-plan-item={state} />
+      ))}
+    </div>
+  );
+}
+
+/** How far a program has got: its parts by state in words, and a bar with each state's share. */
+function ProgramParts({ programId, board }: { programId: string; board: readonly TaskView[] }) {
+  const { finished, running, waiting } = programProgress(board, programId);
+  if (finished + running.length + waiting === 0) return null;
+  return (
+    <div data-studio-program-parts="">
+      <p data-studio-parts-count="">{partsCountWords(finished, running.length, waiting)}</p>
+      <div className="blocks" aria-hidden="true">
+        {finished > 0 && <i data-plan-item="done" style={{ flexGrow: finished }} />}
+        {running.length > 0 && <i data-plan-item="current" style={{ flexGrow: running.length }} />}
+        {waiting > 0 && <i data-plan-item="next" style={{ flexGrow: waiting }} />}
+      </div>
     </div>
   );
 }

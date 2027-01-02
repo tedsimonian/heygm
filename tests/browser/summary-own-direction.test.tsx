@@ -1,88 +1,74 @@
 import { taskFactsOf } from "@shared/taskFacts";
-import type { PlanItem } from "@shared/taskPlan";
 import type { TaskDetail } from "@shared/tasks";
+import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { expect, onTestFinished, test } from "vitest";
-import { STUDIO_HOVER } from "../../src/renderer/src/character/studio/hoverMeasures";
+import { RestCard } from "../../src/renderer/src/character/studio/StudioSummary";
 import { TaskFactRows } from "../../src/renderer/src/design/core/TaskFacts";
 import { speak } from "./languageSweep";
 import "../../src/renderer/src/design/styles.css";
 import "../../src/renderer/src/character/studio/summary.css";
 
 /**
- * "On the desktop in Arabic, a studio summary's English line or plan
- * label that is too long keeps its beginning and ends in an ellipsis, as on
- * Android and the iPhone." The words took the page's right-to-left direction,
+ * "On the desktop in Arabic, a job's pop-up keeps the beginning of an English
+ * line that is too long and ends it in an ellipsis, as on Android and the
+ * iPhone." The words took the page's right-to-left direction,
  * so the browser cut them at their left, where English begins: a Now line
  * read "…phed the first of the changed views" and the label Photograph read
  * "…otograph". Where English words wrap, the summary's title and the record's
  * Now, each row still begins at the side the app's language reads from, and
  * the last ends in its full stop.
  *
- * Data: a helper's English Now line, current step and step names, each
- * longer than its room on the summary, and a title and a record's Now of several rows.
+ * Data: a helper's English newest line, longer than the pop-up's three rows,
+ * and a title and a record's Now of several rows.
  * Layer: the facts' own rows in one page with the window's stylesheets, at
- * the summary's widest and at a record's width.
+ * the pop-up's own width and at a record's.
  * Platform prerequisites: none.
  * Shared resources: none beyond the page this file draws in.
  */
 
-const NOW = "Photographed the first of the changed views and moving on to the next one.";
-const STEP = "Photograph every changed view in both themes";
-const SHORT = "Photograph";
+const NOW = `${"Photographed the first of the changed views and moving on to the next one. ".repeat(4)}End.`;
 const RECORD_NOW = "Photographed the first of the changed views. Now the second.";
 const ROUNDING = 1;
 
-function detail(items: PlanItem[], now: string): TaskDetail {
-  const at = Date.now();
+function detail(now: string): TaskDetail {
   return {
+    id: "t1",
+    key: "SCR-1",
     title: "Keep the start of a helper's English words in an Arabic summary.",
     status: "active",
     activity: "running",
     workPosture: { state: "active", reason: "turn" },
     flags: { blocked: false, held: false, needsYou: false, ready: false },
     blockedBy: [],
-    activityLog: [{ kind: "progress", text: now, at }],
-    plan: { at, items: items.map((item) => ({ ...item, since: at })) },
+    cards: [],
+    activityLog: [{ id: 1, kind: "progress", text: now, at: Date.now() }],
   } as unknown as TaskDetail;
 }
 
-const PLAN: PlanItem[] = [
-  { label: "Read the filing", short: "Read", state: "done" },
-  { label: STEP, short: SHORT, state: "current" },
-  { label: "Port the fix", short: "Port", state: "next" },
-  { label: "Test the fix", short: "Test", state: "next" },
-  { label: "Push the branch", short: "Push", state: "next" },
-  { label: "Check the runs", short: "Check", state: "next" },
-];
-
-/** Draws the facts in a host of `className` and `width`, then hands it to `read`. */
-function drawn<T>(className: string, width: number, read: (host: HTMLElement) => T): T {
+/** Draws `facts` in a host of `className` and `width`, then hands it to `read`. */
+function drawn<T>(
+  facts: ReactNode,
+  className: string,
+  width: number,
+  read: (host: HTMLElement) => T,
+): T {
   const host = document.createElement("div");
   host.className = className;
   host.style.width = `${width}px`;
   document.body.append(host);
   const root = createRoot(host);
   try {
-    flushSync(() =>
-      root.render(
-        <TaskFactRows
-          facts={taskFactsOf(
-            detail(PLAN, className === "gm-studio-summary" ? NOW : RECORD_NOW),
-            (model) => model,
-          )}
-          withTask
-          planView="dots"
-        />,
-      ),
-    );
+    flushSync(() => root.render(facts));
     return read(host);
   } finally {
     root.unmount();
     host.remove();
   }
 }
+const popUp = <T,>(now: string, read: (host: HTMLElement) => T): T =>
+  drawn(<RestCard row={detail(now)} detail={detail(now)} board={[]} />, "", 400, read);
 
 /** Where each of `el`'s characters but spaces is drawn, in the order the words hold them. */
 function characters(el: Element): DOMRect[] {
@@ -101,7 +87,7 @@ function characters(el: Element): DOMRect[] {
   return boxes;
 }
 
-/** What is wrong with a cut line of English: nothing, when its first letter shows at its left and its words run on past its right. */
+/** What is wrong with a line of English cut after its last row: nothing, when its first letter shows and its last does not. */
 function cutFaults(name: string, el: HTMLElement | null): string[] {
   if (!el) return [`${name} is not drawn`];
   const box = el.getBoundingClientRect();
@@ -110,44 +96,21 @@ function cutFaults(name: string, el: HTMLElement | null): string[] {
   const last = letters.at(-1);
   if (!first || !last) return [`${name} has no words`];
   const faults: string[] = [];
-  if (el.scrollWidth <= el.clientWidth) faults.push(`${name} fits, so nothing is cut`);
-  if (first.left < box.left - ROUNDING || first.right > box.right + ROUNDING)
+  if (el.scrollHeight <= el.clientHeight) faults.push(`${name} fits, so nothing is cut`);
+  if (first.top < box.top - ROUNDING || first.bottom > box.bottom + ROUNDING)
     faults.push(`${name} cuts its first letter`);
-  if (Math.abs(first.left - box.left) > ROUNDING)
-    faults.push(`${name} begins ${(first.left - box.left).toFixed(1)}px from its left`);
-  if (last.right <= box.right) faults.push(`${name} shows its last letter, cut elsewhere`);
+  if (last.top < box.bottom - ROUNDING) faults.push(`${name} shows its last letter, cut elsewhere`);
   return faults;
 }
 
-test("in Arabic and English, a cut English line on the summary keeps its start", () => {
+test("in Arabic and English, a long English line on the pop-up keeps its start", () => {
   onTestFinished(() => speak("en"));
   const faults: string[] = [];
   for (const tag of ["ar", "en"]) {
     speak(tag);
-    drawn("gm-studio-summary", STUDIO_HOVER.maxWidthPx, (host) => {
-      const at = (selector: string) => host.querySelector<HTMLElement>(selector);
-      const own = [
-        ...cutFaults("Now", at('[data-task-fact="now"]')),
-        ...cutFaults("the current step", at("[data-task-plan-current]")),
-        ...cutFaults(SHORT, at('.plan-dots .dot[data-plan-item="current"] .short')),
-      ];
+    popUp(NOW, (host) => {
+      const own = cutFaults("Now", host.querySelector<HTMLElement>('[data-task-fact="now"]'));
       faults.push(...own.map((fault) => `${tag}: ${fault}`));
-      // The dot between the count and the step stays between their words in either direction.
-      const words = (el: HTMLElement | null) => {
-        if (!el) throw new Error("The Progress line is not drawn");
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const drawn = range.getBoundingClientRect();
-        const box = el.getBoundingClientRect();
-        // Words cut by their box show only up to its edge.
-        return { left: Math.max(drawn.left, box.left), right: Math.min(drawn.right, box.right) };
-      };
-      const count = words(at("[data-task-fact-count]"));
-      const current = words(at("[data-task-plan-current]"));
-      const room = tag === "ar" ? count.left - current.right : current.left - count.right;
-      // Each side's 8px gap around the dot, and the dot.
-      if (room <= 16)
-        faults.push(`${tag}: ${room.toFixed(1)}px for the dot between the count and the step`);
     });
   }
   expect(faults).toEqual([]);
@@ -181,11 +144,19 @@ test("in Arabic, an English title and Now line of several rows begin at the righ
   onTestFinished(() => speak("en"));
   speak("ar");
   const faults = [
-    ...drawn("gm-studio-summary", STUDIO_HOVER.maxWidthPx, (host) =>
-      rowFaults("the summary's title", host.querySelector<HTMLElement>('[data-task-fact="task"]')),
-    ),
-    ...drawn("gm-record-facts", 280, (host) =>
-      rowFaults("the record's Now", host.querySelector<HTMLElement>('[data-task-fact="now"]')),
+    ...popUp(RECORD_NOW, (host) => [
+      ...rowFaults(
+        "the pop-up's title",
+        host.querySelector<HTMLElement>('[data-task-fact="task"]'),
+      ),
+      ...rowFaults("the pop-up's line", host.querySelector<HTMLElement>('[data-task-fact="now"]')),
+    ]),
+    ...drawn(
+      <TaskFactRows facts={taskFactsOf(detail(RECORD_NOW), (model) => model)} />,
+      "gm-record-facts",
+      280,
+      (host) =>
+        rowFaults("the record's Now", host.querySelector<HTMLElement>('[data-task-fact="now"]')),
     ),
   ];
   expect(faults).toEqual([]);

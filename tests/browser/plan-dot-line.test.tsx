@@ -1,110 +1,74 @@
-import { taskFactsOf } from "@shared/taskFacts";
 import type { PlanItem } from "@shared/taskPlan";
 import type { TaskDetail } from "@shared/tasks";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { expect, onTestFinished, test } from "vitest";
-import { STUDIO_HOVER } from "../../src/renderer/src/character/studio/hoverMeasures";
-import { TaskFactRows } from "../../src/renderer/src/design/core/TaskFacts";
+import { RestCard } from "../../src/renderer/src/character/studio/StudioSummary";
 import { speak } from "./languageSweep";
 import "../../src/renderer/src/design/styles.css";
 import "../../src/renderer/src/character/studio/summary.css";
 
 /**
- * "On the desktop, the line of a helper summary's plan stops at
- * each dot's edge and never shows inside a dot, as on Android and the iPhone."
- * Each segment ran from the previous dot's center, and only the mark painted
- * after it covered its own end, so a stub showed inside every open ring and
- * the current dot, and a darker bar inside a finished one.
+ * A job's pop-up shows its steps as a row of blocks (Ted, 2 January 2027: "A.
+ * Picture first"): one for each step that was not skipped, side by side in
+ * reading order, inside the pop-up, with a color of its own for done, being
+ * worked on and still to come.
  *
- * Data: plans of four and of ten dots, which stagger their labels, with every
- * state beside every other.
- * Layer: the summary's own rows in one page with the window's stylesheets, at
- * the width the summary takes, in both themes and both reading directions.
- * Platform prerequisites: Chromium's anchor positioning, which reads where a
- * ::before paints.
+ * Data: plans of four and of fifteen steps with every state beside every other.
+ * Layer: the pop-up in one page with the window's stylesheets, in both themes
+ * and both reading directions.
+ * Platform prerequisites: none.
  * Shared resources: none beyond the page this file draws in.
  */
 
-const ROUNDING = 0.5;
 const STATES = ["done", "skipped", "done", "current", "next"] as const;
-
-function plan(count: number): PlanItem[] {
-  return Array.from({ length: count }, (_, at) => {
+const plan = (count: number): PlanItem[] =>
+  Array.from({ length: count }, (_, at) => {
     const state = at < STATES.length - 1 ? STATES[at] : "next";
     return { label: `Step ${at + 1}`, short: `S${at + 1}`, state } as PlanItem;
   });
-}
 
-type Box = { left: number; right: number; top: number; bottom: number };
-
-/** Where an element's ::before paints, read through an anchored probe. */
-function beforeBox(el: Element): Box | null {
-  const generated = getComputedStyle(el, "::before");
-  if (generated.content === "none" || generated.display === "none") return null;
-  const mark = "data-line-probe";
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(`[${mark}]::before { anchor-name: --line-probe; }`);
-  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-  el.setAttribute(mark, "");
-  const probe = document.createElement("div");
-  probe.style.cssText =
-    "position: fixed; visibility: hidden; margin: 0; position-anchor: --line-probe;" +
-    " left: anchor(left); top: anchor(top); width: anchor-size(width); height: anchor-size(height);";
-  document.documentElement.append(probe);
-  const { left, right, top, bottom } = probe.getBoundingClientRect();
-  probe.remove();
-  el.removeAttribute(mark);
-  document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== sheet);
-  return { left, right, top, bottom };
-}
-
-/** Each segment's faults: where it enters a dot's mark or falls short of one. */
-function lineFaults(items: PlanItem[]): string[] {
+function blockFaults(items: PlanItem[], rightToLeft: boolean): string[] {
   const at = Date.now();
   const task = {
+    id: "t1",
+    key: "SCR-1",
     title: "Prepare the next release",
     status: "active",
     activity: "running",
     workPosture: { state: "active", reason: "turn" },
     flags: { blocked: false, held: false, needsYou: false, ready: false },
     blockedBy: [],
+    cards: [],
     activityLog: [],
     plan: { at, items: items.map((item) => ({ ...item, since: at })) },
   } as unknown as TaskDetail;
   const host = document.createElement("div");
-  host.className = "gm-studio-summary";
-  host.style.setProperty("--studio-summary-max", `${STUDIO_HOVER.maxWidthPx}px`);
   document.body.append(host);
   const root = createRoot(host);
   try {
-    flushSync(() =>
-      root.render(
-        <TaskFactRows facts={taskFactsOf(task, (model) => model)} withTask planView="dots" />,
-      ),
+    flushSync(() => root.render(<RestCard row={task} detail={task} board={[]} />));
+    const kept = items.filter(({ state }) => state !== "skipped");
+    const blocks = [...host.querySelectorAll<HTMLElement>(".blocks [data-plan-item]")];
+    expect(blocks.map((block) => block.dataset.planItem)).toEqual(kept.map(({ state }) => state));
+    const edge = host.querySelector("[data-studio-summary]")?.getBoundingClientRect();
+    if (!edge) throw new Error("No pop-up");
+    const boxes = blocks.map((block) => block.getBoundingClientRect());
+    const faults = boxes.flatMap((box, index) => {
+      const before = boxes[index - 1];
+      const apart = !before || (rightToLeft ? box.right < before.left : before.right < box.left);
+      return [
+        ...(apart ? [] : [`block ${index + 1} is not past the one before it`]),
+        ...(box.left > edge.left && box.right < edge.right
+          ? []
+          : [`block ${index + 1} is outside`]),
+        ...(box.width >= 3 ? [] : [`block ${index + 1} is ${box.width}px wide`]),
+      ];
+    });
+    const colors = new Map(
+      blocks.map((block) => [block.dataset.planItem, getComputedStyle(block).backgroundColor]),
     );
-    const dots = [...host.querySelectorAll(".plan-dots .dot")];
-    expect(dots.length, "the line's dots").toBe(items.length);
-    const marks = dots.map((dot) => dot.querySelector(".mark")?.getBoundingClientRect());
-    const faults: string[] = [];
-    if (beforeBox(dots[0] as Element)) faults.push("dot 1 has a segment before it");
-    for (let index = 1; index < dots.length; index++) {
-      const segment = beforeBox(dots[index] as Element);
-      const [a, b] = [marks[index - 1], marks[index]];
-      if (!segment || !a || !b) {
-        faults.push(`dot ${index + 1}: no segment`);
-        continue;
-      }
-      const [first, second] = a.left < b.left ? [a, b] : [b, a];
-      const name = `segment ${index}-${index + 1}`;
-      if (segment.left < first.right - ROUNDING || segment.right > second.left + ROUNDING)
-        faults.push(`${name} enters a dot`);
-      if (segment.left > first.right + ROUNDING || segment.right < second.left - ROUNDING)
-        faults.push(`${name} stops short of a dot`);
-      const middle = (b.top + b.bottom) / 2;
-      if (segment.top > middle || segment.bottom < middle)
-        faults.push(`${name} is off the dots' middle`);
-    }
+    if (new Set(colors.values()).size !== 3) faults.push("two states share a color");
     return faults;
   } finally {
     root.unmount();
@@ -112,7 +76,7 @@ function lineFaults(items: PlanItem[]): string[] {
   }
 }
 
-test("a plan's line runs from each dot's edge to the next and never inside a dot", () => {
+test("a job's steps stand as blocks in reading order, each state in its own color", () => {
   onTestFinished(() => {
     speak("en");
     delete document.documentElement.dataset.theme;
@@ -120,11 +84,13 @@ test("a plan's line runs from each dot's edge to the next and never inside a dot
   const faults: string[] = [];
   for (const theme of ["dark", "light"])
     for (const tag of ["en", "ar"])
-      for (const count of [4, 10]) {
+      for (const count of [5, 15]) {
         document.documentElement.dataset.theme = theme;
         speak(tag);
         faults.push(
-          ...lineFaults(plan(count)).map((fault) => `${theme}, ${tag}, ${count} dots: ${fault}`),
+          ...blockFaults(plan(count), tag === "ar").map(
+            (fault) => `${theme}, ${tag}, ${count} steps: ${fault}`,
+          ),
         );
       }
   expect(faults).toEqual([]);

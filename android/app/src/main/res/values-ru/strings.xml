@@ -13422,6 +13422,15 @@
     <string name="studioPreviousProjects">Предыдущие проекты</string>
     <string name="studioProgramsAndParts">Программы и их части</string>
     <string name="studioProjectGroups">Группы проектов</string>
+    <string name="studioRestAfter">Начнётся после: %1$s</string>
+    <string name="studioRestAsks">Есть вопрос к вам</string>
+    <string name="studioRestChecks">Проверяет: %1$s</string>
+    <string name="studioRestMidway">Остановлено на полпути</string>
+    <string name="studioRestPartOf">Входит в: %1$s</string>
+    <string name="studioRestStarting">Начинается</string>
+    <string name="studioRestStep">Шаг %1$s из %2$s</string>
+    <string name="studioRestTurn">Ждёт своей очереди</string>
+    <string name="studioRestWaitsFor">Ждёт: %1$s</string>
     <string name="studioResting">Отдыхают</string>
     <plurals name="studioShowAll">
         <item quantity="one">Показать %1$s</item>

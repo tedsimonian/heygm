@@ -1,9 +1,10 @@
 import { mkdirSync } from "node:fs";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { STUDIO_HOVER } from "../../src/renderer/src/character/studio/hoverMeasures";
+import { restState } from "../../src/renderer/src/character/studio/restWords";
 import { type ChecksSpan, checksSpanOf, checksSpanWords } from "../../src/shared/checksSpan";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { MODEL_WHY_WORDS } from "../../src/shared/modelChoice";
@@ -11,17 +12,14 @@ import { modelDisplayName } from "../../src/shared/modelDisplayName";
 import { modelReasonLine } from "../../src/shared/modelReason";
 import type { NowGroup } from "../../src/shared/nowPanel";
 import { type Reasoning, reasoningNote, reasoningWord } from "../../src/shared/reasoning";
-import type { TaskFactId } from "../../src/shared/taskFacts";
 import type { PlanItem } from "../../src/shared/taskPlan";
-import {
-  type TaskStatusInput,
-  taskStatusLabel,
-  taskStatusOf,
-} from "../../src/shared/taskPresentation";
+import { type TaskStatusInput, taskStatusOf } from "../../src/shared/taskPresentation";
 import { BOARD_RECENT_MS } from "../../src/shared/tasks";
 import { CHECK_WORDS } from "../../src/shared/vocabulary";
 import { launchApp } from "./launch";
 import { expectClearOf, type Point, slidePointer } from "./layout";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { promptInput } from "./prompt";
 import {
   closeAdvanced,
   expandDock,
@@ -38,9 +36,17 @@ import {
   rowAtRest,
   rowSummary,
   shownTaskFacts,
+  slideOnStill,
   taskFact,
 } from "./rails";
-import { clickInBody } from "./stack";
+import {
+  TASK_FILES_FIRST_TITLE,
+  TASK_FILES_PICTURES,
+  TASK_FILES_PROMPT_MARKER,
+  TASK_FILES_SECOND_TITLE,
+  taskFiles,
+} from "./scenarios/taskFiles";
+import { clickInBody, minimizeForLegacyView } from "./stack";
 import {
   nextFrame,
   pointAtHelper,
@@ -51,6 +57,8 @@ import {
   studioSummary,
 } from "./studio";
 import { type StudioRouting, studioRoster } from "./studioRoster";
+import { boardTile, openBoardButton } from "./taskBoard";
+import { setThemeViaSettings } from "./theme";
 import { focusOn } from "./windowKeys";
 
 /** The helper's summary and task record share the task's facts.
@@ -109,12 +117,9 @@ function readoutOf(reasoning: Reasoning | undefined): {
   };
 }
 
-/**
- * The person's direction B: the preview's status keeps the
- * Tasks dot's own short words; every wait's wording is the task card's.
- */
+/** How a job goes, in the pop-up's own plain words; every wait's wording is the task card's. */
 function stateOf(task: TaskStatusInput): string {
-  return taskStatusLabel(taskStatusOf(task));
+  return restState(taskStatusOf(task).mark);
 }
 
 /**
@@ -134,42 +139,22 @@ function runningWords(span: ChecksSpan, least: number, now: number): string[] {
 
 function summaryFacts(page: Page) {
   return studioSummary(page).evaluate((panel) => {
-    // The shared task facts by identity; the key is the summary's own.
-    const selectors: Record<string, string> = {
-      key: "[data-studio-summary-key]",
-      state: '[data-task-fact="status"]',
-      title: '[data-task-fact="task"]',
-      note: '[data-task-fact="now"]',
-      plan: '[data-task-fact="plan"]',
-      model: '[data-task-fact="model"]',
-      tier: '[data-task-fact="intelligence"]',
-      reasoning: '[data-task-fact="reasoning"]',
-      reason: '[data-task-fact="reason"]',
-      change: '[data-task-fact="change"]',
-      checks: '[data-task-fact="checks"]',
-    };
-    const fact = (name: string) => panel.querySelector(selectors[name] ?? "none");
-    const text = (name: string) => fact(name)?.textContent ?? null;
-    const state = fact("state");
+    const fact = (name: string) => panel.querySelector(`[data-task-fact="${name}"]`);
+    const state = fact("status");
     return {
       id: panel.getAttribute("data-studio-summary"),
-      key: text("key"),
-      state: text("state"),
+      state: state?.textContent ?? null,
       stateCut: state ? state.scrollWidth > state.clientWidth : true,
-      title: text("title"),
-      note: text("note"),
-      plan: text("plan"),
-      // The plan's dots, each item's state in its order.
-      dots: [...panel.querySelectorAll("[data-task-plan-dots] [data-plan-item]")].map((dot) =>
-        dot.getAttribute("data-plan-item"),
+      title: fact("task")?.textContent ?? null,
+      note: fact("now")?.textContent ?? null,
+      // A block for each step, each one's state in its order.
+      blocks: [...panel.querySelectorAll('[data-task-fact="plan"] [data-plan-item]')].map((block) =>
+        block.getAttribute("data-plan-item"),
       ),
-      model: text("model"),
-      tier: fact("tier")?.getAttribute("data-slot") ?? null,
-      reasoning: text("reasoning"),
-      reason: text("reason"),
-      change: text("change"),
-      checks: text("checks"),
-      checksDot: fact("checks")?.getAttribute("data-dot") ?? null,
+      // Every fact it shows, by identity.
+      facts: [...panel.querySelectorAll("[data-task-fact]")].map((el) =>
+        el.getAttribute("data-task-fact"),
+      ),
     };
   });
 }
@@ -191,8 +176,6 @@ test("pointing at a helper opens its summary, Escape closes it and clicking open
     const inside = { x: x + 190, y };
 
     let pointer = { x: 0, y: 0 };
-    let shown: [string, string][] = [];
-    let summaryChecks = "";
     const readout = readoutOf(fixture.openings[task.id]);
     await test.step("on a helper its summary opens", async () => {
       pointer = await pointAtHelper(page, task.id);
@@ -202,36 +185,19 @@ test("pointing at a helper opens its summary, Escape closes it and clicking open
       await expect(taskFact(studioSummary(page), "now")).toHaveText("Checked example 2.");
       await expect(taskFact(studioSummary(page), "why")).toHaveCount(0);
       const summary = await summaryFacts(page);
-      // The person's direction B: the model and its level stay;
-      // the reasoning and its footnote are the task card's, read below.
-      expect(summary).toMatchObject({
+      // "A. Picture first": how it goes, the title, one line and a block for
+      // each step. Its AI, number, change, checks and project are the job's page's.
+      expect(summary).toEqual({
         id: task.id,
-        key: task.key,
         title: "Hover example 2",
         state: stateOf(task),
+        stateCut: false,
         note: "Checked example 2.",
-        model: modelDisplayName(fixture.models[1]),
-        tier: readout.tier,
-        reasoning: null,
-        reason: null,
+        blocks: ["done", "done", "current", "next"],
+        facts: ["status", "task", "now", "plan"],
       });
-      // Its pull request with its checks as one state and how long they have
-      // run by the host's own start, on the model's row:
-      // at least the seeded quarter hour, and no longer than the clock says.
-      expect(summary.change).toBe("#612");
-      expect(runningWords(span, CHANGE.startedAgo, Date.now())).toContain(summary.checks);
-      summaryChecks = summary.checks ?? "";
-      expect(summary.checksDot).toBe("running");
-      const top = async (fact: TaskFactId) =>
-        (await taskFact(studioSummary(page), fact).boundingBox())?.y ?? Number.NaN;
-      expect(await top("change")).toBeCloseTo(await top("model"), 0);
-      // Its plan: the count and the current item, and one dot per item.
-      expect(summary.dots).toEqual(["done", "done", "current", "next"]);
-      await expect
-        .poll(async () => (await shownTaskFacts(studioSummary(page))).map(([id]) => id))
-        .toContain("project");
-      shown = await shownTaskFacts(studioSummary(page));
-      expect(summary.stateCut).toBe(false);
+      for (const detail of [task.key, "#612", modelDisplayName(fixture.models[1])])
+        await expect(studioSummary(page)).not.toContainText(detail);
       await expect(page.locator(`[data-studio-target="${task.id}"]`)).toBeVisible();
       await page.screenshot({ path: test.info().outputPath("studio-hover/paused-summary.png") });
     });
@@ -256,13 +222,9 @@ test("pointing at a helper opens its summary, Escape closes it and clicking open
       await page.mouse.up();
       await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       await expect(studioSummary(page)).toHaveCount(0);
-      // The record shows the summary's facts: the same values, and Why this
-      // model, which is the record's alone. The fixture's routing
-      // row saved no comparison, so it draws the steps and no other models.
-      // The checks' running time counts on, so it is read below.
-      const shared = shown.filter(
-        ([id]) => !["project", "checks", "status", "task", "plan"].includes(id),
-      );
+      // The record has what the pop-up leaves out, with Why this model. The
+      // fixture's routing row saved no comparison, so it draws the steps and
+      // no other models. The checks' running time counts on, so it is read below.
       // Its newest word stands on the job's page and the rest in Advanced information.
       const facts = await openRecordDetails(page);
       const recordFacts = async () => [
@@ -283,9 +245,10 @@ test("pointing at a helper opens its summary, Escape closes it and clicking open
           ),
         )
         .toEqual({
-          ...Object.fromEntries(
-            shared.map(([id, text]) => [id, id === "now" ? text.replace(/ @.*$/, "") : text]),
-          ),
+          now: "Checked example 2.",
+          model: modelDisplayName(fixture.models[1]),
+          intelligence: expect.any(String),
+          change: "#612",
           reasoning: readout.reasoning,
           ...(readout.reason ? { reason: readout.reason } : {}),
           // The record draws the steps that chose the model, its
@@ -296,15 +259,15 @@ test("pointing at a helper opens its summary, Escape closes it and clicking open
             ),
           ),
         });
+      await expect(taskFact(facts, "intelligence")).toHaveAttribute("data-slot", readout.tier);
       await expect(taskFact(facts, "why").locator("[data-task-why-steps]")).toHaveAttribute(
         "aria-label",
         `${reason}.`,
       );
-      // The same checks by the same start, counted to the record's own minute:
-      // never less than the summary said, never more than the clock says.
+      // Its checks by the host's own start: at least the seeded quarter hour,
+      // and no longer than the clock says.
       const { checks } = Object.fromEntries(await recordFacts());
-      const counted = runningWords(span, CHANGE.startedAgo, Date.now());
-      expect(counted.slice(counted.indexOf(summaryChecks))).toContain(checks);
+      expect(runningWords(span, CHANGE.startedAgo, Date.now())).toContain(checks);
       for (const [at, item] of PLAN.entries())
         await expect(recordCard(page).locator("[data-quest-step]").nth(at)).toContainText(
           item.label,
@@ -384,13 +347,7 @@ test("resting on a backlog, an idle or a done Tasks row opens the same summary b
     await test.step("the helper's own summary, read on the stage", async () => {
       await pointAtHelper(page, idle.id);
       await expect(studioSummary(page)).toBeVisible();
-      // The reasoning and its footnote are the task card's alone.
       await expect(taskFact(studioSummary(page), "now")).toHaveText("Checked example 2.");
-      await expect(taskFact(studioSummary(page), "reasoning")).toHaveCount(0);
-      await expect(taskFact(studioSummary(page), "reason")).toHaveCount(0);
-      await expect
-        .poll(async () => (await shownTaskFacts(studioSummary(page))).map(([id]) => id))
-        .toContain("project");
       onStage = await shownTaskFacts(studioSummary(page));
       await page.mouse.move(4, 400);
       await expect(studioSummary(page)).toHaveCount(0);
@@ -419,7 +376,7 @@ test("resting on a backlog, an idle or a done Tasks row opens the same summary b
         await restOnRow(page, task.key);
         await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, task.id);
         const summary = rowSummary(page).locator("[data-studio-summary]");
-        await expect(summary.locator("[data-studio-summary-key]")).toHaveText(task.key);
+        await expect(summary).toHaveAttribute("data-studio-summary", task.id);
         await expect(taskFact(summary, "status")).toHaveText(stateOf(task));
         await expect(taskFact(summary, "task")).toHaveText(task.title);
         // Read once it has settled: the summary moves over from the row before.
@@ -450,7 +407,7 @@ test("resting on a backlog, an idle or a done Tasks row opens the same summary b
       await restOnRow(page, earlier.key);
       await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, earlier.id);
       const summary = rowSummary(page).locator("[data-studio-summary]");
-      await expect(summary.locator("[data-studio-summary-key]")).toHaveText(earlier.key);
+      await expect(summary).toHaveAttribute("data-studio-summary", earlier.id);
       await expect(taskFact(summary, "task")).toHaveText(earlier.title);
       await expectClearOf(
         page,
@@ -679,5 +636,74 @@ test("a pointer that leaves a helper as its summary's beat comes due opens no su
     await expect(page.locator("[data-studio-target]")).toHaveCount(0);
   } finally {
     await app.close();
+  }
+});
+
+test("a job's pop-up leads with its newest picture at its helper, its row and its board tile, in both themes", async () => {
+  const launched = await launchApp({
+    scenarios: [taskFiles],
+    withMockProvider: true,
+    gpuBenchmarking: true,
+  });
+  try {
+    const { page } = launched;
+    mkdirSync(test.info().outputPath("job-rest"), { recursive: true });
+    const shot = (name: string) =>
+      page.screenshot({ path: test.info().outputPath(`job-rest/${name}.png`) });
+    const input = promptInput(page);
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${TASK_FILES_PROMPT_MARKER}`);
+    await input.press("Enter");
+    // The helper makes its files and shows two cards; the newest picture is the second's.
+    const titles = [TASK_FILES_FIRST_TITLE, TASK_FILES_SECOND_TITLE];
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () => (await window.heygm.cards.list()).map(({ title }) => title)),
+        { timeout: 30_000 },
+      )
+      .toEqual(expect.arrayContaining(titles));
+    for (const title of titles) await minimizeForLegacyView(page, title);
+    const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
+    const task = tasks.find((row) => row.status === "active");
+    if (!task) throw new Error("No helper started");
+    const expectPicture = async (panel: Locator) => {
+      await expect(panel).toHaveAttribute("data-studio-summary", task.id);
+      await expect(taskFact(panel, "task")).toHaveText(task.title);
+      const picture = panel.locator("[data-studio-summary-picture] img");
+      // Drawn, not only named: the card's own kept copy of its newest picture.
+      await expect
+        .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBe(TASK_FILES_PICTURES.second.width);
+      const [picked, title] = [
+        await picture.boundingBox(),
+        await taskFact(panel, "task").boundingBox(),
+      ];
+      expect((picked?.y ?? 0) + (picked?.height ?? 0)).toBeLessThan(title?.y ?? 0);
+    };
+    // A routed pointer, as a real mouse is: it tells the row's frame when it leaves.
+    const aside = { x: 40, y: 400 };
+    for (const theme of ["dark", "light"] as const) {
+      await setThemeViaSettings(page, theme);
+      await expandDock(page, "now");
+      const row = nowRow(page, task.key);
+      await slideOnStill(page, row);
+      await expectPicture(rowSummary(page).locator("[data-studio-summary]"));
+      await shot(`row-${theme}`);
+      const box = await row.boundingBox();
+      if (!box) throw new Error("The row left");
+      await slidePointer(page, box, aside, 8);
+      await expect(rowSummary(page)).toHaveCount(0);
+    }
+    await pointAtHelper(page, task.id);
+    await expectPicture(studioSummary(page));
+    await shot("helper");
+    await page.mouse.move(aside.x, aside.y);
+    // Last, because the board stands over the studio.
+    await openBoardButton(page).click();
+    await focusOn(boardTile(page, task.key));
+    await expectPicture(rowSummary(page).locator("[data-studio-summary]"));
+    await shot("tile");
+  } finally {
+    await launched.close();
   }
 });

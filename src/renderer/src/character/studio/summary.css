@@ -1,12 +1,8 @@
-/* The helper summary (laid out again in earlier tasks):
-   one instrument-style panel beside the helper the pointer is on. It sits
-   normally in a layer whose origin is the formation's centre, or in the
-   window-wide layer when no clear place remains beside the rails. Neither
-   layer scales with the crowded formation, so its type stays at size. The
-   status, task title, project, tags and a program's counts wrap in full. The
-   other facts stay one line, and a longer one ends in an ellipsis; the
-   footnote under the model may take a second line. Read-only, so it never
-   takes the pointer. */
+/* The pop-up a rest on a job opens: one solid box beside what the pointer or
+   the keyboard is on. It sits in a layer whose origin is the formation's
+   centre, or in the window-wide layer when no clear place remains beside the
+   rails. Neither layer scales with the crowded formation, so its type stays
+   at size. Read-only, so it never takes the pointer. */
 .gm-studio-summary-layer {
   position: absolute;
   left: 50%; /* physical: the stage centre the studio are measured from */
@@ -72,38 +68,18 @@
   width: max-content;
   max-width: var(--studio-summary-max);
   padding: var(--space-3) 14px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-m);
   background: var(--bg-2);
+  box-shadow: var(--shadow-1);
   color: var(--fg-2);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   line-height: 1.35;
 }
-/* Its rows are the shared task facts (design/core/taskFacts.css). Status,
-   task, project, tags and a program's counts wrap; the other facts stay one
-   line. */
+/* A project's and an Activity line's: a head, then rows of shared task facts. */
 .gm-studio-summary > div {
   white-space: nowrap;
-}
-/* The blocker keys are the one part of the summary that takes a press.
-   The rest stays out of the pointer, as before. */
-.gm-studio-summary .blocked {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: baseline;
-  margin: -4px 0 10px;
-  white-space: normal;
-}
-.gm-studio-summary .blocked .label {
-  color: var(--fg-3);
-  font-size: var(--text-xs);
-}
-.gm-studio-summary .blocked [data-task-key] {
-  pointer-events: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
 }
 .gm-studio-summary .head {
   display: flex;
@@ -112,12 +88,7 @@
   gap: var(--space-2);
   margin-bottom: 10px;
 }
-.gm-studio-summary .state,
-.gm-studio-summary [data-task-fact="task"],
-.gm-studio-summary [data-task-fact="project"],
-.gm-studio-summary [data-task-fact="tags"],
-.gm-studio-summary [data-task-fact="filing-verdict"],
-.gm-studio-summary [data-studio-parts-count] {
+.gm-studio-summary :is([data-task-fact="task"], [data-task-fact="project"]) {
   white-space: normal;
   overflow: visible;
   text-overflow: unset;
@@ -129,76 +100,91 @@
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
-.gm-studio-summary [data-task-mark] {
-  align-self: center;
-}
-/* A pinned task's filled pin, beside its key. */
-.gm-studio-summary .pin {
-  flex: none;
-  align-self: center;
-  display: inline-flex;
-  color: var(--fg-3);
-}
-.gm-studio-summary :is(.note, .current) {
-  min-width: 0;
+/* A job's: its newest picture, then how it goes, its title, one line and its steps. */
+.gm-studio-summary.gm-rest {
+  width: 290px;
+  padding: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
 }
-.gm-studio-summary .state {
-  min-width: 0;
-  flex: 1 1 12em;
-}
-/* A program's parts on its ring's summary: the counts, one bar
-   with each state's share - finished in --fg-3, running in the accent,
-   waiting as an outline - and each running part's key, which takes a
-   press as a blocker key does, with the computer it runs on. */
-.gm-studio-summary .parts {
-  display: grid;
-  grid-template-columns: subgrid;
-  margin: -4px 0 10px;
-}
-.gm-studio-summary .parts > .row {
-  grid-column: 1 / -1;
-}
-.gm-studio-summary .parts-bar {
-  display: flex;
-  gap: 2px;
-  height: 3px;
-  grid-column: 2;
-  margin-top: 5px;
-}
-.gm-studio-summary .parts-bar i {
-  flex-basis: 0;
-  min-width: 3px;
-  border-radius: 2px;
-}
-.gm-studio-summary .parts-bar [data-part="finished"] {
-  background: var(--fg-3);
-}
-.gm-studio-summary .parts-bar [data-part="running"] {
-  background: var(--accent);
-}
-.gm-studio-summary .parts-bar [data-part="waiting"] {
-  box-shadow: inset 0 0 0 1px var(--line-2);
-}
-.gm-studio-summary .parts .parts-bar + .row {
-  margin-top: 6px;
-}
-.gm-studio-summary .parts .running {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 10px;
-  row-gap: 2px;
+.gm-rest > div {
   white-space: normal;
 }
-.gm-studio-summary .parts [data-task-key] {
-  pointer-events: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+.gm-rest .picture {
+  height: 150px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line-1);
 }
-.gm-studio-summary .parts .where {
+.gm-rest .picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gm-rest .in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3) 14px 14px;
+}
+.gm-rest .how {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  font-size: var(--text-sm);
   color: var(--fg-3);
-  font-size: var(--text-xs);
+}
+.gm-rest .how b {
+  color: var(--fg-1);
+  font-weight: 600;
+}
+.gm-rest:dir(ltr) [dir="auto"] {
+  text-align: left; /* physical: the pop-up's own side, which start would read from the words' direction */
+}
+.gm-rest:dir(rtl) [dir="auto"] {
+  text-align: right; /* physical: the pop-up's own side, which start would read from the words' direction */
+}
+.gm-rest .pin {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+.gm-rest h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variant-ligatures: none;
+  line-height: 1.2;
+  color: var(--fg-1);
+}
+.gm-rest p {
+  margin: 0;
+}
+.gm-rest .line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.gm-rest .blocks {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+.gm-rest .blocks i {
+  flex: 1 1 0;
+  min-width: 3px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--bg-3);
+}
+.gm-rest .blocks [data-plan-item="done"] {
+  background: var(--accent);
+}
+.gm-rest .blocks [data-plan-item="current"] {
+  background: var(--hot);
 }
 /* A project's summary beside a key's project part (#311): the studio summary's
    panel, led by the project's name at the task title's strength and its key
