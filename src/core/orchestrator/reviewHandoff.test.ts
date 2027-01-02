@@ -37,7 +37,7 @@ const checklist = [
   ),
   ...["en", "de", "es", "fr", "ja", "ko", "pt-BR", "zh-CN"].flatMap((language) =>
     ["devices", "remote-access", "phone", "settings", "security", "pairing"].map(
-      (page) => `docs-site/src/content/docs/${language}/${page}.md`,
+      (page) => `website/src/content/docs/${language}/${page}.md`,
     ),
   ),
   ...[

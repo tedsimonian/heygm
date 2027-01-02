@@ -30,7 +30,7 @@ The JSON file takes `name` and `when`, and an optional `$schema`:
 
 ```json
 {
-  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
+  "$schema": "https://raw.githubusercontent.com/tedsimonian/heygm/main/docs/schemas/project-rule.schema.json",
   "name": "Outside intake",
   "when": { "kind": "daily", "times": ["09:00"], "timeZone": "America/New_York" }
 }
@@ -42,7 +42,9 @@ The repeating floor is the app's: a rule may not run more often than every 15 mi
 Each file holds at most 64 KB of UTF-8 text.
 
 The schema the app parses these files with lives in `src/shared/projectFiles.ts`.
-Its JSON Schemas for editors are rendered from it into `docs-site/public/schemas/` (`node scripts/generate-project-file-schemas.ts`, checked by `pnpm check`), so the docs site publishes them at `https://docs.heygm.invalid/schemas/project-rule.schema.json` and `project-settings.schema.json`.
+Its JSON Schemas for editors are rendered from it into `docs/schemas/` (`node scripts/generate-project-file-schemas.ts`,
+checked by `pnpm check`),
+so an editor reads them from `https://raw.githubusercontent.com/tedsimonian/heygm/main/docs/schemas/project-rule.schema.json` and `project-settings.schema.json`.
 
 ## Settings
 
@@ -50,7 +52,7 @@ Its JSON Schemas for editors are rendered from it into `docs-site/public/schemas
 
 ```json
 {
-  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/tedsimonian/heygm/main/docs/schemas/project-settings.schema.json",
   "scope": "The harbour tide tables and their website.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -165,7 +167,7 @@ A manifest naming `panels` lists folders inside the runbook's own folder, each c
 A folder holds at most 400 files and 8 MB, of plain files only; its 64 KB cap per file does not apply.
 A repository brings at most 20 runbooks (`PROJECT_RUNBOOK_FOLDERS`), those already added first and then by name, since each is written to the data folder before anyone adds it; every folder past that is a fault.
 A folder's name is lowercase words joined by hyphens, and a folder or file whose name leaves the folder it is in is a fault and is never written.
-The editor's schema is published at `https://docs.heygm.invalid/schemas/project-runbook.schema.json`.
+The editor's schema is published at `https://raw.githubusercontent.com/tedsimonian/heygm/main/docs/schemas/project-runbook.schema.json`.
 
 A runbook arrives off and serves nothing.
 Turning it on in Settings → Runbooks, or the first mate's `app_change runbook`, puts up the host's add card, which names the repository and commit (From), what it reaches (Reaches) and any built-in it turns off for the project (Turns off).

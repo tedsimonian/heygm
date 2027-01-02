@@ -7,14 +7,14 @@ import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 /**
  * Writes the JSON Schemas an editor reads for a repository's `.heygm`
  * files (docs/project-files.md, "The folder"), rendered from the schemas
- * the app parses them with and published by the docs site at
- * `https://docs.heygm.invalid/schemas/`. With `--check`, which `pnpm check` runs, it
+ * the app parses them with and kept in `docs/schemas/`, where
+ * an editor reads them from GitHub. With `--check`, which `pnpm check` runs, it
  * writes nothing and fails when a file differs.
  */
 const FILES = {
-  rule: "docs-site/public/schemas/project-rule.schema.json",
-  settings: "docs-site/public/schemas/project-settings.schema.json",
-  runbook: "docs-site/public/schemas/project-runbook.schema.json",
+  rule: "docs/schemas/project-rule.schema.json",
+  settings: "docs/schemas/project-settings.schema.json",
+  runbook: "docs/schemas/project-runbook.schema.json",
 } as const;
 const runner = await openModuleRunner();
 try {

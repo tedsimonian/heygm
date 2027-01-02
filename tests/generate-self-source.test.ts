@@ -49,7 +49,6 @@ describe("generate-self-source", () => {
       /^DATA-TERMS\.md$/,
       /^\.github\/readme\//,
       /^release-notes\/pictures\//,
-      /^docs-site\/public\/.*\.(jpg|png|webp)$/,
     ];
     const tracked = spawnSync("git", ["ls-tree", "-rz", "--name-only", "HEAD"], {
       cwd: repoRoot,

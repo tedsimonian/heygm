@@ -12,9 +12,10 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Community links and translated readmes.** Removed, because they led to the original project's pages.
 - **Old release history.** The original's release notes, their pictures, its changelog and its readme pictures are removed. `release-notes/` holds only HeyGM's own. The first commit still has them.
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
-- **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. The 27 that only served the original's batches, alphas and releases are removed, with the scripts and tests that only they used; version 0.2.0-beta.7 still has them, and some comments and pages still name them. The rest stay for the installers, the phone apps, the original docs website and requests from outside. Our own checks for pull requests are new: `docs/contributions.md`. Our own nightly run plays every window test: `docs/testing/nightly-window.md`.
+- **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. The 27 that only served the original's batches, alphas and releases are removed, with the scripts and tests that only they used; version 0.2.0-beta.7 still has them, and some comments and pages still name them. The rest stay for the installers, the phone apps and the plugin registry. Our own checks for pull requests are new: `docs/contributions.md`. Our own nightly run plays every window test: `docs/testing/nightly-window.md`.
 - **Releases.** Our own (`docs/releases.md`): a change file in each pull request, plain version numbers where everything below 1.0 is a beta, and installers and updates from this project's GitHub. It is off until the maintainer turns it on. The original published to its own servers.
-- **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
+- **Requests from outside.** The original's tools that answered strangers' issues and pull requests are removed. Our own rules are in `CONTRIBUTING.md`.
+- **Docs website.** `website/` is new and belongs to HeyGM. The original's own docs website is removed.
 - **Words and links.** The agents that work for the GM are called helpers wherever a person reads about them. Settings, Community shows our GitHub page; its Discord and X rows are kept in the code and appear once `src/shared/releaseTracking.ts` has an address for them.
 - **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes. The logo, the app icon and the picture behind the Mac installer are our own drawings.
 - **Game craft.** Added a runbook with our own game skills and a guide for the GM. Parts of the guide are adapted from gamedev-craft.
@@ -37,7 +38,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 ## Not changed yet
 
-- The pictures in `docs-site/` and the phone apps' icons are still the original ones. They must be replaced before any public download.
+- The phone apps' icons are still the original ones. They must be replaced before any public download.
 - The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "helper" and "you", in every language.
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 

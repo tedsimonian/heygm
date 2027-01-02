@@ -15,7 +15,7 @@ Your brief names the project and the window. Read it whole, read-only:
 - The project's tasks of the window, with how each closed, how long it waited and where, what was redone, and its token use and cost by model, with `{{tool:tasks}}` over the window, and the window's spend summary on its first page.
 - Its pull requests and their checks, and its main and release runs, through the commands your shell has for where the project lives.
 - Its open tasks, so a gap that already has an owner gets no second fix.
-- What HeyGM offers, from the app's own user guide: the pages under `docs-site/src/content/docs/` in the HeyGM source your instructions name. Learn what exists there before you propose; never invent a feature.
+- What HeyGM offers, from the app's own user guide: the pages under `website/src/content/docs/` in the HeyGM source your instructions name. Learn what exists there before you propose; never invent a feature.
 - Your automation notes, when your brief hands you them.
 
 ## What you weigh

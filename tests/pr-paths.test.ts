@@ -38,16 +38,14 @@ describe("what a pull request version's build check runs", () => {
         "release-notes/changes/phone-tap-after-scroll-opens-tapped-crewmate.json",
       ],
     ],
-    // The docs site is its own package, built and checked by docs-site.yml
-    // (docs/docs-site.md): the change that adds it, without its workflow.
+    // The website is its own package, built and checked by docs.yml.
     [
-      "feat(docs-site): add the docs site with its first three pages",
+      "feat(website): add the docs pages with the first three",
       [
-        "docs-site/astro.config.mjs",
-        "docs-site/package.json",
-        "docs-site/pnpm-lock.yaml",
-        "docs-site/src/content/docs/install.md",
-        "docs/docs-site.md",
+        "website/astro.config.mjs",
+        "website/package.json",
+        "website/package-lock.json",
+        "website/src/content/docs/start/install.mdx",
         "release-notes/changes/docs-site.json",
       ],
     ],

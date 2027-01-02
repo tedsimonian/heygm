@@ -2,9 +2,9 @@ import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import integrationsUrl from "../../docs-site/public/pictures/integrations-dark.webp?url";
-import settingsUrl from "../../docs-site/public/pictures/settings-dark.webp?url";
 import { PictureViewer } from "../../src/renderer/src/design/cards/PictureViewer";
+import integrationsUrl from "../fixtures/pictures/integrations-dark.webp?url";
+import settingsUrl from "../fixtures/pictures/settings-dark.webp?url";
 
 /**
  * The picture viewer hears every key, whatever an earlier window listener redraws, because a
