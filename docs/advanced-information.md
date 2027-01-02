@@ -45,7 +45,12 @@ While the panel is open on a job, the page also shows the tabs to its Timeline, 
 ## The branch drawing
 
 The Copy tab draws the job's copy the way Git holds it, so a person sees what the copy came from (`BranchDrawing`, `src/renderer/src/cards/BranchDrawing.tsx`).
-`readTaskBranches` (`src/core/tasks/taskBranches.ts`) reads the game's line, the job's copy, a branch of its own that its work goes into, and up to three open copies in all beside it, from the project's folder, with no AI.
+`readTaskBranches` (`src/core/tasks/taskBranches.ts`) reads the game's line,
+the job's copy,
+a branch of its own that its work goes into,
+and up to three open copies in all beside it,
+from the project's folder,
+with no AI.
 Each line has its own color, one column and its name at its newest point, and the game's points are square where a copy's are round, so no line leans on its color alone.
 The save a copy started from says so in words, such as "Art guy's copy starts here", and the copy's line leaves from that point.
 A copy made from another copy leaves from that one's line.

@@ -18,6 +18,8 @@ import { focusOn } from "./windowKeys";
  * branch drawing"): a game with two open copies and one that is gone, read
  * from a real repository.
  */
+const ROD = "Add a fishing rod";
+const GULLS = "Add gulls";
 const LONG = "Light the lamp on the far rocks when the boat comes near and the night is dark";
 
 function seed(userDataDir: string) {
@@ -67,8 +69,8 @@ function seed(userDataDir: string) {
         branch: `heygm/${id}`,
       }).key;
     return {
-      fresh: work("fresh", "Add a fishing rod", fresh),
-      gulls: work("gulls", "Add gulls", gulls),
+      fresh: work("fresh", ROD, fresh),
+      gulls: work("gulls", GULLS, gulls),
       gone: work("gone", "Add a whale", ""),
       lamp: work("lamp", "Light the harbor lamp", lamp),
     };
@@ -89,9 +91,9 @@ test("the copy's drawing shows where each branch started, each in its own color"
     const own = m.cardAdvancedCopyOf({ helper: "Random guy" });
     await test.step("the save each copy came from says so", async () => {
       await expect(row("Add the boat")).toContainText(starts(own));
-      await expect(row("Add the sea sound")).toContainText(starts("Add gulls"));
-      await expect(row("Add a title screen")).toContainText(starts("Add a fishing rod"));
-      await expect(row(m.cardAdvancedBranchEmpty())).toContainText("Add a fishing rod");
+      await expect(row("Add the sea sound")).toContainText(starts(GULLS));
+      await expect(row("Add a title screen")).toContainText(starts(ROD));
+      await expect(row(m.cardAdvancedBranchEmpty())).toContainText(ROD);
       await expect(row(m.cardAdvancedBranchMore({ count: 1 }))).toBeVisible();
       await expect(shown.getByText("Turn the light")).toBeHidden();
     });
