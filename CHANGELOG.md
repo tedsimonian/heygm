@@ -2,6 +2,14 @@
 
 Every version of HeyGM, newest first.
 
+## 0.8.1 (2027-01-02)
+
+### Fixed
+
+- **Helpers leave your other programs alone**: A helper stops only the programs it started, never one it found by its name or its port. HeyGM now shows a web game from its files by itself, so two helpers at work on one game each see their own copy.
+- **Before and after pictures show the real game**: A card’s before and after pictures come from HeyGM’s own look at your running game. A picture from anywhere else is sent back to the helper until it says how it photographed the game.
+- **Cards show why a tool refused**: A card that says a tool refused now shows the reason right under it. Before, the reason could stand only in Advanced information.
+
 ## 0.8.0 (2027-01-02)
 
 ### Better
