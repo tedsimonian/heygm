@@ -2,6 +2,19 @@
 
 Every version of HeyGM, newest first.
 
+## 0.4.1 (2027-01-02)
+
+### Better
+
+- **Your own checks can ask for HeyGM's Careful record**: On GitHub, a check in your project can name heygm-careful-record. HeyGM then ends a reviewed pull request's description with a hidden line: the version, and that review, testing and documents were completed there. Without such a check, nothing is added. HeyGM no longer writes the lines of another tool, no-mistakes.
+
+### Fixed
+
+- **Warns before a Linux computer runs out of memory**: When a Linux computer has little memory left, your GM now hears about it and can steer the work, as on a Mac, and Activity says so. With System resource scheduler on, new heavy runs on that computer wait until memory is free again. Before, HeyGM said nothing on Linux, and the first heavy run in line started however little memory was left.
+- **A task that could not start keeps its cards**: When your GM had put a card on a task before it started, and that start failed or went back in line, the card, your replies on it and your answer were deleted. They now stay with the task.
+- **Letters beyond English stay whole on Windows**: A command a helper runs on Windows, such as a progress note, now keeps Polish, Cyrillic and Chinese letters. Before, those letters lost their marks or turned into a replacement sign before the task saved them.
+- **Cleaning up a project’s Git folder keeps the last copy of your work**: After a fetch, HeyGM packs a project’s loose Git files together so the folder stays small. When another Git cleanup in the same project stopped or failed meanwhile, commits that were not packed yet could be lost. HeyGM now removes a file only once a finished pack it wrote and read back holds it, and packs nothing while it sees another cleanup there. Starting and closing tasks in a large project no longer waits for that cleanup.
+
 ## 0.4.0 (2027-01-02)
 
 ### New
