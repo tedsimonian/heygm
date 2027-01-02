@@ -267,6 +267,63 @@ describe("GameEditors", () => {
   });
 });
 
+describe("the game in its editor", () => {
+  const ask = (damage: number) => ({
+    repoId: "r1",
+    id: "powers",
+    data: { powers: [{ id: "fire", name: "Fire Ball", damage }] },
+  });
+  const textOf = (piece: { data: string } | null) =>
+    piece && Buffer.from(piece.data, "base64").toString("utf8");
+
+  it("runs a page that stands beside its numbers, with those on the screen", async () => {
+    const { editors, put, read } = setUp();
+    expect((await editors.open("r1", "powers")).runs).toBe(false);
+    expect(await editors.runFiles(ask(99))).toBeNull();
+    put("index.html", "<h1>Moth Post</h1>");
+    expect((await editors.open("r1", "powers")).runs).toBe(true);
+    const files = await editors.runFiles(ask(99));
+    expect(Object.keys(files ?? {})).toEqual(["data/powers.json"]);
+    expect(JSON.parse(files?.["data/powers.json"] ?? "")).toEqual(ask(99).data.powers);
+    // Playing with a change is not saving it.
+    expect(read("data/powers.json")).toBe(POWERS);
+  });
+
+  it("changes no file while the numbers on the screen are the game's own", async () => {
+    const { editors, put } = setUp();
+    put("index.html", "");
+    expect(await editors.runFiles({ ...ask(0), data: { powers: JSON.parse(POWERS) } })).toEqual({});
+  });
+
+  it("runs a build only where it reads the same numbers from beside its page", async () => {
+    const { editors, put } = setUp();
+    put("dist/index.html", "");
+    expect(await editors.runFiles(ask(99))).toBeNull();
+    put("public/data/powers.json", POWERS);
+    put("dist/data/powers.json", POWERS);
+    put(
+      ".heygm/editors/powers.json",
+      JSON.stringify({ ...EDITOR, data: { powers: "public/data/powers.json" } }),
+    );
+    expect(Object.keys((await editors.runFiles(ask(99))) ?? {})).toEqual(["data/powers.json"]);
+  });
+
+  it("reads files beside the page in pieces, and nothing hidden or outside", async () => {
+    const { editors, put, path } = setUp();
+    put("game/index.html", "page");
+    put("game/big.bin", "x".repeat(1024 * 1024 + 3));
+    put("game/.env", "secret");
+    symlinkSync(join(path, "data"), join(path, "game/linked"));
+    expect(textOf(await editors.pageFile("r1", "index.html", 0))).toBe("page");
+    expect(await editors.pageFile("r1", "big.bin", 1024 * 1024)).toEqual({
+      data: Buffer.from("xxx").toString("base64"),
+      bytes: 1024 * 1024 + 3,
+    });
+    for (const file of [".env", "../data/powers.json", "linked/powers.json", "gone.js"])
+      expect(await editors.pageFile("r1", file, 0)).toBeNull();
+  });
+});
+
 describe("the page a helper reads", () => {
   const page = readFileSync("resources/runbooks/game-craft/skills/game-editors/SKILL.md", "utf8");
 

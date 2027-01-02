@@ -2,18 +2,14 @@ import { ForgeAllowanceSpent, ForgeError } from "../../forge";
 
 /**
  * Whether a project's checks read the review record the app writes at the
- * end of a story (`pipelineAttestationSection`, docs/forge.md, "No-mistakes'
- * attestation"): its default branch's check files name no-mistakes' check, its
- * signature line or its record. The check files are the workflows under
+ * end of a story (`carefulRecordSection`, docs/forge.md, "The Careful
+ * record"): its default branch's check files name the record's
+ * marker. The check files are the workflows under
  * `.github/workflows` and every workflow a rule on the default branch
  * requires, read at the branch's newest version. A read GitHub refuses
  * names nothing, so a project the sign-in cannot read gets no record.
  */
-export const RECORD_CHECK_WORDS = [
-  "require-no-mistakes",
-  "git push no-mistakes",
-  "no-mistakes-pipeline-attestation",
-] as const;
+export const RECORD_CHECK_WORDS = ["heygm-careful-record"] as const;
 
 /** The folder GitHub Actions reads a project's workflows from. */
 const WORKFLOWS = ".github/workflows";

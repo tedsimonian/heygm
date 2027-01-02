@@ -87,6 +87,7 @@ import { frameFontFiles } from "./frames/fontFiles";
 import { frameLibPins } from "./frames/frameLibFiles";
 import { FrameMountRegistry } from "./frames/frameMounts";
 import { handleFrameProtocol } from "./frames/frameProtocol";
+import { GameRuns, handleGameProtocol } from "./frames/gameRuns";
 import { armFreezeRecorder } from "./freezeArming";
 import { NO_GIT_SETUP_SCREEN, openGitSetupWindow } from "./gitSetupWindow";
 import { createElectronHost, type ElectronHostOptions } from "./host/electronHost";
@@ -1384,6 +1385,10 @@ export async function startApp(
         library: (name) => readCardLibrary(shell.pictures(), name),
       });
       const fileViews = windowFileViews(shell, frameLib.pins);
+      const gameRuns = new GameRuns({
+        files: (ask) => shell.dispatch("gm:game:editor-run-files", [ask]),
+        piece: (...asked) => shell.dispatch("gm:game:page-file", asked),
+      });
       const reminders = new KeyReminderStore(join(app.getPath("userData"), "key-reminders.json"));
       keyReminders = reminders;
       reminders.subscribe((value) => broadcast("gm:keyboard:reminders", value));
@@ -1438,6 +1443,7 @@ export async function startApp(
         host,
         frameMounts,
         fileViews,
+        gameRuns,
         voice: {
           place: voicePlace,
           helper: withFailuresLogged(voiceHelper, voiceHelperOptions.log),
@@ -1446,6 +1452,7 @@ export async function startApp(
         reset: resets.inApp(shell, secrets?.authentication),
       });
       handleVoiceModelProtocol(voiceModel);
+      handleGameProtocol(gameRuns);
       handleFrameProtocol({
         mounts: frameMounts,
         fonts: frameFontFiles,

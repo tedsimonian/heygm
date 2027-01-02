@@ -59,6 +59,11 @@ export type {
   UploadAttachment,
 } from "./attachments";
 export { AttachmentUploadError, sameAttachmentDestination } from "./attachments";
+export {
+  CAREFUL_RECORD_PREFIX,
+  carefulRecordSection,
+  neutralizeCarefulRecord,
+} from "./carefulRecord";
 export { contributionCredit, uncreditedCommitWords } from "./contributionCredit";
 export { CONTRIBUTION_DELIVERY_WORDS } from "./contributions";
 export type {
@@ -105,12 +110,6 @@ export {
   whichIs,
 } from "./forge";
 export { type GitHubCli, githubCliFor } from "./githubCli";
-export {
-  NO_MISTAKES_ATTESTATION_PREFIX,
-  NO_MISTAKES_SIGNATURE,
-  neutralizePipelineAttestation,
-  pipelineAttestationSection,
-} from "./pipelineAttestation";
 export {
   BATCH_STORIES_MARKER,
   messageWithoutPresentation,

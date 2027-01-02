@@ -520,6 +520,11 @@
       "why": "names the GM's tools in a project refusal"
     },
     {
+      "from": "workspace",
+      "to": "workMode",
+      "why": "tells whether a cleanup's lock was left by a process that is gone"
+    },
+    {
       "from": "computers",
       "to": "tasks",
       "why": "keeps a closed copy's record in step"

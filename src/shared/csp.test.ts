@@ -12,8 +12,10 @@ describe("renderer CSP", () => {
     // img-src for verified card pictures (card pictures, phase 2), and its
     // media host alone in media-src for verified demo recordings. No panel
     // code is a script source of the window: every panel draws in a frame.
+    // And a game's own page, running in its editor, in frame-src alone
+    // (docs/live-prototype-security.md, "A game in its editor").
     expect(PRODUCTION_CSP).toBe(
-      `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}' '${FRAME_VOTE_AUTHOR_SHA256}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: app-frame:; font-src 'self' app-frame:; connect-src 'self' app-model:; media-src 'self' app-frame://media; worker-src 'self' blob:; frame-src 'self' app-frame:`,
+      `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}' '${FRAME_VOTE_AUTHOR_SHA256}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: app-frame:; font-src 'self' app-frame:; connect-src 'self' app-model:; media-src 'self' app-frame://media; worker-src 'self' blob:; frame-src 'self' app-frame: app-game:`,
     );
   });
 

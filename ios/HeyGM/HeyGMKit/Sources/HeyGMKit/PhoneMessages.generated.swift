@@ -2365,6 +2365,7 @@ public enum PhoneMessages {
     public static func `editorMovedTitle`() -> String { PhoneWords.format("editorMovedTitle", []) }
     public static func `editorName`() -> String { PhoneWords.format("editorName", []) }
     public static func `editorNew`() -> String { PhoneWords.format("editorNew", []) }
+    public static func `editorNext`() -> String { PhoneWords.format("editorNext", []) }
     public static func `editorNo`() -> String { PhoneWords.format("editorNo", []) }
     public static func `editorNotInGame`(`count`: Int) -> String { PhoneWords.format("editorNotInGame", [`count`]) }
     public static func `editorNothingFound`() -> String { PhoneWords.format("editorNothingFound", []) }
@@ -2374,6 +2375,7 @@ public enum PhoneMessages {
     public static func `editorPickGone`(`name`: String) -> String { PhoneWords.format("editorPickGone", [`name`]) }
     public static func `editorPickNone`() -> String { PhoneWords.format("editorPickNone", []) }
     public static func `editorPickOne`() -> String { PhoneWords.format("editorPickOne", []) }
+    public static func `editorPrevious`() -> String { PhoneWords.format("editorPrevious", []) }
     public static func `editorProblem`() -> String { PhoneWords.format("editorProblem", []) }
     public static func `editorProblemWhy`() -> String { PhoneWords.format("editorProblemWhy", []) }
     public static func `editorProperties`() -> String { PhoneWords.format("editorProperties", []) }
@@ -2411,6 +2413,9 @@ public enum PhoneMessages {
     public static func `editorRowDown`(`name`: String) -> String { PhoneWords.format("editorRowDown", [`name`]) }
     public static func `editorRowUp`(`name`: String) -> String { PhoneWords.format("editorRowUp", [`name`]) }
     public static func `editorRowsNone`() -> String { PhoneWords.format("editorRowsNone", []) }
+    public static func `editorRunChanged`() -> String { PhoneWords.format("editorRunChanged", []) }
+    public static func `editorRunFailed`() -> String { PhoneWords.format("editorRunFailed", []) }
+    public static func `editorRunStarting`() -> String { PhoneWords.format("editorRunStarting", []) }
     public static func `editorSame`() -> String { PhoneWords.format("editorSame", []) }
     public static func `editorSave`() -> String { PhoneWords.format("editorSave", []) }
     public static func `editorSaveCount`(`count`: Int) -> String { PhoneWords.format("editorSaveCount", [`count`]) }
@@ -2447,9 +2452,12 @@ public enum PhoneMessages {
     public static func `editorUndo`() -> String { PhoneWords.format("editorUndo", []) }
     public static func `editorUnreadable`() -> String { PhoneWords.format("editorUnreadable", []) }
     public static func `editorUnsaved`(`count`: Int) -> String { PhoneWords.format("editorUnsaved", [`count`]) }
+    public static func `editorUnsavedMark`() -> String { PhoneWords.format("editorUnsavedMark", []) }
     public static func `editorView`() -> String { PhoneWords.format("editorView", []) }
-    public static func `editorViewCards`() -> String { PhoneWords.format("editorViewCards", []) }
+    public static func `editorViewGame`() -> String { PhoneWords.format("editorViewGame", []) }
+    public static func `editorViewPicture`() -> String { PhoneWords.format("editorViewPicture", []) }
     public static func `editorViewTable`() -> String { PhoneWords.format("editorViewTable", []) }
+    public static func `editorWas`(`value`: String) -> String { PhoneWords.format("editorWas", [`value`]) }
     public static func `editorWeight`() -> String { PhoneWords.format("editorWeight", []) }
     public static func `editorWontOpen`() -> String { PhoneWords.format("editorWontOpen", []) }
     public static func `editorWontOpenBody`() -> String { PhoneWords.format("editorWontOpenBody", []) }
@@ -3476,6 +3484,32 @@ public enum PhoneMessages {
     public static func `gameTellIdea`() -> String { PhoneWords.format("gameTellIdea", []) }
     public static func `gameTitle`() -> String { PhoneWords.format("gameTitle", []) }
     public static func `gameTooLong`() -> String { PhoneWords.format("gameTooLong", []) }
+    public static func `gameUpdateBack`() -> String { PhoneWords.format("gameUpdateBack", []) }
+    public static func `gameUpdateBackEpic`() -> String { PhoneWords.format("gameUpdateBackEpic", []) }
+    public static func `gameUpdateBackGooglePlay`() -> String { PhoneWords.format("gameUpdateBackGooglePlay", []) }
+    public static func `gameUpdateBackItch`() -> String { PhoneWords.format("gameUpdateBackItch", []) }
+    public static func `gameUpdateBackSaves`() -> String { PhoneWords.format("gameUpdateBackSaves", []) }
+    public static func `gameUpdateBackSteam`() -> String { PhoneWords.format("gameUpdateBackSteam", []) }
+    public static func `gameUpdateBackWebsite`() -> String { PhoneWords.format("gameUpdateBackWebsite", []) }
+    public static func `gameUpdateChecked`(`date`: String) -> String { PhoneWords.format("gameUpdateChecked", [`date`]) }
+    public static func `gameUpdateConsole`() -> String { PhoneWords.format("gameUpdateConsole", []) }
+    public static func `gameUpdateFirst`() -> String { PhoneWords.format("gameUpdateFirst", []) }
+    public static func `gameUpdateNotes`() -> String { PhoneWords.format("gameUpdateNotes", []) }
+    public static func `gameUpdateNotesGooglePlay`() -> String { PhoneWords.format("gameUpdateNotesGooglePlay", []) }
+    public static func `gameUpdateNotesItch`() -> String { PhoneWords.format("gameUpdateNotesItch", []) }
+    public static func `gameUpdateNotesSteam`() -> String { PhoneWords.format("gameUpdateNotesSteam", []) }
+    public static func `gameUpdateNotesWebsite`() -> String { PhoneWords.format("gameUpdateNotesWebsite", []) }
+    public static func `gameUpdateSend`() -> String { PhoneWords.format("gameUpdateSend", []) }
+    public static func `gameUpdateSendEpic`() -> String { PhoneWords.format("gameUpdateSendEpic", []) }
+    public static func `gameUpdateSendGooglePlay`() -> String { PhoneWords.format("gameUpdateSendGooglePlay", []) }
+    public static func `gameUpdateSendItch`() -> String { PhoneWords.format("gameUpdateSendItch", []) }
+    public static func `gameUpdateSendSteam`() -> String { PhoneWords.format("gameUpdateSendSteam", []) }
+    public static func `gameUpdateSendWebsite`() -> String { PhoneWords.format("gameUpdateSendWebsite", []) }
+    public static func `gameUpdateTitle`() -> String { PhoneWords.format("gameUpdateTitle", []) }
+    public static func `gameUpdateTry`() -> String { PhoneWords.format("gameUpdateTry", []) }
+    public static func `gameUpdateTryFile`() -> String { PhoneWords.format("gameUpdateTryFile", []) }
+    public static func `gameUpdateTryGooglePlay`() -> String { PhoneWords.format("gameUpdateTryGooglePlay", []) }
+    public static func `gameUpdateTrySteam`() -> String { PhoneWords.format("gameUpdateTrySteam", []) }
     public static func `gameWayExisting`() -> String { PhoneWords.format("gameWayExisting", []) }
     public static func `gameWayHelp`() -> String { PhoneWords.format("gameWayHelp", []) }
     public static func `gameWayIdea`() -> String { PhoneWords.format("gameWayIdea", []) }
@@ -14563,6 +14597,7 @@ extension PhoneWords {
         "editorMovedTitle": [],
         "editorName": [],
         "editorNew": [],
+        "editorNext": [],
         "editorNo": [],
         "editorNotInGame": ["count"],
         "editorNothingFound": [],
@@ -14572,6 +14607,7 @@ extension PhoneWords {
         "editorPickGone": ["name"],
         "editorPickNone": [],
         "editorPickOne": [],
+        "editorPrevious": [],
         "editorProblem": [],
         "editorProblemWhy": [],
         "editorProperties": [],
@@ -14609,6 +14645,9 @@ extension PhoneWords {
         "editorRowDown": ["name"],
         "editorRowUp": ["name"],
         "editorRowsNone": [],
+        "editorRunChanged": [],
+        "editorRunFailed": [],
+        "editorRunStarting": [],
         "editorSame": [],
         "editorSave": [],
         "editorSaveCount": ["count"],
@@ -14645,9 +14684,12 @@ extension PhoneWords {
         "editorUndo": [],
         "editorUnreadable": [],
         "editorUnsaved": ["count"],
+        "editorUnsavedMark": [],
         "editorView": [],
-        "editorViewCards": [],
+        "editorViewGame": [],
+        "editorViewPicture": [],
         "editorViewTable": [],
+        "editorWas": ["value"],
         "editorWeight": [],
         "editorWontOpen": [],
         "editorWontOpenBody": [],
@@ -15674,6 +15716,32 @@ extension PhoneWords {
         "gameTellIdea": [],
         "gameTitle": [],
         "gameTooLong": [],
+        "gameUpdateBack": [],
+        "gameUpdateBackEpic": [],
+        "gameUpdateBackGooglePlay": [],
+        "gameUpdateBackItch": [],
+        "gameUpdateBackSaves": [],
+        "gameUpdateBackSteam": [],
+        "gameUpdateBackWebsite": [],
+        "gameUpdateChecked": ["date"],
+        "gameUpdateConsole": [],
+        "gameUpdateFirst": [],
+        "gameUpdateNotes": [],
+        "gameUpdateNotesGooglePlay": [],
+        "gameUpdateNotesItch": [],
+        "gameUpdateNotesSteam": [],
+        "gameUpdateNotesWebsite": [],
+        "gameUpdateSend": [],
+        "gameUpdateSendEpic": [],
+        "gameUpdateSendGooglePlay": [],
+        "gameUpdateSendItch": [],
+        "gameUpdateSendSteam": [],
+        "gameUpdateSendWebsite": [],
+        "gameUpdateTitle": [],
+        "gameUpdateTry": [],
+        "gameUpdateTryFile": [],
+        "gameUpdateTryGooglePlay": [],
+        "gameUpdateTrySteam": [],
         "gameWayExisting": [],
         "gameWayHelp": [],
         "gameWayIdea": [],

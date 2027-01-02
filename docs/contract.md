@@ -528,6 +528,7 @@ The home may include a receipt of qualifying disk volumes from the same sampler 
 A sampled observation may carry disk space and bounded growth facts for each work volume, without absolute file paths, device numbers or process identifiers.
 A missing disk block means unknown.
 A Mac's memory reading may carry inactive memory, speculative memory and macOS pressure, and a reading without them counts free, purgeable and file-backed bytes as free (`docs/routing.md`).
+A Linux reading carries the level that computer works out (`docs/work-mode/linux-memory-level.md`).
 A fresh reading may carry `memoryUsedBytes`, installed memory the home counts as used, by the one figure in `docs/routing.md`.
 The `computers.resources` panel read, the `gm:computers:resources` request and its push share these live observations (`docs/work-mode.md`, "Shared live readings").
 The request is read-only and open to paired views but not work connections, and a panel must declare the read to subscribe.
@@ -535,7 +536,7 @@ The push goes to a view as a `live` frame, outside the numbering, and to a phone
 A fresh reading can include `disks` with a name, free bytes and total bytes per observed startup or working-copy disk; a missing list or disk is unknown.
 The published startup entry also carries `startup: true` and a name in the home’s language.
 Viewers use the marker to translate that name locally, leaving other disk names unchanged.
-The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure and known disks, never the raw memory counts.
+The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, memory pressure and known disks, never the raw memory counts.
 
 ### Files
 

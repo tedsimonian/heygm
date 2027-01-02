@@ -73,6 +73,11 @@ export function railFrame(scope: Page, selector: string): FrameLocator {
   return scope.frameLocator(`${selector}${DRAWN}, ${RAILS_FOLDED} ${selector}`);
 }
 
+/** The person's game running in its editor, which has a page of its own instead of ours (docs/game-editors.md, "The running game"). */
+export function gameBody(page: Page): FrameLocator {
+  return page.frameLocator('[data-game-run="drew"] iframe');
+}
+
 /** The iframe element matching `selector`, drawn or not: for a journey about the frame's own states. */
 export function frameElement(scope: Scope, selector: string): Locator {
   return scope.locator(selector);

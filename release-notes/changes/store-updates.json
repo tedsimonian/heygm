@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "store-updates",
+      "kind": "feature",
+      "area": "other",
+      "title": "See how to send an update to each store",
+      "body": "Once your game is out, New Game+ on the Roadmap shows the steps for each of your stores: try the update yourself, send it to players, post the patch notes, and go back if it breaks something. A button opens the store's own page for most steps. You send every update yourself.",
+      "picture": {
+        "dark": "store-updates-dark.webp",
+        "light": "store-updates-light.webp",
+        "alt": "Steam on the New Game+ page, with four steps for an update: try it yourself first, send it to your players, post the patch notes, and if the update breaks something"
+      },
+      "docsSite": ["features/after-launch"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

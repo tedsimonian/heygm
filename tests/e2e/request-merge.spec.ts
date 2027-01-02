@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { presentationCommitMessage, presentationMarkdownText } from "../../src/core/forge";
-import { pipelineAttestationSection } from "../../src/core/forge/pipelineAttestation";
+import { carefulRecordSection } from "../../src/core/forge/carefulRecord";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
@@ -1149,7 +1149,7 @@ test("someone else's pull request reads like the person's own, and Review first 
     number: CONTRIBUTOR_PULL,
     branch: "contribution",
     title: "fix: read the meter on time",
-    body: `## Why\n\nThe meter read late.\n\n${pipelineAttestationSection(repo.headSha, {
+    body: `## Why\n\nThe meter read late.\n\n${carefulRecordSection(repo.headSha, {
       label: "Passed live",
       reason: "Six scenarios passed live; one ran as a stand-in.",
       revision: 3,

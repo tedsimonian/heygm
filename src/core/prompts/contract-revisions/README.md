@@ -129,7 +129,7 @@ wakes the GM once - the same decision card a helper's own
 three-round blocker earns, now with the steer after the person's answer
 named as what reopens the rounds. A repository's standing rigor is set by
 talking (`configure_repo rigor`), on the user's words alone, no new tool;
-v3.5 aligns the review loop to the no-mistakes pipeline (person
+v3.5 aligns the review loop to one review pipeline (person
 rulings, 2026-09-19, on the review-cap assessment): rigor derives from
 the user's words and the repository's configured rigor alone - standard
 by default, never from the intelligence tier or an escalation; the

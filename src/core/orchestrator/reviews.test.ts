@@ -1558,8 +1558,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         `review open (${tasks.get(reviewId)?.key})`,
       );
 
-      // Info findings ride a clear review: info never blocks (the
-      // no-mistakes rule), so the review closes and the hold releases.
+      // Info findings ride a clear review: info never blocks,
+      // so the review closes and the hold releases.
       await supervisor.steer.steerHelper(reviewId, `re-review at head ${HEAD}`);
       await tick();
       seedDelivery(tasks, builderId, {

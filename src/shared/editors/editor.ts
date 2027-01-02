@@ -353,6 +353,8 @@ export const editorViewSchema = z.strictObject({
   problems: z.array(z.string()),
   /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
   tries: z.record(z.string(), tryScriptSchema),
+  /** The game is a page that can run in the editor with the numbers on the screen. */
+  runs: z.boolean().optional(),
 });
 export type EditorView = z.infer<typeof editorViewSchema>;
 

@@ -117,7 +117,7 @@ it.each(["historical proof", "checks that name the record", "a check that asked 
       expect(at.forge.change?.body).toContain(
         `earlier validation record is for ${original.slice(0, 7)}`,
       );
-      expect(at.forge.change?.body).not.toContain("no-mistakes-pipeline-attestation");
+      expect(at.forge.change?.body).not.toContain("heygm-careful-record");
     }
   },
 );

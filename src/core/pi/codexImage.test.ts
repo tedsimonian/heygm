@@ -171,11 +171,11 @@ describe("a helper's generate_image on a Codex plan", () => {
 
     expect(requests.map(isPicture)).toEqual([false, true, false]);
     const picture = requests[1] as Request;
-    // The hosted tool, required, a PNG at the asked size and background, nothing stored.
+    // The hosted tool, required, a PNG at the asked size and background, nothing
+    // stored, and no picture model named: the Codex backend picks its own.
     expect(picture.tools).toEqual([
       {
         type: "image_generation",
-        model: "gpt-image-2",
         output_format: "png",
         background: "transparent",
         size: "1024x1024",
@@ -313,7 +313,7 @@ describe("what a picture is booked as costing", () => {
   // The person's answer on this change's review: a picture's tokens are
   // priced at the picture model's listed rates, so the Usage tab and a task's
   // cost limit see what it cost.
-  it("prices the image tool's tokens at gpt-image-2's listed rates, and at nothing when no listing is found", async () => {
+  it("prices the image tool's tokens at OpenAI's current picture model's listed rates, and at nothing when no listing is found", async () => {
     const { runtime } = await codexBackend(() => ({ kind: "picture", png: SPRITE }));
     const factory = createPiSessionFactory({
       agentDir: join(scratchDir("codex-image-cost-"), "pi"),

@@ -33,6 +33,7 @@ export const OLD_NAMES: readonly { pattern: RegExp; write: string }[] = [
   },
   { pattern: /(?<![A-Za-z0-9])FM_(?!CELESTA\b)[A-Z]+/g, write: "GM_" },
   { pattern: /infinitary/gi, write: "HeyGM" },
+  { pattern: /no[-_]mistakes/gi, write: "the Careful record, or nothing" },
 ];
 
 /** Credits, the license, what was published, and this rule's own words. */

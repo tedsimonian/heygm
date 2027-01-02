@@ -77,7 +77,7 @@ test("a task filed with a short title keeps it on the board and in its detail, a
     await test.step("a short title over three words is refused, naming its room, and nothing is filed", async () => {
       const title = "Let studio labels show a short description";
       const [refused] = await file(title, "Studio label setting choice");
-      expect(refused).toContain("The short title is 4 words and 25 characters");
+      expect(refused).toContain("The short title is 4 words and 27 characters");
       const board = await page.evaluate(() => window.heygm.tasks.board());
       expect(board.tasks.some((task) => task.title === title)).toBe(false);
     });

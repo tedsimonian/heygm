@@ -123,7 +123,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           effects: [],
         },
       });
-      // Info findings ride a clear review and never block (the no-mistakes rule).
+      // Info findings ride a clear review and never block.
       await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "A note only.", {
         code: "clear",
         findings: [NOTE],

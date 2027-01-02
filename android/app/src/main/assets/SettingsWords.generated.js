@@ -24229,7 +24229,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     data: record(string(), json()),
     problems: array(string()),
     /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
-    tries: record(string(), tryScriptSchema)
+    tries: record(string(), tryScriptSchema),
+    /** The game is a page that can run in the editor with the numbers on the screen. */
+    runs: boolean().optional()
   });
   strictObject({
     repoId: string().min(1).max(64),
@@ -29231,7 +29233,7 @@ ${events}` : prompt;
   const DISK_ORDER = "gm:computer:disk";
   const RESOURCE_ORDER = "gm:computer:resources";
   const bytes = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const macMemoryPressureSchema = _enum(["normal", "warning", "critical"]);
+  const memoryPressureSchema = _enum(["normal", "warning", "critical"]);
   const resourceMemorySchema = object({
     totalBytes: bytes.positive(),
     /** Swap occupancy, not part of installed memory or the placement allowance. */
@@ -29245,8 +29247,8 @@ ${events}` : prompt;
     /** macOS inactive and speculative pages. Absent on Linux, an older computer, or a failed read. */
     inactiveBytes: bytes.optional(),
     speculativeBytes: bytes.optional(),
-    /** Absent when macOS did not report a pressure level with this sample. */
-    memoryPressure: macMemoryPressureSchema.optional(),
+    /** Absent on Windows, an older computer, or when macOS did not report a level with this sample. */
+    memoryPressure: memoryPressureSchema.optional(),
     /**
      * The one WSL 2 machine on a Windows reading. Absent when the table lists
      * none or more than one, and its Linux figures are absent until this sample
