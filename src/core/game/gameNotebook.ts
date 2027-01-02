@@ -27,7 +27,7 @@ import {
   withWaiting,
 } from "./gameNotebookWaiting";
 import type { GameNotebookChangedFacts } from "./gameNotebookWakes";
-import { landedChange, whereWords } from "./newestChanges";
+import { changedFiles, landedChange, whereWords } from "./newestChanges";
 
 const PAGE_MAX_BYTES = 256 * 1024;
 
@@ -179,7 +179,7 @@ export class GameNotebook {
     const repo = this.project(repoId);
     for (const task of this.deps.atWork(repoId)) {
       if (task.id === taskId || told.includes(task.id) || task.activity !== "running") continue;
-      const own = await changedFiles(repo.path, task.worktreeDir);
+      const own = await this.changedBy(repo, task);
       if (!own.some((path) => brought.paths.includes(path))) continue;
       this.deps.tell(task.id, {
         kind: "game-notebook-changed",
@@ -278,9 +278,7 @@ export class GameNotebook {
       const works =
         readers.has(task.id) ||
         (change.files.length > 0 &&
-          (await changedFiles(repo.path, task.worktreeDir)).some((path) =>
-            coversFile(change.files, path),
-          ));
+          (await this.changedBy(repo, task)).some((path) => coversFile(change.files, path)));
       if (!works) continue;
       change.tell(task.id);
       told.push(task.id);
@@ -476,6 +474,11 @@ export class GameNotebook {
     });
   }
 
+  /** The files a job changed in its own copy so far. */
+  private changedBy(repo: RepoView, task: LiveTask): Promise<string[]> {
+    return changedFiles(repo.path, task.worktreeDir);
+  }
+
   private project(repoId: string): RepoView {
     const repo = this.deps.repos.get(repoId);
     if (repo?.kind !== "project") throw new Error(`No game project ${repoId}`);
@@ -589,20 +592,4 @@ function unreadable(area: string): string {
 function personsOwn(fact: GameFact): string {
   // i18n-exempt: a tool answer served to a model
   return `Nothing written: the person decided "${fact.id}" (${fact.says}). Only they change it: ask in your report, and once they say so write it with from "person".`;
-}
-
-/** Every file a task's working copy changed since it left the project's own branch, committed or not. */
-async function changedFiles(repoDir: string, copy: string | null | undefined): Promise<string[]> {
-  if (!copy || copy === repoDir || !(await isThere(copy))) return [];
-  try {
-    const main = await git(repoDir, ["rev-parse", "HEAD"]);
-    const base = await git(copy, ["merge-base", "HEAD", main]);
-    const listed = await Promise.all([
-      git(copy, ["diff", "--name-only", "-z", base], { trim: false }),
-      git(copy, ["ls-files", "--others", "--exclude-standard", "-z"], { trim: false }),
-    ]);
-    return listed.flatMap((names) => names.split("\0").filter(Boolean));
-  } catch {
-    return [];
-  }
 }

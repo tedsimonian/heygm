@@ -135,13 +135,13 @@ export function isMultiMachineLine(line: Pick<ActionLine, "handover" | "multiMac
  */
 function slotsInShort(current: unknown) {
   const { byName = [], ...view } = current as ModelSlotsView;
-  const placed = byName.filter((row) => row.slots.length > 0);
+  const leveled = byName.filter((row) => row.slots.length > 0);
   return {
     slots: {
       ...view,
-      byName: placed,
+      byName: leveled,
       // i18n-exempt: served to the GM, a model, never shown
-      othersByName: `${byName.length - placed.length} more in no level; the read models.offered lists them`,
+      othersByName: `${byName.length - leveled.length} more in no level; the read models.offered lists them`,
     },
   };
 }

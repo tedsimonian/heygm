@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { TaskRecord } from "../storage/taskRecords";
 import { defaultBranchName } from "../workspace/changeReading";
 import { git } from "../workspace/git";
@@ -17,6 +18,7 @@ const CHANGES = 3;
 const FILES = 4;
 const PARTS = 4;
 const NEIGHBOURS = 3;
+/** A longer name is cut with an ellipsis: the brief points at a place, and git holds the whole. */
 const SUBJECT_MAX = 80;
 const PART_MAX = 40;
 /** A file the app keeps for itself is no place a helper looks for the game. */
@@ -137,10 +139,11 @@ export async function gameNeighbours(
       task.workspaceState === "present" &&
       task.shape?.kind !== "review",
   );
-  const base = `refs/heads/${await defaultBranchName(repoDir)}`;
   return Promise.all(
     others.slice(-NEIGHBOURS).map(async (task) => {
-      const paths = await changedPaths(repoDir, base, task);
+      const paths = (await changedFiles(repoDir, task.worktreeDir)).filter(
+        (path) => !path.startsWith(".heygm/"),
+      );
       return {
         key: task.key || task.id,
         title: short(task.title, SUBJECT_MAX),
@@ -151,23 +154,23 @@ export async function gameNeighbours(
   );
 }
 
-/** Committed on its branch or still only in its working copy; a job on another computer shows neither. */
-async function changedPaths(repoDir: string, base: string, task: TaskRecord): Promise<string[]> {
-  const read = (dir: string, args: string[]) =>
-    git(dir, args, { trim: false }).then(
-      (text) => text.split("\0").filter(Boolean),
-      () => [],
-    );
-  const committed = await read(repoDir, [
-    "diff",
-    "--name-only",
-    "-z",
-    `${base}...refs/heads/${task.branch}`,
-    ...GAME_FILES,
-  ]);
-  if (task.deviceId || !task.worktreeDir) return committed;
-  const edited = await read(task.worktreeDir, ["diff", "--name-only", "-z", "HEAD", ...GAME_FILES]);
-  return [...new Set([...committed, ...edited])];
+/** Every file a task's working copy changed since it left the project's own branch, committed or not. */
+export async function changedFiles(
+  repoDir: string,
+  copy: string | null | undefined,
+): Promise<string[]> {
+  if (!copy || copy === repoDir || !existsSync(copy)) return [];
+  try {
+    const main = await git(repoDir, ["rev-parse", "HEAD"]);
+    const base = await git(copy, ["merge-base", "HEAD", main]);
+    const listed = await Promise.all([
+      git(copy, ["diff", "--name-only", "-z", base], { trim: false }),
+      git(copy, ["ls-files", "--others", "--exclude-standard", "-z"], { trim: false }),
+    ]);
+    return listed.flatMap((names) => names.split("\0").filter(Boolean));
+  } catch {
+    return [];
+  }
 }
 
 // i18n-exempt: a helper's brief, served to a model
