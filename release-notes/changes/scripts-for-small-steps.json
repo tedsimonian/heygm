@@ -14,6 +14,42 @@
       }
     },
     {
+      "id": "godot-one-script-play",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Godot games are tested with one script",
+      "body": "HeyGM can now play your Godot 4 game by itself from one script: it presses keys, checks the game and takes pictures, in seconds.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "finish-in-one-step",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Small jobs finish faster",
+      "body": "When a small job is done, HeyGM now saves the work, writes the card and shows it to you in one step.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "questions-cost-less",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "The first eight questions cost less",
+      "body": "You get the same questions with pictures about your new game, and your AI writes far less to make them.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
       "id": "before-after-by-app",
       "kind": "improvement",
       "area": "tasks",

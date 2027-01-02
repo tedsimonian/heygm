@@ -33,6 +33,29 @@ Home: that task's goal.
 `game-notebook-changed` and `editor-changed` start no turn of their own for an idle helper, unless its work may go into the game first.
 No words change.
 
+**A small job ends in one command.**
+`heygm-change-axi merge-card --finish` takes one short file and commits, shows the card and sends the report.
+In the race the notes, commit, card and report of three jobs cost $1.54, five to ten requests each.
+Home: the small job's prompt, whose FINISH part is about 250 tokens shorter, and the command's own help.
+
+**A plain job tests with one script.**
+One line, about 60 tokens, names `heygm-browser-axi play` where the project has a page or is a Godot game.
+A small change in the race took 83 test steps against the plain model's 9.
+Home: the plain job's prompt.
+
+**A Godot game plays from one script too.**
+`heygm-browser-axi play project.godot --script <file.gd>`, with the same counts.
+Home: the command's own help; the first version's page, the small job's prompt and the browser line name it in about 15 tokens each.
+
+**The questions are a list.**
+The first version's eight questions, their pictures and their rules are as they were; the helper writes them as a short list and the app writes the form around it.
+One option goes from about 390 characters to about 120.
+Home: the first version's page, about as long as before.
+
+**Programs that are missing.**
+One line, about 25 tokens, only on a computer without Python or Node.js.
+Home: the end of a helper's instructions.
+
 ## Served sentences altered
 
 - tool `app_state`, "area answers them: schemas, current values, who may act (personAllowed, gmAllowed), long ones left out; action answers one in full": an area now answers "in short", and "action answers one in full, its value format and whole rule, before you change it".

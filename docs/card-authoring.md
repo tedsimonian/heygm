@@ -2141,6 +2141,11 @@ The control stands in the drawing's top corner at the start of the line, so noth
 Drawings that show the same things share `<symbol>` elements in one empty `<svg>` at the body's start.
 A field in the same fieldset takes a line of its own: a pick says little, so the first version's questions pair each with a box for the person's own words (`src/core/game/firstVersion.ts`).
 
+An author need not write that form: a `body_file` ending in `.json` is a short list of the questions, and the app writes the body from it (`src/core/pi/pictureQuestions.ts`).
+The list holds the things drawn once, each option's words and drawing, the suggestion and the label of the box.
+A drawing is steps in order: a color, a color from a height down, a thing at its place and size, or SVG of the author's own.
+A wrong list is refused by the place that is wrong, and no card shows.
+
 ### One question at a time
 
 A card with two or more picture questions asks them one at a time on a computer, because eight at once is a form and one is a talk.

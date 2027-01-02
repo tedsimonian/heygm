@@ -61,6 +61,7 @@ import {
 import { isFileToken } from "../session/tokenFile";
 import { type BoundTool, bindTools, type HelperToolDelegate } from "../session/tools";
 import { approvalOwner, type MergeIssuer, mergeApprover } from "./mergeIssuerWords";
+import { missingProgramsLine } from "./missingPrograms";
 import { crossingTold, type MovePath } from "./moveCrossing";
 import { type RestartStanding, restartStandingWords } from "./restartStanding";
 
@@ -203,7 +204,13 @@ export type HelperSpec = HelperToolDelegate & {
    * hardly any text, and of the app's tools only the ones named here, which
    * read what the person settled about this game (`plainJobTools`).
    */
-  plainJob?: { tools: readonly string[] };
+  plainJob?: {
+    tools: readonly string[];
+    /** A page of plain files the project has, which one script can play. */
+    page?: string;
+  };
+  /** Programs its computer lacks (`missingPrograms.ts`); absent where nobody looked. */
+  missing?: readonly string[];
 };
 
 /** The effort a helper asks for when routing named none. */
@@ -590,7 +597,11 @@ function smallJobInstructions(
   binding: SessionBinding,
   whole: string,
 ): string | undefined {
-  if (servesPlainJob(spec)) return plainJobPrompt(spec.tempDir);
+  if (servesPlainJob(spec))
+    return plainJobPrompt(
+      spec.tempDir,
+      spec.browser !== undefined && spec.shell !== undefined ? spec.plainJob.page : undefined,
+    );
   if (!servesSmallJob(spec)) return undefined;
   const { evidenceDir, tempDir, cardBodiesDir } = spec;
   const rulesFile = join(dirname(evidenceDir), "whole-instructions.md");
@@ -723,7 +734,9 @@ function servedHelperSpec(
     (spec.machineId === LOCAL_MACHINE_ID
       ? `\n${sourceContext(spec.source, spec.source && sourceIdentity(spec.source))}`
       : "\nThe executing computer supplies its own HeyGM source facts separately. If absent, its source is unknown; never reuse a path from another computer.");
-  const instructions = smallJobInstructions(spec, binding, whole) ?? whole;
+  const lacks = missingProgramsLine(spec.missing);
+  const words = smallJobInstructions(spec, binding, whole) ?? whole;
+  const instructions = lacks ? `${words}\n\n${lacks}` : words;
   return {
     ...(spec.source ? { homeSource: sourceIdentity(spec.source) } : {}),
     machine: spec.machineId,

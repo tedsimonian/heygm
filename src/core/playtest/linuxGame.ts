@@ -68,7 +68,7 @@ async function groupMemory(group: number): Promise<number | null> {
 const gone = (child: ChildProcess): boolean =>
   child.exitCode !== null || child.signalCode !== null || child.pid === undefined;
 
-function ended(child: ChildProcess, ms: number): Promise<void> {
+export function ended(child: ChildProcess, ms: number): Promise<void> {
   if (gone(child)) return Promise.resolve();
   return new Promise((resolve) => {
     const timer = setTimeout(resolve, ms);
@@ -79,7 +79,7 @@ function ended(child: ChildProcess, ms: number): Promise<void> {
   });
 }
 
-async function openScreen(size: { width: number; height: number }) {
+export async function openScreen(size: { width: number; height: number }) {
   // i18n-exempt: the report, served to the studio (docs/playtest.md)
   const program = await findProgram("Xvfb");
   if (!program)

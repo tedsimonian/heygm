@@ -656,6 +656,28 @@ describe("file-backed card bodies", () => {
     expect(await readFile(path, "utf8")).toBe(revised);
   });
 
+  it("writes the form of a list of questions, and shows no card for a wrong list", async () => {
+    const dir = scratchDir("card-bodies-questions-");
+    const onCard = vi.fn(() => "card");
+    const tool = piToolOf(
+      createEmitCardTool(onCard, lintHelperCard, { cardBodiesDir: dir }),
+    ) as unknown as AnyTool;
+    const options = ["Grips", "Slides"].map((says) => ({ says, draw: ["#7ab"] }));
+    const questions = [{ ask: "How does it turn?", options, best: 1, more: "How fast?" }];
+    const show = async (list: object) => {
+      await writeFile(join(dir, "questions.json"), JSON.stringify(list));
+      await tool.execute("ask", { title: "Your game", body_file: "questions.json" });
+    };
+    await expect(show({ questions })).rejects.toThrow(/wrong at things/);
+    expect(onCard).not.toHaveBeenCalled();
+    await show({ things: {}, questions });
+    expect(onCard).toHaveBeenCalledWith(
+      expect.objectContaining({
+        body: expect.stringContaining('<fieldset class="gm-picture-options"'),
+      }),
+    );
+  });
+
   it("runs the same lint on a file and lets the author fix that file after refusal", async () => {
     const dir = scratchDir("card-bodies-lint-");
     const path = join(dir, "diagram.html");

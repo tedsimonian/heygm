@@ -78,6 +78,7 @@ import {
   type GmCardFolders,
   verifyCardImages,
 } from "./cardImages";
+import { pictureQuestionsBody } from "./pictureQuestions";
 
 /**
  * The card surface (decision D-9): a custom Pi tool through which an agent
@@ -1380,10 +1381,12 @@ async function emitCard(
   if (options.gm && params.body_file !== undefined) {
     throw new Error("Card refused: the GM's cards use inline body, not body_file.");
   }
-  const sourceBody =
+  const written =
     params.body_file !== undefined
       ? await readCardBodyFile(params.body_file, options.cardBodiesDir)
       : (params.body as string);
+  // A list of questions gets its form written here, at no cost to its author.
+  const sourceBody = params.body_file?.endsWith(".json") ? pictureQuestionsBody(written) : written;
   if (sourceBody.length > MAX_CARD_BODY_LENGTH) {
     throw new Error(
       `Card body too large: ${servedNumber(sourceBody.length)} characters, over the ${servedNumber(MAX_CARD_BODY_LENGTH)}-character (64 KB) limit; emit a smaller card.`,

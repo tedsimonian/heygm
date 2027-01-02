@@ -10,6 +10,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { mergeEffectOf } from "@shared/cards";
 import type { ChangePresentation, StagedChangePresentation } from "@shared/changePresentation";
+import { RISK_DIMENSIONS } from "@shared/risk";
 import { splitSettleFacts } from "@shared/settleFacts";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -40,7 +41,14 @@ fakeStudioTimersEachTest();
 
 const WORDS = "The jump is too low. Make it higher.";
 
-async function started(stop?: string, commands = true, storyPages?: number, notebook?: string[]) {
+async function started(
+  stop?: string,
+  commands = true,
+  storyPages?: number,
+  notebook?: string[],
+  /** More than the person's words makes it a small job, which ends in one command of its helper's. */
+  constraint?: string,
+) {
   const helper = fakeHelper();
   const stories: StagedChangePresentation[] = [];
   let repoId = "";
@@ -121,7 +129,11 @@ async function started(stop?: string, commands = true, storyPages?: number, note
   const { taskId, started: opened } = await h.supervisor.intake.commission({
     ...smallChangeTask(WORDS),
     // Any plain job, as the GM asks one; the small change box adds a line of its own.
-    intent: { goal: WORDS, userWords: WORDS },
+    intent: {
+      goal: WORDS,
+      userWords: WORDS,
+      ...(constraint ? { constraints: [{ kind: "free" as const, text: constraint }] } : {}),
+    },
     repoId: repo.id,
   });
   await opened;
@@ -261,5 +273,75 @@ describe("a plain job", () => {
 describe("closingLines", () => {
   it("keeps at most five lines and drops none of the words", () => {
     expect(closingLines("# A\n1. b\n- c\n`d`\ne\nf")).toEqual(["A", "b", "c", "d", "e f"]);
+  });
+});
+
+describe("a small job that ends in one command", () => {
+  const risk = Object.fromEntries(
+    RISK_DIMENSIONS.map((dimension) => [dimension, { level: "low", why: "Small." }]),
+  );
+  const done = {
+    title: "A higher jump",
+    why: "The jump was too low.",
+    changed: ["The jump is higher."],
+    before: "The moth could not reach the lamp.",
+    after: "The moth reaches the lamp.",
+    pictures: [],
+    noPicture: "A jump shows in no single picture.",
+    checked: [{ check: "Jumped to the lamp", result: "Reached it" }],
+    risk,
+    unfinished: [],
+    report: "The jump is higher.",
+    summary: "Higher jump",
+  };
+
+  async function small(stop?: string) {
+    const t = await started(stop, true, undefined, undefined, "Keep the moth slow.");
+    const tool = t.h.sessionSpecs[0]?.appCommands?.find(({ name }) => name === "show_merge_card");
+    if (!tool) throw new Error("no merge card command");
+    const finish = async (more: object = {}) =>
+      (await tool.run({ id: "higher-jump", finish: { ...done, ...more } } as never)).text;
+    return { ...t, finish };
+  }
+
+  it("commits, shows the card with its facts and sends the report", async () => {
+    const t = await small();
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    expect(await t.finish()).toMatch(/Showed the merge card[\s\S]*Reported\./);
+    expect(t.git("status", "--porcelain")).toBe("");
+    expect(t.git("log", "-1", "--format=%s")).toBe("A higher jump");
+    expect(t.stories[0]).toMatchObject({
+      base: t.git("rev-parse", "HEAD~1"),
+      head: t.git("rev-parse", "HEAD"),
+      whatChanged: ["The jump is higher."],
+      views: [],
+    });
+    await endTurn(t.helper, t.taskId, "Done.");
+    await vi.waitFor(() => expect(t.merges()).toHaveLength(1));
+    await vi.waitFor(() =>
+      expect(JSON.stringify(t.h.tasks.timeline(t.taskId))).toContain(done.report),
+    );
+  });
+
+  it("does nothing for a picture that is not there, or with nothing changed", async () => {
+    const t = await small();
+    await expect(t.finish()).rejects.toThrow("Nothing changed since your task began");
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    const pictures = [{ name: "lamp", shows: "The moth at the lamp", faults: [] }];
+    await expect(t.finish({ pictures, noPicture: undefined })).rejects.toThrow(
+      "No picture lamp.png",
+    );
+    expect(t.git("status", "--porcelain")).not.toBe("");
+    t.running.jobs = true;
+    await expect(t.finish()).rejects.toThrow("still runs");
+  });
+
+  it("keeps the report back while a check stops the card", async () => {
+    const t = await small("The game check failed: the moth fell.");
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    const answer = await t.finish();
+    expect(answer).toContain("the moth fell");
+    expect(answer).toContain("Your report was not sent");
+    expect(t.merges()).toEqual([]);
   });
 });

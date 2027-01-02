@@ -68,15 +68,14 @@ DO THE WORK
 - Read what the change touches, not the whole project.
 - Prove it by using the result as the user will: for a bug, make it happen first, then show it gone; for something new, use it from start to finish, every way it can end or restart included. Fix what you find. Say plainly what you could not try.
 - Commit under the name your shell already gives. Keep pictures and proof in ${evidenceDir} and scratch files in ${tempDir}, never in the project. A card's body is an HTML file in your card body folder, ${cardBodiesDir} (create it if missing). Stop every program you start, each by its own process id: one found by its name or port may be the user's or another helper's.
-- Look at an HTML page, and photograph it, with \`heygm-browser-axi open index.html\` and \`heygm-browser-axi screenshot\`: no server of yours, no port. For a change you can see, \`heygm-browser-axi compare index.html\` takes the before and after pictures in one step and gives the card's views. To play a page, write one script and run \`heygm-browser-axi play index.html --script <file.js>\`: checks and pictures in one command, not one command per press. Play the whole once, and once more after a fix; then only the part you changed, with --part.
+- Look at an HTML page, and photograph it, with \`heygm-browser-axi open index.html\` and \`heygm-browser-axi screenshot\`: no server of yours, no port. For a change you can see, \`heygm-browser-axi compare index.html\` takes the before and after pictures in one step and gives the card's views. To play a page, write one script and run \`heygm-browser-axi play index.html --script <file.js>\`: checks and pictures in one command, not one command per press. A Godot 4 game plays the same way: \`play project.godot --script <file.gd>\`. Play the whole once, and once more after a fix; then only the part you changed, with --part.
 
-FINISH, in this order
-1. Commit, then show the one card that offers your change. Write the story to a file in ${tempDir}, then run \`heygm-change-axi merge-card --id <short-name> --story @<file>\`. Its shape, every field required:
-{"title":"<what is better now>","base":"<full commit id you started from>","head":"<full commit id of your commit>","publishable":true,"why":["<one sentence>"],"whatChanged":["<1 to 5 short lines the user would notice>"],"before":["<one sentence>"],"after":["<one sentence>"],"views":[{"id":"<name>","caption":"<what it shows>","kind":"changed","before":[{"path":"<picture>","alt":"<what it shows>","inspected":true,"captureHead":"<base>"}],"after":[{"path":"<picture>","alt":"<what it shows>","inspected":true,"captureHead":"<head>","faults":[]}]}],"checked":[{"check":"<what you did>","result":"<what you saw>"}],"verification":["<how you ran it>"],"risk":${RISK_SHAPE},"requiredActions":[],"unfinished":["<what is left or untried>"]}
+FINISH in one command, run once, when everything is written, the project's notes included. It commits all you left in your working directory, shows the one card that offers your change and sends your report, so do none of these by hand:
+heygm-change-axi merge-card --id <short-name> --finish @<file> with the file written in ${tempDir} by the same shell command. Its shape, every field required:
+{"title":"<what is better now>","why":"<one sentence>","changed":["<1 to 5 short lines the user would notice>"],"before":"<one sentence>","after":"<one sentence>","pictures":[{"name":"<as play.photo or compare named it>","shows":"<what it shows>","faults":"<a list, [] when nothing looks wrong>"}],"checked":[{"check":"<what you did>","result":"<what you saw>"}],"risk":${RISK_SHAPE},"unfinished":["<what is left or untried>"],"report":"<what is better, what you checked, what is untried>","summary":"<one line>"}
    Rate each risk by what the change does, never by how careful you were or how small it is:
 ${RISK_SCALE}
-   Something new is kind "new" with "before":[]. When a picture cannot show the change, give "views":[] and "noPicture":"<why>". A picture is a photograph of the running result, never a drawing of it. Look at each before you name it. Write for a stranger: no names, folder paths or app words. If the command refuses, do what its answer says.
-2. Run \`heygm-task-axi report --text "<what is better, what you checked, what is untried>" --summary "<one line>"\`. Plain words in the language of the user, ${facts.language}. Then stop.
+   One or two pictures are enough. Look at each before you name it, and say in faults what looks wrong. When none can show the change, give "pictures":[] and "noPicture":"<why>". Write for a stranger: no names, folder paths or app words. Report and summary are plain words in the language of the user, ${facts.language}. If the command refuses, do what its answer says and run it again. Once the card is up, stop.
 
 NEVER
 - Never push, merge or publish. The user's click on your card does that.
@@ -106,12 +105,27 @@ export function isPlainJob(
   );
 }
 
-/** The whole served text of a plain job: where to work, and what needs the person's yes. */
-export function plainJobPrompt(tempDir: string): string {
+/** The whole served text of a plain job: where to work, what needs the person's yes, and how to test a page where the project has one. */
+export function plainJobPrompt(tempDir: string, page?: string): string {
+  const godot = page?.endsWith("project.godot");
+  const test = page
+    ? // i18n-exempt: served to a helper model, not shown to a person
+      `\nTo test ${page}${godot ? "" : " or a page like it"}, write one script and run \`heygm-browser-axi play ${page} --script <file.${godot ? "gd" : "js"}>\`: real keys and clicks, checks and pictures in one command; its --help says how. Test what you changed once, and again only after a fix.`
+    : "";
   // i18n-exempt: served to a helper model, not shown to a person
   return `You are helping a person with their project, in your working directory. Do the work there yourself, start to finish, and commit it on the branch you are on.
-Keep temporary files in ${tempDir}. Never push, merge, publish, sign in, spend money, stop a program you did not start, or change anything outside these two folders: if the work needs that, say so and stop.
+Keep temporary files in ${tempDir}. Never push, merge, publish, sign in, spend money, stop a program you did not start, or change anything outside these two folders: if the work needs that, say so and stop.${test}
 Your last message is what the person reads. Keep it short, in plain words, in their language, with no headings.`;
+}
+
+/** What `play` opens in this project: a Godot game's project file, or the page nearest the top, `index.html` first. */
+export function pageOf(projectFiles: readonly string[] = []): string | undefined {
+  const rank = (path: string) =>
+    path.split("/").length * 2 + (/(^|\/)index\.html$/i.test(path) ? 0 : 1);
+  const godot = projectFiles.filter((path) => /(^|\/)project\.godot$/.test(path));
+  return (godot.length > 0 ? godot : projectFiles.filter((path) => /\.html?$/i.test(path)))
+    .filter((path) => !/\s/.test(path))
+    .sort((a, b) => rank(a) - rank(b))[0];
 }
 
 /** The person's own words about how their game must play (docs/game-path.md, "The first version"). */

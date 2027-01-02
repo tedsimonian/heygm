@@ -125,6 +125,7 @@ export const LEDGER: Ledger = {
       stands("one record", "the GM runs only at the home, so a policy met there names the GM, and one met on another computer names that computer", 1),
       stands("owns", FILES_THERE, 1),
       stands("older", "no contract change lets a computer that runs work ask the home for the story yet, so its helpers hold no story tool", 1),
+      stands("owns", "a small job's finish commits in the working copy this app holds; work on another computer keeps the story, which its own call sends", 1),
     ],
     "src/core/orchestrator/studioTurns.ts": [
       stands("owns", "a computer that runs a task installs its dependencies in the working copy it holds", 1),

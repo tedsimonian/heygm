@@ -18,6 +18,7 @@ import { APPROVAL_REASON_WORDS } from "../prompts/approvalReason";
 import { githubRead } from "../session/githubRead";
 import {
   callWithSignal,
+  type HelperToolDelegate,
   helperTool,
   parseWithZodRefusal,
   stringEnum,
@@ -26,6 +27,7 @@ import {
 import { cardFileRoot } from "./cardFiles";
 import { cardPictureRoot } from "./cardImages";
 import { stageChangePresentation } from "./changePresentation";
+import { type FinishWork, finishPictures, finishStory, finishWorkSchema } from "./finishWork";
 
 /**
  * The helper's pair where the project lives (git integration PR 1.2,
@@ -284,6 +286,33 @@ export function showMergeCardToolDescription(mode?: AppToolWordsMode): string {
   ].join(" ");
 }
 
+const FINISH_PARAMETER = Type.Optional(
+  zodParameter<FinishWork>(finishWorkSchema, {
+    dropPatterns: true,
+    description:
+      "In place of story, for a small job that merges on this computer: the app commits all you left in your working directory, finds the versions and your pictures, shows the card and sends your report.",
+  }),
+);
+
+/** The story of a small job's `finish`, its work committed. */
+async function finishedStory(
+  delegate: Pick<HelperToolDelegate, "onFinishWork" | "evidenceDir">,
+  asked: FinishWork,
+) {
+  const work = parseWithZodRefusal(finishWorkSchema, asked, {
+    prefix: "finish",
+    // i18n-exempt: refusal served only to the helper
+    lead: "Nothing was done",
+  });
+  const finish = delegate.onFinishWork;
+  if (!finish)
+    // i18n-exempt: refusal served only to the helper
+    throw new Error("finish is for work that merges on this computer: use story instead.");
+  const shots = await finishPictures(work, delegate.evidenceDir);
+  const { shown, ...versions } = await finish(work.title);
+  return { work, shown, story: await finishStory(work, shots, versions) };
+}
+
 export function showMergeCardToolFor(mode?: AppToolWordsMode) {
   return helperTool({
     name: SHOW_MERGE_CARD_TOOL_NAME,
@@ -309,6 +338,12 @@ export function showMergeCardToolFor(mode?: AppToolWordsMode) {
               description: `A change story in ${appTool("prepare_change", mode)}'s story shape and rules.`,
             }),
       ),
+      // Only a command carries it: a small job, which it ends, runs its tools as commands.
+      ...((mode ?? appToolWordsMode()) === "commands"
+        ? { finish: FINISH_PARAMETER }
+        : ({} as {
+            finish: typeof FINISH_PARAMETER;
+          })),
       reply: Type.Optional(
         Type.String({
           description: `As ${appTool("emit_card", mode)}'s reply, when the card answers the user's words.`,
@@ -347,10 +382,24 @@ export function showMergeCardToolFor(mode?: AppToolWordsMode) {
       return (
         show &&
         (async (
-          { id, story, reply, interim, answers_message, after, asks_first, since_seen },
+          {
+            id,
+            story: written,
+            finish,
+            reply,
+            interim,
+            answers_message,
+            after,
+            asks_first,
+            since_seen,
+          },
           signal,
         ) => {
           let staged: Awaited<ReturnType<typeof stageChangePresentation>> | undefined;
+          // i18n-exempt: refusal served only to the helper
+          if (finish && written) throw new Error("Give story or finish, not both.");
+          const done = finish ? await finishedStory(delegate, finish) : undefined;
+          const story = written ?? done?.story;
           if (story) {
             const root = cardPictureRoot(delegate);
             if (!root) throw new Error("This task has no retained-evidence folder.");
@@ -370,13 +419,17 @@ export function showMergeCardToolFor(mode?: AppToolWordsMode) {
             ...(asks_first !== undefined ? { asksFirst: asks_first } : {}),
             ...(since_seen !== undefined ? { sinceSeen: since_seen } : {}),
           };
-          return {
-            text: await callWithSignal(
-              show,
-              [{ ...(staged ? { story: staged } : {}), card }],
-              signal,
-            ),
-          };
+          const shown = await callWithSignal(
+            show,
+            [{ ...(staged ? { story: staged } : {}), card }],
+            signal,
+          );
+          if (!done) return { text: shown };
+          if (!done.shown() || !delegate.onReport)
+            // i18n-exempt: answer served only to the helper
+            return { text: `${shown}\nYour report was not sent: it goes once the card shows.` };
+          const { report, summary } = done.work;
+          return { text: `${shown}\n${await delegate.onReport(report, summary)}` };
         })
       );
     },

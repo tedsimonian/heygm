@@ -72,6 +72,7 @@ import { servedConversationRounds } from "./conversationWindowRead";
 import { holdsGithubPair } from "./githubPair";
 import { HelperPrograms } from "./helperPrograms";
 import { persistentAskFor, persistentNote, startPersistentBudget } from "./persistentAsk";
+import { finishedVersions } from "./plainWork";
 import { readerReport, readerReportRefusal } from "./readerData";
 import { servedNewestBody, servedNewestWords, servedResolutionForTask } from "./readerResolution";
 import type { StudioCore } from "./studioCore";
@@ -870,6 +871,7 @@ export class StudioToolHooks {
     | "onPrepareChange"
     | "onOpenChange"
     | "onShowMergeCard"
+    | "onFinishWork"
     | "onCheckChange"
     | "onReadWorkflow"
     | "onDownloadArtifact"
@@ -963,6 +965,21 @@ export class StudioToolHooks {
                         return this.core.helperCards.showMergeCard(task, steps, input.card);
                       }),
                     ),
+                }
+              : {}),
+            ...(machine === LOCAL_MACHINE_ID
+              ? {
+                  onFinishWork: async (title: string) => {
+                    const made = await finishedVersions(this.core, task, title);
+                    return {
+                      ...made,
+                      shown: () =>
+                        this.core.helperCards.openMergeCard(task.id) !== undefined &&
+                        this.core.options.tasks
+                          .get(task.id)
+                          ?.delivery?.presentation?.revisions.at(-1)?.head === made.head,
+                    };
+                  },
                 }
               : {}),
             onCheckChange: async (input?: CheckChangeInput) => {

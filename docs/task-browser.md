@@ -145,6 +145,23 @@ One command for each look and press made a whole play of one real first version 
 - After 60 presses and clicks by hand on a page of plain files, the refusal names `play`.
   Reading and photographing stay open, and a website or a page with a server of its own is not counted.
 
+### A Godot game
+
+`play project.godot --script <file.gd>` does the same for a Godot 4 game, with the same counts (`src/core/browser/playGodot.ts`).
+The person's own Godot runs the game with the helper's script beside it (`godotDriver.ts`): `--engine` names the program where `godot` is not on the search path.
+
+- Each frame is one sixtieth of a second of the game and is drawn as fast as the computer can, so a long day passes in seconds without `--speed`.
+- It is silent.
+  On Linux its window is on a hidden screen, drawn by Godot's Compatibility renderer because that screen has no graphics card.
+  On Windows and Mac the window opens beyond the screen's edge and does not take the keyboard once the game runs.
+- Nothing is read from a copy Godot has not imported yet: the refusal gives the one command that does it.
+- What Godot logs as an error makes the play not clean, a fault in the helper's script too.
+- It is the helper's own work on its own copy, as running Godot from its shell is, so no question is asked first; the game may reach the network and its own save folder as it can from there.
+
+A game of another engine is played from the helper's shell, and nothing counts its plays.
+
+### Where there is no play
+
 A computer that runs work has no hidden page, so there `play` refuses in words and nothing is counted.
 
 ## Before and after

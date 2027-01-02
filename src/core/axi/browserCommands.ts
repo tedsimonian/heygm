@@ -243,7 +243,7 @@ const COMPARE_SPEC =
   "compare <file.html> [--from <commit>] [--name <name>] [--press <keys>] [--after <seconds>] [--size <WxH>]";
 // i18n-exempt: a command's usage, read in the helper's shell
 const PLAY_SPEC =
-  "play <file.html> --script <file.js>[,<file.js>] [--part] [--speed <2-10>] [--size <WxH>]";
+  "play <file.html> --script <file.js>[,<file.js>] [--part] [--speed <2-10>] [--size <WxH>] [--engine <godot>]";
 const SCROLL_DIRECTIONS = ["up", "down", "top", "bottom"] as const;
 type ScrollDirection = (typeof SCROLL_DIRECTIONS)[number];
 
@@ -564,14 +564,23 @@ export function browserCommands(
     play: command(
       PLAY_SPEC,
       // i18n-exempt: a command's help, read in the helper's shell
-      `Play a page of plain files from one script, in a hidden page with real keys and clicks: one command for a whole play, in seconds. The script, in your working copy or temp folder, runs inside the page, so it reads the game's own top-level values and functions. It uses: await play.key("ArrowRight", 0.5), held half a second; await play.click("#start"), a selector, the words on a button, or parts of the width and height such as play.click(0.5, 0.5); play.fill("#name", "Ann"); await play.wait(2); await play.until(() => score > 0, 10), within ten seconds; await play.check("bees come home", () => bees > 0, bees), which goes on when it fails; await play.photo("night"), saved as night.png. Two scripts with a comma: the page opens again between them and keeps what it saved. --speed plays the game's clock that many times faster, step by step; sounds and CSS motion keep their pace. A whole play has 45 seconds. After two whole plays in a turn, the last one clean, only --part plays: what you changed or one missing photo, in 12 seconds.`,
+      `Play a page of plain files from one script, in a hidden page with real keys and clicks: one command for a whole play, in seconds. The script, in your working copy or temp folder, runs inside the page, so it reads the game's own top-level values and functions. It uses: await play.key("ArrowRight", 0.5), held half a second; await play.click("#start"), a selector, the words on a button, or parts of the width and height such as play.click(0.5, 0.5); play.fill("#name", "Ann"); await play.wait(2); await play.until(() => score > 0, 10), within ten seconds; await play.check("bees come home", () => bees > 0, bees), which goes on when it fails; await play.photo("night"), saved as night.png. Two scripts with a comma: the page opens again between them and keeps what it saved. --speed plays the game's clock that many times faster, step by step; sounds and CSS motion keep their pace. A whole play has 45 seconds. After two whole plays in a turn, the last one clean, only --part plays: what you changed or one missing photo, in 12 seconds. A Godot 4 game plays the same way: play project.godot --script play.gd, with --engine <path> when godot is not on the path. The script is func play(p): and uses await p.key("Right", 0.5), a key by Godot's name; await p.click("Play now"), a button's words or node name, or p.click(0.5, 0.5); await p.wait(2); await p.until(func(): return p.scene.score > 0, 10); p.check("bees come home", p.scene.bees > 0, p.scene.bees); await p.photo("night"). p.scene is the scene on screen and p.root.get_node("Game") an autoload. It runs as fast as the computer draws, so --speed is for pages only.`,
       async (args, browser) => {
         const page = args.positional[0];
-        const { "--script": script, "--part": part, "--speed": speed, "--size": size } = args.flags;
+        const {
+          "--script": script,
+          "--part": part,
+          "--speed": speed,
+          "--size": size,
+          "--engine": engine,
+        } = args.flags;
         const scripts = typeof script === "string" ? script.split(",").filter(Boolean) : [];
         if (!page || args.positional.length > 1 || scripts.length === 0)
           // i18n-exempt: a command refusal read in the helper's shell
-          invalid("play needs one HTML file and its --script", usage("play", PLAY_SPEC));
+          invalid(
+            "play needs one HTML file or project.godot, and its --script",
+            usage("play", PLAY_SPEC),
+          );
         const times = speed === undefined ? 1 : Number(speed);
         if (!Number.isInteger(times) || times < 1 || times > 10)
           // i18n-exempt: a command refusal read in the helper's shell
@@ -588,13 +597,20 @@ export function browserCommands(
             page,
             scripts,
             ...(part ? { part: true } : {}),
+            ...(typeof engine === "string" ? { engine } : {}),
             ...(times > 1 ? { speed: times } : {}),
             ...(width ? { size: { width: Number(width), height: Number(height) } } : {}),
           },
           NO_RULES,
         );
       },
-      { "--script": "value", "--part": "switch", "--speed": "value", "--size": "value" },
+      {
+        "--script": "value",
+        "--part": "switch",
+        "--speed": "value",
+        "--size": "value",
+        "--engine": "value",
+      },
     ),
     pages: command(
       "pages",

@@ -132,6 +132,11 @@ describe("heygm-browser-axi's commands", () => {
       { page: "index.html", scripts: ["a.js", "b.js"], part: true, speed: 4 },
     ],
     [
+      ["play", "project.godot", "--script", "a.gd", "--engine", "C:\\Godot\\Godot_v4.exe"],
+      "play",
+      { page: "project.godot", scripts: ["a.gd"], engine: "C:\\Godot\\Godot_v4.exe" },
+    ],
+    [
       ["compare", "index.html", "--from", "abc123", "--name", "cactus", "--press", "Enter a:2"],
       "compare",
       { page: "index.html", from: "abc123", name: "cactus", press: "Enter a:2" },

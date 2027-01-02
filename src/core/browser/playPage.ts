@@ -7,6 +7,7 @@ import { type RunningWebGame, webGames } from "../playtest/webGame";
 import { type ComparePlaces, drawPicture } from "./comparePage";
 import { captureFileName, writePicture } from "./evidenceFiles";
 import { type BrowserAnswer, invalid, refused } from "./helperCommands";
+import { playGodot } from "./playGodot";
 import { playScript } from "./playScript";
 import { noteTakenPicture } from "./takenPictures";
 
@@ -18,7 +19,7 @@ import { noteTakenPicture } from "./takenPictures";
  * was played eight times at about eight minutes each.
  */
 export type BrowserPlayInput = {
-  /** The HTML file, by its path in `folder`. */
+  /** The HTML file, or a Godot game's `project.godot`, by its path in `folder`. */
   page: string;
   /** Scripts by their paths, one after another; the page opens again between two. */
   scripts: string[];
@@ -29,23 +30,26 @@ export type BrowserPlayInput = {
   /** How many steps of the game's clock each frame plays. */
   speed?: number;
   size?: { width: number; height: number };
+  /** The Godot program; without it, the one on the search path. */
+  engine?: string;
 };
 
 /** Inside the command's own minute, with room to open and to answer. */
-const WHOLE_MAX_SECONDS = 45;
-const PART_MAX_SECONDS = 12;
+export const WHOLE_MAX_SECONDS = 45;
+export const PART_MAX_SECONDS = 12;
 /** Whole plays in a turn, once the last was clean. */
 const WHOLE_PLAYS_MAX = 2;
 /** Presses and clicks by hand in a turn on a page that one script could play. */
 const HAND_STEPS_MAX = 60;
-const PHOTOS_MAX = 9;
+export const PHOTOS_MAX = 9;
 const SPEED_MAX = 10;
 const OPENS_WITHIN_MS = 10_000;
 const TELL = "heygmPlayTell";
 
 // i18n-exempt: a command's refusals, read in the helper's shell
 const WORDS = {
-  noPage: "play needs an HTML file of your working copy, such as index.html.",
+  noPage:
+    "play needs an HTML file of your working copy, such as index.html, or a Godot 4 game's project.godot.",
   noFile: (page: string) => `There is no file ${page} in your working copy.`,
   noScript: (script: string) =>
     `There is no script ${script} in your working copy or your temp folder.`,
@@ -110,7 +114,9 @@ export class TurnPlays {
   ): Promise<BrowserAnswer> {
     const plays = this.of(taskId);
     if (!input.part && plays.whole >= WHOLE_PLAYS_MAX && plays.clean) return refused(WORDS.enough);
-    const { answer, clean } = await playPage(input, places);
+    const { answer, clean } = await (/(^|[\\/])project\.godot$/.test(input.page)
+      ? playGodot(input, places)
+      : playPage(input, places));
     // A refusal before the page opened played nothing.
     if (clean !== undefined && !input.part) {
       plays.whole += 1;
@@ -130,16 +136,9 @@ export async function playPage(
   if (!page || !/\.html?$/i.test(page)) return { answer: invalid(WORDS.noPage) };
   if (!(await stat(join(workingCopy, page)).catch(() => undefined))?.isFile())
     return { answer: invalid(WORDS.noFile(page)) };
-  const scripts: string[] = [];
-  for (const script of input.scripts) {
-    const at = resolve(cwd, script);
-    const text =
-      inside(workingCopy, at) || inside(tempDir, at)
-        ? await readFile(at, "utf8").catch(() => undefined)
-        : undefined;
-    if (text === undefined) return { answer: invalid(WORDS.noScript(script)) };
-    scripts.push(text);
-  }
+  const found = await playScripts(input, { workingCopy, tempDir });
+  if ("missing" in found) return { answer: found.missing };
+  const scripts = await Promise.all(found.files.map((file) => readFile(file, "utf8")));
 
   const limit = input.part ? PART_MAX_SECONDS : WHOLE_MAX_SECONDS;
   const checks: { name: string; passed: boolean; saw?: string }[] = [];
@@ -160,12 +159,7 @@ export async function playPage(
     if (!game) return;
     // i18n-exempt: thrown into the helper's own script
     if (photos.length >= PHOTOS_MAX) throw new Error(`One play takes ${PHOTOS_MAX} photos.`);
-    const picture = await game.picture();
-    await mkdir(evidenceDir, { recursive: true });
-    const png = encodePng(picture);
-    const path = await writePicture(evidenceDir, captureFileName(told.name) ?? "play.png", png);
-    await noteTakenPicture(evidenceDir, png);
-    photos.push({ path: path.split(sep).join("/"), picture });
+    photos.push(await savePhoto(evidenceDir, told.name, await game.picture()));
   };
   const heard = (words: string) => {
     const told = JSON.parse(words) as Told | { op: "end"; failed?: string };
@@ -223,9 +217,41 @@ export async function playPage(
   } finally {
     await open.stop();
   }
-  const seconds = ((now() - started) / 1000).toFixed(1);
-  const errors = open.log().filter((line) => /^(ERROR: |Uncaught error)/.test(line));
-  const outside = open.outside?.() ?? [];
+  return playAnswer(evidenceDir, {
+    what: page.split(sep).join("/"),
+    seconds: (now() - started) / 1000,
+    failed,
+    checks,
+    photos,
+    errors: open.log().filter((line) => /^(ERROR: |Uncaught error)/.test(line)),
+    outside: open.outside?.() ?? [],
+  });
+}
+
+export type Played = {
+  what: string;
+  seconds: number;
+  failed?: string;
+  checks: { name: string; passed: boolean; saw?: string }[];
+  photos: { path: string; picture: Picture }[];
+  errors: string[];
+  outside: readonly string[];
+};
+
+/** Saves one photo of a play as the browser's own picture. */
+export async function savePhoto(evidenceDir: string, name: string, picture: Picture) {
+  await mkdir(evidenceDir, { recursive: true });
+  const png = encodePng(picture);
+  const path = await writePicture(evidenceDir, captureFileName(name) ?? "play.png", png);
+  await noteTakenPicture(evidenceDir, png);
+  return { path: path.split(sep).join("/"), picture };
+}
+
+/** What a play tells its helper, whatever played it. */
+export async function playAnswer(
+  evidenceDir: string,
+  { what, seconds, failed, checks, photos, errors, outside }: Played,
+): Promise<{ answer: BrowserAnswer; clean: boolean }> {
   const wrong = checks.filter(({ passed }) => !passed);
   const clean = !failed && wrong.length === 0 && errors.length === 0;
   const sheet =
@@ -238,13 +264,13 @@ export async function playPage(
       : undefined;
   // i18n-exempt: served to a helper, never shown to a person
   const text = [
-    `${clean ? "Clean" : "Not clean"}: played ${page.split(sep).join("/")} in ${seconds} seconds, ${checks.length - wrong.length} of ${checks.length} checks passed.`,
+    `${clean ? "Clean" : "Not clean"}: played ${what} in ${seconds.toFixed(1)} seconds, ${checks.length - wrong.length} of ${checks.length} checks passed.`,
     ...(failed ? [`The script stopped: ${failed}`] : []),
     ...checks.map(
       ({ name, passed, saw }) =>
         `${passed ? "ok" : "FAILED"}: ${name}${saw ? ` (saw ${saw})` : ""}`,
     ),
-    ...(errors.length > 0 ? [`The page logged: ${errors.slice(0, 5).join(" | ")}`] : []),
+    ...(errors.length > 0 ? [`The game logged: ${errors.slice(0, 5).join(" | ")}`] : []),
     ...(outside.length > 0
       ? [`It asked for ${outside.join(", ")}, which this hidden page never reaches.`]
       : []),
@@ -256,8 +282,24 @@ export async function playPage(
   return { answer: { text, plain: true }, clean };
 }
 
+/** The scripts of a play, which are the helper's own files. */
+export async function playScripts(
+  input: BrowserPlayInput,
+  { workingCopy, tempDir }: Pick<ComparePlaces, "workingCopy" | "tempDir">,
+): Promise<{ files: string[] } | { missing: BrowserAnswer }> {
+  const files: string[] = [];
+  for (const script of input.scripts) {
+    const at = resolve(input.folder ?? workingCopy, script);
+    const own = inside(workingCopy, at) || inside(tempDir, at);
+    if (!own || !(await stat(at).catch(() => undefined))?.isFile())
+      return { missing: invalid(WORDS.noScript(script)) };
+    files.push(at);
+  }
+  return { files };
+}
+
 /** The path inside a folder, or undefined when it leads out. */
-function inside(folder: string, path: string): string | undefined {
+export function inside(folder: string, path: string): string | undefined {
   const within = relative(folder, path);
   return within && !isAbsolute(within) && within.split(sep)[0] !== ".." ? within : undefined;
 }

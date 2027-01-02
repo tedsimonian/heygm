@@ -611,6 +611,14 @@ export type HelperToolDelegate = {
     input: import("@shared/changePresentation").ShowMergeCardInput,
     signal?: AbortSignal,
   ) => Promise<string>;
+  /**
+   * show_merge_card's `finish`, for a change that merges on this computer:
+   * commits what is left and names the versions; `shown` says whether the
+   * card of that version is up.
+   */
+  onFinishWork?: (
+    title: string,
+  ) => Promise<import("../pi/finishWork").FinishedVersions & { shown: () => boolean }>;
   onCheckChange?: (input?: CheckChangeInput, signal?: AbortSignal) => Promise<string>;
   /** Read-only evidence through the project's forge and the app's sign-in. */
   onReadWorkflow?: (input: ReadWorkflowInput, signal?: AbortSignal) => Promise<string>;
