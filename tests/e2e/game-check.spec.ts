@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { notesIn } from "../../scripts/review-trial";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { cardBody } from "./frames";
 import { seedGames } from "./gameProjects";
@@ -75,6 +77,10 @@ test("a game's merge card waits for HeyGM's own check to pass", async () => {
     await expect
       .poll(() => git("-C", dir, "show", "main:lift.txt").toString().trim(), { timeout: 30_000 })
       .toBe("2");
+    // The review rule on trial noted the one version that got a card (docs/review-trial.md).
+    const notes = () => notesIn(readFileSync(join(userDataDir, "logs/review-trial.jsonl"), "utf8"));
+    await expect(async () => expect(notes()).toHaveLength(1)).toPass({ timeout: 30_000 });
+    expect(notes()[0]).toMatchObject({ today: { review: false }, check: "passed", files: 1 });
   } finally {
     await launched.close();
   }

@@ -48,6 +48,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `game-notebook.md`: what was decided about a game, where it is kept, how helpers read and write it, and who hears of a change.
 - `game-judge.md`: the second AI that reads each version of a game against the person's vision, and what a task keeps of its versions.
 - `game-map.md`: how HeyGM checks a game before a merge card, with its own checks or the basic one, and the four answers a check gives.
+- `review-trial.md`: the silent trial of a stricter rule for which changes a second AI reads, its old save test and its notes.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the person can do after a merge, and after-merge steps on a change's story.
 - `voice.md`: how HeyGM sounds everywhere people read it, with a guide each in `voice/` for the product page, the docs site, the app and the README.

@@ -1,7 +1,15 @@
 import type { PlaytestKey } from "@shared/playtest";
 import { serveProjectFolder } from "../browser/projectServer";
 import type { HostPlaytestPage, HostPlaytestPages } from "../host";
-import { CouldNotTell, NotTested, now, type RunningGame, type StartGame, within } from "./game";
+import {
+  CouldNotTell,
+  NotTested,
+  now,
+  type PageSaves,
+  type RunningGame,
+  type StartGame,
+  within,
+} from "./game";
 import { gameFile } from "./gameFiles";
 import { LogLines } from "./logLines";
 import { decodePng } from "./picture";
@@ -70,6 +78,43 @@ function pageScript(seed: number | null): string {
   })()`;
 }
 
+const SAVES = "heygmSaves";
+
+/**
+ * Puts an earlier visit's saves where the game looks for them, once, and
+ * notes each name the game writes: a save nobody wrote again proves nothing
+ * about whether this version can read it.
+ */
+function savesScript(saves: Record<string, string>): string {
+  return `(() => {
+    if (globalThis !== globalThis.top) return;
+    try {
+      const wrote = new Set();
+      Object.defineProperty(globalThis, "${SAVES}", { value: wrote });
+      if (sessionStorage.getItem("${SAVES}") === null) {
+        sessionStorage.setItem("${SAVES}", "1");
+        for (const [name, text] of Object.entries(${JSON.stringify(saves)})) localStorage.setItem(name, text);
+      }
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, text) {
+        if (this === localStorage) wrote.add(String(name));
+        return set.call(this, name, text);
+      };
+    } catch {}
+  })()`;
+}
+
+/** Many games save as they close, so the page is told it is about to. */
+const READ_SAVES = `(async () => {
+  dispatchEvent(new Event("beforeunload"));
+  dispatchEvent(new Event("pagehide"));
+  return {
+    texts: { ...localStorage },
+    wrote: [...(globalThis.${SAVES} ?? [])],
+    database: (await indexedDB.databases()).length > 0,
+  };
+})()`;
+
 const RENDERER = `(() => {
   const gl = document.createElement("canvas").getContext("webgl");
   const names = gl && gl.getExtension("WEBGL_debug_renderer_info");
@@ -87,7 +132,7 @@ const wordsOf = (args: unknown): string =>
     .join(" ");
 
 export function webGames(host: HostPlaytestPages): StartGame {
-  return async ({ plan, gameDir }) => {
+  return async ({ plan, gameDir, saves }) => {
     // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (!("page" in plan.start)) throw new NotTested("The plan names no page to open.");
     const folder = await gameFile(gameDir, plan.start.folder);
@@ -155,6 +200,8 @@ export function webGames(host: HostPlaytestPages): StartGame {
       });
       await send("Runtime.addBinding", { name: FRAME });
       await send("Page.addScriptToEvaluateOnNewDocument", { source: pageScript(plan.seed) });
+      if (saves)
+        await send("Page.addScriptToEvaluateOnNewDocument", { source: savesScript(saves) });
       const seed = plan.seed === null ? "" : `?seed=${plan.seed}`;
       const path = plan.start.page.split("/").map(encodeURIComponent).join("/");
       // Its answer waits for the page, which a frozen game never gives.
@@ -217,6 +264,16 @@ export function webGames(host: HostPlaytestPages): StartGame {
             ? // i18n-exempt: the report, served to the studio (docs/playtest.md)
               { name: "a hidden page without 3D drawing", graphicsCard: false }
             : { name, graphicsCard: !DRAWN_BY_PROCESSOR.test(name) };
+        },
+        saved: async () => {
+          const answer = (await send("Runtime.evaluate", {
+            expression: READ_SAVES,
+            awaitPromise: true,
+            returnByValue: true,
+          })) as { result?: RemoteObject; exceptionDetails?: unknown };
+          // i18n-exempt: kept in the review trial's notes (docs/review-trial.md)
+          if (answer.exceptionDetails) throw new CouldNotTell("The page did not show its saves.");
+          return answer.result?.value as PageSaves;
         },
         stop,
       };

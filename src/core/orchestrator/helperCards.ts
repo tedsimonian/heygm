@@ -959,11 +959,16 @@ export class HelperCards {
     });
     if (refusal) throw new CardRefusedError(`Card refused: ${refusal}`, "shape", refusal);
     if (mergesOwn(finished.actions)) {
-      const risks = reviewFirstRisks({
-        risk: rated,
-        policies: this.options.tasks.policiesOf(record),
-        record,
-      });
+      const policies = this.options.tasks.policiesOf(record);
+      const risks = reviewFirstRisks({ risk: rated, policies, record });
+      if (record)
+        this.options.reviewTrial?.cardUp({
+          record,
+          head: presentationChecked?.head ?? checkedHead ?? record.delivery?.headSha,
+          risk: rated,
+          today: risks,
+          rigor: policies?.rigor.value,
+        });
       if (risks.length)
         return this.host.reviewFirst(task.id, risks).then((why) => {
           throw new CardRefusedError(`Card refused: ${why}`, "review", why);

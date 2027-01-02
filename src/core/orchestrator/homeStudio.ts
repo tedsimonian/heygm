@@ -614,6 +614,7 @@ export function startHomeStudio({
       jobs.killForOwner(taskId, also);
     },
     gameChecks: changeDelivery.games,
+    reviewTrial: changeDelivery.reviewTrial,
     purgedFolders,
     leftovers: leftoverPrograms,
     step,

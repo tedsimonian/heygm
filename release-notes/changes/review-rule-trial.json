@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "review-rule-trial",
+      "reason": "Notes for our own work only: a copy of HeyGM run from its source writes down what a stricter review rule would say of each merge card. Which changes get a review stays the same, and an installed copy takes no notes."
+    }
+  ]
+}

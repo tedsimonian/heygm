@@ -20,7 +20,7 @@ import type { HostGameDesktop, HostPlaytestPages } from "../host";
 import { hostPlatform } from "../platform";
 import { startAndroidGame } from "./androidGame";
 import { androidHere } from "./androidSdk";
-import { NotTested, type StartGame } from "./game";
+import { NotTested, type PageSaves, type StartGame } from "./game";
 import { fingerprint, keepRunsOutOfGit, RUNS_FOLDER, sourceOf } from "./gameFiles";
 import { judge } from "./judge";
 import { linuxScreenProgram, startLinuxGame } from "./linuxGame";
@@ -121,6 +121,9 @@ export class Playtests {
   private visit: { id: string; game: string; refused?: string } | undefined;
   private firstLook: Promise<unknown> | undefined;
   private line: Promise<unknown> = Promise.resolve();
+  /** The tests asked for and not ended, which `visitSaves` makes way for. */
+  private asked = 0;
+  private visiting: AbortController | undefined;
 
   private readonly platform: NodeJS.Platform;
 
@@ -227,8 +230,52 @@ export class Playtests {
     return this.inLine(() => this.runNow(request, watchPlan(request), true));
   }
 
-  private inLine(play: () => Promise<PlaytestReport>): Promise<PlaytestReport> {
-    const turn = this.line.then(play);
+  /**
+   * Opens a web game's hidden page as a visit that finds `saves` there and
+   * answers what the game has saved at the end (docs/review-trial.md). The
+   * person sees and is asked nothing: the plan's keys are pressed only in a
+   * game they always allow, and any other game is only watched. It answers
+   * undefined while anything else is tested, and stops when that begins.
+   */
+  async visitSaves(request: {
+    gameDir: string;
+    page: WatchedPage;
+    plan?: PlaytestPlan | undefined;
+    game: string;
+    saves: Record<string, string>;
+    signal: AbortSignal;
+  }): Promise<PageSaves | undefined> {
+    await this.loaded;
+    const { pages } = this.options;
+    if (this.asked > 0 || this.visiting || !pages) return undefined;
+    const allowed = this.kept.games.some((each) => each.id === request.game);
+    const plan = (allowed && request.plan) || watchPlan(request.page);
+    const stop = new AbortController();
+    this.visiting = stop;
+    const signal = AbortSignal.any([stop.signal, request.signal]);
+    let found: PageSaves | undefined;
+    const start: StartGame = async (input) => {
+      const game = await webGames(pages)({ ...input, saves: request.saves });
+      const end = async () => {
+        found = await game.saved?.().catch(() => undefined);
+        await game.stop();
+      };
+      return { ...game, stop: end };
+    };
+    const visit = play(start, { plan, gameDir: request.gameDir, signal, withoutInput: false });
+    this.line = visit.catch(() => {});
+    try {
+      await visit;
+      return signal.aborted ? undefined : found;
+    } finally {
+      this.visiting = undefined;
+    }
+  }
+
+  private inLine(run: () => Promise<PlaytestReport>): Promise<PlaytestReport> {
+    this.visiting?.abort();
+    this.asked++;
+    const turn = this.line.then(run).finally(() => this.asked--);
     this.line = turn.catch(() => {});
     return turn;
   }

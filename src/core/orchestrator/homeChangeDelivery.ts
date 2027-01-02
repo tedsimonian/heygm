@@ -51,11 +51,14 @@ export function startHomeChangeDelivery({
   holdUpdates,
   boardRows,
   playtests,
+  triesReviewRule,
   isGame,
   judge,
 }: {
   /** The playtester HeyGM's checks of a game run through (docs/game-map.md). */
   playtests?: ChangeDeliveryOptions["playtests"];
+  /** The trial's notes serve whoever works on HeyGM, so an installed copy takes none (docs/review-trial.md). */
+  triesReviewRule?: boolean;
   isGame: (repoId: string) => Promise<boolean>;
   judge: ChangeDeliveryOptions["judge"];
   tasks: TaskService;
@@ -147,6 +150,7 @@ export function startHomeChangeDelivery({
   const changeDelivery: ChangeDelivery = createChangeDelivery({
     step,
     playtests,
+    reviewTrialFile: triesReviewRule ? paths.reviewTrialFile : undefined,
     games: { isGame, teachesMaps: () => runbooks.isOn("game-craft") },
     judge,
     holdUpdates,

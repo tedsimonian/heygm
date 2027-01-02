@@ -31,8 +31,20 @@ export type RunningGame = {
   /** Addresses outside the game's own files that a page asked for, which were refused. */
   outside?: () => string[];
   drawnBy: () => Promise<{ name: string; graphicsCard: boolean | null }>;
+  /** What a page game has saved in its site so far; absent where the game's place cannot say. */
+  saved?: () => Promise<PageSaves>;
   /** Ends this game and everything it started, and nothing else. */
   stop: () => Promise<void>;
+};
+
+/** What a page game keeps in its site, as the page itself reads it. */
+export type PageSaves = {
+  /** Each text it saved, by name. */
+  texts: Record<string, string>;
+  /** The names it wrote itself since it was opened. */
+  wrote: string[];
+  /** It also keeps a database, whose content is not read. */
+  database: boolean;
 };
 
 /** Why a run did not start, in words for the report: the game itself is not to blame. */
@@ -44,6 +56,8 @@ export type StartGame = (input: {
   plan: PlaytestPlan;
   gameDir: string;
   signal: AbortSignal;
+  /** Texts a page game finds saved when it opens, as an earlier visit left them. */
+  saves?: Record<string, string>;
 }) => Promise<RunningGame>;
 
 /** One clock for every time in a run, which a page's own frame times are given in too. */

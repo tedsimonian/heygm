@@ -77,7 +77,7 @@ jobs:
       # Only Windows can show that a command keeps letters beyond English (docs/axi-commands.md).
       - run: pnpm test --project integration src/core/axi/windowsLauncher.integration.test.ts
       # Each system renames files in its own way (docs/saved-data-compatibility.md, "Older names").
-      - run: pnpm test --project unit src/core/folderMove/olderNames.test.ts
+      - run: pnpm test --project unit-isolated src/core/folderMove/olderNames.test.ts
 
   saved-work-on-mac:
     name: Older saved work opens on a Mac
@@ -88,7 +88,7 @@ jobs:
       - *pnpm
       - *node
       - *install
-      - run: pnpm test --project unit src/core/folderMove/olderNames.test.ts
+      - run: pnpm test --project unit-isolated src/core/folderMove/olderNames.test.ts
 
   tests:
     name: Tests, part ${{ matrix.part }} of 8

@@ -1,6 +1,8 @@
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { GameChecks } from "../factory/gameChecks";
 import { GameJudge } from "../factory/gameJudge";
+import { ReviewTrial } from "../factory/reviewTrial";
+import type { TaskRecord } from "../storage/taskRecords";
 import { landingBranch } from "../workspace/localLand";
 import { ChangeChecks } from "./changeChecks";
 import { ChangeContext, type ChangeDeliveryOptions } from "./changeContext";
@@ -34,8 +36,12 @@ export type ChangeDelivery = {
   games: GameChecks;
   /** The second AI that reads a version of a game against the person's vision (docs/game-judge.md). */
   judge: GameJudge;
+  /** The silent trial of a stricter review rule (docs/review-trial.md); absent where it is off. */
+  reviewTrial?: ReviewTrial;
   /** New comments on a task's or a batch's pull request (docs/forge.md, "Comments on a pull request"). */
   comments: PullComments;
+  /** Stops what it runs of its own: the checks, the judge and the trial. */
+  dispose: () => void;
 };
 
 export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDelivery {
@@ -61,26 +67,43 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     ...options.games,
     now: options.now ?? Date.now,
   });
+  const projectDir = (record: TaskRecord) => context.projectDir(record.repoId, record.repoDir);
+  // Where work merges on this computer, the branch it goes into holds the newest page.
+  const baseRef = async (record: TaskRecord) => {
+    if (!publication.localStoryDestination(record.id)) return undefined;
+    const repo = record.repoId ? options.repos.get(record.repoId) : undefined;
+    const into = await landingBranch(projectDir(record), branchWorkGoesInto(record, repo));
+    return into && `refs/heads/${into}`;
+  };
   const judge = new GameJudge(
     {
       tasks: options.tasks,
-      projectDir: (record) => context.projectDir(record.repoId, record.repoDir),
-      // Where work merges on this computer, the branch it goes into holds the newest page.
-      baseRef: async (record) => {
-        if (!publication.localStoryDestination(record.id)) return undefined;
-        const repo = record.repoId ? options.repos.get(record.repoId) : undefined;
-        const dir = context.projectDir(record.repoId, record.repoDir);
-        const into = await landingBranch(dir, branchWorkGoesInto(record, repo));
-        return into && `refs/heads/${into}`;
-      },
+      projectDir,
+      baseRef,
       steer: options.steer,
       now: options.now ?? Date.now,
     },
     () => options.judge?.(),
   );
+  const reviewTrial = options.reviewTrialFile
+    ? new ReviewTrial({
+        file: options.reviewTrialFile,
+        projectDir,
+        baseRef,
+        head: (taskId) => publication.presentationHead(taskId),
+        playtests: options.playtests,
+        now: options.now ?? Date.now,
+      })
+    : undefined;
   return {
+    dispose: () => {
+      games.dispose();
+      judge.dispose();
+      reviewTrial?.dispose();
+    },
     games,
     judge,
+    ...(reviewTrial ? { reviewTrial } : {}),
     checks,
     merges,
     reviews,
