@@ -61,6 +61,17 @@ describe("a paid action under the person's limit", () => {
     expect(JSON.parse(readFileSync(home.spend, "utf8"))).toEqual({ "task-1": 0.4 });
   });
 
+  it("counts a helper's paid pictures and its paid calls in one sum", async () => {
+    const home = await speechHome(LIMIT);
+    await home.speak();
+    await home.speak();
+    // $0.80 spoken, so four pictures at $0.05 fit and a fifth does not.
+    const pictures = Array.from({ length: 5 }, () =>
+      home.service.paid.spendJob("task-1", { service: "openrouter", kind: "image", amount: 1 }),
+    );
+    expect(pictures).toEqual([0.05, 0.05, 0.05, 0.05, undefined]);
+  });
+
   it("lets no two calls made at once pass it together", async () => {
     const home = await speechHome({ usd: 0.5, everyModel: true });
     const answers = await Promise.all([home.speak(), home.speak(), home.speak()]);

@@ -23,13 +23,20 @@ const ROW_WORDS: Record<
     uses: () => m.settingsImageGenerationGrokUses(),
     where: () => m.settingsImageGenerationGrokWhere(),
   },
+  openrouter: {
+    // i18n-exempt: a product's own name
+    name: () => "OpenRouter",
+    uses: () => m.settingsImageGenerationOpenrouterUses(),
+    where: () => m.settingsImageGenerationOpenrouterWhere(),
+  },
 };
 
 /**
  * The Image generation list (docs/image-generation.md): what helpers make
  * pictures with, each with a switch. The Codex row shows only while a Codex
  * account on a paid plan is connected here or on a computer that runs work,
- * and the Grok row while a Grok subscription that is on is, so the list is
+ * the Grok row while a Grok subscription that is on is, and the OpenRouter
+ * row, off until turned on, while an OpenRouter account is, so the list is
  * read again whenever those accounts or their plans change
  * (`accountsKey` here, `thereKey` on the computers), and its block is
  * hidden while no row shows. Saves queue in order, so the switch

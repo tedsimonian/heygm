@@ -7,6 +7,7 @@ import type { PlacedSpec } from "@shared/work";
 import {
   type GenerateImageInput,
   generateImage,
+  IMAGE_ROW_PROVIDERS,
   imageAccountsOf,
   type PlanRefusals,
 } from "../image/imageService";
@@ -16,7 +17,7 @@ import type { ToolOutput } from "../session/tools";
 
 /**
  * A helper's `generate_image` on this computer, made here beside it on this
- * computer's own Codex and Grok accounts (docs/image-generation.md): the
+ * computer's own Codex, Grok and OpenRouter accounts (docs/image-generation.md): the
  * home answers only its Image generation switches and the model to use,
  * before each call; this computer reads its own accounts and allowance;
  * what a picture spent is booked at the home.
@@ -28,7 +29,7 @@ export type HomeImageChoice = {
   model?: { provider: string; id: string };
 };
 
-/** What this computer gives its pictures: its own Codex and Grok accounts and allowance. */
+/** What this computer gives its pictures: its own Codex, Grok and OpenRouter accounts and allowance. */
 export type BesideImagesHere = {
   accounts: () => Promise<
     readonly { id: string; providerId: string; enabled: boolean; kind?: CredentialKind }[]
@@ -38,10 +39,12 @@ export type BesideImagesHere = {
   refusals: PlanRefusals;
   /** xAI's API address in place of its own, for a stand-in xAI images endpoint. */
   grokUrl?: string;
+  /** OpenRouter's API address in place of its own, for a stand-in. */
+  openRouterUrl?: string;
 };
 
 type AskHome = (
-  channel: "gm:work:image-choice" | "gm:work:image-usage",
+  channel: "gm:work:image-choice" | "gm:work:image-paid" | "gm:work:image-usage",
   args: Record<string, unknown>,
 ) => Promise<unknown>;
 
@@ -83,7 +86,8 @@ export function conversationImages(
         const answer = (await input.ask("gm:work:image-choice", {})) as HomeImageChoice;
         model = answer.model;
         // A home without `grok-pictures` leaves the Grok switch out and never
-        // showed its row, so Grok makes no picture under it.
+        // showed its row, so Grok makes no picture under it. An
+        // OpenRouter switch left out reads as off everywhere.
         return { ...answer.choice, grok: answer.choice.grok === true };
       } catch (error) {
         // i18n-exempt: a line in this computer's own log, read in English like its others
@@ -107,13 +111,16 @@ export function conversationImages(
         bind: (account) =>
           host.bind({
             backend: "pi",
-            provider: account.row === "grok" ? GROK_PROVIDER_ID : CODEX_PROVIDER_ID,
+            provider: IMAGE_ROW_PROVIDERS[account.row],
             accountId: account.id,
             ...(spec.binding.project !== undefined ? { project: spec.binding.project } : {}),
           }),
         open: host.factories.pi?.open,
         ...(here.grokUrl ? { grokUrl: here.grokUrl } : {}),
+        ...(here.openRouterUrl ? { openRouterUrl: here.openRouterUrl } : {}),
         model: () => model,
+        spendPaid: async () =>
+          ((await input.ask("gm:work:image-paid", {})) as { allowed?: boolean }).allowed === true,
         onPlanRefused: (account) => refusals.mark(account),
         recordUsage: ({ taskId: _task, ...spent }: { taskId: string } & SpentPicture) => {
           void input.ask("gm:work:image-usage", { ...spent }).catch((error: unknown) =>

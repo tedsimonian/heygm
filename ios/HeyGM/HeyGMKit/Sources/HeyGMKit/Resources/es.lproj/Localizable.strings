@@ -8285,6 +8285,8 @@
 "settingsImageGenerationGrokWhere" = "Las indicaciones y las imágenes van a xAI";
 "settingsImageGenerationHeading" = "Generación de imágenes";
 "settingsImageGenerationIntro" = "Los ayudantes crean imágenes con estas fuentes cuando su trabajo necesita una, como un icono, un sprite o una ilustración.";
+"settingsImageGenerationOpenrouterUses" = "Tu saldo de OpenRouter, cada imagen cuesta unos centavos";
+"settingsImageGenerationOpenrouterWhere" = "Las indicaciones y las imágenes van a OpenRouter y OpenAI, o a Google cuando OpenAI no está disponible";
 "settingsImageGenerationSaveFailed" = "No se pudo guardar la lista de generación de imágenes. Inténtalo de nuevo.";
 "settingsInnerAccounts" = "Cuentas de IA";
 "settingsInnerAccountsAbout" = "HeyGM usa el plan de IA que ya tienes.";
@@ -8880,7 +8882,7 @@
 "settingsPlaceWordsInbox" = "bandeja de entrada, notas, línea de comandos, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, atajos, teclas";
 "settingsPlaceWordsNotifications" = "notificaciones, alertas, avisos";
-"settingsPlaceWordsPaidJobLimit" = "arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego";
+"settingsPlaceWordsPaidJobLimit" = "arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego, imagen, ilustración";
 "settingsPlaceWordsPrivateDetails" = "privacidad, correo, dirección IP, clave, compartir pantalla, streaming, grabación, ocultar";
 "settingsPlaceWordsPurge" = "eliminar, borrar, limpiar, espacio en disco";
 "settingsPlaceWordsReset" = "empezar de nuevo, borrar, fábrica";

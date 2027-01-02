@@ -8577,6 +8577,8 @@ object PhoneMessages {
     fun `settingsImageGenerationGrokWhere`(): String = PhoneWords.format("settingsImageGenerationGrokWhere", listOf())
     fun `settingsImageGenerationHeading`(): String = PhoneWords.format("settingsImageGenerationHeading", listOf())
     fun `settingsImageGenerationIntro`(): String = PhoneWords.format("settingsImageGenerationIntro", listOf())
+    fun `settingsImageGenerationOpenrouterUses`(): String = PhoneWords.format("settingsImageGenerationOpenrouterUses", listOf())
+    fun `settingsImageGenerationOpenrouterWhere`(): String = PhoneWords.format("settingsImageGenerationOpenrouterWhere", listOf())
     fun `settingsImageGenerationSaveFailed`(): String = PhoneWords.format("settingsImageGenerationSaveFailed", listOf())
     fun `settingsInnerAccounts`(): String = PhoneWords.format("settingsInnerAccounts", listOf())
     fun `settingsInnerAccountsAbout`(): String = PhoneWords.format("settingsInnerAccountsAbout", listOf())

@@ -158,7 +158,8 @@ export class IntegrationsService {
   private readonly keeps: IntegrationPlaceKeeps;
   private readonly grants: PanelGrants;
   private readonly consent: CallConsent;
-  private readonly paid: PaidLimit;
+  /** The person's limit for paid jobs; a paid `generate_image` picture counts here too. */
+  readonly paid: PaidLimit;
   readonly keyHandOver: KeyHandOver;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
