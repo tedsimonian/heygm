@@ -15,7 +15,8 @@ import { pressKey } from "./windowKeys";
  *
  * - Promised result: while a helper builds the first version, the studio says
  *   a picture will come, shows one as soon as the game runs, keeps the earlier
- *   ones, and opens the helper's own copy to play before the job ends.
+ *   ones, and opens the helper's own copy to play before the job ends. No
+ *   model is asked for any of it.
  * - Data: one game; the journey saves the helper's files.
  * - Completion signal: the picture in the facts line.
  * - Platform prerequisites: none beyond the hermetic launcher.
@@ -80,6 +81,10 @@ test("the studio shows a game while it is built, and it can be played early", as
     await expect(tray).toHaveCount(0);
     await expect(fact).toBeFocused();
 
+    // The helper waits on its model from here on, so any new request would be the pictures'.
+    await expect.poll(() => launched.mockProvider?.heldRequests()).toBe(1);
+    const asked = launched.mockProvider?.requests();
+
     // The first version that runs.
     cpSync(first, join(copy, "game"), { recursive: true });
     await expect(fact).toHaveText(m.gameDiaryRuns(), { timeout: 40_000 });
@@ -113,6 +118,8 @@ test("the studio shows a game while it is built, and it can be played early", as
     await picture(page, "6-older");
     await pressKey(play, "Enter");
     await expect.poll(opened).toEqual([newest, newest]);
+    // Two pictures, and no model was asked: they cost no tokens.
+    expect(launched.mockProvider?.requests()).toBe(asked);
     await back.click();
     await expect(tray).toHaveCount(0);
 
