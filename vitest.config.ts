@@ -100,6 +100,9 @@ const isolatedUnit = [
   // shared worker may already hold through another file's import.
   "src/core/devices/joinedHome.test.ts",
   "src/core/devices/gms.test.ts",
+  // Cuts the power before each write by mocking node:fs, which a shared worker
+  // may already hold through the moved names' other importers.
+  "src/core/folderMove/olderNames.test.ts",
   // Holds the record open as a Windows program may by mocking node:fs, which
   // a shared worker may already hold through identity's other importers.
   "src/core/workMode/workRecordHeld.test.ts",
