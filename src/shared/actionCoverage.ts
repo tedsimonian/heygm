@@ -992,6 +992,11 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "Opens a card's file in the file viewer of the window the captain pressed View in",
   ],
+  "inf:game:editor-run": [
+    "window",
+    "Runs the game on the stage of the editor the person has open; nothing in the game is written",
+  ],
+  "inf:game:editor-run-close": ["window", "Takes the game off the stage of that editor"],
   "inf:cards:view-close": ["window", "Closes the file viewer of the window the captain is at"],
   "inf:plugins:view-kept-file": [
     "window",
