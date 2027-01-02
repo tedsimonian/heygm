@@ -1,3 +1,4 @@
+import { agreed } from "@shared/agree";
 import * as m from "@shared/i18n/messages.generated";
 import type { ResetAnswer } from "@shared/reset";
 import type { BrowserWindow } from "electron";
@@ -6,8 +7,8 @@ import { standaloneDocument } from "../savedDataRefusal";
 /**
  * A standalone screen shown when HeyGM cannot open, offering Reset
  * HeyGM (docs/reset.md, "Where a reset can start"): the screen's own
- * words and buttons, then the reset's question in place, with Keep
- * everything focused so Enter never resets. Like the hand-over, every button
+ * words and buttons, then the reset's question in place, which waits for the
+ * typed words. Like the hand-over, every button
  * is a form's submit button the window reads from its navigation; the page
  * runs no script of its own.
  */
@@ -29,6 +30,8 @@ export function screenActionOf(url: string): ScreenAction | undefined {
   }
   if (`${parsed.origin}/` !== SCREEN_ADDRESS) return undefined;
   const asked = parsed.searchParams.get("do");
+  // A reset nobody can undo waits for the typed words, as the box in Settings does (`AgreeDialog`).
+  if (asked === "reset" && !agreed(parsed.searchParams.get("words") ?? "")) return "ask";
   return ACTIONS.find((action) => action === asked);
 }
 
@@ -42,13 +45,17 @@ function escapeHtml(text: string): string {
 
 type Row = { action: ScreenAction; label: string; kind: "primary" | "secondary" | "danger" };
 
-function buttons(rows: readonly Row[], focus: ScreenAction): string {
-  return `<form class="actions" method="get" action="${SCREEN_ADDRESS}">${rows
+function buttons(rows: readonly Row[], focus?: ScreenAction): string {
+  return `<form class="actions" method="get" action="${SCREEN_ADDRESS}">${drawn(rows, focus)}</form>`;
+}
+
+function drawn(rows: readonly Row[], focus?: ScreenAction): string {
+  return rows
     .map(
       (row) =>
-        `<button type="submit" name="do" value="${row.action}" class="${row.kind}"${row.action === focus ? " autofocus" : ""}>${escapeHtml(row.label)}</button>`,
+        `<button type="submit" name="do" value="${row.action}" class="${row.kind}"${row.action === focus ? " autofocus" : ""}${row.action === "keep" ? " formnovalidate" : ""}>${escapeHtml(row.label)}</button>`,
     )
-    .join("")}</form>`;
+    .join("");
 }
 
 /** What the screen shows now. */
@@ -63,13 +70,15 @@ export function screenBody(view: ScreenView): string {
     <h1>${escapeHtml(m.settingsGeneralResetQuestion())}</h1>
     <p>${escapeHtml(m.settingsGeneralResetDeletes())}</p>
     <p>${escapeHtml(m.resetScreenKeeps())}</p>
-    ${buttons(
-      [
-        { action: "keep", label: m.settingsGeneralResetKeep(), kind: "secondary" },
+    <p class="gone">${escapeHtml(m.uiAgreeNote())}</p>
+    <form method="get" action="${SCREEN_ADDRESS}">
+      <label for="words">${escapeHtml(m.uiAgreeAsk({ phrase: m.uiAgreePhrase() }))}</label>
+      <input id="words" name="words" required autofocus autocomplete="off" spellcheck="false">
+      <div class="actions last-first">${drawn([
+        // First in the form, so Enter after the words answers with it.
         { action: "reset", label: m.settingsGeneralReset(), kind: "danger" },
-      ],
-      "keep",
-    )}</main>`;
+        { action: "keep", label: m.settingsGeneralResetKeep(), kind: "secondary" },
+      ])}</div></form></main>`;
   if (view.kind === "resetting")
     return `<main aria-label="${escapeHtml(m.settingsGeneralReset())}" aria-busy="true">
     <h1>${escapeHtml(m.settingsGeneralResetting())}</h1></main>`;
@@ -100,6 +109,11 @@ const SCREEN_CSS = `
   button.secondary:hover { background: var(--bg-3); }
   button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   .actions { margin-top: var(--space-5); }
+  .last-first { flex-direction: row-reverse; justify-content: flex-end; }
+  .gone { color: var(--danger); }
+  label { display: block; margin-top: var(--space-5); }
+  input { font: inherit; color: var(--fg-1); background: transparent; width: 100%; box-sizing: border-box; margin-top: var(--space-2); padding: 9px 14px; border: 2px solid var(--line-2); border-radius: var(--radius-m); }
+  input:focus { outline: none; box-shadow: var(--focus-ring); }
   button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
   button.danger:hover { background: var(--danger-dim); }
   .note { margin-top: 0; }

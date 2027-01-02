@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Type “{phrase}” to go on",
+  "uiAgreeMade": "“{name}” is deleted. To have it again, you have to make it again.",
+  "uiAgreeNote": "This can't be undone.",
+  "uiAgreePhrase": "I agree",
   "uiButtonPending": "Working...",
   "uiCallArmed": "Waiting for your yes",
   "uiCallConnecting": "Connecting…",
@@ -67,6 +71,8 @@
   "uiFileViewerUnreadable": "This file could not be shown. Save it to open it.",
   "uiFileViewerZoomIn": "Zoom in",
   "uiFileViewerZoomOut": "Zoom out",
+  "uiHoldHint": "Press and hold. A click asks first.",
+  "uiHoldKeep": "Keep holding…",
   "uiLogReaderClose": "Close the log",
   "uiLogReaderDone": "Done",
   "uiLogReaderFrom": "Log from {title}",

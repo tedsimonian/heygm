@@ -35,6 +35,7 @@ import { disposableCustody } from "../helpers/disposableCustody";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { regionShot } from "./pictures";
+import { agree } from "./safePress";
 import { savedText } from "./savedText";
 import {
   approvalTitle,
@@ -798,13 +799,7 @@ test("recovery controls keep files private and restore without replaying history
       history.getByRole("button", { name: m.settingsSecretsDeleteHistory(), exact: true }),
       "Enter",
     );
-    await expect(
-      history.getByRole("button", { name: SECRET_QUESTION_WORDS.keepHistory, exact: true }),
-    ).toBeFocused();
-    await pressKey(
-      history.getByRole("button", { name: SECRET_QUESTION_WORDS.deleteHistory, exact: true }),
-      "Enter",
-    );
+    await agree(page, "secret-history");
     await expect(section).toContainText(SECRET_QUESTION_WORDS.historyDeleted);
     await secretsArea(page, "copy");
     await pressKey(restore, "Enter");

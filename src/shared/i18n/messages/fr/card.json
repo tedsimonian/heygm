@@ -894,6 +894,8 @@
   "cardShareDetailsLead": "Chacune est masquée sur la page jusqu’à ce que vous l’affichiez.",
   "cardShareDetailsNone": "Aucune trouvée.",
   "cardShareEnd": "Mettre fin au lien",
+  "cardShareEndGone": "La page partagée, ses votes et ses notes sont supprimés. Le lien ne marche plus pour personne.",
+  "cardShareEndTitle": "Mettre fin à ce lien ?",
   "cardShareFirstWeek": "Pendant votre première semaine, les liens durent jusqu’à {days} jours et {links} peuvent être actifs ; ensuite, {fullLinks} liens d’une durée maximale de {fullDays} jours.",
   "cardShareFirstWeekGrows": "Jusqu’au {date}, les liens durent jusqu’à {days} jours et {links} peuvent être actifs ; ensuite, {fullLinks} liens d’une durée maximale de {fullDays} jours.",
   "cardShareHideHeading": "Mots à masquer",

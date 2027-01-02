@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { keepTyped, useTyped } from "../app/typedWords";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import type { HeadingRef } from "./GamePath";
 import { decide, useGamePath } from "./gamePathStore";
 import { fits, TextBox, useTalking } from "./TextBox";
@@ -191,16 +192,16 @@ function DecisionForm({
           {m.gameDecisionCancel()}
         </Button>
         <span className="gm-game-grow" />
-        <Button
-          type="button"
-          variant="secondary"
+        <HoldButton
           size="sm"
+          name="decision-remove"
+          asks={m.gameRemoveAsk()}
+          act={m.gameDecisionRemove()}
           disabled={busy}
-          data-game-decision-remove=""
-          onClick={() => void onSave({})}
+          onDone={() => void onSave({})}
         >
-          {m.gameDecisionRemove()}
-        </Button>
+          {m.gameRemoveHold()}
+        </HoldButton>
       </div>
     </form>
   );

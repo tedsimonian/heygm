@@ -1917,6 +1917,8 @@
     <string name="cardShareDetailsLead">كل واحدة منها مخفية في الصفحة حتى تُظهرها.</string>
     <string name="cardShareDetailsNone">لم يُعثر على شيء.</string>
     <string name="cardShareEnd">إنهاء الرابط</string>
+    <string name="cardShareEndGone">ستُحذف الصفحة المشتركة وأصواتها وملاحظاتها. ويتوقف الرابط عن العمل لكل من لديه.</string>
+    <string name="cardShareEndTitle">هل تريد إنهاء هذا الرابط؟</string>
     <string name="cardShareFirstWeek">في أسبوعك الأول، تدوم الروابط مدة أقصاها %1$s من الأيام، ويمكن أن يكون %4$s منها مفتوحًا في وقت واحد؛ وبعده، %3$s من الروابط تدوم مدة أقصاها %2$s من الأيام.</string>
     <string name="cardShareFirstWeekGrows">حتى %1$s، تدوم الروابط مدة أقصاها %2$s من الأيام، ويمكن أن يكون %5$s منها مفتوحًا في وقت واحد؛ ثم %4$s من الروابط تدوم مدة أقصاها %3$s من الأيام.</string>
     <string name="cardShareHideHeading">كلمات للإخفاء</string>
@@ -3737,6 +3739,8 @@
     <string name="gameFirstVersionTask">النسخة الأولى من %1$s</string>
     <string name="gameFirstWait">أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.</string>
     <string name="gameFolderRefused">لا يمكنني الكتابة في %1$s لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.</string>
+    <string name="gameForgetAsk">هل تريد نسيانه؟</string>
+    <string name="gameForgetHold">اضغط مطولًا للنسيان</string>
     <string name="gameFoundAdds">أضيف مجلدًا واحدًا باسم “game” لملاحظاتنا، وأحتفظ بسجل إن لم يكن لمشروعك سجل. تبقى ملفاتك كما هي.</string>
     <string name="gameFoundEngine">تستخدم %1$s.</string>
     <string name="gameFoundNoEngine">لا أعرف بماذا بُنيت. لا بأس.</string>
@@ -4135,6 +4139,10 @@
     <string name="gameReleasedSay">لعبتي صدرت</string>
     <string name="gameReleasedTitle">هل صدرت لعبتك؟</string>
     <string name="gameReleasedWhy">أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.</string>
+    <string name="gameRemoveAsk">هل تريد إزالته؟</string>
+    <string name="gameRemoveAskName">هل تريد إزالة %1$s؟</string>
+    <string name="gameRemoveHold">اضغط مطولًا للإزالة</string>
+    <string name="gameRemoveHoldName">اضغط مطولًا لإزالة %1$s</string>
     <string name="gameRetryHint">تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.</string>
     <string name="gameRetryTitle">ماذا يحدث عندما يفشل اللاعب؟</string>
     <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.</string>
@@ -4186,6 +4194,8 @@
     <string name="gameSkillRelease">إصدار لعبة</string>
     <string name="gameSkip">تخطٍّ الآن</string>
     <string name="gameSkipStep">تابع بدون هذه الخطوة</string>
+    <string name="gameSkipStepAsk">هل تتابع بدون «%1$s»؟</string>
+    <string name="gameSkipStepHold">اضغط مطولًا للمتابعة بدون هذه الخطوة</string>
     <string name="gameSmallExample">القفزة منخفضة جدًا</string>
     <string name="gameSmallHint">ينجزه ذكاء اصطناعي عادي فورًا. للأمور الكبيرة، تحدث مع GM.</string>
     <string name="gameSmallLabel">ما الشيء الصغير الذي يجب تغييره؟</string>
@@ -4686,7 +4696,6 @@
     <string name="integrationsGoogleOtherAccountGone">انتهى تسجيل الدخول هذا. سجّل الدخول مرة أخرى لإضافة الحساب.</string>
     <string name="integrationsGoogleOtherAccountLead">سجّلت الدخول باسم %1$s في صفحة Google، لذا يبقى %2$s كما هو. هل تريد إضافة %1$s كحساب Google آخر؟</string>
     <string name="integrationsGoogleOtherAccountNotNow">ليس الآن</string>
-    <string name="integrationsGoogleRemoveCancel">إلغاء</string>
     <string name="integrationsGoogleRemoveOthers">إزالة %1$s تحذف أيضًا محتوى Google الذي قرأه GM والمساعدون عبر حسابات Google الأخرى لديك.</string>
     <string name="integrationsGoogleServiceCalendar">التقويم</string>
     <string name="integrationsGoogleServiceDocs">المستندات</string>
@@ -4815,6 +4824,8 @@
     <string name="integrationsMcpWindowsOpensWithApp">لا يشغّل Windows الملف %1$s بمفرده: ضع قبله البرنامج الذي يشغّله، مثل node.exe لملف JavaScript أو python.exe لملف Python.</string>
     <string name="integrationsPlaceChanges">أي إضافة أو تغيير في %1$s</string>
     <string name="integrationsPlaceRemovals">أي حذف في %1$s</string>
+    <string name="integrationsRemoveGone">يسجّل HeyGM الخروج ويحذف كل ما قرأه GM والمساعدون من خلاله حتى الآن.</string>
+    <string name="integrationsRemoveTitle">هل تريد إزالة %1$s؟</string>
     <string name="integrationsSignInAgain">فتح الصفحة مرة أخرى</string>
     <string name="integrationsSignInCancel">إلغاء</string>
     <string name="integrationsSignInCancelled">أُلغي تسجيل الدخول.</string>
@@ -5916,12 +5927,14 @@
     <string name="panelRemoveCancel">إلغاء</string>
     <string name="panelRemoveConfirm">إزالة</string>
     <string name="panelRemoveFailed">تعذّرت إزالة %1$s.</string>
+    <string name="panelRemoveGone">تُحذف بياناتها المحفوظة أيضًا.</string>
+    <string name="panelRemoveGoneAdded">تُحذف بياناتها المحفوظة، وإضافتها مجددًا تسألك من جديد.</string>
     <string name="panelRemoveNamed">إزالة %1$s</string>
     <string name="panelRemoveOk">حسنًا</string>
-    <string name="panelRemoveQuestion">إزالة %1$s؟ تُحذف بياناتها المحفوظة أيضًا.</string>
-    <string name="panelRemoveQuestionAdded">إزالة %2$s من %1$s؟ تُحذف بياناتها المحفوظة، وإضافتها مجددًا تسألك من جديد.</string>
     <string name="panelRemoveQuestionAddedShared">إزالة %2$s من %1$s؟ تبقى بياناتها المحفوظة مع اللوحة الأخرى، وستُسأل مجددًا عند إضافتها.</string>
     <string name="panelRemoveQuestionShared">إزالة %1$s؟ تبقى بياناتها المحفوظة مع اللوحة الأخرى.</string>
+    <string name="panelRemoveTitle">إزالة %1$s؟</string>
+    <string name="panelRemoveTitleAdded">إزالة %2$s من %1$s؟</string>
     <string name="panelRemoveZone">أفلِت هنا للإزالة</string>
     <string name="panelRemoving">جارٍ الإزالة...</string>
     <string name="panelRetry">إعادة المحاولة</string>
@@ -9234,7 +9247,9 @@
         <item quantity="other">يعمل نحو %1$s مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</item>
     </plurals>
     <string name="settingsAutomationDelete">حذف</string>
+    <string name="settingsAutomationDeleteAsk">هل تريد حذف «%1$s»؟</string>
     <string name="settingsAutomationDeleteForGood">حذف نهائي</string>
+    <string name="settingsAutomationDeleteGoes">يحذف HeyGM هذه المهمة مع إعداداتها وملاحظاتها، ولن تعمل مرة أخرى.</string>
     <string name="settingsAutomationDeliveryCancelled">أُلغيت</string>
     <string name="settingsAutomationDeliveryHandled">عولجت</string>
     <string name="settingsAutomationDeliveryRetrying">إعادة المحاولة</string>
@@ -12052,6 +12067,7 @@
     <string name="settingsSharingTerms">الشروط</string>
     <string name="settingsSharingUpdateCheck">سواء كانت التقارير مفعّلة أم لا، يعدّ فحص الإصدار الجديد هذا الحاسوب مرة في اليوم ومرة في الشهر. لا يحمل اسمًا ولا معرّفًا.</string>
     <string name="settingsSharingWhatWouldLeave">ما الذي سيخرج من %1$s</string>
+    <string name="settingsSignInAgainAfter">لاستخدامه مجددًا، ستسجّل الدخول من جديد.</string>
     <string name="settingsSoundAmbientMusic">الموسيقى</string>
     <string name="settingsSoundAmbientMusicDescription">موسيقى هادئة أثناء عملك. ترنّ عندما ينتظرك شيء.</string>
     <string name="settingsSoundHeading">الصوت</string>
@@ -14527,6 +14543,10 @@
     <string name="timelineConversationStarted">بدأت المحادثة.</string>
     <string name="trayOpen">فتح HeyGM</string>
     <string name="trayQuit">إنهاء HeyGM</string>
+    <string name="uiAgreeAsk">اكتب «%1$s» للمتابعة</string>
+    <string name="uiAgreeMade">سيُحذف «%1$s». لاستعادته عليك أن تصنعه من جديد.</string>
+    <string name="uiAgreeNote">لا يمكن التراجع عن هذا.</string>
+    <string name="uiAgreePhrase">أوافق</string>
     <string name="uiButtonPending">جارٍ العمل...</string>
     <string name="uiCallArmed">بانتظار موافقتك</string>
     <string name="uiCallConnecting">جارٍ الاتصال…</string>
@@ -14604,6 +14624,8 @@
     <string name="uiFileViewerUnreadable">تعذّر عرض هذا الملف. احفظه لتفتحه.</string>
     <string name="uiFileViewerZoomIn">تكبير</string>
     <string name="uiFileViewerZoomOut">تصغير</string>
+    <string name="uiHoldHint">اضغط مطولًا. النقرة تسأل أولًا.</string>
+    <string name="uiHoldKeep">استمر في الضغط…</string>
     <string name="uiLogReaderClose">إغلاق سجل التشغيل</string>
     <string name="uiLogReaderDone">تم</string>
     <string name="uiLogReaderFrom">سجل التشغيل من %1$s</string>

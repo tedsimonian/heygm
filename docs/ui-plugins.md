@@ -1986,10 +1986,14 @@ a remove zone shows above the message box,
 as wide as it (`removeZoneAbove`,
 `src/renderer/src/plugins/panelDrag.ts`);
 over it the zone names the panel and the ghost and line go,
-and letting go there puts the panel back and asks in the zone's place (`PanelRemoveBar.tsx`). ⌫ or Delete on the panel's chevron asks the same,
-and a Settings → Panels row asks in the row from its Remove button or ⌫.
-The question's Cancel has focus,
-Escape or a press outside it closes it,
+and letting go there puts the panel back and asks. ⌫ or Delete on the panel's chevron asks the same,
+and so does a Settings → Panels row from its Remove button or ⌫.
+The saved data goes with the panel,
+so the box waits for typed words (`RemoveBox` in `RemoveQuestion.tsx`).
+Where another panel keeps the saved data,
+a question in the zone's place (`PanelRemoveBar.tsx`) or in the row asks,
+with Cancel focused,
+and Escape or a press outside it closes it,
 and only its Remove removes,
 through the one step every door takes (`stepRemove`,
 `panelRemoveFlow.ts`) and the core's one removal (`gm:plugins:remove`,

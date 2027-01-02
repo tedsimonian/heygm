@@ -3,6 +3,7 @@ import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useRef } from "react";
 import { IconButton } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 
 /** A file the person added; one on this computer stays where it is. */
 export type AddedFile = {
@@ -120,9 +121,12 @@ export function useFilePicker(onFiles: (files: File[]) => void) {
 /** Added files, each with its picture and a way to take it out again. */
 export function FileChips({
   files,
+  hold = false,
   onRemove,
 }: {
   files: readonly { id: string; name: string; picture?: string | undefined; note?: string }[];
+  /** The files are the game's own, so taking one out is held (`HoldButton`), not clicked. */
+  hold?: boolean;
   onRemove: (id: string) => void;
 }) {
   if (files.length === 0) return null;
@@ -133,9 +137,22 @@ export function FileChips({
           {picture ? <img src={picture} alt="" /> : <i className="gm-game-paper" />}
           <span title={name}>{name}</span>
           {note && <small>{note}</small>}
-          <IconButton label={m.uiVoiceRemove({ name })} size={32} onClick={() => onRemove(id)}>
-            ×
-          </IconButton>
+          {hold ? (
+            <HoldButton
+              size="sm"
+              name="file-remove"
+              label={m.gameRemoveHoldName({ name })}
+              asks={m.gameRemoveAskName({ name })}
+              act={m.gameDecisionRemove()}
+              onDone={() => onRemove(id)}
+            >
+              ×
+            </HoldButton>
+          ) : (
+            <IconButton label={m.uiVoiceRemove({ name })} size={32} onClick={() => onRemove(id)}>
+              ×
+            </IconButton>
+          )}
         </li>
       ))}
     </ul>

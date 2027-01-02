@@ -160,7 +160,9 @@
     "other": "يعمل نحو {count} مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء."
   },
   "settingsAutomationDelete": "حذف",
+  "settingsAutomationDeleteAsk": "هل تريد حذف «{name}»؟",
   "settingsAutomationDeleteForGood": "حذف نهائي",
+  "settingsAutomationDeleteGoes": "يحذف HeyGM هذه المهمة مع إعداداتها وملاحظاتها، ولن تعمل مرة أخرى.",
   "settingsAutomationDeliveryCancelled": "أُلغيت",
   "settingsAutomationDeliveryHandled": "عولجت",
   "settingsAutomationDeliveryRetrying": "إعادة المحاولة",
@@ -3029,6 +3031,7 @@
   "settingsSharingTerms": "الشروط",
   "settingsSharingUpdateCheck": "سواء كانت التقارير مفعّلة أم لا، يعدّ فحص الإصدار الجديد هذا الحاسوب مرة في اليوم ومرة في الشهر. لا يحمل اسمًا ولا معرّفًا.",
   "settingsSharingWhatWouldLeave": "ما الذي سيخرج من {place}",
+  "settingsSignInAgainAfter": "لاستخدامه مجددًا، ستسجّل الدخول من جديد.",
   "settingsSoundAmbientMusic": "الموسيقى",
   "settingsSoundAmbientMusicDescription": "موسيقى هادئة أثناء عملك. ترنّ عندما ينتظرك شيء.",
   "settingsSoundHeading": "الصوت",

@@ -1,6 +1,7 @@
 import type { SecretsView } from "@shared/secrets";
 import { useLayoutEffect, useRef } from "react";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 
 type Question = NonNullable<SecretsView["question"]>;
 
@@ -8,7 +9,8 @@ type Question = NonNullable<SecretsView["question"]>;
  * The question Secrets asks on the row it is about (docs/secrets.md, "Asking
  * in place"; design skill `components/secrets/SecretsTab`): its title, its
  * sentences, then Keep, which has focus so Enter never confirms, and the
- * danger answer. Both answers send the one-time pass the host made for them;
+ * danger answer. Forgetting a secret or deleting the history cannot come back,
+ * so those two open the box that waits for typed words (`AgreeDialog`). Both answers send the one-time pass the host made for them;
  * the page never decides by itself. Used in Settings -> Secrets and under the
  * switch in Settings -> Devices, the same way Remove project asks.
  */
@@ -35,6 +37,24 @@ export function SecretQuestion({
     keep.current.focus();
     focusedPass.current = keepPass;
   }, [answering, keepPass]);
+  // A forgotten secret and a deleted history are gone for good; every other answer can be set again.
+  if (question.about.kind === "forget" || question.about.kind === "history")
+    return (
+      <>
+        {/* The box draws over the window; this marks the row it is about. */}
+        <span hidden data-secret-question={question.about.kind} />
+        <AgreeDialog
+          name={`secret-${question.about.kind}`}
+          title={question.title}
+          lines={question.lines}
+          act={question.confirm.label}
+          back={question.keep.label}
+          pending={answering}
+          onAct={() => onAnswer(question.confirm.pass, true)}
+          onClose={() => onAnswer(keepPass, false)}
+        />
+      </>
+    );
   return (
     <div
       data-secret-question={question.about.kind}

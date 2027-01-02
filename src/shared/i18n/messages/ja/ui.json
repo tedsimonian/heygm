@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "続けるには「{phrase}」と入力してください",
+  "uiAgreeMade": "「{name}」は削除されます。また使うには作り直しが必要です。",
+  "uiAgreeNote": "この操作は元に戻せません。",
+  "uiAgreePhrase": "同意します",
   "uiButtonPending": "処理中...",
   "uiCallArmed": "許可待ち",
   "uiCallConnecting": "接続中…",
@@ -64,6 +68,8 @@
   "uiFileViewerUnreadable": "このファイルを表示できませんでした。保存して開いてください。",
   "uiFileViewerZoomIn": "拡大",
   "uiFileViewerZoomOut": "縮小",
+  "uiHoldHint": "長押しします。クリックだと先に確認します。",
+  "uiHoldKeep": "そのまま長押し…",
   "uiLogReaderClose": "ログを閉じる",
   "uiLogReaderDone": "完了",
   "uiLogReaderFrom": "{title} のログ",

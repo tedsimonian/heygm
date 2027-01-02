@@ -97,8 +97,8 @@ test("Cancel backs out of Reset to starting levels without resetting, by pointer
   const confirm = models.getByRole("button", { name: STARTING_LEVELS_RESET.confirm, exact: true });
   const cancel = models.getByRole("button", { name: STARTING_LEVELS_RESET.cancel, exact: true });
   const note = models.getByText(STARTING_LEVELS_RESET.note, { exact: true });
-  /** The reset button, whatever it reads; it is one element armed or not. */
-  const resetElement = reset.element() as HTMLButtonElement;
+  /** The reset button as it stands now; the question takes its place while it asks. */
+  const resetElement = () => reset.element() as HTMLButtonElement;
 
   // Section: the pointer arms the reset, and Cancel puts it back unpressed.
   await userEvent.click(reset);
@@ -110,11 +110,11 @@ test("Cancel backs out of Reset to starting levels without resetting, by pointer
   expect(confirm.query()).toBeNull();
   expect(cancel.query()).toBeNull();
   expect(note.query()).toBeNull();
-  expect(document.activeElement).toBe(resetElement);
+  expect(document.activeElement).toBe(resetElement());
   expect(bridge.requests("gm:models:slots:reset")).toEqual([]);
 
   // Section: the keyboard arms it, reaches Cancel with Tab, and gets focus back on the reset.
-  resetElement.focus();
+  resetElement().focus();
   await userEvent.keyboard("{Enter}");
   await expect.element(confirm).toBeVisible();
   await userEvent.tab();
@@ -122,8 +122,8 @@ test("Cancel backs out of Reset to starting levels without resetting, by pointer
   await userEvent.keyboard("{Enter}");
   await expect.element(reset).toBeVisible();
   expect(cancel.query()).toBeNull();
-  expect(document.activeElement).toBe(resetElement);
-  expect(resetElement.matches(":focus-visible")).toBe(true);
+  expect(document.activeElement).toBe(resetElement());
+  expect(resetElement().matches(":focus-visible")).toBe(true);
   expect(bridge.requests("gm:models:slots:reset")).toEqual([]);
 
   // Section: Confirm reset still resets, once.

@@ -13,6 +13,7 @@ import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { redirectGitClone } from "./homeFixtures";
 import { launchApp } from "./launch";
 import { openAddProject, openProject, projectLine } from "./projects";
+import { hold } from "./safePress";
 import { openSettingsPlace } from "./settingsPlaces";
 
 // Optional task evidence export is outside the working copy, like the host's evidence folder.
@@ -179,8 +180,9 @@ test("adds a removed project back from its address by linking the folder it left
     writeFileSync(join(first.path, "draft.md"), "not committed yet\n");
 
     const line = page.locator("[data-remove-project]");
-    await line.getByRole("button", { name: `Remove ${first.name}` }).click();
-    await line.getByRole("button", { name: "Remove", exact: true }).click();
+    // Held, it goes at once; a click asks first, as above.
+    await hold(line.getByRole("button", { name: `Remove ${first.name}` }));
+    await expect(line).toHaveCount(0);
     await expect(projectLine(page, first.id)).toHaveCount(0);
     expect(existsSync(join(first.path, "draft.md"))).toBe(true);
 

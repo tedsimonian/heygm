@@ -11,6 +11,7 @@ import { useId, useState } from "react";
 import { create } from "zustand";
 import type { RowMenuItem } from "../design";
 import { Button, Input } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { SettingError } from "./settingRows";
 
 /**
@@ -296,15 +297,17 @@ export function AllowanceReaderSheet({
               {m.settingsReaderSave()}
             </Button>
             {account.allowanceReader !== undefined && (
-              <Button
+              <HoldButton
+                name="allowance-reader"
+                type="button"
                 variant="danger"
                 size="sm"
                 pending={saving}
                 data-reader-action="remove"
-                onClick={() => save(null)}
+                onDone={() => save(null)}
               >
                 {m.settingsReaderRemove()}
-              </Button>
+              </HoldButton>
             )}
             <Button
               variant="ghost"

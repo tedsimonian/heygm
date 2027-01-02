@@ -67,7 +67,7 @@ const nameColor = (id: string) =>
   getComputedStyle(row(id).querySelector(".gm-devices-name") as Element).color;
 const buttons = (id: string) =>
   [...row(id).querySelectorAll("button")].map((each) => ({
-    text: each.textContent,
+    text: each.innerText,
     name: each.getAttribute("aria-label"),
   }));
 

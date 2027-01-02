@@ -1,4 +1,6 @@
+import * as m from "@shared/i18n/messages.generated";
 import { expect } from "vitest";
+import { userEvent } from "vitest/browser";
 
 /**
  * The bounded enumeration both panel removal doors share
@@ -15,6 +17,14 @@ const LONGEST = 3;
 /** Lets the window draw and run its effects, as a person's next input always does. */
 export async function settle(): Promise<void> {
   await new Promise((done) => requestAnimationFrame(() => setTimeout(done, 0)));
+}
+
+/** Types the words the box asks for and presses its Remove, as a person does; nothing where no box asks. */
+export async function agree(box: HTMLElement | null): Promise<void> {
+  const field = box?.querySelector<HTMLInputElement>("[data-agree-words]");
+  if (!box || !field || field.disabled) return;
+  await userEvent.fill(field, m.uiAgreePhrase());
+  box.querySelector<HTMLButtonElement>("[data-agree-act]")?.click();
 }
 
 function* every<T>(inputs: readonly T[], length: number): Generator<T[]> {

@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "Cada um fica oculto na página até você mostrá-lo.";
 "cardShareDetailsNone" = "Nenhum encontrado.";
 "cardShareEnd" = "Encerrar link";
+"cardShareEndGone" = "A página compartilhada, os votos e as notas são excluídos. O link para de funcionar para todos que o têm.";
+"cardShareEndTitle" = "Encerrar este link?";
 "cardShareFirstWeek" = "Na sua primeira semana, os links duram até %1$@ dias e %4$@ podem ficar abertos; depois, %3$@ links de até %2$@ dias.";
 "cardShareFirstWeekGrows" = "Até %1$@, os links duram até %2$@ dias e %5$@ podem ficar abertos; depois, %4$@ links de até %3$@ dias.";
 "cardShareHideHeading" = "Palavras a ocultar";
@@ -2862,6 +2864,8 @@
 "gameFirstVersionTask" = "Primeira versão de %1$@";
 "gameFirstWait" = "Primeiro desenho algumas perguntas para você, o que pode levar 10 minutos. Depois das suas respostas, construo o jogo.";
 "gameFolderRefused" = "Não posso gravar em %1$@, porque é um link ou um arquivo. Renomeie e tente de novo.";
+"gameForgetAsk" = "Esquecer?";
+"gameForgetHold" = "Segure para esquecer";
 "gameFoundAdds" = "Eu adiciono uma pasta chamada “game” para nossas notas e guardo um histórico se o seu projeto não tiver. Seus arquivos ficam como estão.";
 "gameFoundEngine" = "Ele usa %1$@.";
 "gameFoundNoEngine" = "Não sei com o que foi feito. Tudo bem.";
@@ -3252,6 +3256,10 @@
 "gameReleasedSay" = "Meu jogo saiu";
 "gameReleasedTitle" = "Seu jogo já saiu?";
 "gameReleasedWhy" = "Faça você os últimos passos na loja. O GM orienta e nunca publica por você.";
+"gameRemoveAsk" = "Remover?";
+"gameRemoveAskName" = "Remover %1$@?";
+"gameRemoveHold" = "Segure para remover";
+"gameRemoveHoldName" = "Segure para remover %1$@";
 "gameRetryHint" = "A carta sai voando, mas agora o jardim tem uma luz a menos.";
 "gameRetryTitle" = "O que acontece quando alguém falha?";
 "gameRetryWhy" = "E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.";
@@ -3295,6 +3303,8 @@
 "gameSkillRelease" = "Lançar um jogo";
 "gameSkip" = "Pular por enquanto";
 "gameSkipStep" = "Seguir sem esta etapa";
+"gameSkipStepAsk" = "Seguir sem %1$@?";
+"gameSkipStepHold" = "Segure para seguir sem esta etapa";
 "gameSmallExample" = "O pulo é baixo demais";
 "gameSmallHint" = "Uma IA simples faz isso na hora. Para algo grande, fale com o GM.";
 "gameSmallLabel" = "Que coisa pequena deve mudar?";
@@ -3755,7 +3765,6 @@
 "integrationsGoogleOtherAccountGone" = "Esse login expirou. Entre novamente para adicionar a conta.";
 "integrationsGoogleOtherAccountLead" = "Você entrou como %1$@ na página do Google, então %2$@ continua como estava. Adicionar %1$@ como outra conta do Google?";
 "integrationsGoogleOtherAccountNotNow" = "Agora não";
-"integrationsGoogleRemoveCancel" = "Cancelar";
 "integrationsGoogleRemoveOthers" = "Remover %1$@ também exclui o conteúdo do Google que seu GM e seus ajudantes leram pelas suas outras contas do Google.";
 "integrationsGoogleServiceCalendar" = "Agenda";
 "integrationsGoogleServiceDocs" = "Documentos";
@@ -3860,6 +3869,8 @@
 "integrationsMcpWindowsOpensWithApp" = "O Windows não inicia %1$@ sozinho: coloque antes dele o programa que o executa, como node.exe para um arquivo JavaScript ou python.exe para um arquivo Python.";
 "integrationsPlaceChanges" = "Qualquer adição ou alteração em %1$@";
 "integrationsPlaceRemovals" = "Qualquer remoção em %1$@";
+"integrationsRemoveGone" = "O HeyGM sai da conta e exclui o que o GM e os ajudantes leram por ela até agora.";
+"integrationsRemoveTitle" = "Remover %1$@?";
 "integrationsSignInAgain" = "Abrir a página de novo";
 "integrationsSignInCancel" = "Cancelar";
 "integrationsSignInCancelled" = "O login foi cancelado.";
@@ -4689,12 +4700,14 @@
 "panelRemoveCancel" = "Cancelar";
 "panelRemoveConfirm" = "Remover";
 "panelRemoveFailed" = "Não foi possível remover %1$@.";
+"panelRemoveGone" = "Os dados salvos dele também são apagados.";
+"panelRemoveGoneAdded" = "Os dados salvos dele são apagados, e adicioná-lo de novo pergunta a você outra vez.";
 "panelRemoveNamed" = "Remover %1$@";
 "panelRemoveOk" = "OK";
-"panelRemoveQuestion" = "Remover %1$@? Os dados salvos dele também são apagados.";
-"panelRemoveQuestionAdded" = "Remover %2$@ de %1$@? Os dados salvos dele são apagados, e adicioná-lo de novo pergunta a você outra vez.";
 "panelRemoveQuestionAddedShared" = "Remover %2$@ de %1$@? Os dados salvos permanecem no outro painel. Ao adicioná-lo de novo, você precisará confirmar outra vez.";
 "panelRemoveQuestionShared" = "Remover %1$@? Os dados salvos permanecem no outro painel.";
+"panelRemoveTitle" = "Remover %1$@?";
+"panelRemoveTitleAdded" = "Remover %2$@ de %1$@?";
 "panelRemoveZone" = "Solte aqui para remover";
 "panelRemoving" = "Removendo...";
 "panelRetry" = "Tentar de novo";
@@ -7143,7 +7156,9 @@
 "settingsAutomationCost" = "Custo";
 "settingsAutomationCostOnce" = "Executa uma vez, como um turno do seu GM.";
 "settingsAutomationDelete" = "Excluir";
+"settingsAutomationDeleteAsk" = "Excluir “%1$@”?";
 "settingsAutomationDeleteForGood" = "Excluir de vez";
+"settingsAutomationDeleteGoes" = "O HeyGM exclui este trabalho com os ajustes e as notas, e ele nunca mais será executado.";
 "settingsAutomationDeliveryCancelled" = "Cancelada";
 "settingsAutomationDeliveryHandled" = "Tratada";
 "settingsAutomationDeliveryRetrying" = "Tentando de novo";
@@ -9553,6 +9568,7 @@
 "settingsSharingTerms" = "Os termos";
 "settingsSharingUpdateCheck" = "Com relatórios ligados ou não, a busca por uma nova versão conta este computador uma vez por dia e uma vez por mês. Ela não leva nome nem ID.";
 "settingsSharingWhatWouldLeave" = "O que sairia de %1$@";
+"settingsSignInAgainAfter" = "Para usar de novo, é preciso entrar outra vez.";
 "settingsSoundAmbientMusic" = "Música";
 "settingsSoundAmbientMusicDescription" = "Música calma enquanto você trabalha. Ela toca um sinal quando algo espera por você.";
 "settingsSoundHeading" = "Som";
@@ -11572,6 +11588,10 @@
 "timelineConversationStarted" = "A conversa começou.";
 "trayOpen" = "Abrir o HeyGM";
 "trayQuit" = "Encerrar o HeyGM";
+"uiAgreeAsk" = "Digite “%1$@” para continuar";
+"uiAgreeMade" = "“%1$@” será excluído. Para ter de novo, é preciso criar outra vez.";
+"uiAgreeNote" = "Isso não pode ser desfeito.";
+"uiAgreePhrase" = "Concordo";
 "uiButtonPending" = "Trabalhando...";
 "uiCallArmed" = "Aguardando sua permissão";
 "uiCallConnecting" = "Conectando…";
@@ -11625,6 +11645,8 @@
 "uiFileViewerUnreadable" = "Não foi possível mostrar este arquivo. Salve-o para abri-lo.";
 "uiFileViewerZoomIn" = "Ampliar";
 "uiFileViewerZoomOut" = "Reduzir";
+"uiHoldHint" = "Pressione e segure. Um clique pergunta primeiro.";
+"uiHoldKeep" = "Continue segurando…";
 "uiLogReaderClose" = "Fechar o log";
 "uiLogReaderDone" = "Concluído";
 "uiLogReaderFrom" = "Log de %1$@";

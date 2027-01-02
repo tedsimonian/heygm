@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "اكتب «{phrase}» للمتابعة",
+  "uiAgreeMade": "سيُحذف «{name}». لاستعادته عليك أن تصنعه من جديد.",
+  "uiAgreeNote": "لا يمكن التراجع عن هذا.",
+  "uiAgreePhrase": "أوافق",
   "uiButtonPending": "جارٍ العمل...",
   "uiCallArmed": "بانتظار موافقتك",
   "uiCallConnecting": "جارٍ الاتصال…",
@@ -79,6 +83,8 @@
   "uiFileViewerUnreadable": "تعذّر عرض هذا الملف. احفظه لتفتحه.",
   "uiFileViewerZoomIn": "تكبير",
   "uiFileViewerZoomOut": "تصغير",
+  "uiHoldHint": "اضغط مطولًا. النقرة تسأل أولًا.",
+  "uiHoldKeep": "استمر في الضغط…",
   "uiLogReaderClose": "إغلاق سجل التشغيل",
   "uiLogReaderDone": "تم",
   "uiLogReaderFrom": "سجل التشغيل من {title}",

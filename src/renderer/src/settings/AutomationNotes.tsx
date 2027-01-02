@@ -8,6 +8,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { KeyedText } from "../cards/TaskKey";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { messageOf, NOTE_STYLE, PromptBox, TEXTAREA_STYLE } from "./automationParts";
 import { ROW_GAP, SettingError } from "./settingRows";
@@ -103,15 +104,16 @@ export function AutomationNotes({ rule }: { rule: AutomationRule }) {
             {m.settingsAutomationNotesSave()}
           </Button>
           {standing && (
-            <Button
+            <HoldButton
+              name="automation-notes"
               type="button"
               variant="ghost"
               disabled={busy}
-              onClick={() => void save("")}
+              onDone={() => void save("")}
               data-automation-notes-clear
             >
               {m.settingsAutomationNotesClear()}
-            </Button>
+            </HoldButton>
           )}
           <span style={{ flex: 1 }} />
           <span

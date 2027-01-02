@@ -8,6 +8,7 @@ import {
 } from "@shared/keptFiles";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { focusWithRing } from "../design/focus";
 import { InfoMark } from "./InfoMark";
 import { SettingRow } from "./settingRows";
@@ -36,8 +37,8 @@ type Asking = { kind: "shorter"; length: KeptFilesLength; count: number } | { ki
  * task data (docs/task-retention.md, "Keeping working files longer";
  * an earlier task): how long a closed task's evidence, temporary folder and
  * scratch stay, what is kept now on each computer, the folder, and Remove. A shorter time
- * that would delete kept files, and Remove, ask once on the row itself,
- * with the choice that keeps them focused so Enter never deletes.
+ * that would delete kept files, and Remove, ask in the box for what
+ * cannot be undone (`AgreeDialog`).
  */
 export function KeptFilesRow({ remote }: { remote: boolean }) {
   const save = useSettingSave(() => window.heygm.retention.keptFiles());
@@ -47,7 +48,6 @@ export function KeptFilesRow({ remote }: { remote: boolean }) {
   const [computers, setComputers] = useState<KeptFilesComputers | null>(null);
   const [asking, setAsking] = useState<Asking | null>(null);
   const [opening, setOpening] = useState<string | null>(null);
-  const keep = useRef<HTMLButtonElement>(null);
   const lengthRef = useRef<HTMLSelectElement>(null);
   const removeRef = useRef<HTMLButtonElement>(null);
   // Where focus goes back when the question closes: the control that asked it.
@@ -68,10 +68,7 @@ export function KeptFilesRow({ remote }: { remote: boolean }) {
     };
   }, [view]);
   useLayoutEffect(() => {
-    if (asking) {
-      if (keep.current) focusWithRing(keep.current);
-      return;
-    }
+    if (asking) return;
     const from = answered.current;
     answered.current = null;
     if (!from) return;
@@ -134,90 +131,82 @@ export function KeptFilesRow({ remote }: { remote: boolean }) {
   const keptAnywhere = (view?.tasks ?? 0) > 0 || others.length > 0;
 
   return (
-    <SettingRow
-      id="kept-working-files"
-      error={save.error ?? opening}
-      title={m.settingsGeneralKeptFiles()}
-      titleTag={<InfoMark words={m.settingsGeneralKeptFilesDescription()} />}
-      description={held.map((line) => (
-        <span key={line} data-kept-files-held="" style={{ display: "block" }}>
-          {line}
-        </span>
-      ))}
-      detail={
-        asking ? (
-          <div
-            data-kept-files-question=""
-            style={{ display: "grid", gap: "var(--space-2)", marginBlockStart: "var(--space-3)" }}
+    <>
+      <SettingRow
+        id="kept-working-files"
+        error={save.error ?? opening}
+        title={m.settingsGeneralKeptFiles()}
+        titleTag={<InfoMark words={m.settingsGeneralKeptFilesDescription()} />}
+        description={held.map((line) => (
+          <span key={line} data-kept-files-held="" style={{ display: "block" }}>
+            {line}
+          </span>
+        ))}
+        control={
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "var(--space-2)",
+              flexShrink: 0,
+            }}
           >
-            <div style={{ fontSize: "var(--text-sm)", fontWeight: 500, color: "var(--fg-1)" }}>
-              {asking.kind === "remove"
-                ? m.settingsGeneralKeptFilesRemoveQuestion()
-                : m.settingsGeneralKeptFilesShorterQuestion({
-                    count: asking.count,
-                    length: keptFilesLengthWords(asking.length),
-                  })}
-            </div>
-            <span style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+            {/* The folder is on the GM's computer: only its own window opens it. */}
+            {!remote && view && view.tasks > 0 && (
+              <Button variant="ghost" size="sm" onClick={open}>
+                {m.settingsGeneralKeptFilesOpen()}
+              </Button>
+            )}
+            {keptAnywhere && (
               <Button
-                variant="secondary"
+                variant="ghost"
                 size="sm"
-                ref={keep}
-                disabled={save.saving}
-                onClick={close}
+                ref={removeRef}
+                disabled={asking !== null}
+                onClick={() => setAsking({ kind: "remove" })}
               >
-                {m.settingsGeneralKeptFilesKeep()}
+                {m.settingsGeneralKeptFilesRemove()}
               </Button>
-              <Button variant="danger" size="sm" onClick={confirm} pending={save.saving}>
-                {asking.kind === "remove"
-                  ? m.settingsGeneralKeptFilesRemoveConfirm()
-                  : m.settingsGeneralKeptFilesShorterConfirm()}
-              </Button>
-            </span>
-          </div>
-        ) : undefined
-      }
-      control={
-        <span
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "var(--space-2)",
-            flexShrink: 0,
-          }}
-        >
-          {/* The folder is on the GM's computer: only its own window opens it. */}
-          {!remote && view && view.tasks > 0 && (
-            <Button variant="ghost" size="sm" onClick={open}>
-              {m.settingsGeneralKeptFilesOpen()}
-            </Button>
-          )}
-          {keptAnywhere && (
-            <Button
-              variant="ghost"
-              size="sm"
-              ref={removeRef}
-              disabled={asking !== null}
-              onClick={() => setAsking({ kind: "remove" })}
+            )}
+            <select
+              ref={lengthRef}
+              aria-label={m.settingsGeneralKeptFilesLength()}
+              disabled={!view || save.saving || asking !== null}
+              value={asking?.kind === "shorter" ? asking.length : (view?.length ?? "week")}
+              onChange={(event) => choose(event.target.value as KeptFilesLength)}
             >
-              {m.settingsGeneralKeptFilesRemove()}
-            </Button>
-          )}
-          <select
-            ref={lengthRef}
-            aria-label={m.settingsGeneralKeptFilesLength()}
-            disabled={!view || save.saving || asking !== null}
-            value={asking?.kind === "shorter" ? asking.length : (view?.length ?? "week")}
-            onChange={(event) => choose(event.target.value as KeptFilesLength)}
-          >
-            {KEPT_FILES_LENGTHS.map((length) => (
-              <option key={length} value={length}>
-                {keptFilesLengthWords(length)}
-              </option>
-            ))}
-          </select>
-        </span>
-      }
-    />
+              {KEPT_FILES_LENGTHS.map((length) => (
+                <option key={length} value={length}>
+                  {keptFilesLengthWords(length)}
+                </option>
+              ))}
+            </select>
+          </span>
+        }
+      />
+      {asking && (
+        <AgreeDialog
+          name="kept-files"
+          title={
+            asking.kind === "remove"
+              ? m.settingsGeneralKeptFilesRemoveQuestion()
+              : m.settingsGeneralKeptFilesShorterQuestion({
+                  count: asking.count,
+                  length: keptFilesLengthWords(asking.length),
+                })
+          }
+          lines={held}
+          act={
+            asking.kind === "remove"
+              ? m.settingsGeneralKeptFilesRemoveConfirm()
+              : m.settingsGeneralKeptFilesShorterConfirm()
+          }
+          back={m.settingsGeneralKeptFilesKeep()}
+          pending={save.saving}
+          onAct={confirm}
+          onClose={close}
+        />
+      )}
+    </>
   );
 }

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
 import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { focusWithRing } from "../design/focus";
 import { useGmName } from "../devices/useGmPlace";
 import { SettingRow } from "./settingRows";
@@ -173,19 +174,15 @@ function InboxDoorPanel({
 /**
  * The inbox's delete, in the Data section: every
  * note the person's scripts sent and the inbox's key go, and the inbox is
- * off. Armed on the first press and run on the second, as the Gmail and
- * Calendar content's delete is.
+ * off. Nothing brings them back, so it asks in the box that waits for typed
+ * words, as the Gmail and Calendar content's delete does (`AgreeDialog`).
  */
 export function InboxDeleteRow({ onDelete }: { onDelete: () => Promise<void> }) {
-  const [armed, setArmed] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const remove = () => {
     if (deleting) return;
-    if (!armed) {
-      setArmed(true);
-      return;
-    }
     setDeleting(true);
     setError(null);
     onDelete()
@@ -194,7 +191,7 @@ export function InboxDeleteRow({ onDelete }: { onDelete: () => Promise<void> }) 
       )
       .finally(() => {
         setDeleting(false);
-        setArmed(false);
+        setAsking(false);
       });
   };
   return (
@@ -204,15 +201,23 @@ export function InboxDeleteRow({ onDelete }: { onDelete: () => Promise<void> }) 
       description={INBOX_WORDS.deleteLead}
       error={error}
       control={
-        <Button
-          variant={armed ? "danger" : "ghost"}
-          size="sm"
-          onClick={remove}
-          pending={deleting}
-          pendingLabel={INBOX_WORDS.pending}
-        >
-          {armed ? INBOX_WORDS.confirm : INBOX_WORDS.delete}
-        </Button>
+        <>
+          <Button variant="ghost" size="sm" onClick={() => setAsking(true)}>
+            {INBOX_WORDS.delete}
+          </Button>
+          {asking && (
+            <AgreeDialog
+              name="inbox"
+              title={INBOX_WORDS.deleteTitle}
+              lines={[INBOX_WORDS.deleteLead]}
+              act={INBOX_WORDS.confirm}
+              pending={deleting}
+              pendingLabel={INBOX_WORDS.pending}
+              onAct={remove}
+              onClose={() => setAsking(false)}
+            />
+          )}
+        </>
       }
     />
   );

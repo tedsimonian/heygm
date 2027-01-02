@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "每一项在你显示之前都会在页面上隐藏。";
 "cardShareDetailsNone" = "没有找到。";
 "cardShareEnd" = "结束链接";
+"cardShareEndGone" = "共享页面及其投票和备注会被删除。所有人手里的链接都将失效。";
+"cardShareEndTitle" = "结束这个链接？";
 "cardShareFirstWeek" = "在你的第一周，链接最长有效 %1$@ 天，最多可同时开放 %4$@ 个；之后可开放 %3$@ 个，每个最长 %2$@ 天。";
 "cardShareFirstWeekGrows" = "在 %1$@ 之前，链接最长有效 %2$@ 天，最多可同时开放 %5$@ 个；之后可开放 %4$@ 个，每个最长 %3$@ 天。";
 "cardShareHideHeading" = "要隐藏的文字";
@@ -2862,6 +2864,8 @@
 "gameFirstVersionTask" = "%1$@ 的第一个版本";
 "gameFirstWait" = "我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。";
 "gameFolderRefused" = "我无法写入 %1$@，因为它是链接或文件。请给它改名，然后重试。";
+"gameForgetAsk" = "要忘记吗？";
+"gameForgetHold" = "按住以忘记";
 "gameFoundAdds" = "我会加一个名为“game”的文件夹来放笔记，如果项目没有历史记录就建一个。你自己的文件保持不变。";
 "gameFoundEngine" = "它使用 %1$@。";
 "gameFoundNoEngine" = "我不知道它是用什么做的。没关系。";
@@ -3252,6 +3256,10 @@
 "gameReleasedSay" = "我的游戏发布了";
 "gameReleasedTitle" = "你的游戏发布了吗？";
 "gameReleasedWhy" = "商店里的最后几步由你自己完成。GM 会指导你，但绝不会替你发布。";
+"gameRemoveAsk" = "要移除吗？";
+"gameRemoveAskName" = "要移除 %1$@ 吗？";
+"gameRemoveHold" = "按住以移除";
+"gameRemoveHoldName" = "按住以移除 %1$@";
 "gameRetryHint" = "信被吹走了，但花园里的灯也少了一盏。";
 "gameRetryTitle" = "玩家失败时会发生什么？";
 "gameRetryWhy" = "他们为什么会想再试一次？如果你的游戏不会失败，可以跳过。";
@@ -3295,6 +3303,8 @@
 "gameSkillRelease" = "发布游戏";
 "gameSkip" = "暂时跳过";
 "gameSkipStep" = "跳过这一步继续";
+"gameSkipStepAsk" = "跳过“%1$@”继续？";
+"gameSkipStepHold" = "按住以跳过这一步继续";
 "gameSmallExample" = "跳得太低了";
 "gameSmallHint" = "普通 AI 会马上完成。大的改动请和 GM 谈。";
 "gameSmallLabel" = "要改哪个小地方？";
@@ -3755,7 +3765,6 @@
 "integrationsGoogleOtherAccountGone" = "该登录已结束。请重新登录以添加账号。";
 "integrationsGoogleOtherAccountLead" = "你在 Google 页面上以 %1$@ 登录，因此 %2$@ 保持不变。要将 %1$@ 添加为另一个 Google 账号吗？";
 "integrationsGoogleOtherAccountNotNow" = "暂不";
-"integrationsGoogleRemoveCancel" = "取消";
 "integrationsGoogleRemoveOthers" = "移除 %1$@ 也会删除你的 GM 和助手通过你的其他 Google 账号读取的 Google 内容。";
 "integrationsGoogleServiceCalendar" = "日历";
 "integrationsGoogleServiceDocs" = "文档";
@@ -3860,6 +3869,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows 不会直接启动 %1$@：请在它前面写上运行它的程序，例如 JavaScript 文件用 node.exe，Python 文件用 python.exe。";
 "integrationsPlaceChanges" = "%1$@ 中的任何添加或更改";
 "integrationsPlaceRemovals" = "%1$@ 中的任何删除";
+"integrationsRemoveGone" = "HeyGM 会退出登录，并删除 GM 和助手至今通过它读到的内容。";
+"integrationsRemoveTitle" = "移除 %1$@？";
 "integrationsSignInAgain" = "重新打开页面";
 "integrationsSignInCancel" = "取消";
 "integrationsSignInCancelled" = "登录已取消。";
@@ -4689,12 +4700,14 @@
 "panelRemoveCancel" = "取消";
 "panelRemoveConfirm" = "移除";
 "panelRemoveFailed" = "无法移除 %1$@。";
+"panelRemoveGone" = "它保存的数据也会一并删除。";
+"panelRemoveGoneAdded" = "它保存的数据会被删除，再次添加时会重新征求你的同意。";
 "panelRemoveNamed" = "移除 %1$@";
 "panelRemoveOk" = "好";
-"panelRemoveQuestion" = "移除 %1$@？它保存的数据也会一并删除。";
-"panelRemoveQuestionAdded" = "移除 %1$@ 的 %2$@？它保存的数据会被删除，再次添加时会重新征求你的同意。";
 "panelRemoveQuestionAddedShared" = "移除 %1$@ 的 %2$@？已保存的数据将保留在另一个面板中，再次添加时会重新征求你的同意。";
 "panelRemoveQuestionShared" = "移除 %1$@？已保存的数据将保留在另一个面板中。";
+"panelRemoveTitle" = "移除 %1$@？";
+"panelRemoveTitleAdded" = "移除 %1$@ 的 %2$@？";
 "panelRemoveZone" = "拖到这里移除";
 "panelRemoving" = "正在移除...";
 "panelRetry" = "重试";
@@ -7143,7 +7156,9 @@
 "settingsAutomationCost" = "成本";
 "settingsAutomationCostOnce" = "运行一次，即 GM 的一轮。";
 "settingsAutomationDelete" = "删除";
+"settingsAutomationDeleteAsk" = "删除“%1$@”？";
 "settingsAutomationDeleteForGood" = "永久删除";
+"settingsAutomationDeleteGoes" = "HeyGM 会删除这个任务及其设置和笔记，它不会再运行。";
 "settingsAutomationDeliveryCancelled" = "已取消";
 "settingsAutomationDeliveryHandled" = "已处理";
 "settingsAutomationDeliveryRetrying" = "正在重试";
@@ -9553,6 +9568,7 @@
 "settingsSharingTerms" = "条款";
 "settingsSharingUpdateCheck" = "无论报告是否打开，检查新版本时都会把这台电脑每天计一次、每月计一次。其中没有名称，也没有 ID。";
 "settingsSharingWhatWouldLeave" = "会离开 %1$@ 的内容";
+"settingsSignInAgainAfter" = "想再用，需要重新登录。";
 "settingsSoundAmbientMusic" = "音乐";
 "settingsSoundAmbientMusicDescription" = "工作时的轻音乐。有事等你时会响一声。";
 "settingsSoundHeading" = "声音";
@@ -11572,6 +11588,10 @@
 "timelineConversationStarted" = "对话已开始。";
 "trayOpen" = "打开 HeyGM";
 "trayQuit" = "退出 HeyGM";
+"uiAgreeAsk" = "输入“%1$@”以继续";
+"uiAgreeMade" = "“%1$@”将被删除。想再用，就得重新制作。";
+"uiAgreeNote" = "此操作无法撤销。";
+"uiAgreePhrase" = "我同意";
 "uiButtonPending" = "处理中...";
 "uiCallArmed" = "正在等待许可";
 "uiCallConnecting" = "连接中…";
@@ -11625,6 +11645,8 @@
 "uiFileViewerUnreadable" = "无法显示这个文件。请保存后再打开。";
 "uiFileViewerZoomIn" = "放大";
 "uiFileViewerZoomOut" = "缩小";
+"uiHoldHint" = "按住不放。单击会先询问。";
+"uiHoldKeep" = "继续按住…";
 "uiLogReaderClose" = "关闭日志";
 "uiLogReaderDone" = "完成";
 "uiLogReaderFrom" = "来自 %1$@ 的日志";

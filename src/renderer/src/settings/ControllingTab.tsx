@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { changesOff, type ViewMac } from "../devices/viewWords";
 import { joinedWhen } from "./devicesWords";
 import { ReachAnotherAddress } from "./ReachAnotherAddress";
@@ -153,14 +154,17 @@ export function ControllingTabView({
                 })}
               </span>
             </span>
-            <Button
-              variant="secondary"
+            <HoldButton
+              name="leave-gm"
               size="sm"
+              pending={leaving}
+              pendingLabel={m.settingsControllingLeaving()}
               aria-label={m.settingsControllingLeaveNamed({ name: mac.name })}
-              onClick={() => onAsk(true)}
+              onAsk={() => onAsk(true)}
+              onDone={onLeave}
             >
               {m.settingsControllingLeaveButton()}
-            </Button>
+            </HoldButton>
           </div>
         )}
       </div>

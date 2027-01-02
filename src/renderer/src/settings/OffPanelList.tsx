@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type OffPanel, sameOffPanel } from "@shared/personal/panelRemoval";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRemoveFlow, useRemoveFlow } from "../plugins/panelRemoveQuestion";
-import { RemoveQuestion } from "../plugins/RemoveQuestion";
+import { asksInBox, RemoveBox, RemoveQuestion } from "../plugins/RemoveQuestion";
 import { RowRemoveButton } from "./PanelRowRemove";
 import { SettingError } from "./settingRows";
 
@@ -83,61 +83,65 @@ export function OffPanelList({ focusSwitch }: { focusSwitch: () => void }) {
   if (loadFailed) return <SettingError error={m.settingsSaveLoadFailed()} />;
   if (!panels.length) return null;
   return (
-    <ul ref={rows} data-off-panel-list="">
-      {panels.map((panel, index) => {
-        const key = rowId(panel);
-        const asking = question.kind !== "idle" && question.panel.id === key;
-        return (
-          <li
-            key={key}
-            data-off-panel={key}
-            onKeyDown={(event) => {
-              if (!asking || event.key !== "Escape") return;
-              event.preventDefault();
-              event.stopPropagation();
-              flow.dispatch({ kind: "close" });
-            }}
-          >
-            {asking ? (
-              <RemoveQuestion state={question} flow={flow} wrap />
-            ) : (
-              <>
-                <span title={panel.title}>{panel.title}</span>
-                {panel.blocked ? (
-                  <span data-off-panel-blocked="">{m.settingsPolicyBlocked()}</span>
-                ) : null}
-                {panel.project !== undefined ? (
-                  <span data-off-panel-project="">
-                    {m.settingsOffPanelFromProject({ project: panel.project })}
-                  </span>
-                ) : (
-                  <RowRemoveButton
-                    title={panel.title}
-                    tabIndex={0}
-                    onPress={() => {
-                      if (question.kind === "removing") return;
-                      target.current = panel;
-                      returnTo.current = [
-                        ...panels.slice(index),
-                        ...panels.slice(0, index).reverse(),
-                      ].map(rowId);
-                      flow.dispatch({
-                        kind: "ask",
-                        panel: {
-                          id: key,
-                          title: panel.title,
-                          maker: panel.by,
-                          ...(panel.sharedData ? { sharedData: true } : {}),
-                        },
-                      });
-                    }}
-                  />
-                )}
-              </>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <RemoveBox state={question} flow={flow} />
+      <ul ref={rows} data-off-panel-list="">
+        {panels.map((panel, index) => {
+          const key = rowId(panel);
+          const asking =
+            question.kind !== "idle" && !asksInBox(question) && question.panel.id === key;
+          return (
+            <li
+              key={key}
+              data-off-panel={key}
+              onKeyDown={(event) => {
+                if (!asking || event.key !== "Escape") return;
+                event.preventDefault();
+                event.stopPropagation();
+                flow.dispatch({ kind: "close" });
+              }}
+            >
+              {asking ? (
+                <RemoveQuestion state={question} flow={flow} wrap />
+              ) : (
+                <>
+                  <span title={panel.title}>{panel.title}</span>
+                  {panel.blocked ? (
+                    <span data-off-panel-blocked="">{m.settingsPolicyBlocked()}</span>
+                  ) : null}
+                  {panel.project !== undefined ? (
+                    <span data-off-panel-project="">
+                      {m.settingsOffPanelFromProject({ project: panel.project })}
+                    </span>
+                  ) : (
+                    <RowRemoveButton
+                      title={panel.title}
+                      tabIndex={0}
+                      onPress={() => {
+                        if (question.kind === "removing") return;
+                        target.current = panel;
+                        returnTo.current = [
+                          ...panels.slice(index),
+                          ...panels.slice(0, index).reverse(),
+                        ].map(rowId);
+                        flow.dispatch({
+                          kind: "ask",
+                          panel: {
+                            id: key,
+                            title: panel.title,
+                            maker: panel.by,
+                            ...(panel.sharedData ? { sharedData: true } : {}),
+                          },
+                        });
+                      }}
+                    />
+                  )}
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

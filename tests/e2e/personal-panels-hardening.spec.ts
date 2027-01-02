@@ -33,6 +33,7 @@ import {
   updateOlderApiPanel,
 } from "./personalFixtures";
 import { feedLineOf } from "./rails";
+import { agree, agreeBox } from "./safePress";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
@@ -225,8 +226,7 @@ test.describe
           expect(readdirSync(cache).sort()).toEqual(compiledBefore);
           expect(existsSync(marker)).toBe(false);
           await pressKey(remove, "Enter");
-          const cancel = row.getByRole("button", { name: m.panelRemoveCancel(), exact: true });
-          await expect(cancel).toBeFocused();
+          await expect(agreeBox(safe.page, "panel").locator("[data-agree-words]")).toBeFocused();
           await safe.page.keyboard.press("Escape");
           await expect(remove).toBeFocused();
           await pressKey(remove, "Enter");
@@ -238,13 +238,12 @@ test.describe
               title: "Revised status",
             }),
           );
-          const confirm = row.getByRole("button", { name: m.panelRemoveConfirm(), exact: true });
-          await confirm.click();
+          await agree(safe.page, "panel");
           await expect(row.getByText("Revised status", { exact: true })).toBeVisible();
           await expect(remove).toBeFocused();
           expect(existsSync(manifest)).toBe(true);
           await pressKey(remove, "Enter");
-          await confirm.click();
+          await agree(safe.page, "panel");
           await expect(row).toHaveCount(0);
           expect(existsSync(join(appPathsFor(userDataDir).personalWorkspaceDir, "shaky"))).toBe(
             false,

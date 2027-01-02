@@ -70,7 +70,8 @@ import {
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { latestServedTurn, served } from "./providerRequest";
-import { feedLineOf } from "./rails";
+import { feedLineOf, sureAct, sureBack } from "./rails";
+import { hold, holdKey } from "./safePress";
 import { savedText } from "./savedText";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { expectNoCard, showCard, shownCard, shownCardFrame } from "./stack";
@@ -654,6 +655,12 @@ test("a computer signs in to Claude with the link opened here and the code it sh
 
   await claudeRow.getByRole("button", { name: /actions$/ }).click();
   await page.getByRole("menuitem", { name: "Disconnect", exact: true }).click();
+  // A click asks first; Go back keeps the account.
+  await sureBack(page).click();
+  await expect(claudeRow).toBeVisible();
+  await claudeRow.getByRole("button", { name: /actions$/ }).click();
+  await page.getByRole("menuitem", { name: "Disconnect", exact: true }).click();
+  await sureAct(page).click();
   await expect(claudeRow).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(
@@ -690,7 +697,7 @@ test("a computer's Claude row says why its allowance is not read there when macO
 
   // Disconnect signs the account's own login out there, even one macOS would ask to read.
   await claudeRow.getByRole("button", { name: /actions$/ }).click();
-  await page.getByRole("menuitem", { name: "Disconnect", exact: true }).click();
+  await hold(page.getByRole("menuitem", { name: "Disconnect", exact: true }));
   await expect(claudeRow).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(
@@ -733,7 +740,7 @@ test("a computer already signed in to Claude signs a new account in with a code 
   // Disconnect signs that folder out alone.
   await openIntelligence(page, deviceId);
   await claudeRow.getByRole("button", { name: /actions$/ }).click();
-  await page.getByRole("menuitem", { name: "Disconnect", exact: true }).click();
+  await hold(page.getByRole("menuitem", { name: "Disconnect", exact: true }));
   await expect(claudeRow).toHaveCount(0);
   expect(claude.seen.logouts).toEqual(["own folder"]);
   expect(claude.terminalSignedIn()).toBe(true);
@@ -1043,7 +1050,7 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await openSettingsPlace(page, "links");
   await row.getByRole("button", { name: "GitHub as Builder actions" }).click();
-  await page.getByRole("menuitem", { name: "Sign out" }).click();
+  await hold(page.getByRole("menuitem", { name: "Sign out" }));
   await expect(row).toHaveAttribute("data-forge-state", "none");
   expect(savedText(dataDir).filter(({ text }) => text.includes(COMPUTER_GITHUB))).toEqual([]);
 });
@@ -1163,7 +1170,7 @@ test("a computer signs in to GitHub Enterprise with a key typed here, by keys, a
   await pressKey(row.getByRole("button", { name: /actions$/ }), "Enter");
   const signOut = page.locator('[data-menu-item="sign-out"]');
   await expect(signOut).toBeFocused();
-  await page.keyboard.press("Enter");
+  await holdKey(page, "Enter");
   await expect(row).toHaveCount(0);
   expect(savedText(dataDir).filter(({ text }) => text.includes(COMPUTER_ENTERPRISE))).toEqual([]);
 });

@@ -941,6 +941,8 @@
   "cardShareDetailsLead": "Każda z nich jest ukryta na stronie, dopóki jej nie pokażesz.",
   "cardShareDetailsNone": "Nic nie znaleziono.",
   "cardShareEnd": "Zakończ link",
+  "cardShareEndGone": "Udostępniona strona, jej głosy i notatki zostaną usunięte. Link przestanie działać u wszystkich, którzy go mają.",
+  "cardShareEndTitle": "Zakończyć ten link?",
   "cardShareFirstWeek": "W pierwszym tygodniu link działa do {days} dni, a naraz otwartych może być {links}; potem limit wynosi {fullLinks}, a link działa do {fullDays} dni.",
   "cardShareFirstWeekGrows": "Do {date} link działa do {days} dni, a naraz otwartych może być {links}; potem limit wynosi {fullLinks}, a link działa do {fullDays} dni.",
   "cardShareHideHeading": "Słowa do ukrycia",

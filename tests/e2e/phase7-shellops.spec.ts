@@ -7,6 +7,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { reportLine, taskKey } from "./rails";
+import { agree } from "./safePress";
 import { readSavedData } from "./savedData";
 import { seedRetiredTranscripts } from "./savedDataFixtures";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -61,7 +62,7 @@ test("the purge control removes every task and its data", async () => {
   await openSettingsPlace(page, "general", { item: "purge-task-data" });
   const purge = page.locator('[data-setting="purge-task-data"]');
   await purge.getByRole("button", { name: m.settingsGeneralPurgeButton(), exact: true }).click();
-  await purge.getByRole("button", { name: m.settingsGeneralPurgeConfirm() }).click();
+  await agree(page, "purge");
   await expect(
     page.locator('[data-setting="purge-task-data"]').getByText(purgedTasksText(tasks), {
       exact: true,

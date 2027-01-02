@@ -8,6 +8,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { windowShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { hold, holdButton } from "./safePress";
 import { JUDGE_LINE, JUDGED_GAME } from "./scenarios/gameJudge";
 import {
   gameRounds,
@@ -91,7 +92,7 @@ test("each round ends with its numbers, and one thing to fix becomes a check", a
     const endBuild = async () => {
       await page.locator("[data-open-game-path]").click();
       await page.locator('[data-game-step="build"]').click();
-      await page.locator("[data-game-skip-step]").click();
+      await hold(holdButton(page, "skip-step"));
       await expect(roundCard).toBeVisible();
       // One yellow button on the page, and nothing under the card until it is answered.
       await expect(page.locator("[data-game-now]")).toHaveCount(1);

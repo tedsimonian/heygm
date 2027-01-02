@@ -800,6 +800,8 @@
   "cardShareDetailsLead": "それぞれ、表示するまでページ上で隠されます。",
   "cardShareDetailsNone": "見つかりませんでした。",
   "cardShareEnd": "リンクを終了",
+  "cardShareEndGone": "共有ページと、その投票とメモが削除されます。リンクは誰も使えなくなります。",
+  "cardShareEndTitle": "このリンクを終了しますか？",
   "cardShareFirstWeek": "最初の1週間は、リンクの有効期間は最長{days}日、同時に開いておけるのは{links}件です。その後は{fullLinks}件、最長{fullDays}日になります。",
   "cardShareFirstWeekGrows": "{date} までは、リンクの有効期間は最長{days}日、同時に開いておけるのは{links}件です。その後は{fullLinks}件、最長{fullDays}日になります。",
   "cardShareHideHeading": "隠す語句",

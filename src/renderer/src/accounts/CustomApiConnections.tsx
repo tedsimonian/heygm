@@ -5,6 +5,7 @@ import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Badge, Button, StatusDot } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { BudgetLine, BudgetSheet, openBudgetSheet, useBudgetSheet } from "../settings/BudgetSheet";
 import { SpendLine } from "./AccountSpend";
 import { CustomAllowance, CustomReaderTag } from "./CustomAllowance";
@@ -257,9 +258,15 @@ export function CustomConnection({
               {m.accountsCustomApiBudget()}
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={() => setArmed(true)}>
+          <HoldButton
+            name="custom-api"
+            variant="ghost"
+            size="sm"
+            onAsk={() => setArmed(true)}
+            onDone={disconnect.run}
+          >
             {m.accountsCustomApiDisconnect()}
-          </Button>
+          </HoldButton>
         </span>
       </div>
       {budgetOpen && offersBudget && budget && (

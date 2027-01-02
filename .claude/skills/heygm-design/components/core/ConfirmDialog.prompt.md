@@ -1,5 +1,6 @@
 The one "Are you sure?" the app asks over the window before a press that ends work.
-A task card's `Drop task` and `Close as done` take it (`../cards/TaskRecord.prompt.md`).
+A task card's `Drop task` and `Close as done` take it on a click (`../cards/TaskRecord.prompt.md`), and so does a menu's item that is held (`RowMenu.prompt.md`); held, they run at once (`HoldButton.prompt.md`).
+An act nobody can undo takes `AgreeDialog.prompt.md`.
 Something shared or charged takes the consent dialog instead (`ConsentDialog.prompt.md`).
 
 **The surface.**

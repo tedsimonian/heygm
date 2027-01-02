@@ -41,6 +41,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { addedProjects, openProject, projectLine } from "./projects";
 import { openAdvancedTab, putInLine, reportLine, taskKey } from "./rails";
+import { hold } from "./safePress";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import { continueChange } from "./scenarios/continueChange";
 import {
@@ -247,7 +248,7 @@ test("a project kept on this Mac never names a host or a sign-in, and signing ou
 
   await openSettingsPlace(page, "links");
   await page.getByRole("button", { name: "GitHub actions" }).click();
-  await page.getByRole("menuitem", { name: "Sign out and remove" }).click();
+  await hold(page.getByRole("menuitem", { name: "Sign out and remove" }));
   await expect(page.locator("[data-forge-row]")).toHaveCount(0);
   expect(existsSync(join(userDataDir, "forges", "github.com"))).toBe(false);
   await page.keyboard.press("Escape");

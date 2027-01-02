@@ -6,6 +6,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedKeptFiles } from "./keptFilesFixtures";
 import { launchApp } from "./launch";
+import { agree, agreeBox } from "./safePress";
 import { settingRow } from "./settings";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { pickByArrows, pickByTyping, pressKey, pressWindowKey } from "./windowKeys";
@@ -48,9 +49,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     await expect
       .poll(() => first.page.evaluate(() => window.heygm.retention.keptFiles()))
       .toMatchObject({ length: "90-days", tasks: 0 });
-    await expect(
-      settingRow(first.page, "kept-working-files").locator("[data-kept-files-question]"),
-    ).toHaveCount(0);
+    await expect(agreeBox(first.page, "kept-files")).toHaveCount(0);
   } finally {
     await first.close();
   }
@@ -77,13 +76,13 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     await openGeneral(app, page);
     const row = settingRow(page, "kept-working-files");
     const select = row.getByRole("combobox", { name: m.settingsGeneralKeptFilesLength() });
-    const question = row.locator("[data-kept-files-question]");
+    const question = agreeBox(page, "kept-files");
     await expect(select).toHaveValue("90-days");
     await expect(row.locator("[data-kept-files-held]")).toHaveText(
       m.settingsGeneralKeptFilesHeld({ count: 2, size: fileSizeWords(2 * EVIDENCE_BYTES) }),
     );
 
-    // A week would end OLD-1's time: the row asks once, naming one task, with Keep focused.
+    // A week would end OLD-1's time: the row asks once, naming one task, and waits for the typed words.
     await pickByArrows(select, 0);
     await expect(question).toContainText(
       m.settingsGeneralKeptFilesShorterQuestion({
@@ -92,7 +91,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
       }),
     );
     const keep = question.getByRole("button", { name: m.settingsGeneralKeptFilesKeep() });
-    await expect(keep).toBeFocused();
+    await expect(question.locator("[data-agree-words]")).toBeFocused();
     await pressKey(keep, "Enter");
     await expect(question).toHaveCount(0);
     await expect(select).toBeFocused();
@@ -101,14 +100,8 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
 
     // Asked again and confirmed: OLD-1's files go, NEW-2's stay, a week is saved.
     await pickByArrows(select, 0);
-    await expect(keep).toBeFocused();
-    await pressKey(keep, "Tab");
-    const shorten = question.getByRole("button", {
-      name: m.settingsGeneralKeptFilesShorterConfirm(),
-    });
-    // Tab from Keep reaches the confirming button, the one key between keeping and deleting.
-    await expect(shorten).toBeFocused();
-    await pressKey(shorten, "Enter");
+    await expect(question).toContainText(m.settingsGeneralKeptFilesShorterConfirm());
+    await agree(page, "kept-files");
     await expect(question).toHaveCount(0);
     await expect(select).toHaveValue("week");
     await expect.poll(() => existsSync(join(keptDir, "OLD-1"))).toBe(false);
@@ -125,18 +118,12 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
       )
       .toEqual([keptDir]);
 
-    // Remove asks once; Keep is focused, so the confirming button is a Tab away.
+    // Remove asks once and waits for the typed words.
     const remove = row.getByRole("button", { name: m.settingsGeneralKeptFilesRemove() });
     await pressKey(remove, "Enter");
     await expect(question).toContainText(m.settingsGeneralKeptFilesRemoveQuestion());
-    await expect(keep).toBeFocused();
-    await pressKey(keep, "Tab");
-    const removeAll = question.getByRole("button", {
-      name: m.settingsGeneralKeptFilesRemoveConfirm(),
-    });
-    // Tab from Keep reaches the confirming button, the one key between keeping and deleting.
-    await expect(removeAll).toBeFocused();
-    await pressKey(removeAll, "Enter");
+    await expect(question).toContainText(m.settingsGeneralKeptFilesRemoveConfirm());
+    await agree(page, "kept-files");
     await expect(question).toHaveCount(0);
     await expect(remove).toHaveCount(0);
     await expect(row.locator("[data-kept-files-held]")).toHaveCount(0);
@@ -170,7 +157,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     await openSettingsPlace(page, "general", { item: "purge-task-data", keys: true });
     const purge = settingRow(page, "purge-task-data");
     await pressKey(purge.getByRole("button", { name: m.settingsGeneralPurgeButton() }), "Enter");
-    await pressKey(purge.getByRole("button", { name: m.settingsGeneralPurgeConfirm() }), "Enter");
+    await agree(page, "purge");
     await expect.poll(() => existsSync(join(keptDir, "LATE-3"))).toBe(false);
     await openSettingsPlace(page, "general", { item: "kept-working-files", keys: true });
     await expect(row.locator("[data-kept-files-held]")).toHaveCount(0);

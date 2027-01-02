@@ -11,6 +11,7 @@ import { cardBody, frameIn, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
+import { agree, agreeBox } from "./safePress";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { PERSONAL_REMOVE_PROMPT_MARKER, personalPanels } from "./scenarios/personalPanels";
 import { settingRow } from "./settings";
@@ -207,11 +208,12 @@ test.describe
         const row = page.locator('[data-panels-settings] [data-panels-row="token-meter"]');
         await runFromSearch(launched.app, page, "settings.panels");
         await row.locator("[data-panels-remove]").click();
-        await expect(row.locator("[data-remove-words]")).toHaveText(
-          m.panelRemoveQuestionAdded({ title: PANEL_TITLE, maker: MAKER }),
+        const question = agreeBox(page, "panel");
+        await expect(question).toContainText(
+          m.panelRemoveTitleAdded({ title: PANEL_TITLE, maker: MAKER }),
         );
-        await expect(row.getByRole("button", { name: m.panelRemoveCancel() })).toBeFocused();
-        await row.getByRole("button", { name: m.panelRemoveConfirm() }).click();
+        await expect(question).toContainText(m.panelRemoveGoneAdded());
+        await agree(page, "panel");
         await expect(row).toHaveCount(0);
         await expect.poll(async () => (await snapshot(page)).extensions).toEqual([]);
         expect(existsSync(join(userDataDir, "plugins", "token-meter"))).toBe(false);

@@ -471,6 +471,7 @@ export function AccountRow({
         id: "disconnect",
         label: m.settingsSubscriptionsMenuDisconnect(),
         tone: "danger",
+        hold: m.settingsSignInAgainAfter(),
         onSelect: onDisconnect,
       },
     ],

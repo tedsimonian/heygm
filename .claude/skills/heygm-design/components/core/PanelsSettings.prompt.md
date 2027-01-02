@@ -34,10 +34,10 @@ Reset to defaults keeps every panel's projects.
 A row of a panel the GM built or the person added ends with a Remove button after its switch: a 24 px `IconButton`, a 14 px Lucide trash-2 at `--fg-3`, named "Remove {title}" and saying it on rest.
 Where any row has one, the others keep its room, so the switches stand in one column. ⌫ on one of the app's own rows removes nothing and says in the row's state place "The app's own panels can only be hidden"; on a runbook's row, "Comes with a runbook: turn the runbook off to remove it", with a ghost `sm` Button "Runbooks" that opens GM and helpers → Guides.
 Leaving the row puts its state back.
-Otherwise the row becomes one question in place: it keeps its 40 px and its padding, its content gives way to the sentence at `--text-sm` / `--fg-1`, ellipsized, with the whole sentence on rest, and its end holds a `secondary` `sm` Cancel, focused so Enter never removes, beside a `danger` `sm` Remove.
-The sentence is the panel zone's ("Remove {title}?
-Its saved data goes too."; `../panel/Panel`, "Removing a panel").
-Esc or Cancel puts the row back with focus on it.
+Otherwise the typed box asks over the window, with the same words as on a rail (`../panel/Panel`, "Removing a panel"), and the row stays as it is.
+Where the saved data stays with another panel, the row becomes one question in place: it keeps its 40 px and its padding, its content gives way to the sentence at `--text-sm` / `--fg-1`, ellipsized, with the whole sentence on rest, and its end holds a `secondary` `sm` Cancel, focused so Enter never removes, beside a `danger` `sm` Remove.
+The sentence is the panel zone's.
+Esc, Cancel or Go back puts focus on the row.
 Remove reads "Removing..." while it runs; the row then leaves the list and focus goes to the row now in its place, else the list's stop.
 A panel a helper is building right now is not removed: the row says "{title} is being built by {task}.
 Remove it once that task's turn ends." with an OK in place of the two buttons.

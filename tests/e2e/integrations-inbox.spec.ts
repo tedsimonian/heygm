@@ -15,6 +15,7 @@ import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import type { Card } from "../../src/shared/cards";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
+import { agree, agreeBox } from "./safePress";
 import { type AutomationEventsSeen, automationEvents } from "./scenarios/automationEvents";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -248,9 +249,8 @@ test("a program's drop wakes the GM through the inbox turned on by keys", async 
   const deleteButton = remove.getByRole("button", { name: INBOX_WORDS.delete });
   await focusOn(deleteButton);
   await pressKey(deleteButton, "Enter");
-  const confirm = remove.getByRole("button", { name: INBOX_WORDS.confirm });
-  await focusOn(confirm);
-  await pressKey(confirm, "Enter");
+  await expect(agreeBox(page, "inbox")).toContainText(INBOX_WORDS.deleteLead);
+  await agree(page, "inbox");
   await expect(remove).toHaveCount(0);
   // Off with nothing kept, it says nothing but what it does (candidate 19).
   await openSettingsPlace(page, "integrations", { item: "inbox", keys: true });

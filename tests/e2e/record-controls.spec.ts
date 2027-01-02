@@ -54,6 +54,7 @@ import {
   taskKey,
   taskLine,
 } from "./rails";
+import { hold } from "./safePress";
 import { cardSurface, showCard, shownCard, shownEntry } from "./stack";
 import { nextFrame } from "./studio";
 import { focusOn, pressKey } from "./windowKeys";
@@ -406,8 +407,8 @@ test("Start starts a planned task on request and dismisses its record; Drop task
     page.evaluate(() => window.heygm.tasks.detail("rc-start").then((task) => task.status)),
   ).resolves.toBe("active");
 
-  await end(page).click();
-  await sureAct(page).click();
+  // Held, it drops at once.
+  await hold(end(page));
   await reopenDropped(page, "rc-start");
   await expectRecordTaskStatus(page);
   await expectRecordBar(page);
@@ -590,13 +591,25 @@ test("a press on the bar that goes down before the record's body draws lands on 
       ),
       "the record's body starts in the card's sight, so the record waited for its frame",
     ).toBe(true);
-    await expect(end(page)).toHaveAccessibleName(DROP_TASK_LABEL);
-    await atRest(end(page));
-    const drop = await end(page).boundingBox();
+    const hide = footer(page).locator("[data-record-hide]");
+    await atRest(hide);
+    // The click is only written down, so the record stays to be measured after it.
+    await page.evaluate(() =>
+      window.addEventListener(
+        "click",
+        (event) => {
+          event.stopImmediatePropagation();
+          const landed = (event.target as Element).closest("[data-record-hide]") !== null;
+          document.documentElement.dataset.pressLanded = String(landed);
+        },
+        { capture: true, once: true },
+      ),
+    );
+    const control = await hide.boundingBox();
     const pending = await body.boundingBox();
     const card = await cardSurface(page).boundingBox();
-    if (!drop || !pending || !card) throw new Error("The record is not on screen");
-    await page.mouse.move(drop.x + drop.width / 2, drop.y + drop.height / 2);
+    if (!control || !pending || !card) throw new Error("The record is not on screen");
+    await page.mouse.move(control.x + control.width / 2, control.y + control.height / 2);
     await page.mouse.down();
     down = true;
     await serveBodies();
@@ -606,11 +619,10 @@ test("a press on the bar that goes down before the record's body draws lands on 
     expect((await body.boundingBox())?.height).toBeGreaterThan(pending.height);
     await page.mouse.up();
     down = false;
-    await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
+    await expect(page.locator("html")).toHaveAttribute("data-press-landed", "true");
     await expect
       .poll(async () => (await cardSurface(page).boundingBox())?.height)
       .toBeGreaterThan(card.height);
-    await sureBack(page).click();
     await closeRecord(page);
     await expect(
       page.evaluate(() => window.heygm.tasks.detail("rc-press").then((task) => task.status)),

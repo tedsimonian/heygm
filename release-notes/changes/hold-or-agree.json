@@ -1,0 +1,18 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "hold-or-agree",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Nothing is removed by a slip",
+      "body": "Hold a button to remove or skip something that can come back, such as a step on the Roadmap. Click it instead, and it asks first. Before anything is deleted for good, a box says what goes and waits until you type \"I agree\".",
+      "noDocsSite": "No page on the website names these buttons.",
+      "noPicture": "A hold is motion, and the box is mostly words.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "각 항목은 보이게 하기 전까지 페이지에서 가려져요.";
 "cardShareDetailsNone" = "찾은 항목이 없어요.";
 "cardShareEnd" = "링크 종료";
+"cardShareEndGone" = "공유 페이지와 투표, 메모가 삭제됩니다. 링크를 가진 모두에게서 링크가 작동하지 않게 됩니다.";
+"cardShareEndTitle" = "이 링크를 끝낼까요?";
 "cardShareFirstWeek" = "첫 주에는 링크가 최대 %1$@일 유지되고 %4$@개까지 열어 둘 수 있어요. 그 후에는 최대 %2$@일짜리 링크를 %3$@개까지 열 수 있어요.";
 "cardShareFirstWeekGrows" = "%1$@까지는 링크가 최대 %2$@일 유지되고 %5$@개까지 열어 둘 수 있어요. 그 후에는 최대 %3$@일짜리 링크를 %4$@개까지 열 수 있어요.";
 "cardShareHideHeading" = "가릴 단어";
@@ -2862,6 +2864,8 @@
 "gameFirstVersionTask" = "%1$@의 첫 버전";
 "gameFirstWait" = "먼저 그림이 있는 질문 몇 개를 준비해요. 10분쯤 걸릴 수 있어요. 답해 주시면 게임을 만들어요.";
 "gameFolderRefused" = "%1$@은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.";
+"gameForgetAsk" = "잊을까요?";
+"gameForgetHold" = "길게 눌러 잊기";
 "gameFoundAdds" = "메모를 위해 ‘game’ 폴더 하나를 추가하고, 프로젝트에 기록이 없으면 만들어요. 원래 파일은 그대로 둬요.";
 "gameFoundEngine" = "%1$@을(를) 사용해요.";
 "gameFoundNoEngine" = "무엇으로 만들었는지 모르겠어요. 괜찮아요.";
@@ -3252,6 +3256,10 @@
 "gameReleasedSay" = "내 게임이 나왔어요";
 "gameReleasedTitle" = "게임이 출시됐나요?";
 "gameReleasedWhy" = "스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.";
+"gameRemoveAsk" = "제거할까요?";
+"gameRemoveAskName" = "%1$@: 제거할까요?";
+"gameRemoveHold" = "길게 눌러 제거";
+"gameRemoveHoldName" = "길게 눌러 %1$@ 제거";
 "gameRetryHint" = "편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.";
 "gameRetryTitle" = "실패하면 어떤 일이 생기나요?";
 "gameRetryWhy" = "그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.";
@@ -3295,6 +3303,8 @@
 "gameSkillRelease" = "게임 출시";
 "gameSkip" = "지금은 건너뛰기";
 "gameSkipStep" = "이 단계 없이 계속하기";
+"gameSkipStepAsk" = "‘%1$@’ 없이 계속할까요?";
+"gameSkipStepHold" = "길게 눌러 이 단계 없이 계속하기";
 "gameSmallExample" = "점프가 너무 낮아요";
 "gameSmallHint" = "일반 AI가 바로 합니다. 큰일은 GM과 이야기하세요.";
 "gameSmallLabel" = "어떤 작은 것을 바꿀까요?";
@@ -3755,7 +3765,6 @@
 "integrationsGoogleOtherAccountGone" = "해당 로그인이 만료되었습니다. 계정을 추가하려면 다시 로그인하세요.";
 "integrationsGoogleOtherAccountLead" = "Google 페이지에서 %1$@(으)로 로그인했으므로 %2$@은(는) 그대로 유지됩니다. %1$@을(를) 다른 Google 계정으로 추가할까요?";
 "integrationsGoogleOtherAccountNotNow" = "나중에";
-"integrationsGoogleRemoveCancel" = "취소";
 "integrationsGoogleRemoveOthers" = "%1$@을(를) 제거하면 GM과 도우미들이 다른 Google 계정을 통해 읽은 Google 콘텐츠도 삭제됩니다.";
 "integrationsGoogleServiceCalendar" = "캘린더";
 "integrationsGoogleServiceDocs" = "문서";
@@ -3860,6 +3869,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows는 %1$@을(를) 단독으로 시작하지 않아요. JavaScript 파일이면 node.exe, Python 파일이면 python.exe처럼 이 파일을 실행하는 프로그램을 앞에 적으세요.";
 "integrationsPlaceChanges" = "%1$@의 모든 추가 또는 변경";
 "integrationsPlaceRemovals" = "%1$@의 모든 삭제";
+"integrationsRemoveGone" = "HeyGM이 로그아웃하고 GM과 도우미가 지금까지 읽은 내용을 삭제합니다.";
+"integrationsRemoveTitle" = "%1$@을(를) 제거할까요?";
 "integrationsSignInAgain" = "페이지 다시 열기";
 "integrationsSignInCancel" = "취소";
 "integrationsSignInCancelled" = "로그인이 취소됐어요.";
@@ -4689,12 +4700,14 @@
 "panelRemoveCancel" = "취소";
 "panelRemoveConfirm" = "제거";
 "panelRemoveFailed" = "%1$@을(를) 제거하지 못했습니다.";
+"panelRemoveGone" = "저장된 데이터도 함께 삭제됩니다.";
+"panelRemoveGoneAdded" = "저장된 데이터가 삭제되며, 다시 추가할 때 다시 묻습니다.";
 "panelRemoveNamed" = "%1$@ 제거";
 "panelRemoveOk" = "확인";
-"panelRemoveQuestion" = "%1$@을(를) 제거할까요? 저장된 데이터도 함께 삭제됩니다.";
-"panelRemoveQuestionAdded" = "%1$@의 %2$@을(를) 제거할까요? 저장된 데이터가 삭제되며, 다시 추가할 때 다시 묻습니다.";
 "panelRemoveQuestionAddedShared" = "%1$@의 %2$@을(를) 제거할까요? 저장된 데이터는 다른 패널에 남으며, 다시 추가할 때 다시 묻습니다.";
 "panelRemoveQuestionShared" = "%1$@을(를) 제거할까요? 저장된 데이터는 다른 패널에 남습니다.";
+"panelRemoveTitle" = "%1$@을(를) 제거할까요?";
+"panelRemoveTitleAdded" = "%1$@의 %2$@을(를) 제거할까요?";
 "panelRemoveZone" = "여기에 놓아 제거";
 "panelRemoving" = "제거 중...";
 "panelRetry" = "다시 시도";
@@ -7143,7 +7156,9 @@
 "settingsAutomationCost" = "비용";
 "settingsAutomationCostOnce" = "한 번 실행돼요. GM의 차례 한 번이에요.";
 "settingsAutomationDelete" = "삭제";
+"settingsAutomationDeleteAsk" = "‘%1$@’을(를) 삭제할까요?";
 "settingsAutomationDeleteForGood" = "영구 삭제";
+"settingsAutomationDeleteGoes" = "HeyGM이 이 작업을 설정과 메모까지 삭제하며, 다시는 실행되지 않습니다.";
 "settingsAutomationDeliveryCancelled" = "취소됨";
 "settingsAutomationDeliveryHandled" = "처리됨";
 "settingsAutomationDeliveryRetrying" = "다시 시도 중";
@@ -9555,6 +9570,7 @@
 "settingsSharingTerms" = "약관";
 "settingsSharingUpdateCheck" = "보고를 켜든 끄든, 새 버전 확인은 이 컴퓨터를 하루 한 번, 한 달에 한 번 세요. 이름도 ID도 담기지 않아요.";
 "settingsSharingWhatWouldLeave" = "%1$@에서 나가게 될 내용";
+"settingsSignInAgainAfter" = "다시 쓰려면 다시 로그인해야 합니다.";
 "settingsSoundAmbientMusic" = "음악";
 "settingsSoundAmbientMusicDescription" = "일하는 동안 잔잔한 음악이 나와요. 기다리는 일이 있으면 종소리가 나요.";
 "settingsSoundHeading" = "사운드";
@@ -11574,6 +11590,10 @@
 "timelineConversationStarted" = "대화가 시작됐어요.";
 "trayOpen" = "HeyGM 열기";
 "trayQuit" = "HeyGM 종료";
+"uiAgreeAsk" = "계속하려면 ‘%1$@’라고 입력하세요";
+"uiAgreeMade" = "“%1$@”이(가) 삭제됩니다. 다시 쓰려면 새로 만들어야 합니다.";
+"uiAgreeNote" = "이 작업은 되돌릴 수 없습니다.";
+"uiAgreePhrase" = "동의합니다";
 "uiButtonPending" = "처리 중...";
 "uiCallArmed" = "허용 대기 중";
 "uiCallConnecting" = "연결 중…";
@@ -11627,6 +11647,8 @@
 "uiFileViewerUnreadable" = "이 파일을 보여 줄 수 없어요. 저장해서 여세요.";
 "uiFileViewerZoomIn" = "확대";
 "uiFileViewerZoomOut" = "축소";
+"uiHoldHint" = "길게 누르세요. 클릭하면 먼저 물어봅니다.";
+"uiHoldKeep" = "계속 누르세요…";
 "uiLogReaderClose" = "로그 닫기";
 "uiLogReaderDone" = "완료";
 "uiLogReaderFrom" = "%1$@의 로그";

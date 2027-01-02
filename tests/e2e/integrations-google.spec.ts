@@ -38,6 +38,7 @@ import {
 } from "../helpers/googleStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
+import { agree } from "./safePress";
 import { readSavedData } from "./savedData";
 import {
   AUTOMATION_EVENTS_ANSWER,
@@ -687,15 +688,12 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     await expect(row).toHaveCount(1);
     await expect(row).toContainText(SAVED_OUTSIDE_DATA_WORDS.title([GOOGLE_DATA_KEPT]));
     await expect(row).toContainText(SAVED_OUTSIDE_DATA_WORDS.description([GOOGLE_DATA_KEPT]));
-    // Armed on the first press, as Purge is; the second deletes.
+    // The box says what goes, and deletes once its words are typed.
     await pressKey(
       row.getByRole("button", { name: SAVED_OUTSIDE_DATA_WORDS.delete, exact: true }),
       "Enter",
     );
-    await pressKey(
-      row.getByRole("button", { name: SAVED_OUTSIDE_DATA_WORDS.confirm, exact: true }),
-      "Enter",
-    );
+    await agree(page, "outside-data");
     await expect(row).toContainText(
       SAVED_OUTSIDE_DATA_WORDS.done({ conversations: 1, waiting: 0 }),
     );

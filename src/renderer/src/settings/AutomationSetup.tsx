@@ -15,6 +15,7 @@ import type { ProjectView } from "@shared/tasks";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, GroupedChecks, IconButton, Input } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { DayPicker } from "../design/core/DayPicker";
 import { focusWithRing } from "../design/focus";
 import type { AddedFile } from "../game/addedFiles";
@@ -152,7 +153,6 @@ export function AutomationSetup({
   const enableRef = useRef<HTMLButtonElement>(null);
   // Further times are part of when it runs, so a job that has some opens with them in sight.
   const [more, setMore] = useState(initial.alsoTimes.length > 0);
-  const deleteRef = useRef<HTMLButtonElement>(null);
   // Back returns the keyboard to Turn on… once the foot is back.
   const [backToEnable, setBackToEnable] = useState(0);
   useEffect(() => {
@@ -554,30 +554,29 @@ export function AutomationSetup({
           </>
         )}
         <span style={{ flex: 1 }} />
-        {rule &&
-          !fromFile &&
-          (confirmDelete ? (
-            <DeleteForGood
-              busy={busy}
-              onDelete={() => void remove()}
-              onCancel={(refocus) => {
-                setConfirmDelete(false);
-                if (refocus) requestAnimationFrame(() => deleteRef.current?.focus());
-              }}
-            />
-          ) : (
-            <Button
-              ref={deleteRef}
-              type="button"
-              variant="ghost"
-              disabled={busy}
-              onClick={() => setConfirmDelete(true)}
-              data-automation-delete
-            >
-              {m.settingsAutomationDelete()}
-            </Button>
-          ))}
+        {rule && !fromFile && (
+          <Button
+            type="button"
+            variant="ghost"
+            disabled={busy}
+            onClick={() => setConfirmDelete(true)}
+            data-automation-delete
+          >
+            {m.settingsAutomationDelete()}
+          </Button>
+        )}
       </div>
+      {confirmDelete && rule && (
+        <AgreeDialog
+          name="automation"
+          title={m.settingsAutomationDeleteAsk({ name: rule.name ?? form.name })}
+          lines={[m.settingsAutomationDeleteGoes()]}
+          act={m.settingsAutomationDeleteForGood()}
+          pending={busy}
+          onAct={() => void remove()}
+          onClose={() => setConfirmDelete(false)}
+        />
+      )}
     </form>
   );
 }
@@ -604,42 +603,6 @@ function OnceAt({ value, onChange }: { value: string; onChange: (value: string) 
         style={{ width: 140 }}
       />
     </>
-  );
-}
-
-/** Delete's one question: it takes the keyboard, and Escape or leaving it takes it back. */
-function DeleteForGood({
-  busy,
-  onDelete,
-  onCancel,
-}: {
-  busy: boolean;
-  onDelete: () => void;
-  onCancel: (refocus: boolean) => void;
-}) {
-  const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (ref.current) focusWithRing(ref.current);
-  }, []);
-  return (
-    <Button
-      ref={ref}
-      type="button"
-      variant="danger"
-      disabled={busy}
-      onClick={onDelete}
-      onKeyDown={(event) => {
-        // Escape here answers the question, never closes Settings.
-        if (event.key !== "Escape") return;
-        event.preventDefault();
-        event.stopPropagation();
-        onCancel(true);
-      }}
-      onBlur={() => onCancel(false)}
-      data-automation-delete-for-good
-    >
-      {m.settingsAutomationDeleteForGood()}
-    </Button>
   );
 }
 

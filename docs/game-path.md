@@ -324,7 +324,7 @@ People who make a second game do not start from nothing.
   Nothing is remembered without that press.
 - A remembered answer is picked already when its question opens in a new game.
   It is saved only when the person presses Continue, and any other answer is as easy to pick.
-- The start of another game lists what is remembered, each with **Forget it**, and one switch turns all suggestions off.
+- The start of another game lists what is remembered, each with **Hold to forget**, and one switch turns all suggestions off.
 
 Only answers about the person, how they work and the look they like come back (`pickedAgainSchema` in `src/shared/game/answers.ts`).
 What a game is, such as its idea, kind, feelings and size, is asked fresh, so nobody is led down the same path twice.

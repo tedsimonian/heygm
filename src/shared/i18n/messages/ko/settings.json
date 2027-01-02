@@ -130,7 +130,9 @@
     "other": "일주일에 약 {count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 GM의 차례 한 번이에요."
   },
   "settingsAutomationDelete": "삭제",
+  "settingsAutomationDeleteAsk": "‘{name}’을(를) 삭제할까요?",
   "settingsAutomationDeleteForGood": "영구 삭제",
+  "settingsAutomationDeleteGoes": "HeyGM이 이 작업을 설정과 메모까지 삭제하며, 다시는 실행되지 않습니다.",
   "settingsAutomationDeliveryCancelled": "취소됨",
   "settingsAutomationDeliveryHandled": "처리됨",
   "settingsAutomationDeliveryRetrying": "다시 시도 중",
@@ -2738,6 +2740,7 @@
   "settingsSharingTerms": "약관",
   "settingsSharingUpdateCheck": "보고를 켜든 끄든, 새 버전 확인은 이 컴퓨터를 하루 한 번, 한 달에 한 번 세요. 이름도 ID도 담기지 않아요.",
   "settingsSharingWhatWouldLeave": "{place}에서 나가게 될 내용",
+  "settingsSignInAgainAfter": "다시 쓰려면 다시 로그인해야 합니다.",
   "settingsSoundAmbientMusic": "음악",
   "settingsSoundAmbientMusicDescription": "일하는 동안 잔잔한 음악이 나와요. 기다리는 일이 있으면 종소리가 나요.",
   "settingsSoundHeading": "사운드",

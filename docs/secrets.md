@@ -526,6 +526,7 @@ Stop approvals on an approving device and Delete history ask on the row they are
 never on a card,
 so the window stays on Settings.
 The row's buttons turn into the question: its title, its sentences, Keep and the danger answer, as Remove project asks in Settings → Projects (`SecretQuestion.tsx`).
+Forget and Delete history cannot be undone, so their question is the box that waits for typed words (`AgreeDialog`), with the same title, sentences and passes; focus starts in its field.
 Keep takes focus once the answers are ready, even if a change notification shows the question before the request finishes, so Enter never confirms by default.
 The controller still makes a one-time pass for each answer, as it does for a card, and carries the open question on the view (`question`, `secretQuestionSchema`): what it is about, its words and both passes.
 The page answers with the `answer` action on `gm:secrets:action`,

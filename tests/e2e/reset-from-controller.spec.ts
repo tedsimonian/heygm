@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { RESET_MARK_SUFFIX } from "../../src/core/reset/mark";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { type LaunchedApp, launchApp } from "./launch";
+import { agree, agreeBox, goBack } from "./safePress";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -46,7 +47,7 @@ async function paired(opened: LaunchedApp[]) {
     row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true });
   const ask = async () => {
     await resetButton().click();
-    await expect(row.locator("[data-reset-question]")).toContainText(
+    await expect(agreeBox(studio.page, "reset")).toContainText(
       m.settingsGeneralResetQuestionBoth({ home: HOME }),
     );
   };
@@ -55,7 +56,7 @@ async function paired(opened: LaunchedApp[]) {
       (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = value;
     }, yes);
     await ask();
-    await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
+    await agree(studio.page, "reset");
   };
   return { home, studio, marks, row, resetButton, ask, confirm };
 }
@@ -70,15 +71,14 @@ test("a computer that controls the GM resets both computers once the person conf
 
     await test.step("Keep everything resets neither computer", async () => {
       await ask();
-      await row.getByRole("button", { name: m.settingsGeneralResetKeep(), exact: true }).click();
-      await expect(row.locator("[data-reset-question]")).toHaveCount(0);
+      await goBack(studio.page, "reset");
       await expect(resetButton()).toBeFocused();
       for (const mark of marks) expect(existsSync(mark)).toBe(false);
     });
 
     await test.step("a declined confirmation resets neither computer", async () => {
       await confirm(false);
-      await expect(row.locator("[data-reset-question]")).toHaveCount(0);
+      await expect(agreeBox(studio.page, "reset")).toHaveCount(0);
       await expect(resetButton()).toBeFocused();
       for (const mark of marks) expect(existsSync(mark)).toBe(false);
     });
@@ -121,7 +121,7 @@ test("a GM's computer that does not answer leaves both computers as they were", 
     await expect(row).toContainText(m.settingsGeneralResetUnreached({ home: HOME }), {
       timeout: 60_000,
     });
-    await expect(row.locator("[data-reset-question]")).toHaveCount(1);
+    await expect(agreeBox(studio.page, "reset")).toHaveCount(0);
     expect(studio.app.process().exitCode).toBeNull();
     for (const mark of marks) expect(existsSync(mark)).toBe(false);
   } finally {

@@ -11,6 +11,7 @@ import { type CSSProperties, useState } from "react";
 import { mainMessageRefusal } from "../app/composer";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 
 /** How many tiles fill one row of the widest Settings page. */
 const ONE_ROW = 7;
@@ -115,6 +116,7 @@ export function ThemeTiles() {
   const setTheme = useShellStore((s) => s.setTheme);
   const setColorTheme = useShellStore((s) => s.setColorTheme);
   const removeOwn = useShellStore((s) => s.removeOwnColorTheme);
+  const [removing, setRemoving] = useState<{ id: string; name: string } | null>(null);
   const value = shownTheme(colorTheme, theme, own) ?? theme;
   const ownChosen = own.find((saved) => saved.id === value);
   const ownTiles: Tile[] = own.flatMap((saved) => {
@@ -218,11 +220,24 @@ export function ThemeTiles() {
             <Button
               variant="secondary"
               aria-description={m.settingsAppearanceThemeOwnRemoveNamed({ name: ownChosen.name })}
-              onClick={() => removeOwn(ownChosen.id)}
+              onClick={() => setRemoving(ownChosen)}
             >
               {m.settingsAppearanceThemeOwnRemove()}
             </Button>
           </span>
+        )}
+        {removing && (
+          <AgreeDialog
+            name="own-theme"
+            title={m.settingsAppearanceThemeOwnRemoveNamed({ name: removing.name })}
+            lines={[m.uiAgreeMade({ name: removing.name })]}
+            act={m.settingsAppearanceThemeOwnRemove()}
+            onAct={() => {
+              removeOwn(removing.id);
+              setRemoving(null);
+            }}
+            onClose={() => setRemoving(null)}
+          />
         )}
         <Button
           variant="secondary"

@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Pro pokračování napište „{phrase}“",
+  "uiAgreeMade": "„{name}“ se smaže. Chcete-li to zpět, musíte to vytvořit znovu.",
+  "uiAgreeNote": "Tohle nejde vrátit zpět.",
+  "uiAgreePhrase": "Souhlasím",
   "uiButtonPending": "Probíhá...",
   "uiCallArmed": "Čeká na váš souhlas",
   "uiCallConnecting": "Připojování…",
@@ -73,6 +77,8 @@
   "uiFileViewerUnreadable": "Tento soubor se nepodařilo zobrazit. Chcete-li ho otevřít, uložte ho.",
   "uiFileViewerZoomIn": "Přiblížit",
   "uiFileViewerZoomOut": "Oddálit",
+  "uiHoldHint": "Stiskněte a podržte. Kliknutí se nejdřív zeptá.",
+  "uiHoldKeep": "Držte dál…",
   "uiLogReaderClose": "Zavřít log",
   "uiLogReaderDone": "Hotovo",
   "uiLogReaderFrom": "Log: {title}",

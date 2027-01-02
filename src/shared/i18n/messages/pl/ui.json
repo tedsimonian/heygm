@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Wpisz „{phrase}”, aby przejść dalej",
+  "uiAgreeMade": "„{name}” zostanie usunięte. Aby to odzyskać, trzeba to zrobić od nowa.",
+  "uiAgreeNote": "Tego nie można cofnąć.",
+  "uiAgreePhrase": "Zgadzam się",
   "uiButtonPending": "Trwa praca...",
   "uiCallArmed": "Czeka na Twoją zgodę",
   "uiCallConnecting": "Łączenie…",
@@ -73,6 +77,8 @@
   "uiFileViewerUnreadable": "Nie udało się pokazać tego pliku. Zapisz go, żeby go otworzyć.",
   "uiFileViewerZoomIn": "Powiększ",
   "uiFileViewerZoomOut": "Pomniejsz",
+  "uiHoldHint": "Naciśnij i przytrzymaj. Kliknięcie najpierw zapyta.",
+  "uiHoldKeep": "Trzymaj dalej…",
   "uiLogReaderClose": "Zamknij log",
   "uiLogReaderDone": "Gotowe",
   "uiLogReaderFrom": "Log z: {title}",

@@ -941,6 +941,8 @@
   "cardShareDetailsLead": "Každý z nich zůstane na stránce skrytý, dokud ho nezobrazíte.",
   "cardShareDetailsNone": "Nic nenalezeno.",
   "cardShareEnd": "Ukončit odkaz",
+  "cardShareEndGone": "Sdílená stránka, její hlasy a poznámky se smažou. Odkaz přestane fungovat všem, kdo ho mají.",
+  "cardShareEndTitle": "Ukončit tento odkaz?",
   "cardShareFirstWeek": "V prvním týdnu mají odkazy platnost do {days} dní a otevřených jich může být nejvýše {links}; po něm jich může být {fullLinks}, každý s platností do {fullDays} dní.",
   "cardShareFirstWeekGrows": "Do {date} mají odkazy platnost do {days} dní a otevřených jich může být nejvýše {links}; potom jich může být {fullLinks}, každý s platností do {fullDays} dní.",
   "cardShareHideHeading": "Slova ke skrytí",

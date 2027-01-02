@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { notesWindow } from "./notesPanel";
-import { expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
+import { agree, expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
 import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
@@ -10,15 +10,15 @@ import { openSize, openWindow } from "./window";
  * Formal verification, rule 2 on a Settings → Panels row (the person's
  * report that a panel could not be removed by hand, and the approved plan's
  * question before every removal): a panel is removed only after Remove is
- * pressed in its question. Bounded: every sequence of up to three of the
+ * pressed in its box with its words typed. Bounded: every sequence of up to three of the
  * inputs a person gives the list - the row's Remove button, ⌫, Delete,
  * Escape, Enter, Tab, ↓, Cancel, Remove and the window losing focus - run
  * through the real list and the question, counting the window's remove
  * requests. The main window's doors are `./panelRemoveWindow.ts`.
  *
  * Each step's oracle is read from the window before the step: a request
- * goes out exactly when the row asks and the step is a press on its Remove,
- * or Enter with focus on Remove; and the row asks only after its Remove
+ * goes out exactly when the box asks and the step types its words and
+ * presses its Remove, so Enter alone sends nothing; and the box opens only after the row's Remove
  * button, or ⌫ or Delete with focus on the row. The core's answer refuses,
  * so the question's refusal is among the states reached.
  *
@@ -51,7 +51,10 @@ const SLICES = {
 
 const row = () =>
   document.querySelector<HTMLElement>('[data-panels-settings] [data-panels-row="notes"]');
-const asks = () => row()?.querySelector("[data-remove-words]") ?? null;
+const box = () => document.querySelector<HTMLElement>('[data-agree="panel"]');
+const asks = () => box() ?? row()?.querySelector("[data-remove-words]") ?? null;
+const back = () => box()?.querySelector<HTMLButtonElement>("[data-agree-back]") ?? null;
+const act = () => box()?.querySelector<HTMLButtonElement>("[data-agree-act]") ?? null;
 const button = (words: string) =>
   [...(row()?.querySelectorAll<HTMLButtonElement>("button") ?? [])].find(
     // A pending-capable button also holds its pending words, after its own.
@@ -85,10 +88,10 @@ export async function rowRemovals(
         row()?.querySelector<HTMLButtonElement>("[data-panels-remove]")?.click();
         break;
       case "cancel":
-        button(m.panelRemoveCancel())?.click();
+        back()?.click();
         break;
       case "remove":
-        button(m.panelRemoveConfirm())?.click();
+        await agree(box());
         break;
       case "blur":
         window.dispatchEvent(new Event("blur"));
@@ -101,7 +104,7 @@ export async function rowRemovals(
 
   const reset = async () => {
     for (let tries = 0; asks() && tries < 5; tries += 1) {
-      (button(m.panelRemoveOk()) ?? button(m.panelRemoveCancel()))?.click();
+      (button(m.panelRemoveOk()) ?? back())?.click();
       await settle();
     }
     expect(asks()).toBeNull();
@@ -116,16 +119,13 @@ export async function rowRemovals(
   const run = async (sequence: readonly Input[]) => {
     await reset();
     for (const input of sequence) {
-      const removeButton = button(m.panelRemoveConfirm());
-      const asking = asks() !== null && removeButton !== null;
-      const onRemove = removeButton !== null && document.activeElement === removeButton;
-      const pending = removeButton?.getAttribute("aria-busy") === "true";
+      const asking = act() !== null;
+      const pending = act()?.getAttribute("aria-busy") === "true";
       const onRow = document.activeElement === row();
       const open = asks() !== null;
       const before = sent().length;
       await give(input);
-      const expected =
-        asking && !pending && (input === "remove" || (input === "Enter" && onRemove)) ? 1 : 0;
+      const expected = asking && !pending && input === "remove" ? 1 : 0;
       expect(sent().length - before, `${sequence.join(" ")} at ${input}`).toBe(expected);
       if (!open && asks() !== null) {
         expect(

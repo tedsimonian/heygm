@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "Každý z nich zůstane na stránce skrytý, dokud ho nezobrazíte.";
 "cardShareDetailsNone" = "Nic nenalezeno.";
 "cardShareEnd" = "Ukončit odkaz";
+"cardShareEndGone" = "Sdílená stránka, její hlasy a poznámky se smažou. Odkaz přestane fungovat všem, kdo ho mají.";
+"cardShareEndTitle" = "Ukončit tento odkaz?";
 "cardShareFirstWeek" = "V prvním týdnu mají odkazy platnost do %1$@ dní a otevřených jich může být nejvýše %4$@; po něm jich může být %3$@, každý s platností do %2$@ dní.";
 "cardShareFirstWeekGrows" = "Do %1$@ mají odkazy platnost do %2$@ dní a otevřených jich může být nejvýše %5$@; potom jich může být %4$@, každý s platností do %3$@ dní.";
 "cardShareHideHeading" = "Slova ke skrytí";
@@ -2862,6 +2864,8 @@
 "gameFirstVersionTask" = "První verze hry %1$@";
 "gameFirstWait" = "Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.";
 "gameFolderRefused" = "Do %1$@ nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.";
+"gameForgetAsk" = "Zapomenout?";
+"gameForgetHold" = "Podržením zapomenete";
 "gameFoundAdds" = "Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.";
 "gameFoundEngine" = "Používá %1$@.";
 "gameFoundNoEngine" = "Nevím, v čem je postavená. To nevadí.";
@@ -3252,6 +3256,10 @@
 "gameReleasedSay" = "Moje hra je venku";
 "gameReleasedTitle" = "Je vaše hra venku?";
 "gameReleasedWhy" = "Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.";
+"gameRemoveAsk" = "Odebrat?";
+"gameRemoveAskName" = "Odebrat %1$@?";
+"gameRemoveHold" = "Podržením odeberete";
+"gameRemoveHoldName" = "Podržením odeberete %1$@";
 "gameRetryHint" = "Dopis odletí, ale v zahradě je teď o jedno světlo méně.";
 "gameRetryTitle" = "Co se stane, když hráč neuspěje?";
 "gameRetryWhy" = "A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.";
@@ -3295,6 +3303,8 @@
 "gameSkillRelease" = "Vydání hry";
 "gameSkip" = "Zatím přeskočit";
 "gameSkipStep" = "Pokračovat bez tohoto kroku";
+"gameSkipStepAsk" = "Pokračovat bez kroku %1$@?";
+"gameSkipStepHold" = "Podržením pokračujte bez tohoto kroku";
 "gameSmallExample" = "Skok je příliš nízký";
 "gameSmallHint" = "Obyčejná AI to udělá hned. O něčem velkém si promluv s GM.";
 "gameSmallLabel" = "Jaká maličkost se má změnit?";
@@ -3755,7 +3765,6 @@
 "integrationsGoogleOtherAccountGone" = "Toto přihlášení skončilo. Pro přidání účtu se přihlaste znovu.";
 "integrationsGoogleOtherAccountLead" = "Na stránce Google proběhlo přihlášení jako %1$@, takže účet %2$@ zůstává beze změny. Přidat %1$@ jako další účet Google?";
 "integrationsGoogleOtherAccountNotNow" = "Teď ne";
-"integrationsGoogleRemoveCancel" = "Zrušit";
 "integrationsGoogleRemoveOthers" = "Odebráním účtu %1$@ se smaže i obsah Google, který váš GM a pomocníci načetli přes vaše ostatní účty Google.";
 "integrationsGoogleServiceCalendar" = "Kalendář";
 "integrationsGoogleServiceDocs" = "Dokumenty";
@@ -3860,6 +3869,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows soubor %1$@ sám nespustí: dejte před něj program, který ho spouští, například node.exe pro soubor JavaScript nebo python.exe pro soubor Python.";
 "integrationsPlaceChanges" = "Jakékoli přidání nebo změna v projektu %1$@";
 "integrationsPlaceRemovals" = "Jakékoli odebrání v projektu %1$@";
+"integrationsRemoveGone" = "HeyGM se odhlásí a smaže, co přes to GM a pomocníci zatím přečetli.";
+"integrationsRemoveTitle" = "Odebrat %1$@?";
 "integrationsSignInAgain" = "Znovu otevřít stránku";
 "integrationsSignInCancel" = "Zrušit";
 "integrationsSignInCancelled" = "Přihlášení bylo zrušeno.";
@@ -4689,12 +4700,14 @@
 "panelRemoveCancel" = "Zrušit";
 "panelRemoveConfirm" = "Odebrat";
 "panelRemoveFailed" = "Panel %1$@ nešlo odebrat.";
+"panelRemoveGone" = "Smažou se i jeho uložená data.";
+"panelRemoveGoneAdded" = "Smažou se jeho uložená data a jeho opětovné přidání bude znovu vyžadovat váš souhlas.";
 "panelRemoveNamed" = "Odebrat panel %1$@";
 "panelRemoveOk" = "OK";
-"panelRemoveQuestion" = "Odebrat panel %1$@? Smažou se i jeho uložená data.";
-"panelRemoveQuestionAdded" = "Odebrat panel %2$@ od autora %1$@? Smažou se jeho uložená data a jeho opětovné přidání bude znovu vyžadovat váš souhlas.";
 "panelRemoveQuestionAddedShared" = "Odebrat panel %2$@ od autora %1$@? Jeho uložená data zůstanou u druhého panelu a jeho opětovné přidání bude znovu vyžadovat váš souhlas.";
 "panelRemoveQuestionShared" = "Odebrat panel %1$@? Jeho uložená data zůstanou u druhého panelu.";
+"panelRemoveTitle" = "Odebrat panel %1$@?";
+"panelRemoveTitleAdded" = "Odebrat panel %2$@ od autora %1$@?";
 "panelRemoveZone" = "Pusťte sem pro odebrání";
 "panelRemoving" = "Odebírá se...";
 "panelRetry" = "Zkusit znovu";
@@ -7143,7 +7156,9 @@
 "settingsAutomationCost" = "Cena";
 "settingsAutomationCostOnce" = "Proběhne jednou, jako jedno kolo vašeho GM.";
 "settingsAutomationDelete" = "Smazat";
+"settingsAutomationDeleteAsk" = "Smazat „%1$@“?";
 "settingsAutomationDeleteForGood" = "Trvale smazat";
+"settingsAutomationDeleteGoes" = "HeyGM smaže tuto úlohu i s nastavením a poznámkami a už se nikdy nespustí.";
 "settingsAutomationDeliveryCancelled" = "Odvoláno";
 "settingsAutomationDeliveryHandled" = "Vyřízeno";
 "settingsAutomationDeliveryRetrying" = "Zkouší se znovu";
@@ -9553,6 +9568,7 @@
 "settingsSharingTerms" = "Podmínky";
 "settingsSharingUpdateCheck" = "Ať jsou hlášení zapnutá, nebo ne, kontrola nové verze započítá tento počítač jednou denně a jednou měsíčně. Neobsahuje jméno ani ID.";
 "settingsSharingWhatWouldLeave" = "Co by opustilo %1$@";
+"settingsSignInAgainAfter" = "Chcete-li to znovu používat, přihlásíte se znovu.";
 "settingsSoundAmbientMusic" = "Hudba";
 "settingsSoundAmbientMusicDescription" = "Klidná hudba při práci. Zacinká, když na vás něco čeká.";
 "settingsSoundHeading" = "Zvuk";
@@ -11572,6 +11588,10 @@
 "timelineConversationStarted" = "Konverzace začala.";
 "trayOpen" = "Otevřít HeyGM";
 "trayQuit" = "Ukončit HeyGM";
+"uiAgreeAsk" = "Pro pokračování napište „%1$@“";
+"uiAgreeMade" = "„%1$@“ se smaže. Chcete-li to zpět, musíte to vytvořit znovu.";
+"uiAgreeNote" = "Tohle nejde vrátit zpět.";
+"uiAgreePhrase" = "Souhlasím";
 "uiButtonPending" = "Probíhá...";
 "uiCallArmed" = "Čeká na váš souhlas";
 "uiCallConnecting" = "Připojování…";
@@ -11625,6 +11645,8 @@
 "uiFileViewerUnreadable" = "Tento soubor se nepodařilo zobrazit. Chcete-li ho otevřít, uložte ho.";
 "uiFileViewerZoomIn" = "Přiblížit";
 "uiFileViewerZoomOut" = "Oddálit";
+"uiHoldHint" = "Stiskněte a podržte. Kliknutí se nejdřív zeptá.";
+"uiHoldKeep" = "Držte dál…";
 "uiLogReaderClose" = "Zavřít log";
 "uiLogReaderDone" = "Hotovo";
 "uiLogReaderFrom" = "Log: %1$@";

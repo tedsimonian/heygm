@@ -39,6 +39,7 @@ import { ChipLead } from "../accounts/BrandMark";
 import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { focusWithRing } from "../design/focus";
 import { useGmName } from "../devices/useGmPlace";
 import { googleUpdateThereWords, isView } from "../devices/viewWords";
@@ -62,7 +63,6 @@ import {
   GOOGLE_ADD,
   type GoogleAt,
   GoogleOtherAccount,
-  GoogleRemoveConfirm,
   needsSetup,
   useGoogleAim,
 } from "./GoogleRowAsides";
@@ -656,6 +656,10 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
       if (id) setOpen(id);
       return next;
     });
+  /** Removing it deletes the words read through it: Google's by its data policy, X's by its own rule. */
+  const deletesWords = (integration: IntegrationView) =>
+    integration.kind === "google" ||
+    (integration.kind === "mcp" && integration.runs !== undefined && isXAddress(integration.runs));
   const remove = (integration: IntegrationView) => {
     setRemoving(null);
     if (integration.kind === "mcp" && integration.runs && isXAddress(integration.runs))
@@ -830,10 +834,13 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           }
           onCheck={() => change(() => window.heygm.integrations.check(integration.id))}
           onPause={(paused) => configure(integration.id, { paused })}
+          removeAsks={
+            deletesWords(integration) ||
+            (forge !== undefined && onHost.length > 1 && forge.projects > 0)
+          }
           onRemove={() => {
-            // Removing a Google account deletes the Google content read through every one, so
-            // with another Google row standing the remove waits for its confirm.
-            if (integration.kind === "google" && googleRows.length > 1) {
+            // Removing Google or X deletes what was read through it, which nothing brings back.
+            if (deletesWords(integration)) {
               setRemoving(integration.id);
               return;
             }
@@ -938,10 +945,27 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           </p>
         )}
         {removing === integration.id && (
-          <GoogleRemoveConfirm
-            integration={integration}
-            onRemove={() => remove(integration)}
-            onCancel={() => setRemoving(null)}
+          <AgreeDialog
+            name="integration"
+            title={m.integrationsRemoveTitle({ name: integration.account ?? integration.name })}
+            lines={[
+              m.integrationsRemoveGone(),
+              // Removing one Google account deletes the content read through every one.
+              ...(integration.kind === "google" && googleRows.length > 1
+                ? [
+                    m.integrationsGoogleRemoveOthers({
+                      account: integration.account ?? integration.name,
+                    }),
+                  ]
+                : []),
+            ]}
+            act={
+              integration.kind === "mcp"
+                ? INTEGRATIONS_MCP_WORDS.remove
+                : m.settingsIntegrationsSignOutRemove()
+            }
+            onAct={() => remove(integration)}
+            onClose={() => setRemoving(null)}
           />
         )}
         {other && (

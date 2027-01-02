@@ -14,6 +14,7 @@ import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { feedLine } from "./rails";
+import { agree, agreeBox } from "./safePress";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -191,20 +192,18 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       ).toBe(0);
     });
 
-    await test.step("Forget asks only in the window, with Keep focused, and adds a feed line", async () => {
+    await test.step("Forget asks only in the window, waits for the typed words, and adds a feed line", async () => {
       const row = rowOf(KEPT);
       await openRow(row);
       const forget = row.getByRole("button", { name: SECRETS_WORDS.forget, exact: true });
       await focusOn(forget);
       await pressKey(forget, "Enter");
-      await expect(row).toContainText(SECRET_QUESTION_WORDS.forgetTitle(KEPT));
-      const keep = row.getByRole("button", { name: SECRET_QUESTION_WORDS.keepSecret, exact: true });
-      await expect(keep).toBeFocused();
+      const box = agreeBox(page, "secret-forget");
+      await expect(box).toContainText(SECRET_QUESTION_WORDS.forgetTitle(KEPT));
+      await expect(box.locator("[data-agree-words]")).toBeFocused();
       // The question is this window's: the GM's own window has none open.
       expect((await homeView()).question).toBeNull();
-      const confirm = row.getByRole("button", { name: SECRET_QUESTION_WORDS.forget, exact: true });
-      await focusOn(confirm);
-      await pressKey(confirm, "Enter");
+      await agree(page, "secret-forget");
       await expect(rowOf(KEPT)).toHaveCount(0);
       await expect(section.getByRole("status")).toHaveText(
         SECRET_QUESTION_WORDS.forgottenOn("MacBook Pro"),

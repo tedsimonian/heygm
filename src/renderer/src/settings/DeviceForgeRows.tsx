@@ -509,6 +509,7 @@ function DeviceForgeRowLine({
                   id: "sign-out",
                   label: m.settingsForgeSignOut(),
                   tone: "danger",
+                  hold: m.settingsSignInAgainAfter(),
                   onSelect: onSignOut,
                 },
               ]}

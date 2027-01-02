@@ -69,7 +69,8 @@ A waiting decision outranks an interruption or a blocker, as the status does.
 Merge, discard and keep are never here.
 Every button is a Tab stop in the order shown and draws the shared focus ring.
 
-Drop task asks "Are you sure?" in the dialog over the window (`../core/ConfirmDialog.prompt.md`), and its sentence says whether unfinished work is kept: "Drop MOTH-12?
+Drop task is held (`../core/HoldButton.prompt.md`).
+A click, or a hold while other tasks hang on this one, asks "Are you sure?" in the dialog over the window (`../core/ConfirmDialog.prompt.md`), and its sentence says whether unfinished work is kept: "Drop MOTH-12?
 It won't start, and there is no unfinished work to keep.
 Its record stays." before the work starts, or "Drop MOTH-12?
 It ends the task and keeps a copy of its unfinished work." after.

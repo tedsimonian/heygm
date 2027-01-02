@@ -12,6 +12,7 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { useGmName, useGmPlace, useHereAs } from "../devices/useGmPlace";
 import "./secrets.css";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
@@ -114,14 +115,15 @@ function SignInList({
                   </select>
                 </label>
               )}
-              <Button
-                variant="secondary"
+              <HoldButton
+                name="sign-in"
                 size="sm"
                 pending={busy(signIn.site)}
-                onClick={() => onRemove(signIn.site)}
+                about={signIn.site}
+                onDone={() => onRemove(signIn.site)}
               >
                 {m.settingsWebsiteSignInsRemove()}
-              </Button>
+              </HoldButton>
             </>
           );
           return (
@@ -206,15 +208,16 @@ function RemoveAll({
           </Button>
         </span>
       ) : (
-        <Button
-          variant="secondary"
+        <HoldButton
+          name="all-sign-ins"
           size="sm"
           ref={start}
           pending={busy}
-          onClick={() => setAsking(true)}
+          onAsk={() => setAsking(true)}
+          onDone={onRemoveAll}
         >
           {m.settingsWebsiteSignInsRemoveAll()}
-        </Button>
+        </HoldButton>
       )}
     </div>
   );

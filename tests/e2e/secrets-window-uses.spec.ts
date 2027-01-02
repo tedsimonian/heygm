@@ -26,6 +26,7 @@ import { selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
 import { feedLine } from "./rails";
+import { agree, agreeBox } from "./safePress";
 import { launchSecrets, type SecretsJourneyGlobal, secretsArea, studioUse } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -406,10 +407,9 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       });
       await focusOn(remove);
       await pressKey(remove, "Enter");
-      await expect(history).toContainText(SECRET_QUESTION_WORDS.historyTitle);
-      await expect(
-        history.getByRole("button", { name: SECRET_QUESTION_WORDS.keepHistory, exact: true }),
-      ).toBeFocused();
+      await expect(agreeBox(page, "secret-history")).toContainText(
+        SECRET_QUESTION_WORDS.historyTitle,
+      );
       // The question is this window's: the GM's own window has none open.
       expect((await homeView()).question).toBeNull();
       await runFromSearch(pro.app, pro.page, "settings.secrets");
@@ -418,15 +418,10 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         name: SECRETS_WORDS.historyRegion,
       });
       await expect(homeHistory).toBeVisible();
-      await expect(homeHistory).not.toContainText(SECRET_QUESTION_WORDS.historyTitle);
+      await expect(agreeBox(pro.page, "secret-history")).toHaveCount(0);
       await pro.page.keyboard.press("Escape");
       await expect(pro.page.locator("[data-settings-column]")).toHaveCount(0);
-      const confirm = history.getByRole("button", {
-        name: SECRET_QUESTION_WORDS.deleteHistory,
-        exact: true,
-      });
-      await focusOn(confirm);
-      await pressKey(confirm, "Enter");
+      await agree(page, "secret-history");
       await expect(section).toContainText(SECRET_QUESTION_WORDS.historyDeleted);
       await expect(feedLine(pro.page, m.secretsWindowHistory({ computer: AIR }))).toHaveCount(1);
       expect(

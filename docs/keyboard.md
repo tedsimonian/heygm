@@ -808,6 +808,17 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
 - Settings → Integrations, an open connection's actions (`IntegrationGroups.tsx`; `docs/integrations.md`, "Group rules"): Tab goes through Find an action where it shows, then each group line's name, which Enter or Space folds and opens (`aria-expanded`), then its rule button, which Enter or Space presses as a click does, then the group's actions' own rule buttons and switches; typing in Find an action opens every group with a match, and emptying it folds them back.
 - Every other list in Settings (the Keyboard settings rows, the accounts, the devices) keeps Tab through its controls, because each row holds several.
 
+### A button that is held
+
+An act that removes, ends or skips something that can come back is held (`HoldButton`; design skill `components/core/HoldButton.prompt.md`).
+Holding Enter or Space for 1.2 seconds does it, as holding the mouse or a finger does; letting go early does nothing.
+A short press asks instead, with Go back focused, and Escape leaves the question.
+A screen reader and a switch press without holding, so they always get the question.
+A key still down when the act ends presses nothing after it.
+In a menu, an item with `hold` works the same way.
+An act nobody can undo opens the box that waits for typed words (`AgreeDialog`), where Enter does nothing until they are typed.
+`tests/e2e/hold-to-confirm.spec.ts` presses it every way.
+
 ### Seeing where focus is
 
 Every control the keyboard reaches draws the design system's `--focus-ring` on `:focus-visible`, never the browser's outline: the window's stylesheet (`design/styles.css`) and the panel stylesheet (`panelStylesheet`) carry the same rule, as the card frames' stylesheet already did.

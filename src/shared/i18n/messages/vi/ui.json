@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Nhập “{phrase}” để tiếp tục",
+  "uiAgreeMade": "“{name}” sẽ bị xóa. Muốn có lại thì phải tạo lại.",
+  "uiAgreeNote": "Không thể hoàn tác việc này.",
+  "uiAgreePhrase": "Tôi đồng ý",
   "uiButtonPending": "Đang xử lý…",
   "uiCallArmed": "Đang chờ sự đồng ý của bạn",
   "uiCallConnecting": "Đang kết nối…",
@@ -64,6 +68,8 @@
   "uiFileViewerUnreadable": "Không thể hiển thị tệp này. Hãy lưu để mở nó.",
   "uiFileViewerZoomIn": "Phóng to",
   "uiFileViewerZoomOut": "Thu nhỏ",
+  "uiHoldHint": "Nhấn và giữ. Nhấp một lần sẽ hỏi trước.",
+  "uiHoldKeep": "Giữ tiếp…",
   "uiLogReaderClose": "Đóng nhật ký",
   "uiLogReaderDone": "Xong",
   "uiLogReaderFrom": "Nhật ký từ {title}",

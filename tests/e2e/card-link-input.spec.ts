@@ -6,6 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { shareService, shareViewer } from "../helpers/shareViewer";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
+import { agree } from "./safePress";
 import { cardReply, showCard, shownEntry, stageAtRest } from "./stack";
 import { runFromSearch } from "./windowKeys";
 
@@ -155,6 +156,7 @@ test("a shared card shows what came in from its link, and From the link lists it
       await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
       const panel = page.locator("[data-share-panel]");
       await panel.locator("[data-share-end]").click();
+      await agree(page, "share-link");
       await expect(panel.locator("[data-share-create]")).toBeVisible();
       await panel.getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await expect(count(page)).toHaveText(counted(2, 1));

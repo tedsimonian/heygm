@@ -1343,7 +1343,7 @@ A close the person's word asked reads `Finished on your word` (`closing.onWord`)
 
 A started task's record offers Close as done (`recordOffersCloseDone`, `src/shared/recordCloseDone.ts`): the person's own word, from the record, that the work is done.
 It sits just left of the bar's Hide on started work whose start was accepted and that has no saved answer waiting for Done, and command search lists it as Close the task as done (`task.close-done`).
-It asks "Are you sure?" in the dialog over the window (`ConfirmDialog`,
+Held, it closes the task at once (`HoldButton`); a click asks "Are you sure?" in the dialog over the window (`ConfirmDialog`,
 design skill `components/core/ConfirmDialog.prompt.md`),
 as Drop task does:
 Go back takes focus,

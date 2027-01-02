@@ -847,6 +847,8 @@
   "cardShareDetailsLead": "Each one is hidden on the page until you show it.",
   "cardShareDetailsNone": "None found.",
   "cardShareEnd": "End link",
+  "cardShareEndGone": "The shared page, its votes and its notes are deleted. The link stops working for everyone who has it.",
+  "cardShareEndTitle": "End this link?",
   "cardShareFirstWeek": "In your first week, links last up to {days} days and {links} can be open; after it, {fullLinks} links of up to {fullDays} days.",
   "cardShareFirstWeekGrows": "Until {date}, links last up to {days} days and {links} can be open; then {fullLinks} links of up to {fullDays} days.",
   "cardShareHideHeading": "Words to hide",

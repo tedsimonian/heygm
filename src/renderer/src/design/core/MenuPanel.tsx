@@ -1,5 +1,7 @@
+import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { forwardRef, useState } from "react";
+import { HOLD_MS, useHold } from "./hold";
 import { KeyCap } from "./KeyCap";
 
 /**
@@ -16,6 +18,11 @@ export type RowMenuItem =
       onSelect?: () => void;
       /** The one destructive item; last, behind a separator. */
       tone?: "danger";
+      /**
+       * Takes something away that can come back: held, it runs, and a click
+       * asks first with this sentence (`RowMenu`; design skill HoldButton).
+       */
+      hold?: string;
       /** A trailing glyph, e.g. the ✱ pin. */
       trailing?: React.ReactNode;
       /**
@@ -82,8 +89,8 @@ export const MenuPanel = forwardRef<
     items: readonly RowMenuItem[];
     /** Where it stands: the opener's `top` with `left` or `right`. */
     style: React.CSSProperties;
-    /** A pick of an item that can run now; a dim one's pick never arrives. */
-    onPick: (item: MenuAction) => void;
+    /** A pick of an item that can run now; a dim one's pick never arrives. `held` is a `hold` item's press held to its end. */
+    onPick: (item: MenuAction, held: boolean) => void;
     /** The pointer came onto an item, dim ones included: a submenu's opener opens or closes it. */
     onPoint?: (item: MenuAction) => void;
   }
@@ -128,8 +135,8 @@ export const MenuPanel = forwardRef<
           <MenuItem
             key={item.id}
             item={item}
-            onPick={() => {
-              if (!item.disabled) onPick(item);
+            onPick={(held) => {
+              if (!item.disabled) onPick(item, held);
             }}
             onPoint={() => onPoint?.(item)}
           />
@@ -147,10 +154,15 @@ function MenuItem({
   onPoint,
 }: {
   item: MenuAction;
-  onPick: () => void;
+  onPick: (held: boolean) => void;
   onPoint: () => void;
 }) {
   const [hover, setHover] = useState(false);
+  const { holding, press } = useHold({
+    off: item.disabled === true,
+    onDone: () => onPick(true),
+    onAsk: () => onPick(false),
+  });
   const dim = item.disabled === true;
   const setting = item.checked !== undefined;
   const choice = item.chosen !== undefined;
@@ -181,7 +193,9 @@ function MenuItem({
       data-menu-item={item.id}
       aria-keyshortcuts={item.keyShortcuts}
       aria-disabled={dim || undefined}
-      onClick={onPick}
+      aria-description={item.hold === undefined ? undefined : m.uiHoldHint()}
+      data-holding={holding ? "" : undefined}
+      {...(item.hold === undefined ? { onClick: () => onPick(false) } : press)}
       onMouseEnter={() => {
         setHover(true);
         onPoint();
@@ -203,8 +217,26 @@ function MenuItem({
         alignItems: "center",
         gap: 12,
         whiteSpace: "nowrap",
+        ...(item.hold === undefined ? {} : { position: "relative", overflow: "hidden" }),
       }}
     >
+      {item.hold !== undefined && (
+        // The held button's own line under the words (`holdButton.css`).
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            insetInline: 0,
+            insetBlockEnd: 0,
+            height: 3,
+            background: "var(--danger)",
+            clipPath: holding ? "inset(0)" : hiddenLine(),
+            transition: holding
+              ? `clip-path ${HOLD_MS}ms linear`
+              : "clip-path var(--dur-med) var(--ease-out)",
+          }}
+        />
+      )}
       {item.leading ? (
         <span
           style={{ display: "flex", alignItems: "flex-start", gap: "var(--space-2)", minWidth: 0 }}
@@ -242,6 +274,10 @@ function MenuItem({
     </button>
   );
 }
+
+/** The line not drawn yet: it grows from where the words start. */
+const hiddenLine = () =>
+  document.documentElement.dir === "rtl" ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
 
 /** A label with its sub-line under it: what the item does, or why it cannot run. */
 function MenuDetail({ label, detail }: { label: React.ReactNode; detail: string }) {

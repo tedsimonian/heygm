@@ -142,7 +142,9 @@
     "other": "Se ejecuta unas {count} veces por semana. Cada ejecución es un turno de tu GM, aunque nada haya cambiado."
   },
   "settingsAutomationDelete": "Eliminar",
+  "settingsAutomationDeleteAsk": "¿Eliminar «{name}»?",
   "settingsAutomationDeleteForGood": "Eliminar para siempre",
+  "settingsAutomationDeleteGoes": "HeyGM elimina este trabajo con sus ajustes y notas, y no volverá a ejecutarse.",
   "settingsAutomationDeliveryCancelled": "Cancelada",
   "settingsAutomationDeliveryHandled": "Atendida",
   "settingsAutomationDeliveryRetrying": "Reintentando",
@@ -2858,6 +2860,7 @@
   "settingsSharingTerms": "Las condiciones",
   "settingsSharingUpdateCheck": "Con los informes activados o no, la búsqueda de una versión nueva cuenta esta computadora una vez al día y una vez al mes. No lleva nombre ni ID.",
   "settingsSharingWhatWouldLeave": "Lo que saldría de {place}",
+  "settingsSignInAgainAfter": "Para volver a usarlo, hay que iniciar sesión de nuevo.",
   "settingsSoundAmbientMusic": "Música",
   "settingsSoundAmbientMusicDescription": "Música tranquila mientras trabajas. Suena un aviso cuando algo te espera.",
   "settingsSoundHeading": "Sonido",

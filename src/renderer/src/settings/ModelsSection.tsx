@@ -8,7 +8,9 @@ import type { RoutingSettings } from "@shared/quota";
 import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota";
 import type { StudioSpeed } from "@shared/studioSpeed";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { DecisionsGroup } from "./DecisionsGroup";
 import { useLiveVoiceKeyKept } from "./LiveVoiceGroup";
 import { ModelLevels } from "./ModelLevels";
@@ -213,21 +215,30 @@ export function ModelsSection({
         onSetSpeed={onSetSpeed}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <Button
-          ref={resetButton}
-          variant={resetArmed ? "danger" : "ghost"}
-          size="sm"
-          onClick={() => {
-            if (!resetArmed) {
-              setResetArmed(true);
-              return;
-            }
-            onResetSlots();
-            setResetArmed(false);
-          }}
-        >
-          {resetArmed ? m.settingsModelsResetConfirm() : m.settingsModelsReset()}
-        </Button>
+        {resetArmed ? (
+          <Button
+            variant="danger"
+            size="sm"
+            autoFocus
+            onClick={() => {
+              onResetSlots();
+              setResetArmed(false);
+            }}
+          >
+            {m.settingsModelsResetConfirm()}
+          </Button>
+        ) : (
+          <HoldButton
+            name="models-reset"
+            ref={resetButton}
+            variant="ghost"
+            size="sm"
+            onAsk={() => setResetArmed(true)}
+            onDone={onResetSlots}
+          >
+            {m.settingsModelsReset()}
+          </HoldButton>
+        )}
         {resetArmed && (
           <>
             {/* Cancel leaves the levels as they are and hands focus back to the reset. */}
@@ -235,7 +246,7 @@ export function ModelsSection({
               variant="ghost"
               size="sm"
               onClick={() => {
-                setResetArmed(false);
+                flushSync(() => setResetArmed(false));
                 resetButton.current?.focus();
               }}
             >

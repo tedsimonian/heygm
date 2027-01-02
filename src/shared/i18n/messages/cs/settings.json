@@ -148,7 +148,9 @@
     "other": "Běží asi {count}krát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo."
   },
   "settingsAutomationDelete": "Smazat",
+  "settingsAutomationDeleteAsk": "Smazat „{name}“?",
   "settingsAutomationDeleteForGood": "Trvale smazat",
+  "settingsAutomationDeleteGoes": "HeyGM smaže tuto úlohu i s nastavením a poznámkami a už se nikdy nespustí.",
   "settingsAutomationDeliveryCancelled": "Odvoláno",
   "settingsAutomationDeliveryHandled": "Vyřízeno",
   "settingsAutomationDeliveryRetrying": "Zkouší se znovu",
@@ -2915,6 +2917,7 @@
   "settingsSharingTerms": "Podmínky",
   "settingsSharingUpdateCheck": "Ať jsou hlášení zapnutá, nebo ne, kontrola nové verze započítá tento počítač jednou denně a jednou měsíčně. Neobsahuje jméno ani ID.",
   "settingsSharingWhatWouldLeave": "Co by opustilo {place}",
+  "settingsSignInAgainAfter": "Chcete-li to znovu používat, přihlásíte se znovu.",
   "settingsSoundAmbientMusic": "Hudba",
   "settingsSoundAmbientMusicDescription": "Klidná hudba při práci. Zacinká, když na vás něco čeká.",
   "settingsSoundHeading": "Zvuk",

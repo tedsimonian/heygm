@@ -894,6 +894,8 @@
   "cardShareDetailsLead": "Cada um fica oculto na página até você mostrá-lo.",
   "cardShareDetailsNone": "Nenhum encontrado.",
   "cardShareEnd": "Encerrar link",
+  "cardShareEndGone": "A página compartilhada, os votos e as notas são excluídos. O link para de funcionar para todos que o têm.",
+  "cardShareEndTitle": "Encerrar este link?",
   "cardShareFirstWeek": "Na sua primeira semana, os links duram até {days} dias e {links} podem ficar abertos; depois, {fullLinks} links de até {fullDays} dias.",
   "cardShareFirstWeekGrows": "Até {date}, os links duram até {days} dias e {links} podem ficar abertos; depois, {fullLinks} links de até {fullDays} dias.",
   "cardShareHideHeading": "Palavras a ocultar",

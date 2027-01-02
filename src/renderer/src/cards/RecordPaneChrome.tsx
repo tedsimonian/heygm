@@ -20,6 +20,7 @@ import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner, CardSizeContext } from "../design/cards/CardSize";
 import { ConfirmDialog } from "../design/core/ConfirmDialog";
+import { HoldButton } from "../design/core/HoldButton";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { useGmName, useHereAs, useSaidAs } from "../devices/useGmPlace";
 import { retryFailedReads } from "../plugins/reads/resync";
@@ -258,7 +259,8 @@ export type RecordMove = {
  * start could not begin, said between the slots beside Try again. Closed records, and open
  * rows with no button, have none.
  *
- * Drop task asks "Are you sure?" first, in the dialog over the window
+ * Drop task is held (`HoldButton`). A click, or a hold while other tasks hang
+ * on this one, asks "Are you sure?" first, in the dialog over the window
  * (`ConfirmDialog`), whose sentence says whether unfinished work is kept. Go
  * back holds the focus, so Enter does not approve a drop; it and Escape write
  * nothing. Once agreed, the dialog goes and the button it came from is pending
@@ -382,6 +384,14 @@ export function RecordPaneFooter({
         waiting: effects.waiting.map((task) => task.key),
         underway: effects.underway.map((task) => task.key),
       });
+  };
+  /** Held, it drops at once, unless other tasks hang on this one: the question names them first. */
+  const heldDrop = () => {
+    const others =
+      end === "drop-task" &&
+      (!effects || effects.parts.length + effects.waiting.length + effects.underway.length > 0);
+    if (others) beginDrop();
+    else confirm();
   };
 
   const confirmDone = () => {
@@ -555,16 +565,19 @@ export function RecordPaneFooter({
       endButton = (
         <>
           {end && (
-            <Button
+            <HoldButton
+              name="drop-task"
+              sameWords
               variant="ghost"
               pending={pending === end}
               disabled={busy}
-              onClick={beginDrop}
+              onAsk={beginDrop}
+              onDone={heldDrop}
               // Plain words: they start on the card's one left edge.
               style={{ paddingInline: 6, marginInlineStart: "calc(-6px - var(--button-line))" }}
             >
               {m.recordDropTask()}
-            </Button>
+            </HoldButton>
           )}
           {moveButton}
         </>
@@ -595,19 +608,22 @@ export function RecordPaneFooter({
       );
     if (offersDone)
       doneButton = (
-        <Button
+        <HoldButton
+          name="close-done"
+          sameWords
           variant="ghost"
           data-record-close-done=""
           {...closeDoneKeys}
           pending={closingDone}
           disabled={busy}
-          onClick={() => {
+          onDone={confirmDone}
+          onAsk={() => {
             setError(null);
             setConfirming("close-done");
           }}
         >
           {CLOSE_DONE_LABEL}
-        </Button>
+        </HoldButton>
       );
     if (bar.next === "show-card") {
       nextButton = (

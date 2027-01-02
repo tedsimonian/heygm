@@ -1757,6 +1757,8 @@
     <string name="cardShareDetailsLead">Каждое из них скрыто на странице, пока вы его не покажете.</string>
     <string name="cardShareDetailsNone">Ничего не найдено.</string>
     <string name="cardShareEnd">Закрыть ссылку</string>
+    <string name="cardShareEndGone">Общая страница, её голоса и заметки будут удалены. Ссылка перестанет работать у всех, у кого она есть.</string>
+    <string name="cardShareEndTitle">Закрыть эту ссылку?</string>
     <string name="cardShareFirstWeek">В первую неделю ссылки действуют до %1$s дн., и открытыми могут быть %4$s; после неё открытыми могут быть %3$s, а срок — до %2$s дн.</string>
     <string name="cardShareFirstWeekGrows">До %1$s ссылки действуют до %2$s дн., и открытыми могут быть %5$s; затем открытыми могут быть %4$s, а срок — до %3$s дн.</string>
     <string name="cardShareHideHeading">Скрываемые слова</string>
@@ -3519,6 +3521,8 @@
     <string name="gameFirstVersionTask">Первая версия игры %1$s</string>
     <string name="gameFirstWait">Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.</string>
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
+    <string name="gameForgetAsk">Забыть?</string>
+    <string name="gameForgetHold">Удерживайте, чтобы забыть</string>
     <string name="gameFoundAdds">Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.</string>
     <string name="gameFoundEngine">Она сделана на %1$s.</string>
     <string name="gameFoundNoEngine">Я не знаю, на чём она сделана. Это не страшно.</string>
@@ -3915,6 +3919,10 @@
     <string name="gameReleasedSay">Моя игра вышла</string>
     <string name="gameReleasedTitle">Ваша игра вышла?</string>
     <string name="gameReleasedWhy">Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.</string>
+    <string name="gameRemoveAsk">Удалить?</string>
+    <string name="gameRemoveAskName">Убрать %1$s?</string>
+    <string name="gameRemoveHold">Удерживайте, чтобы удалить</string>
+    <string name="gameRemoveHoldName">Удерживайте, чтобы убрать %1$s</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
     <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>
@@ -3964,6 +3972,8 @@
     <string name="gameSkillRelease">Выпуск игры</string>
     <string name="gameSkip">Пока пропустить</string>
     <string name="gameSkipStep">Дальше без этого шага</string>
+    <string name="gameSkipStepAsk">Идти дальше без шага «%1$s»?</string>
+    <string name="gameSkipStepHold">Удерживайте, чтобы идти дальше без этого шага</string>
     <string name="gameSmallExample">Прыжок слишком низкий</string>
     <string name="gameSmallHint">Обычный ИИ сделает это сразу. О чём-то большом поговорите с GM.</string>
     <string name="gameSmallLabel">Какую мелочь изменить?</string>
@@ -4454,7 +4464,6 @@
     <string name="integrationsGoogleOtherAccountGone">Этот вход истёк. Войдите снова, чтобы добавить аккаунт.</string>
     <string name="integrationsGoogleOtherAccountLead">Вы вошли на странице Google как %1$s, поэтому %2$s остаётся без изменений. Добавить %1$s как ещё один аккаунт Google?</string>
     <string name="integrationsGoogleOtherAccountNotNow">Не сейчас</string>
-    <string name="integrationsGoogleRemoveCancel">Отмена</string>
     <string name="integrationsGoogleRemoveOthers">При удалении %1$s также удаляется содержимое Google, которое ваш GM и помощники прочитали через другие ваши аккаунты Google.</string>
     <string name="integrationsGoogleServiceCalendar">Календарь</string>
     <string name="integrationsGoogleServiceDocs">Документы</string>
@@ -4577,6 +4586,8 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows не запускает %1$s сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.</string>
     <string name="integrationsPlaceChanges">Любое добавление или изменение в проекте %1$s</string>
     <string name="integrationsPlaceRemovals">Любое удаление в проекте %1$s</string>
+    <string name="integrationsRemoveGone">HeyGM выйдет из аккаунта и удалит всё, что GM и помощники успели через него прочитать.</string>
+    <string name="integrationsRemoveTitle">Удалить %1$s?</string>
     <string name="integrationsSignInAgain">Открыть страницу снова</string>
     <string name="integrationsSignInCancel">Отменить</string>
     <string name="integrationsSignInCancelled">Вход отменён.</string>
@@ -5610,12 +5621,14 @@
     <string name="panelRemoveCancel">Отменить</string>
     <string name="panelRemoveConfirm">Удалить</string>
     <string name="panelRemoveFailed">Не удалось удалить панель %1$s.</string>
+    <string name="panelRemoveGone">Её сохранённые данные тоже удалятся.</string>
+    <string name="panelRemoveGoneAdded">Её сохранённые данные удалятся, а при повторном добавлении вас снова спросят.</string>
     <string name="panelRemoveNamed">Удалить панель %1$s</string>
     <string name="panelRemoveOk">ОК</string>
-    <string name="panelRemoveQuestion">Удалить панель %1$s? Её сохранённые данные тоже удалятся.</string>
-    <string name="panelRemoveQuestionAdded">Удалить панель %2$s от %1$s? Её сохранённые данные удалятся, а при повторном добавлении вас снова спросят.</string>
     <string name="panelRemoveQuestionAddedShared">Удалить панель %2$s от %1$s? Её сохранённые данные останутся у другой панели, а при повторном добавлении вас снова спросят.</string>
     <string name="panelRemoveQuestionShared">Удалить панель %1$s? Её сохранённые данные останутся у другой панели.</string>
+    <string name="panelRemoveTitle">Удалить панель %1$s?</string>
+    <string name="panelRemoveTitleAdded">Удалить панель %2$s от %1$s?</string>
     <string name="panelRemoveZone">Перетащите сюда, чтобы удалить</string>
     <string name="panelRemoving">Удаление…</string>
     <string name="panelRetry">Повторить</string>
@@ -8712,7 +8725,9 @@
         <item quantity="other">Запускается примерно %1$s раза в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.</item>
     </plurals>
     <string name="settingsAutomationDelete">Удалить</string>
+    <string name="settingsAutomationDeleteAsk">Удалить «%1$s»?</string>
     <string name="settingsAutomationDeleteForGood">Удалить насовсем</string>
+    <string name="settingsAutomationDeleteGoes">HeyGM удалит это задание вместе с настройками и заметками, и оно больше никогда не запустится.</string>
     <string name="settingsAutomationDeliveryCancelled">Отменено</string>
     <string name="settingsAutomationDeliveryHandled">Обработано</string>
     <string name="settingsAutomationDeliveryRetrying">Повтор</string>
@@ -11428,6 +11443,7 @@
     <string name="settingsSharingTerms">Условия</string>
     <string name="settingsSharingUpdateCheck">Включены отчёты или нет, проверка новой версии учитывает этот компьютер раз в день и раз в месяц. В ней нет ни имени, ни ID.</string>
     <string name="settingsSharingWhatWouldLeave">Что покинет %1$s</string>
+    <string name="settingsSignInAgainAfter">Чтобы пользоваться снова, нужно будет войти ещё раз.</string>
     <string name="settingsSoundAmbientMusic">Музыка</string>
     <string name="settingsSoundAmbientMusicDescription">Спокойная музыка во время работы. Она звенит, когда вас что-то ждёт.</string>
     <string name="settingsSoundHeading">Звук</string>
@@ -13789,6 +13805,10 @@
     <string name="timelineConversationStarted">Разговор начался.</string>
     <string name="trayOpen">Открыть HeyGM</string>
     <string name="trayQuit">Завершить HeyGM</string>
+    <string name="uiAgreeAsk">Введите «%1$s», чтобы продолжить</string>
+    <string name="uiAgreeMade">«%1$s» будет удалено. Чтобы вернуть, придётся создать заново.</string>
+    <string name="uiAgreeNote">Это нельзя отменить.</string>
+    <string name="uiAgreePhrase">Подтверждаю</string>
     <string name="uiButtonPending">Выполняется…</string>
     <string name="uiCallArmed">Ждёт вашего согласия</string>
     <string name="uiCallConnecting">Соединение…</string>
@@ -13860,6 +13880,8 @@
     <string name="uiFileViewerUnreadable">Не удалось показать этот файл. Сохраните его, чтобы открыть.</string>
     <string name="uiFileViewerZoomIn">Увеличить</string>
     <string name="uiFileViewerZoomOut">Уменьшить</string>
+    <string name="uiHoldHint">Нажмите и удерживайте. Щелчок сначала спросит.</string>
+    <string name="uiHoldKeep">Держите дальше…</string>
     <string name="uiLogReaderClose">Закрыть лог</string>
     <string name="uiLogReaderDone">Готово</string>
     <string name="uiLogReaderFrom">Лог: %1$s</string>

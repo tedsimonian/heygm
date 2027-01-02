@@ -8,6 +8,7 @@ import { useId, useState } from "react";
 import { create } from "zustand";
 import type { RowMenuItem } from "../design";
 import { Button, Input } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { SettingError } from "./settingRows";
 import "./budgetSheet.css";
 import { useHereAs } from "../devices/useGmPlace";
@@ -213,15 +214,17 @@ export function BudgetSheet({
             {m.settingsBudgetSave()}
           </Button>
           {account.budget && (
-            <Button
+            <HoldButton
+              name="budget"
+              type="button"
               variant="danger"
               size="sm"
               pending={saving}
               data-budget-action="remove"
-              onClick={() => send(null)}
+              onDone={() => send(null)}
             >
               {m.settingsBudgetRemove()}
-            </Button>
+            </HoldButton>
           )}
           <Button variant="ghost" size="sm" data-budget-action="cancel" onClick={closeBudgetSheet}>
             {m.settingsBudgetCancel()}

@@ -1,0 +1,52 @@
+/* A button that is pressed and held (HoldButton.tsx, whose HOLD_MS is the same time). */
+.gm-hold {
+  --hold-time: 1200ms;
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+}
+.gm-hold::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 5px;
+  background: var(--danger);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.gm-hold:dir(rtl)::after {
+  transform-origin: right;
+}
+.gm-hold[data-holding] {
+  border-color: var(--danger) !important;
+}
+.gm-hold[data-holding]::after {
+  transform: none;
+  transition: transform var(--hold-time) linear;
+}
+.gm-hold-words {
+  display: grid;
+  margin-block: -0.25em;
+}
+.gm-hold-words > span {
+  grid-area: 1 / 1;
+  padding-block: 0.25em;
+}
+.gm-hold:not([data-holding]) .gm-hold-words > :last-child,
+.gm-hold[data-holding] .gm-hold-words > :first-child {
+  visibility: hidden;
+}
+.gm-hold-asks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.gm-hold-asks > b {
+  color: var(--fg-1);
+  font-weight: var(--weight-button);
+  overflow-wrap: anywhere;
+}

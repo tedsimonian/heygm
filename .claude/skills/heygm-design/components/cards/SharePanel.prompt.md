@@ -17,6 +17,6 @@ Top to bottom, each section's heading at `--text-sm` weight 500 `--fg-1` and its
    Where no limit holds, the line says how many links are in use, "without a limit".
 10. Once a link exists: its address in `--font-mono`, until when it is open and whether the card changed since, and the "Show what I decide" switch with its line.
 11. A refusal, when one came, in `--danger` as an alert.
-12. The buttons at the end: Close (ghost), then Create link (primary) before a link exists; after it, End link (danger), Update link (secondary, enabled once the card was revised or a choice changed) and Copy link (primary), which reads Copied once pressed.
+12. The buttons at the end: Close (ghost), then Create link (primary) before a link exists; after it, End link (danger, which asks in `../core/AgreeDialog.prompt.md`, because votes and notes go with it), Update link (secondary, enabled once the card was revised or a choice changed) and Copy link (primary), which reads Copied once pressed.
 
 Focus starts on the first control, Tab stays inside, and Escape closes the panel having sent nothing.

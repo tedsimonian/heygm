@@ -15,6 +15,7 @@ import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
 import { askGm } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { hold } from "./safePress";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { focusOn, pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
@@ -257,7 +258,7 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       const remove = page
         .getByRole("menu", { name: label })
         .getByRole("menuitem", { name: INTEGRATIONS_MCP_WORDS.remove });
-      await pressKey(remove, "Enter");
+      await hold(remove);
       await expect(row).toHaveCount(0);
       const note = tab.locator("[data-integration-discord-removed]");
       await expect(note).toContainText(m.integrationsDiscordRemoved());

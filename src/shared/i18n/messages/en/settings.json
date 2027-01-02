@@ -136,7 +136,9 @@
     "other": "Runs about {count} times a week. Each run is a GM turn, even when nothing changed."
   },
   "settingsAutomationDelete": "Delete",
+  "settingsAutomationDeleteAsk": "Delete “{name}”?",
   "settingsAutomationDeleteForGood": "Delete for good",
+  "settingsAutomationDeleteGoes": "HeyGM deletes this job with its settings and notes, and it never runs again.",
   "settingsAutomationDeliveryCancelled": "Cancelled",
   "settingsAutomationDeliveryHandled": "Handled",
   "settingsAutomationDeliveryRetrying": "Retrying",
@@ -2801,6 +2803,7 @@
   "settingsSharingTerms": "The terms",
   "settingsSharingUpdateCheck": "Reports on or off, the check for a new version also counts this computer once a day and once a month. It carries no name and no ID.",
   "settingsSharingWhatWouldLeave": "What would leave {place}",
+  "settingsSignInAgainAfter": "To use it again, you sign in again.",
   "settingsSoundAmbientMusic": "Music",
   "settingsSoundAmbientMusicDescription": "Calm music while you work. It chimes when something waits for you.",
   "settingsSoundHeading": "Sound",

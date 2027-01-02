@@ -148,7 +148,9 @@
     "other": "Запускается примерно {count} раза в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось."
   },
   "settingsAutomationDelete": "Удалить",
+  "settingsAutomationDeleteAsk": "Удалить «{name}»?",
   "settingsAutomationDeleteForGood": "Удалить насовсем",
+  "settingsAutomationDeleteGoes": "HeyGM удалит это задание вместе с настройками и заметками, и оно больше никогда не запустится.",
   "settingsAutomationDeliveryCancelled": "Отменено",
   "settingsAutomationDeliveryHandled": "Обработано",
   "settingsAutomationDeliveryRetrying": "Повтор",
@@ -2915,6 +2917,7 @@
   "settingsSharingTerms": "Условия",
   "settingsSharingUpdateCheck": "Включены отчёты или нет, проверка новой версии учитывает этот компьютер раз в день и раз в месяц. В ней нет ни имени, ни ID.",
   "settingsSharingWhatWouldLeave": "Что покинет {place}",
+  "settingsSignInAgainAfter": "Чтобы пользоваться снова, нужно будет войти ещё раз.",
   "settingsSoundAmbientMusic": "Музыка",
   "settingsSoundAmbientMusicDescription": "Спокойная музыка во время работы. Она звенит, когда вас что-то ждёт.",
   "settingsSoundHeading": "Звук",

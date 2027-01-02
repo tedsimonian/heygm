@@ -171,7 +171,7 @@ function Step({
 function Cartridge({ id }: { id: PathStepId }) {
   const { shell, screen } = shellOnPage(SHELL[id]);
   return (
-    <span className="gm-map-cartridge" style={shell} aria-hidden="true">
+    <span className="gm-map-cartridge" data-map-cartridge="" style={shell} aria-hidden="true">
       <svg
         style={screen}
         viewBox={`-1 -1 ${DOTS.columns + 2} ${DOTS.rows + 2}`}
