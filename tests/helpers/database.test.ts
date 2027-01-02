@@ -102,7 +102,7 @@ it("reads every published view and authors a seeded task's feed on each cloned c
   }
 });
 
-// INF-17571: each file's first case ran every migration inside its own time limit. A run migrates once,
+// Each file's first case ran every migration inside its own time limit. A run migrates once,
 // as this module loads, and every other file reads that image as if it had migrated on its own clock.
 it("migrates while loading and hands the image to the run's next file on that file's clock", async () => {
   const file = join(scratchDir("migrated-image-"), "image.db");
@@ -137,7 +137,7 @@ it("migrates while loading and hands the image to the run's next file on that fi
   }
 });
 
-// INF-18106: tests/tool-arm-eval.test.ts mocks openInMemoryDatabase with freshDatabase, and failed to load
+// Tests/tool-arm-eval.test.ts mocks openInMemoryDatabase with freshDatabase, and failed to load
 // as a run's first file: the build at load called the mock, which had no loaded helper to call yet.
 it("migrates while loading for a test that mocks openInMemoryDatabase with it", async () => {
   const file = join(scratchDir("migrated-image-"), "image.db");

@@ -17,7 +17,7 @@ function* everyOrder(length: number): Generator<Brought[]> {
 // Rule (docs/connection.md, "Pacing and liveness" and the close codes' 4400): the home cuts a connection as silent at
 // the first beat before which a whole interval after an earlier beat brought it nothing from the device; otherwise as
 // hello first at the first beat after an earlier one with the device still not welcomed; and at no other beat.
-// INF-14289's review of #1487: a pong alone was what the home heard, and on a link that slowed it waits behind a
+// A review of #1487: a pong alone was what the home heard, and on a link that slowed it waits behind a
 // whole piece sized for the faster link.
 describe("the home's heartbeat over one connection", () => {
   it(`cuts at the first silent interval or the second beat without a hello, in every order of ${INTERVALS} intervals`, () => {

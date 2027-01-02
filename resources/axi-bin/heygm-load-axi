@@ -1,10 +1,10 @@
 #!/bin/sh
-# HeyGM's task commands on a crewmate's search path
+# HeyGM's task commands on a helper's search path
 # (docs/axi-commands.md, "The launcher").
 #
 # Every heygm-<tool>-axi name in this directory is an identical copy of
-# this one file, and so is the fm-<tool>-axi name Firstmate 3000 gave it, kept
-# for a crewmate whose instructions predate the HeyGM rename: copies,
+# this one file, and so is the gm-<tool>-axi name GM 3000 gave it, kept
+# for a helper whose instructions predate the HeyGM rename: copies,
 # because a Windows checkout cannot make links. The name it ran
 # as says which command it is; heygm-axi is the person's own, run from
 # any shell of theirs, and heygm-inbox-axi its old name, kept until
@@ -24,7 +24,7 @@ nl='
 '
 tool=${0##*/}
 case $tool in
-  heygm-axi | heygm-*-axi | fm-*-axi) ;;
+  heygm-axi | heygm-*-axi | gm-*-axi) ;;
   *)
     printf 'error: run this as one of its heygm-<tool>-axi names, such as heygm-browser-axi\ncode: VALIDATION_ERROR\n'
     exit 2

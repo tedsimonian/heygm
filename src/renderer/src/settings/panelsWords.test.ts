@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { panelGroups, panelRowState, rowStep, stateWords } from "./panelsWords";
 
 /**
- * Settings → Panels' rows (INF-2344, captain: "Both: the tab, and arranging
+ * Settings → Panels' rows (person: "Both: the tab, and arranging
  * on the rails"; design skill components/core/PanelsSettings.prompt.md).
  */
 describe("panelRowState", () => {
@@ -14,7 +14,7 @@ describe("panelRowState", () => {
     collapsed: false,
   };
 
-  it("puts the captain's Hide first, then why the rail does not draw it, then its collapse", () => {
+  it("puts the person's Hide first, then why the rail does not draw it, then its collapse", () => {
     expect(panelRowState(facts)).toBe("shown");
     expect(panelRowState({ ...facts, collapsed: true })).toBe("collapsed");
     expect(panelRowState({ ...facts, collapsed: true, gathered: true })).toBe("more");
@@ -27,8 +27,8 @@ describe("panelRowState", () => {
     );
   });
 
-  // INF-12223: a panel set to other projects is off under the project
-  // filter, which comes after the captain's Hide and a gate it waits on and
+  // A panel set to other projects is off under the project
+  // filter, which comes after the person's Hide and a gate it waits on and
   // before its own code's word, room and collapse.
   it("says a panel is off for the project filter, naming the focused project when its name is read", () => {
     expect(panelRowState({ ...facts, offInFocus: true, empty: true, gathered: true })).toBe(

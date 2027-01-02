@@ -1,13 +1,18 @@
 import { GIF_LOOP_WORDS } from "../../../src/core/gifFormat";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
-import { demoCardCall, pictureFile, writeChangePicturesCalls, writeFilesCalls } from "../crewCards";
 import { DEMO_POSTER, GIF_DEMO_RECORDING, LOOPING_GIF_DEMO } from "../demoFixtures";
 import type { Scenario } from "../mockProvider";
 import { calledTool, toolCallCount } from "../providerRequest";
+import {
+  demoCardCall,
+  pictureFile,
+  writeChangePicturesCalls,
+  writeFilesCalls,
+} from "../studioCards";
 
 /**
  * Marker prompt (GIF demos, `tests/e2e/card-demo-gif.spec.ts`): the mock
- * crewmate could make no MP4, so it attaches the single-play GIF fallback.
+ * helper could make no MP4, so it attaches the single-play GIF fallback.
  * It offers its completion decision with a GIF told to loop first - which
  * the host refuses - then, reading the refusal, with the one that plays once.
  */
@@ -27,8 +32,8 @@ function writeGifDemoCalls(): ScriptedCall[] {
 
 export const gifDemoCard: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate && latestUserTail.includes(GIF_DEMO_PROMPT_MARKER) && wantsStream) {
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm && latestUserTail.includes(GIF_DEMO_PROMPT_MARKER) && wantsStream) {
       if (!hasToolResults) {
         return { calls: [...writeChangePicturesCalls(), ...writeGifDemoCalls()] };
       }

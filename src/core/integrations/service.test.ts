@@ -20,7 +20,7 @@ import { IntegrationOutcomeUnknown } from "./binding";
 import { OLDER_BUILD_OFF_MAX } from "./store";
 
 /**
- * INF-775 piece 1: Settings -> Integrations and the first mate's
+ * Settings -> Integrations and the GM's
  * `app_change` lines change one record through `IntegrationsService`, and
  * what they set holds for every caller and across a restart. GitHub's row
  * is the github.com sign-in the forge keeps; the gateway is never reached
@@ -44,7 +44,7 @@ function github(signIns: Map<string, { state: ForgeSignInState; login: string | 
   });
 }
 
-// INF-882: these rows have the same id/name shapes as the notes server in
+// These rows have the same id/name shapes as the notes server in
 // the reproduced Settings clash. The transport owns actions elsewhere;
 // this fixture exercises only the service's names and saved settings.
 function mcpNames(names: { id: string; name: string }[]): IntegrationBinding {
@@ -70,10 +70,10 @@ function mcpNames(names: { id: string; name: string }[]): IntegrationBinding {
   };
 }
 
-describe("GitHub names stay with the GitHub connection (INF-882)", () => {
+describe("GitHub names stay with the GitHub connection", () => {
   function fixture(names: { id: string; name: string }[]) {
     const signIns = new Map<string, { state: ForgeSignInState; login: string | null }>();
-    const dir = join(scratchDir("fm-integration-names-"), "integrations");
+    const dir = join(scratchDir("gm-integration-names-"), "integrations");
     const store = new IntegrationSettingsStore(dir);
     const mcp = mcpNames(names);
     const open = () =>
@@ -120,7 +120,7 @@ describe("GitHub names stay with the GitHub connection (INF-882)", () => {
       off: ["add_note"],
       renamed: { from: "GitHub", for: "GitHub" },
     });
-    // INF-882 must not make an older app's strict settings reader drop the
+    // An earlier task must not make an older app's strict settings reader drop the
     // paused state and disabled actions: the explanation has its own file.
     expect(JSON.parse(readFileSync(join(store.root, "settings.json"), "utf8"))).toEqual({
       "mcp-github": { name: "GitHub MCP server 3", paused: true, off: ["add_note"] },
@@ -221,7 +221,7 @@ describe("IntegrationsService", () => {
 
   it("draws GitHub from the github.com sign-in, and keeps its settings across a restart until it is removed", async () => {
     const signIns = new Map([["github.com", { state: "ok" as const, login: "octo" }]]);
-    const dir = join(scratchDir("fm-integrations-"), "integrations");
+    const dir = join(scratchDir("gm-integrations-"), "integrations");
     const open = () =>
       new IntegrationsService({
         bindings: [github(signIns)],
@@ -292,11 +292,11 @@ describe("IntegrationsService", () => {
     expect(open().view().integrations[0]).toMatchObject({ name: "GitHub", paused: false });
   });
   it("lists the app's own task events beside the integrations, and keeps their name", () => {
-    // The captain's answer on the put-off review: declare "A task closes" in
+    // The person's answer on the put-off review: declare "A task closes" in
     // the integrations listing, so Settings → Automation and the agents'
     // integrations tool read and name it, its Task field with it, and
-    // INF-7716's plan, Part 1, "Work reaches a tag" with its tasks and tag fields.
-    const dir = join(scratchDir("fm-integrations-"), "integrations");
+    // a plan, Part 1, "Work reaches a tag" with its tasks and tag fields.
+    const dir = join(scratchDir("gm-integrations-"), "integrations");
     const service = new IntegrationsService({
       bindings: [mcpNames([{ id: "mcp-notes", name: "Notes" }])],
       store: new IntegrationSettingsStore(dir),
@@ -351,12 +351,12 @@ describe("IntegrationsService", () => {
 });
 
 /**
- * INF-946 piece 2, approved: one owner for integration names. Every way a
+ * Approved: one owner for integration names. Every way a
  * name arrives - an addition, a sign-in, a rename, a reset to the default
  * name, an older version's saved rows - runs the same check, and a name an
- * overlapping addition or sign-in waits on is held until it ends (INF-948).
+ * overlapping addition or sign-in waits on is held until it ends.
  */
-describe("One owner for integration names (INF-946)", () => {
+describe("One owner for integration names", () => {
   /** MCP servers whose additions wait until the test lets each one finish. */
   function servers(saved: { id: string; name: string }[]) {
     const rows = [...saved];
@@ -413,7 +413,7 @@ describe("One owner for integration names (INF-946)", () => {
   }
 
   function open(bindings: IntegrationBinding[]) {
-    const dir = join(scratchDir("fm-integration-owner-"), "integrations");
+    const dir = join(scratchDir("gm-integration-owner-"), "integrations");
     const store = new IntegrationSettingsStore(dir);
     const service = () =>
       new IntegrationsService({
@@ -446,7 +446,7 @@ describe("One owner for integration names (INF-946)", () => {
     ).toThrow("An integration is already named Studio-notes. Choose another name.");
   });
 
-  // INF-8837 problem 2: a page that shows an error and never comes back held
+  // An earlier task problem 2: a page that shows an error and never comes back held
   // the wait, and the MCP form's Connect, until the person pressed Cancel.
   it("ends a sign-in whose page never comes back, and says it timed out", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -492,7 +492,7 @@ describe("One owner for integration names (INF-946)", () => {
     return { binding, reopened };
   }
 
-  // INF-8837 problem 1's review: a refilled MCP form ends its own server's
+  // An earlier task problem 1's review: a refilled MCP form ends its own server's
   // sign-in, never one another window or a retry started since, even under
   // the same name once the first let it go.
   it("ends and reopens a sign-in only by the attempt it was for", async () => {
@@ -546,7 +546,7 @@ describe("One owner for integration names (INF-946)", () => {
     );
   });
 
-  it("checks a reset to a server's own default name like any rename (INF-938)", () => {
+  it("checks a reset to a server's own default name like any rename", () => {
     const mcp = servers([
       { id: "mcp-notes", name: "Notes" },
       { id: "mcp-drafts", name: "Drafts" },
@@ -574,7 +574,7 @@ describe("One owner for integration names (INF-946)", () => {
     const names = (bindings: IntegrationBinding[]) =>
       new IntegrationsService({
         bindings,
-        store: new IntegrationSettingsStore(join(scratchDir("fm-integration-order-"), "i")),
+        store: new IntegrationSettingsStore(join(scratchDir("gm-integration-order-"), "i")),
       })
         .view()
         .integrations.map((row) => [row.id, row.name])
@@ -601,9 +601,10 @@ describe("One owner for integration names (INF-946)", () => {
     const connection = String(listed?.connection);
     expect(connection).toMatch(/^c-/);
     expect(integrations.show(connection)).toMatchObject({ id: "mcp-notes", connection });
-    expect(await integrations.call({ kind: "firstmate" }, connection, "missing", {})).toMatchObject(
-      { refused: "invalid", text: expect.stringContaining("Notes has no action") },
-    );
+    expect(await integrations.call({ kind: "gm" }, connection, "missing", {})).toMatchObject({
+      refused: "invalid",
+      text: expect.stringContaining("Notes has no action"),
+    });
     expect(() => integrations.configure("mcp-notes", { name: connection })).toThrow(
       "reads as a connection's reference",
     );
@@ -621,8 +622,8 @@ describe("One owner for integration names (INF-946)", () => {
   });
 });
 
-// INF-950's approved model: the service owns the rule, not the action's effect.
-describe("per-action approval (INF-950)", () => {
+// An earlier task's approved model: the service owns the rule, not the action's effect.
+describe("per-action approval", () => {
   function fixture() {
     const dir = scratchDir("heygm-action-approvals-");
     const store = new IntegrationSettingsStore(dir);
@@ -707,13 +708,13 @@ describe("per-action approval (INF-950)", () => {
   it("asks for reads and outward calls, requires a reason, and only the exact once or always choice runs it", async () => {
     const f = fixture();
     const service = f.open();
-    const crew = service.forTask("task-1");
+    const studio = service.forTask("task-1");
     expect(service.view().integrations[0]?.actions.map((a) => a.rule)).toEqual(["ask", "ask"]);
-    expect((await crew.call("Notes", "list_notes", {})).refused).toBe("invalid");
+    expect((await studio.call("Notes", "list_notes", {})).refused).toBe("invalid");
     expect(f.present).not.toHaveBeenCalled();
     expect(f.binding.call).not.toHaveBeenCalled();
     const reason = "Find the dentist reminder for the week.";
-    await crew.call("Notes", "list_notes", {}, undefined, reason);
+    await studio.call("Notes", "list_notes", {}, undefined, reason);
     expect(f.present).toHaveBeenCalledWith(
       "task-1",
       expect.objectContaining({ reason, input: "{}", effect: "reads" }),
@@ -722,13 +723,13 @@ describe("per-action approval (INF-950)", () => {
     expect(service.view().integrations[0]?.actions[0]?.rule).toBe("ask");
     expect((await service.sendAsk("task-1", f.latest().id)).ok).toBe(false);
     expect(f.binding.call).toHaveBeenCalledTimes(1);
-    await crew.call("Notes", "list_notes", {}, undefined, reason);
+    await studio.call("Notes", "list_notes", {}, undefined, reason);
     await service.sendAsk("task-1", f.latest().id, "always");
     expect((await f.open().forTask("another-task").call("Notes", "list_notes", {})).text).toContain(
       "dentist",
     );
     expect(f.binding.call).toHaveBeenCalledTimes(3);
-    await crew.call(
+    await studio.call(
       "Notes",
       "add_note",
       { text: "Return the library books by Friday" },
@@ -737,7 +738,7 @@ describe("per-action approval (INF-950)", () => {
     );
     await service.sendAsk("task-1", f.latest().id, "deny");
     expect(f.notes).toHaveLength(1);
-    await crew.call(
+    await studio.call(
       "Notes",
       "add_note",
       { text: "Return the library books by Friday" },
@@ -745,7 +746,7 @@ describe("per-action approval (INF-950)", () => {
       "Keep the reminder I requested.",
     );
     await service.sendAsk("task-1", f.latest().id, "always");
-    await crew.call("Notes", "add_note", { text: "Pay the electric bill" });
+    await studio.call("Notes", "add_note", { text: "Pay the electric bill" });
     expect(f.notes).toEqual([
       "Call the dentist to move Thursday's cleaning",
       "Return the library books by Friday",
@@ -760,10 +761,12 @@ describe("per-action approval (INF-950)", () => {
         { name: "add_note", rule: "never" },
       ],
     });
-    expect((await crew.call("Notes", "add_note", { text: "Not allowed" })).refused).toBe("refused");
+    expect((await studio.call("Notes", "add_note", { text: "Not allowed" })).refused).toBe(
+      "refused",
+    );
   });
 
-  // INF-9048: a place's question up on a card is drawn again when the
+  // A place's question up on a card is drawn again when the
   // action's rule changes, so its default follows the setting; the redraw
   // reads the rule, so it must find the change already saved.
   it("tells a rule change only once the new rule and switch are saved", () => {
@@ -784,7 +787,7 @@ describe("per-action approval (INF-950)", () => {
     expect(seen).toEqual(["allow", "never", "ask"]);
   });
 
-  // The captain's answer on INF-9048's review: "Keep Allow once when HeyGM did not ask
+  // The person's answer on a review: "Keep Allow once when HeyGM did not ask
   // about that send". The place's question says whether the app's own card came before it.
   it("marks a place's question about a call that ran with no card of the app's own, and no other", async () => {
     const f = fixture();
@@ -828,37 +831,37 @@ describe("per-action approval (INF-950)", () => {
     expect(f.present).not.toHaveBeenCalled();
   });
 
-  // INF-1108: the first mate's calls follow the same per-action rule as a
-  // crewmate's. The captain's q2: "Like a new connection: every action asks
+  // The GM's calls follow the same per-action rule as a
+  // helper's. The person's q2: "Like a new connection: every action asks
   // until you choose Always allow"; an always allowed change runs from its seat.
-  it("holds the first mate's call for the host's own row and card, and runs it as the first mate once taken", async () => {
+  it("holds the GM's call for the host's own row and card, and runs it as the GM once taken", async () => {
     const f = fixture();
     const kept: IntegrationAsk[] = [];
     const service = new IntegrationsService({
       ...f.options,
       asks: {
         ...f.asks,
-        keepForFirstmate: (ask) => {
+        keepForGm: (ask) => {
           kept.push(ask);
           return `integration-ask-${ask.id}`;
         },
       },
     });
-    const firstmate = { kind: "firstmate" } as const;
+    const gm = { kind: "gm" } as const;
     const call = { text: "Return the library books by Friday" };
-    expect((await service.call(firstmate, "Notes", "add_note", call)).text).toContain(
+    expect((await service.call(gm, "Notes", "add_note", call)).text).toContain(
       "Call again with reason explaining why this action is needed.",
     );
     expect(kept).toEqual([]);
     const reason = "The user asked me to remember the library books.";
-    const held = await service.call(firstmate, "Notes", "add_note", call, reason);
+    const held = await service.call(gm, "Notes", "add_note", call, reason);
     expect(held.refused).toBe("refused");
     expect(held.text).toContain("You will hear the outcome once through write-answered.");
     expect(f.binding.call).not.toHaveBeenCalled();
     expect(f.present).not.toHaveBeenCalled();
     expect(kept).toEqual([
       expect.objectContaining({
-        by: "firstmate",
+        by: "gm",
         reason,
         input: JSON.stringify(call),
         effect: "changes",
@@ -868,31 +871,31 @@ describe("per-action approval (INF-950)", () => {
     expect(held.card).toBe(`integration-ask-${kept[0]?.id}`);
     const sent = await service.sendTaken("host-row", { ask: kept[0]! }, "once");
     expect(sent).toMatchObject({ ok: true, place: "Notes" });
-    expect(f.binding.call).toHaveBeenCalledWith("mcp-notes", "add_note", call, firstmate);
+    expect(f.binding.call).toHaveBeenCalledWith("mcp-notes", "add_note", call, gm);
     expect(service.view().integrations[0]?.actions[1]?.rule).toBe("ask");
     service.setRule("mcp-notes", "add_note", true);
     expect(
-      await service.call(firstmate, "Notes", "add_note", { text: "Pay the electric bill" }),
+      await service.call(gm, "Notes", "add_note", { text: "Pay the electric bill" }),
     ).toMatchObject({ ran: "changes" });
     service.setRule("mcp-notes", "list_notes", true);
-    expect(await service.call(firstmate, "Notes", "list_notes", {})).not.toHaveProperty("ran");
+    expect(await service.call(gm, "Notes", "list_notes", {})).not.toHaveProperty("ran");
     expect(f.notes.slice(1)).toEqual([call.text, "Pay the electric bill"]);
     expect(kept).toHaveLength(1);
   });
 
-  it("refuses the first mate's held call when the app could not keep it, and runs nothing", async () => {
+  it("refuses the GM's held call when the app could not keep it, and runs nothing", async () => {
     const f = fixture();
     const service = new IntegrationsService({
       ...f.options,
       asks: {
         ...f.asks,
-        keepForFirstmate: () => {
+        keepForGm: () => {
           throw new Error("the approval card has no row to wait on");
         },
       },
     });
     const answer = await service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Notes",
       "list_notes",
       {},
@@ -934,11 +937,11 @@ describe("per-action approval (INF-950)", () => {
   });
 });
 
-// INF-2993, the captain's picks: Allow for the rest of this task covers "The
-// same action, kind of request and place", for that task's crewmate only, and
+// The person's picks: Allow for the rest of this task covers "The
+// same action, kind of request and place", for that task's helper only, and
 // ends with the task or with anything that ends Always allow. The calls are
 // finding 3's run, which wrote into one throwaway repository.
-describe("Allow for the rest of this task (INF-2993)", () => {
+describe("Allow for the rest of this task", () => {
   function fixture() {
     const dir = scratchDir("heygm-task-allow-");
     const store = new IntegrationSettingsStore(dir);
@@ -961,7 +964,7 @@ describe("Allow for the rest of this task (INF-2993)", () => {
           return '{"number":7}';
         },
         writeAsSeat: async (input) => {
-          writes.push({ by: "firstmate", method: input.method, path: input.path });
+          writes.push({ by: "gm", method: input.method, path: input.path });
           return '{"number":8}';
         },
       },
@@ -975,7 +978,7 @@ describe("Allow for the rest of this task (INF-2993)", () => {
         keep: (_taskId, ask) => {
           kept.set(ask.id, ask);
         },
-        keepForFirstmate: (ask) => {
+        keepForGm: (ask) => {
           kept.set(ask.id, ask);
           return `integration-ask-${ask.id}`;
         },
@@ -1008,7 +1011,7 @@ describe("Allow for the rest of this task (INF-2993)", () => {
     return { service, signIns, writes, kept, allowances, write, allow, reason };
   }
 
-  // INF-7339 piece 1, the captain's pick "Adds and changes inside the same
+  // The person's pick "Adds and changes inside the same
   // place; removals ask separately".
   it("runs the task's later adds and changes in the same repository without a card, and asks for any other", async () => {
     const f = fixture();
@@ -1035,14 +1038,14 @@ describe("Allow for the rest of this task (INF-2993)", () => {
       ["task-2", "PUT", "/repos/octo/queue-proof-4ca5/contents/a"],
     ] as const)
       expect((await f.write(taskId, method, path)).refused).toBe("refused");
-    const firstmate = await f.service.call(
-      { kind: "firstmate" },
+    const gm = await f.service.call(
+      { kind: "gm" },
       "GitHub",
       "write",
       { method: "POST", path: "/repos/octo/queue-proof-4ca5/pulls", body: "{}" },
       f.reason,
     );
-    expect(firstmate.refused).toBe("refused");
+    expect(gm.refused).toBe("refused");
     expect(f.kept.size).toBe(asksBefore + 7);
     expect(f.writes.map((w) => `${w.by} ${w.method} ${w.path}`)).toEqual([
       "task-1 PUT /repos/Octo/Queue-Proof-4ca5/contents/a",
@@ -1053,11 +1056,11 @@ describe("Allow for the rest of this task (INF-2993)", () => {
     expect(f.service.view().integrations[0]?.actions.map((a) => a.rule)).toEqual(["ask", "ask"]);
   });
 
-  it("gives a yes kept before INF-7339 no new reach: its older key matches no change now", async () => {
+  it("gives a yes kept before HGM-7339 no new reach: its older key matches no change now", async () => {
     const f = fixture();
     await f.allow("task-1", "POST", "/repos/octo/queue-proof-4ca5/pulls");
     const [allowance] = f.allowances.get("task-1")!;
-    // The key INF-2993 kept for this yes: one method in one repository.
+    // The key an earlier task kept for this yes: one method in one repository.
     f.allowances.set("task-1", [
       {
         ...allowance!,
@@ -1108,11 +1111,11 @@ describe("Allow for the rest of this task (INF-2993)", () => {
   });
 });
 
-// INF-1407: a connection may list any number of actions, but an
+// A connection may list any number of actions, but an
 // older build's strict settings reader took at most 64 off ones, and so
 // did this one, reading every saved name, pause and off action as the
 // defaults once a 65th was off. These are the GitHub MCP server's own tools.
-describe("off actions past an older build's count (INF-1407)", () => {
+describe("off actions past an older build's count", () => {
   const tools = [
     "add_issue_comment",
     "add_sub_issue",
@@ -1203,7 +1206,7 @@ describe("off actions past an older build's count (INF-1407)", () => {
     "update_pull_request",
     "update_pull_request_branch",
   ];
-  // The strict reader builds before INF-1407 parsed settings.json with.
+  // The strict reader builds before an earlier task parsed settings.json with.
   const olderBuild = z.record(
     z.string().min(1).max(48),
     z.strictObject({
@@ -1214,7 +1217,7 @@ describe("off actions past an older build's count (INF-1407)", () => {
   );
 
   function fixture() {
-    const dir = join(scratchDir("fm-integration-off-"), "integrations");
+    const dir = join(scratchDir("gm-integration-off-"), "integrations");
     const store = new IntegrationSettingsStore(dir);
     const actions = tools.map((name) => ({
       name,
@@ -1288,7 +1291,7 @@ describe("off actions past an older build's count (INF-1407)", () => {
     expect(open().show("Work GitHub")).toMatchObject({ paused: true });
   });
 
-  it("reads the settings a build before INF-1407 wrote with more than 64 off actions", () => {
+  it("reads the settings a build before HGM-1407 wrote with more than 64 off actions", () => {
     const { store, open, offIn } = fixture();
     const off = tools.slice(0, OLDER_BUILD_OFF_MAX + 1);
     mkdirSync(store.root, { recursive: true });
@@ -1324,8 +1327,8 @@ describe("off actions past an older build's count (INF-1407)", () => {
   });
 });
 
-describe("a panel is one more caller (INF-2334 piece 1)", () => {
-  // The captain's consent A: one rule for every caller. A panel reaches only
+describe("a panel is one more caller", () => {
+  // The person's consent A: one rule for every caller. A panel reaches only
   // what its manifest names, its asks raise the same approval card, one per
   // action at a time, and Always allow lets its later calls run.
   function fixture() {
@@ -1461,10 +1464,10 @@ describe("a panel is one more caller (INF-2334 piece 1)", () => {
     expect((await f.panel.call("Notes", "list_notes", {})).text).toContain("dentist");
     expect(f.cards).toHaveLength(2);
   });
-  // The captain's plan for the panel status mark: a panel's call counts toward
+  // The person's plan for the panel status mark: a panel's call counts toward
   // its reads that keep failing only when it ran and failed; a call waiting on
-  // the captain's approval card or turned down has its own line and counts for nothing.
-  it("reports a panel's call that ran to its reads, and never one waiting on the captain", async () => {
+  // the person's approval card or turned down has its own line and counts for nothing.
+  it("reports a panel's call that ran to its reads, and never one waiting on the person", async () => {
     const f = fixture();
     const reads: [unknown, string | null][] = [];
     const panel = f.service.forPanel({
@@ -1496,7 +1499,7 @@ describe("a panel is one more caller (INF-2334 piece 1)", () => {
   });
 });
 
-// Source: INF-10198, finding 5, the captain's pick to build it.
+// Source: The person's pick to build it.
 describe("the integrations list names each action's required inputs", () => {
   it("reads them from the input schema each action declares, Gmail's and an MCP server's own", async () => {
     const getIssue: IntegrationActionSpec = {
@@ -1536,7 +1539,7 @@ describe("the integrations list names each action's required inputs", () => {
     const service = new IntegrationsService({
       bindings: [binding],
       store: new IntegrationSettingsStore(
-        join(scratchDir("fm-integration-required-"), "integrations"),
+        join(scratchDir("gm-integration-required-"), "integrations"),
       ),
     });
     const actionsOf = (list: Record<string, unknown>[], id: string) =>

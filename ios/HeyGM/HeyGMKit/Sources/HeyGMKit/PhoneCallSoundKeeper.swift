@@ -13,9 +13,9 @@ public protocol PhoneCallSoundEngine: AnyObject {
     func listen() throws
     /// Stops listening and playing for good, and gives the phone its sound back.
     func halt()
-    /// Plays a piece of the first mate's speech, 24 kHz 16-bit mono, after what is queued.
+    /// Plays a piece of the GM's speech, 24 kHz 16-bit mono, after what is queued.
     func play(_ pcm: Data)
-    /// Drops what is queued to play: the captain talked over it.
+    /// Drops what is queued to play: the person talked over it.
     func cut()
     /// Plays a moment of silence after what is queued, and calls `playedOut` from any thread once the phone's output has
     /// played it, or once the player stopped before it could.
@@ -28,7 +28,7 @@ public protocol PhoneCallSoundEngine: AnyObject {
 
 /// Keeps one call's sound running through the phone's own changes to it (docs/live-voice.md, "From a phone").
 ///
-/// A call with the first mate is held at arm's length, so its voice plays on the loudspeaker unless a headset, USB or
+/// A call with the GM is held at arm's length, so its voice plays on the loudspeaker unless a headset, USB or
 /// Bluetooth device takes it: after the engine first runs and after each of `routes`, the keeper moves sound that is on
 /// the earpiece to the loudspeaker, and says where the voice plays whenever that changes.
 ///

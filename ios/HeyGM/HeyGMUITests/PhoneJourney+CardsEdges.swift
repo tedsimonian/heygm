@@ -2,7 +2,7 @@ import XCTest
 
 /// The cards-edges part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// The captain: "why the phone renders the other cards edges short? that's a bug". While Home's row is still, the
+    /// The person: "why the phone renders the other cards edges short? that's a bug". While Home's row is still, the
     /// plain edges beside the shown card stand at its height (docs/ios.md, "Cards on the phone"), after a chevron turns
     /// the page, a swipe and a pick from the count's menu. Data: the sample's three cards, two of them with choices and the
     /// last without, so they draw at different heights. The disposable test home stays unjoined.

@@ -5,8 +5,8 @@ import { answerStack, bodyDrawn, inFrameTitled, openAdvanced, stageAtRest } from
 import { openSize, openWindow } from "./window";
 
 /**
- * A merge card's foot state reads whole whenever the row has room for it
- * (INF-10868). The state's padding keeps its focus ring clear of its words
+ * A merge card's foot state reads whole whenever the row has room for it.
+ * The state's padding keeps its focus ring clear of its words
  * and its margin takes that padding back, so the row decides whether the
  * reference fits beside the states from the words alone. A cap on the
  * state's padded box would cut "Checks passed" to "Checks pass..." on a card
@@ -35,10 +35,10 @@ type Sweep = {
 /** Runs inside the facts frame, so it closes over nothing. */
 async function sweep(): Promise<Sweep> {
   await document.fonts.ready;
-  const facts = document.querySelector<HTMLElement>(".inf-facts");
-  const states = document.querySelector<HTMLElement>(".inf-foot-states");
-  const state = document.querySelector<HTMLElement>('.inf-foot-state[data-fact="checks"]');
-  const ref = document.querySelector<HTMLElement>(".inf-foot-ref");
+  const facts = document.querySelector<HTMLElement>(".gm-facts");
+  const states = document.querySelector<HTMLElement>(".gm-foot-states");
+  const state = document.querySelector<HTMLElement>('.gm-foot-state[data-fact="checks"]');
+  const ref = document.querySelector<HTMLElement>(".gm-foot-ref");
   if (!facts || !states || !state || !ref) throw new Error("The facts drew no foot line");
   const refBelow = () => ref.getBoundingClientRect().top >= states.getBoundingClientRect().bottom;
   const at = (width: number) => {

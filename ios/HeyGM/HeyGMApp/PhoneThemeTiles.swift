@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// Settings → Appearance → Theme as one group of tiles, as on the computer (INF-6888's part 3): Device, Dark, Light and
+/// Settings → Appearance → Theme as one group of tiles, as on the computer: Device, Dark, Light and
 /// each built-in color theme under its maker's name, then the person's own under Yours, each a small window in its own
 /// colors, drawn whatever the phone wears. A tap applies the pick at once; the arrow keys move it from the group (`PhoneSettingsSheet`).
 struct PhoneThemeTiles: View {
@@ -75,7 +75,7 @@ struct PhoneThemeTiles: View {
             Capsule().fill(Color(uiColor: palette.text)).frame(height: 3)
             Circle().fill(Color(uiColor: palette.accent)).frame(width: 8, height: 8)
             Circle().fill(Color(uiColor: palette.hot)).frame(width: 8, height: 8)
-            Circle().fill(Color(uiColor: palette.captain)).frame(width: 8, height: 8)
+            Circle().fill(Color(uiColor: palette.person)).frame(width: 8, height: 8)
         }
         .padding(.horizontal, 6).padding(.vertical, 5)
         .background(Color(uiColor: palette.surface), in: .rect(cornerRadius: 4))

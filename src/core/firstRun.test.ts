@@ -1,15 +1,15 @@
 import { onStage } from "@shared/cards";
-import { FIRST_CREWMATE_ANSWER, FIRST_CREWMATE_TITLE } from "@shared/firstCrewmateNote";
+import { FIRST_HELPER_ANSWER, FIRST_HELPER_TITLE } from "@shared/firstHelperNote";
 import { type FirstRunRecord, showsStageGreeting } from "@shared/firstRun";
 import { WELCOME_NOTE, WELCOME_TITLE } from "@shared/welcome";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  crewFacts,
-  FIRST_CREWMATE_CARD_ARRIVED,
+  FIRST_HELPER_CARD_ARRIVED,
   FirstRunService,
   type FirstRunStep,
   hasPriorActivity,
-  presentFirstCrewmateNote,
+  presentFirstHelperNote,
+  studioFacts,
 } from "./firstRun";
 import { CardDrafts } from "./orchestrator/cardDrafts";
 import { CardService } from "./orchestrator/cardService";
@@ -41,11 +41,11 @@ function setup(initialOpen = true) {
       now: () => clock,
       tasks,
       cardStore,
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: (cards) => published.push(cards.map((card) => card.id)),
       cardPlaced: (card) => onCardPlaced?.(card),
@@ -59,9 +59,9 @@ function setup(initialOpen = true) {
       hasActivity: () =>
         activity ||
         hasPriorActivity({ tasks, cards: cardStore, repos: { hasProject: () => false } }),
-      ...crewFacts(tasks),
-      createFirstCrewmateNote: (record, welcomeCardId) =>
-        presentFirstCrewmateNote(cards)(record, welcomeCardId),
+      ...studioFacts(tasks),
+      createFirstHelperNote: (record, welcomeCardId) =>
+        presentFirstHelperNote(cards)(record, welcomeCardId),
       getCard: (cardId) => cards.get(cardId),
       isTypingInCard: (cardId) => cardDrafts.hasReplyDraft(cardId),
       takeDownCard: (cardId, resolution) => cards.takeDown(cardId, resolution),
@@ -114,7 +114,7 @@ function setup(initialOpen = true) {
       cards = makeCards();
       service = makeService();
       onCardPlaced = (card) => service.noteCardArrived(card);
-      service.reconcileFirstCrewmateArrival([...cards.values()]);
+      service.reconcileFirstHelperArrival([...cards.values()]);
     },
   };
 }
@@ -124,7 +124,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// Source: user feedback that the first answer hid behind the welcome (INF-9573, part stage-greeting).
+// Source: user feedback that the first answer hid behind the welcome (part stage-greeting).
 describe("stage greeting", () => {
   it("persists pending on fresh gated setup, then records stage greeting without committing a welcome card", () => {
     const f = setup();
@@ -181,7 +181,7 @@ describe("stage greeting", () => {
   it("preserves an existing welcome card without showing the stage greeting or recreating it after dismissal", () => {
     const f = setup(false);
     let id = "";
-    f.cards().addRecordedFirstmateNote(
+    f.cards().addRecordedGmNote(
       WELCOME_NOTE,
       (cardId) => {
         id = cardId;
@@ -238,10 +238,10 @@ describe("stage greeting", () => {
     },
   );
 
-  it("keeps the stage greeting through the captain's own setup changes, which are bookkeeping, not use", () => {
+  it("keeps the stage greeting through the person's own setup changes, which are bookkeeping, not use", () => {
     const f = setup();
     expect(f.service().view().welcomeState).toBe("pending");
-    // Saving a connection, a crew slot and the Firstmate's model each leave
+    // Saving a connection, a studio slot and the GM's model each leave
     // the action catalog's settled operation row on the board.
     for (const [id, title] of [
       ["saved", "custom connection saved"],
@@ -253,7 +253,7 @@ describe("stage greeting", () => {
         title,
         outcome: title,
         tool: "app_change",
-        actor: "captain",
+        actor: "person",
       });
     expect(f.service().view().welcomeState).toBe("pending");
     f.ready();
@@ -284,8 +284,8 @@ describe("stage greeting", () => {
     expect(f.steps).toEqual(["gate_shown"]);
     f.ready();
     f.service().view();
-    f.service().noteCaptainTurn();
-    f.service().noteCaptainTurn();
+    f.service().notePersonTurn();
+    f.service().notePersonTurn();
     f.reopen();
     f.service().view();
     f.ready();
@@ -347,7 +347,7 @@ describe("stage greeting", () => {
   it("input accepted first terminally skips pending greeting; greeting first ends visibility at firstTurnAt", () => {
     const inputFirst = setup();
     inputFirst.service().view();
-    inputFirst.service().noteCaptainTurn();
+    inputFirst.service().notePersonTurn();
     inputFirst.ready();
     expect(inputFirst.service().view()).toMatchObject({
       firstTurnAt: 1000,
@@ -357,7 +357,7 @@ describe("stage greeting", () => {
     expect(inputFirst.settings.getFirstRun().greetingState).toBeUndefined();
     expect(inputFirst.cards().snapshot()).toEqual([]);
     inputFirst.tick();
-    inputFirst.service().noteCaptainTurn();
+    inputFirst.service().notePersonTurn();
     expect(inputFirst.settings.getFirstRun().firstTurnAt).toBe(1000);
 
     const greetingFirst = setup();
@@ -365,7 +365,7 @@ describe("stage greeting", () => {
     greetingFirst.ready();
     const beforeTurn = greetingFirst.service().view();
     expect(showsStageGreeting(beforeTurn, false)).toBe(true);
-    greetingFirst.service().noteCaptainTurn();
+    greetingFirst.service().notePersonTurn();
     const afterTurn = greetingFirst.service().view();
     expect(afterTurn).toMatchObject({
       welcomeState: "consumed",
@@ -379,7 +379,7 @@ describe("stage greeting", () => {
 });
 
 describe("the gate's close", () => {
-  // A card that waits for the first mate to answer, such as a joined
+  // A card that waits for the GM to answer, such as a joined
   // computer's setup card, goes up on this word: after the welcome, so the
   // card is never the use that skips it.
   it("is said once per close, after the read that commits the welcome", () => {
@@ -410,27 +410,27 @@ describe("the gate's close", () => {
   });
 });
 
-describe("crewmate state words", () => {
-  it("leaves a profile without crew history to be taught, and records each word once", () => {
+describe("helper state words", () => {
+  it("leaves a profile without studio history to be taught, and records each word once", () => {
     const f = setup();
     expect(f.service().view()).toMatchObject({ workingWordAt: null, idleWordAt: null });
-    // The welcome note's task is not a crewmate.
+    // The welcome note's task is not a helper.
     f.ready();
     f.service().view();
     expect(f.service().view()).toMatchObject({ workingWordAt: null, idleWordAt: null });
     f.tick();
-    expect(f.service().noteCrewWord("idle")).toMatchObject({
+    expect(f.service().noteStudioWord("idle")).toMatchObject({
       workingWordAt: null,
       idleWordAt: 1001,
     });
     f.tick();
-    f.service().noteCrewWord("idle");
-    f.service().noteCrewWord("working");
+    f.service().noteStudioWord("idle");
+    f.service().noteStudioWord("working");
     expect(f.settings.getFirstRun()).toMatchObject({ workingWordAt: 1002, idleWordAt: 1001 });
     f.close();
   });
 
-  it("marks a profile that already has crew history as taught when it first reads the record", () => {
+  it("marks a profile that already has studio history as taught when it first reads the record", () => {
     const f = setup(false);
     seedTask(f.tasks, { id: "built-before", title: "Earlier work", status: "completed" });
     f.settings.setFirstRun({ welcomedAt: null, firstTurnAt: 5 });
@@ -439,8 +439,8 @@ describe("crewmate state words", () => {
   });
 });
 
-// docs/first-launch.md, "The first crewmate's note" (INF-5532's approved plan).
-describe("the first crewmate's note", () => {
+// docs/first-launch.md, "The first helper's note" (an approved plan).
+describe("the first helper's note", () => {
   const openTitles = (f: ReturnType<typeof setup>) =>
     f
       .cards()
@@ -455,109 +455,109 @@ describe("the first crewmate's note", () => {
     expect(greeted).toMatchObject({
       welcomeState: "consumed",
       greetingState: "stage",
-      firstCrewmateAt: null,
+      firstHelperAt: null,
     });
     expect(openTitles(f)).toEqual([]);
     seedTask(f.tasks, { id: "first", title: "First work", status: "running" });
     f.tick();
-    f.service().noteCrewmateStarted();
+    f.service().noteHelperStarted();
     const record = f.settings.getFirstRun();
-    expect(record.firstCrewmateAt).toBe(1001);
-    expect(openTitles(f)).toEqual([FIRST_CREWMATE_TITLE]);
+    expect(record.firstHelperAt).toBe(1001);
+    expect(openTitles(f)).toEqual([FIRST_HELPER_TITLE]);
     expect(f.cards().snapshot()[0]).toMatchObject({
-      id: record.firstCrewmateNoteId,
-      author: "firstmate",
+      id: record.firstHelperNoteId,
+      author: "gm",
       actions: [],
       width: "regular",
     });
-    // The captain's choice on INF-7001's review: the note takes a reply the first mate answers.
+    // The person's choice on a review: the note takes a reply the GM answers.
     expect(f.cards().snapshot()[0]).not.toHaveProperty("replies");
-    expect(f.tasks.capture.taskForCard(record.firstCrewmateNoteId as string)).toMatchObject({
+    expect(f.tasks.capture.taskForCard(record.firstHelperNoteId as string)).toMatchObject({
       kind: "question",
       status: "done",
-      outcome: FIRST_CREWMATE_ANSWER,
+      outcome: FIRST_HELPER_ANSWER,
     });
-    expect(f.cardStore.listOpen().map((card) => card.id)).toEqual([record.firstCrewmateNoteId]);
+    expect(f.cardStore.listOpen().map((card) => card.id)).toEqual([record.firstHelperNoteId]);
     // A second start, a restart, and the note put away never bring it back.
-    f.cards().takeDown(record.firstCrewmateNoteId as string, "read");
+    f.cards().takeDown(record.firstHelperNoteId as string, "read");
     f.tick();
-    f.service().noteCrewmateStarted();
+    f.service().noteHelperStarted();
     f.restart();
     f.service().view();
-    f.service().noteCrewmateStarted();
+    f.service().noteHelperStarted();
     expect(openTitles(f)).toEqual([]);
     expect(f.settings.getFirstRun()).toMatchObject({
-      firstCrewmateAt: 1001,
-      firstCrewmateNoteId: record.firstCrewmateNoteId,
+      firstHelperAt: 1001,
+      firstHelperNoteId: record.firstHelperNoteId,
     });
     f.close();
   });
 
-  it("puts an existing saved welcome card away when the first crewmate's note goes up", () => {
+  it("puts an existing saved welcome card away when the first helper's note goes up", () => {
     const f = setup();
     let welcomeId = "";
-    f.cards().addRecordedFirstmateNote(WELCOME_NOTE, (id) => {
+    f.cards().addRecordedGmNote(WELCOME_NOTE, (id) => {
       welcomeId = id;
       f.settings.setFirstRun({
         ...f.settings.getFirstRun(),
         welcomedAt: 1000,
         welcomeState: "consumed",
         welcomeCardId: id,
-        firstCrewmateAt: null,
+        firstHelperAt: null,
       });
     });
     expect(openTitles(f)).toEqual([WELCOME_TITLE]);
     seedTask(f.tasks, { id: "first", title: "First work", status: "running" });
     f.tick();
-    f.service().noteCrewmateStarted();
+    f.service().noteHelperStarted();
     const record = f.settings.getFirstRun();
-    expect(record.firstCrewmateAt).toBe(1001);
-    expect(openTitles(f)).toEqual([FIRST_CREWMATE_TITLE]);
+    expect(record.firstHelperAt).toBe(1001);
+    expect(openTitles(f)).toEqual([FIRST_HELPER_TITLE]);
     expect(f.cards().has(welcomeId)).toBe(false);
-    expect(f.cardStore.listOpen().map((card) => card.id)).toEqual([record.firstCrewmateNoteId]);
+    expect(f.cardStore.listOpen().map((card) => card.id)).toEqual([record.firstHelperNoteId]);
     f.close();
   });
 
-  it("shows nothing to a profile without the greeting, or one that already had a crewmate", () => {
+  it("shows nothing to a profile without the greeting, or one that already had a helper", () => {
     const skipped = setup(false);
     expect(skipped.service().view()).toMatchObject({
       welcomeState: "skipped",
-      firstCrewmateAt: null,
+      firstHelperAt: null,
     });
-    skipped.service().noteCrewmateStarted();
+    skipped.service().noteHelperStarted();
     expect(openTitles(skipped)).toEqual([]);
-    expect(skipped.settings.getFirstRun()).toMatchObject({ firstCrewmateAt: 1000 });
-    expect(skipped.settings.getFirstRun().firstCrewmateNoteId).toBeUndefined();
+    expect(skipped.settings.getFirstRun()).toMatchObject({ firstHelperAt: 1000 });
+    expect(skipped.settings.getFirstRun().firstHelperNoteId).toBeUndefined();
     skipped.close();
 
-    const crewed = setup();
-    crewed.service().view();
-    crewed.ready();
-    crewed.service().view();
-    const { firstCrewmateAt: _, ...older } = crewed.settings.getFirstRun();
-    crewed.settings.setFirstRun(older);
-    seedTask(crewed.tasks, { id: "built-before", title: "Earlier work", status: "completed" });
-    expect(crewed.service().view().firstCrewmateAt).toBe(1000);
-    crewed.service().noteCrewmateStarted();
-    expect(openTitles(crewed)).toEqual([]);
-    crewed.close();
+    const staffed = setup();
+    staffed.service().view();
+    staffed.ready();
+    staffed.service().view();
+    const { firstHelperAt: _, ...older } = staffed.settings.getFirstRun();
+    staffed.settings.setFirstRun(older);
+    seedTask(staffed.tasks, { id: "built-before", title: "Earlier work", status: "completed" });
+    expect(staffed.service().view().firstHelperAt).toBe(1000);
+    staffed.service().noteHelperStarted();
+    expect(openTitles(staffed)).toEqual([]);
+    staffed.close();
   });
 
-  // Source: user feedback that the first answer hid behind a first-run card as 1 NEW (INF-9573).
-  it("takes the note down with a typed resolution when its crewmate's first on-stage card arrives", () => {
+  // Source: user feedback that the first answer hid behind a first-run card as 1 NEW.
+  it("takes the note down with a typed resolution when its helper's first on-stage card arrives", () => {
     const f = setup();
     f.service().view();
     f.ready();
     f.service().view();
     seedTask(f.tasks, { id: "first", title: "First work", status: "running" });
     f.tick();
-    f.service().noteCrewmateStarted("first");
-    const noteId = f.settings.getFirstRun().firstCrewmateNoteId as string;
-    expect(f.settings.getFirstRun().firstCrewmateTaskId).toBe("first");
-    expect(openTitles(f)).toEqual([FIRST_CREWMATE_TITLE]);
+    f.service().noteHelperStarted("first");
+    const noteId = f.settings.getFirstRun().firstHelperNoteId as string;
+    expect(f.settings.getFirstRun().firstHelperTaskId).toBe("first");
+    expect(openTitles(f)).toEqual([FIRST_HELPER_TITLE]);
 
-    // Emitting a crewmate card holds it off stage (`awaiting: "close-out"`): the note stays until close-out.
-    const emittedId = f.cards().emitCrewmateCard(
+    // Emitting a helper card holds it off stage (`awaiting: "close-out"`): the note stays until close-out.
+    const emittedId = f.cards().emitHelperCard(
       "first",
       {
         title: "First answer",
@@ -572,27 +572,27 @@ describe("the first crewmate's note", () => {
         .snapshot()
         .filter(onStage)
         .map((card) => card.title),
-    ).toEqual([FIRST_CREWMATE_TITLE]);
+    ).toEqual([FIRST_HELPER_TITLE]);
     expect(f.cards().has(noteId)).toBe(true);
 
     // Close-out releases the card onto the stage: the note steps aside and the answer takes the stage.
-    f.cards().closeOut({ kind: "crewmate", taskId: "first" }, "report");
+    f.cards().closeOut({ kind: "helper", taskId: "first" }, "report");
     expect(openTitles(f)).toEqual(["First answer"]);
     expect(f.cards().has(noteId)).toBe(false);
     expect(f.cards().has(emittedId)).toBe(true);
-    expect(f.cards().chosenAction(noteId)).toBe(FIRST_CREWMATE_CARD_ARRIVED);
+    expect(f.cards().chosenAction(noteId)).toBe(FIRST_HELPER_CARD_ARRIVED);
     expect(f.cardStore.past(noteId)).toMatchObject({
       id: noteId,
-      title: FIRST_CREWMATE_TITLE,
+      title: FIRST_HELPER_TITLE,
       ending: { how: "host-withdrawal", by: "host" },
     });
-    // Once-only delivery is unchanged across a restart; firstCrewmateTaskId is cleared once decided.
+    // Once-only delivery is unchanged across a restart; firstHelperTaskId is cleared once decided.
     f.restart();
-    f.service().noteCrewmateStarted("second");
+    f.service().noteHelperStarted("second");
     expect(f.settings.getFirstRun()).toMatchObject({
-      firstCrewmateNoteId: noteId,
+      firstHelperNoteId: noteId,
     });
-    expect(f.settings.getFirstRun().firstCrewmateTaskId).toBeUndefined();
+    expect(f.settings.getFirstRun().firstHelperTaskId).toBeUndefined();
     expect(openTitles(f)).toEqual(["First answer"]);
     f.close();
   });
@@ -604,11 +604,11 @@ describe("the first crewmate's note", () => {
     f.service().view();
     seedTask(f.tasks, { id: "first", title: "First work", status: "running" });
     seedTask(f.tasks, { id: "other", title: "Other work", status: "running" });
-    f.service().noteCrewmateStarted("first");
-    const noteId = f.settings.getFirstRun().firstCrewmateNoteId as string;
+    f.service().noteHelperStarted("first");
+    const noteId = f.settings.getFirstRun().firstHelperNoteId as string;
 
     // A card from another task leaves the note in place.
-    f.cards().emitCrewmateCard(
+    f.cards().emitHelperCard(
       "other",
       {
         title: "Other answer",
@@ -617,19 +617,19 @@ describe("the first crewmate's note", () => {
       },
       "worker",
     );
-    f.cards().closeOut({ kind: "crewmate", taskId: "other" }, "report");
+    f.cards().closeOut({ kind: "helper", taskId: "other" }, "report");
     expect(f.cards().has(noteId)).toBe(true);
-    expect(openTitles(f)).toContain(FIRST_CREWMATE_TITLE);
+    expect(openTitles(f)).toContain(FIRST_HELPER_TITLE);
     expect(openTitles(f)).toContain("Other answer");
 
-    // Typing in the note's reply field keeps the note when the first crewmate's card arrives.
+    // Typing in the note's reply field keeps the note when the first helper's card arrives.
     const note = f.cards().get(noteId);
     f.cardDrafts.change(noteId, {
       since: 0,
       ...(note?.lifecycleId ? { lifecycle: note.lifecycleId } : {}),
       words: "How long will this take?",
     });
-    f.cards().emitCrewmateCard(
+    f.cards().emitHelperCard(
       "first",
       {
         title: "First answer",
@@ -638,9 +638,9 @@ describe("the first crewmate's note", () => {
       },
       "worker",
     );
-    f.cards().closeOut({ kind: "crewmate", taskId: "first" }, "report");
+    f.cards().closeOut({ kind: "helper", taskId: "first" }, "report");
     expect(f.cards().has(noteId)).toBe(true);
-    expect(openTitles(f)).toContain(FIRST_CREWMATE_TITLE);
+    expect(openTitles(f)).toContain(FIRST_HELPER_TITLE);
     expect(openTitles(f)).toContain("First answer");
 
     // Clearing the draft later and receiving a second card from that task still leaves the note in place.
@@ -649,7 +649,7 @@ describe("the first crewmate's note", () => {
       ...(note?.lifecycleId ? { lifecycle: note.lifecycleId } : {}),
       words: "",
     });
-    f.cards().emitCrewmateCard(
+    f.cards().emitHelperCard(
       "first",
       {
         title: "Second answer",
@@ -658,14 +658,14 @@ describe("the first crewmate's note", () => {
       },
       "worker",
     );
-    f.cards().closeOut({ kind: "crewmate", taskId: "first" }, "report");
+    f.cards().closeOut({ kind: "helper", taskId: "first" }, "report");
     expect(f.cards().has(noteId)).toBe(true);
     f.close();
   });
 
   // Formal verification (bounded check over all 108 combinations of note state, arriving card task, stage state and
   // restart order, including restart while a card is held at close-out and restart after a kept first arrival).
-  // Rule: when the first crewmate's note is open and that crewmate's first on-stage card arrives, the host takes the note
+  // Rule: when the first helper's note is open and that helper's first on-stage card arrives, the host takes the note
   // down (leaving it in past cards and keeping once-only delivery) if and only if the person is not typing in the note's
   // reply field and has not sent a reply awaiting an answer; cards held off stage, cards from other tasks, and later
   // arrivals after a kept note leave the note in place, across restarts.
@@ -680,7 +680,7 @@ describe("the first crewmate's note", () => {
       "open-awaiting-answer",
       "already-closed",
     ] as const;
-    const cardTasks = ["first-crewmate", "other-task", "no-task"] as const;
+    const cardTasks = ["first-helper", "other-task", "no-task"] as const;
     const stageStates = ["on-stage", "awaiting-close-out"] as const;
     const restartOrders = ["none", "before-arrival", "while-held-at-close-out"] as const;
     let checked = 0;
@@ -695,8 +695,8 @@ describe("the first crewmate's note", () => {
             f.service().view();
             seedTask(f.tasks, { id: "first", title: "First work", status: "running" });
             seedTask(f.tasks, { id: "other", title: "Other work", status: "running" });
-            f.service().noteCrewmateStarted("first");
-            const noteId = f.settings.getFirstRun().firstCrewmateNoteId as string;
+            f.service().noteHelperStarted("first");
+            const noteId = f.settings.getFirstRun().firstHelperNoteId as string;
             const noteBefore = f.cards().get(noteId);
             const lifecycle = noteBefore?.lifecycleId;
 
@@ -728,7 +728,7 @@ describe("the first crewmate's note", () => {
                 words: "   \n\t ",
               });
             } else if (noteState === "open-awaiting-answer") {
-              f.cards().addMessage(noteId, "captain", "Can I ask something?");
+              f.cards().addMessage(noteId, "person", "Can I ask something?");
             } else if (noteState === "already-closed") {
               f.cards().takeDown(noteId, "read");
             }
@@ -750,8 +750,8 @@ describe("the first crewmate's note", () => {
               });
               if (restartOrder === "while-held-at-close-out") f.restart();
             } else {
-              const targetTask = cardTask === "first-crewmate" ? "first" : "other";
-              f.cards().emitCrewmateCard(
+              const targetTask = cardTask === "first-helper" ? "first" : "other";
+              f.cards().emitHelperCard(
                 targetTask,
                 {
                   title: "Arriving card",
@@ -765,7 +765,7 @@ describe("the first crewmate's note", () => {
                 // before onCardPlaced binds, then firstLaunch.begin() reconciles open cards.
                 f.restart();
               } else if (stageState === "on-stage") {
-                f.cards().closeOut({ kind: "crewmate", taskId: targetTask }, "report");
+                f.cards().closeOut({ kind: "helper", taskId: targetTask }, "report");
               }
             }
 
@@ -774,14 +774,14 @@ describe("the first crewmate's note", () => {
               stageState === "on-stage" || restartOrder === "while-held-at-close-out";
             const shouldTakeDown =
               (noteState === "open-idle" || noteState === "open-whitespace-only") &&
-              cardTask === "first-crewmate" &&
+              cardTask === "first-helper" &&
               cardReachedStage;
 
             const expectedOpen = noteState !== "already-closed" && !shouldTakeDown;
             expect(f.cards().has(noteId)).toBe(expectedOpen);
 
             if (shouldTakeDown) {
-              expect(f.cards().chosenAction(noteId)).toBe(FIRST_CREWMATE_CARD_ARRIVED);
+              expect(f.cards().chosenAction(noteId)).toBe(FIRST_HELPER_CARD_ARRIVED);
               expect(f.cardStore.past(noteId)).toMatchObject({
                 id: noteId,
                 ending: { how: "host-withdrawal", by: "host" },
@@ -793,7 +793,7 @@ describe("the first crewmate's note", () => {
             // After a kept first arrival (typing/awaiting-answer), even across a restart,
             // clearing the draft and receiving a later card from the same task still leaves
             // the note in place.
-            const decided = cardTask === "first-crewmate" && cardReachedStage;
+            const decided = cardTask === "first-helper" && cardReachedStage;
             if (decided && !shouldTakeDown && noteState !== "already-closed") {
               if (noteState === "open-typing-words" || noteState === "open-typing-notes") {
                 f.cardDrafts.change(noteId, {
@@ -804,7 +804,7 @@ describe("the first crewmate's note", () => {
                 });
               }
               f.restart();
-              f.cards().emitCrewmateCard(
+              f.cards().emitHelperCard(
                 "first",
                 {
                   title: "Later card",
@@ -813,18 +813,16 @@ describe("the first crewmate's note", () => {
                 },
                 "worker",
               );
-              f.cards().closeOut({ kind: "crewmate", taskId: "first" }, "report");
+              f.cards().closeOut({ kind: "helper", taskId: "first" }, "report");
               expect(f.cards().has(noteId)).toBe(true);
             }
 
-            // Once-only delivery record stays intact; firstCrewmateTaskId clears once decided.
+            // Once-only delivery record stays intact; firstHelperTaskId clears once decided.
             expect(f.settings.getFirstRun()).toMatchObject({
-              firstCrewmateAt: 1000,
-              firstCrewmateNoteId: noteId,
+              firstHelperAt: 1000,
+              firstHelperNoteId: noteId,
             });
-            expect(f.settings.getFirstRun().firstCrewmateTaskId).toBe(
-              decided ? undefined : "first",
-            );
+            expect(f.settings.getFirstRun().firstHelperTaskId).toBe(decided ? undefined : "first");
 
             f.close();
             checked++;
@@ -879,14 +877,14 @@ describe("the first finished task (kept for a view on an older version)", () => 
   });
 });
 
-// docs/first-launch.md, "A finished crewmate": the rule the slot's
-// `thirdCrewmateDoneAt` is decided by, now read by a bounded count instead
-// of composing every task (INF-2338).
-describe("the third finished crewmate", () => {
-  it("counts only work a crewmate started that closed done, and records the third once", () => {
+// docs/first-launch.md, "A finished helper": the rule the slot's
+// `thirdHelperDoneAt` is decided by, now read by a bounded count instead
+// of composing every task.
+describe("the third finished helper", () => {
+  it("counts only work a helper started that closed done, and records the third once", () => {
     const f = setup(false);
-    // Work closed before a crewmate started it was nobody's, dropped work
-    // did not finish, and a question the Firstmate answered had no crewmate.
+    // Work closed before a helper started it was nobody's, dropped work
+    // did not finish, and a question the GM answered had no helper.
     seedTask(f.tasks, { id: "unstarted", title: "Closed before it started", status: "queued" });
     f.tasks.close("unstarted", { status: "done", reason: "finished", actor: "host" });
     seedTask(f.tasks, { id: "dropped", title: "Gave up", status: "cancelled" });
@@ -898,18 +896,18 @@ describe("the third finished crewmate", () => {
     });
     f.tasks.capture.attachAsk("turn-1", answer.id, "tool:emit_card");
     for (const n of [1, 2]) {
-      seedTask(f.tasks, { id: `crew-${n}`, title: `Finished work ${n}`, status: "completed" });
-      f.tasks.close(`crew-${n}`, { status: "done", reason: "merged", actor: "captain" });
+      seedTask(f.tasks, { id: `studio-${n}`, title: `Finished work ${n}`, status: "completed" });
+      f.tasks.close(`studio-${n}`, { status: "done", reason: "merged", actor: "person" });
     }
-    expect(f.service().view().thirdCrewmateDoneAt).toBeUndefined();
+    expect(f.service().view().thirdHelperDoneAt).toBeUndefined();
     f.tick();
-    seedTask(f.tasks, { id: "crew-3", title: "Finished work 3", status: "completed" });
-    f.tasks.close("crew-3", { status: "done", reason: "merged", actor: "captain" });
-    expect(f.service().view().thirdCrewmateDoneAt).toBe(1001);
+    seedTask(f.tasks, { id: "studio-3", title: "Finished work 3", status: "completed" });
+    f.tasks.close("studio-3", { status: "done", reason: "merged", actor: "person" });
+    expect(f.service().view().thirdHelperDoneAt).toBe(1001);
     f.tick();
-    seedTask(f.tasks, { id: "crew-4", title: "Finished work 4", status: "completed" });
-    f.tasks.close("crew-4", { status: "done", reason: "merged", actor: "captain" });
-    expect(f.service().view().thirdCrewmateDoneAt).toBe(1001);
+    seedTask(f.tasks, { id: "studio-4", title: "Finished work 4", status: "completed" });
+    f.tasks.close("studio-4", { status: "done", reason: "merged", actor: "person" });
+    expect(f.service().view().thirdHelperDoneAt).toBe(1001);
     f.close();
   });
 });
@@ -934,10 +932,10 @@ describe("a connection's fresh check", () => {
       freshCheck: () => freshCheck,
       usable: () => !open,
       hasActivity: () => true,
-      hasCrewHistory: () => false,
+      hasStudioHistory: () => false,
       hasFinishedTask: () => false,
-      thirdCrewmateDone: () => false,
-      createFirstCrewmateNote: () => {},
+      thirdHelperDone: () => false,
+      createFirstHelperNote: () => {},
     });
     expect(service.view()).toMatchObject({ gateOpen: true, freshCheck });
     open = false;
@@ -948,7 +946,7 @@ describe("a connection's fresh check", () => {
   });
 });
 
-// INF-4931's plan, step 1: a home may take this computer over in place only while "nothing has been
+// A plan, step 1: a home may take this computer over in place only while "nothing has been
 // done here" - a saved sign-in, a project, a card or a turn each count, though the gate is still up.
 describe("an untouched profile", () => {
   it("is untouched only while the gate is up and nothing was saved or done here", () => {
@@ -965,8 +963,8 @@ describe("an untouched profile", () => {
           repos: { hasProject: () => false },
         }),
       hasConnections: () => accounts,
-      ...crewFacts(fixture.tasks),
-      createFirstCrewmateNote: () => {},
+      ...studioFacts(fixture.tasks),
+      createFirstHelperNote: () => {},
     });
     expect(service.view().untouched).toBe(true);
     // A saved sign-in whose subscription cannot serve leaves the gate up, but it was done here.
@@ -980,18 +978,18 @@ describe("an untouched profile", () => {
   });
 });
 
-// Formal verification (bounded checks) for INF-9573 part stage-greeting:
+// Formal verification (bounded checks) for an earlier task part stage-greeting:
 // Rule 1: Across every sequence of up to 4 events from every initial profile state,
 // an eligible new profile enters greetingState "stage" at most once, never creates
 // a welcome card, a profile with prior activity/turn/welcome card never enters
-// greetingState "stage", and the first crewmate's note is presented at most once
+// greetingState "stage", and the first helper's note is presented at most once
 // and only when welcomeState is "consumed".
 // Rule 2: showsStageGreeting is true if and only if view != null, !gateOpen,
 // greetingState === "stage", firstTurnAt === null, and !cardUp.
 describe("formal verification: stage greeting invariants (bounded)", () => {
   it("Rule 1: once-only greeting delivery, legacy preservation, and note eligibility across all sequences up to length 4", () => {
     type InitKind = "uninitialized" | "pending" | "skipped" | "legacy-welcome" | "already-stage";
-    type Event = "gate-open" | "usable" | "activity" | "turn" | "crewmate";
+    type Event = "gate-open" | "usable" | "activity" | "turn" | "helper";
     const initKinds: InitKind[] = [
       "uninitialized",
       "pending",
@@ -999,7 +997,7 @@ describe("formal verification: stage greeting invariants (bounded)", () => {
       "legacy-welcome",
       "already-stage",
     ];
-    const events: Event[] = ["gate-open", "usable", "activity", "turn", "crewmate"];
+    const events: Event[] = ["gate-open", "usable", "activity", "turn", "helper"];
 
     const initialRecord = (kind: InitKind): FirstRunRecord => {
       switch (kind) {
@@ -1061,10 +1059,10 @@ describe("formal verification: stage greeting invariants (bounded)", () => {
           gateOpen: () => gateOpen,
           usable: () => usable,
           hasActivity: () => hasActivity,
-          hasCrewHistory: () => false,
+          hasStudioHistory: () => false,
           hasFinishedTask: () => false,
-          thirdCrewmateDone: () => false,
-          createFirstCrewmateNote: (stamp) => {
+          thirdHelperDone: () => false,
+          createFirstHelperNote: (stamp) => {
             noteCreations++;
             stamp(`note-${noteCreations}`);
           },
@@ -1090,10 +1088,10 @@ describe("formal verification: stage greeting invariants (bounded)", () => {
               break;
             case "turn":
               if (record.greetingState !== "stage") disqualifiedBeforeGreeting = true;
-              service.noteCaptainTurn();
+              service.notePersonTurn();
               break;
-            case "crewmate":
-              service.noteCrewmateStarted();
+            case "helper":
+              service.noteHelperStarted();
               break;
           }
           if (sawWelcomedAt !== null) {
@@ -1118,7 +1116,7 @@ describe("formal verification: stage greeting invariants (bounded)", () => {
         if (kind !== "legacy-welcome") {
           expect(record.welcomeCardId).toBeUndefined();
         }
-        // First crewmate note is created at most once, and never for skipped profiles.
+        // First helper note is created at most once, and never for skipped profiles.
         expect(noteCreations).toBeLessThanOrEqual(1);
         if (record.welcomeState !== "consumed") {
           expect(noteCreations).toBe(0);

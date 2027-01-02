@@ -19,34 +19,34 @@ import {
   withoutFragment,
 } from "./browserRecord";
 import { browserCommand } from "./commandWords";
-import { type BrowserAnswer, heldRefusal, refused } from "./crewmateCommands";
 import { googleRefusalPageWords, onGoogleRefusal } from "./googleRefusal";
+import { type BrowserAnswer, heldRefusal, refused } from "./helperCommands";
 import { askedAppWords, blockedPageWords } from "./pageNotices";
 import { signInSite } from "./webSignIns";
 
-/** How the crewmate's first look after the captain returned its browser opens. */
+/** How the helper's first look after the person returned its browser opens. */
 export const RETURNED_NOTICE =
   "The user returned control of this browser: this is a fresh look at the page as it is now, and refs from before are gone.";
-/** The same opening when the captain hid the page, which `HIDDEN_PAGE_WORDS` then says. */
-// i18n-exempt: a command answer served to the crewmate, not shown to a person
+/** The same opening when the person hid the page, which `HIDDEN_PAGE_WORDS` then says. */
+// i18n-exempt: a command answer served to the helper, not shown to a person
 const RETURNED_HIDDEN_NOTICE =
   "The user returned control of this browser, and refs from before are gone.";
 
 /**
  * Who holds a task's browser (docs/task-browser.md, "Taking control" and
- * "Asking for help"): its crewmate's request for the captain's help and the
- * request's withdrawal, the captain's Take control and Return control, the
- * refusal a crewmate's command meets while the captain holds it, and the hand
- * back that wakes the crewmate once to take a fresh look.
+ * "Asking for help"): its helper's request for the person's help and the
+ * request's withdrawal, the person's Take control and Return control, the
+ * refusal a helper's command meets while the person holds it, and the hand
+ * back that wakes the helper once to take a fresh look.
  */
 export class BrowserControl {
   constructor(private readonly core: BrowsersCore) {}
 
   /**
-   * The crewmate asks the captain to take over (docs/task-browser.md,
+   * The helper asks the person to take over (docs/task-browser.md,
    * "Asking for help"), as its card declares: why, and what it does after.
    * Refused in words unless its browser is open on the site it names and
-   * the captain does not hold it already. Its new commands refuse at once
+   * the person does not hold it already. Its new commands refuse at once
    * and the one running finishes before this answers, so the card goes up
    * on a paused browser; the answer names that browser for the card.
    */
@@ -61,7 +61,7 @@ export class BrowserControl {
         text: `this task has no open browser to hand over. Open one with ${browserCommand("open <url>")} first.`,
       };
     }
-    if (browser.control === "taking" || browser.control === "captain") {
+    if (browser.control === "taking" || browser.control === "person") {
       return { ok: false, text: "the user already has control of this task's browser." };
     }
     const site = siteOf(addressOf(browser, browser.current));
@@ -71,7 +71,7 @@ export class BrowserControl {
         text: `browser_handoff names ${request.site}, but this task's browser is on ${site}. Name the site it is on.`,
       };
     }
-    const asked = browser.control === "crewmate";
+    const asked = browser.control === "helper";
     browser.control = "waiting";
     browser.request = {
       reason: request.reason,
@@ -88,10 +88,10 @@ export class BrowserControl {
   }
 
   /**
-   * The crewmate takes back its waiting request (docs/task-browser.md,
+   * The helper takes back its waiting request (docs/task-browser.md,
    * "Asking for help"): the browser is its own again, every page, sign-in
    * and ref as it was, and its unused half hour starts again. Refused once
-   * the captain has taken control (`held`), and said plainly when nothing
+   * the person has taken control (`held`), and said plainly when nothing
    * waits. Its card is its own to close.
    */
   withdraw(taskId: string): BrowserAnswer {
@@ -103,7 +103,7 @@ export class BrowserControl {
       );
     }
     const site = siteOf(addressOf(browser, browser.current));
-    browser.control = "crewmate";
+    browser.control = "helper";
     browser.request = undefined;
     this.core.touch(taskId, browser);
     this.core.options.note?.(taskId, said("recordNoteHostBrowserTakeOverWithdrawn", { site }));
@@ -114,8 +114,8 @@ export class BrowserControl {
   }
 
   /**
-   * The captain's Take control (docs/task-browser.md, "Taking control"):
-   * the crewmate's new commands refuse at once, the one running finishes
+   * The person's Take control (docs/task-browser.md, "Taking control"):
+   * the helper's new commands refuse at once, the one running finishes
    * or fails within its bound, and then the page is his. `handle` names the
    * browser he was shown; a newer or older one is refused.
    */
@@ -124,7 +124,7 @@ export class BrowserControl {
     if (!browser || !this.core.isHandled(browser, handle)) {
       return { ok: false, text: "This browser is no longer running, so there is nothing to take." };
     }
-    if (browser.control === "captain") return { ok: true };
+    if (browser.control === "person") return { ok: true };
     if (browser.control !== "taking") {
       browser.control = "taking";
       browser.cancelIdle?.();
@@ -135,14 +135,14 @@ export class BrowserControl {
       if (this.core.browsers.get(taskId) !== browser) {
         return { ok: false, text: "This browser stopped before you had control." };
       }
-      if (browser.control === "captain") return { ok: true };
-      browser.control = "captain";
+      if (browser.control === "person") return { ok: true };
+      browser.control = "person";
       browser.told = undefined;
       browser.askedApp = undefined;
       // Until he returns it, a site his input reaches may write the clipboard (docs/task-browser.md, "Copy").
       for (const entry of browser.pages) entry.page.allowCopies();
       this.forget(browser);
-      // A sign-in the crewmate asked for happens in the kept profile, where it stays.
+      // A sign-in the helper asked for happens in the kept profile, where it stays.
       if (browser.request?.signIn && !browser.kept)
         await this.core.grants.openForSignIn(taskId, browser);
       else if (browser.kept) await this.core.grants.readKeepAs(taskId, browser);
@@ -156,8 +156,8 @@ export class BrowserControl {
   }
 
   /**
-   * The captain's Return control: a load he started finishes first, then
-   * every ref goes, nothing from his time is kept, and the crewmate is woken
+   * The person's Return control: a load he started finishes first, then
+   * every ref goes, nothing from his time is kept, and the helper is woken
    * once to take a fresh look. It grants the task the page as it is, never
    * authority to spend.
    */
@@ -173,41 +173,41 @@ export class BrowserControl {
         text: "This browser is no longer running, so there is nothing to return.",
       };
     }
-    if (browser.control !== "captain") {
+    if (browser.control !== "person") {
       return { ok: false, text: "You do not have control of this browser." };
     }
-    // A browser his own click started has no crewmate to go back to.
-    if (browser.captains) {
-      this.core.stop(taskId, "captain", true);
+    // A browser his own click started has no helper to go back to.
+    if (browser.people) {
+      this.core.stop(taskId, "person", true);
       this.core.options.note?.(taskId, said("recordNoteHostBrowserOwnPageClosed"));
       return { ok: true };
     }
     const shownSite = options.site ?? signInSite(siteOf(addressOf(browser, browser.current)));
-    for (const entry of browser.pages) entry.captainChooser = undefined;
+    for (const entry of browser.pages) entry.personChooser = undefined;
     // Cancelled before the page settles, which waits on a page a dialog holds.
     this.core.dialogs.end(browser);
     return this.core.serial(taskId, async () => {
-      if (this.core.browsers.get(taskId) !== browser || browser.control !== "captain") {
+      if (this.core.browsers.get(taskId) !== browser || browser.control !== "person") {
         return { ok: false, text: "This browser stopped before control went back." };
       }
-      // A reload or a sign-in's redirect the captain started is his: the
-      // crewmate's first look is of the page it ends on.
+      // A reload or a sign-in's redirect the person started is his: the
+      // helper's first look is of the page it ends on.
       await browser.current.page.settle().catch(() => undefined);
       if (this.core.browsers.get(taskId) !== browser) {
         return { ok: false, text: "This browser stopped before control went back." };
       }
-      // From the kept profile, the site signed in to stays, by the captain's rule.
+      // From the kept profile, the site signed in to stays, by the person's rule.
       const warning = browser.kept
         ? await this.core.grants.keep(browser, shownSite, options.automatic === true)
         : undefined;
-      // The one fact of the captain's time the crewmate hears: a site asked for another app.
+      // The one fact of the person's time the helper hears: a site asked for another app.
       const askedApp = browser.askedApp;
       browser.askedApp = undefined;
-      // Whatever a site was let use while the captain held it goes back at the return.
+      // Whatever a site was let use while the person held it goes back at the return.
       await this.core.asks.endAsks(browser);
       const heldHttp = onAllowedHttp(browser, addressOf(browser, browser.current));
       this.core.endHttp(browser);
-      browser.control = "crewmate";
+      browser.control = "helper";
       const moved = browser.kept
         ? await this.core.grants.reconcileReturned(taskId, browser)
         : undefined;
@@ -244,10 +244,10 @@ export class BrowserControl {
     });
   }
 
-  /** A command's refusal while the captain holds the browser, or nothing. */
+  /** A command's refusal while the person holds the browser, or nothing. */
   held(taskId: string, options?: { waiting: boolean }): BrowserAnswer | undefined {
     const control = this.core.browsers.get(taskId)?.control;
-    if (control === undefined || control === "crewmate") return undefined;
+    if (control === undefined || control === "helper") return undefined;
     if (control === "waiting") {
       if (options?.waiting === false) return undefined;
       return heldRefusal(
@@ -257,11 +257,11 @@ export class BrowserControl {
     }
     return heldRefusal(
       "The user has control of this task's browser: you cannot see or use the page until the user returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn.",
-      "captain",
+      "person",
     );
   }
 
-  /** Nothing the page said, or where it moved, while the captain held it reaches the crewmate. */
+  /** Nothing the page said, or where it moved, while the person held it reaches the helper. */
   private forget(browser: Browser): void {
     browser.notices.forget();
     for (const entry of browser.pages) {
@@ -272,8 +272,8 @@ export class BrowserControl {
   }
 
   /**
-   * The browser goes back to its crewmate: every page starts a new ref
-   * book, nothing from the captain's time is kept, its next read is its
+   * The browser goes back to its helper: every page starts a new ref
+   * book, nothing from the person's time is kept, its next read is its
    * fresh look, and it is woken once (docs/task-browser.md, "Taking
    * control" and "Signed-in sites").
    */

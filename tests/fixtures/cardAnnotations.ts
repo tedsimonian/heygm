@@ -1,4 +1,4 @@
-/** The queue-check example used in the captain-approved annotation prototype. */
+/** The queue-check example used in the person-approved annotation prototype. */
 export const ANNOTATION_TITLE = "Show a queue send-back as a Batch check";
 export const ANNOTATION_BODY =
   '<p>A change the queue sent back showed as a plain failed check.</p>\n<p>The card now names the batch and the check that failed.</p>\n<fieldset><legend>Which checks should the row name?</legend><label><input type="checkbox" name="checks" value="failed">The check that failed only</label></fieldset>';

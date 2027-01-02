@@ -18,7 +18,7 @@ import {
   phonePassName,
 } from "../scripts/phone-test-plan";
 
-// Fix 2 of the phone queue review, the captain's "a request after a failed one keeps the parts that passed, when
+// Fix 2 of the phone queue review, the person's "a request after a failed one keeps the parts that passed, when
 // edits since reach none of them" (docs/testing.md, "A retry after a failed phone request").
 
 const TIMES = JSON.parse(readFileSync(PHONE_PART_TIMES, "utf8"));

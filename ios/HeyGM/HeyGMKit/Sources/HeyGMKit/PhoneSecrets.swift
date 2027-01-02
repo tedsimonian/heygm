@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// What the home says of this phone's Secrets approvals (`inf:secrets:approvals`).
+/// What the home says of this phone's Secrets approvals (`gm:secrets:approvals`).
 public struct PhoneApprovals: Decodable, Sendable, Equatable {
     public struct Enrollment: Decodable, Sendable, Equatable {
         public let label: String
@@ -9,13 +9,13 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
         /// The approval key the home holds for this phone, SPKI DER, base64.
         public let key: String
     }
-    /// One requested secret as the use prepared it: the captain's own name for it, the environment label that
+    /// One requested secret as the use prepared it: the person's own name for it, the environment label that
     /// tells two secrets with the same name apart, and the reference and version this use reads. Never its value.
     public struct Secret: Decodable, Sendable, Equatable {
         public let ref: String
         public let label: String
         public let version: Int
-        /// The captain's own label for where it belongs, such as Staging; empty when they gave none.
+        /// The person's own label for where it belongs, such as Staging; empty when they gave none.
         public let environment: String
         /// The name the computer's own card gives it among every saved secret: its place only when another saved
         /// secret shares its name, its reference only when both repeat. Nil from an older computer.
@@ -37,7 +37,7 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
         public let facts: [Fact]
         public var id: String { request }
         /// What tells one requested secret apart, after its name: its environment when there is one, and its
-        /// reference only when another secret of this use shares its name and environment. INF-1690's plan names
+        /// reference only when another secret of this use shares its name and environment. A plan names
         /// a secret by its name and place, never by a reference or version it does not need.
         public func detail(_ secret: Secret) -> [String] {
             let twin = secrets.contains { $0.ref != secret.ref && $0.label == secret.label && $0.environment == secret.environment }
@@ -265,13 +265,13 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
     }
 
     /// The home's Secrets changed, or contact came back: every notice starts a read of its own, and only the newest
-    /// read's answer stands (`reading`), so changes that arrive together end at the home's last answer (INF-4168).
+    /// read's answer stands (`reading`), so changes that arrive together end at the home's last answer.
     func changed() {
         rereading = Task { await read() }
     }
 
     /// Reads the home's answer again. A home without phone approvals refuses the read, and the phone shows none.
-    /// When the person turned this phone's switch on at the computer (INF-1690 piece 4), the phone offers its key
+    /// When the person turned this phone's switch on at the computer, the phone offers its key
     /// at once, as its own switch does: the computer then shows the code to compare, and nothing is enrolled until
     /// the person confirms there. A key the home holds without knowing which paired phone it belongs to is offered
     /// again so the home can link it, through the same comparison. A damaged record waits for the person's choice.
@@ -291,7 +291,7 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
         }
     }
 
-    /// Offers this phone's key to the home, which asks the captain to compare the code and confirm there.
+    /// Offers this phone's key to the home, which asks the person to compare the code and confirm there.
     /// A phone whose enrollment the home no longer holds offers a new key. A kept key the phone could not read
     /// before, as while it was locked, is read again first, so the home keeps the enrollment it holds.
     public func setUp(label: String) async {

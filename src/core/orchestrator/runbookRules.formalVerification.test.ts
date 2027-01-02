@@ -1,5 +1,5 @@
 /**
- * The rule INF-16678's approved plan, part runbook-rules, gives for every
+ * The rule an approved plan, part runbook-rules, gives for every
  * order of events: a rule a runbook brings or ties exists exactly while that
  * runbook serves, and only built-in or personal runbooks bring rules.
  *
@@ -48,7 +48,7 @@ const OWN = {
   description: "A weekly look at how the week went.",
   author: "You",
   version: "1.0.0",
-  firstmate: "guide.md",
+  gm: "guide.md",
 };
 
 function writeRunbook(dir: string, manifest: Record<string, unknown>): void {
@@ -84,7 +84,7 @@ function idsOnDisk(dir: string): string[] {
 
 function world() {
   const db = freshDatabase();
-  const scratch = scratchDir("inf-runbook-rules-orders-");
+  const scratch = scratchDir("gm-runbook-rules-orders-");
   const personal = join(scratch, "runbooks");
   const added = join(scratch, "added", "added-review");
   writeRunbook(added, { ...OWN, id: "added-review", name: "Added review" });

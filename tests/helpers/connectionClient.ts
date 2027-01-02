@@ -98,9 +98,9 @@ export async function connectClient(
     changes?: readonly string[];
     /** The contract version the hello speaks; this app's own by default. */
     protocolVersion?: string;
-    /** The version of Firstmate the hello says it runs; unsaid by default. */
+    /** The version of GM the hello says it runs; unsaid by default. */
     appVersion?: string;
-    /** A join's one dial, only to hear the home's name (docs/helper.md, "Joining"). */
+    /** A join's one dial, only to hear the home's name (docs/work-mode.md, "Joining"). */
     nameOnly?: boolean;
     /** What this connection of a Mac does: its window's `view`, or its `work`. */
     as?: DeviceRole;

@@ -19,7 +19,7 @@ import { git } from "./git";
 import { OPERATION_UNDER_WAY } from "./operationUnderWay";
 
 /**
- * A started task's work, packed to move to another computer (docs/helper.md,
+ * A started task's work, packed to move to another computer (docs/work-mode.md,
  * "Moving a started task"). Git's bundle carries the branch's commits; this
  * pack carries what a bundle does not: what is staged and what is not, as
  * two binary patches against the commit the checkout is at, the files git
@@ -90,7 +90,7 @@ export const moveManifestSchema = z.object({
 });
 export type MoveManifest = z.infer<typeof moveManifestSchema>;
 
-/** A move refused for what the working copy holds: the reason is for the captain. */
+/** A move refused for what the working copy holds: the reason is for the person. */
 export class UnsupportedWork extends Error {}
 
 /**
@@ -221,7 +221,7 @@ export async function packWork(
 
 /**
  * Packs what this Mac holds of a task whose computer is out of reach
- * (docs/helper.md, "Moving a task off a computer that is out of reach"):
+ * (docs/work-mode.md, "Moving a task off a computer that is out of reach"):
  * the commit `head` of the repository at `repoDir` stands in for the
  * working copy, so the pack carries no staged or unstaged edits and no
  * untracked files, only the task's folders here. The receiving side checks

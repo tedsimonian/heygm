@@ -1,6 +1,6 @@
 /**
  * What the recording says happened, in the order the replay plays it
- * (`./engine.ts`): every input the captain or the outside world gave,
+ * (`./engine.ts`): every input the person or the outside world gave,
  * and what the recording says about the cards, steers and spawns those
  * inputs are matched to.
  */
@@ -17,25 +17,25 @@ import {
   stringColumn,
   type TableRow,
 } from "../recorded-tables.ts";
-import { resolveCrewCommandCall, unwrapCommandResult } from "./commandCalls.ts";
+import { resolveStudioCommandCall, unwrapCommandResult } from "./commandCalls.ts";
 import {
-  type CrewRecording,
+  type StudioRecording,
   type JsonRecord,
   MATCH_LOOKAHEAD_MS,
   normalizeWording,
   type RecordedCall,
-  type RecordedFirstmateTurn,
+  type RecordedGmTurn,
 } from "./recording.ts";
 
 export type TimelineEvent =
-  | { at: number; order: number; type: "captain"; turn: RecordedFirstmateTurn }
-  /** The first mate's older turns were folded into a summary. */
+  | { at: number; order: number; type: "person"; turn: RecordedGmTurn }
+  /** The GM's older turns were folded into a summary. */
   | { at: number; order: number; type: "fold" }
-  | { at: number; order: number; type: "crew-start"; alias: string }
+  | { at: number; order: number; type: "studio-start"; alias: string }
   | {
       at: number;
       order: number;
-      type: "crew-input";
+      type: "studio-input";
       alias: string;
       segment: number;
       input:
@@ -43,7 +43,7 @@ export type TimelineEvent =
         | { kind: "choice"; title: string; actionId: string }
         | { kind: "other" };
     }
-  | { at: number; order: number; type: "crew-cancel"; alias: string }
+  | { at: number; order: number; type: "studio-cancel"; alias: string }
   /** An account ran out of allowance (`./allowances.ts`), as its vault would tell the host. */
   | { at: number; order: number; type: "allowance-spent" }
   | {
@@ -66,11 +66,11 @@ export type TimelineEvent =
       taskAlias: string | null;
       title: string | null;
       text: string;
-      /** The captain turn the reply was, when it reached the Firstmate. */
-      turn: RecordedFirstmateTurn | null;
+      /** The person turn the reply was, when it reached the GM. */
+      turn: RecordedGmTurn | null;
     };
 
-export const SPAWN_TOOLS = new Set(["spawn_crewmate", "create_task"]);
+export const SPAWN_TOOLS = new Set(["spawn_helper", "create_task"]);
 
 /**
  * What a recorded call's own answer says happened, for the answer-delivery
@@ -83,9 +83,9 @@ const RECORDED_ACTION: Record<string, { kind: DeliveryActionKind; ok: (text: str
   emit_card: { kind: "card", ok: (text) => text.startsWith("Card shown") },
   close_card: { kind: "close", ok: (text) => text.startsWith("Closed card") },
   emote: { kind: "reaction", ok: () => true },
-  spawn_crewmate: { kind: "work", ok: (text) => text.startsWith("Commissioned") },
-  steer_crewmate: { kind: "work", ok: (text) => text.startsWith("Steered") },
-  interrupt_crewmate: { kind: "work", ok: () => true },
+  spawn_helper: { kind: "work", ok: (text) => text.startsWith("Commissioned") },
+  steer_helper: { kind: "work", ok: (text) => text.startsWith("Steered") },
+  interrupt_helper: { kind: "work", ok: () => true },
   settle_task: { kind: "work", ok: (text) => !/^(PR merge blocked|Cannot )/.test(text) },
   create_task: { kind: "record", ok: (text) => text.startsWith("Planned") },
   update_task: { kind: "record", ok: (text) => /^(Updated|Dropped|Started)/.test(text) },
@@ -129,16 +129,16 @@ function withdrawalKey(cardId: string, reason: string): string {
 }
 
 /**
- * Every close_card the recording shows its emitter making, Firstmate's or a
- * crewmate's, keyed by card id and reason. The host stores that reason as
+ * Every close_card the recording shows its emitter making, GM's or a
+ * helper's, keyed by card id and reason. The host stores that reason as
  * the card's `chosen_action` (`closed` when none was given), so a resolution
  * matching one of these is the emitter's own withdrawal, never the
- * captain's choice. Only a call whose recorded answer closed the card
+ * person's choice. Only a call whose recorded answer closed the card
  * counts; one answered "already closed" withdrew nothing.
  */
 function recordedWithdrawals(
-  turns: readonly RecordedFirstmateTurn[],
-  crew: Iterable<CrewRecording>,
+  turns: readonly RecordedGmTurn[],
+  studio: Iterable<StudioRecording>,
 ): Set<string> {
   const closed = (text: string | undefined) =>
     text !== undefined && RECORDED_ACTION.close_card?.ok(text) === true;
@@ -154,12 +154,12 @@ function recordedWithdrawals(
       }
     }
   }
-  for (const recording of crew) {
+  for (const recording of studio) {
     for (const segment of recording.segments) {
       for (const message of segment.messages) {
         for (const part of message.parts) {
           if (part.type !== "toolCall") continue;
-          const resolved = resolveCrewCommandCall(part.name, part.args);
+          const resolved = resolveStudioCommandCall(part.name, part.args);
           const name = resolved?.name ?? part.name;
           if (name !== "close_card") continue;
           const rawResult = segment.results.get(part.id);
@@ -175,7 +175,7 @@ function recordedWithdrawals(
 /**
  * retireTaskCards writes the task's close reason into chosen_action. The
  * card must already exist when its own task closes, and resolve no earlier
- * than that close. A declared action remains a possible captain choice,
+ * than that close. A declared action remains a possible person choice,
  * even when its id happens to equal the close reason; incomplete evidence
  * likewise stays on the ordinary admission path.
  */
@@ -200,7 +200,7 @@ function recordedRetirement(card: TableRow, task: TableRow | undefined): boolean
 }
 
 /**
- * The background-job notice a recorded crewmate input carries: the whole
+ * The background-job notice a recorded helper input carries: the whole
  * input, or its tail where the host batched it behind another input with a
  * blank line between. The current host serves the notice on its own.
  */
@@ -210,42 +210,42 @@ function jobNotice(text: string): string | null {
   return at >= 0 ? text.slice(at + 2) : null;
 }
 
-/** The host's words for a captain's choice on a crewmate's card, as recorded: the card's title and the action. */
+/** The host's words for a person's choice on a helper's card, as recorded: the card's title and the action. */
 export const RECORDED_CHOICE = /^Card "(.*)": the user chose "(.*)" \((\S+)\)\.$/s;
 
-/** A Firstmate steer the recording holds, to one crewmate, in the words it was served. */
-export type RecordedSteer = { words: string; turn: RecordedFirstmateTurn; delivered: boolean };
+/** A GM steer the recording holds, to one helper, in the words it was served. */
+export type RecordedSteer = { words: string; turn: RecordedGmTurn; delivered: boolean };
 
 /** What the recording says happened, read once before the replay plays it. */
 export type RecordedTimeline = {
-  /** Every input the captain or the outside world gave, in recorded order. */
+  /** Every input the person or the outside world gave, in recorded order. */
   events: TimelineEvent[];
   /** The recording's first moment: rows created before it are the state the replay starts from. */
   begins: number;
-  /** The recorded Firstmate turn whose spawn started each crewmate, by its recorded task id. */
-  spawnTurns: Map<string, RecordedFirstmateTurn>;
-  /** The Firstmate's recorded steers, by the crewmate each went to. */
+  /** The recorded GM turn whose spawn started each helper, by its recorded task id. */
+  spawnTurns: Map<string, RecordedGmTurn>;
+  /** The GM's recorded steers, by the helper each went to. */
   steers: Map<string, RecordedSteer[]>;
-  /** Captain turns that were a footer click on a Firstmate card: its resolution plays them. */
-  cardChoiceTurns: Set<RecordedFirstmateTurn>;
-  /** Captain turns that were replies in a Firstmate card's thread: their reply plays them. */
-  threadReplyTurns: Set<RecordedFirstmateTurn>;
+  /** Person turns that were a footer click on a GM card: its resolution plays them. */
+  cardChoiceTurns: Set<RecordedGmTurn>;
+  /** Person turns that were replies in a GM card's thread: their reply plays them. */
+  threadReplyTurns: Set<RecordedGmTurn>;
   /** Recorded resolutions that were their emitter's own withdrawal, by title. */
   withdrawnCards: string[];
   /** Recorded resolutions written by task retirement, by title: host output, never choices. */
   retiredCards: string[];
-  /** The captain's replies in card threads. */
+  /** The person's replies in card threads. */
   threadReplies: number;
 };
 
 export function recordedTimeline(recording: {
-  captainTurns: readonly RecordedFirstmateTurn[];
-  opTurns: readonly RecordedFirstmateTurn[];
+  personTurns: readonly RecordedGmTurn[];
+  opTurns: readonly RecordedGmTurn[];
   folds: readonly number[];
-  crew: ReadonlyMap<string, CrewRecording>;
+  studio: ReadonlyMap<string, StudioRecording>;
   tables: RecordedTables;
 }): RecordedTimeline {
-  const { captainTurns, opTurns, folds, crew, tables } = recording;
+  const { personTurns, opTurns, folds, studio, tables } = recording;
   const timeline: RecordedTimeline = {
     events: [],
     begins: Number.POSITIVE_INFINITY,
@@ -260,9 +260,9 @@ export function recordedTimeline(recording: {
   const events = timeline.events;
   let order = 0;
   const spawned = new Set<string>();
-  for (const turn of [...captainTurns, ...opTurns]) {
+  for (const turn of [...personTurns, ...opTurns]) {
     for (const call of turn.calls) {
-      if (call.name === "steer_crewmate") noteSteer(timeline.steers, tables, call, turn);
+      if (call.name === "steer_helper") noteSteer(timeline.steers, tables, call, turn);
       if (!SPAWN_TOOLS.has(call.name) || !call.result) continue;
       const id = taskIdFromSpawnResult(call.result.text);
       if (!id) continue;
@@ -272,8 +272,8 @@ export function recordedTimeline(recording: {
   }
   const resolvedByTable = new Set<string>();
   const withdrawals = recordedWithdrawals(
-    [...captainTurns, ...opTurns],
-    crew.values(),
+    [...personTurns, ...opTurns],
+    studio.values(),
   );
   const recordedTasks = new Map(tables.tasks.map((row) => [stringColumn(row, "id"), row]));
   for (const row of tables.cards) {
@@ -282,18 +282,18 @@ export function recordedTimeline(recording: {
     const resolution = stringColumn(row, "chosen_action");
     if (!id || resolvedAt === null || !resolution) continue;
     const title = stringColumn(row, "title") ?? "";
-    // The emitter's own close_card is not the captain's input: it plays
+    // The emitter's own close_card is not the person's input: it plays
     // when its recorded call does. Its row holds the call's reason, or
     // `closed` without one; only the recorded call tells that reason from
-    // an action id (FI3-287).
+    // an action id.
     if (resolution === "closed" || withdrawals.has(withdrawalKey(id, resolution))) {
       timeline.withdrawnCards.push(title);
       continue;
     }
     const taskAlias = stringColumn(row, "task_id");
-    // A settled task's retirement is host output, not a second captain
+    // A settled task's retirement is host output, not a second person
     // input. The recorded close facts prove it even without tool evidence
-    // on the card itself (FI3-989).
+    // on the card itself.
     if (taskAlias && recordedRetirement(row, recordedTasks.get(taskAlias))) {
       timeline.retiredCards.push(title);
       continue;
@@ -301,15 +301,15 @@ export function recordedTimeline(recording: {
     const source = resolution.startsWith("script:") ? "frame" : "chrome";
     const action = source === "frame" ? resolution.slice("script:".length) : resolution;
     resolvedByTable.add(`${taskAlias ?? ""}|${title}`);
-    // A new recording stores the footer click as captain speech. It is
+    // A new recording stores the footer click as person speech. It is
     // replayed by this resolution, not a second converse with its label.
-    if (id.startsWith("card-fm-") && action !== "close" && source === "chrome") {
+    if (id.startsWith("card-gm-") && action !== "close" && source === "chrome") {
       const actions = JSON.parse(stringColumn(row, "actions_json") ?? "[]") as {
         id: string;
         label: string;
       }[];
       const label = actions.find((entry) => entry.id === action)?.label;
-      const turn = captainTurns.find(
+      const turn = personTurns.find(
         (candidate) =>
           label &&
           candidate.user.startsWith(`${label}\nChoice on card "${title}"`) &&
@@ -335,13 +335,13 @@ export function recordedTimeline(recording: {
     const cardId = stringColumn(row, "card_id");
     const at = numberColumn(row, "at");
     const text = stringColumn(row, "text")?.trim();
-    // Only the captain's lines are inputs: the author's answer and the
+    // Only the person's lines are inputs: the author's answer and the
     // host's "revised" line are what the replay is about to produce.
-    if (stringColumn(row, "who") !== "captain" || !cardId || at === null || !text) continue;
+    if (stringColumn(row, "who") !== "person" || !cardId || at === null || !text) continue;
     const card = tables.cards.find((candidate) => stringColumn(candidate, "id") === cardId);
-    // A reply that reached the Firstmate was a captain turn about the
+    // A reply that reached the GM was a person turn about the
     // card; the reply plays it, so it is not a second converse.
-    const turn = captainTurns.find(
+    const turn = personTurns.find(
       (candidate) =>
         !timeline.cardChoiceTurns.has(candidate) &&
         !timeline.threadReplyTurns.has(candidate) &&
@@ -361,9 +361,9 @@ export function recordedTimeline(recording: {
       turn: turn ?? null,
     });
   }
-  for (const turn of captainTurns) {
+  for (const turn of personTurns) {
     if (!timeline.cardChoiceTurns.has(turn) && !timeline.threadReplyTurns.has(turn))
-      events.push({ at: turn.at, order: order++, type: "captain", turn });
+      events.push({ at: turn.at, order: order++, type: "person", turn });
   }
   for (const row of tables.allowances) {
     const at = numberColumn(row, "spent_at");
@@ -371,12 +371,12 @@ export function recordedTimeline(recording: {
   }
   for (const at of folds) events.push({ at, order: order++, type: "fold" });
   // A row is seeded only when it existed before the recording's first
-  // moment (`seedBefore`). One created inside it by a crewmate the replay
-  // holds no recording of is never seeded, so its own recorded crewmate
+  // moment (`seedBefore`). One created inside it by a helper the replay
+  // holds no recording of is never seeded, so its own recorded helper
   // is commissioned at its first turn, as a standalone one is.
   timeline.begins = Math.min(
     ...events.map((event) => event.at),
-    ...[...crew.values()].flatMap((recording) =>
+    ...[...studio.values()].flatMap((recording) =>
       recording.segments.slice(0, 1).map((segment) => segment.at),
     ),
   );
@@ -385,18 +385,18 @@ export function recordedTimeline(recording: {
       .filter((row) => (numberColumn(row, "created_at") ?? timeline.begins) < timeline.begins)
       .map((row) => stringColumn(row, "id")),
   );
-  for (const [alias, recording] of crew) {
+  for (const [alias, recording] of studio) {
     const first = recording.segments[0];
     if (!first) continue;
     if (!spawned.has(alias)) {
-      if (seeded.has(alias) && !isStandaloneCrew(tables, crew, alias)) continue;
-      events.push({ at: first.at, order: order++, type: "crew-start", alias });
+      if (seeded.has(alias) && !isStandaloneStudio(tables, studio, alias)) continue;
+      events.push({ at: first.at, order: order++, type: "studio-start", alias });
     }
     for (const [index, segment] of recording.segments.entries()) {
       if (index === 0) continue;
       const choice = RECORDED_CHOICE.exec(segment.user);
       const job = jobNotice(segment.user);
-      let input: Extract<TimelineEvent, { type: "crew-input" }>["input"] = { kind: "other" };
+      let input: Extract<TimelineEvent, { type: "studio-input" }>["input"] = { kind: "other" };
       if (job) input = { kind: "job", text: job };
       else if (choice && !resolvedByTable.has(`${alias}|${choice[1]}`)) {
         input = { kind: "choice", title: choice[1] ?? "", actionId: choice[3] ?? "" };
@@ -404,14 +404,14 @@ export function recordedTimeline(recording: {
       events.push({
         at: segment.at,
         order: order++,
-        type: "crew-input",
+        type: "studio-input",
         alias,
         segment: index,
         input,
       });
     }
     if (recording.cancelAt !== null) {
-      events.push({ at: recording.cancelAt, order: order++, type: "crew-cancel", alias });
+      events.push({ at: recording.cancelAt, order: order++, type: "studio-cancel", alias });
     }
   }
   events.sort((a, b) => a.at - b.at || a.order - b.order);
@@ -419,14 +419,14 @@ export function recordedTimeline(recording: {
 }
 
 /**
- * A recorded Firstmate steer, kept by the crewmate it went to: its words,
+ * A recorded GM steer, kept by the helper it went to: its words,
  * the turn that sent it, and whether its recorded answer says it landed.
  */
 function noteSteer(
   steersTo: Map<string, RecordedSteer[]>,
   tables: RecordedTables,
   call: RecordedCall,
-  turn: RecordedFirstmateTurn,
+  turn: RecordedGmTurn,
 ): void {
   const ref = typeof call.args.task_id === "string" ? call.args.task_id : null;
   const message = typeof call.args.message === "string" ? call.args.message : null;
@@ -442,14 +442,14 @@ function noteSteer(
   steersTo.set(alias, steers);
 }
 
-/** A crewmate session whose task row the tables also carry but that no spawn names. */
-function isStandaloneCrew(
+/** A helper session whose task row the tables also carry but that no spawn names. */
+function isStandaloneStudio(
   tables: RecordedTables,
-  crew: ReadonlyMap<string, CrewRecording>,
+  studio: ReadonlyMap<string, StudioRecording>,
   alias: string,
 ): boolean {
   const row = tables.tasks.find((task) => stringColumn(task, "id") === alias);
   const created = row ? numberColumn(row, "created_at") : null;
-  const first = crew.get(alias)?.segments[0]?.at ?? 0;
+  const first = studio.get(alias)?.segments[0]?.at ?? 0;
   return created !== null && created >= first - 60_000;
 }

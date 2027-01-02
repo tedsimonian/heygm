@@ -3,9 +3,9 @@ import { LOOKS_FAILING_TICKS } from "../orchestrator/scheduler";
 import { PanelReadFailures, type PanelReadTurnedFailing } from "./panelReadFailures";
 
 /*
- * The captain's plan for the panel status mark: a read of their panel that
+ * The person's plan for the panel status mark: a read of their panel that
  * keeps failing gets a mark, on the automation's own rule for a look that keeps
- * failing, and the first mate hears it once. Shaped like the panel that showed
+ * failing, and the GM hears it once. Shaped like the panel that showed
  * the gap: an hourly background job whose every run hit the connector's read
  * limit, while the panel kept showing the previous day's numbers.
  */
@@ -134,7 +134,7 @@ describe("PanelReadFailures", () => {
     expect(h.heard).toHaveLength(2);
   });
 
-  it("answers the captain's Ask the GM once per failing read", () => {
+  it("answers the person's Ask the GM once per failing read", () => {
     const h = harness();
     h.failures.failed(PANEL, JOB, LIMIT, HOUR);
     expect(h.failures.ask(PANEL)).toEqual([]);

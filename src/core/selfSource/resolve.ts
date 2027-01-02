@@ -15,7 +15,7 @@ const sourceMapSchema = z
   .passthrough();
 
 /**
- * Where the Firstmate agent reads its own source. Packaged builds ship the
+ * Where the GM agent reads its own source. Packaged builds ship the
  * filtered git-tracked source as extraResources (`Contents/Resources/self-source`),
  * without the files scripts/generate-self-source.mjs leaves out;
  * unpackaged / dev uses the checkout itself so both modes look the same to
@@ -202,7 +202,7 @@ export async function readSelfSourceAsync(
 
 /**
  * Indexed files checked side by side. A conversation's opening, the
- * operational drains and a captain's turn whose source changed wait on this
+ * operational drains and a person's turn whose source changed wait on this
  * walk (`SourceFactsRead`): checked one after another, an install's four
  * thousand files take about thirteen thousand awaited filesystem calls,
  * seconds per turn on a loaded computer. A bounded number keeps Node's small filesystem thread
@@ -257,7 +257,7 @@ export function sourceIdentity(facts: SelfSourceFacts): SourceIdentity {
 /**
  * Steps for comparing another computer's build, placed at the top of the
  * source index (`self-map.json`) rather than repeated in every task's
- * `<heygm_source>` block (INF-9559 piece E).
+ * `<heygm_source>` block.
  */
 // i18n-exempt: served to the agent, which reads English
 export const SOURCE_INDEX_COMPARING_BUILDS =

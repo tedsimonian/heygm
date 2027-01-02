@@ -4,7 +4,7 @@ import type { EvalCall } from "./approvalHandoff.ts";
  * Reads an `add-these` trial's schedule_prompt calls against the Self-improvement guide's
  * "Default times" (resources/runbooks/self-improvement/guide.md): each ticked review saved once,
  * tied to the runbook at 06:00, each review on its own weekday and several projects' runs of one
- * review spread across weekdays, from the captain's words on INF-16678's plan: "make sure the
+ * review spread across weekdays, from the person's words on a plan: "make sure the
  * reviews don't all trigger on the same day. spread out the default trigger timing throughout
  * weekdays".
  */
@@ -32,7 +32,7 @@ function reviewOf(args: Record<string, unknown>): Review | undefined {
 }
 
 /**
- * `picks` is what the captain ticked, by project name; `projectName` turns the call's project
+ * `picks` is what the person ticked, by project name; `projectName` turns the call's project
  * key into that name, read from the trial's own project record.
  */
 export function readAddThese(

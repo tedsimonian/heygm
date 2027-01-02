@@ -66,7 +66,7 @@ async function dragHeader(
 }
 
 /**
- * INF-2344, the captain: "Both: the tab, and arranging on the rails",
+ * The person: "Both: the tab, and arranging on the rails",
  * "make all panel headers draggable. there shouldn't be a toggle", the More
  * pick "saved in the layout where you can see it", and "change the tabs to
  * be a vertical column on the left". Data: the clock skill fixture with
@@ -189,7 +189,7 @@ test("panels arrange from Settings → Look and sound by keys and from their hea
         page.locator('[data-side-panel="clock-1"] header button[aria-expanded]'),
       ).toBeFocused();
       // London and Tokyo traded places, which reads either way: the line
-      // names the panel the captain moved.
+      // names the panel the person moved.
       await expect(
         feedLine(
           page,

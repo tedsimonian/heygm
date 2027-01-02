@@ -18,9 +18,9 @@ export { GESTURE_FOCUS_FRAMES } from "./gestureFocusFrames";
  *   puts focus back on the field, link or picture it last held, with the
  *   caret where it was.
  * - Counting a gesture: a frame's message that would open something over
- *   the window or in the browser, or move the captain's focus (a picture, a
+ *   the window or in the browser, or move the person's focus (a picture, a
  *   task, a link, leaving the body), counts only while that frame holds the
- *   window's focus, which the captain's own click or key gives it and its
+ *   window's focus, which the person's own click or key gives it and its
  *   own script cannot take (FRAME_ALLOW). A message a script sends while
  *   focus is elsewhere opens nothing.
  */
@@ -59,7 +59,7 @@ export function moveInFrame(key: MoveKey, name: string): void {
 }
 
 /**
- * The captain pointed from `frame`: a press begun there since may still
+ * The person pointed from `frame`: a press begun there since may still
  * be on its way to the window until the frame answers (app/presses.ts).
  */
 export function hearFrameOut(frame: HTMLIFrameElement | null): void {
@@ -68,13 +68,13 @@ export function hearFrameOut(frame: HTMLIFrameElement | null): void {
 }
 
 /**
- * Moves the window's focus to `target` for the captain's pointing, which a
+ * Moves the window's focus to `target` for the person's pointing, which a
  * press he begins since decides instead (app/presses.ts). A press begun in
  * the frame that holds focus reaches the window a moment after it began, so
  * the move can take focus from under a press already under way in that
- * frame, and the frame then turns away the click it ends in (INF-8505). So
+ * frame, and the frame then turns away the click it ends in. So
  * the frame is asked to answer as focus leaves it: if it says a press began
- * by then, focus goes back to it the way the captain's click put it there,
+ * by then, focus goes back to it the way the person's click put it there,
  * while focus still rests on `target`. A press that began after the move
  * focused the frame itself, so giving focus back to it changes nothing.
  */
@@ -106,7 +106,7 @@ export function giveFocusBack(target: Element | null): boolean {
 }
 
 /**
- * Gives `frame` back the focus the captain's own click or key had put in
+ * Gives `frame` back the focus the person's own click or key had put in
  * it, the way his click had: through the frame's own window. Focus the
  * page puts on the frame element stays the page's active element when he
  * next clicks into another frame, so the page would go on naming this
@@ -149,7 +149,7 @@ let handedFrom: HTMLIFrameElement | null = null;
 /**
  * Gives focus back to the frame the window's own page just took it from by
  * itself, while the page's focus still rests on nothing (guardFrameFocus):
- * the captain's own click or key had put it there, so it goes back the way
+ * the person's own click or key had put it there, so it goes back the way
  * his click had (`giveClickedFocusBack`). Returns whether focus landed
  * there. The shell's way back to the main message asks this first
  * (`guardLostFocus`), so whichever runs first in that animation frame gives
@@ -174,12 +174,12 @@ export function giveHandedFocusBack(): boolean {
  * frame. After the shell's own move it rests on the frame element: when
  * the page takes focus onto a frame and still holds it there a frame
  * later, the shell gives it back to the frame, whose bridge puts it on the
- * element it last held. After the captain's click or key inside the frame
+ * element it last held. After the person's click or key inside the frame
  * it rests on nothing: the page remembers the frame focus was in when it
  * let focus go, or when that frame last spoke, and gives focus back to it
  * the same way, unless something else has taken focus by then.
  *
- * A click in the page itself is the captain's: it clears the focus off the
+ * A click in the page itself is the person's: it clears the focus off the
  * frame first, or it is a press in the page, so focus stays where the
  * click put it.
  */
@@ -189,7 +189,7 @@ export function guardFrameFocus(): () => void {
   // The frame the window's focus was last seen in while the page did not hold it.
   let heldBy: HTMLIFrameElement | null = null;
   // A press in the page itself, until the next animation frame: the focus
-  // it moves is the captain's, and it calls off giving focus back.
+  // it moves is the person's, and it calls off giving focus back.
   let pressing = false;
   let released: number | null = null;
   const press = () => {
@@ -257,7 +257,7 @@ export function guardFrameFocus(): () => void {
 /**
  * Runs `then` if the frame holds the window's focus now or within
  * GESTURE_FOCUS_FRAMES animation frames; otherwise the gesture is not the
- * captain's and runs nothing, or `otherwise` when the caller does something
+ * person's and runs nothing, or `otherwise` when the caller does something
  * else with a gesture that is not his (a panel's card put up behind).
  */
 function whenFrameHoldsFocus(
@@ -280,9 +280,9 @@ function whenFrameHoldsFocus(
  * Whether the frame holds the window's focus now or within
  * GESTURE_FOCUS_FRAMES animation frames, for a gate that may wait on the
  * main process. After the shell put focus on a frame element itself, the
- * page goes on naming that frame when the captain's click moves focus
+ * page goes on naming that frame when the person's click moves focus
  * straight into another one (`focusFrame`, `giveFocusBack`), so a page that never names
- * this frame asks where Chromium itself has focus (`inf:frames:focused`),
+ * this frame asks where Chromium itself has focus (`gm:frames:focused`),
  * which only his click or key moves into a frame (FRAME_ALLOW).
  */
 export function frameHoldsFocus(frame: () => HTMLIFrameElement | null): Promise<boolean> {

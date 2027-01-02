@@ -9,7 +9,7 @@ import {
 } from "./helpers/phoneKeyboard";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-6074: whether the system's keyboard took back the caret a phone text field took after a key, read from UIKit's
+// Whether the system's keyboard took back the caret a phone text field took after a key, read from UIKit's
 // and the keyboard arbiter's own lines in the app (tests/helpers/phoneKeyboard.ts). The observer's subscription and
 // kept-log read replace child_process.spawn with owned streams, as tests/phone-key-outcome.test.ts does.
 const { spawn } = vi.hoisted(() => ({ spawn: vi.fn() }));
@@ -90,7 +90,7 @@ describe("a phone text field's caret taken back by the system's keyboard", () =>
   });
 });
 
-describe("the caret witness read from the owned simulator's log (INF-6074)", () => {
+describe("the caret witness read from the owned simulator's log", () => {
   const simulator = "53B86A21-6C98-4ADA-B450-3067365D6B8F";
   async function observer(show: (child: EventEmitter, stdout: PassThrough) => void) {
     const children = new Set<ChildProcess>();

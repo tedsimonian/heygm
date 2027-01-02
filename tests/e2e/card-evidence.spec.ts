@@ -30,11 +30,11 @@ import {
 } from "./stack";
 
 /**
- * Card evidence (docs/card-evidence.md). What the captain chose is recorded
+ * Card evidence (docs/card-evidence.md). What the person chose is recorded
  * against the offer the stage showed him, with the questions that offer
  * asked, and nothing he only drafted is kept.
  *
- * Through the real path: a real crewmate session on the mock provider, the
+ * Through the real path: a real helper session on the mock provider, the
  * real bridge in the card's frame, the real chrome and core, and the real
  * export command run on the userData the app left behind. Picks are made
  * inside the frame by dispatching there, since Chromium drops native clicks
@@ -79,7 +79,7 @@ function observationsOf(userDataDir: string, cardId: string): CardObservation[] 
   }
 }
 
-test("a choice names the offer the stage showed, not the head its crewmate wrote after it", async () => {
+test("a choice names the offer the stage showed, not the head its helper wrote after it", async () => {
   const launched = await launchApp({ withMockProvider: true, scenarios: [staleOffer] });
   const { page, mockProvider, userDataDir } = launched;
   let cardId = "";
@@ -89,7 +89,7 @@ test("a choice names the offer the stage showed, not the head its crewmate wrote
     await prompt.fill(`${SPAWN_PROMPT_MARKER} ${STALE_OFFER_PROMPT_MARKER}`);
     await prompt.press("Enter");
     await expect(shownCard(page, STALE_OFFER_TITLE)).toBeVisible({ timeout: 30_000 });
-    // The crewmate revised the card after its report and is still working,
+    // The helper revised the card after its report and is still working,
     // so the stage keeps the offer it showed.
     await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
     await expect(shownCard(page, STALE_OFFER_TITLE)).toBeVisible();
@@ -142,7 +142,7 @@ test("a choice names the offer the stage showed, not the head its crewmate wrote
   const choice = episode?.interactions[0];
   expect(choice).toMatchObject({
     offer_id: first?.offer_id,
-    actor: "captain",
+    actor: "person",
     source: "chrome",
     actionId: STALE_OFFER_CHOICE_ID,
     recognized: true,
@@ -207,7 +207,7 @@ const ROLLOUT_BODY = [
   '<label><input type="radio" name="tone" value="loud"> Loud</label>',
   '<input type="hidden" name="source" value="rollout-v1">',
   '<label>Tilt <input id="tilt" type="range" min="0" max="90" value="16"></label>',
-  "<script>document.getElementById('tilt').oninput = (event) => inf.stage('look', { tiltDeg: Number(event.target.value) });</script>",
+  "<script>document.getElementById('tilt').oninput = (event) => gm.stage('look', { tiltDeg: Number(event.target.value) });</script>",
 ].join("");
 
 function option(value: string, label: string, authoredDefault = false) {
@@ -328,7 +328,7 @@ const ROLLOUT_QUESTIONS: CardQuestion[] = [
   },
 ];
 
-test("a footer click records what each question asked; a draft the captain never sent is kept nowhere", async () => {
+test("a footer click records what each question asked; a draft the person never sent is kept nowhere", async () => {
   const userDataDir = scratchDir("heygm-card-evidence-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
@@ -336,9 +336,9 @@ test("a footer click records what each question asked; a draft the captain never
     store.upsert({
       id,
       title,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
-      meta: "firstmate",
+      meta: "gm",
       body,
       status: "ready",
       createdAt: Date.now(),
@@ -347,15 +347,15 @@ test("a footer click records what each question asked; a draft the captain never
         { id: "go", label: action, variant: "primary", default: true },
       ],
     });
-  decision("card-fm-rollout", ROLLOUT, ROLLOUT_BODY, "Roll it out");
+  decision("card-gm-rollout", ROLLOUT, ROLLOUT_BODY, "Roll it out");
   decision(
-    "card-fm-release-name",
+    "card-gm-release-name",
     NAME_RELEASE,
     '<p>Say what to call it.</p><p><label>Release name <input type="text" name="release-name"></label></p>',
     "Use this name",
   );
   decision(
-    "card-fm-wash",
+    "card-gm-wash",
     PICK_WASH,
     '<p>Clear is proposed.</p><p><label>Why <textarea name="why"></textarea></label></p>',
     "Use clear",
@@ -398,12 +398,12 @@ test("a footer click records what each question asked; a draft the captain never
     await launched.close();
   }
 
-  const [chosen, ...others] = observationsOf(userDataDir, "card-fm-rollout").filter(
+  const [chosen, ...others] = observationsOf(userDataDir, "card-gm-rollout").filter(
     (observation) => observation.kind === "action",
   );
   expect(others).toHaveLength(0);
   if (chosen?.kind !== "action") throw new Error("the rollout choice left no evidence");
-  expect(chosen.actor).toBe("captain");
+  expect(chosen.actor).toBe("person");
   expect(chosen.payload).toMatchObject({
     actionId: "go",
     closes: true,
@@ -422,11 +422,11 @@ test("a footer click records what each question asked; a draft the captain never
   );
 
   // The dismissal is recorded as one, against the offer shown; its draft is not.
-  const named = observationsOf(userDataDir, "card-fm-release-name");
+  const named = observationsOf(userDataDir, "card-gm-release-name");
   expect(named.filter((observation) => observation.kind === "exit")).toEqual([]);
   expect(JSON.stringify(named)).not.toContain(CLOSED_DRAFT);
-  const washed = observationsOf(userDataDir, "card-fm-wash");
-  // Shown, so seen - and nothing the captain picked and never sent.
+  const washed = observationsOf(userDataDir, "card-gm-wash");
+  // Shown, so seen - and nothing the person picked and never sent.
   expect(washed.map((observation) => observation.kind).sort()).toEqual([
     "availability",
     "offer",

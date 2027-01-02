@@ -21,7 +21,7 @@ import { addAsset } from "./work";
  * Bringing in a folder of files the person already has, such as a pack they
  * bought (docs/game-assets.md, "Bringing in a pack"). `scanPack` only reads:
  * it measures each file and writes a plan outside the game, one row per file
- * with a suggested kind and name. The crewmate marks the rows the game needs,
+ * with a suggested kind and name. The helper marks the rows the game needs,
  * and `bringPack` adds those through the same door as any other asset.
  */
 
@@ -69,7 +69,7 @@ export type PackScan = {
   terms: string[];
 };
 
-// i18n-exempt: every sentence below is read by a crewmate, in English
+// i18n-exempt: every sentence below is read by a helper, in English
 
 const UNPACK = "unpack it into a new empty folder outside the game, then scan that folder";
 /** What to do with an ending no kind takes. An ending not here is only counted. */
@@ -133,7 +133,7 @@ const MUSIC = ["music", "bgm", "theme", "soundtrack", "ost", "song", "track", "t
 const VOICE = ["voice", "voices", "vo", "dialog", "dialogue", "speech"];
 const ANIMATION = ["animation", "animations", "anim", "anims", "mocap"];
 
-/** The kind a file most likely is. A suggestion the crewmate can change, never a verdict. */
+/** The kind a file most likely is. A suggestion the helper can change, never a verdict. */
 export function suggestedKind(file: string): AssetKind | undefined {
   const ending = endingOf(file);
   const words = new Set(wordsOf(file.slice(0, -(ending.length + 1))));

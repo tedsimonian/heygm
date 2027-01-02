@@ -63,7 +63,7 @@ export const STYLE_GROUPS: [() => string, AmbientStyle[]][] = [
 
 /**
  * Describe your own (docs/ambient-music.md, "Your own styles"): home, with
- * the message box starting the ask to the first mate and the caret after
+ * the message box starting the ask to the GM and the caret after
  * it, for the person to describe the music. Nothing is sent from here.
  * Refused, as Go to the main message is, while the box is held.
  */

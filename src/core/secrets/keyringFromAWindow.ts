@@ -8,7 +8,7 @@ import type { SecretsSettingsOptions } from "./settings";
 
 /**
  * Unlock and Set up keyring where the store's prompt cannot help: from a
- * window on another computer, and on a first mate's computer with no screen
+ * window on another computer, and on a GM's computer with no screen
  * (docs/secrets.md, "From a window on another computer" and "Opening GNOME
  * Keyring with its password"). `SecretsSettings` asks these; they hold no state.
  */

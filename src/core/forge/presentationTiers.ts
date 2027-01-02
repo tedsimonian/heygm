@@ -36,7 +36,7 @@ function riskLine(story: ChangePresentation): string {
  * The story's own sections with the ones the host draws first - Live
  * validation, the checked facts and the How it was checked lines, the
  * app's default section files or a runbook's replacement - so at an equal
- * order number they come before the crewmate's and the runbooks'
+ * order number they come before the helper's and the runbooks'
  * (docs/forge.md, "A section").
  */
 function withRecordSections(story: ChangePresentation, records?: RecordSectionLookup) {
@@ -193,11 +193,11 @@ export function tieredPresentationCardBody(
     if (entry.poster && !asset.durationMs)
       throw new Error("The recording's measured duration is missing.");
     const demo = entry.poster
-      ? ` data-inf-demo="${assetUrl(entry.asset)}" data-inf-demo-duration="${asset.durationMs}"`
+      ? ` data-gm-demo="${assetUrl(entry.asset)}" data-gm-demo-duration="${asset.durationMs}"`
       : "";
     return `<figure${demo} style="margin:0"><img src="${assetUrl(entry.poster ?? entry.asset)}" alt="${html(entry.alt)}" width="${poster.width}" height="${poster.height}"></figure>`;
   };
-  // INF-706 (approved table): one boxed table per view, its caption above,
+  // An earlier task (approved table): one boxed table per view, its caption above,
   // Before and After only in the header, and the matching pictures in a row.
   const LINE = "1px solid var(--line-1)";
   // The frame stylesheet's New tag, as words in the header rather than over a corner.
@@ -217,9 +217,9 @@ export function tieredPresentationCardBody(
       )
       .join("");
     // A changed view of still pictures alone is marked for the bridge, which
-    // draws each row's pair as one picture split by a line (INF-16998's
+    // draws each row's pair as one picture split by a line (an earlier task's
     // approved plan); a recording's poster is never part of one.
-    return `<table${compare ? " data-inf-compare" : ""} style="table-layout:fixed;border-collapse:separate;border-spacing:0;border:${LINE};border-radius:var(--radius-m);overflow:hidden"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+    return `<table${compare ? " data-gm-compare" : ""} style="table-layout:fixed;border-collapse:separate;border-spacing:0;border:${LINE};border-radius:var(--radius-m);overflow:hidden"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
   };
   const views = story.views
     .map((view) => {
@@ -252,7 +252,7 @@ export function tieredPresentationCardBody(
     ...at("why", { content: paragraphs(story.why) }),
     `<h3>${TIERED_STORY_HEADINGS[1]}</h3>`,
     ...at("what-changed", {
-      // The crewmate's own picture-first account replaces the bullets on the
+      // The helper's own picture-first account replaces the bullets on the
       // card; the pull request and the squash message keep the bullets.
       content:
         story.whatChangedPart ??
@@ -264,7 +264,7 @@ export function tieredPresentationCardBody(
         `<p><strong>Before:</strong> ${story.before.map(html).join(" ")}</p>`,
         `<p><strong>After:</strong> ${story.after.map(html).join(" ")}</p>`,
         views,
-        story.noPicture ? `<p data-inf-no-picture>${html(story.noPicture)}</p>` : "",
+        story.noPicture ? `<p data-gm-no-picture>${html(story.noPicture)}</p>` : "",
       ]
         .filter(Boolean)
         .join("\n"),

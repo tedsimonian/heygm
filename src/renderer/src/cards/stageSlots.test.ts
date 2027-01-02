@@ -62,7 +62,7 @@ describe("stage slots", () => {
     ]);
   });
 
-  it("drops an entry that never appeared, keeping the drawing the captain still sees", () => {
+  it("drops an entry that never appeared, keeping the drawing the person still sees", () => {
     const first = settled("a");
     const paging = selectSlots(first, "b", null, view("a"));
     const again = selectSlots(paging, "c", null, view("b"));
@@ -112,7 +112,7 @@ describe("stage slots", () => {
     expect(roles(expired)).toEqual([{ id: "b", role: "shown" }]);
   });
 
-  it("keeps a waiting entry unseen on an empty stage until it is ready (INF-510)", () => {
+  it("keeps a waiting entry unseen on an empty stage until it is ready", () => {
     // A task record's facts and body frame arrive in turn: it must not appear
     // as an empty card that grows twice.
     const opened = selectSlots(emptySlots<View>(), "record", null, undefined, true);
@@ -140,31 +140,31 @@ describe("stage slots", () => {
   });
 });
 
-// Captain's slow Info tab (INF-916): returning to a populated record must not
+// Person's slow Info tab: returning to a populated record must not
 // rebuild its sandboxed document, but unrelated cards keep their old lifetime.
 it("keeps the same populated mount only within its owner's tab visit", () => {
   const first = selectSlots(emptySlots<View>(), "info", null, undefined, false, "info");
   const key = keyOf(first, "info");
-  const away = selectSlots(first, "crew", null, view("info"), false, "info");
-  const settledAway = retireSlot(revealSlot(away, keyOf(away, "crew")), key);
+  const away = selectSlots(first, "studio", null, view("info"), false, "info");
+  const settledAway = retireSlot(revealSlot(away, keyOf(away, "studio")), key);
   expect(slotRoles(settledAway)).toContainEqual({ id: "info", key, role: "parked" });
-  const browser = selectSlots(settledAway, "browser", null, view("crew"), false, "info");
+  const browser = selectSlots(settledAway, "browser", null, view("studio"), false, "info");
   const back = selectSlots(browser, "info", null, view("browser"), true, "info");
   expect(back.shown?.key).toBe(key);
   expect(back.parked).toBeNull();
-  const again = selectSlots(back, "crew", null, view("info"), false, "info");
-  const parked = retireSlot(revealSlot(again, keyOf(again, "crew")), key);
-  const closed = selectSlots(parked, null, null, view("crew"));
+  const again = selectSlots(back, "studio", null, view("info"), false, "info");
+  const parked = retireSlot(revealSlot(again, keyOf(again, "studio")), key);
+  const closed = selectSlots(parked, null, null, view("studio"));
   expect(slotRoles(closed).some((slot) => slot.id === "info")).toBe(false);
 });
 
 it("parks the owner's document when another tab replaces its outgoing drawing before retirement", () => {
-  // INF-916: tab navigation need not wait for the previous crossfade.
+  // Tab navigation need not wait for the previous crossfade.
   const first = selectSlots(emptySlots<View>(), "info", null, undefined, false, "info");
   const key = keyOf(first, "info");
-  const crew = selectSlots(first, "crew", null, view("info"), false, "info");
-  const ready = revealSlot(crew, keyOf(crew, "crew"));
-  const browser = selectSlots(ready, "browser", null, view("crew"), false, "info");
+  const studio = selectSlots(first, "studio", null, view("info"), false, "info");
+  const ready = revealSlot(studio, keyOf(studio, "studio"));
+  const browser = selectSlots(ready, "browser", null, view("studio"), false, "info");
   expect(browser.parked?.key).toBe(key);
   expect(slotRoles(browser).map((slot) => slot.key)).toEqual([
     ...new Set(slotRoles(browser).map((slot) => slot.key)),

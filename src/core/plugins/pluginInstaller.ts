@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { saidLine } from "@shared/i18n/said";
 import type { AddedListing } from "@shared/listings";
 import type { ManagedPolicy } from "@shared/managedPolicy";
@@ -52,8 +52,8 @@ import {
 import { PluginSourceError } from "./pluginSourceError";
 
 /**
- * Install by talking (one plugin vehicle, Phase A item 3; captain's A2a):
- * the Firstmate's `install_plugin` call names npm, a git address or a
+ * Install by talking (one plugin vehicle, Phase A item 3; person's A2a):
+ * the GM's `install_plugin` call names npm, a git address or a
  * folder, and the installer
  *
  * 1. fetches it as plain files and pins it (./pluginSource.ts);
@@ -62,14 +62,14 @@ import { PluginSourceError } from "./pluginSourceError";
  *    a lint with no refusal, capabilities the host serves, and NO server
  *    code: an installed plugin runs nothing of its own in the core in v1
  *    (A1a) - and refuses with one sentence otherwise;
- * 3. stages it and puts ONE consent card in front of the captain, built
+ * 3. stages it and puts ONE consent card in front of the person, built
  *    from `consentSummary`: what it can read, in his words. Only his click
  *    on "Add it" - a host effect, which the app never lets a card body or
  *    an agent run - puts it in (`add`); only "Don't add" turns it down
  *    (`decline`). The minus keeps the staged offer pending;
  * 4. on "Add it" moves the files into `userData/plugins/<id>`, records the
  *    consented capabilities, says so in one feed line, and rescans - the
- *    plugin host then registers it beside the captain's own panels.
+ *    plugin host then registers it beside the person's own panels.
  *
  * A tree with runbook.json takes guidance admission instead: its own consent
  * every time, and a declared built-in replacement. Its add card names each
@@ -113,14 +113,14 @@ export type PluginInstallerOptions = {
   checkCacheDir: string;
   store: PersonalStore;
   cards: PluginCards;
-  broadcast: (event: FmEvent) => void;
+  broadcast: (event: GmEvent) => void;
   /** The plugin host's rescan; the snapshot it pushes is what registers a panel. */
   refresh: () => Promise<void>;
-  /** Ids an added plugin may not take: the app's own panels and the captain's own. */
+  /** Ids an added plugin may not take: the app's own panels and the person's own. */
   reservedIds: () => Promise<string[]>;
   hasOwnPanel?: (id: string) => Promise<boolean>;
   offPanel?: (id: string) => Promise<OffPanel | null>;
-  /** Forgets the captain's press in the panels whose slices `which` names (`PersonalExtensions.forgetSlicePresses`). */
+  /** Forgets the person's press in the panels whose slices `which` names (`PersonalExtensions.forgetSlicePresses`). */
   forgetPresses?: (which: (slice: string) => boolean) => void;
   /** Whether the one switch has the panels on (A3a); an add while off says so. */
   panelsOn: () => boolean;
@@ -161,7 +161,7 @@ export class PluginInstaller {
     this.log = options.log ?? (() => {});
   }
 
-  /** The Firstmate's install: fetch, check, and either ask or (an unchanged-grant update) apply. */
+  /** The GM's install: fetch, check, and either ask or (an unchanged-grant update) apply. */
   install(request: PluginInstallRequest): Promise<string> {
     return this.serial(() => this.runInstall(request));
   }
@@ -178,12 +178,12 @@ export class PluginInstaller {
     return { state: answer.startsWith("Updated ") ? "updated" : "asked" };
   }
 
-  /** The captain's "Add it" on the consent card. */
+  /** The person's "Add it" on the consent card. */
   add(id: string): Promise<void> {
     return this.serial(() => this.runAdd(id));
   }
 
-  /** The captain's explicit "Don't add"; the minus never declines the offer. */
+  /** The person's explicit "Don't add"; the minus never declines the offer. */
   decline(id: string): Promise<void> {
     return this.serial(() => this.runDecline(id));
   }
@@ -217,7 +217,7 @@ export class PluginInstaller {
       this.options.records.dropPending(record.id);
       await rm(join(this.options.stagingDir, record.id), { recursive: true, force: true });
     }
-    // What a quit mid-install left (INF-3307 audit): a fetch, a check, a
+    // What a quit mid-install left (an earlier task audit): a fetch, a check, a
     // staged copy no pending record names, or an install moved aside for an
     // update that never landed - which goes back in place if nothing took it.
     const pending = new Set(this.options.records.pending().map((record) => record.id));
@@ -267,10 +267,10 @@ export class PluginInstaller {
     const { source, spec } = request;
     if (source !== "listed") return this.runPlaced({ source, spec });
     const listings = this.options.listings;
-    // i18n-exempt: a tool answer the first mate words for the person.
+    // i18n-exempt: a tool answer the GM words for the person.
     if (!listings) return "Not added: this app cannot add a listed panel or runbook.";
     const listed = await listings.newest(spec.trim());
-    // i18n-exempt: a tool answer the first mate words for the person.
+    // i18n-exempt: a tool answer the GM words for the person.
     if ("why" in listed) return `Not added: ${notListedWords(listed.why, spec.trim())}`;
     return this.runPlaced(listedAdd(listed));
   }
@@ -279,7 +279,7 @@ export class PluginInstaller {
     const { listed } = request;
     // Before anything is fetched: a place the policy does not allow is never reached.
     const judged = await this.judge(request.source, request.spec);
-    // i18n-exempt: a tool answer the first mate words for the person.
+    // i18n-exempt: a tool answer the GM words for the person.
     if (!judged.allowed) return `Not added: ${judged.refusal}`;
     const registry = judged.registry;
     const workDir = join(this.options.stagingDir, `.fetch-${randomUUID()}`);
@@ -299,7 +299,7 @@ export class PluginInstaller {
         return `Not added: could not fetch it (${errorText(error)}).`;
       }
       if (listed && fetched.pinned !== listed.commit)
-        // i18n-exempt: a tool answer the first mate words for the person.
+        // i18n-exempt: a tool answer the GM words for the person.
         return `Not added: its repository answered with other files than "${listed.added.id}" lists.`;
       const verdict = await checkInstallTree(fetched.dir, fetched.suggestedId, {
         cacheRoot: this.options.checkCacheDir,
@@ -311,7 +311,7 @@ export class PluginInstaller {
       if ("refusal" in verdict) return `Not added: ${verdict.refusal}`;
       const { version } = verdict.kind === "panel" ? verdict.checked.manifest : verdict.manifest;
       const other = listed && notAsListed(listed, { id: verdict.id, kind: verdict.kind, version });
-      // i18n-exempt: a tool answer the first mate words for the person.
+      // i18n-exempt: a tool answer the GM words for the person.
       if (other) return `Not added: ${other}`;
       if (verdict.kind === "runbook")
         return await this.stageRunbook(request, fetched, verdict, registry);
@@ -385,7 +385,7 @@ export class PluginInstaller {
   ): string | undefined {
     const existing = this.options.records.get(id);
     const { listed } = request;
-    // i18n-exempt: a tool answer the first mate words for the person.
+    // i18n-exempt: a tool answer the GM words for the person.
     if (listed && listedElsewhere(existing, listed))
       return `Not added: ${notListedWords("moved", id)}`;
     const identity = `${request.source}:${fetched.identity}`;
@@ -497,7 +497,7 @@ export class PluginInstaller {
     if (!(await isDirectory(stagedDir))) {
       this.options.records.dropPending(id);
       this.options.broadcast({
-        type: "firstmate_note",
+        type: "gm_note",
         text: `Could not add "${staged.title}": its files are gone - ask again to add it`,
       });
       return;
@@ -507,7 +507,7 @@ export class PluginInstaller {
     if (!judged.allowed) {
       await this.runDecline(id);
       this.options.broadcast({
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(refusedAtClick(staged.title, judged)),
       });
       return;
@@ -519,7 +519,7 @@ export class PluginInstaller {
       if (!now || "why" in now) {
         await this.runDecline(id);
         this.options.broadcast({
-          type: "firstmate_note",
+          type: "gm_note",
           ...saidLine(goneAtClick(staged.title, now?.why ?? "unlisted")),
         });
         return;
@@ -531,7 +531,7 @@ export class PluginInstaller {
       } catch (error) {
         await this.runDecline(id);
         this.options.broadcast({
-          type: "firstmate_note",
+          type: "gm_note",
           text: `Could not add the runbook: ${errorText(error)}`,
         });
         return;
@@ -584,7 +584,7 @@ export class PluginInstaller {
     if (!record?.pending) return;
     this.options.records.dropPending(id);
     await rm(join(this.options.stagingDir, id), { recursive: true, force: true });
-    this.log(`plugins: the captain did not add ${id}`);
+    this.log(`plugins: the person did not add ${id}`);
   }
 
   /**
@@ -608,7 +608,7 @@ export class PluginInstaller {
     return replaces;
   }
 
-  /** Removing a blocked runbook leaves the crew served what it was served while blocked. */
+  /** Removing a blocked runbook leaves the studio served what it was served while blocked. */
   private restoreBuiltin(id: string): void {
     this.options.runbooks?.set(id, true);
   }
@@ -649,13 +649,13 @@ export class PluginInstaller {
 }
 
 /**
- * What the first mate is told of outside tools a runbook works with: names
+ * What the GM is told of outside tools a runbook works with: names
  * and commands a stranger wrote, so they come as data between marks.
  */
 function toolsNote(tools: readonly RunbookTool[] | undefined): string {
   if (!tools?.length) return "";
   const fence = { label: "added-plugin", value: randomBytes(8).toString("hex"), at: Date.now() };
-  // i18n-exempt: a tool answer the first mate words for the person.
+  // i18n-exempt: a tool answer the GM words for the person.
   return ` It works with outside tools the app does not connect by itself. Once the user adds it and wants one, offer it through app_change integration-add-mcp; one with no runs needs a key or a file first, so point them to its maker's page.\n${fencedAnswer(tools.map((tool) => JSON.stringify(tool)).join("\n"), fence)}`;
 }
 

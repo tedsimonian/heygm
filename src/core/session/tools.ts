@@ -2,9 +2,7 @@ import type { AfterMergeShown } from "@shared/afterMerge";
 import type { CardFile } from "@shared/cardFiles";
 import type { CardEffect, CardMutation, CardPicture, LiveAttachment } from "@shared/cards";
 import type { CheckChangeInput } from "@shared/checkRepair";
-import type { CrewResponse } from "@shared/crewResponses";
-import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import type { ImageGenerationChoice } from "@shared/imageGeneration";
 import type { SqlAnswer, SqlViewName } from "@shared/personal/contracts";
 import type { PlanPart } from "@shared/planParts";
@@ -13,6 +11,8 @@ import type { RequiredAction, RequiredActionRevisionInput } from "@shared/requir
 import type { ConversationWindowInput, ConversationWindowPage } from "@shared/reviewWindow";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment, RiskDeclaration } from "@shared/risk";
+import type { StudioResponse } from "@shared/studioResponses";
+import type { SpeedSelection, StudioSpeed } from "@shared/studioSpeed";
 import type {
   SearchService,
   ServiceSearchOutcome,
@@ -31,7 +31,7 @@ import type {
 import { parseWithZodRefusal, zodRefusal } from "@shared/zodRefusal";
 import { type Static, type TObject, type TUnsafe, Type } from "typebox";
 import { z } from "zod";
-import type { CrewmateBrowser } from "../browser/taskBrowsers";
+import type { HelperBrowser } from "../browser/taskBrowsers";
 import type { ProtectedPlaces } from "../files/fileReach";
 import type { TaskFiles } from "../files/taskFiles";
 import type {
@@ -63,10 +63,10 @@ import type { PersistentAsk, PersistentSelection } from "./session";
  * This half imports neither runtime, so the session contract names a tool
  * without reaching into a backend's directory. A rule reaches both twins in
  * one edit, and the self-source pin reads the same lists the runtimes serve
- * (`CREWMATE_TOOLS` in `pi/crewmateTaskTools.ts`, `FIRSTMATE_TOOLS` below).
+ * (`HELPER_TOOLS` in `pi/helperTaskTools.ts`, `GM_TOOLS` below).
  *
- * A crewmate tool is an entry that binds to one crewmate's callbacks; the
- * Firstmate's factories bind to the host at once. Either way the result is
+ * A helper tool is an entry that binds to one helper's callbacks; the
+ * GM's factories bind to the host at once. Either way the result is
  * the same bound tool.
  *
  * The parameters are typebox, which is plain JSON Schema: Pi takes it as
@@ -91,9 +91,9 @@ export type EmittedAction = {
   default?: boolean;
   effect?: CardEffect;
   danger?: boolean;
-  /** The author's own way to say no to every choice (INF-3108); the app adds no Decline beside it. */
+  /** The author's own way to say no to every choice; the app adds no Decline beside it. */
   declines?: true;
-  /** The care the captain's click sets on the task; the host's own, never declared. */
+  /** The care the person's click sets on the task; the host's own, never declared. */
   care?: Rigor;
   /** Critique on a ready plan card; the host's own, never declared. */
   critique?: true;
@@ -111,58 +111,58 @@ export type EmittedCardInput = {
   /** Current published story revision, resolved by the home before any card lint. */
   presentationRevision?: number;
   /**
-   * A crewmate's summary of what changed since the captain last saw a merge
-   * card for its change (`since_seen`, INF-3715): drawn first on its merge
+   * A helper's summary of what changed since the person last saw a merge
+   * card for its change (`since_seen`): drawn first on its merge
    * card, never published.
    */
   sinceSeen?: string;
   requiredActions?: RequiredAction[];
   /**
-   * The ids of a crewmate's steps marked `now` on a card without a merge,
+   * The ids of a helper's steps marked `now` on a card without a merge,
    * filed at once with cards of their own instead of waiting for an approval
-   * (docs/required-actions.md, "A step the captain needs now").
+   * (docs/required-actions.md, "A step the person needs now").
    */
   stepsNow?: string[];
   /** A plan card's parts (docs/task-graph.md, "An approved plan's chain"). */
   planParts?: PlanPart[];
-  /** The saved story's after-merge steps (INF-2796); the host's own, never a tool parameter. */
+  /** The saved story's after-merge steps; the host's own, never a tool parameter. */
   afterMerge?: AfterMergeShown[];
   actions: EmittedAction[];
   /** Stable kebab-case id; reuse to revise an open card in place. */
   id?: string;
-  /** Task named by a Firstmate settle/merge decision. */
+  /** Task named by a GM settle/merge decision. */
   taskId?: string;
   /**
    * The host's own note about its task, which heads with that task (a
-   * closing note); a first mate card the tool emits is its own and names
-   * none (INF-2714). The host's own, never a tool parameter.
+   * closing note); a GM card the tool emits is its own and names
+   * none. The host's own, never a tool parameter.
    */
   aboutTask?: true;
-  /** The independent review whose findings the first mate relays; host validates reviewOf. */
+  /** The independent review whose findings the GM relays; host validates reviewOf. */
   reviewTaskId?: string;
   /** The pictures the tool verified in the body, for the card row (card pictures, phase 2). */
   pictures?: CardPicture[];
   /**
-   * The files for the captain the tool kept where the crewmate runs
-   * (`files`, docs/card-authoring.md "Files for the captain"): references,
+   * The files for the person the tool kept where the helper runs
+   * (`files`, docs/card-authoring.md "Files for the person"): references,
    * never the bytes. The home names the computer that holds them.
    */
   files?: CardFile[];
   /** The author's width hint: it can only widen what the body's facts ask for. */
   width?: "wide" | "full";
   holdsPlace?: boolean;
-  /** The author's short answer to the captain's reply in this card's thread (`reply` on the tool). */
+  /** The author's short answer to the person's reply in this card's thread (`reply` on the tool). */
   reply?: string;
-  /** A crewmate's `reply` is a progress note: the captain's reply keeps waiting (INF-2884). */
+  /** A helper's `reply` is a progress note: the person's reply keeps waiting. */
   interim?: boolean;
   /**
-   * The label a crewmate gave its task's browser button (`browser_button`),
+   * The label a helper gave its task's browser button (`browser_button`),
    * which the host turns into `attachment` from the browser it holds, or
    * refuses (docs/task-browser.md, "From a card").
    */
   browserButton?: string;
   /**
-   * A crewmate's request that the captain take over its task's browser
+   * A helper's request that the person take over its task's browser
    * (`browser_handoff`, docs/task-browser.md "Asking for help"): the site it
    * is on, why it needs him, and what it does once control comes back. The
    * host pauses the browser before the card goes up, or refuses the card.
@@ -177,20 +177,20 @@ export type EmittedCardInput = {
   /** Bind the shown ordinary action to a recorded validation request. */
   validationDecision?: { request: string; action: string; gaps?: string[] };
   /**
-   * The ordinary action whose click the app keeps as the captain's yes, and
-   * what that yes covers (`allows`, INF-3170 piece 2); `gate` names the
+   * The ordinary action whose click the app keeps as the person's yes, and
+   * what that yes covers (`allows`); `gate` names the
    * action key of a call the action gate stopped, which the yes lets run
    * once (docs/action-gate.md).
    */
   allows?: { action: string; covers: string; gate?: string };
   /**
    * The standing yes the host offers beside a kept write's send, and the
-   * project direction's words it asks the first mate to keep (`standing`,
+   * project direction's words it asks the GM to keep (`standing`,
    * docs/forge.md "A yes that still stands").
    */
   standing?: { covers: string };
   /**
-   * The HTML file in its task's project that a crewmate's browser button
+   * The HTML file in its task's project that a helper's browser button
    * opens (`browser_page`, docs/task-browser.md "A page from the project"):
    * the host checks it and turns the button into `attachment`, or refuses.
    */
@@ -198,15 +198,15 @@ export type EmittedCardInput = {
   /** The live attachment the host resolved; never the author's to write. */
   attachment?: LiveAttachment;
   /**
-   * The read-catalog names a crewmate's card body may subscribe to while the
+   * The read-catalog names a helper's card body may subscribe to while the
    * card is open (`reads`, docs/ui-plugins.md "A card's reads"), and the
    * views its `sql` read runs under (`sql`): checked by the tool, kept on
-   * the card. Only a crewmate's schema offers them.
+   * the card. Only a helper's schema offers them.
    */
   reads?: string[];
   sql?: SqlViewName[];
   /**
-   * The risk a crewmate declared on its completion card (`risk`,
+   * The risk a helper declared on its completion card (`risk`,
    * docs/card-authoring.md "The risk chart"), which the host keeps as `risk`.
    */
   riskDeclaration?: RiskDeclaration;
@@ -216,19 +216,19 @@ export type EmittedCardInput = {
   asking?: boolean;
   /** Declared: this offer is design-only. Not inferred from its sentences. */
   designOnly?: boolean;
-  /** Declared: the captain's choice on it is not the task's answer (INF-1226). */
+  /** Declared: the person's choice on it is not the task's answer. */
   continues?: boolean;
-  /** Declared: it answers the captain's message it is about (INF-1610). */
+  /** Declared: it answers the person's message it is about. */
   answering?: boolean;
   /**
-   * Declared: it asks again, on purpose, a question the captain answered on
-   * this earlier card, and why (`asks_again`, INF-6523 part 4).
+   * Declared: it asks again, on purpose, a question the person answered on
+   * this earlier card, and why (`asks_again`).
    */
   asksAgain?: { card: string; why: string };
   /**
    * On someone else's card (docs/card-threads.md, "Shared cards"): the
    * revision the writer read, which a revision must name, why it writes,
-   * its operation identity, and the captain message its reply answers.
+   * its operation identity, and the person message its reply answers.
    */
   expectedRevision?: string;
   contributionReason?: string;
@@ -237,23 +237,23 @@ export type EmittedCardInput = {
 };
 
 /**
- * An action as a crewmate's emit_card declares it: an `EmittedAction` whose
+ * An action as a helper's emit_card declares it: an `EmittedAction` whose
  * label may be missing. A completion decision's settle actions are the
- * host's to word (`CrewmateCards.withCompletionActions`), so the crewmate
- * is told to declare no labels and its schema asks for none (FI3-249); the
+ * host's to word (`HelperCards.withCompletionActions`), so the helper
+ * is told to declare no labels and its schema asks for none; the
  * host refuses any action it keeps that has no words.
  */
 export type DeclaredAction = Omit<EmittedAction, "label" | "care" | "critique"> & {
   label?: string;
 };
 
-/** A crewmate's card as its tool hands it to the host, before the host words its own buttons. */
+/** A helper's card as its tool hands it to the host, before the host words its own buttons. */
 export type DeclaredCardInput = Omit<EmittedCardInput, "actions"> & { actions: DeclaredAction[] };
 
 /**
  * A card the host refused, typed: `message` is the tool text the author
  * reads, `reason` and `why` the fact the host records when the card was a
- * completion card (`CrewmateToolDelegate.onCardRefused`). Any other error
+ * completion card (`HelperToolDelegate.onCardRefused`). Any other error
  * the card tool throws records as `other`, with its message as the why.
  */
 export class CardRefusedError extends Error {
@@ -261,7 +261,7 @@ export class CardRefusedError extends Error {
     message: string,
     readonly reason: CardRefusalReason,
     readonly why: string,
-    /** A checks refusal whose checks registered and are still running: the app wakes the crewmate when they finish. */
+    /** A checks refusal whose checks registered and are still running: the app wakes the helper when they finish. */
     readonly running = false,
   ) {
     super(message);
@@ -272,7 +272,7 @@ export class CardRefusedError extends Error {
 /**
  * A change that went out and whose answer never came: it may already be
  * done, so nobody knows its outcome. A completion card that ends this way
- * may already be up, so the card tool records no refusal for it (INF-370 R1).
+ * may already be up, so the card tool records no refusal for it.
  */
 export class OutcomeUnknownError extends Error {
   constructor(message: string) {
@@ -302,7 +302,7 @@ export function cardRefusalOf(error: unknown): Pick<CardRefusal, "reason" | "why
 }
 
 /**
- * A follow-up a crewmate files from its own task (task-system P2,
+ * A follow-up a helper files from its own task (task-system P2,
  * `file_followup`): work it found that it should not do itself.
  */
 export type FollowupInput = {
@@ -311,7 +311,7 @@ export type FollowupInput = {
   shortTitle?: string;
   goal: string;
   why: string;
-  /** The crewmate's own task cannot finish until this lands. */
+  /** The helper's own task cannot finish until this lands. */
   blocksMe?: boolean;
   /** The follow-up is a test failure, so testPath is required. */
   testFailure?: boolean;
@@ -328,7 +328,7 @@ export type FollowupInput = {
 };
 
 /**
- * A crewmate's program call (docs/programs.md, "Starting a program"): a new
+ * A helper's program call (docs/programs.md, "Starting a program"): a new
  * program found on its task, or, with `program`, a new bound for or a stop
  * of one it started.
  */
@@ -359,7 +359,7 @@ export type KnowledgeReadInput = {
 
 /**
  * Knowledge, bound to one reader and writer (docs/knowledge.md): the host
- * makes it for Firstmate and for each crewmate in every build; a crewmate
+ * makes it for GM and for each helper in every build; a helper
  * on a computer that runs work asks the home to run it. Both answer the
  * words the model reads.
  */
@@ -369,19 +369,19 @@ export type KnowledgeBinding = {
 };
 
 /**
- * What a crewmate tool runs on: the host's callbacks for one crewmate, plus
+ * What a helper tool runs on: the host's callbacks for one helper, plus
  * the task and working copy a card's pictures are verified against. Every
  * field is optional; a tool binds only when the callbacks it needs are
  * there. A callback may answer later - a conversation held on a computer
- * that runs work asks its home for each (src/core/helper/sessionHost.ts) -
+ * that runs work asks its home for each (src/core/workMode/sessionHost.ts) -
  * and every tool awaits it. A callback that asks the home takes that
  * tool's own cancellation last, and only when the runtime gave this call
  * one; a refusal record is not that request.
  */
-export type CrewmateToolDelegate = {
+export type HelperToolDelegate = {
   /**
-   * The home's action gate for this crewmate's calls (docs/action-gate.md):
-   * a computer that runs work asks it over `inf:work:action-gate`.
+   * The home's action gate for this helper's calls (docs/action-gate.md):
+   * a computer that runs work asks it over `gm:work:action-gate`.
    */
   actionGate?: import("../policy/gateCall").ActionGateAsk;
   /** A request policy read from the home, not an agent tool or transported credential. */
@@ -389,7 +389,7 @@ export type CrewmateToolDelegate = {
     model: { provider: string; id: string; name?: string },
     selection: SpeedSelection,
   ) => void;
-  requestedSpeed?: (model: { provider: string; id: string }) => CrewSpeed | Promise<CrewSpeed>;
+  requestedSpeed?: (model: { provider: string; id: string }) => StudioSpeed | Promise<StudioSpeed>;
   /** The task's Persistent reasoning, read from the home before each request (`SessionSpec.persistent`). */
   persistent?: (model: { provider: string; id: string }) => PersistentAsk | Promise<PersistentAsk>;
   onPersistent?: (
@@ -406,7 +406,7 @@ export type CrewmateToolDelegate = {
   /**
    * The home's Web search list as it stands, and the model each plan row
    * searches with, which a computer that runs work asks before each search
-   * and each row it runs beside the crewmate (`inf:work:web-search-choice`).
+   * and each row it runs beside the helper (`gm:work:web-search-choice`).
    */
   webSearchChoice?: () => Promise<{
     choice: WebSearchChoice;
@@ -415,41 +415,41 @@ export type CrewmateToolDelegate = {
   /**
    * A search with a service the person added, which a computer that runs
    * work asks the home to send, since only the home keeps its key
-   * (`inf:work:web-search-service`).
+   * (`gm:work:web-search-service`).
    */
   onWebSearchService?: (service: SearchService, query: string) => Promise<ServiceSearchOutcome>;
   /** A search a computer that runs work ran, booked at the home on the account it ran on there. */
   onWebSearchUsage?: (input: {
     accountId?: string;
     model?: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }) => void;
   taskId?: string;
   cwd?: string;
-  /** The task's temporary folder, where a tool may write a file the crewmate asked for (`sql`'s `out`). */
+  /** The task's temporary folder, where a tool may write a file the helper asked for (`sql`'s `out`). */
   tempDir?: string;
   /**
-   * Where the host keeps copies of the pictures this crewmate's cards name
-   * (`crewmates/<taskId>/cards`, card pictures phase 2). Absent, a card that
+   * Where the host keeps copies of the pictures this helper's cards name
+   * (`helpers/<taskId>/cards`, card pictures phase 2). Absent, a card that
    * names a picture from the working copy is refused.
    */
   picturesDir?: string;
   /**
-   * Closed places on the computer this crewmate runs on
+   * Closed places on the computer this helper runs on
    * (`protectedPlaces`), which a card's files never copy.
    */
   protectedPlaces?: ProtectedPlaces;
   /** Author-editable UTF-8 card bodies, outside the working copy. */
   cardBodiesDir?: string;
   /**
-   * This task's evidence folder (`crewmates/<taskId>/evidence`), named in the
-   * crewmate's instructions; a card may name a picture inside it by absolute
+   * This task's evidence folder (`helpers/<taskId>/evidence`), named in the
+   * helper's instructions; a card may name a picture inside it by absolute
    * path.
    */
   evidenceDir?: string;
   /**
-   * Where this crewmate's reported files are kept on the computer it runs
-   * on (INF-992): `crewmates/<taskId>/handover-out` here, its temporary
+   * Where this helper's reported files are kept on the computer it runs
+   * on: `helpers/<taskId>/handover-out` here, its temporary
    * folder's `handover-out` there. Absent, a report naming files is refused.
    */
   handoverDir?: string;
@@ -467,7 +467,7 @@ export type CrewmateToolDelegate = {
   /** This callback host resolves actionless contribution stories; it still checks the task's route. */
   contributionNotes?: boolean;
   /**
-   * Receives cards the crewmate emits through its card tool, as declared:
+   * Receives cards the helper emits through its card tool, as declared:
    * the host words a completion decision's buttons. A completion card's
    * merge decision may clear a live CI gate first (the standing CI rule's
    * host-side counterpart), so this may return a promise.
@@ -479,29 +479,29 @@ export type CrewmateToolDelegate = {
   /**
    * A card declaring a settle effect - the completion card - that the card
    * tool refused, at whatever step refused it, so the host records the
-   * refusal as a fact beside the crewmate's own account of its turn.
+   * refusal as a fact beside the helper's own account of its turn.
    */
   onCardRefused?: (refusal: Omit<CardRefusal, "at">) => void;
-  /** Dismiss a card this crewmate emitted. Unknown or foreign ids must throw. */
+  /** Dismiss a card this helper emitted. Unknown or foreign ids must throw. */
   onCloseCard?: (
     input: { cardId: string; reason?: string },
     signal?: AbortSignal,
   ) => Awaitable<string>;
-  /** File a follow-up under this crewmate's task (P2). Returns the tool text. */
+  /** File a follow-up under this helper's task (P2). Returns the tool text. */
   onFollowup?: (input: FollowupInput, signal?: AbortSignal) => Awaitable<string>;
   /**
-   * Start a program from this crewmate's task, or change one it started
+   * Start a program from this helper's task, or change one it started
    * (docs/programs.md). Absent where a program cannot run: the tool is not
    * served. Returns the tool text.
    */
   onStartProgram?: (input: StartProgramInput, signal?: AbortSignal) => Awaitable<string>;
   /**
-   * One progress line onto this crewmate's own timeline (P2), with the
-   * whole plan when the note carries one (FI3-734). Returns the tool text.
+   * One progress line onto this helper's own timeline (P2), with the
+   * whole plan when the note carries one. Returns the tool text.
    */
   onProgress?: (text: string, plan?: unknown, signal?: AbortSignal) => Awaitable<string>;
   /**
-   * The crewmate's explicit report for the turn in flight (WI-1), with its
+   * The helper's explicit report for the turn in flight (WI-1), with its
    * own one-line headline when it gave one. Returns the tool text.
    */
   onReport?: (
@@ -511,7 +511,7 @@ export type CrewmateToolDelegate = {
     signal?: AbortSignal,
   ) => Awaitable<string>;
   /**
-   * The crewmate's answer in one of its own cards' threads (cards-as-threads
+   * The helper's answer in one of its own cards' threads (cards-as-threads
    * phase 1): prose the host renders as a message under the card, never a
    * second card. Returns the tool text, refusals included.
    */
@@ -520,17 +520,17 @@ export type CrewmateToolDelegate = {
       cardId: string;
       text: string;
       interim?: boolean;
-      /** The captain message this line answers (docs/card-threads.md, "Shared cards"). */
+      /** The person message this line answers (docs/card-threads.md, "Shared cards"). */
       answersMessage?: number;
-      /** The crewmate judged the captain's message says they are done (INF-2845). */
+      /** The helper judged the person's message says they are done. */
       signsOff?: boolean;
-      /** What the crewmate judged the captain's message decided, settling the card (#454). */
+      /** What the helper judged the person's message decided, settling the card (#454). */
       settles?: string;
-      /** When the captain's message asked to see the card again, putting it off until then (INF-13176). */
+      /** When the person's message asked to see the card again, putting it off until then. */
       putsOff?: PutOffUntil;
       operationId?: string;
-      /** The correlated response this line carries (INF-2222's one writer). */
-      response?: CrewResponse;
+      /** The correlated response this line carries (an earlier task's one writer). */
+      response?: StudioResponse;
     },
     signal?: AbortSignal,
   ) => Awaitable<string>;
@@ -549,9 +549,9 @@ export type CrewmateToolDelegate = {
    */
   onReadCard?: (cardId: string, signal?: AbortSignal) => Awaitable<string>;
   /**
-   * The read-only tasks query (cards/tasks/agents P0, WI-4): every crewmate
+   * The read-only tasks query (cards/tasks/agents P0, WI-4): every helper
    * can search the backlog before filing, the way every engineer can read
-   * the tracker. Reads only; the crewmate still writes nothing on the graph.
+   * the tracker. Reads only; the helper still writes nothing on the graph.
    */
   onQueryTasks?: (
     input: TaskQueryInput,
@@ -565,7 +565,7 @@ export type CrewmateToolDelegate = {
     summary?: TaskWindowSummary;
   }>;
   /**
-   * The captain's own rounds with the first mate in a review window, from
+   * The person's own rounds with the GM in a review window, from
    * the home's record (docs/axi-commands.md, "Reading a review window").
    * Reads only; an unsafe data reader is never given it.
    */
@@ -576,14 +576,14 @@ export type CrewmateToolDelegate = {
   /**
    * The read-only query over the record's views (`sql`, docs/ui-plugins.md,
    * "Agents' queries"): on this Mac the agents' query engine, on a computer
-   * that runs work the home's (`inf:work:sql`). Never an unsafe data
+   * that runs work the home's (`gm:work:sql`). Never an unsafe data
    * reader's, which reads none of the record. Reads only.
    */
   onSql?: (input: AgentSqlInput, signal?: AbortSignal) => Awaitable<SqlAnswer>;
   /**
    * The live-build checks (talk-to-personalize Step 4), handed only to a
-   * crewmate on the personal workspace: the adherence lint over the extension's
-   * files, the version being built put on the captain's rail with the
+   * helper on the personal workspace: the adherence lint over the extension's
+   * files, the version being built put on the person's rail with the
    * window's answer, and a screenshot of the panel in both themes.
    */
   onLintPanel?: (input: { id?: string }) => Promise<string>;
@@ -591,7 +591,7 @@ export type CrewmateToolDelegate = {
   onCapturePanel?: (input: { id: string }, signal?: AbortSignal) => Promise<PanelCaptureResult>;
   /**
    * The pair where the project lives (git integration PR 1.2), handed to a
-   * crewmate whose task ships a change: offer the branch as a proposed
+   * helper whose task ships a change: offer the branch as a proposed
    * change, and read its checks, through the app's own sign-in.
    */
   onPrepareChange?: (
@@ -603,8 +603,8 @@ export type CrewmateToolDelegate = {
     signal?: AbortSignal,
   ) => Promise<string>;
   /**
-   * show_merge_card (INF-3717 piece 2): the merge card in one call, the
-   * story staged where the crewmate runs when it gave one. Returns what was
+   * show_merge_card: the merge card in one call, the
+   * story staged where the helper runs when it gave one. Returns what was
    * done and the card shown, or the one thing missing and who supplies it.
    */
   onShowMergeCard?: (
@@ -640,12 +640,12 @@ export type CrewmateToolDelegate = {
    */
   onWebRead?: (input: WebReadInput, signal?: AbortSignal) => Promise<string>;
   /**
-   * The app's routed web search, run on the crewmate's own computer from the
+   * The app's routed web search, run on the helper's own computer from the
    * Web search list as it stands at the call (docs/web-search.md).
    */
   onWebSearch?: (input: { query: string }, signal?: AbortSignal) => Promise<string>;
   /**
-   * A picture from a Codex plan, run on the crewmate's own computer with the
+   * A picture from a Codex plan, run on the helper's own computer with the
    * Image generation switch and the allowance read at the call
    * (docs/image-generation.md). Bound only where its words name it.
    */
@@ -656,7 +656,7 @@ export type CrewmateToolDelegate = {
   /**
    * The home's Image generation switch and the model a picture session
    * uses, which a computer that runs work asks before each call
-   * (`inf:work:image-choice`).
+   * (`gm:work:image-choice`).
    */
   imageChoice?: () => {
     choice: ImageGenerationChoice;
@@ -666,22 +666,22 @@ export type CrewmateToolDelegate = {
   onImageUsage?: (input: {
     accountId: string;
     model: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }) => void;
   /**
-   * This task's own browser (docs/task-browser.md), handed to a crewmate
+   * This task's own browser (docs/task-browser.md), handed to a helper
    * whose task runs on this Mac when the host has one.
    */
-  browser?: CrewmateBrowser;
+  browser?: HelperBrowser;
   /**
-   * The integrations this task's crewmate reaches through
+   * The integrations this task's helper reaches through
    * `heygm-integrations-axi` (docs/integrations.md): on this Mac
    * through its task channel; on a computer that runs work, through that
    * computer's own, which asks the home each time.
    */
   integrations?: TaskIntegrations;
   /**
-   * The files on the captain's other computers this task's crewmate reads
+   * The files on the person's other computers this task's helper reads
    * through `heygm-files-axi` (docs/files.md): on this Mac through its
    * task channel; on a computer that runs work, through that computer's
    * own, which asks the home each time.
@@ -696,13 +696,13 @@ export type CrewmateToolDelegate = {
    */
   secretUses?: SecretUsesElsewhere;
   /**
-   * The captain's factual knowledge (docs/knowledge.md), handed to every crewmate, in every build: on a
+   * The person's factual knowledge (docs/knowledge.md), handed to every helper, in every build: on a
    * computer that runs work, each call asks the home.
    */
   knowledge?: KnowledgeBinding;
-  /** The project's approved story (docs/story.md), for a crewmate on this computer. */
+  /** The project's approved story (docs/story.md), for a helper on this computer. */
   story?: import("../story/storyTool").StoryBinding;
-  /** Its game's notebook (docs/game-notebook.md), for a crewmate on this computer working on a game. */
+  /** Its game's notebook (docs/game-notebook.md), for a helper on this computer working on a game. */
   gameNotebook?: import("../game/gameNotebookTool").GameNotebookBinding;
 };
 
@@ -838,10 +838,10 @@ export type StringEnum<V extends string> = TUnsafe<V> & {
  * shape and without what only a validator reads. The dialect line names a
  * whole document, never one parameter inside a tool (the published contract
  * names it once too), and the safe-integer range zod writes beside every
- * integer says no more than `integer` does (INF-718). A string's length, an
+ * integer says no more than `integer` does. A string's length, an
  * array's item count and an object's closed flag are the owner's limits: the
  * tool parses its argument with that same zod schema, which refuses a value
- * past one and names it, so the served form leaves them out (INF-2441's
+ * past one and names it, so the served form leaves them out (an earlier task's
  * fixed-context room). A pattern, a number's bound, an enum, a constant and
  * the required fields stay, since a model writes a value from them, unless the
  * caller passes `dropPatterns` for a parameter whose tool parses it with the
@@ -879,17 +879,17 @@ export function zodParameter<T>(
 
 export { parseWithZodRefusal, zodRefusal };
 
-export type CrewmateTool<N extends string = string, T extends TObject = TObject> = {
+export type HelperTool<N extends string = string, T extends TObject = TObject> = {
   name: N;
   /** Pi's display label; the Claude client has none. */
   label: string;
   description: string;
   parameters: T;
   /**
-   * The tool bound to one crewmate's callbacks, or undefined when the
+   * The tool bound to one helper's callbacks, or undefined when the
    * callbacks it needs are absent - then neither runtime serves it.
    */
-  bind: (delegate: CrewmateToolDelegate) => BoundTool<N, T> | undefined;
+  bind: (delegate: HelperToolDelegate) => BoundTool<N, T> | undefined;
 };
 
 /**
@@ -905,15 +905,15 @@ export function callWithSignal<R>(
   return signal === undefined ? fn(...args) : fn(...args, signal);
 }
 
-export function crewmateTool<const N extends string, T extends TObject>(spec: {
+export function helperTool<const N extends string, T extends TObject>(spec: {
   name: N;
   label: string;
   description: string;
   parameters: T;
   bind: (
-    delegate: CrewmateToolDelegate,
+    delegate: HelperToolDelegate,
   ) => ((params: Static<T>, signal?: AbortSignal) => ToolOutput | Promise<ToolOutput>) | undefined;
-}): CrewmateTool<N, T> {
+}): HelperTool<N, T> {
   return {
     name: spec.name,
     label: spec.label,
@@ -926,17 +926,14 @@ export function crewmateTool<const N extends string, T extends TObject>(spec: {
   };
 }
 
-export function bindTools(
-  tools: readonly CrewmateTool[],
-  delegate: CrewmateToolDelegate,
-): BoundTool[] {
+export function bindTools(tools: readonly HelperTool[], delegate: HelperToolDelegate): BoundTool[] {
   return tools.flatMap((tool) => tool.bind(delegate) ?? []);
 }
 
 /** An entry whose callbacks the caller always supplies. */
 export function bindTool<N extends string, T extends TObject>(
-  tool: CrewmateTool<N, T>,
-  delegate: CrewmateToolDelegate,
+  tool: HelperTool<N, T>,
+  delegate: HelperToolDelegate,
 ): BoundTool<N, T> {
   const bound = tool.bind(delegate);
   if (!bound) throw new Error(`${tool.name}: the delegate lacks the callback it runs on`);
@@ -956,34 +953,34 @@ export function toolContent(output: ToolOutput) {
 }
 
 /**
- * The Firstmate's tool set as the self-source map records it, in
- * registration order (`buildFirstmateTools`, which binds each entry
+ * The GM's tool set as the self-source map records it, in
+ * registration order (`buildGmTools`, which binds each entry
  * to the host). The
- * self-source generator reads it here, beside the crewmate tool spec, and
+ * self-source generator reads it here, beside the helper tool spec, and
  * its test pins it against the live agent's tools on both runtimes, so a
  * change to the set stays deliberate.
  *
  * Contract v2: no bash or direct filesystem reads; locate_project
- * remains a typed operation; CI state rides crew_status. flag_missed_escalation (PoC-2
+ * remains a typed operation; CI state rides studio_status. flag_missed_escalation (PoC-2
  * C3) is the confirmed missed-escalation label. The task graph
  * (task-system P2) adds four: create_task, update_task, link_tasks, and the
- * tasks query. flag_duplicate (interaction P1 WI-14) is the captain's
+ * tasks query. flag_duplicate (interaction P1 WI-14) is the person's
  * confirmed duplicate-card label. recall_decision left with the park
  * machinery (cards/tasks/agents P0, contract v1.5). personalize (talk-to-
- * personalize Step 1) applies the captain's preferences about the app
+ * personalize Step 1) applies the person's preferences about the app
  * itself. install_plugin (one plugin vehicle, Phase A) stages a panel from
  * elsewhere behind the host's consent card. knowledge and record_knowledge
  * (docs/knowledge.md) serve every build.
  */
-export const FIRSTMATE_TOOLS: readonly { name: string; module: string }[] = [
+export const GM_TOOLS: readonly { name: string; module: string }[] = [
   { name: "emit_card", module: "src/core/pi/cardTool.ts" },
   { name: "close_card", module: "src/core/pi/cardTool.ts" },
-  { name: "spawn_crewmate", module: "src/core/pi/crewTools.ts" },
-  { name: "steer_crewmate", module: "src/core/pi/crewTools.ts" },
-  { name: "interrupt_crewmate", module: "src/core/pi/crewTools.ts" },
-  { name: "settle_task", module: "src/core/pi/crewTools.ts" },
-  { name: "move_task", module: "src/core/pi/crewTools.ts" },
-  { name: "crew_status", module: "src/core/pi/crewTools.ts" },
+  { name: "spawn_helper", module: "src/core/pi/studioTools.ts" },
+  { name: "steer_helper", module: "src/core/pi/studioTools.ts" },
+  { name: "interrupt_helper", module: "src/core/pi/studioTools.ts" },
+  { name: "settle_task", module: "src/core/pi/studioTools.ts" },
+  { name: "move_task", module: "src/core/pi/studioTools.ts" },
+  { name: "studio_status", module: "src/core/pi/studioTools.ts" },
   { name: "create_task", module: "src/core/pi/taskTools.ts" },
   { name: "update_task", module: "src/core/pi/taskTools.ts" },
   { name: "link_tasks", module: "src/core/pi/taskTools.ts" },

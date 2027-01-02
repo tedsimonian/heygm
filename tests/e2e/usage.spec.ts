@@ -26,7 +26,7 @@ import {
 import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry } from "./accountFixtures";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { shownCard } from "./stack";
@@ -59,8 +59,8 @@ import {
 
 /**
  * Settings → Usage, end to end and by keys alone (docs/usage.md): a real
- * Firstmate turn through the mock provider writes the usage ledger, and the
- * captain opens Usage from command search in estimated dollars, switches
+ * GM turn through the mock provider writes the usage ledger, and the
+ * person opens Usage from command search in estimated dollars, switches
  * to tokens, narrows the period and the work, opens the model's details and
  * leaves them with Escape, and finds the unit they chose after a reload.
  */
@@ -70,14 +70,11 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
     const { app, page } = launched;
     const usage = usageTab(page);
 
-    await test.step("a Firstmate turn lands in the usage ledger", async () => {
+    await test.step("a GM turn lands in the usage ledger", async () => {
       // The turn's answer, never the character looking idle, which it does before the turn starts.
-      await askFirstmate(page, "how much have we used");
+      await askGm(page, "how much have we used");
       await expect
-        .poll(
-          async () =>
-            (await usageSummary(page, { period: "all", scope: "firstmate" })).total.records,
-        )
+        .poll(async () => (await usageSummary(page, { period: "all", scope: "gm" })).total.records)
         .toBeGreaterThan(0);
     });
 
@@ -90,7 +87,7 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
       for (const model of models) await expect(usage.model(model.id)).toBeVisible();
     });
 
-    // INF-17677, candidate 24: one total leads, and Cost per task is one line until enough tasks finish.
+    // Candidate 24: one total leads, and Cost per task is one line until enough tasks finish.
     await test.step("the period's total leads, the models follow, and Cost per task is one line", async () => {
       const size = (readout: string) =>
         usage.section
@@ -124,11 +121,11 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
     await test.step("typing picks the work and the period", async () => {
       await focusOn(usage.scope);
       await pickByTyping(usage.scope, "GM");
-      await expect(usage.scope).toHaveValue("firstmate");
+      await expect(usage.scope).toHaveValue("gm");
       await focusOn(usage.period);
       await pickByTyping(usage.period, "All");
       await expect(usage.period).toHaveValue("all");
-      const { models } = await usageSummary(page, { period: "all", scope: "firstmate" });
+      const { models } = await usageSummary(page, { period: "all", scope: "gm" });
       await expect(usage.models).toHaveCount(models.length);
     });
 
@@ -225,8 +222,8 @@ test("Recent tasks sort by cost before paging, using the keyboard", async () => 
 });
 
 /**
- * Where it went and the recent tasks over a seeded ledger (FI3-993): the
- * Firstmate first, each project with its kinds of work, other work last,
+ * Where it went and the recent tasks over a seeded ledger: the
+ * GM first, each project with its kinds of work, other work last,
  * and the newest tasks ten at a time, all by keys - See more adds the next
  * ten and takes focus to the first of them, the unit keeps the list as it
  * is, and a new period starts it over at ten.
@@ -256,14 +253,14 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
       await expect(usage.more).toBeFocused();
     };
 
-    await test.step("Where it went lists the Firstmate, each project with its kinds of work, then other work", async () => {
+    await test.step("Where it went lists the GM, each project with its kinds of work, then other work", async () => {
       await expect(promptInput(page)).toBeVisible();
       await openUsageNumbers(app, page);
       await expect(usage.unit("usd")).toBeFocused();
       const { where } = await usageSummary(page, { period: "30d", scope: "all" });
       expect(where.projects.length).toBe(2);
       await expect(usage.where).toHaveCount(where.projects.length + 2);
-      await expect(usage.where.first()).toHaveAttribute("data-usage-place", "firstmate");
+      await expect(usage.where.first()).toHaveAttribute("data-usage-place", "gm");
       await expect(usage.where.last()).toHaveAttribute("data-usage-place", "other");
       for (const project of where.projects) {
         await expect(
@@ -282,7 +279,7 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
     });
 
     await test.step("the rest comes with the next See more, and See more goes", async () => {
-      // Each listed task's key is a Tab stop of its own on the way (FI3-1271).
+      // Each listed task's key is a Tab stop of its own on the way.
       await tabToMore();
       await page.keyboard.press(" ");
       await expect(usage.tasks).toHaveCount(SEEDED_USAGE_TASKS);
@@ -378,7 +375,7 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
     await test.step("Choose models goes to the Models board", async () => {
       await openUsageNumbers(app, page);
       await pressKey(usage.adviceAction("model", "models"), "Enter");
-      await expect(page.locator("#fm-subs-models-panel :focus")).toHaveCount(1);
+      await expect(page.locator("#gm-subs-models-panel :focus")).toHaveCount(1);
     });
 
     await test.step("Set a cost limit goes to the limit in Settings", async () => {
@@ -439,10 +436,10 @@ test("Usage preserves category coverage through the ledger, filters and model de
     await page.keyboard.press("Escape");
     await runFromSearch(app, page, "usage.unit");
     await expect(usage.unit("tokens")).toBeChecked();
-    await usage.scope.selectOption("firstmate");
-    expect(
-      (await usageSummary(page, { period: "30d", scope: "firstmate" })).total.tokenReported,
-    ).toEqual(summary.total.tokenReported);
+    await usage.scope.selectOption("gm");
+    expect((await usageSummary(page, { period: "30d", scope: "gm" })).total.tokenReported).toEqual(
+      summary.total.tokenReported,
+    );
     await usage.scope.selectOption("other");
     await expect(usage.models).toHaveCount(0);
   } finally {
@@ -509,14 +506,14 @@ test("Cost per task draws the median finished task and filters by project and ki
       await expect(projects.locator("[data-usage-cost-all]")).toBeChecked();
       // The project's id on the record, as the read names it.
       const { tasks } = await usageTaskCosts(page, { period: "30d" });
-      const fm = tasks.find((task) => task.project?.name === SEEDED_COST_PROJECT)?.project?.id;
-      if (!fm) throw new Error("The seeded project has no finished task");
-      const firstmate = projects.locator(`input[value="${fm}"]`);
-      await tabTo(firstmate);
+      const seeded = tasks.find((task) => task.project?.name === SEEDED_COST_PROJECT)?.project?.id;
+      if (!seeded) throw new Error("The seeded project has no finished task");
+      const gm = projects.locator(`input[value="${seeded}"]`);
+      await tabTo(gm);
       await page.keyboard.press(" ");
-      await expect(firstmate).toBeChecked();
+      await expect(gm).toBeChecked();
       await expect(projects.locator("[data-usage-cost-all]")).not.toBeChecked();
-      await readsAs({ projects: new Set([fm]), kinds: null });
+      await readsAs({ projects: new Set([seeded]), kinds: null });
     });
 
     await test.step("Escape closes the filter onto its row and leaves Settings open", async () => {
@@ -535,8 +532,8 @@ test("Cost per task draws the median finished task and filters by project and ki
       await page.keyboard.press(" ");
       await expect(implement).toBeChecked();
       const { tasks } = await usageTaskCosts(page, { period: "30d" });
-      const fm = tasks.find((task) => task.project?.name === SEEDED_COST_PROJECT)?.project?.id;
-      await readsAs({ projects: new Set([fm ?? ""]), kinds: new Set(["implement"]) });
+      const seeded = tasks.find((task) => task.project?.name === SEEDED_COST_PROJECT)?.project?.id;
+      await readsAs({ projects: new Set([seeded ?? ""]), kinds: new Set(["implement"]) });
       await page.keyboard.press("Escape");
       await expect(kinds.locator("summary")).toBeFocused();
     });
@@ -573,7 +570,7 @@ test("Cost per task draws the median finished task and filters by project and ki
  * button, which opens the view again on the options left there (the
  * approved plan: "The app remembers them").
  */
-test("Wrapped draws the crew's numbers, swaps them on the picture and saves the PNG, all from the keyboard", async () => {
+test("Wrapped draws the studio's numbers, swaps them on the picture and saves the PNG, all from the keyboard", async () => {
   const userDataDir = scratchDir("heygm-usage-wrapped-");
   seedCostPerTaskLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -630,7 +627,7 @@ test("Wrapped draws the crew's numbers, swaps them on the picture and saves the 
       await expect(wrapped.place(0)).toBeFocused();
     });
 
-    await test.step("each look shows only what it has room for, and Crew table leads with peak crew", async () => {
+    await test.step("each look shows only what it has room for, and Studio table leads with peak studio", async () => {
       const order = swapNumbers(
         WRAPPED_DEFAULTS.order,
         shownNumbers("tiles", WRAPPED_DEFAULTS.order, present)[0] as WrappedNumber,
@@ -657,7 +654,7 @@ test("Wrapped draws the crew's numbers, swaps them on the picture and saves the 
         canvas.toDataURL(),
       );
       await focusOn(wrapped.name);
-      await typeInto(wrapped.name, "@crew");
+      await typeInto(wrapped.name, "@studio");
       await expect
         .poll(() => wrapped.picture.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL()))
         .not.toBe(before);
@@ -710,7 +707,7 @@ test("Wrapped draws the crew's numbers, swaps them on the picture and saves the 
       await expect(wrapped.option("look", "orbit")).toBeChecked();
       await expect(wrapped.option("colors", "ember")).toBeChecked();
       await expect(wrapped.option("period", "30d")).toBeChecked();
-      await expect(wrapped.name).toHaveValue("@crew");
+      await expect(wrapped.name).toHaveValue("@studio");
       const recent = presentNumbers(await usageWrapped(page, { period: "30d" }));
       await expect(wrapped.picture).toHaveAttribute(
         "data-wrapped-shown",
@@ -725,12 +722,12 @@ test("Wrapped draws the crew's numbers, swaps them on the picture and saves the 
 const WRAPPED_CARD_TITLE = "Your Wrapped is ready";
 
 /**
- * Wrapped's doors by keys (docs/usage.md, "The December door"; INF-9541's
+ * Wrapped's doors by keys (docs/usage.md, "The December door"; an earlier task's
  * plan, part 1, answer "In December only"): in December, with work finished,
  * the top bar shows "Wrapped {year}"; Enter on it opens Wrapped, and Escape
  * comes back to it, now an icon that stays one after a reload. Usage carries
- * its Wrapped button in its header, not on the milestone strip. The first
- * mate's Open Wrapped button opens the view too. In November the door is gone.
+ * its Wrapped button in its header, not on the milestone strip. The
+ * GM's Open Wrapped button opens the view too. In November the door is gone.
  */
 test("the top bar's Wrapped door opens Wrapped in December and quiets once used, by keys", async () => {
   const userDataDir = scratchDir("heygm-usage-wrapped-door-");
@@ -739,7 +736,7 @@ test("the top bar's Wrapped door opens Wrapped in December and quiets once used,
   try {
     new CardStore(db).upsert({
       id: "card-open-wrapped",
-      author: "firstmate",
+      author: "gm",
       priority: 40,
       title: WRAPPED_CARD_TITLE,
       meta: "now",
@@ -817,7 +814,7 @@ test("the top bar's Wrapped door opens Wrapped in December and quiets once used,
       await expect(promptInput(page)).toBeVisible();
     });
 
-    await test.step("the first mate's Open Wrapped button opens the view", async () => {
+    await test.step("the GM's Open Wrapped button opens the view", async () => {
       const card = shownCard(page, WRAPPED_CARD_TITLE);
       await expect(card).toBeVisible();
       await pressKey(

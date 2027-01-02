@@ -35,7 +35,7 @@ export const CLAUDE_RATE_LIMIT_MAX_MS = 24 * 60 * 60 * 1000;
  * (`renewal_unchanged`, `renewal_failed`) or found it unreadable
  * (`renewal_unreadable`, such as a locked keychain) has its renewal tried again this
  * long after the last try: two client starts an hour per held account, the
- * interval the captain chose.
+ * interval the person chose.
  */
 export const CLAUDE_HOLD_RENEW_INTERVAL_MS = 30 * 60 * 1000;
 /** Timer drift: a tick one interval after the last ask must not be skipped. */

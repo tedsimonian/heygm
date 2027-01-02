@@ -76,7 +76,7 @@ const run = (state: LiveValidation, version = head, gap = false, id = "run-1") =
     { ...ctx, head: version },
   );
 
-describe("live validation refusals print the values the app holds (INF-9094)", () => {
+describe("live validation refusals print the values the app holds", () => {
   const secondScenario: ValidationScenario = {
     ...scenario,
     id: "save-row",

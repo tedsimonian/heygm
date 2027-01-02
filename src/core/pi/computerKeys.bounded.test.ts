@@ -20,11 +20,11 @@ import { catalogRefreshesSettled, createModelRuntime, onlyComputerKeyServed } fr
  * only by a key set on the computer exactly when no sign-in to it is stored
  * and models.json was read and does not define it." Every such provider runs
  * through each way the person's own can serve nothing for one start. What
- * that answer does to a first mate's saved model is not checked here: named
- * cases in core.boot.test.ts and firstmateAgent.flagship.test.ts cover it.
+ * that answer does to a GM's saved model is not checked here: named
+ * cases in core.boot.test.ts and gmAgent.flagship.test.ts cover it.
  */
 
-/** Offered by HeyGM, so models.json naming one with no key of its own still signs nothing in (INF-6893). */
+/** Offered by HeyGM, so models.json naming one with no key of its own still signs nothing in. */
 const OFFERED = ["github-copilot", "kimi-coding", "opencode-go", "openrouter", "xai"];
 /**
  * Never in this runtime's list: Bedrock is served only by its own account's

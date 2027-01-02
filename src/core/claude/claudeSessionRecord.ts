@@ -122,7 +122,7 @@ export class ClaudeSessionRecord {
    * prefix fingerprint covers its whole recorded chain. Once a recorded
    * session opens and again while each turn runs, the copy is read and the
    * chain hashed a line at a time, so the close parses and hashes only what
-   * the turn added (INF-2408). `current` says the session still runs under
+   * the turn added. `current` says the session still runs under
    * this id once the read lands.
    */
   async readAhead(sessionId: string, current: () => boolean): Promise<void> {
@@ -154,7 +154,7 @@ export class ClaudeSessionRecord {
    * session the client has not recorded starts on whatever it is served,
    * and a session with no contract has nothing to compare. A recorded
    * session with no contract stamped before its first prompt started under
-   * one nothing vouches for - a crewmate's from before crewmates were
+   * one nothing vouches for - a helper's from before helpers were
    * stamped - and starts over too. A client that took a prompt
    * (`tookPrompt`) has recorded the session even when its file has not
    * landed yet (it writes on its own schedule, and on exit).

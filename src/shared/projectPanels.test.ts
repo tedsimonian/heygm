@@ -7,7 +7,7 @@ import {
 } from "./projectPanels";
 
 describe("project panels' shown ids", () => {
-  // INF-14675's approved plan, part 2: a project panel's id on the rails never clashes with any
+  // An approved plan, part 2: a project panel's id on the rails never clashes with any
   // other panel's, whether it is a standalone folder or a panel a runbook lists, in one repository
   // or two, however their names split at hyphens (review finding shown-id-clash).
   it("gives every place in two repositories its own id, for every name up to three words", () => {

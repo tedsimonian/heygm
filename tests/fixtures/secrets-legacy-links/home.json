@@ -1,5 +1,5 @@
 {
-  "description": "A disposable Secrets home and its recovery pair, written by INF-1109's reviewed version before discovery links were removed: SecretsSettings.put sealed staging-deploy with two project/computer links and planning-calendar with none, and backupRecovery exported both with their links. Custody holds the home's invented root; every value is invented. Read by src/core/secrets/legacyLinks.test.ts.",
+  "description": "A disposable Secrets home and its recovery pair, written by HGM-1109's reviewed version before discovery links were removed: SecretsSettings.put sealed staging-deploy with two project/computer links and planning-calendar with none, and backupRecovery exported both with their links. Custody holds the home's invented root; every value is invented. Read by src/core/secrets/legacyLinks.test.ts.",
   "earlierView": [
     {
       "ref": "planning-calendar",

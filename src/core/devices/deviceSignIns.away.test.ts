@@ -7,7 +7,7 @@ import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { WorkDevices } from "../placed/workDevices";
 import { DeviceSignIns } from "./deviceSignIns";
 
-// The task's ask (INF-17005): a computer that runs work and is out of reach
+// The task's ask: a computer that runs work and is out of reach
 // keeps its account rows' items as for its last known version, rather than
 // reading as one to update. The home hears the computer over the real
 // connection, which drops its version with its last link.
@@ -52,7 +52,7 @@ it("keeps an away computer's row items as its last version takes them, an older 
   const connected = (changes: readonly string[]) =>
     connectClient(grant, {
       changes,
-      answer: (channel) => (channel === "inf:sign-ins:list" ? SIGN_INS : { ok: true }),
+      answer: (channel) => (channel === "gm:sign-ins:list" ? SIGN_INS : { ok: true }),
     });
   const row = () => {
     const [view] = signIns.view();

@@ -105,13 +105,13 @@ import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * Settings → Intelligence: every account, grouped by the computer it is on. With more than one computer, a pick above
- * shows one computer's accounts at a time, as the computer's tabs do, the first mate's computer first, with the warn dot
+ * shows one computer's accounts at a time, as the computer's tabs do, the GM's computer first, with the warn dot
  * on a computer whose accounts wait for a sign-in or that is out of reach. It only shows.
  */
 @Composable
 internal fun IntelligencePage(page: PhoneIntelligencePage) {
     val palette = LocalPalette.current
-    // The computer shown while the page offers a pick: the first mate's computer until one is chosen.
+    // The computer shown while the page offers a pick: the GM's computer until one is chosen.
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val picking = page.computers != null
     val shown = if (picking) listOfNotNull(page.groups.firstOrNull { it.id == chosen } ?: page.groups.firstOrNull()) else page.groups
@@ -162,7 +162,7 @@ internal fun IntelligencePage(page: PhoneIntelligencePage) {
     }
 }
 
-/** A mark beside an account's name: the crew's preferred account in the accent, the first mate's as a small tag. */
+/** A mark beside an account's name: the studio's preferred account in the accent, the GM's as a small tag. */
 @Composable
 private fun AccountMark(mark: String) {
     val palette = LocalPalette.current
@@ -407,7 +407,7 @@ private fun NextRun(next: PhoneAutomationPage.Next) {
     )
 }
 
-/** One automation: its state, what it is, the prompt as the first mate gets it, its one action and what it ran. */
+/** One automation: its state, what it is, the prompt as the GM gets it, its one action and what it ran. */
 @Composable
 internal fun RulePage(page: PhoneRulePage, settings: PhoneSettings, changes: Boolean, review: () -> Unit) {
     val palette = LocalPalette.current
@@ -791,7 +791,7 @@ private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, changes: Boolean
 private fun amountWords(usd: Double): String = if (usd == Math.rint(usd)) usd.toLong().toString() else usd.toString()
 
 /**
- * Settings → Runbooks: the crew's guidance, built in, the person's own and each project's own, each with the computer's
+ * Settings → Runbooks: the studio's guidance, built in, the person's own and each project's own, each with the computer's
  * own switch, and Apply beside a project runbook's waiting change.
  */
 @Composable
@@ -1032,7 +1032,7 @@ private fun Dot(tone: PhoneDotTone) {
         PhoneDotTone.Danger -> palette.danger
         PhoneDotTone.Idle, PhoneDotTone.Ring -> palette.idle
         PhoneDotTone.Busy -> palette.hot
-        PhoneDotTone.Captain -> palette.captain
+        PhoneDotTone.Person -> palette.person
     }
     Box(
         Modifier.size(8.dp).then(

@@ -3,9 +3,9 @@ import type { RecordBarInput } from "./recordBar";
 import { taskStatusOf } from "./taskPresentation";
 
 /**
- * The task record's Close as done (INF-3169's plan, piece 3; the design
+ * The task record's Close as done (a plan, piece 3; the design
  * skill's TaskRecord; docs/task-record.md, "One close as done"): the
- * captain's own word, from the record, that started work is done. It asks
+ * person's own word, from the record, that started work is done. It asks
  * once, inline, and the host closes the task as done through the one close
  * as done, which meets only the real limits.
  */

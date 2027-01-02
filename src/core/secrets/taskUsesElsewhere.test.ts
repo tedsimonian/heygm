@@ -13,24 +13,24 @@ import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CONTRACT_CHANGES, listsChange } from "../connection/contractChanges";
-import { SecretUsesThere } from "../helper/secretUses";
-import { usesForComputer } from "../orchestrator/crewToolHooks";
+import { usesForComputer } from "../orchestrator/studioToolHooks";
+import { SecretUsesThere } from "../workMode/secretUses";
 import { canonical, sha256 } from "./custody";
 import { ProtectedSecrets } from "./protected";
 import type { RecipientFacts } from "./recipient";
 import { SECRET_REQUEST_LIFETIME_MS, type UseComputer } from "./requests";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-10598's approved plan, part 1, for the outside request #532
+// Intent: An approved plan, part 1, for the outside request #532
 // (asked again and again for the same secret while one task runs, on a Mac
 // and a Linux computer that run work): Allow for this task covers a task's
 // later runs with the same secrets on the computer that runs work it was
 // pressed for, with no card, passing every saved rule first and running in
 // place so the files beside a script load; another secret, task or computer
 // and a closed task each ask; and a computer without the contract change
-// keeps today's card. Since INF-17050, the captain's choice, it holds through
-// the home's restarts. Since INF-15946's approved plan, part 2,
-// which the captain asked for, any program in the task is covered, not only
+// keeps today's card. Since an earlier task, the person's choice, it holds through
+// the home's restarts. Since an approved plan, part 2,
+// which the person asked for, any program in the task is covered, not only
 // the program that first ran. The home's
 // Secrets and the work computer's command are the real owners, joined by the
 // work requests they would send; custody and the home's confirmation are
@@ -285,7 +285,7 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  // Intent: INF-7917's approved plan, part 1, the captain's choice "Allow for
+  // Intent: An approved plan, part 1, the person's choice "Allow for
   // this task in place, and native programs where they are": the run on the
   // card starts where it is there too, so a script that loads a file beside
   // it works the first time; a computer without the change never hears of it
@@ -328,13 +328,13 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  // Intent: the captain's answer on the review of INF-15946's part 2, "Make it
+  // Intent: the person's answer on the review of an earlier task, "Make it
   // count there too, in this change": the covered run's check there names the
-  // task's allowance, as it does on the first mate's computer, so the crew
+  // task's allowance, as it does on the GM's computer, so the studio
   // there needs no card of its own; a computer without the change hears a
   // plain allow.
   it(
-    "is answered allow by the task's allowance in the crew's pre-check there for a covered run, and ask otherwise",
+    "is answered allow by the task's allowance in the studio's pre-check there for a covered run, and ask otherwise",
     BUDGET,
     async () => {
       const h = home();
@@ -384,7 +384,7 @@ describe("Allow for this task on a computer that runs work", () => {
       await waits(there, f.use("secret", ["/bin/sh", "upload.sh"], "other-key"));
       await waits(workComputer(h, BUILD_MAC, OTHER_TASK), f.use("task", ["/bin/sh", "upload.sh"]));
       await waits(workComputer(h, LINUX_BOX), f.use("computer", ["/bin/sh", "upload.sh"]));
-      // The same task's run on the first mate's computer is not covered by a yes given there.
+      // The same task's run on the GM's computer is not covered by a yes given there.
       const here = await h.settings
         .commandFor({ task: TASK })
         .inject(f.use("here", ["/bin/sh", "upload.sh"]));
@@ -573,7 +573,7 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  // Intent: INF-13729's finding 3, which the captain chose to build: the
+  // Intent: Which the person chose to build: the
   // answers say where a run's files go and the receipt counts the removed
   // ones, for a task on a computer that runs work too; and neither side sends
   // the other a field its build refuses (`secret-run-files.md`), over every
@@ -605,7 +605,7 @@ describe("Allow for this task on a computer that runs work", () => {
           const first = await there.inject(run);
           expect(first).toMatchObject({ state: "waiting", privateCopy: true });
           // Only this time runs it from its private copy; Allow for this task
-          // would start it where it is (INF-7917's plan, part 1).
+          // would start it where it is (a plan, part 1).
           await h.click(SECRETS_WORDS.once);
           await h.settled(first.request);
           const counted = computerReads && homeReads;
@@ -630,7 +630,7 @@ describe("Allow for this task on a computer that runs work", () => {
         },
       );
 
-  // Intent: INF-7917's approved plan, part 2: a failed run there carries its
+  // Intent: An approved plan, part 2: a failed run there carries its
   // typed reason to the home's receipt and Use history, and neither side
   // sends the other a field its build refuses (`secret-use-failure.md`),
   // over every pair of builds. Only this time runs check.sh from a private
@@ -672,7 +672,7 @@ describe("Allow for this task on a computer that runs work", () => {
       );
 
   // A native program the person could change ran from a private copy before
-  // INF-14684 (the captain's choice: native programs run where they are). A
+  // an earlier task (the person's choice: native programs run where they are). A
   // Never saved for that run there names its earlier key, which the computer
   // keeps meeting by naming the program it now runs in place.
   it.runIf(process.platform !== "win32")(
@@ -720,7 +720,7 @@ describe("Allow for this task on a computer that runs work", () => {
 
   // Intent: the plan's choice "native programs where they are": the card of a
   // native program there outside a project says it runs where it is; since
-  // INF-15946's plan, part 1, its Always allow line is the one that reaches
+  // a plan, part 1, its Always allow line is the one that reaches
   // any program on any of the person's computers.
   it.runIf(process.platform !== "win32")(
     "says it runs where it is, and offers Always allow, on the card of a native program there outside a project",
@@ -786,14 +786,14 @@ describe("Allow for this task on a computer that runs work", () => {
   });
 });
 
-// Intent: INF-15946's plan, part 1, the captain's ask that a secret "never ask
+// Intent: A plan, part 1, the person's ask that a secret "never ask
 // the user for approval (always allow for any usage from within heygm)":
 // a run on a computer that runs work naming only Always allowed secrets runs
-// there in place with no card, its crew is told the setting allowed it, and
+// there in place with no card, its studio is told the setting allowed it, and
 // Use history says so; a computer on an older build hears a plain allow.
 describe("A secret set to Always allowed, used on a computer that runs work", () => {
   it(
-    "runs there in place with no card, and the crew there hears the setting allowed it",
+    "runs there in place with no card, and the studio there hears the setting allowed it",
     BUDGET,
     async () => {
       const h = home();

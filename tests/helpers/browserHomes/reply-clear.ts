@@ -8,15 +8,15 @@ import type { HomeRead } from "../browserFreshHome";
 
 type Input = { cardId: string; title: string };
 
-/** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", ["thread-card"]]];
+/** The card's thread, empty until the person replies, read when the card shows. */
+export const asked: HomeRead[] = [["gm:cards:thread", ["thread-card"]]];
 
-/** A crewmate holding for the captain under its own decision card. */
+/** A helper holding for the person under its own decision card. */
 export default function seed(userDataDir: string, { cardId, title }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     // A real idle task has a working copy; without one, boot starts it again.
-    const worktreeDir = join(userDataDir, "crew", "thread");
+    const worktreeDir = join(userDataDir, "studio", "thread");
     mkdirSync(worktreeDir, { recursive: true });
     const task = seedTask(new TaskService({ db, strict: true }), {
       id: "thread-task",
@@ -28,7 +28,7 @@ export default function seed(userDataDir: string, { cardId, title }: Input): voi
     new CardStore(db).upsert({
       id: cardId,
       taskId: task.id,
-      author: "crewmate",
+      author: "helper",
       priority: 15,
       title,
       meta: task.title,

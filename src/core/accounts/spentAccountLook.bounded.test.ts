@@ -19,7 +19,7 @@ import { startHomeAccountCards } from "./homeAccountCards";
 
 /**
  * The look for work on a spent Claude account after a change to the task
- * record (INF-17274): the freeze recorder caught it reading every Claude
+ * record: the freeze recorder caught it reading every Claude
  * account's folder record and the kept model lists after each burst of task
  * writes, spent account or none. It reads neither while no account is spent,
  * and work on a spent account still starts its move at once. Both run through
@@ -210,9 +210,9 @@ function world(here: Record<"max" | "pro", Standing>, there: Record<"max" | "pro
         // As `TaskMoves.switchAccount` does, it refuses a task mid-turn and takes it between turns.
         switchAccount: async (id: string, to: string) => {
           if (tasks.get(id)?.activity === "running")
-            return { ok: false, said: { m: "crewmateSwitchBusy" } };
+            return { ok: false, said: { m: "helperSwitchBusy" } };
           moved.push(`${id} to ${to}`);
-          return { ok: true, said: { m: "crewmateSwitchDone" } };
+          return { ok: true, said: { m: "helperSwitchDone" } };
         },
       },
       cards: { hostCards: { raiseHostCard: () => {}, withdrawHostCard: () => {} } },
@@ -231,7 +231,7 @@ function world(here: Record<"max" | "pro", Standing>, there: Record<"max" | "pro
     offerAnswers: undefined,
     vault,
     homeQuota: {},
-    firstmate: { onCutOffChanged: () => {} },
+    gm: { onCutOffChanged: () => {} },
     scheduleWorkPresentation: () => {},
   } as never);
   closes.push(() => {

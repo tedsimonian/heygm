@@ -6,7 +6,7 @@ import { Button, IconButton } from "../design";
 const COPIED_MS = 1_500;
 
 /**
- * Notice shown in a card's attachment strip when the captain presses a link
+ * Notice shown in a card's attachment strip when the person presses a link
  * whose address a card or the app refuses to open (docs/ui-plugins.md,
  * "A frame's links"): names the address in mono with Copy and Dismiss so the
  * refusal never fails silently to the console.

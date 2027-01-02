@@ -5,12 +5,12 @@ import {
 } from "@shared/savedOutsideData";
 import { useRef, useState } from "react";
 import { Button } from "../design";
-import { useFirstMateName } from "../devices/useFirstMatePlace";
+import { useGmName } from "../devices/useGmPlace";
 import { SettingRow } from "./settingRows";
 
 /**
  * The delete for the words from outside, in Settings → Integrations' Data
- * section (INF-952, INF-1094; docs/task-retention.md, "Words from outside"):
+ * section (docs/task-retention.md, "Words from outside"):
  * every saved conversation, on this computer and on the computers that run
  * its work, keeps a note where the Google or X content was, and every
  * other word stays. With `label`, the row is one kind's and deletes only
@@ -30,7 +30,7 @@ export function OutsideDataRow({
   const [deleting, setDeleting] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const inFlight = useRef(false);
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   if (kept.length === 0) return null;
   const words = SAVED_OUTSIDE_DATA_WORDS;
 
@@ -58,7 +58,7 @@ export function OutsideDataRow({
     <SettingRow
       id="delete-outside-data"
       title={words.title(kept)}
-      description={note ?? words.description(kept, firstMateName ?? undefined)}
+      description={note ?? words.description(kept, gmName ?? undefined)}
       control={
         <Button
           variant="danger"

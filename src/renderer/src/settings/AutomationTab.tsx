@@ -56,8 +56,8 @@ const PARTS: readonly Part[] = ["setup", "history", "notes"];
  * as rules. It opens on the list, each with its switch; a job's name opens
  * its page in the list's place: its state in the header, then Setup, History
  * and Notes in tabs (docs/automation.md, "The automation's page"). The same rules are made
- * by asking Firstmate, and the Automation panel opens a rule's page here
- * (`settingsItem`). A computer that controls Firstmate on another shows and
+ * by asking GM, and the Automation panel opens a rule's page here
+ * (`settingsItem`). A computer that controls GM on another shows and
  * changes the same rules, which run over there.
  */
 export function AutomationTab() {
@@ -182,7 +182,7 @@ export function AutomationTab() {
 
   if (page)
     return (
-      <div data-automation ref={sheetRef} className="fm-jobs">
+      <div data-automation ref={sheetRef} className="gm-jobs">
         <Button
           variant="ghost"
           data-automation-back=""
@@ -217,8 +217,8 @@ export function AutomationTab() {
     );
 
   return (
-    <div data-automation ref={list} className="fm-jobs">
-      <div className="fm-jobs-head">
+    <div data-automation ref={list} className="gm-jobs">
+      <div className="gm-jobs-head">
         <p>{m.settingsAutomationDescription()}</p>
         <Button variant="secondary" onClick={() => select("new")} data-automation-new>
           {unsavedOf() ? m.settingsAutomationGoOn() : m.settingsAutomationNew()}
@@ -235,17 +235,17 @@ export function AutomationTab() {
         />
       )}
       {shown.length > 0 && (
-        <ul aria-label={m.settingsAutomationList()} className="fm-jobs-list">
+        <ul aria-label={m.settingsAutomationList()} className="gm-jobs-list">
           {shown.map((rule) => (
             <Job key={rule.id} rule={rule} onOpen={() => select(rule.id)} onError={setError} />
           ))}
         </ul>
       )}
       {rules !== null && rules.length === 0 && (
-        <p className="fm-jobs-none">{m.settingsAutomationEmpty()}</p>
+        <p className="gm-jobs-none">{m.settingsAutomationEmpty()}</p>
       )}
       {rules !== null && rules.length > 0 && shown.length === 0 && (
-        <p className="fm-jobs-none">{m.settingsAutomationNoMatch()}</p>
+        <p className="gm-jobs-none">{m.settingsAutomationNoMatch()}</p>
       )}
       {(rules?.length ?? 0) > 1 && (
         <Button
@@ -296,7 +296,7 @@ function Job({
   };
   return (
     <li data-automation-row={rule.id}>
-      <button type="button" className="fm-job" onClick={onOpen}>
+      <button type="button" className="gm-job" onClick={onOpen}>
         <b>{title}</b>
         <small>
           {rule.stopped ? automationStoppedWhen(rule) : automationWhenWords(rule.spec, rule.when)}
@@ -491,8 +491,8 @@ function Header({
               </span>
             )}
             {/* A rule from a repository's files names its file in Setup instead. */}
-            {!rule.captainRequested && !rule.source && (
-              <span>· {m.settingsAutomationSetUpByFirstMate()}</span>
+            {!rule.personRequested && !rule.source && (
+              <span>· {m.settingsAutomationSetUpByGm()}</span>
             )}
           </div>
         )}

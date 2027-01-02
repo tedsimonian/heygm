@@ -13,7 +13,7 @@ vi.mock("../../utilityQos", async (importOriginal) =>
 
 /**
  * A plain Git host, end to end against real repositories (git integration
- * PR 1.1, the captain's Q4): the working copy is sent up as its own branch,
+ * PR 1.1, the person's Q4): the working copy is sent up as its own branch,
  * reads green with no checks, and putting it in fast-forwards the host's
  * default branch - never forced, never at a head nobody checked.
  */
@@ -33,7 +33,7 @@ function plainHost() {
   run(repo, "config", "user.email", "test@localhost");
   run(repo, "commit", "--allow-empty", "-m", "init");
   run(repo, "push", "origin", "HEAD:refs/heads/main");
-  run(repo, "checkout", "-b", "fm/task-1");
+  run(repo, "checkout", "-b", "heygm/task-1");
   writeFileSync(join(repo, "fix.txt"), "the fix\n");
   run(repo, "add", "fix.txt");
   run(repo, "commit", "-m", "fix");
@@ -88,13 +88,13 @@ describe("PlainGitForge", () => {
   it("sends the working copy up as its own branch, with no checks, named by its branch", async () => {
     const { bare, head, forge } = plainHost();
     expect(forge.place).toBe("git.example.com");
-    await expect(forge.changeFor("fm/task-1")).resolves.toBeNull();
-    const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "Why" });
-    expect(sent).toEqual({ branch: "fm/task-1", headSha: head, url: null });
-    expect(run(bare, "rev-parse", "refs/heads/fm/task-1")).toBe(head);
-    expect(await forge.changeFor("fm/task-1")).toEqual(sent);
+    await expect(forge.changeFor("heygm/task-1")).resolves.toBeNull();
+    const sent = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "Why" });
+    expect(sent).toEqual({ branch: "heygm/task-1", headSha: head, url: null });
+    expect(run(bare, "rev-parse", "refs/heads/heygm/task-1")).toBe(head);
+    expect(await forge.changeFor("heygm/task-1")).toEqual(sent);
     expect(await forge.checks(sent)).toEqual({ items: [] });
-    expect(forge.label(sent)).toBe("fm/task-1");
+    expect(forge.label(sent)).toBe("heygm/task-1");
     expect(forge.url(sent)).toBeNull();
     expect(await forge.defaultBranch()).toBe("main");
   });
@@ -105,7 +105,7 @@ describe("PlainGitForge", () => {
     run(repo, "push", "origin", "HEAD:refs/heads/staging");
     run(repo, "commit", "--allow-empty", "-m", "feat: only on staging");
     const staging = run(repo, "rev-parse", "HEAD");
-    run(repo, "push", "origin", `HEAD:refs/heads/fm/task-1`);
+    run(repo, "push", "origin", `HEAD:refs/heads/heygm/task-1`);
     run(repo, "push", "origin", `HEAD:refs/heads/staging`);
     const forge = createForgeResolver({
       github: () => expect.fail("not a GitHub project"),
@@ -115,7 +115,7 @@ describe("PlainGitForge", () => {
       host: { kind: "git", name: "git.example.com" },
       workingBranch: "staging",
     });
-    const sent = await forge.changeFor("fm/task-1");
+    const sent = await forge.changeFor("heygm/task-1");
     if (!sent) throw new Error("the branch was not sent");
     await forge.putIn(sent, staging, undefined);
     expect(run(bare, "rev-parse", "refs/heads/staging")).toBe(staging);
@@ -125,12 +125,12 @@ describe("PlainGitForge", () => {
 
   it("puts it in by fast-forwarding the host's default branch onto the checked head", async () => {
     const { bare, head, forge } = plainHost();
-    const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+    const sent = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "" });
     await forge.putIn(sent, head, undefined);
     expect(run(bare, "rev-parse", "refs/heads/main")).toBe(head);
   });
 
-  // Intent: INF-14974, a plain Git merge the captain's click sends counts
+  // Intent: A plain Git merge the person's click sends counts
   // as his for project file changes, and a push of several commits lands
   // every commit between the default branch's old tip and the head
   // (docs/project-files.md, "Which text runs"). Bounded: branches of one to
@@ -153,7 +153,7 @@ describe("PlainGitForge", () => {
         run(repo, "checkout", "-q", "-b", "other", "origin/main");
         run(repo, "commit", "--allow-empty", "-m", "someone else");
         run(repo, "push", "origin", "HEAD:refs/heads/main");
-        run(repo, "checkout", "-q", "fm/task-1");
+        run(repo, "checkout", "-q", "heygm/task-1");
         run(repo, "fetch", "-q", "origin");
         if (main === "merged in") {
           run(repo, "merge", "--no-ff", "-m", "merge main", "origin/main");
@@ -165,7 +165,7 @@ describe("PlainGitForge", () => {
       }
       const tip = run(bare, "rev-parse", "refs/heads/main");
       const head = run(repo, "rev-parse", "HEAD");
-      const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+      const sent = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "" });
 
       const answer = await forge.putIn(sent, head, undefined);
 
@@ -178,7 +178,7 @@ describe("PlainGitForge", () => {
 
     it("names no start when the branch work goes into did not exist yet", async () => {
       const { bare, repo, head } = plainHost();
-      run(repo, "push", "origin", "HEAD:refs/heads/fm/task-1");
+      run(repo, "push", "origin", "HEAD:refs/heads/heygm/task-1");
       const forge = createForgeResolver({
         github: () => expect.fail("not a GitHub project"),
       })({
@@ -187,7 +187,7 @@ describe("PlainGitForge", () => {
         host: { kind: "git", name: "git.example.com" },
         workingBranch: "release",
       });
-      const sent = await forge.changeFor("fm/task-1");
+      const sent = await forge.changeFor("heygm/task-1");
       if (!sent) throw new Error("the branch was not sent");
 
       expect(await forge.putIn(sent, head, undefined)).toEqual({ sha: head });
@@ -197,7 +197,7 @@ describe("PlainGitForge", () => {
 
   it("refuses a head nobody checked, and a default branch that moved on, without forcing", async () => {
     const { bare, repo, head, forge } = plainHost();
-    const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+    const sent = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "" });
     await expect(
       forge.putIn(sent, "0000000000000000000000000000000000000000", undefined),
     ).rejects.toMatchObject({ failure: "refused" });
@@ -223,12 +223,12 @@ describe("PlainGitForge", () => {
     };
     run(repo, "remote", "set-url", "--push", "origin", former);
     await expect(
-      forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" }),
+      forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "" }),
     ).rejects.toMatchObject(refusal);
-    expect(await forge.changeFor("fm/task-1")).toBeNull();
-    expect(() => run(former, "rev-parse", "--verify", "refs/heads/fm/task-1")).toThrow();
+    expect(await forge.changeFor("heygm/task-1")).toBeNull();
+    expect(() => run(former, "rev-parse", "--verify", "refs/heads/heygm/task-1")).toThrow();
     run(repo, "config", "--unset-all", "remote.origin.pushurl");
-    const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+    const sent = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "" });
     run(repo, "remote", "set-url", "--push", "origin", former);
     await expect(forge.putIn(sent, head, undefined)).rejects.toMatchObject(refusal);
     expect(readMain(bare)).toBe(base);
@@ -250,9 +250,9 @@ describe("PlainGitForge", () => {
 
   it("takes a sent-up copy back on close, quietly when it is already gone", async () => {
     const { bare, forge } = plainHost();
-    const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+    const sent = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "" });
     await forge.close(sent);
-    expect(() => run(bare, "rev-parse", "--verify", "refs/heads/fm/task-1")).toThrow();
+    expect(() => run(bare, "rev-parse", "--verify", "refs/heads/heygm/task-1")).toThrow();
     await expect(forge.close(sent)).resolves.toBeUndefined();
   });
 
@@ -264,6 +264,6 @@ describe("PlainGitForge", () => {
       origin: "http://127.0.0.1:9/me/meter.git",
       host: { kind: "git", name: "127.0.0.1" },
     });
-    await expect(forge.changeFor("fm/task-1")).rejects.toMatchObject({ failure: "transient" });
+    await expect(forge.changeFor("heygm/task-1")).rejects.toMatchObject({ failure: "transient" });
   });
 });

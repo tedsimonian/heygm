@@ -5,12 +5,12 @@ import { CARD_MAX_ANSWERS } from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import { describe, expect, it } from "vitest";
 import {
-  setup as crewSetup,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
+  setup as studioSetup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { asAView } from "../askedFromAView";
 import { asTheCommand } from "../askedFromTheCommand";
 import { CardStore } from "../storage/cardStore";
@@ -21,18 +21,18 @@ import { CardDrafts } from "./cardDrafts";
 import { readOpenWork } from "./openWork";
 import { sourceFacts } from "./workShape";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// Intent (INF-5446, the captain's ask): "it would be cool if the answers you
+// Intent (the person's ask): "it would be cool if the answers you
 // selected on cards showed up on other devices too (like if you don't finish
-// the card completely)" - the first mate's computer keeps each open card's
+// the card completely)" - the GM's computer keeps each open card's
 // unsent picks, words and notes, merges two windows' changes by question,
 // and forgets them when the card closes.
 
 const card: Card = {
   id: "card-1",
   taskId: "task-1",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: "Choose how the export runs",
   meta: "helper 1",
@@ -110,7 +110,7 @@ describe("CardDrafts", () => {
     expect(taken.revision).toBe(3);
   });
 
-  // Intent (the captain's choice on this change's review: "Share the pick with
+  // Intent (the person's choice on this change's review: "Share the pick with
   // every window in this change"): the review button's model pick is part of
   // the card's draft, merged like a question and cleared back to Auto.
   it("keeps the review button's model pick, passes over a window's older one, and clears it back to Auto", () => {
@@ -156,8 +156,8 @@ describe("CardDrafts", () => {
   });
 
   it("keeps a draft only in its own table, where no agent, card record or export reads", async () => {
-    const crew = fakeCrewmate();
-    const h = crewSetup(crew);
+    const studio = fakeHelper();
+    const h = studioSetup(studio);
     const { taskId } = await h.supervisor.intake.commission({
       title: card.title,
       intent: intentOf("choose how the export runs"),
@@ -225,7 +225,7 @@ describe("CardDrafts", () => {
       reads.map(() => true),
     );
     expect(reads.filter(([read]) => canary(JSON.stringify(read ?? null)))).toEqual([]);
-    // Once the captain answers the card, its evidence and the answer a
+    // Once the person answers the card, its evidence and the answer a
     // later task builds on hold no draft either.
     h.supervisor.cards.resolve(shown, "go", "go");
     // The card's record, and the card's body as the answer a later task builds on.
@@ -247,7 +247,7 @@ describe("CardDrafts", () => {
     expect(answered.filter(([read]) => canary(JSON.stringify(read ?? null)))).toEqual([]);
   });
 
-  // INF-12482: words already sent came back in the card's field after a
+  // Words already sent came back in the card's field after a
   // restart within the window's pause, and rode the card's next choice.
   it("empties the words and notes a reply took, keeps the picks, and passes over a window's older words", () => {
     const { cards, drafts, pushed } = setup();
@@ -278,7 +278,7 @@ describe("CardDrafts", () => {
     // A window that had not heard the reply sends the words it held: the emptied field stays.
     const late = drafts.change(card.id, { since: 1, lifecycle: "opening-1", words });
     expect(late).toMatchObject({ draft: { words: "" }, passed: { words: true } });
-    // Having heard it, the captain's next words are taken.
+    // Having heard it, the person's next words are taken.
     const next = drafts.change(card.id, {
       since: 2,
       lifecycle: "opening-1",
@@ -302,8 +302,8 @@ describe("CardDrafts", () => {
   });
 
   it("empties the field's draft with a reply from a window or the phone, and keeps it for words sent from elsewhere", async () => {
-    const crew = fakeCrewmate();
-    const h = crewSetup(crew);
+    const studio = fakeHelper();
+    const h = studioSetup(studio);
     await h.supervisor.intake.commission({
       title: card.title,
       intent: intentOf("choose how the export runs"),
@@ -332,7 +332,7 @@ describe("CardDrafts", () => {
     const air = { view: "air-device" };
 
     typed();
-    // The captain's command, and a view that keeps no drafts, send words typed elsewhere.
+    // The person's command, and a view that keeps no drafts, send words typed elsewhere.
     asTheCommand(() => reply("Ship it as csv"));
     asAView(() => reply("Ship it as csv"), { ...air, changes: [] });
     expect(field()).toMatchObject({ words, notes: [note] });
@@ -344,7 +344,7 @@ describe("CardDrafts", () => {
     asAView(() => reply(words), { ...air, changes: [CARD_DRAFTS] });
     expect(field()).toMatchObject({ words: "", notes: [] });
     expect(
-      h.supervisor.cards.thread(shown.id).messages.filter((line) => line.who === "captain"),
+      h.supervisor.cards.thread(shown.id).messages.filter((line) => line.who === "person"),
     ).toHaveLength(4);
   });
 

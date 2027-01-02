@@ -1,4 +1,4 @@
-import { CARD_PLACE_NAMES, type CardPlace, shownToCaptain } from "@shared/cardPlace";
+import { CARD_PLACE_NAMES, type CardPlace, shownToPerson } from "@shared/cardPlace";
 import type { Card, CardAwaiting } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { cardPlaceOf } from "../src/core/orchestrator/cardPlace";
@@ -7,10 +7,10 @@ import { EndedCards } from "../src/core/orchestrator/endedCards";
 import { visibleCards } from "../src/renderer/src/app/stack";
 
 /**
- * INF-15559's approved plan, part 1: "every read gives an open card the same
+ * An approved plan, part 1: "every read gives an open card the same
  * place, and a card is on your stack, directly or inside a card on your
  * stack, exactly when the views' shared stack draws it, before a window's
- * own project focus." The captain's ask: "We need to be very clear about
+ * own project focus." The person's ask: "We need to be very clear about
  * which cards are actually visible by the user versus like it's put aside,
  * waiting."
  *
@@ -35,13 +35,13 @@ type State = {
 };
 type CardCase = (State & { row: boolean }) | { ended: true };
 
-const crewCard = (id: string, n: number): Card => ({
+const studioCard = (id: string, n: number): Card => ({
   id,
   taskId: `task-${n}`,
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: `Weekly reach export ${n} is ready`,
-  meta: "crewmate",
+  meta: "helper",
   body: "<p>The weekly reach export is drafted. Send it to the list?</p>",
   actions: [
     { id: "send", label: "Send it", default: true },
@@ -128,18 +128,18 @@ function readMix(holder: State | undefined, cases: CardCase[]): Reading[] {
     },
   );
   if (holder) {
-    const run: Card = { ...crewCard(RUN_CARD, 0), author: "host", taskId: undefined };
+    const run: Card = { ...studioCard(RUN_CARD, 0), author: "host", taskId: undefined };
     open.set(RUN_CARD, headOf(run, holder));
     holds.set(RUN_CARD, holdOf(run, holder));
   }
   cases.forEach((one, n) => {
-    const card = crewCard(`card-${n}`, n + 1);
+    const card = studioCard(`card-${n}`, n + 1);
     if ("ended" in one) {
       endedIds.add(card.id);
       ended.hold(card.id, {
         ...card,
         seen: true,
-        ended: { by: "crewmate", at: 9_000, line: "Ended" },
+        ended: { by: "helper", at: 9_000, line: "Ended" },
       } as Card);
       return;
     }
@@ -182,10 +182,10 @@ function judge(readings: Reading[], label: string): void {
       expect(drawn, where).toBe(false);
       const holder = byId.get(place.holder);
       expect(holder?.place, where).toEqual(place.holderPlace);
-      expect(shownToCaptain(place), where).toBe(holder?.drawn ?? false);
+      expect(shownToPerson(place), where).toBe(holder?.drawn ?? false);
       continue;
     }
-    expect(shownToCaptain(place), where).toBe(drawn);
+    expect(shownToPerson(place), where).toBe(drawn);
   }
 }
 
@@ -311,8 +311,8 @@ describe("a card's place against the views' stack", () => {
     expect(mixes).toBe(9 + 9 ** 2 + 9 ** 3 + 9 ** 4);
   });
 
-  // Tonight's case (INF-15559): the captain put aside the automation card
-  // whose one row was INF-13418's export card, and the first mate read the
+  // Tonight's case: the person put aside the automation card
+  // whose one row was an earlier task's export card, and the GM read the
   // row with no mark and called it on the stack.
   it("reads a row inside a put-aside automation card as inside it, put aside, and not shown", () => {
     const row = {
@@ -330,6 +330,6 @@ describe("a card's place against the views' stack", () => {
       holderPlace: { place: "aside" },
     });
     expect(export_?.drawn).toBe(false);
-    expect(shownToCaptain(export_?.place)).toBe(false);
+    expect(shownToPerson(export_?.place)).toBe(false);
   });
 });

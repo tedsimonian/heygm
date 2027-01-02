@@ -1,6 +1,6 @@
 /**
  * E of the issue #984 plan: a summary request runs past the 180-second
- * provider timeout a first mate's reply is sent with, and past the seat's
+ * provider timeout a GM's reply is sent with, and past the seat's
  * 8,192-token reply cap; and D's stop: once a conversation's summary failed
  * at the limit, nothing more it sends reaches the provider. The guard over
  * a real Pi runtime for the Codex service, on its loopback stand-in.
@@ -16,13 +16,13 @@ import {
   startCodexStandIn,
 } from "../../../tests/helpers/codexDialect";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { FIRSTMATE_MAX_OUTPUT_TOKENS } from "../orchestrator/seat";
+import { GM_MAX_OUTPUT_TOKENS } from "../orchestrator/seat";
 import { catalogRefreshesSettled } from "./modelRuntime";
 import { PI_PROVIDER_TIMEOUT_MS } from "./session";
 import { guardSummaries } from "./summaryLimit";
 import type { ModelRuntime } from "./types";
 
-const PROVIDER = "fm-codex-standin";
+const PROVIDER = "gm-codex-standin";
 const MODEL = "gpt-6.1-sol";
 
 let service: CodexStandIn | undefined;
@@ -70,7 +70,7 @@ it("sends a summary with the model's own allowance and ten minutes of timeout, a
   const { runtime: inner, sent, model } = await runtime();
   const guard = guardSummaries(inner);
   // The seat's model, as `boundedModel` caps it for every reply.
-  const seat = { ...model, maxTokens: FIRSTMATE_MAX_OUTPUT_TOKENS };
+  const seat = { ...model, maxTokens: GM_MAX_OUTPUT_TOKENS };
   await guard.runtime
     .streamSimple(seat, context, { cacheRetention: "none", timeoutMs: PI_PROVIDER_TIMEOUT_MS })
     .result();
@@ -80,10 +80,10 @@ it("sends a summary with the model's own allowance and ten minutes of timeout, a
     [model.maxTokens, 600_000],
     [undefined, 180_000],
   ]);
-  expect(model.maxTokens).toBeGreaterThan(FIRSTMATE_MAX_OUTPUT_TOKENS);
+  expect(model.maxTokens).toBeGreaterThan(GM_MAX_OUTPUT_TOKENS);
   expect(service?.requests.map((request) => request.maxOutputTokens)).toEqual([
     model.maxTokens,
-    FIRSTMATE_MAX_OUTPUT_TOKENS,
+    GM_MAX_OUTPUT_TOKENS,
   ]);
 });
 

@@ -4,13 +4,13 @@ import { type RecordBarInput, recordBarOf } from "./recordBar";
 import { isUnstartedWork, type TaskView } from "./tasks";
 
 /**
- * Which lifecycle moves a task allows now, and why not (FI3-1014 piece 4;
+ * Which lifecycle moves a task allows now, and why not (an earlier task;
  * docs/ui-plugins.md "A panel's cards"): the task record's own rule
  * (`recordBarOf`) for start, stop, continue and drop, and the task
  * service's guard for the board's queue and unqueue, said once here so a
  * panel that moves tasks reads the same answer the record's buttons and
  * the board give, from the task's typed fields alone. The host checks
- * again when a move runs (`inf:task:run`); this says what it would allow.
+ * again when a move runs (`gm:task:run`); this says what it would allow.
  *
  * Open, underway and dropped work has moves; a Done row, a decision, a
  * question and an ordinary operation has none. An outstanding required action
@@ -33,17 +33,17 @@ function keyList(keys: readonly string[]): string {
 
 export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
   if (task.requiredAction && task.status === "open") {
-    const captainOwns = no("This action waits for you, not a helper.");
+    const personOwns = no("This action waits for you, not a helper.");
     return {
       "answer-done": no("This is not an answer task."),
       "dismiss-question": no("This is not a question."),
-      "start-task": captainOwns,
-      "start-again": captainOwns,
-      "stop-task": captainOwns,
-      "continue-task": captainOwns,
+      "start-task": personOwns,
+      "start-again": personOwns,
+      "stop-task": personOwns,
+      "continue-task": personOwns,
       "drop-task": no("Ask your GM to cancel this action with a reason."),
-      "queue-task": captainOwns,
-      "unqueue-task": captainOwns,
+      "queue-task": personOwns,
+      "unqueue-task": personOwns,
       "show-card":
         task.requiredAction.state === "blocked" ? no("Its prerequisites have not finished.") : OK,
     };
@@ -70,12 +70,11 @@ export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
 
   const starting = bar?.next === "starting";
   const heldStart = no("It is starting.");
-  const withFirstmate =
-    task.status === "open" && task.firstmate === "handed" ? no(m.taskMoveWithFirstmate()) : null;
+  const withGm = task.status === "open" && task.gm === "handed" ? no(m.taskMoveWithGm()) : null;
   const start: TaskMoveAllowance = starting
     ? heldStart
-    : withFirstmate
-      ? withFirstmate
+    : withGm
+      ? withGm
       : bar?.next === "start" || bar?.next === "try-again"
         ? bar.blocked
           ? no(`${keyList(task.blockedBy)} must finish first.`)
@@ -100,7 +99,7 @@ export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
   const resume: TaskMoveAllowance =
     bar?.next === "continue" ? OK : no("Only interrupted work continues.");
 
-  // The one drop keeps open parts planned (INF-3169's piece 4).
+  // The one drop keeps open parts planned.
   const drop: TaskMoveAllowance =
     bar?.end === "drop-task"
       ? OK
@@ -108,13 +107,13 @@ export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
         ? no("It has started. Stopping it drops it and keeps a copy of its work.")
         : no("It cannot be dropped from here.");
 
-  // Started work goes back to the backlog with its work kept, and only Start picks it up (INF-2062).
+  // Started work goes back to the backlog with its work kept, and only Start picks it up.
   const underway = task.status === "active";
   const inBacklog = underway && task.backlogSince !== undefined;
   const queueGuard: TaskMoveAllowance | null = starting
     ? heldStart
-    : withFirstmate
-      ? withFirstmate
+    : withGm
+      ? withGm
       : underway
         ? null
         : !unstarted

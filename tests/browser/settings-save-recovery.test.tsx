@@ -15,12 +15,12 @@ import { openSize, openWindow } from "./window";
  * choice (docs/subscriptions-tab.md, "Action failures"): each saved view has
  * one ordered writer, a control shows the confirmed value until the core's
  * answer, and a refusal re-reads the saved view; Your panels, the sharing
- * switches, the first mate model and account edits each use that boundary.
+ * switches, the GM model and account edits each use that boundary.
  * The same choice made again saves, and reopening Settings reads what is
  * saved. The refusals are the story's own: the window hears each as Electron
  * hands it a handler's thrown error, wrapped in the remote method's name,
  * and the preload's reader keeps only the reason
- * (src/preload/readableRequest.ts). One window, as the captain keeps one:
+ * (src/preload/readableRequest.ts). One window, as the person keeps one:
  * General first, then Intelligence.
  */
 
@@ -94,21 +94,21 @@ async function closeSettings() {
 
 /** The panels switch and Diagnostics, as the core keeps them. */
 function answerGeneral(bridge: FakeBridge, home: Answers, refuse: Refusals) {
-  const preferences = home["inf:shell:preferences"];
-  const sharingRead = home["inf:settings:sharing:get"];
+  const preferences = home["gm:shell:preferences"];
+  const sharingRead = home["gm:settings:sharing:get"];
   if (!preferences || typeof preferences === "function") throw new Error("No preferences");
   if (!sharingRead || typeof sharingRead === "function") throw new Error("No sharing");
   let saved = preferences;
   let sharing = sharingRead;
-  bridge.answer("inf:shell:preferences", () => saved);
-  bridge.answer("inf:settings:panels:set", async (enabled) => {
-    await refuse.check("inf:settings:panels:set");
-    saved = { ...saved, panels: { enabled, offReason: enabled ? null : "captain" } };
+  bridge.answer("gm:shell:preferences", () => saved);
+  bridge.answer("gm:settings:panels:set", async (enabled) => {
+    await refuse.check("gm:settings:panels:set");
+    saved = { ...saved, panels: { enabled, offReason: enabled ? null : "person" } };
     return saved.panels;
   });
-  bridge.answer("inf:settings:sharing:get", () => sharing);
-  bridge.answer("inf:settings:sharing:set", async (channel, enabled) => {
-    await refuse.check("inf:settings:sharing:set");
+  bridge.answer("gm:settings:sharing:get", () => sharing);
+  bridge.answer("gm:settings:sharing:set", async (channel, enabled) => {
+    await refuse.check("gm:settings:sharing:set");
     sharing =
       channel === "diagnostics"
         ? { ...sharing, diagnostics: { ...sharing.diagnostics, enabled } }
@@ -160,12 +160,12 @@ function answerIntelligence(bridge: FakeBridge, refuse: Refusals) {
     ],
   };
   const pool: PiModelRefView[] = Object.keys(starters).map((id) => ({ provider: CODEX, id }));
-  bridge.answer("inf:accounts:list", () => accounts);
-  bridge.answer("inf:quota:snapshot", snapshot);
+  bridge.answer("gm:accounts:list", () => accounts);
+  bridge.answer("gm:quota:snapshot", snapshot);
   // Opening Subscriptions asks the home for any allowance read only on a press; it has none new.
-  bridge.answer("inf:quota:opened", snapshot);
-  bridge.answer("inf:models:available", pool);
-  bridge.answer("inf:models:slots", {
+  bridge.answer("gm:quota:opened", snapshot);
+  bridge.answer("gm:models:available", pool);
+  bridge.answer("gm:models:slots", {
     models: pool.map(({ provider, id }) => ({
       provider,
       providerLabel: providerLabel(provider),
@@ -177,9 +177,9 @@ function answerIntelligence(bridge: FakeBridge, refuse: Refusals) {
     usingDefaults: true,
   });
   let seat: PiModelRefView | null = null;
-  bridge.answer("inf:settings:firstmate-model:get", () => seat);
-  bridge.answer("inf:settings:firstmate-model:set", async (model) => {
-    await refuse.check("inf:settings:firstmate-model:set");
+  bridge.answer("gm:settings:gm-model:get", () => seat);
+  bridge.answer("gm:settings:gm-model:set", async (model) => {
+    await refuse.check("gm:settings:gm-model:set");
     seat = model;
     return seat;
   });
@@ -191,23 +191,23 @@ function answerIntelligence(bridge: FakeBridge, refuse: Refusals) {
     });
     return { ok: true as const };
   };
-  bridge.answer("inf:accounts:set-enabled", async (id, enabled) => {
-    await refuse.check("inf:accounts:set-enabled");
+  bridge.answer("gm:accounts:set-enabled", async (id, enabled) => {
+    await refuse.check("gm:accounts:set-enabled");
     return edit(id, (account) => ({ ...account, enabled }));
   });
-  bridge.answer("inf:accounts:rename", async (id, label) => {
-    await refuse.check("inf:accounts:rename");
+  bridge.answer("gm:accounts:rename", async (id, label) => {
+    await refuse.check("gm:accounts:rename");
     return edit(id, (account) => ({ ...account, label }));
   });
-  bridge.answer("inf:accounts:pin", async (providerId, id) => {
-    await refuse.check("inf:accounts:pin");
+  bridge.answer("gm:accounts:pin", async (providerId, id) => {
+    await refuse.check("gm:accounts:pin");
     accounts = accounts.map((account) =>
       account.providerId === providerId ? { ...account, pinned: account.id === id } : account,
     );
     return { ok: true };
   });
-  bridge.answer("inf:accounts:remove", async (id) => {
-    await refuse.check("inf:accounts:remove");
+  bridge.answer("gm:accounts:remove", async (id) => {
+    await refuse.check("gm:accounts:remove");
     return edit(id, () => null);
   });
 }
@@ -228,29 +228,29 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
   {
     await openSettings("keep-open");
     await expect.poll(() => checked("your-panels")).toBe("true");
-    refuse.refuseNext("inf:settings:panels:set", REFUSAL, true);
+    refuse.refuseNext("gm:settings:panels:set", REFUSAL, true);
     await userEvent.click(switchOf("your-panels") as HTMLElement);
     await expect.poll(() => held("your-panels")).toBe(true);
     refuse.release();
     await expectRefusal(() => alertOf("your-panels"));
     expect(checked("your-panels")).toBe("true");
-    expect(bridge.requests("inf:settings:panels:set")).toEqual([[false]]);
+    expect(bridge.requests("gm:settings:panels:set")).toEqual([[false]]);
     await userEvent.click(switchOf("your-panels") as HTMLElement);
     await expect.poll(() => checked("your-panels")).toBe("false");
     await expect.poll(() => alertOf("your-panels")).toBeNull();
-    expect(bridge.requests("inf:settings:panels:set")).toEqual([[false], [false]]);
+    expect(bridge.requests("gm:settings:panels:set")).toEqual([[false], [false]]);
 
     const before = (await bridge.api.settings.getSharing()).diagnostics.enabled;
     await openSettingsPlace("privacy");
     await expect.poll(() => checked("diagnostics")).toBe(String(before));
-    refuse.refuseNext("inf:settings:sharing:set");
+    refuse.refuseNext("gm:settings:sharing:set");
     await userEvent.click(switchOf("diagnostics") as HTMLElement);
     await expectRefusal(() => alertOf("diagnostics"));
     expect(checked("diagnostics")).toBe(String(before));
     await userEvent.click(switchOf("diagnostics") as HTMLElement);
     await expect.poll(() => checked("diagnostics")).toBe(String(!before));
     await expect.poll(() => alertOf("diagnostics")).toBeNull();
-    expect(bridge.requests("inf:settings:sharing:set")).toEqual([
+    expect(bridge.requests("gm:settings:sharing:set")).toEqual([
       ["diagnostics", !before],
       ["diagnostics", !before],
     ]);
@@ -263,10 +263,10 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     await closeSettings();
   }
 
-  // Section: Firstmate model and account edit refusals keep what is saved and say why.
+  // Section: GM model and account edit refusals keep what is saved and say why.
   {
     await openSettings("ai");
-    const picker = () => row("firstmate-model")?.querySelector<HTMLSelectElement>("select") ?? null;
+    const picker = () => row("gm-model")?.querySelector<HTMLSelectElement>("select") ?? null;
     await expect.poll(() => picker()?.disabled).toBe(false);
     await expect.poll(() => picker()?.options.length ?? 0).toBeGreaterThan(1);
     const pick = [...(picker()?.options ?? [])].find(
@@ -274,17 +274,17 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     )?.value;
     if (!pick) throw new Error("The account offers no GM model");
     expect(picker()?.value).toBe("");
-    refuse.refuseNext("inf:settings:firstmate-model:set", REFUSAL, true);
+    refuse.refuseNext("gm:settings:gm-model:set", REFUSAL, true);
     await userEvent.selectOptions(picker() as HTMLSelectElement, pick);
     await expect.poll(() => picker()?.disabled).toBe(true);
     refuse.release();
-    await expectRefusal(() => alertOf("firstmate-model"));
+    await expectRefusal(() => alertOf("gm-model"));
     await expect.poll(() => picker()?.value).toBe("");
     await userEvent.selectOptions(picker() as HTMLSelectElement, pick);
     await expect.poll(() => picker()?.value).toBe(pick);
-    await expect.poll(() => alertOf("firstmate-model")).toBeNull();
+    await expect.poll(() => alertOf("gm-model")).toBeNull();
     const chosen = parseOfferingKey(pick);
-    expect(bridge.requests("inf:settings:firstmate-model:set")).toEqual([[chosen], [chosen]]);
+    expect(bridge.requests("gm:settings:gm-model:set")).toEqual([[chosen], [chosen]]);
 
     await openSettingsPlace("accounts");
     const accountRow = () =>
@@ -306,7 +306,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
       changed: () => Promise<void>;
     }[] = [
       {
-        channel: "inf:accounts:set-enabled",
+        channel: "gm:accounts:set-enabled",
         act: () => choose(m.settingsMenuPaused(), "menuitemcheckbox"),
         unchanged: async () => {
           expect(accountRow()?.hasAttribute("data-paused")).toBe(false);
@@ -316,7 +316,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
         },
       },
       {
-        channel: "inf:accounts:rename",
+        channel: "gm:accounts:rename",
         act: async () => {
           await choose("Rename", "menuitem");
           const name = page
@@ -341,19 +341,19 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
         },
       },
       {
-        channel: "inf:accounts:pin",
+        channel: "gm:accounts:pin",
         act: () => choose(/^Prefer for helper work/, "menuitemcheckbox"),
         unchanged: async () => {
-          expect(accountRow()?.querySelectorAll("[data-crew-preferred]")).toHaveLength(0);
+          expect(accountRow()?.querySelectorAll("[data-studio-preferred]")).toHaveLength(0);
         },
         changed: async () => {
           await expect
-            .poll(() => accountRow()?.querySelectorAll("[data-crew-preferred]").length)
+            .poll(() => accountRow()?.querySelectorAll("[data-studio-preferred]").length)
             .toBe(1);
         },
       },
       {
-        channel: "inf:accounts:remove",
+        channel: "gm:accounts:remove",
         act: () => choose("Disconnect", "menuitem"),
         unchanged: async () => {
           await expect.element(accountRow() as HTMLElement).toBeVisible();

@@ -1,10 +1,10 @@
 import type { TaskEventKind } from "../../src/shared/tasks";
 
 /**
- * What a crewmate spawned in the scratch project leaves on its task's
+ * What a helper spawned in the scratch project leaves on its task's
  * timeline before anything its first turn does, in order: the row, the
- * captain's ask that caused the spawn (its answer returns before the start
- * runs, INF-3060), the dispatch, the dispatch's line about its working copy
+ * person's ask that caused the spawn (its answer returns before the start
+ * runs), the dispatch, the dispatch's line about its working copy
  * (the warm worktree pool) and the pinned first-turn brief
  * (`TaskService.recordBrief`). The scratch project has no lockfile,
  * so no install line joins it. The journeys that read a task's timeline

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { homeAt, stops } from "../../../tests/helpers/computersHome";
 import { seedTask } from "../tasks/seedTask";
 
-// INF-17219: "A task write that changes nothing the computers list shows no
+// "A task write that changes nothing the computers list shows no
 // longer reads every project and rebuilds that list on the main thread, and a
 // burst of task writes rebuilds it at most once ... with the list still right
 // after each change." The rule, in one sentence: once a turn's task writes are
@@ -125,11 +125,11 @@ function world() {
       if (!task) return;
       made += 1;
       task.title = `Chart the harbour ${made}`;
-      tasks.updateFields(task.id, { title: task.title }, "captain");
+      tasks.updateFields(task.id, { title: task.title }, "person");
     },
     "nothing-listed": () => {
       made += 1;
-      tasks.updateFields("here", { title: `Chart the harbour ${made}` }, "captain");
+      tasks.updateFields("here", { title: `Chart the harbour ${made}` }, "person");
     },
     "reach-moves": () => {
       inReach = !inReach;

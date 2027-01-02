@@ -155,7 +155,7 @@ export class VoiceHelper {
 /**
  * What the shell's broadcast of every dictation change does to the voice
  * helper: Dictation off ends it, however it was turned off - this window,
- * the first mate, a panel or another computer - so a pass still running
+ * the GM, a panel or another computer - so a pass still running
  * stops using the graphics card or processor (#1686); the next press with
  * Dictation on starts a fresh one.
  */
@@ -163,7 +163,7 @@ export function endsOnDictationOff(
   helper: Pick<VoiceHelper, "release">,
 ): (channel: string, payload: unknown) => void {
   return (channel, payload) => {
-    if (channel === "inf:settings:dictation" && !(payload as DictationSettings).enabled)
+    if (channel === "gm:settings:dictation" && !(payload as DictationSettings).enabled)
       helper.release();
   };
 }

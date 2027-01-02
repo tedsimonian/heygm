@@ -38,12 +38,12 @@ describe("task feed updates", () => {
     ["dispatched", null, "Started"],
     ["report", null, "Reported: The update itself."],
     ["report", { summary: "The chosen headline." }, "Reported: The chosen headline."],
-    // INF-14703: a crewmate's task that fails closes, so nobody is told to try again.
+    // A helper's task that fails closes, so nobody is told to try again.
     ["failed", null, "Failed: something went wrong - your GM is told"],
-    // INF-14709: a failure on a task that lives on, which the honest retry did not
-    // take, tells the first mate too, so it never asks anyone to try again.
+    // A failure on a task that lives on, which the honest retry did not
+    // take, tells the GM too, so it never asks anyone to try again.
     ["failed", { fatal: false }, "Problem: something went wrong - your GM is told"],
-    // INF-14931: a named line the honest retry did not take says who heard it too.
+    // A named line the honest retry did not take says who heard it too.
     [
       "failed",
       { fatal: false, error: "Connection error." },
@@ -56,13 +56,13 @@ describe("task feed updates", () => {
     ],
     ["landed", null, "Merged"],
     ["merged", null, "Merged"],
-    // INF-1845: the merge's own line, the change and where it went in.
+    // The merge's own line, the change and where it went in.
     ["merged", { line: "Merged #709 on GitHub" }, "Merged #709 on GitHub"],
     ["status", { container: true, reason: "finished" }, "Done: everything under it is finished"],
     ["status", { container: true, reason: "cancelled" }, "Stopped: nothing under it went ahead"],
     ["status", { reason: "answered", basisOf: "FM3K-43" }, "Answered: The update itself."],
     ["status", { reason: "answered", waitedOnBy: "FM3K-43" }, "Answered: The update itself."],
-    // INF-1845: the captain's choice on an answer's card, never "Updated: chose".
+    // The person's choice on an answer's card, never "Updated: chose".
     [
       "status",
       { reason: "answered", choice: "Approve and build" },
@@ -122,7 +122,7 @@ describe("task feed updates", () => {
   });
 
   it.each([
-    "fm/task-42 is the branch to keep.",
+    "heygm/task-42 is the branch to keep.",
     "src/index.ts contains the fix.",
     "pnpm test passed.",
     "iOS is the target.",
@@ -143,20 +143,20 @@ describe("task feed updates", () => {
     );
   });
 
-  // INF-14703: a program's task has no crewmate; its failure goes to whoever started the program.
+  // A program's task has no helper; its failure goes to whoever started the program.
   it("says only that a program's task failed, never who is told or to try again", () => {
     expect(taskFeedLine({ ...record, assignee: null }, event("failed"))?.text).toBe(
       "Failed: something went wrong",
     );
-    // INF-14931: a named line too, which keeps what happened and drops its ask.
+    // A named line too, which keeps what happened and drops its ask.
     expect(
       taskFeedLine({ ...record, assignee: null }, event("failed", { error: "fetch failed" }))?.text,
     ).toBe("Failed: could not reach the provider");
   });
 
-  // INF-14709: a task that goes back to the queue loses its assignee, but the first
-  // mate still heard the failure its crewmate's turn left.
-  it("keeps naming the first mate on a Problem line once its task went back to the queue", () => {
+  // A task that goes back to the queue loses its assignee, but the
+  // GM still heard the failure its helper's turn left.
+  it("keeps naming the GM on a Problem line once its task went back to the queue", () => {
     expect(
       taskFeedLine({ ...record, assignee: null }, event("failed", { fatal: false }))?.text,
     ).toBe("Problem: something went wrong - your GM is told");
@@ -174,7 +174,7 @@ describe("task feed updates", () => {
     ).toBe("Updated: The update itself.");
   });
 
-  // INF-1845, the captain's "stay consistent with desktop": a finished report is followed by Finished.
+  // The person's "stay consistent with desktop": a finished report is followed by Finished.
   it("leaves a finished report off the feed, and keeps one that is not", () => {
     expect(
       taskFeedLine(record, event("report", { summary: "All done.", finished: true })),
@@ -184,7 +184,7 @@ describe("task feed updates", () => {
     );
   });
 
-  // INF-1845: a merge that left the project's folder behind still says so, as a warning.
+  // A merge that left the project's folder behind still says so, as a warning.
   it("paints a folder a merge left behind as a warning", () => {
     expect(
       taskFeedLine(record, event("note", { feedLine: true, folderRefresh: { cause: "dirty" } }))
@@ -200,9 +200,9 @@ describe("task feed updates", () => {
   });
 });
 
-// INF-3486: a computer that controls the first mate names the first mate's
+// A computer that controls the GM names the GM's
 // computer where its own words say this computer, so the feed says which
-// lines are its own words - never a crewmate's report or the captain's turn.
+// lines are its own words - never a helper's report or the person's turn.
 // Outside issue #1393: a custom connection's refused turn reads what the server objected to.
 describe("a refused turn's server reason on the feed", () => {
   afterEach(() => setCurrentLanguage("en"));
@@ -229,8 +229,8 @@ describe("a refused turn's server reason on the feed", () => {
   });
 });
 
-describe("the first mate's own words on the feed", () => {
-  it("marks every line the first mate's computer wrote, and leaves the captain's and a crewmate's words unmarked", () => {
+describe("the GM's own words on the feed", () => {
+  it("marks every line the GM's computer wrote, and leaves the person's and a helper's words unmarked", () => {
     const db = freshDatabase();
     try {
       const tasks = new TaskService({ db, strict: true });
@@ -248,12 +248,12 @@ describe("the first mate's own words on the feed", () => {
       const joined = deviceJoinedLine({ name: "MacBook Air", kind: "view" });
       activity.record({ kind: "info", text: runsOnLine("harbour-site", null, true) });
       activity.record({ kind: "info", text: joined });
-      const captain = feedLineFrom({
+      const person = feedLineFrom({
         type: "user_turn",
         text: `Keep the harbour site on ${HERE.this}.`,
       });
-      if (!captain) throw new Error("The user's turn writes a feed line");
-      activity.record(captain);
+      if (!person) throw new Error("The user's turn writes a feed line");
+      activity.record(person);
 
       const lines = recentFeed(tasks, activity, 20).map(({ text, event, saidHere }) => ({
         text,
@@ -265,7 +265,7 @@ describe("the first mate's own words on the feed", () => {
           { text: refused, event: "note", saidHere: true },
           { text: runsOnLine("harbour-site", null, true), event: undefined, saidHere: true },
           { text: joined, event: undefined, saidHere: true },
-          { text: captain.text, event: undefined, saidHere: undefined },
+          { text: person.text, event: undefined, saidHere: undefined },
           {
             text: `Reported: The form is filled in on ${HERE.this} and waits for the user's sign-in.`,
             event: "report",

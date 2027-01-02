@@ -197,7 +197,7 @@ it.each(["unchanged", "changed", "clash"] as const)(
         forgeFor: () => forge,
         ticker: { now: () => AT, register: () => () => {} },
         presentations: { batchRegion: vi.fn(), batchSubject: () => undefined },
-        firstmate: () => undefined,
+        gm: () => undefined,
         note: () => {},
         late: () => ({
           settling: {
@@ -430,7 +430,7 @@ function approvedStack() {
 }
 
 /**
- * Replays one order of steps on real repositories and the real record: the parent's crewmate
+ * Replays one order of steps on real repositories and the real record: the parent's helper
  * rebases onto the moved default branch (R), pushes (P) or commits past its rebased version
  * without pushing (X); the check watch reads the version pushed (C) or the working copy (U); the
  * repair is declared (D); the parent is put back in line (E); the kept merge reads the working

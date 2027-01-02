@@ -7,7 +7,7 @@
  * task waits for that sign-in; the one the host's own refusal raised under
  * the same id stays (docs/forge.md, "Dispatch-time sign-in refusal").
  *
- * The real supervisor through the crew harness; the refusal is git's own
+ * The real supervisor through the studio harness; the refusal is git's own
  * words through the real classifier (`forgeAuthRequired`).
  */
 import type { Card } from "@shared/cards";
@@ -15,17 +15,17 @@ import { accountWaitTarget } from "@shared/forgeAccounts";
 import { forgeSignInCardId } from "@shared/forges";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { TaskService } from "../tasks/taskService";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const CARD = forgeSignInCardId("github.com");
 
@@ -76,8 +76,8 @@ type TaskState = "new" | "held" | "started" | "dropped";
 type Model = { A: TaskState; B: TaskState; refused: boolean };
 /**
  * hold: its first start is refused for want of the sign-in. retry: the
- * captain's Start is refused again. start: the captain's Start goes through.
- * drop: the first mate drops it. refuse: GitHub refuses the sign-in on file.
+ * person's Start is refused again. start: the person's Start goes through.
+ * drop: the GM drops it. refuse: GitHub refuses the sign-in on file.
  */
 type Event = `${"hold" | "retry" | "start" | "drop"}${Name}` | "refuse";
 
@@ -163,7 +163,7 @@ async function apply(
   else {
     if (kind === "retry")
       vi.mocked(ctx.workspace.createTaskWorktree).mockRejectedValueOnce(gitRefusal());
-    await ctx.supervisor.starts.startQueuedNow(id, { audience: "captain", direct: true });
+    await ctx.supervisor.starts.startQueuedNow(id, { audience: "person", direct: true });
   }
   await tick();
   const record = ctx.tasks.get(id);
@@ -182,7 +182,7 @@ async function reset(ctx: Harness, ids: Partial<Record<Name, string>>): Promise<
     const status = ctx.tasks.get(id)?.status;
     if (status === "open") drop(ctx, id);
     if (status === "active")
-      await ctx.supervisor.settling.settle.settleTask(id, "discard", undefined, "captain");
+      await ctx.supervisor.settling.settle.settleTask(id, "discard", undefined, "person");
   }
   // What the host does when the sign-in on file goes away (`homeForges` on none).
   ctx.supervisor.cards.hostCards.clearAuthDecisionCard(CARD);
@@ -192,8 +192,8 @@ async function reset(ctx: Harness, ids: Partial<Record<Name, string>>): Promise<
 
 describe("the sign-in card a waiting task raised", () => {
   it("comes down once the waiting task is dropped for local work, and stays down after a restart (#2089)", async () => {
-    const crewmate = fakeCrewmate();
-    const ctx = setup(crewmate);
+    const helper = fakeHelper();
+    const ctx = setup(helper);
     const waiting = await heldForSignIn(ctx, "website");
     expect(signInCard(ctx)?.title).toBe("Sign in to GitHub");
     const { taskId: local } = await ctx.supervisor.intake.commission({
@@ -204,9 +204,9 @@ describe("the sign-in card a waiting task raised", () => {
     drop(ctx, waiting, local);
     await tick();
     expect(signInCard(ctx)).toBeUndefined();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
-    await ctx.supervisor.settling.settle.settleTask(local, "land", undefined, "captain");
+    await ctx.supervisor.settling.settle.settleTask(local, "land", undefined, "person");
     await tick();
     expect(ctx.tasks.get(local)?.status).toBe("done");
     expect(signInCard(ctx)).toBeUndefined();
@@ -214,7 +214,7 @@ describe("the sign-in card a waiting task raised", () => {
     ctx.supervisor.disposeAll();
     const fresh = reboot(
       { paths: ctx.paths, db: ctx.db, workspace: ctx.workspace },
-      vi.fn(async () => fakeCrewmate()),
+      vi.fn(async () => fakeHelper()),
       { tasks: new TaskService({ db: ctx.db, strict: true }) },
     );
     await tick();
@@ -223,7 +223,7 @@ describe("the sign-in card a waiting task raised", () => {
   });
 
   it("stays while another task still waits for the same sign-in", async () => {
-    const ctx = setup(fakeCrewmate());
+    const ctx = setup(fakeHelper());
     const first = await heldForSignIn(ctx, "website");
     await heldForSignIn(ctx, "docs");
     drop(ctx, first);
@@ -232,7 +232,7 @@ describe("the sign-in card a waiting task raised", () => {
   });
 
   it("turns into Sign in again when GitHub refuses the sign-in on file, and stays once no task waits", async () => {
-    const ctx = setup(fakeCrewmate());
+    const ctx = setup(fakeHelper());
     const waiting = await heldForSignIn(ctx, "website");
     hostRefusesSignIn(ctx);
     drop(ctx, waiting);
@@ -253,7 +253,7 @@ describe("the sign-in card a waiting task raised", () => {
   it.each(OPENINGS)(
     "with no sign-out, is up exactly while a task waits or GitHub refused the sign-in, over every order opening %s",
     async (first) => {
-      const ctx = setup(fakeCrewmate());
+      const ctx = setup(fakeHelper());
       for (const events of ORDERS.filter((events) => opening(events) === first)) {
         const ids: Partial<Record<Name, string>> = {};
         let state: Model = { A: "new", B: "new", refused: false };
@@ -279,7 +279,7 @@ describe("the sign-in card a waiting task raised", () => {
   // action id as the refusal's: one is a waiting task's only where no
   // sign-in is on file, since a refusal needs one.
   it("takes down a card saved before its mark once no task waits and no sign-in is on file", async () => {
-    const first = setup(fakeCrewmate());
+    const first = setup(fakeHelper());
     await heldForSignIn(first, "website");
     const raised = first.supervisor.cards.get(CARD);
     if (!raised) throw new Error("the refused start raises the card");
@@ -290,7 +290,7 @@ describe("the sign-in card a waiting task raised", () => {
     first.supervisor.disposeAll();
 
     for (const onFile of [false, true]) {
-      const ctx = setup(fakeCrewmate(), { savedCards: [saved] });
+      const ctx = setup(fakeHelper(), { savedCards: [saved] });
       ctx.supervisor.forgeSignInWaits.readsSignIns(() => onFile);
       await tick();
       expect(signInCard(ctx)?.title).toBe(onFile ? "Sign in to GitHub" : undefined);
@@ -300,7 +300,7 @@ describe("the sign-in card a waiting task raised", () => {
   // The review of several accounts on one host: a task waiting for one account raises a card
   // named for that account's number, which must come down the same way.
   it("for one of several accounts comes down once no task waits for that account", async () => {
-    const ctx = setup(fakeCrewmate());
+    const ctx = setup(fakeHelper());
     const target = accountWaitTarget("github.com", "7310442");
     const card = forgeSignInCardId(target);
     const hold = async (title: string) => {
@@ -310,7 +310,7 @@ describe("the sign-in card a waiting task raised", () => {
         startAfter: { at: Date.now() + 3_600_000 },
       });
       ctx.tasks.placement.setGate(taskId, {
-        kind: "captain",
+        kind: "person",
         ref: `forge-sign-in:${target}`,
         reason: "waiting for GitHub (octo-work) sign-in",
       });

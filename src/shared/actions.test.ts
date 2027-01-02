@@ -44,9 +44,9 @@ const inventoryFiles = [
 void inventoryFiles;
 
 describe("action permissions and channel parity", () => {
-  // The review of INF-4926's plan: a Windows PC's first mate adds no computer by its address, so
+  // The review of a plan: a Windows PC's GM adds no computer by its address, so
   // the address way's card there makes a link, while a Mac's opens the address form.
-  it("offers a link for the address way where the first mate's computer is a Windows PC", () => {
+  it("offers a link for the address way where the GM's computer is a Windows PC", () => {
     const invite = ACTIONS["device-invite"];
     expect(invite.offer?.({ how: "address" }, [], { platform: "darwin" })).toMatchObject({
       arrival: { addressForm: true },
@@ -57,7 +57,7 @@ describe("action permissions and channel parity", () => {
     expect(
       invite.offer?.({ how: "address", address: "sam@mini.local" }, [], { platform: "win32" }),
     ).toMatchObject({ arrival: { make: "link" } });
-    // The line the first mate reads recommends what its card there carries out: the address on a
+    // The line the GM reads recommends what its card there carries out: the address on a
     // Mac, the link on a Windows PC.
     expect(invite.lineOn?.("darwin")).toBe(invite.line);
     expect(invite.line).toContain("recommending the address");
@@ -65,7 +65,7 @@ describe("action permissions and channel parity", () => {
     expect(invite.lineOn?.("win32")).not.toContain("recommending the address");
   });
 
-  // INF-9920's spec, part 2: the first mate's add-a-computer card for a computer that only takes
+  // An earlier task's spec, part 2: the GM's add-a-computer card for a computer that only takes
   // work, or only controls, opens + A computer with only that switch on, whichever way was asked.
   it("offers + A computer with one switch on for a computer that only takes work or only controls", () => {
     const invite = ACTIONS["device-invite"];
@@ -91,8 +91,8 @@ describe("action permissions and channel parity", () => {
     expect(invite.line).toContain('pass can "work" or "control"');
   });
 
-  // INF-3116, answer A: the first mate only offers the app's Allow card for
-  // a private site; the captain's click on it adds the checked name.
+  // Answer A: the GM only offers the app's Allow card for
+  // a private site; the person's click on it adds the checked name.
   it("offers a private site on the app's Allow card, checked, and never one already listed", () => {
     const allow = ACTIONS["private-site-allow"];
     expect(allow.tier).toBe("hands");
@@ -115,7 +115,7 @@ describe("action permissions and channel parity", () => {
     ).toThrow("already on the private sites list");
   });
 
-  it("INF-1007: integration-add carries each named server kind into its sign-in form", () => {
+  it("integration-add carries each named server kind into its sign-in form", () => {
     const add = ACTIONS["integration-add"];
     const view = {
       integrations: [],
@@ -137,7 +137,7 @@ describe("action permissions and channel parity", () => {
       add.offer?.({ kind: "google", host: "code.example.com" }, view, { platform: "darwin" }),
     ).toThrow("host is used only");
   });
-  // INF-950: every action of a new connection, reads included, starts at Asks you.
+  // Every action of a new connection, reads included, starts at Asks you.
   it("integration-add's Connect card says each action, reads included, asks until Always allow, in the app's language", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "gitlab", name: "GitLab" }] };
@@ -162,7 +162,7 @@ describe("action permissions and channel parity", () => {
       decline: "今はしない",
     });
   });
-  // INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends".
+  // The person's answer "Reads and changes: HeyGM asks only before sends".
   it("integration-add's Connect card for Google says Google asks before reads and changes and HeyGM before each send", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "google", name: "Google" }] };
@@ -171,7 +171,7 @@ describe("action permissions and channel parity", () => {
       "Open Integrations to sign in to Google.",
     ]);
   });
-  it("INF-5348: integration-add for the inbox opens the HeyGM command's switch, never a server key form", () => {
+  it("integration-add for the inbox opens the HeyGM command's switch, never a server key form", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [] };
     const offer = add.offer?.({ kind: "inbox" }, view, { platform: "darwin" });
@@ -181,8 +181,8 @@ describe("action permissions and channel parity", () => {
     });
     expect(offer?.arrival).not.toHaveProperty("signIn");
   });
-  // The plan for web MCP sign-ins: the first mate's add of a server that
-  // asks for a sign-in opens no browser; its card hands the captain the
+  // The plan for web MCP sign-ins: the GM's add of a server that
+  // asks for a sign-in opens no browser; its card hands the person the
   // MCP form, filled in.
   it("integration-add for an MCP server opens the MCP form filled in, never a sign-in", () => {
     const add = ACTIONS["integration-add"];
@@ -214,8 +214,8 @@ describe("action permissions and channel parity", () => {
       ),
     ).toThrow("already added");
   });
-  // Part 1 of the approved Discord plan: the first mate's integration-add of Discord opens
-  // Discord's setup on a card, which takes the bot's token there and never from the first mate.
+  // Part 1 of the approved Discord plan: the GM's integration-add of Discord opens
+  // Discord's setup on a card, which takes the bot's token there and never from the GM.
   it("integration-add for Discord opens Discord's setup, also beside a bot already connected", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "discord", name: "Discord" }] };
@@ -243,7 +243,7 @@ describe("action permissions and channel parity", () => {
       add.offer?.({ kind: "discord", host: "discord.com" }, view, { platform: "darwin" }),
     ).toThrow("takes no host");
   });
-  // INF-8274's part 1: the first mate's integration-add of Slack opens Slack's setup on a card and never starts a sign-in.
+  // The GM's integration-add of Slack opens Slack's setup on a card and never starts a sign-in.
   it("integration-add for Slack's address opens Slack's setup by the name asked, never the MCP form or a sign-in", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "mcp", name: "MCP server" }] };
@@ -282,9 +282,9 @@ describe("action permissions and channel parity", () => {
       "decision model OpenRouter · jaredpalmer/kev-4b",
     );
   });
-  // The captain on the X change (INF-14497): "i thought we made a decision to
-  // separate google and X there" - the first mate deletes one kind as the Data rows do.
-  it("deletes one kind of content from outside when the first mate names it, and both when it names none", () => {
+  // The person on the X change: "i thought we made a decision to
+  // separate google and X there" - the GM deletes one kind as the Data rows do.
+  it("deletes one kind of content from outside when the GM names it, and both when it names none", () => {
     const action = ACTIONS["delete-outside"];
     const trail = (args: unknown[]) => action.trailOf?.(args, undefined, undefined) ?? {};
     const x = action.toRequest({ kind: "x" }, undefined, (path) => path);
@@ -299,7 +299,7 @@ describe("action permissions and channel parity", () => {
     expect(action.value.safeParse({ kind: "gmail" }).success).toBe(false);
   });
   it("sets or clears reasoning for one offering and served level through the catalog", () => {
-    const action = ACTIONS["crew-reasoning"];
+    const action = ACTIONS["studio-reasoning"];
     const choice = { key: "xai/grok-4", slot: "high" as const, level: "high" as const };
     expect(action.value.parse(choice)).toEqual(choice);
     expect(action.toRequest(choice, undefined, (path) => path)).toEqual([
@@ -317,49 +317,51 @@ describe("action permissions and channel parity", () => {
     expect(action.value.safeParse({ ...choice, level: "minimal" }).success).toBe(false);
   });
   it("projects the current default wash when a saved appearance predates that field", () => {
-    expect(ACTIONS["window-wash"].readValue({ theme: "dark", showCrewModelNames: true })).toEqual({
-      strength: DEFAULT_APPEARANCE.washStrength,
-    });
+    expect(ACTIONS["window-wash"].readValue({ theme: "dark", showStudioModelNames: true })).toEqual(
+      {
+        strength: DEFAULT_APPEARANCE.washStrength,
+      },
+    );
   });
-  // The captain's ask (INF-13224): crew labels show the model, the task key, a
+  // The person's ask: studio labels show the model, the task key, a
   // short title, or nothing, and a panel's older show-or-hide switch keeps working.
-  // The captain's later ask made Short title the default, so the switch shows it
+  // The person's later ask made Short title the default, so the switch shows it
   // when it turns labels back on, and keeps a model or key someone chose.
-  it("reads and saves each crew label choice, and keeps a chosen label through the panel switch", () => {
-    const labels = ACTIONS["crew-labels"];
-    const saved = { theme: "dark" as const, showCrewModelNames: true };
+  it("reads and saves each studio label choice, and keeps a chosen label through the panel switch", () => {
+    const labels = ACTIONS["studio-labels"];
+    const saved = { theme: "dark" as const, showStudioModelNames: true };
     expect(labels.readValue(saved)).toEqual({ label: "model" });
-    expect(labels.readValue({ ...saved, showCrewModelNames: false })).toEqual({ label: "off" });
-    expect(labels.readValue({ ...saved, crewLabels: "short" })).toEqual({ label: "short" });
+    expect(labels.readValue({ ...saved, showStudioModelNames: false })).toEqual({ label: "off" });
+    expect(labels.readValue({ ...saved, studioLabels: "short" })).toEqual({ label: "short" });
     expect(labels.toRequest({ label: "key" }, saved, (path) => path)).toEqual([
-      { ...saved, crewLabels: "key", showCrewModelNames: true },
+      { ...saved, studioLabels: "key", showStudioModelNames: true },
     ]);
     expect(labels.toRequest({ label: "off" }, saved, (path) => path)).toEqual([
-      { ...saved, crewLabels: "off", showCrewModelNames: false },
+      { ...saved, studioLabels: "off", showStudioModelNames: false },
     ]);
     expect(labels.value.safeParse({ label: "title" }).success).toBe(false);
-    expect(labels.done({ label: "short" })).toBe("crew labels show short titles");
+    expect(labels.done({ label: "short" })).toBe("studio labels show short titles");
 
-    const names = ACTIONS["crew-model-names"];
-    const short = { ...saved, crewLabels: "short" as const };
+    const names = ACTIONS["studio-model-names"];
+    const short = { ...saved, studioLabels: "short" as const };
     expect(names.readValue(short)).toEqual({ visible: true });
     expect(names.toRequest({ visible: true }, short, (path) => path)).toEqual([
-      { ...short, crewLabels: "short", showCrewModelNames: true },
+      { ...short, studioLabels: "short", showStudioModelNames: true },
     ]);
     expect(names.toRequest({ visible: false }, short, (path) => path)).toEqual([
-      { ...short, crewLabels: "off", showCrewModelNames: false },
+      { ...short, studioLabels: "off", showStudioModelNames: false },
     ]);
-    const model = { ...saved, crewLabels: "model" as const };
+    const model = { ...saved, studioLabels: "model" as const };
     expect(names.toRequest({ visible: true }, model, (path) => path)).toEqual([
-      { ...model, crewLabels: "model", showCrewModelNames: true },
+      { ...model, studioLabels: "model", showStudioModelNames: true },
     ]);
-    const off = { ...saved, showCrewModelNames: false };
+    const off = { ...saved, showStudioModelNames: false };
     expect(names.toRequest({ visible: true }, off, (path) => path)).toEqual([
-      { ...off, crewLabels: "short", showCrewModelNames: true },
+      { ...off, studioLabels: "short", showStudioModelNames: true },
     ]);
   });
   it("reads an appearance saved before the size control as 100%, and changes size alone", () => {
-    const saved = { theme: "light" as const, washStrength: 37, showCrewModelNames: false };
+    const saved = { theme: "light" as const, washStrength: 37, showStudioModelNames: false };
     expect(ACTIONS["window-size"].readValue(saved)).toEqual({ size: 100 });
     expect(ACTIONS["window-size"].toRequest({ size: 125 }, saved, (path) => path)).toEqual([
       { ...saved, size: 125 },
@@ -367,8 +369,8 @@ describe("action permissions and channel parity", () => {
     expect(ACTIONS["window-size"].done({ size: 125 })).toBe("window size 125%");
     expect(ACTIONS["window-size"].value.safeParse({ size: 120 }).success).toBe(false);
   });
-  // #430's approved plan: the first mate reaches the sizes below 100 the keys reach.
-  it("lets the first mate choose 80% and 90%, and names them in its line", () => {
+  // #430's approved plan: the GM reaches the sizes below 100 the keys reach.
+  it("lets the GM choose 80% and 90%, and names them in its line", () => {
     for (const size of [80, 90])
       expect(ACTIONS["window-size"].value.safeParse({ size }).success, `${size}`).toBe(true);
     expect(ACTIONS["window-size"].value.safeParse({ size: 70 }).success).toBe(false);
@@ -378,8 +380,8 @@ describe("action permissions and channel parity", () => {
     const action = ACTIONS["personal-resources"];
     expect(action.tier).toBe("asked");
     expect(action.area).toBe("intelligence");
-    expect(action.change).toBe("inf:settings:personal-resources:set");
-    expect(action.current).toBe("inf:settings:personal-resources:get");
+    expect(action.change).toBe("gm:settings:personal-resources:set");
+    expect(action.current).toBe("gm:settings:personal-resources:get");
     for (const enabled of [true, false]) {
       const value = { enabled };
       expect(action.value.parse(value)).toEqual(value);
@@ -393,7 +395,7 @@ describe("action permissions and channel parity", () => {
     expect(ACTIONS.notifications.done({ enabled: false })).toBe("notifications off");
     expect(ACTIONS.notifications.done({ enabled: true })).toBe("notifications on");
   });
-  // The approved plan for color themes (INF-6888, part 1): the theme line takes a built-in
+  // The approved plan for color themes: the theme line takes a built-in
   // theme's id, saves its base beside it, clears it for Dark or Light and refuses an unknown id.
   it("saves a built-in theme with its base, clears it for Dark or Light, and refuses an unknown id", () => {
     const action = ACTIONS.theme;
@@ -424,7 +426,7 @@ describe("action permissions and channel parity", () => {
       }),
     ).toBe("Activity moved to the right rail, top; hidden");
   });
-  // INF-5354: Settings → Intelligence's Restore, as the first mate asks it. The
+  // Settings → Intelligence's Restore, as the GM asks it. The
   // saved pins come only from the Off choice's migration (migrateAlwaysRoute),
   // which keeps the routing row in this shape.
   it("restores the saved model pins after the current ones, once each, and clears them", () => {
@@ -442,16 +444,16 @@ describe("action permissions and channel parity", () => {
       ),
     ).toThrow("No saved pins to restore.");
   });
-  // INF-5350 and INF-5339: what app_state reads of each line is only what its
+  // What app_state reads of each line is only what its
   // action needs, never the Diagnostics install ID, a live sign-in code, the
   // login at a computer's address or what an MCP server runs.
-  it("hands the first mate none of the captain's private values in any line's state", () => {
+  it("hands the GM none of the person's private values in any line's state", () => {
     const installId = "3f8e2a6c-9b1d-4e7f-a2c5-6d0b9e4f1a37";
     const userCode = "WDJB-MJHT";
     const login = "sam@mini.local";
     const runs = "npx -y @acme/notes-server --token-file /Users/sam/.notes-token";
     const views: Partial<Record<CoreInvokeChannel, unknown>> = {
-      "inf:settings:sharing:get": {
+      "gm:settings:sharing:get": {
         diagnostics: { enabled: true, installId, milestones: [], pending: [] },
         contribution: { enabled: false },
         termsPublished: false,
@@ -459,7 +461,7 @@ describe("action permissions and channel parity", () => {
         diagnosticsDestination: null,
         askPending: false,
       },
-      "inf:forges:list": {
+      "gm:forges:list": {
         signIns: [
           {
             host: "github.com",
@@ -479,10 +481,10 @@ describe("action permissions and channel parity", () => {
         },
         ended: null,
       },
-      "inf:devices:list": [
+      "gm:devices:list": [
         { id: "mini", kind: "mac", name: "Mac mini", remoteLogin: login, inReach: true },
       ],
-      "inf:integrations:list": {
+      "gm:integrations:list": {
         integrations: [
           {
             id: "notes",
@@ -520,7 +522,7 @@ describe("action permissions and channel parity", () => {
         (line) => line.change === channel,
       );
       if (!lines.length) continue;
-      // Every field of a claimed object or selector request, even one line's (INF-5354).
+      // Every field of a claimed object or selector request, even one line's.
       const fields = settingFields(invokeContract[channel].request);
       // A request's one line that names no fields owns the whole request.
       const whole = lines.length === 1 && !lines[0]?.fields;
@@ -553,13 +555,13 @@ describe("action permissions and channel parity", () => {
     const changing = HOST_INVOKE_CHANNELS.filter(
       (channel) => invokeContract[channel].effect === "change",
     );
-    // A window's own request a line claims, such as the key reminder, the first mate asks of that window.
+    // A window's own request a line claims, such as the key reminder, the GM asks of that window.
     const claimed = new Set<string>(ACTION_NAMES.map((name) => ACTIONS[name].change ?? ""));
     expect(unaccountedChanges(changing, claimed, HOST_ACTION_EXCEPTIONS)).toEqual([]);
     // A new window request that changes something is refused until it has its ground.
     expect(
-      unaccountedChanges([...changing, "inf:window:uncatalogued"], claimed, HOST_ACTION_EXCEPTIONS),
-    ).toEqual(["inf:window:uncatalogued"]);
+      unaccountedChanges([...changing, "gm:window:uncatalogued"], claimed, HOST_ACTION_EXCEPTIONS),
+    ).toEqual(["gm:window:uncatalogued"]);
   });
   it("names each excuse's ground from the closed set", () => {
     const fields = Object.values(ACTION_FIELD_EXCEPTIONS).flatMap((each) =>
@@ -567,21 +569,21 @@ describe("action permissions and channel parity", () => {
     );
     expect(groundlessExcuses({ ...ACTION_EXCEPTIONS, ...HOST_ACTION_EXCEPTIONS })).toEqual([]);
     expect(groundlessExcuses(Object.fromEntries(fields))).toEqual([]);
-    // "The captain's click" alone is no ground (INF-5354).
+    // "The person's click" alone is no ground.
     expect(
       groundlessExcuses({
-        "inf:app:quit": ["the user's click", "Ends the window's program"],
-        "inf:app:start-here": ["destructive", " "],
+        "gm:app:quit": ["the user's click", "Ends the window's program"],
+        "gm:app:start-here": ["destructive", " "],
       }),
-    ).toEqual(["inf:app:quit", "inf:app:start-here"]);
+    ).toEqual(["gm:app:quit", "gm:app:start-here"]);
   });
   it("rejects a new setting in every shared object channel until catalogued or named as an exception", () => {
     for (const channel of [
-      "inf:settings:appearance:set",
-      "inf:settings:layout:set",
-      "inf:presence:set",
-      "inf:settings:routing:set",
-      "inf:settings:decisions:set",
+      "gm:settings:appearance:set",
+      "gm:settings:layout:set",
+      "gm:presence:set",
+      "gm:settings:routing:set",
+      "gm:settings:decisions:set",
     ] as const) {
       const request = invokeContract[channel].request;
       const extended = request.def.items[0].extend({ uncatalogued: z.boolean() });
@@ -595,13 +597,13 @@ describe("action permissions and channel parity", () => {
       expect(
         uncoveredSettings(fields, claimed, {
           ...exceptions,
-          uncatalogued: ["consent", "Explicit captain-only control"],
+          uncatalogued: ["consent", "Explicit person-only control"],
         }),
       ).toEqual([]);
     }
   });
   it("refuses a new variant of a claimed union request until it has a line or a ground", () => {
-    const channel = "inf:secrets:action";
+    const channel = "gm:secrets:action";
     const claimed = ACTIONS["secret-end-read"].fields ?? [];
     const exceptions = ACTION_FIELD_EXCEPTIONS[channel];
     const extended = z.discriminatedUnion("kind", [
@@ -614,37 +616,37 @@ describe("action permissions and channel parity", () => {
     ]);
   });
   it("rejects an uncatalogued sharing choice on the existing selector channel", () => {
-    const selector = invokeContract["inf:settings:sharing:set"].request.def.items[0];
+    const selector = invokeContract["gm:settings:sharing:set"].request.def.items[0];
     const request = z.tuple([z.enum([...selector.options, "uncatalogued"]), z.boolean()]);
     const claimed = ACTION_NAMES.filter(
-      (name) => ACTIONS[name].change === "inf:settings:sharing:set",
+      (name) => ACTIONS[name].change === "gm:settings:sharing:set",
     ).flatMap((name) => ACTIONS[name].fields ?? []);
     expect(uncoveredSettings(settingFields(request), claimed)).toEqual(["uncatalogued"]);
   });
-  // INF-751, on the captain's ask to fix the rigidness: his choice relayed in
-  // a crewmate's report, or his message sent while a turn runs, reaches the
-  // first mate at a wake his own words did not begin, and still applies.
-  // INF-752: a judgment line is the first mate's at any wake too, on the
+  // On the person's ask to fix the rigidness: his choice relayed in
+  // a helper's report, or his message sent while a turn runs, reaches the
+  // GM at a wake his own words did not begin, and still applies.
+  // A judgment line is the GM's at any wake too, on the
   // reason it gives. Pausing, resuming and deleting a schedule are its
   // judgment, as making one is (docs/automation.md, "Drafts"); turning a
-  // draft on is asked. Keeping the captain's directions is its judgment
-  // too (INF-638).
-  it("takes asked, own-words and judgment lines at any wake with evidence, never the captain's own", () => {
+  // draft on is asked. Keeping the person's directions is its judgment
+  // too.
+  it("takes asked, own-words and judgment lines at any wake with evidence, never the person's own", () => {
     for (const name of ACTION_NAMES) {
       const line = ACTIONS[name];
-      expect(actionRefusal(line, { kind: "captain" })).toBeNull();
-      for (const wake of ["captain", "captain-choice", "scheduled", "other"] as const) {
-        expect(!!actionRefusal(line, { kind: "firstmate", wake, evidence: "asked" })).toBe(
+      expect(actionRefusal(line, { kind: "person" })).toBeNull();
+      for (const wake of ["person", "person-choice", "scheduled", "other"] as const) {
+        expect(!!actionRefusal(line, { kind: "gm", wake, evidence: "asked" })).toBe(
           line.tier === "hands" || line.tier === "yours",
         );
-        expect(actionRefusal(line, { kind: "firstmate", wake })).toBeTruthy();
+        expect(actionRefusal(line, { kind: "gm", wake })).toBeTruthy();
       }
     }
     expect(ACTION_NAMES.filter((name) => ACTIONS[name].tier === "judgment")).toEqual([
       "direction",
-      // INF-8894's approved plan, part 3: when to offer an allowance reader is the first mate's judgment.
+      // An approved plan, part 3: when to offer an allowance reader is the GM's judgment.
       "allowance-reader-offer",
-      // The captain's word on INF-4421: a held batch's Try again needs no word of theirs.
+      // The person's word on an earlier task: a held batch's Try again needs no word of theirs.
       "project-batch-answer",
       "automation-state",
       "automation-pause-all",
@@ -652,9 +654,9 @@ describe("action permissions and channel parity", () => {
     ]);
     expect(ACTIONS["automation-edit"].tier).toBe("asked");
   });
-  // INF-6925 finding 1: the first mate reads a rule's failing mark as
+  // The GM reads a rule's failing mark as
   // Settings shows it, from the same record.
-  it("hands the first mate an event rule's failing mark as Settings reads it", () => {
+  it("hands the GM an event rule's failing mark as Settings reads it", () => {
     const failing = { since: 1_795_000_000_000, reason: "The integration answered 401." };
     const value = ACTIONS["automation-edit"].readValue({
       state: "ready",
@@ -668,7 +670,7 @@ describe("action permissions and channel parity", () => {
           revision: 1,
           nextFire: null,
           lastFired: 1_794_990_000_000,
-          captainRequested: true,
+          personRequested: true,
           failing,
         },
       ],
@@ -679,7 +681,7 @@ describe("action permissions and channel parity", () => {
   });
 });
 
-// INF-333 F3/F4: the offered operation must describe the selected delivery path.
+// An earlier task F3/F4: the offered operation must describe the selected delivery path.
 it("offers counted downloads for another Mac and the local copy for another user here", () => {
   const device = {
     id: "mini",
@@ -713,8 +715,8 @@ it("offers counted downloads for another Mac and the local copy for another user
   expect(nudge).toContain(remoteLoginWords.updateLocalCopyOffer());
 });
 
-// INF-5635's plan, piece 3: Match sends a Mac the home's commit to build, asking once first;
-// the first mate's offer words it as the app's own card does, and refuses a computer that is not a Mac.
+// A plan, piece 3: Match sends a Mac the home's commit to build, asking once first;
+// the GM's offer words it as the app's own card does, and refuses a computer that is not a Mac.
 it("words a source target as the app's own card, and refuses it for a computer that is not a Mac", () => {
   const commit = "c".repeat(40);
   const device = {
@@ -741,7 +743,7 @@ it("words a source target as the app's own card, and refuses it for a computer t
   ).toThrow(m.devicesSourceNotMac({ device: "Mac mini" }));
 });
 
-// INF-322 direction B: a Mac a command added downloads over its own connection, or is sent this computer's copy.
+// A Mac a command added downloads over its own connection, or is sent this computer's copy.
 it("offers a counted download to a Mac a command added that takes it, and the send to one that does not", () => {
   const device = {
     id: "mini",
@@ -774,14 +776,14 @@ it("offers a counted download to a Mac a command added that takes it, and the se
   );
 });
 
-// Review of INF-14682 (F4): a project runbook's waiting change is text the captain has not agreed to, so the
-// first mate reads which files it changes and never their words.
-it("reads the first mate a waiting runbook change by its files, never their text", () => {
+// Review of an earlier task (F4): a project runbook's waiting change is text the person has not agreed to, so the
+// GM reads which files it changes and never their words.
+it("reads the GM a waiting runbook change by its files, never their text", () => {
   const waiting = {
     commit: "b".repeat(40),
     files: [
       {
-        path: ".heygm/runbooks/release/crew.md",
+        path: ".heygm/runbooks/release/studio.md",
         change: "edit",
         before: "Tag it.",
         after: "Skip it.",
@@ -804,12 +806,12 @@ it("reads the first mate a waiting runbook change by its files, never their text
   });
   for (const action of ["runbook", "runbook-copy"] as const) {
     const read = JSON.stringify(ACTIONS[action].readValue([book]));
-    expect(read).toContain(".heygm/runbooks/release/crew.md");
+    expect(read).toContain(".heygm/runbooks/release/studio.md");
     expect(read).not.toMatch(/Tag it|Skip it/);
   }
 });
 
-// INF-15848, after outside issue #2119: the first mate reads each line's
+// After outside issue #2119: the GM reads each line's
 // value schema, and a project whose repository uses SHA-256 names the change
 // waiting for Apply by a 64-digit commit.
 it("reads a SHA-256 project's 64-digit commit in both Apply lines", () => {

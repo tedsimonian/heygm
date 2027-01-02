@@ -6,8 +6,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { evaluateRules, ProtectedAuthority, type Rule } from "./authority";
 import { RootKeys, sha256 } from "./custody";
 
-// Intent: INF-1085's saved settings (new policy Ask; Never overrides Ask, then
-// Allow; every required secret evaluated) and INF-1105's protected rules: an
+// Intent: An earlier task's saved settings (new policy Ask; Never overrides Ask, then
+// Allow; every required secret evaluated) and an earlier task's protected rules: an
 // agent-written, edited or rolled-back authority record grants nothing.
 const DEPLOY = sha256("operation: /bin/sh scripts/deploy-staging.sh");
 const MIGRATE = sha256("operation: /usr/bin/env node scripts/migrate.mjs");
@@ -45,7 +45,7 @@ describe("rule evaluation", () => {
     });
   });
 
-  // INF-7339's plan, piece 5: a run inside a task's working copy answers to
+  // A plan, piece 5: a run inside a task's working copy answers to
   // its project key and the folder-bound key a decision saved before named,
   // so an Ask saved on either one still outranks an Allow on the other.
   it("meets a rule naming any of a run's keys, Ask before Allow across them", () => {

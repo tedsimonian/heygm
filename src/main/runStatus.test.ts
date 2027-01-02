@@ -18,7 +18,7 @@ import {
   statusText,
 } from "./runStatus";
 
-/** INF-1228 piece 2: status reports the command, its last stop and what its environment lacks. */
+/** Status reports the command, its last stop and what its environment lacks. */
 const started = new Date("2026-10-25T17:00:00Z");
 function fixture() {
   const dir = scratchDir("run-status-");
@@ -81,7 +81,7 @@ describe("the status command", () => {
   });
 
   it("notes a run as running before a Mac's Keychain reading arrives, and adds the reading once it does", async () => {
-    // A defect found by INF-1659's check on a disposable Mac: the run waited
+    // A defect found by an earlier task's check on a disposable Mac: the run waited
     // for that reading, which waits for the app to be ready, which waits for
     // the run's start to return, so a run on the account's own folder never started.
     const dir = scratchDir("run-status-pending-");
@@ -152,7 +152,7 @@ describe("the status command", () => {
     expect(readRunStatus(dir).running).toBe(false);
   });
 
-  // The review of INF-5409: a run whose Windows birth cannot be read beside a held lock (stood in
+  // The review of an earlier task: a run whose Windows birth cannot be read beside a held lock (stood in
   // by a lock link that cannot be read, naming no holder, as Windows' own lock) may be the one
   // holding it. Status says it is unknown and keeps the stop written before, never one made up for
   // that run; once its exit is known, the run ended unrecorded.
@@ -234,10 +234,10 @@ describe("the status command", () => {
 });
 
 describe("the Keychain a run reads", () => {
-  // INF-1416: started at boot by a system job, the default Keychain was the
+  // Started at boot by a system job, the default Keychain was the
   // Mac's System Keychain, unlocked, while the account's own stayed locked.
   it("reads the account's own path through the host and preserves its status", async () => {
-    expect(accountKeychainPath("/Users/fm")).toBe("/Users/fm/Library/Keychains/login.keychain-db");
+    expect(accountKeychainPath("/Users/gm")).toBe("/Users/gm/Library/Keychains/login.keychain-db");
     const missing = accountKeychainPath(scratchDir("run-keychain-"));
     const paths: string[] = [];
     expect(

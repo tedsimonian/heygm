@@ -186,7 +186,7 @@ export function clearPhoneKeys(input: {
 
 /**
  * This copy's own command, where Settings' link leads: inside the packaged
- * app, or the source's resources in a run from source, as the first mate
+ * app, or the source's resources in a run from source, as the GM
  * names it (`axiBinDir`, `src/core/services.ts`).
  */
 export function ownCommand(app: {

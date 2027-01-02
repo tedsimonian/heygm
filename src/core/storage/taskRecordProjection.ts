@@ -1,7 +1,7 @@
 import type { AppDatabase } from "./db";
 import { composedShapeSql, SHAPE_RECORD_TABLES, TaskOwnedShapeStore } from "./taskOwnedShapeStore";
 
-/** Columns whose old copies no longer have write authority after INF-1296. */
+/** Columns whose old copies no longer have write authority after an earlier task. */
 export const RETIRED_TASK_COLUMNS = [
   "goal",
   "intent_json",

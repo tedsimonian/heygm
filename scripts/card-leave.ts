@@ -1,4 +1,4 @@
-/** INF-1879: enforce the table's single corner and presentation-only dispatcher. */
+/** Enforce the table's single corner and presentation-only dispatcher. */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,7 @@ export function cornerProblems(files: Record<string, string>): string[] {
         }
         if (name === "this.cards.dismiss") {
           dismissCalls++;
-          if (path !== "src/core/orchestrator/crewSupervisor.ts") problems.push(`${path}: only the supervisor dispatches the corner`);
+          if (path !== "src/core/orchestrator/studioSupervisor.ts") problems.push(`${path}: only the supervisor dispatches the corner`);
         }
       }
       if (ts.isJsxElement(node) && node.openingElement.tagName.getText(tree) === "CardCorner" && node.children.some(child => !ts.isJsxText(child) || child.text.trim())) problems.push(`${path}: CardCorner owns its button, not its caller`);

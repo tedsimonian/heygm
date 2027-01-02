@@ -14,9 +14,9 @@ export const GITLAB_EVIDENCE_MARKER = "inspect the GitLab pipeline evidence";
 
 export const gitlabEvidence: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
-    if (!isFirstmate && latestUserTail.includes(GITLAB_EVIDENCE_MARKER) && wantsStream) {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
+    if (!isGm && latestUserTail.includes(GITLAB_EVIDENCE_MARKER) && wantsStream) {
       const { results } = sinceLastUser(body);
       const call = <N extends ScriptedCall["name"]>(name: N, args: ScriptedArgs<N>) => ({
         calls: [{ name, args } as ScriptedCall],

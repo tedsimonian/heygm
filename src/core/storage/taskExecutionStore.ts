@@ -7,14 +7,14 @@ import { KeptTaskRecords } from "./keptTaskRecords";
 import { prepared } from "./statements";
 
 /**
- * A task's running work (INF-1296 piece 3, `docs/task-record.md` "A task's
+ * A task's running work (`docs/task-record.md` "A task's
  * execution record"): one row per task in `task_execution`, beside the
  * conversations `task_sessions` lists. The resume binding is the opaque
  * token the backend resumes from and, where that token belongs to a
  * recorded conversation, that conversation's key; the computer and account
- * the crewmate runs on; the placement committed for it; the idle clock and
+ * the helper runs on; the placement committed for it; the idle clock and
  * the recovery ladder's rung; a manual start that did not begin; when a
- * started task went back to the backlog (INF-2062); and what
+ * started task went back to the backlog; and what
  * the current turn's report declared about whose turn follows it. A record
  * still reads every one of them where it read them before, so no reader
  * changes. Only TaskStore writes this table, beneath TaskService.
@@ -32,7 +32,7 @@ export type TaskExecution = {
   recoveryAt: number | null;
   startNotice: string | null;
   /**
-   * When this started task went back to the backlog (INF-2062,
+   * When this started task went back to the backlog (an earlier task,
    * `TaskService.starts.setQueued`): it waits there for a Start, its work kept,
    * and nothing the host sends wakes it. Null while it is not there.
    */
@@ -41,19 +41,19 @@ export type TaskExecution = {
   turn: Record<string, unknown> | null;
   /**
    * The task's builder and repair conversations once its approved builder
-   * rested, each with the level it opened at (INF-10951 part 2,
+   * rested, each with the level it opened at (an earlier task,
    * `repairLane.ts`); null until then.
    */
   conversations: ConversationLane | null;
   /**
    * The task's stay: one task's time on one computer, numbered from 1 by
-   * this home alone (docs/helper.md, "A task's stay"); 0 before its first
+   * this home alone (docs/work-mode.md, "A task's stay"); 0 before its first
    * start, and on a task from before stays were numbered until it starts.
    */
   stay: number;
-  /** The computer the stay is on, by its device id; null for the first mate's own. */
+  /** The computer the stay is on, by its device id; null for the GM's own. */
   stayOn: string | null;
-  /** Where the stay stands (docs/helper/stay-holder.md); `open` unless taken or ended. */
+  /** Where the stay stands (docs/work-mode/stay-holder.md); `open` unless taken or ended. */
   stayState: StayState;
   /** What took the stay, while it is `ending`. */
   stayTaker: StayTaker | null;
@@ -62,14 +62,14 @@ export type TaskExecution = {
 };
 
 /**
- * The delivery fields that are the current turn's declarations (FI3-435,
- * INF-1244): kept from a report until its task's next turn starts. A record
+ * The delivery fields that are the current turn's declarations (an earlier task,
+ * an earlier task): kept from a report until its task's next turn starts. A record
  * reads them on its delivery facts, as it did before they had a row.
  */
 export const TURN_DECLARATION_FIELDS = [
-  "captainWait",
+  "personWait",
   "finishedAt",
-  "needsFirstmate",
+  "needsGm",
   "checkBack",
 ] as const;
 
@@ -285,7 +285,7 @@ export class TaskExecutionStore {
   /**
    * The turn's declarations exactly as saved, or undefined when the task
    * has no execution row yet: what a delivery write compares its own with
-   * before writing them again (INF-2220).
+   * before writing them again.
    */
   turnJson(taskId: string): string | null | undefined {
     if (!this.exists()) return undefined;
@@ -361,8 +361,8 @@ export class TaskExecutionStore {
   }
 
   /**
-   * Starts the task's next stay, on `on` (a device id, null for the first
-   * mate's own computer), and answers its number. Its callers are the
+   * Starts the task's next stay, on `on` (a device id, null for the
+   * GM's own computer), and answers its number. Its callers are the
    * moments a stay begins: a task's first start, a move's one commit and a
    * home move's take-over; nothing else moves it, so a number names one
    * stay for good.
@@ -415,7 +415,7 @@ export class TaskExecutionStore {
   }
 
   /**
-   * Writes where the task's stay stands (docs/helper/stay-holder.md).
+   * Writes where the task's stay stands (docs/work-mode/stay-holder.md).
    * `TaskPlacement` alone calls it, at the moments the stay is taken, given
    * back or ended; a table without the columns keeps every stay open.
    */

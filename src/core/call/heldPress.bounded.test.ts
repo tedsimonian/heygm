@@ -6,18 +6,18 @@ import type { VoiceCardHost } from "./voiceCardActs";
 import type { VoiceEvents, VoiceSession } from "./voiceSession";
 
 /**
- * Formal verification, bounded check (INF-15546, part voice-held-presses of
- * INF-15533's approved plan, with the captain's held-only answer on it). The
+ * Formal verification, bounded check (part voice-held-presses of
+ * an approved plan, with the person's held-only answer on it). The
  * rule, from the plan: a call's voice presses a button held for the
- * captain's click only on a confirm that comes after its first press armed
- * it, after the voice said its read-back, and after the captain's words were
+ * person's click only on a confirm that comes after its first press armed
+ * it, after the voice said its read-back, and after the person's words were
  * heard following that read-back, naming the same button while the same
  * version of the same card stays in front; another press, a different card
  * in front, a new version of the card or the call's end in between drops the
  * arm, and words from a turn the provider took at or before the read-back
- * never count as the captain's answer. On a voice that names no turns
+ * never count as the person's answer. On a voice that names no turns
  * (no `taken`), no press is held at all and the button stays the click,
- * the captain's answer on the review of INF-15546.
+ * the person's answer on the review of an earlier task.
  *
  * Every order of up to five events from the alphabet below, on a voice
  * that names turns and on one that does not, runs on the real `Calls` and
@@ -32,9 +32,9 @@ import type { VoiceEvents, VoiceSession } from "./voiceSession";
 const EVENTS = [
   "arm", // the voice presses the held button
   "say", // the voice says words
-  "take", // the provider takes a new captain turn
-  "hear", // the captain's words, naming the newest taken turn (no turn when none was taken)
-  "hearLoose", // the captain's words naming no turn
+  "take", // the provider takes a new person turn
+  "hear", // the person's words, naming the newest taken turn (no turn when none was taken)
+  "hearLoose", // the person's words naming no turn
   "confirm", // the voice confirms the held button at the version in front
   "confirmOther", // the voice confirms another held button
   "plain", // the voice presses a button that runs at once
@@ -51,7 +51,7 @@ const cardAt = (version: number): Card =>
     id: "card-footer",
     title: "Merge the footer fix?",
     body: "<p>The footer no longer overlaps the last card.</p>",
-    author: "firstmate",
+    author: "gm",
     meta: "Footer",
     priority: 1,
     status: "ready",
@@ -69,7 +69,7 @@ const OTHER = cardSchema.parse({
   id: "card-other",
   title: "Pick the release day",
   body: "<p>The release is ready.</p>",
-  author: "firstmate",
+  author: "gm",
   meta: "Release",
   priority: 1,
   status: "ready",
@@ -87,7 +87,7 @@ function expectedOf(
   let ended = false;
   let footerInFront = true;
   let arm: { readBackAt?: number; heard: boolean } | undefined;
-  // The step at which each captain's turn was taken.
+  // The step at which each person's turn was taken.
   const turns: number[] = [];
   let held = 0;
   let plain = 0;
@@ -171,7 +171,7 @@ async function run(order: readonly Event[], namesTurns: boolean) {
         };
       },
     },
-    firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+    gm: { converse: async () => {}, spokenOnCall: () => {} },
     card: (id) => cards.get(id),
     cardActs: host,
     onEvent: () => () => {},
@@ -239,7 +239,7 @@ function* orders(length: number): Generator<Event[]> {
   for (const shorter of orders(length - 1)) for (const event of EVENTS) yield [...shorter, event];
 }
 
-describe("formal verification: a held press runs only after its read-back and the captain's yes", () => {
+describe("formal verification: a held press runs only after its read-back and the person's yes", () => {
   it(`presses exactly as the rule says in every order of up to ${BOUND} events`, async () => {
     let cases = 0;
     let heldPresses = 0;

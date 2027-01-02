@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const root = resolve(__dirname, "..");
 const script = join(root, "scripts/typecheck.ts");
 
-// INF-641's accepted replacement: build references, platform-only selection,
+// An earlier task's accepted replacement: build references, platform-only selection,
 // failures remain failures, and incremental additions/import changes are checked.
 describe("the required tsrs check", () => {
   it("selects published native platforms and portable Intel Mac/Windows without probing execution", () => {

@@ -39,7 +39,7 @@ export type ChangeReadingBase = {
 };
 
 /**
- * The change reading (INF-148, the captain's words: a passed review should
+ * The change reading (the person's words: a passed review should
  * not start over only because main moved). The diff of the commit from its
  * own base - the nearest recorded batch or practice version it was rebuilt
  * on, else where it meets the default branch - with one line of context,
@@ -47,7 +47,7 @@ export type ChangeReadingBase = {
  * beside the same neighbors still counts as the same change; an edit right
  * next to the change asks for a fresh review. Files the base's
  * `.gitattributes` marks `linguist-generated` are left out, their sources
- * kept, so a regenerated file alone never asks for one (INF-8988): the
+ * kept, so a regenerated file alone never asks for one: the
  * base's marks, never the commit's own, which the reading itself counts.
  * Spawned through `git()`, which uses hostEnv.
  */

@@ -1,7 +1,7 @@
-import { systemSystemctl } from "@core/helper/background";
-import type { Systemctl } from "@core/helper/serviceLifecycle";
 import { hostEnv } from "@core/hostEnv";
 import { findOnPath } from "@core/userBin";
+import { systemSystemctl } from "@core/workMode/background";
+import type { Systemctl } from "@core/workMode/serviceLifecycle";
 
 /**
  * Whether this user's desktop session can show the secret store's prompt on

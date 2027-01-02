@@ -31,7 +31,7 @@ import kotlin.math.min
  * tapped diagram opens with its caption, a double-tap enlarges it, a second fits it again and a swipe down while fitted
  * closes it; a proof log opens in the log reader with its text drawn; the body's Play plays a recording to its end and
  * Play again plays it once more; a clip plays in the strip under the body only on its Listen press, holds on Pause and
- * pauses when the app leaves; a reply turns the card over to its thread on the back, where the first mate's answer
+ * pauses when the app leaves; a reply turns the card over to its thread on the back, where the GM's answer
  * joins it, and an answer that lands while the face shows neither moves nor turns the card; out of reach the card's own
  * controls are off, the body's choice is refused and nothing is replayed; a body choice leaves at the tap; a refused
  * put-aside brings the card back with the computer's words; a note's Got it closes it; a picture card that arrived
@@ -89,7 +89,7 @@ class CardsMediaJourney : Journey() {
     }
 
     /**
-     * INF-1062, as the iPhone's part checks it: scrolling a long card leaves the message box its place and width. The small
+     * As the iPhone's part checks it: scrolling a long card leaves the message box its place and width. The small
      * phone can show either of two bottom rows here. While "1 new" counts the note, the pager stays under the card
      * (`BOX_LEAST`) and nothing moves. If the row rested on the note on its way to the chart, the note was read, the pager's
      * pill stands beside the box, and reading steps both aside until a short drag back
@@ -124,7 +124,7 @@ class CardsMediaJourney : Journey() {
         picture("picture-viewer")
         tap(By.text(DONE))
         assertTrue("Done closes the picture viewer\n${dump()}", waitForGone(By.text(PICTURE_TITLE)))
-        // A finger held past the browser's own press moment can reach the page with no click (INF-1337).
+        // A finger held past the browser's own press moment can reach the page with no click.
         reveal("the body's picture", By.text(PICTURE), By.desc(PICTURE)).tapWhenStill(HELD_PRESS_MS)
         requireVisible(By.text(PICTURE_TITLE), "A held press on the picture opened no viewer")
         picture("picture-viewer-after-a-held-press")
@@ -174,7 +174,7 @@ class CardsMediaJourney : Journey() {
         assertTrue("Done closes the recording sheet\n${dump()}", waitForGone(By.text(RECORDING_TITLE)))
     }
 
-    /** The captain's plan for sound in cards ("Sound clips", docs/card-authoring.md), as the iPhone's `verifyCardSound`. */
+    /** The person's plan for sound in cards ("Sound clips", docs/card-authoring.md), as the iPhone's `verifyCardSound`. */
     private fun playTheClip() {
         if (revealOrNull(listOf(soundStrip())) != null) throw AssertionError("Nothing plays before a press\n${dump()}")
         val listen = reveal("the clip's Listen button", By.text(LISTEN), By.desc(LISTEN))
@@ -208,10 +208,10 @@ class CardsMediaJourney : Journey() {
         // Send takes a press only once the card's draft holds the words, a recomposition after the field shows them.
         reveal("the lit send button", By.res("card-send").enabled(true)).tapWhenStill()
         reveal("the reply in the card's thread", By.res("card-thread").hasDescendant(By.text(REPLY)))
-        // The reply wakes the first mate, whose answer joins the thread a turn later.
-        reveal("the first mate's answer in the thread", By.res("card-thread").hasDescendant(By.text(answer)), timeout = LOG_MS)
-        eventually("The computer's thread holds the reply") { threadHolds("captain", REPLY) }
-        // The send turned the card over to its thread on the back, as the iPhone's does (INF-1919).
+        // The reply wakes the GM, whose answer joins the thread a turn later.
+        reveal("the GM's answer in the thread", By.res("card-thread").hasDescendant(By.text(answer)), timeout = LOG_MS)
+        eventually("The computer's thread holds the reply") { threadHolds("person", REPLY) }
+        // The send turned the card over to its thread on the back, as the iPhone's does.
         requireVisible(By.res("card-back"), "the card's back, which the send turned to")
         picture("card-thread-sent")
         // Ctrl+backslash turns it back to its face, as Command-backslash does in the iPhone's journey; on this short card
@@ -257,7 +257,7 @@ class CardsMediaJourney : Journey() {
         assertEquals("An offline body action is never replayed", atDisconnect, actWrites())
     }
 
-    /** The captain: "the card leaves at the tap and the next card is up at once" (INF-2553). */
+    /** The person: "the card leaves at the tap and the next card is up at once". */
     private fun chooseFromTheBody(chartColumn: BySelector) {
         val before = actWrites()
         home("hold-card-action")
@@ -273,11 +273,11 @@ class CardsMediaJourney : Journey() {
         }
         assertEquals("The choice sends one change", before + 1, actWrites())
         assertEquals("body", ending.getString("actionId"))
-        assertEquals("A script's choice is not credited to the captain", "frame", ending.getString("by"))
+        assertEquals("A script's choice is not credited to the person", "frame", ending.getString("by"))
         home("script-choice-heard")
     }
 
-    /** The captain: "to its place in the stack, with a short notice where you are" (INF-2553). */
+    /** The person: "to its place in the stack, with a short notice where you are". */
     private fun refuseThePutAside(note: String) {
         showCard(note)
         home("refuse-next-change", body = """{"channel":"$MINIMIZE","words":"$REFUSAL"}""")
@@ -301,7 +301,7 @@ class CardsMediaJourney : Journey() {
 
     /**
      * A picture card already in the stack when the phone comes back is drawn from the first cards read while the board
-     * read is still out, so its picture is asked for once the computer is in reach (INF-1059). The home's offline answers
+     * read is still out, so its picture is asked for once the computer is in reach. The home's offline answers
      * once the phone's connection is closed, so the late card reaches the phone only after it comes back.
      */
     private fun askForTheLatePicture() {
@@ -367,7 +367,7 @@ class CardsMediaJourney : Journey() {
         }
     }
 
-    /** The Mac's row: the default last at the trailing edge, every choice keeping Android's 48 dp touch area (INF-944). */
+    /** The Mac's row: the default last at the trailing edge, every choice keeping Android's 48 dp touch area. */
     private fun keepTheChoicesAtTheTrailingEdge(heroColumn: BySelector) {
         reveal("the default choice", By.res("card-action-keep"))
         // A node's bounds are cut where the card's scroll cuts it, so the row is read whole from the card's foot, where
@@ -388,7 +388,7 @@ class CardsMediaJourney : Journey() {
         assertTrue("A choice keeps its own width: ${keep.width()} of ${card.width()} px", keep.width() < card.width() * 3 / 4)
     }
 
-    /** The captain's picks (INF-1517): the card waits in Tasks under Waiting on you, and a tap brings it back. */
+    /** The person's picks: the card waits in Tasks under Waiting on you, and a tap brings it back. */
     private fun restoreFromTasks(hero: String, heroId: String) {
         home("minimize-hero")
         assertTrue("A card minimized on the computer leaves the phone's stack\n${dump()}", waitForGone(By.res("card-$heroId")))
@@ -627,8 +627,8 @@ class CardsMediaJourney : Journey() {
         const val MOST_SCROLLS = 16
         const val INK_GAP = 0.5
 
-        const val ACT = "inf:cards:act"
-        const val MINIMIZE = "inf:cards:minimize"
+        const val ACT = "gm:cards:act"
+        const val MINIMIZE = "gm:cards:minimize"
         const val TEXT_VIEW = "android.widget.TextView"
 
         const val PICTURE = "Blue harbour survey"

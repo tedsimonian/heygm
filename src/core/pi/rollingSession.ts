@@ -38,7 +38,6 @@ import {
 import type { ShellCalls } from "../session/shellCalls";
 import { budgetCustomCompaction } from "./compactionBudget";
 import { PI_CONTROL_PROFILE } from "./controlProfile";
-import type { PersistentState } from "./crewPersistent";
 import { withoutCompactedThinking } from "./customCompactedThinking";
 import { customPictureContext } from "./customPictureContext";
 import {
@@ -56,12 +55,13 @@ import { requestClock, sentRequests } from "./requestClock";
 import type { ServedPrefix } from "./servedPrefix";
 import { keepSentEffort, withReportFacts } from "./sessionReportFacts";
 import { type QueuedMessage, steeringQueue } from "./steeringQueue";
+import type { PersistentState } from "./studioPersistent";
 import { SUMMARY_FAILED_TEXT, type SummaryGuard, summaryAtLimit } from "./summaryLimit";
 import { summaryCrowded } from "./summaryRoom";
 import { typedWordsBlocks } from "./typedWordsBlocks";
 
 /** A rolling session's custom entry recording the contract that served it. */
-export const FIRSTMATE_CONTRACT_ENTRY = "fm-contract";
+export const GM_CONTRACT_ENTRY = "gm-contract";
 
 const ENDED_SESSION_TEXT = "This conversation has ended.";
 
@@ -71,20 +71,20 @@ const ENDED_SESSION_TEXT = "This conversation has ended.";
  */
 const PI_PICTURE_NOTE = /^\[Image\b.*\]$/;
 
-/** A crewmate prompt that would not fit its model's context window, even after shortening. */
-// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line for it (`crewProblem`)
+/** A helper prompt that would not fit its model's context window, even after shortening. */
+// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line for it (`studioProblem`)
 export const PAST_WINDOW_TEXT =
   "This conversation and its next message do not fit the model's context window, even after shortening it, so the request was not sent.";
 
 /** A custom model whose window its instructions, tool schemas and output limit already fill (`budgetCustomCompaction`). */
-// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line for it (`crewProblem`)
+// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line for it (`studioProblem`)
 export const NO_HISTORY_ROOM_TEXT =
   "This model's context window is too small for these instructions, tools and its output limit together, so no conversation on it has room and the request was not sent. Choose a model with a larger context window, or a smaller output limit.";
 
 /**
  * A rolling Pi session: one file-backed Pi session in the spec's record
  * dir that survives restarts, compacted by Pi as it grows. It serves the
- * captain's instructions after the base prompt and re-serves a change only
+ * person's instructions after the base prompt and re-serves a change only
  * at an idle boundary, stamps the spec's contract in its own file, and
  * stops a prompt whose model turns reach the spec's cap. A session held to
  * watched bounds also strips a failed turn's thinking so it cannot poison
@@ -164,7 +164,7 @@ export class PiRollingSession implements ModelSession {
       instructions: { current: ServedInstructions | undefined };
       /** What a coding session opened at on its spec's model. */
       reasoning?: Reasoning;
-      /** What a crew session's Persistent requests last went at (`persistentRuntime`). */
+      /** What a studio session's Persistent requests last went at (`persistentRuntime`). */
       persistent?: { state: PersistentState; opens: boolean };
       /** A coding session's shell commands, which its bash runner shares (`openCoding`). */
       shellCalls?: ShellCalls;
@@ -184,8 +184,8 @@ export class PiRollingSession implements ModelSession {
     this.unsubscribeTracking = session.subscribe((event) => this.onPiEvent(event));
     // Pi polls for steers after preparing its next request (where it folds
     // before the next response) only when it holds none already, so an input
-    // that must reach that request - the first mate's recovery from the fold -
-    // goes with it, ahead of the steers Pi holds (INF-1746 R43). Every other
+    // that must reach that request - the GM's recovery from the fold -
+    // goes with it, ahead of the steers Pi holds. Every other
     // steer keeps Pi's order.
     const agent = session.agent;
     if (agent?.convertToLlm) {
@@ -527,7 +527,7 @@ export class PiRollingSession implements ModelSession {
   /**
    * The turn ends with no request sent, as a provider's failure would end
    * it: past the window it is the context limit and its owner opens a fresh
-   * conversation (`CrewTurns.endTurn`); a failed summary request goes to the
+   * conversation (`StudioTurns.endTurn`); a failed summary request goes to the
    * same retry as any other provider failure.
    */
   private failUnsent(failure: { error: string; contextOverflow?: true }): void {
@@ -920,7 +920,7 @@ function userText(content: unknown): string {
  * version, prompt, tool surface, or served instructions. The stamp is the
  * spec's - the role computed it - and the dispatch corpus stamps every
  * later turn with it. `prompt_sha` covers the byte-stable prompt alone, so
- * the trainable contract is never moved by the captain's own text;
+ * the trainable contract is never moved by the person's own text;
  * `instructions_sha` is that text's (docs/sequences.md).
  */
 export function recordContract(
@@ -931,7 +931,7 @@ export function recordContract(
   if (!stamp) return;
   const recorded = sessionManager
     .getEntries()
-    .filter((entry) => entry.type === "custom" && entry.customType === FIRSTMATE_CONTRACT_ENTRY)
+    .filter((entry) => entry.type === "custom" && entry.customType === GM_CONTRACT_ENTRY)
     .at(-1) as
     | {
         data?: {
@@ -950,7 +950,7 @@ export function recordContract(
   ) {
     return;
   }
-  sessionManager.appendCustomEntry(FIRSTMATE_CONTRACT_ENTRY, {
+  sessionManager.appendCustomEntry(GM_CONTRACT_ENTRY, {
     version: stamp.version,
     prompt_sha: stamp.promptSha,
     ...(instructionsSha ? { instructions_sha: instructionsSha } : {}),

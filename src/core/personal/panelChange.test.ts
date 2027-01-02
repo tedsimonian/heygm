@@ -8,10 +8,10 @@ import { appPanelChangeGrant } from "./appPanelsServed";
 import { panelChange } from "./panelChange";
 
 // Intent: docs/ui-plugins.md, "Changing settings": a panel's change never
-// deletes anything of the captain's. Your own ambient styles are a line that
+// deletes anything of the person's. Your own ambient styles are a line that
 // saves and removes, so a panel granted it saves a style and never removes one.
 
-/** "Like Cold sleep, but warmer": the shortest style INF-5541's plan wrote. */
+/** "Like Cold sleep, but warmer": the shortest style a plan wrote. */
 const warm: OwnStyle = {
   name: "Warm sleep",
   words: "Like Cold sleep, but warmer and a little faster, in a major key, with no heartbeat",
@@ -27,8 +27,8 @@ const saved: OwnList = { styles: [{ ...warm, id: "own-warm-sleep" }], themes: []
 function core() {
   const writes: unknown[][] = [];
   const dispatch = (async (channel: string, args: unknown) => {
-    if (channel === "inf:settings:own-list:get") return saved;
-    if (channel === "inf:integrations:list") return { integrations: [] };
+    if (channel === "gm:settings:own-list:get") return saved;
+    if (channel === "gm:integrations:list") return { integrations: [] };
     writes.push([channel, args]);
     return undefined;
   }) as CoreDispatch;
@@ -49,10 +49,7 @@ describe("a panel's change of your own ambient styles", () => {
       await panelChange(dispatch, grant, "look", "ambient-own-style", { save: slower }),
     ).toEqual({ ok: true });
     expect(writes).toEqual([
-      [
-        "inf:settings:own-list:set",
-        [{ styles: [{ ...slower, id: "own-warm-sleep" }], themes: [] }],
-      ],
+      ["gm:settings:own-list:set", [{ styles: [{ ...slower, id: "own-warm-sleep" }], themes: [] }]],
     ]);
   });
 });
@@ -78,10 +75,10 @@ it("lets a panel pause a local integration but not replace its command", async (
       changes: { paused: true },
     }),
   ).toEqual({ ok: true });
-  expect(writes).toEqual([["inf:integrations:configure", [id, { paused: true }]]]);
+  expect(writes).toEqual([["gm:integrations:configure", [id, { paused: true }]]]);
 });
 
-// Intent: the captain asked why the Batches panel on another device shows no
+// Intent: the person asked why the Batches panel on another device shows no
 // Start or Pause, and answered that a window's own setting pressed in another
 // computer's window changes that computer's own look (docs/ui-plugins.md,
 // "Changing settings").
@@ -98,16 +95,16 @@ describe("a panel's change pressed in another computer's window", () => {
     const calls: [string, unknown, unknown][] = [];
     const dispatch = (async (channel: string, args: unknown, actor: unknown) => {
       calls.push([channel, args, actor]);
-      if (channel === "inf:settings:appearance:get") return { theme: "dark" };
-      if (channel === "inf:repos:list") return [];
+      if (channel === "gm:settings:appearance:get") return { theme: "dark" };
+      if (channel === "gm:repos:list") return [];
       return undefined;
     }) as CoreDispatch;
     return { dispatch, calls };
   };
 
-  // INF-16926: the change names the Batches panel by its title's fact too, so its Activity line
+  // The change names the Batches panel by its title's fact too, so its Activity line
   // reads in its reader's language.
-  it("pauses the first mate's batches as the captain, naming the panel's title fact and the computer that asked", async () => {
+  it("pauses the GM's batches as the person, naming the panel's title fact and the computer that asked", async () => {
     const { dispatch, calls } = asked();
     expect(
       await panelChange(
@@ -121,9 +118,9 @@ describe("a panel's change pressed in another computer's window", () => {
       ),
     ).toEqual({ ok: true });
     expect(calls.at(-1)).toEqual([
-      "inf:repos:batch-control",
+      "gm:repos:batch-control",
       ["repo-meterlab", { control: "pause" }],
-      { kind: "captain", panel: "Batches", panelSaid: { m: "panelTitleBatches" }, ...studio },
+      { kind: "person", panel: "Batches", panelSaid: { m: "panelTitleBatches" }, ...studio },
     ]);
   });
 
@@ -142,16 +139,16 @@ describe("a panel's change pressed in another computer's window", () => {
     ).toEqual({ ok: true });
     const window = { deviceId: "studio", name: "Studio", action: "theme" };
     expect(calls[0]).toEqual([
-      "inf:settings:appearance:get",
+      "gm:settings:appearance:get",
       [],
-      { kind: "captain", panel: "Look", ...studio, window },
+      { kind: "person", panel: "Look", ...studio, window },
     ]);
     const [channel, , actor] = calls.at(-1) ?? [];
-    expect(channel).toBe("inf:settings:appearance:set");
+    expect(channel).toBe("gm:settings:appearance:set");
     expect(actor).toMatchObject({ window: { ...window, read: { theme: "dark" } } });
   });
 
-  it("refuses a window's own setting pressed on a phone, and one that stays with the first mate's computer", async () => {
+  it("refuses a window's own setting pressed on a phone, and one that stays with the GM's computer", async () => {
     const { dispatch, calls } = asked();
     expect(
       await panelChange(

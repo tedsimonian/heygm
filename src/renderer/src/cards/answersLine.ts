@@ -3,11 +3,11 @@ import * as m from "@shared/i18n/messages.generated";
 
 /**
  * The footer's queue line (inline decisions, contract 4.22), the same on
- * every card whatever its shape (INF-8777): how many required questions
+ * every card whatever its shape: how many required questions
  * still wait for an answer ("1 to answer"), or once none does, how many
  * questions are picked ("1 of 3 picked"), a preview's staged setting among
- * them; then how many questions the captain may skip are left to send their
- * Default (INF-4425, "2 defaults"); then how many answers differ from what
+ * them; then how many questions the person may skip are left to send their
+ * Default ("2 defaults"); then how many answers differ from what
  * the card proposed, only when any do: "1 of 3 picked · 2 defaults · 1
  * changed". The frame counts reachable steps separately.
  */

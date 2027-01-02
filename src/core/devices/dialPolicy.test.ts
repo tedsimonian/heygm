@@ -22,7 +22,7 @@ it("cuts an outgoing TLS handshake without waiting for its peer or the dial time
   const connected = once(server, "connection");
   const attempt = pinnedSocket(
     { address: `127.0.0.1:${address.port}` },
-    createKeyIdentity("Firstmate home").pin,
+    createKeyIdentity("GM home").pin,
     null,
     { signal: policy.signal, timeoutMs: 700 },
   );

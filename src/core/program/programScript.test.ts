@@ -2,12 +2,12 @@ import type { Slot } from "@shared/modelSlots";
 import { describe, expect, it } from "vitest";
 import { callDigest, namedPremiumUnasked, programRefusal } from "./programScript";
 
-// INF-799 piece 2, the captain's Approve and build on "Plan task-graph
+// The person's Approve and build on "Plan task-graph
 // programs, typed results first": a program is filed only when the host can
 // run it, and a refused one files nothing; the journal keys each call by
 // its digest so a replay takes the recorded answer.
 
-/** A review program as the first mate writes one: find, then cap each file. */
+/** A review program as the GM writes one: find, then cap each file. */
 const REVIEW = `
 const found = await task("Find where a typed result is rendered.", { label: "find", schema: { type: "object" } });
 return Promise.all(found.files.map((file) => task("Cap " + file, { after: ["find"] })));
@@ -61,9 +61,9 @@ describe("the digest that keys a call in the journal", () => {
   });
 });
 
-// INF-8592 finding 3 part 3: a program takes the model the captain named for its task. Rule: a
+// An earlier task part 3: a program takes the model the person named for its task. Rule: a
 // part whose script names a model placed at premium waits unless its program carries the
-// captain's premium ask or the offering it opens on is one the captain's named model reaches.
+// person's premium ask or the offering it opens on is one the person's named model reaches.
 // Outside issue #227: each name reaches what R0 resolves it to - a whole provider/model key the
 // record knows, otherwise every offering whose own id is the name, which may itself hold a
 // slash. The name alone refuses only when every offering it reaches is premium without consent;
@@ -95,7 +95,7 @@ describe("the premium check on a part's named model", () => {
   });
   const research = { shape: { kind: "research" as const } };
 
-  it("refuses a part naming another provider's model whose own id is the captain's whole key", () => {
+  it("refuses a part naming another provider's model whose own id is the person's whole key", () => {
     const model = "openrouter/anthropic/claude-fable-5-2";
     const router = stub(new Set([model, "anthropic/claude-fable-5-2"]));
     const part = { model, override_model_id: model };
@@ -105,14 +105,14 @@ describe("the premium check on a part's named model", () => {
     ).toBe(model);
   });
 
-  it("refuses at the open a premium offering the captain's pick does not reach, though the name also reaches one it does", () => {
+  it("refuses at the open a premium offering the person's pick does not reach, though the name also reaches one it does", () => {
     const model = "claude-fable-5-2";
     const router = stub(new Set(["anthropic/claude-fable-5-2", "openrouter/claude-fable-5-2"]));
     const part = { model, override_model_id: model };
-    const captain = "anthropic/claude-fable-5-2";
-    expect(namedPremiumUnasked(router, part, research, captain, ref(captain))).toBeUndefined();
+    const person = "anthropic/claude-fable-5-2";
+    expect(namedPremiumUnasked(router, part, research, person, ref(person))).toBeUndefined();
     expect(
-      namedPremiumUnasked(router, part, research, captain, ref("openrouter/claude-fable-5-2")),
+      namedPremiumUnasked(router, part, research, person, ref("openrouter/claude-fable-5-2")),
     ).toBe(model);
   });
 
@@ -127,7 +127,7 @@ describe("the premium check on a part's named model", () => {
     expect(namedPremiumUnasked(router, part, research, undefined, ref(collision))).toBe(model);
   });
 
-  it("holds for 20,000 seeded cases of names, slots, asks, the captain's model and the opened offering", () => {
+  it("holds for 20,000 seeded cases of names, slots, asks, the person's model and the opened offering", () => {
     // mulberry32: a linear congruential step's low bits repeat, which left whole cases unreached.
     let seed = 8592;
     const next = (n: number) => {
@@ -143,16 +143,16 @@ describe("the premium check on a part's named model", () => {
       keyed: next(2) === 0,
     });
     /**
-     * A captain's model whose reach covers `key`: the key itself, or that offering's own id
+     * A person's model whose reach covers `key`: the key itself, or that offering's own id
      * unless the id is itself a known key (`anthropic/claude-fable-5-2`), which names that key.
      */
-    const captainFor = (key: string) => {
+    const personFor = (key: string) => {
       const { id } = ref(key);
       return next(2) === 0 || KNOWN.includes(id) ? key : id;
     };
     // Each case is built for one outcome the rule names, so the expected answer is the
     // fixture's own, never the guard's branches.
-    const CASES = ["asked", "not-premium", "captain-reaches", "unauthorized"] as const;
+    const CASES = ["asked", "not-premium", "person-reaches", "unauthorized"] as const;
     for (let n = 0; n < 20_000; n += 1) {
       const model = written(name());
       const reached = reach(model);
@@ -167,15 +167,15 @@ describe("the premium check on a part's named model", () => {
         : kind === "unauthorized"
           ? reached
           : [pick(reached)];
-      let captain: string | undefined;
+      let person: string | undefined;
       if (kind === "not-premium") for (const key of deciding) premium.delete(key);
       else for (const key of deciding) premium.add(key);
-      if (kind === "captain-reaches") captain = captainFor(deciding[0] as string);
+      if (kind === "person-reaches") person = personFor(deciding[0] as string);
       if (kind === "unauthorized") {
-        captain = undefined;
+        person = undefined;
         if (next(2) === 0) {
           const candidate = written(name());
-          if (!reach(candidate).some((key) => deciding.includes(key))) captain = candidate;
+          if (!reach(candidate).some((key) => deciding.includes(key))) person = candidate;
         }
       }
       const expected = kind === "unauthorized" ? model : undefined;
@@ -184,10 +184,10 @@ describe("the premium check on a part's named model", () => {
           stub(premium),
           { model, override_model_id: model },
           { shape: { kind: "research", ...(kind === "asked" ? { premium_ask: true } : {}) } },
-          captain,
+          person,
           atOpen ? ref(deciding[0] as string) : undefined,
         ),
-        JSON.stringify({ model, kind, atOpen, captain, deciding, premium: [...premium] }),
+        JSON.stringify({ model, kind, atOpen, person, deciding, premium: [...premium] }),
       ).toBe(expected);
     }
   });

@@ -5,7 +5,7 @@ import type { SessionEntry, SessionManager } from "@earendil-works/pi-coding-age
  * What a reopened record says for a tool call the app stopped in the middle
  * of (a quit, a restart or a crash ends the process before the running tool
  * returns, so its result is never saved). The call may have taken effect -
- * a crewmate may have started - so the answer says the outcome is unknown,
+ * a helper may have started - so the answer says the outcome is unknown,
  * never that the call failed, and the model checks before repeating it.
  */
 export const UNANSWERED_CALL_TEXT =
@@ -32,7 +32,7 @@ function refusedTurn(entry: SessionEntry): boolean {
  * result, before the session is built from it. Pi's providers would
  * otherwise send a stand-in "No result provided" (which reads as a failure
  * and invites a duplicate), and a custom API connection refuses the history
- * outright, so every later turn fails (INF-3089).
+ * outright, so every later turn fails.
  *
  * The answer goes right after the call's own results. When the call ends
  * the path, it is appended there. When only turns that never reached the

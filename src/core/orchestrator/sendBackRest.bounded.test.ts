@@ -13,18 +13,18 @@ import {
 } from "./mergeAuthorization";
 
 /**
- * The rule (INF-12070's fix 1; docs/forge.md, "A change sent back"): a kept
+ * The rule (docs/forge.md, "A change sent back"): a kept
  * merge approval never counts as resting in the batch line while a send-back
- * of a version it covers stands that its crewmate has not answered - by a
+ * of a version it covers stands that its helper has not answered - by a
  * repair the approval accepted after the send-back, or, where the approval
  * already covered a newer version than the one sent back, by declaring that
  * newer version answers it. A send-back of a version the approval never
  * covered asks nothing of it.
  *
  * A bounded check: every sequence of up to four events from five - the
- * crewmate's repair to a new version, a send-back of the approval's newest
+ * helper's repair to a new version, a send-back of the approval's newest
  * version, a send-back of its approved head, a send-back of a version it
- * never covered, and the crewmate's same-version answer - runs through the
+ * never covered, and the helper's same-version answer - runs through the
  * host's own `recordSentBack`, `declareMergeRepair` and `keptMergeRests` on
  * a task record. The expected answer is worked out from the rule's words over
  * the events, never from the code's own reading.
@@ -57,7 +57,7 @@ function approval(): MergeAuthorization {
     version: 1,
     id: "approval-1",
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 1,
     card: { id: "card-done", offerId: "offer-1", actionId: "merge" },
     target: {
@@ -79,7 +79,7 @@ function approval(): MergeAuthorization {
 /** The rule's own reading of the events: owed, the version sent back, the newest covered version. */
 type Model = { owed: boolean; sent?: string; tip: string };
 
-describe("a change sent back from its batch rests only once its crewmate answers it (INF-12070)", () => {
+describe("a change sent back from its batch rests only once its helper answers it", () => {
   it("never rests in line while a send-back of a covered version is unanswered, for every sequence of up to four events", () => {
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1, strict: true });
     const task = seedTask(tasks, {

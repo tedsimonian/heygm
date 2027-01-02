@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "Registrado por la app",
-  "timelineActorCaptain": "Registrado por ti",
   "timelineActorCardScript": "Registrado por el script de la tarjeta",
-  "timelineActorCrewmate": "Registrado por el ayudante",
-  "timelineActorFirstmate": "Registrado por el GM",
+  "timelineActorGm": "Registrado por el GM",
+  "timelineActorHelper": "Registrado por el ayudante",
+  "timelineActorPerson": "Registrado por ti",
   "timelineActorUnknown": "Autor desconocido",
   "timelineBriefRevised": "El encargo se revisó.",
   "timelineCardChoiceRecommended": "{label} (recomendada)",

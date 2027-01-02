@@ -31,7 +31,7 @@ const versionWords = (story: ChangePresentation) =>
   `Story ${story.revision} · demonstrated version ${story.head}`;
 
 /**
- * Each host's own native forms (INF-132); a receipt never crosses hosts.
+ * Each host's own native forms; a receipt never crosses hosts.
  * GitHub plays a bare attachment URL in its own player and signs private
  * media; GitLab plays an image link to an MP4 in its own player, and its
  * project-relative reference resolves inside the merge request's project.
@@ -283,13 +283,13 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
             if (entry.poster && !asset.durationMs)
               throw new Error("The recording's measured duration is missing.");
             const demo = entry.poster
-              ? ` data-inf-demo="${assetUrl(entry.asset)}" data-inf-demo-duration="${asset.durationMs}"`
+              ? ` data-gm-demo="${assetUrl(entry.asset)}" data-gm-demo-duration="${asset.durationMs}"`
               : "";
-            return `<figure${view.kind === "new" ? " data-inf-new" : ""}${demo}><img src="${assetUrl(entry.poster ?? entry.asset)}" alt="${text(entry.alt)}" width="${poster.width}" height="${poster.height}"><figcaption>${text(view.caption)}</figcaption></figure>${entry.applicability ? `<p>Evidence applicability: ${text(entry.applicability)}</p>` : ""}`;
+            return `<figure${view.kind === "new" ? " data-gm-new" : ""}${demo}><img src="${assetUrl(entry.poster ?? entry.asset)}" alt="${text(entry.alt)}" width="${poster.width}" height="${poster.height}"><figcaption>${text(view.caption)}</figcaption></figure>${entry.applicability ? `<p>Evidence applicability: ${text(entry.applicability)}</p>` : ""}`;
           })
           .join("\n");
         return figures && adjacentPictures(story, view, role)
-          ? `<div class="inf-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${figures}</div>`
+          ? `<div class="gm-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${figures}</div>`
           : figures;
       })
       .join("\n");
@@ -307,10 +307,10 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
     story.afterApplicability
       ? `<p>Evidence applicability: ${text(story.afterApplicability)}</p>`
       : "",
-    story.noPicture ? `<p data-inf-no-picture>${text(story.noPicture)}</p>` : "",
+    story.noPicture ? `<p data-gm-no-picture>${text(story.noPicture)}</p>` : "",
     "<h4>Verified</h4>",
     paragraphs(story.verification),
-    `<p class="inf-mono">${text(versionWords(story))}</p>`,
+    `<p class="gm-mono">${text(versionWords(story))}</p>`,
     story.unfinished.length ? `<h4>Not done</h4>${paragraphs(story.unfinished)}` : "",
   ]
     .filter(Boolean)
@@ -382,7 +382,7 @@ export function readPresentationRegion(
 /**
  * Preserve surrounding words and normalize web-editor line endings.
  * `written` finds the story: text the app wrote, or a story region the
- * captain reviewed after a person's edit, never a reviewed whole
+ * person reviewed after a person's edit, never a reviewed whole
  * description: with the story not found, `previous` is the whole
  * description, and every word of it is kept.
  */
@@ -410,8 +410,8 @@ ${old}`);
 }
 
 /**
- * INF-497 and INF-717: a person's words beside the story - a passage around it, or the change's
- * title - were not changed or read back as sent; the words are the crewmate's whole answer.
+ * A person's words beside the story - a passage around it, or the change's
+ * title - were not changed or read back as sent; the words are the helper's whole answer.
  */
 export class PresentationAroundError extends Error {}
 
@@ -433,7 +433,7 @@ export function storyAlone(text: string, taskId: string, written: WrittenStories
 }
 
 /**
- * INF-1365: the squash summary when the captain's words pass the saved story - the description's
+ * The squash summary when the person's words pass the saved story - the description's
  * own words around this task's story, never the story itself, whose evidence may be older than
  * the version merging. A description whose story cannot be found is kept as it is.
  */
@@ -468,11 +468,11 @@ const aroundWords = ({ above, below }: { above: string; below: string }) =>
   `Above the story:\n${above.trim() || "(nothing)"}\nBelow the story:\n${below.trim() || "(nothing)"}`;
 
 /**
- * INF-497: change one exact passage of the words around the story, in place.
+ * Change one exact passage of the words around the story, in place.
  * The story's own region never moves or changes. A passage someone changed
- * since the crewmate read it is no longer there, so nothing is sent and the
+ * since the helper read it is no longer there, so nothing is sent and the
  * answer quotes the words as they are now. On GitLab no line of the new words
- * starts a quick action (`/merge`, `/close`): only the captain's click merges.
+ * starts a quick action (`/merge`, `/close`): only the person's click merges.
  */
 export function replaceAroundPresentation(
   body: string,

@@ -11,7 +11,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * Outside issue #2132: Settings → Secrets' Save encrypted backup and Restore
- * from backup open file pickers when the first mate runs in `<app> run` and
+ * from backup open file pickers when the GM runs in `<app> run` and
  * the window is opened beside it, as the installed app does when it starts
  * that run (docs/run.md, "What only a window can do"). The run has no window,
  * so the window's own program shows the pickers and sends back only the paths;

@@ -1,12 +1,12 @@
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { answerLocalYes } from "../helper/cli";
+import { answerLocalYes } from "../workMode/cli";
 import { createLocalYes } from "./localYes";
 import { LocalYesDoorServer } from "./localYesDoor";
 
-// docs/managed-policy.md: a controlling window waits for the person at this computer, never the crew.
-it("a terminal allow grants only the named waiting controller and only to a readable non-crew caller", async () => {
-  for (const caller of ["person", "crew", "unreadable"])
+// docs/managed-policy.md: a controlling window waits for the person at this computer, never the studio.
+it("a terminal allow grants only the named waiting controller and only to a readable non-studio caller", async () => {
+  for (const caller of ["person", "studio", "unreadable"])
     for (const count of [1, 2])
       for (const named of ["", "Studio", "Other"]) {
         const folder = scratchDir("heygm-allow-");
@@ -17,7 +17,7 @@ it("a terminal allow grants only the named waiting controller and only to a read
           caller: async () =>
             caller === "unreadable"
               ? { status: "unreadable" }
-              : { status: "checked", crew: caller === "crew" },
+              : { status: "checked", studio: caller === "studio" },
         });
         await door.open();
         try {

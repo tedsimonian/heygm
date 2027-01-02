@@ -16,13 +16,13 @@ import { openSize, openWindow } from "./window";
 test("Settings separates confirmed Start over from Unlock and password recovery", async () => {
   await openSize();
   const home = freshHome();
-  const view = home["inf:secrets:view"] as SecretsView;
+  const view = home["gm:secrets:view"] as SecretsView;
   const broken = { ...view, availability: "unavailable", seal: "recover", allows: "here" } as const;
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": broken,
-    "inf:secrets:action": broken,
+    "gm:secrets:shown": { shown: true },
+    "gm:secrets:view": broken,
+    "gm:secrets:action": broken,
   });
   await openWindow(bridge);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
@@ -33,24 +33,22 @@ test("Settings separates confirmed Start over from Unlock and password recovery"
   await expect.element(fresh).toBeVisible();
   await expect.element(page.getByText(SECRETS_RECOVERY_WORDS.startOverNote)).toBeVisible();
   await userEvent.click(fresh);
-  await expect
-    .poll(() => bridge.requests("inf:secrets:action"))
-    .toEqual([[{ kind: "start-over" }]]);
-  bridge.answer("inf:secrets:view", { ...broken, seal: "no-copy" });
-  bridge.push("inf:secrets:changed", {});
+  await expect.poll(() => bridge.requests("gm:secrets:action")).toEqual([[{ kind: "start-over" }]]);
+  bridge.answer("gm:secrets:view", { ...broken, seal: "no-copy" });
+  bridge.push("gm:secrets:changed", {});
   await expect.element(button(m.secretsSealAction())).not.toBeInTheDocument();
   await expect.element(button(SECRETS_RECOVERY_WORDS.options)).toBeVisible();
   await expect.element(fresh).toBeVisible();
-  bridge.answer("inf:secrets:view", {
+  bridge.answer("gm:secrets:view", {
     ...view,
     availability: "available",
     seal: "user",
     copyLocked: true,
   });
-  bridge.push("inf:secrets:changed", {});
+  bridge.push("gm:secrets:changed", {});
   await expect.element(page.getByText(m.secretsSealCopyLocked())).toBeVisible();
   await userEvent.click(button(SECRET_ASK_CARD_WORDS.unlock));
   await expect
-    .poll(() => bridge.requests("inf:secrets:action"))
+    .poll(() => bridge.requests("gm:secrets:action"))
     .toEqual([[{ kind: "start-over" }], [{ kind: "unlock" }]]);
 });

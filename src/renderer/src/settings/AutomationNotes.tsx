@@ -14,7 +14,7 @@ import { ROW_GAP, SettingError } from "./settingRows";
 
 /**
  * A rule's notes (docs/automation.md, "A rule's notes"): what its runs
- * learned, which a crewmate a run starts edits as a file. The captain reads,
+ * learned, which a helper a run starts edits as a file. The person reads,
  * edits or clears them here, and reads every earlier version. Saving them
  * makes no new revision of the rule; a page past the limit is never sent.
  */
@@ -25,7 +25,7 @@ export function AutomationNotes({ rule }: { rule: AutomationRule }) {
   const [busy, setBusy] = useState(false);
   // Whether any version was ever saved, a cleared one included: Earlier versions shows then.
   const [saved, setSaved] = useState(false);
-  // A crewmate's newer page replaces the field unless the captain is editing it.
+  // A helper's newer page replaces the field unless the person is editing it.
   const shown = useRef("");
   const show = useCallback((notes: NotesPage | undefined) => {
     // Cleared notes read as none.
@@ -210,7 +210,7 @@ function notesVersionWords(version: NotesPage): string {
       minute: "2-digit",
     }),
   };
-  return version.by === "captain"
+  return version.by === "person"
     ? m.settingsAutomationNotesByYou(words)
-    : m.settingsAutomationNotesByCrew(words);
+    : m.settingsAutomationNotesByStudio(words);
 }

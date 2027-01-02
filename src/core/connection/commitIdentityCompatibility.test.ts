@@ -28,7 +28,7 @@ it("leaves a connection's commit identity out of the sign-ins for a view without
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:forges:list" || channel === "inf:forges:sign-out") return view;
+      if (channel === "gm:forges:list" || channel === "gm:forges:sign-out") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -45,15 +45,15 @@ it("leaves a connection's commit identity out of the sign-ins for a view without
   } = view.signIns[0] as ForgesView["signIns"][number];
   const stripped = { ...view, signIns: [withoutIdentity] };
 
-  expect(olderView.parse(await older.invoke("inf:forges:list", []))).toEqual(stripped);
-  expect(olderView.parse(await older.invoke("inf:forges:sign-out", ["gitlab.com"]))).toEqual(
+  expect(olderView.parse(await older.invoke("gm:forges:list", []))).toEqual(stripped);
+  expect(olderView.parse(await older.invoke("gm:forges:sign-out", ["gitlab.com"]))).toEqual(
     stripped,
   );
-  expect(await current.invoke("inf:forges:list", [])).toEqual(view);
-  at.events.emit("inf:forges", view);
-  const pushed = await older.push((push) => push.channel === "inf:forges");
+  expect(await current.invoke("gm:forges:list", [])).toEqual(view);
+  at.events.emit("gm:forges", view);
+  const pushed = await older.push((push) => push.channel === "gm:forges");
   expect(olderView.parse(pushed.payload)).toEqual(stripped);
-  expect((await current.push((push) => push.channel === "inf:forges")).payload).toEqual(view);
+  expect((await current.push((push) => push.channel === "gm:forges")).payload).toEqual(view);
   await older.close();
   await current.close();
 });
@@ -82,7 +82,7 @@ it("leaves a connection's private commit address out of the sign-ins for a view 
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:forges:list" || channel === "inf:forges:commit-identity") return view;
+      if (channel === "gm:forges:list" || channel === "gm:forges:commit-identity") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -99,14 +99,14 @@ it("leaves a connection's private commit address out of the sign-ins for a view 
   const stripped = { ...view, signIns: [withoutAddress] };
 
   const save = ["github.com", null, "c".repeat(64)];
-  expect(olderView.parse(await older.invoke("inf:forges:list", []))).toEqual(stripped);
-  expect(olderView.parse(await older.invoke("inf:forges:commit-identity", save))).toEqual(stripped);
-  expect(await current.invoke("inf:forges:list", [])).toEqual(view);
-  expect(await current.invoke("inf:forges:commit-identity", save)).toEqual(view);
-  at.events.emit("inf:forges", view);
-  const pushed = await older.push((push) => push.channel === "inf:forges");
+  expect(olderView.parse(await older.invoke("gm:forges:list", []))).toEqual(stripped);
+  expect(olderView.parse(await older.invoke("gm:forges:commit-identity", save))).toEqual(stripped);
+  expect(await current.invoke("gm:forges:list", [])).toEqual(view);
+  expect(await current.invoke("gm:forges:commit-identity", save)).toEqual(view);
+  at.events.emit("gm:forges", view);
+  const pushed = await older.push((push) => push.channel === "gm:forges");
   expect(olderView.parse(pushed.payload)).toEqual(stripped);
-  expect((await current.push((push) => push.channel === "inf:forges")).payload).toEqual(view);
+  expect((await current.push((push) => push.channel === "gm:forges")).payload).toEqual(view);
   await older.close();
   await current.close();
 });

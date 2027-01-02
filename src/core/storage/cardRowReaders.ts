@@ -32,7 +32,7 @@ export function attachmentOf(row: CardRowJson): LiveAttachment | undefined {
 }
 
 /**
- * A row's files for the captain, read on their own like its attachment:
+ * A row's files for the person, read on their own like its attachment:
  * ones that no longer read are left off the card rather than taking it along.
  */
 export function filesOf(row: CardRowJson): CardFile[] | undefined {

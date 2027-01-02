@@ -26,7 +26,7 @@ const RUN_LEFT_HOW: Record<LoadEnding, SaidPart> = {
 /**
  * A run that left its line, as the home keeps it on its task: its times on
  * the home's own clock, in epoch milliseconds, and the computer whose line
- * held it, null for the first mate's own.
+ * held it, null for the GM's own.
  */
 export const keptLoadRunSchema = z.object({
   id: z.string().uuid(),

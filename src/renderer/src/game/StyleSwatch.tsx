@@ -23,7 +23,7 @@ export function StyleSwatch({
 }) {
   const [far, near, ground, light] = PALETTE_COLORS[palette];
   return (
-    <svg viewBox="0 0 160 90" className="fm-game-swatch" aria-hidden="true">
+    <svg viewBox="0 0 160 90" className="gm-game-swatch" aria-hidden="true">
       <Scene style={style} far={far} near={near} ground={ground} light={light} />
     </svg>
   );
@@ -80,11 +80,11 @@ function Scene({ style, far, near, ground, light }: { style: GameStyle } & Color
       return (
         <>
           {sky}
-          <g className="fm-game-swatch-paper">
+          <g className="gm-game-swatch-paper">
             <path d="M112 25l6-10 12-1 8 9-3 12-12 4-10-5z" fill={light} />
             <path d="M0 60l30-12 34 8 40-10 56 12v32H0z" fill={near} />
           </g>
-          <g className="fm-game-swatch-paper">
+          <g className="gm-game-swatch-paper">
             <path
               d="M44 48l8-20 14-10 14 12 4 18-14 8-6 1 2 17-9 1 0-18z"
               fill={light}
@@ -190,7 +190,7 @@ function Round({ id, color, light }: { id: string; color: string; light: string 
 
 export function PaletteSwatch({ palette }: { palette: GamePalette }) {
   return (
-    <span className="fm-game-palette" aria-hidden="true">
+    <span className="gm-game-palette" aria-hidden="true">
       {PALETTE_COLORS[palette].map((color) => (
         <span key={color} style={{ background: color }} />
       ))}

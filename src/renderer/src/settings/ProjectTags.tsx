@@ -302,9 +302,9 @@ export function ProjectTags({
 
 /**
  * Suggest tags (docs/task-tags.md, "Suggesting tags"): while a project has
- * no tags, one press asks the first mate for some. The home sends the
+ * no tags, one press asks the GM for some. The home sends the
  * person's words as their own message, with a note the press adds, and the
- * window goes home, where the first mate answers on a card. It is held
+ * window goes home, where the GM answers on a card. It is held
  * while the main message is, and the quiet line under it says why.
  */
 function useSuggestTags(projectId: string, projectName: string) {

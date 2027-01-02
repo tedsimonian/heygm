@@ -9,13 +9,13 @@ import { DecisionStore } from "../storage/decisionStore";
 import { type AccountCandidate, isExhausted, selectAccount } from "./accountPolicy";
 import { type AccountPool, AccountSelector } from "./accountRouter";
 
-// INF-9071 part 1 (approved plan), formal verification rule:
+// An earlier task (approved plan), formal verification rule:
 // "For a one-active provider, no account pick, seat binding or automatic move
 // ever binds an account other than its active one."
 // Each seeded case varies 1..4 Antigravity accounts (enabled, connected,
 // withheld, quota readings, spent/credits, held cut-offs, Use on), the active
-// pin (including none), the persisted firstmate-account setting (including a
-// non-active account), the task's project, crew bands, and flagship protection.
+// pin (including none), the persisted gm-account setting (including a
+// non-active account), the task's project, studio bands, and flagship protection.
 
 const SEED = 0x9071;
 const CASES = Number(process.env.ONE_ACTIVE_CASES ?? 400);
@@ -79,7 +79,7 @@ function generateAccount(next: () => number, index: number): GeneratedAccount {
   };
 }
 
-describe("one-active provider invariant (INF-9071 part 1)", () => {
+describe("one-active provider invariant", () => {
   it("never binds a non-active account in selectAccount, AccountSelector, or Flagship", async () => {
     const next = random(SEED);
     const db = openInMemoryDatabase();
@@ -93,12 +93,12 @@ describe("one-active provider invariant (INF-9071 part 1)", () => {
         const pinIndex = Math.floor(next() * (count + 1));
         const activeId = pinIndex < count ? accounts[pinIndex]?.id : undefined;
         const persistedIndex = Math.floor(next() * (count + 1));
-        let persistedFirstmate: string | null =
+        let persistedGm: string | null =
           persistedIndex < count ? (accounts[persistedIndex]?.id ?? null) : null;
         const project = pick(next, PROJECTS);
         const bands = next() > 0.5;
         const protectId = next() > 0.5 ? pick(next, accounts).id : undefined;
-        const tag = `case ${c} (active=${activeId ?? "none"}, persisted=${persistedFirstmate ?? "none"}, project=${project ?? "none"})`;
+        const tag = `case ${c} (active=${activeId ?? "none"}, persisted=${persistedGm ?? "none"}, project=${project ?? "none"})`;
 
         // 1. Pure selectAccount check
         const candidates: AccountCandidate[] = accounts.map((a) => ({
@@ -137,7 +137,7 @@ describe("one-active provider invariant (INF-9071 part 1)", () => {
           !isExhausted(activeCandidate);
         expect(direct.accountId, tag).toBe(activeBindable ? activeId : undefined);
 
-        // 2. AccountSelector checks (pickForSpawn, crewAccount, runOutTarget, reselectForResume, serving)
+        // 2. AccountSelector checks (pickForSpawn, studioAccount, runOutTarget, reselectForResume, serving)
         const quotaRows: QuotaProviderView[] = accounts.flatMap((a) =>
           a.percentRemaining === undefined
             ? []
@@ -191,7 +191,7 @@ describe("one-active provider invariant (INF-9071 part 1)", () => {
               providers: quotaRows,
             }),
           },
-          flagshipAccountId: () => persistedFirstmate,
+          flagshipAccountId: () => persistedGm,
           decisions,
           now: () => NOW,
           projectOf: () => project,
@@ -204,20 +204,25 @@ describe("one-active provider invariant (INF-9071 part 1)", () => {
           expect(spawnPick.accountId, tag).toBe(activeId);
         }
 
-        const crew = selector.crewAccount(ANTIGRAVITY_PROVIDER_ID, MODEL, undefined, `task-${c}`);
-        if (crew !== undefined) {
-          expect(crew, tag).toBe(activeId);
+        const studio = selector.studioAccount(
+          ANTIGRAVITY_PROVIDER_ID,
+          MODEL,
+          undefined,
+          `task-${c}`,
+        );
+        if (studio !== undefined) {
+          expect(studio, tag).toBe(activeId);
         }
         // When active is enabled, connected !== false, not withheld, and allowed for project,
-        // crewAccount answers it even when spent (0% or heldSpent).
+        // studioAccount answers it even when spent (0% or heldSpent).
         const activeAcct = accounts.find((a) => a.id === activeId);
-        const activeExpectedForCrew =
+        const activeExpectedForStudio =
           activeAcct !== undefined &&
           activeAcct.enabled &&
           activeAcct.connected !== false &&
           activeAcct.withheld === undefined &&
           usedOn(activeAcct.useOn, project);
-        expect(crew, tag).toBe(activeExpectedForCrew ? activeId : undefined);
+        expect(studio, tag).toBe(activeExpectedForStudio ? activeId : undefined);
 
         // Record a routing row so reselectForResume actually reaches pickForSpawn
         // when handed a non-active account rather than exiting early on no routed provider.
@@ -301,11 +306,11 @@ describe("one-active provider invariant (INF-9071 part 1)", () => {
         const flagship = new Flagship({
           vault,
           settings: {
-            getFirstmateAccount: () => persistedFirstmate,
-            setFirstmateAccount: (id) => {
-              persistedFirstmate = id;
+            getGmAccount: () => persistedGm,
+            setGmAccount: (id) => {
+              persistedGm = id;
             },
-            getFirstmateModel: () => ({ provider: ANTIGRAVITY_PROVIDER_ID, id: MODEL }),
+            getGmModel: () => ({ provider: ANTIGRAVITY_PROVIDER_ID, id: MODEL }),
           },
           quota: {
             latest: () => ({
@@ -325,8 +330,8 @@ describe("one-active provider invariant (INF-9071 part 1)", () => {
         if (resolved !== undefined) {
           expect(resolved, tag).toBe(activeId);
         }
-        if (persistedFirstmate !== null) {
-          expect(persistedFirstmate, tag).toBe(activeId);
+        if (persistedGm !== null) {
+          expect(persistedGm, tag).toBe(activeId);
         }
         for (const a of accounts) {
           expect(flagship.sibling(a.id), tag).toBeUndefined();

@@ -8,11 +8,11 @@ import { AT_PROVIDER_WORDS } from "./workPosture";
 
 /**
  * The sentence the task record leads its Info tab with when something is
- * wrong or the task waits on something (INF-2261: "A failure, an
+ * wrong or the task waits on something ("A failure, an
  * interruption, a hold or a wait keeps its sentence at the top of the body,
  * above the goal"). A waiting decision is the bar's Show the card and an
  * open task's next step the status reason beside its pill, so neither has
- * a sentence here (FI3-948).
+ * a sentence here.
  */
 export type RecordAttention = {
   title: string;
@@ -36,7 +36,7 @@ type AttentionDetail = Pick<
   | "blockedBy"
   | "waitingCardId"
   | "workPosture"
-  | "captainWait"
+  | "personWait"
   | "outcomeSummary"
   | "children"
   | "waits"
@@ -82,31 +82,31 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     // The status says a decision is waiting, and the bar has Show the card.
   } else if (task.status === "open" && task.flags.blocked) {
     // Blocked with no live blocker: what it waited on was dropped, and its
-    // edge still needs the first mate's decision before it starts
+    // edge still needs the GM's decision before it starts
     // (docs/task-graph.md).
     title = "A task it waits on was dropped";
     guidance = "Ask your GM about its dependencies before starting.";
   } else if (live && task.workPosture?.atProvider === "stuck") {
     // Stuck at its provider (docs/inbox.md): the app stopped retrying and
-    // the first mate chooses the way on, so the captain has nothing to do.
+    // the GM chooses the way on, so the person has nothing to do.
     title = AT_PROVIDER_WORDS.stuck;
     guidance = STUCK_GUIDANCE;
     urgent = true;
   } else if (crashHeld) {
     // Held after the app stopped under its turn twice (docs/inbox.md): the
-    // first mate chooses the way on, so the captain has nothing to do.
+    // GM chooses the way on, so the person has nothing to do.
     title = m.taskPostureCrashHeld();
     guidance = m.taskRecordCrashHeldGuidance();
     urgent = true;
   } else if (live && task.workPosture?.state === "active") {
-    // Checks, jobs and replies still move without the captain. A declared
+    // Checks, jobs and replies still move without the person. A declared
     // wait or an older report must not turn them into a request for them.
   } else if (live && task.hold) {
     // Queued work a gate holds never reported anything: the host words
     // what the gate waits for and what ends the wait (docs/task-record.md).
     title = task.hold.title;
     guidance = task.hold.text;
-  } else if (live && (task.flags.needsYou || task.flags.held || task.captainWait)) {
+  } else if (live && (task.flags.needsYou || task.flags.held || task.personWait)) {
     title = "Work is paused";
     // Reports are authored facts, not a prose classifier. Keep the last
     // report in view even when a later dismissed note occupies Now.
@@ -119,7 +119,7 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
   }
   const waits = recordAttentionWaits(task);
   if (waits.length) {
-    // A lone task wait names where its line stops, as its tile does (INF-5578).
+    // A lone task wait names where its line stops, as its tile does.
     const stops = waitStopsOf(task);
     const words = waits
       .map((wait) =>
@@ -156,8 +156,8 @@ const PART_COUNTS: Record<string, (count: number) => string> = {
 
 /**
  * What an unstarted parent truly waits on: its open parts, by what each is
- * doing (INF-6805's plan, item 2), and the open work under its finished
- * parts, which its status word reads too (INF-13436's plan, the captain's
+ * doing (a plan, item 2), and the open work under its finished
+ * parts, which its status word reads too (a plan, the person's
  * answer "Count the work under finished parts in the sentence too"). A
  * parent's parts do its work and it has no Start, so "Waiting for Start"
  * misled. Null for any other task, for a parent a blocker holds (its blocker
@@ -230,7 +230,7 @@ function partsAttentionOf(
 
 /**
  * The attention box says what a parent's parts wait on, so the pill's reason
- * beside it stays empty rather than repeating it (INF-6805).
+ * beside it stays empty rather than repeating it.
  */
 export function partsSentenceSpeaks(task: AttentionDetail): boolean {
   return partsAttentionOf(task) !== null;
@@ -238,7 +238,7 @@ export function partsSentenceSpeaks(task: AttentionDetail): boolean {
 
 /**
  * An unstarted parent: its parts do its work, so it never runs and its
- * record leaves out the facts of a run (INF-6805's plan, the captain's
+ * record leaves out the facts of a run (a plan, the person's
  * answer run_facts: hidden).
  */
 export function partsDoTheWork(
@@ -256,7 +256,7 @@ export function partsDoTheWork(
 
 /**
  * The status word a backlog parent reads from its open parts: the most
- * pressing among them (INF-6805's plan, piece 2, the captain's answer
+ * pressing among them (a plan, piece 2, the person's answer
  * status_word: parts). Undefined for any other task, for a parent a blocker
  * holds (its blocker leads, as in its sentence), and with no open part.
  * The host sets it as the row's `partsStatus`; each part is read as its own
@@ -327,7 +327,7 @@ export function recordClosedLineOf(task: TaskDetail): RecordClosedLine | null {
       tail: `.${facts?.ci === "green" ? " The checks passed." : ""}`,
     };
   }
-  // Work another task carries on closed done (INF-1825): its words say
+  // Work another task carries on closed done: its words say
   // where that work stands, and the close's time follows them.
   if (task.status === "done" && task.closedReason === "superseded" && task.closing?.note)
     return { lead: `${task.closing.note}, closed `, at, change: null, tail: "." };
@@ -337,13 +337,13 @@ export function recordClosedLineOf(task: TaskDetail): RecordClosedLine | null {
     : task.status === "done"
       ? "Done"
       : "Dropped";
-  // A close the captain's own word asked says so in its lead (INF-3169's
+  // A close the person's own word asked says so in its lead (an earlier task's
   // plan, piece 3), so its note drops the words that only repeat it.
-  // Records saved before the rename say the captain's word.
+  // Records saved before the rename say the person's word.
   const onWord = task.closing?.onWord === true;
   const said = onWord ? `${word} on your word` : word;
   const words = onWord
-    ? task.closing?.note?.replace(/ on the (?:captain|user)'s word$/, "")
+    ? task.closing?.note?.replace(/ on the (?:person|user)'s word$/, "")
     : task.closing?.note;
   const saved =
     reason === "discarded" && recordBarOf(task)?.next === "start-again"

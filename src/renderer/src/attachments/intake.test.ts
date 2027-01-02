@@ -264,7 +264,7 @@ describe("giving a batch to an input", () => {
     expect(odd.log.notices).toEqual(["file-folder"]);
   });
 
-  // INF-8893 part 2: on a view whose home lists `message-any-files`, files up to 25 MB become
+  // On a view whose home lists `message-any-files`, files up to 25 MB become
   // chips as on the home computer, while files over 25 MB or past the 25 MB budget are refused
   // with `files-budget` (naming 25 MB) and never typed as paths.
   it("on a view whose home lists message-any-files, attaches files up to 25 MB and refuses larger or over-budget ones with files-budget", async () => {
@@ -303,7 +303,7 @@ describe("giving a batch to an input", () => {
   });
 
   // docs/composer.md, "Files": a folder dropped on the main input of the
-  // first mate's own computer offers itself as a project; anywhere else it
+  // GM's own computer offers itself as a project; anywhere else it
   // keeps its notice.
   it("offers a dropped folder as a project only where the input adds folders and takes paths", async () => {
     const host = hostOf({ meter: { kind: "folder", path: "/Users/me/github/octo/meter" } });

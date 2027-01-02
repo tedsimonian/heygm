@@ -126,7 +126,7 @@ describe("PanelProps in the frame realm", () => {
     await expect(props.invoke("refresh")).rejects.toThrow('"meter" has no server.ts');
   });
 
-  // INF-2205 piece C: the captain's own panel draws in a frame and reaches
+  // The person's own panel draws in a frame and reaches
   // its server.ts through the host, which runs it in the panel's own process.
   it("asks the host's server.invoke for a panel with background work, answering what it returned", async () => {
     const { api: bridge } = fakeBridge();
@@ -261,7 +261,7 @@ describe("pointing, moves, the view and the rail in the frame realm", () => {
     await expect(panel.point.aim("t1")).rejects.toThrow("only a card view aims the turn");
   });
 
-  it("moves a task only when the captain agreed, and reads one task in full by its id", async () => {
+  it("moves a task only when the person agreed, and reads one task in full by its id", async () => {
     const bridge = fakeBridge();
     const action = vi.fn(async () => ({ ok: true }));
     (bridge.api as unknown as { action: typeof action }).action = action;

@@ -4,28 +4,28 @@ import type { KindWords } from "./wakes";
 
 /**
  * The priority notice (docs/report-sort.md, "The priority notice"): a started
- * task's crewmate hears once that its task's priority changed, from the level
+ * task's helper hears once that its task's priority changed, from the level
  * it knew to the latest one. The turn that reads only the notice leaves the
- * task as it was, as a quiet look does (`CrewTurns.beginTurn`).
+ * task as it was, as a quiet look does (`StudioTurns.beginTurn`).
  */
 export type PriorityNoticeFacts = {
   kind: "task-priority-changed";
-  /** The level its crewmate knew: the one before the first change it has not read. */
+  /** The level its helper knew: the one before the first change it has not read. */
   from: number;
   to: number;
   /**
-   * Its crewmate's conversation took the words in, whatever became of that
+   * Its helper's conversation took the words in, whatever became of that
    * turn: the notice may go again, but its words are never rewritten.
    */
   read?: true;
 };
 
-// i18n-exempt: served to the crewmate's model, never shown to a person
+// i18n-exempt: served to the helper's model, never shown to a person
 export const PRIORITY_NOTICE_LEAD = "Your task's priority changed from";
 
 export const PRIORITY_NOTICE_WORDS: KindWords<PriorityNoticeFacts> = {
   "task-priority-changed": (facts) =>
-    // i18n-exempt: served to the crewmate's model, never shown to a person
+    // i18n-exempt: served to the helper's model, never shown to a person
     `${PRIORITY_NOTICE_LEAD} ${priorityWords(facts.from)} to ${priorityWords(facts.to)}. If something you asked for at the old priority still waits its turn, such as a check that has not started, ask for it again at the new one, and leave what has started. This notice ends nothing you wait for and changes neither your scope nor your instructions. When nothing needs asking again, it needs no tool call and no report; when asking again changes what you wait for, report that.`,
 };
 
@@ -44,8 +44,8 @@ const isUnread = (row: NoticeRow) => row.facts.read === undefined;
 
 /**
  * A started task's priority moved from `before` to `now`: its unread notice
- * goes on from the level its crewmate knew, or leaves the lane when the
- * change came back to that level. With none unread, its crewmate knows
+ * goes on from the level its helper knew, or leaves the lane when the
+ * change came back to that level. With none unread, its helper knows
  * `before`, or a running turn hands it over now. Answers whether an unread
  * notice waits.
  */
@@ -89,7 +89,7 @@ export function foldPriorityNotices(inbox: NoticeLane, taskId: string, now: numb
 
 /**
  * `rows` without a notice that a later one on the task's lane follows. Its
- * crewmate read the earlier one, whose own retry waits: a change back takes
+ * helper read the earlier one, whose own retry waits: a change back takes
  * the later one off again, and the earlier one then still has a turn to get.
  * Its row also keeps what the lane counts on it, such as a crash hold.
  */

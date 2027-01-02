@@ -4,8 +4,8 @@ import { formatResetText } from "./quota";
 import type { AccountHold, WorkPosture } from "./workPosture";
 
 /**
- * What the captain's reply under a crewmate's card is waiting on, while no
- * line has answered it and no turn of its author's is running (FI3-592;
+ * What the person's reply under a helper's card is waiting on, while no
+ * line has answered it and no turn of its author's is running (an earlier task;
  * docs/card-threads.md, "The waiting line"). It is read from the task's
  * work posture - the same typed state the Tasks dot reads - never from
  * anyone's words, and it is never a thread message, so the card keeps
@@ -25,23 +25,23 @@ export type ThreadWait =
   /**
    * The author answered and pushed a new version: the card comes back once
    * that version's checks end (`checks`), or once the author has updated it
-   * (INF-6241; docs/card-threads.md, "A reworked merge card").
+   * (docs/card-threads.md, "A reworked merge card").
    */
   | { on: "rework"; checks: boolean };
 
 /**
- * The wait, or none: on a crewmate's card the captain replied under last,
+ * The wait, or none: on a helper's card the person replied under last,
  * with a posture that says what holds it. A running turn has none - the
- * thread says `working` then - and neither does any card the Firstmate
+ * thread says `working` then - and neither does any card the GM
  * answers.
  */
 export function threadWait(
   card: Pick<Card, "author" | "awaiting" | "taskId" | "sentBackAt" | "replies" | "answeredBy">,
   posture: WorkPosture | undefined,
 ): ThreadWait | undefined {
-  if (cardAnswerer(card) !== "crewmate" || !card.taskId || !posture) return undefined;
+  if (cardAnswerer(card) !== "helper" || !card.taskId || !posture) return undefined;
   // Answered but still in its close-out wait once its author's turn ended:
-  // the core holds a reworked merge card for its new version (INF-6241).
+  // the core holds a reworked merge card for its new version.
   if (card.awaiting === "close-out" && card.sentBackAt !== undefined) {
     if (posture.reason === "checks" || posture.reason === "access")
       return { on: "rework", checks: true };
@@ -70,7 +70,7 @@ export function threadWait(
 const SOONER = "To go on sooner, ask your GM to move the work to another model.";
 
 /**
- * The way on while the author answers (INF-770): a reply never moves its
+ * The way on while the author answers: a reply never moves its
  * card, and Put aside brings it back on its own when the answer lands.
  */
 export const PUT_ASIDE_WAY_ON = "Put the card aside to go on; it comes back when the answer lands.";
@@ -78,14 +78,10 @@ export const PUT_ASIDE_WAY_ON = "Put the card aside to go on; it comes back when
 /**
  * The one line the thread shows for a wait: that the reply is saved, what
  * holds it, who goes next and the way on - Put aside or, for a held
- * account, the way back that clears it. `crewmate` is the task's assignee ("crewmate 7").
+ * account, the way back that clears it. `helper` is the task's assignee ("helper 7").
  */
-export function threadWaitWords(
-  wait: ThreadWait,
-  crewmate: string | undefined,
-  now: number,
-): string {
-  const who = crewmate ?? "the helper";
+export function threadWaitWords(wait: ThreadWait, helper: string | undefined, now: number): string {
+  const who = helper ?? "the helper";
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
   switch (wait.on) {
     case "checks":
@@ -111,7 +107,7 @@ function heldWords(hold: AccountHold | undefined, who: string, now: number): str
   }
   const provider = hold.provider;
   // A task on another Mac waits on that Mac's own sign-in, which is where
-  // the captain signs in again.
+  // the person signs in again.
   const there = hold.where ? ` ${hold.where}` : "";
   switch (hold.class) {
     case "no_headroom": {

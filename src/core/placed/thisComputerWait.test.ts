@@ -13,8 +13,8 @@ import { describe, expect, it } from "vitest";
 import { pickWorld } from "../../../tests/helpers/automaticPlacementWorld";
 
 /**
- * INF-16954, and INF-16685 for the hours a computer takes work: a task's
- * wait that names the first mate's own computer says this computer, in
+ * And an earlier task for the hours a computer takes work: a task's
+ * wait that names the GM's own computer says this computer, in
  * lowercase mid-sentence and in the reader's language, never the English "This computer" a placement row is called.
  */
 const DIRECTION = "Leave this computer alone while I am using it.";

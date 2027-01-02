@@ -204,8 +204,8 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
   >();
   /**
    * The access key Google refused just after renewing it: renewing again
-   * cannot help until the captain marks the client, so a request with it
-   * stops there, until the key ends, the captain checks the row, or a
+   * cannot help until the person marks the client, so a request with it
+   * stops there, until the key ends, the person checks the row, or a
    * follow-up check renews it once more.
    */
   let agentRefused: string | undefined;
@@ -465,7 +465,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
   const docs = mcpOf("docs", options.endpoints.docsMcp, "Google Docs");
   // i18n-exempt: a product name
   const sheets = mcpOf("sheets", options.endpoints.sheetsMcp, "Google Sheets");
-  /** Whether the sign-in granted Drive's permission (the captain's answer 2a on INF-6447). */
+  /** Whether the sign-in granted Drive's permission (the person's answer 2a on an earlier task). */
   const hasDrive = (record: { scopes: readonly string[] } | undefined) =>
     record?.scopes.includes(DRIVE_SCOPE) === true;
   const actionsOf = (record: { scopes: readonly string[] }): IntegrationActionSpec[] => [
@@ -477,7 +477,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
   ];
   /**
    * A watch on its reads looks inside the five minutes Google's other events
-   * keep, shared by every turned-on watch (the captain's pick on INF-7264).
+   * keep, shared by every turned-on watch (the person's pick on an earlier task).
    */
   const eventsOf = (record: { scopes: readonly string[] }): IntegrationEventSpec[] => {
     const watch = actionWatchEvent(actionsOf(record), { every: 5, shared: true });
@@ -536,9 +536,9 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       if (response.status === 429)
         // i18n-exempt: a product name
         throw new Error(waits.slowed("gmail", "Gmail", response.headers.get("retry-after"), body));
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       const said = errorOf(body).message ?? `status ${response.status}`;
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       if (response.ok || response.status < 500)
         throw new GoogleToolRefused(`Gmail refused the file: ${said}`);
       throw new Error(`Gmail failed (${said}).`);
@@ -558,7 +558,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
 
   /**
    * One harmless read from each MCP server the sign-in reaches, so the row
-   * says what Google refuses before the crew or a rule meets it. Drive's
+   * says what Google refuses before the studio or a rule meets it. Drive's
    * asks for no file's words and keeps nothing of its answer.
    */
   const probes: Record<GoogleService, () => Promise<unknown>> = {
@@ -596,7 +596,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
     let cancelled = false;
     const cancel = schedule(() => {
       if (cancelled || !store.read()) return;
-      // The captain may have marked the client meanwhile: a refused key is renewed once more.
+      // The person may have marked the client meanwhile: a refused key is renewed once more.
       agentRefused = undefined;
       void probe([...refusals.keys()]).then(() => {
         if (!cancelled) followUp(step + 1);
@@ -809,7 +809,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       ...(own ? { exchange: shared.exchangeAs(own) } : {}),
     });
     const earlier = store.read();
-    // A new sign-in keeps its key under a fresh reference, so the captain is asked again.
+    // A new sign-in keeps its key under a fresh reference, so the person is asked again.
     const key = await options.keys.keepHidden({
       label: KEY_LABEL,
       value: Buffer.from(issued.refreshToken, "utf8"),
@@ -848,7 +848,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       return forget(
         "Google did not grant the Gmail permission. Sign in again and press Select all on Google's page.",
       );
-    // Drive may stay unticked: the sign-in keeps Gmail and Calendar (the captain's answer 2a on INF-6447).
+    // Drive may stay unticked: the sign-in keeps Gmail and Calendar (the person's answer 2a on an earlier task).
     if (!GOOGLE_REQUIRED_SCOPES.every((scope) => issued.scopes.includes(scope)))
       return forget(
         "Google did not grant every Gmail and Calendar permission. Sign in again and press Select all on Google's page.",
@@ -996,7 +996,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
     },
     check: async () => {
       if (!store.read()) return;
-      // The captain may have marked the client since: a refused key is renewed once more.
+      // The person may have marked the client since: a refused key is renewed once more.
       agentRefused = undefined;
       stopFollowUps();
       // The health and refusals it finds are kept; the row shows them.
@@ -1007,7 +1007,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       const token = access?.token;
       const forgotten = forgetSignIn(store.read(), token, true, true);
       // With an access key in memory, Google is told before Settings answers;
-      // a renewal to make one may wait on the captain, so it follows instead.
+      // a renewal to make one may wait on the person, so it follows instead.
       if (token) await forgotten;
       else void forgotten;
     },
@@ -1022,7 +1022,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
     ): Promise<IntegrationAnswer> => {
       const record = store.read();
       if (!record) throw new Error(SIGN_IN_AGAIN);
-      // A kept ask the captain clicks can outlive the sign-in it was asked under.
+      // A kept ask the person clicks can outlive the sign-in it was asked under.
       if (DRIVE_WIDE_ACTIONS.some((spec) => spec.name === action) && !hasDrive(record))
         return { text: WITHOUT_DRIVE, refused: "refused" };
       return answered(action, () => {
@@ -1056,7 +1056,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       if (event === ANSWER_CHANGED)
         return lookAtAction(
           eventsOf(record).find((spec) => spec.name === ANSWER_CHANGED),
-          (action, input) => self.call(action, input, { kind: "firstmate" }),
+          (action, input) => self.call(action, input, { kind: "gm" }),
           cursor,
           filter,
         );
@@ -1064,7 +1064,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
         const from = cursor ?? mailSince(record.account, tell.since);
         const found = await lookForMail(gmail.tools(), record.account, from, options.now, filter);
         return tellMail(found, tell, (thread, confirmed) =>
-          self.call("read_message", { thread }, { kind: "firstmate" }, confirmed),
+          self.call("read_message", { thread }, { kind: "gm" }, confirmed),
         );
       }
       return event === CALENDAR_CHANGED_EVENT.name

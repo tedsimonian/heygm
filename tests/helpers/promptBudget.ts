@@ -8,17 +8,17 @@ import { LOCAL_CONTEXT_RESERVE } from "../../src/core/pi/ollamaStream";
  * "The fixed-context budget"; docs/testing.md, "The prompt budget's two
  * lines"). Both fixed-context tests and `scripts/prompt-budget.ts` read it.
  *
- * Each budget is derived from the smallest local window; only the captain
+ * Each budget is derived from the smallest local window; only the person
  * raises one, when a trim finds that what every task needs no longer fits.
- * The first mate's budget is its derived one, since its situational guides
- * moved behind a read, and the captain raised a crewmate's by 4,096 tokens
+ * The GM's budget is its derived one, since its situational guides
+ * moved behind a read, and the person raised a helper's by 4,096 tokens
  * after per-task notes were counted and by a further 3,072 tokens (to 33,792)
  * when this trim stopped short of 90% with protected rules intact.
- * INF-2930's plan, which the captain approved ("fail only if we exceed budget
+ * A plan, which the person approved ("fail only if we exceed budget
  * by a lot (say 50%), and anything lower than that result in a follow up trim
  * task not blocking release"), gives it two lines: the tests fail past the
- * hard line, one and a half times a crewmate's budget and a quarter over the
- * first mate's raised one, and the prompt-budget check on main fails past the
+ * hard line, one and a half times a helper's budget and a quarter over the
+ * GM's raised one, and the prompt-budget check on main fails past the
  * budget itself, which files one trim task.
  */
 
@@ -26,34 +26,34 @@ import { LOCAL_CONTEXT_RESERVE } from "../../src/core/pi/ollamaStream";
 const WINDOW_AFTER_RESERVE = OLLAMA_MIN_CONTEXT - LOCAL_CONTEXT_RESERVE;
 
 /**
- * A crewmate's budget before the raise: the conversation is promised at least
+ * A helper's budget before the raise: the conversation is promised at least
  * as much room as the fixed part takes, so it is half of what the window
  * leaves after the reserve, which is 26,624.
  */
-const CREWMATE_DERIVED_BUDGET = WINDOW_AFTER_RESERVE / 2;
+const HELPER_DERIVED_BUDGET = WINDOW_AFTER_RESERVE / 2;
 
-/** The captain's raises of a crewmate's budget (+4,096, then +3,072), to 33,792. */
-export const CREWMATE_BUDGET = CREWMATE_DERIVED_BUDGET + 7_168;
+/** The person's raises of a helper's budget (+4,096, then +3,072), to 33,792. */
+export const HELPER_BUDGET = HELPER_DERIVED_BUDGET + 7_168;
 
 /**
- * The first mate's budget: the window less ten status blocks of the size
- * FI3-539 recorded (2,938 tokens) and the 4,096 recent tokens shortening
+ * The GM's budget: the window less ten status blocks of the size
+ * an earlier task recorded (2,938 tokens) and the 4,096 recent tokens shortening
  * always keeps, which is 19,772, raised by 2,048 tokens (21,820) until the
- * AXI change (INF-11011) brings the prompt back down.
+ * AXI change brings the prompt back down.
  */
-export const FIRSTMATE_BUDGET = WINDOW_AFTER_RESERVE - (10 * 2_938 + 4_096) + 2_048;
+export const GM_BUDGET = WINDOW_AFTER_RESERVE - (10 * 2_938 + 4_096) + 2_048;
 
-/** The conversation the smallest local window still promises the first mate. */
-export const FIRSTMATE_PROMISED_CONVERSATION = WINDOW_AFTER_RESERVE - FIRSTMATE_BUDGET;
+/** The conversation the smallest local window still promises the GM. */
+export const GM_PROMISED_CONVERSATION = WINDOW_AFTER_RESERVE - GM_BUDGET;
 
-/** The captain's "exceed budget by a lot (say 50%)". */
+/** The person's "exceed budget by a lot (say 50%)". */
 const HARD_LINE_FACTOR = 1.5;
 
 /**
- * The first mate's hard line sits a quarter over its budget, as the approved
+ * The GM's hard line sits a quarter over its budget, as the approved
  * plan's earlier raise said, so the smallest local window keeps room for a
- * conversation. A crewmate's raised budget keeps the one-and-a-half hard line
- * the captain's raise stated.
+ * conversation. A helper's raised budget keeps the one-and-a-half hard line
+ * the person's raise stated.
  */
 export const RAISED_HARD_LINE_FACTOR = 1.25;
 

@@ -27,7 +27,7 @@ vi.mock("node:crypto", async (load) => {
 });
 
 async function fixture() {
-  const dir = scratchDir("inf-validation-proof-");
+  const dir = scratchDir("gm-validation-proof-");
   const root = {
     taskId: "proof-task",
     worktree: join(dir, "worktree"),
@@ -60,7 +60,7 @@ async function fixture() {
   return { root, input, transcript, source };
 }
 
-describe("INF-125 selected proof custody", () => {
+describe("HGM-125 selected proof custody", () => {
   it("records a no-surface result before an evidence folder exists", async () => {
     const head = "a".repeat(40);
     const run = {
@@ -95,14 +95,14 @@ describe("INF-125 selected proof custody", () => {
     await expect(
       verifyKeptValidationEvidence(kept.evidence, root.dir, root.taskId),
     ).rejects.toThrow(/byte count|changed/);
-    // A missing copy names the way out, never a bare file-system error (INF-3323).
+    // A missing copy names the way out, never a bare file-system error.
     await rm(file);
     await expect(
       verifyKeptValidationEvidence(kept.evidence, root.dir, root.taskId),
     ).rejects.toThrow("Kept validation proof is missing; record and review fresh evidence.");
   });
 
-  it("INF-203 N3: repeated record reads load only text and leave digest verification to the gates", async () => {
+  it("HGM-203 N3: repeated record reads load only text and leave digest verification to the gates", async () => {
     const { root, input, transcript } = await fixture();
     const kept = await keepValidationEvidence(input, root);
     if (kept.kind !== "run") throw new Error("Expected a run");
@@ -135,7 +135,7 @@ describe("INF-125 selected proof custody", () => {
       expect(hashes).not.toHaveBeenCalled();
       const readPaths = reads.mock.calls.map(([file]) => String(file));
       console.log(
-        "INF-203 record presentation",
+        "HGM-203 record presentation",
         JSON.stringify({
           textReads: readPaths.filter((file) => file === expected).length,
           mediaReads: readPaths.filter((file) => file !== expected).length,
@@ -171,7 +171,7 @@ describe("INF-125 selected proof custody", () => {
 
   it("refuses arbitrary files outside the evidence home and whole databases", async () => {
     const { root, input } = await fixture();
-    const outside = join(scratchDir("inf-other-proof-"), "record.json");
+    const outside = join(scratchDir("gm-other-proof-"), "record.json");
     await writeFile(outside, "{}");
     await expect(
       keepValidationEvidence(
@@ -189,7 +189,7 @@ describe("INF-125 selected proof custody", () => {
     ).rejects.toThrow();
   });
 
-  it("INF-3389: refuses a note or script as a kind a run record does not keep, never as a picture", async () => {
+  it("refuses a note or script as a kind a run record does not keep, never as a picture", async () => {
     const { root, input } = await fixture();
     // Real files of each kind: the Careful guidance's own Markdown and this module's own script.
     const note = await readFile(
@@ -226,7 +226,7 @@ describe("INF-125 selected proof custody", () => {
     );
   });
 
-  // INF-9094 part 4: oversized selected text prints its byte count beside the 1 MB limit.
+  // Oversized selected text prints its byte count beside the 1 MB limit.
   it("prints the selected text size beside the 1 MB limit for a single file and combined report", async () => {
     const { root, input } = await fixture();
     const oneOver = join(root.evidenceDir, "too-big.log");
@@ -259,7 +259,7 @@ describe("INF-125 selected proof custody", () => {
     ).rejects.toThrow("1,100,000 bytes, over the 1,048,576-byte (1 MB) limit");
   });
 
-  // INF-16359: a run read beside the earlier run it carries observations
+  // A run read beside the earlier run it carries observations
   // from was refused for their sum; each kept report holds its own 1 MB.
   it("checks each kept run as its own 1 MB report, never their sum", async () => {
     const { root, input } = await fixture();

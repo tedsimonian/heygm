@@ -14,7 +14,7 @@ import org.junit.Test
 import java.nio.file.Files
 
 /**
- * INF-3830 piece 2 (done when: "each panel draws ... in the computer's order"), which INF-10380's plan carries to Android
+ * An earlier task (done when: "each panel draws ... in the computer's order"), which a plan carries to Android
  * as part android-panels: the phone's Panels column reads the computer's rails left top to right bottom. These replay the
  * desktop's own `arrangePanels` over the same layouts, which scripts/generate-phone-scene.ts records, and check the list
  * the column draws and the library's pins. The iPhone's `PhonePanelsTests`.
@@ -53,13 +53,13 @@ class PhonePanelsTest {
         )))
         val shown = PhonePanelOrder.shown(PhonePanelList.decode(snapshot), PhonePanelLayout(hiddenPanels = mapOf("hidden" to true)))
         assertEquals(listOf("reviews", "tokens"), shown.map { it.id })
-        // The captain, on the panel status mark: remove the "yours" label; only an added panel names its maker.
+        // The person, on the panel status mark: remove the "yours" label; only an added panel names its maker.
         assertEquals(listOf("Review Desk", null), shown.map { it.owner })
         assertEquals(listOf("installed", "yours"), shown.map { it.filesSource })
     }
 
     /**
-     * The captain's own panel as the computer lists it with everything its status mark can say, in the desktop's words
+     * The person's own panel as the computer lists it with everything its status mark can say, in the desktop's words
      * (`PersonalExtensionView`): the mark reads stopped work first, then failing reads, a call waiting on them, paused work
      * and a call they turned down, as the desktop's `panelStatusSections` orders them.
      */
@@ -78,7 +78,7 @@ class PhonePanelsTest {
         )
         val decoded = PhonePanelList.decode(json(mapOf("extensions" to listOf(JsonObject(entry))))).single()
         assertEquals(listOf("stopped", "failing", "asking", "paused", "declined"), decoded.statusSections.map { it.key })
-        assertEquals(listOf("warn", "warn", "captain", "idle", "idle"), decoded.statusSections.map { it.tone })
+        assertEquals(listOf("warn", "warn", "person", "idle", "idle"), decoded.statusSections.map { it.tone })
         val rows = (decoded.statusSections[1] as PhonePanelStatus.Failing).reads
         assertEquals("usage", rows.first().task)
         assertEquals(6, rows.first().tries)
@@ -96,8 +96,8 @@ class PhonePanelsTest {
     }
 
     /**
-     * INF-14683 (done when: "iPhone and Android Panels tabs draw it with the project's name as owner"): a panel from a
-     * project's own folder names its project in the header, and a newer version asking for more puts a captain-toned
+     * An earlier task (done when: "iPhone and Android Panels tabs draw it with the project's name as owner"): a panel from a
+     * project's own folder names its project in the header, and a newer version asking for more puts a person-toned
      * "more" section after paused work, as the desktop's `panelStatusSections` does; an older computer sends neither field.
      */
     @Test fun aProjectPanelNamesItsProjectAndAsksForMore() {
@@ -111,7 +111,7 @@ class PhonePanelsTest {
         assertEquals("Shop", decoded.owner)
         assertEquals(PhonePanel.Project("proj-1", "Shop"), decoded.project)
         assertEquals(listOf("paused", "more"), decoded.statusSections.map { it.key })
-        assertEquals(listOf("idle", "captain"), decoded.statusSections.map { it.tone })
+        assertEquals(listOf("idle", "person"), decoded.statusSections.map { it.tone })
         assertEquals("Shop", (decoded.statusSections[1] as PhonePanelStatus.More).project)
         // A plugin's panel that says asksMore without a project draws no section: only a project panel can ask.
         val plugin = PhonePanelList.decode(json(mapOf("extensions" to listOf(JsonObject(base + ("asksMore" to JsonPrimitive(true))))))).single()
@@ -119,14 +119,14 @@ class PhonePanelsTest {
     }
 
     /**
-     * The phone part of a panel's kept press (docs/live-prototype-security.md, "Sound"): a panel the captain has pressed in
+     * The phone part of a panel's kept press (docs/live-prototype-security.md, "Sound"): a panel the person has pressed in
      * once may start sound on its later pages with no tap, as on the desktop, and the phone's own tap in a panel not
      * pressed yet is sent to the computer as its press. The iPhone's `aPressedPanelPlaysUntappedAndAnUnpressedOneSendsItsTap`.
      *
      * Formal verification, exhaustive check over a bounded space. The rule, in one sentence: a page plays with no tap only
-     * for a panel of the captain's own or one added that the computer serves as pressed, never one of its cards on Home or
+     * for a panel of the person's own or one added that the computer serves as pressed, never one of its cards on Home or
      * one of the app's own panels, and a tap sends the press only for such a panel not pressed yet, on a computer that
-     * keeps presses. Every source (the captain's own, added, the app's own), with and without `pressed`, drawn as the
+     * keeps presses. Every source (the person's own, added, the app's own), with and without `pressed`, drawn as the
      * panel or as one of its cards, on a computer that keeps presses and one that does not.
      */
     @Test fun aPressedPanelPlaysUntappedAndAnUnpressedOneSendsItsTap() {
@@ -172,7 +172,7 @@ class PhonePanelsTest {
         }
     }
 
-    /** One entry of `inf:plugins:app-panels` as the computer answers it: no source, maker or presence of its own. */
+    /** One entry of `gm:plugins:app-panels` as the computer answers it: no source, maker or presence of its own. */
     private fun appPanel(id: String, title: String, order: Int, actions: List<String>? = null): JsonElement = json(
         buildMap {
             putAll(mapOf(
@@ -186,9 +186,9 @@ class PhonePanelsTest {
     )
 
     /**
-     * Part 2 of the approved plan for the Batches panel's controls on the phone (the captain asked why the Batches panel on
+     * Part 2 of the approved plan for the Batches panel's controls on the phone (the person asked why the Batches panel on
      * their phone shows no Start or Pause buttons): the phone reads each panel's granted settings from both lists, hands a
-     * page only those that live with the first mate, and none from a computer that does not take a panel's change from a
+     * page only those that live with the GM, and none from a computer that does not take a panel's change from a
      * view, from one whose list names no grant, or while this phone may only read.
      */
     @Test fun aPanelsPageIsHandedOnlyTheSharedSettingsItWasGranted() {
@@ -208,7 +208,7 @@ class PhonePanelsTest {
         assertEquals(emptyList<String>(), older.grantedChanges(on = true))
     }
 
-    /** The captain, on INF-6295: show the built-in panels on the Panels tab "unless there's a dedicated native tab for it (tasks, activities)". */
+    /** The person, on an earlier task: show the built-in panels on the Panels tab "unless there's a dedicated native tab for it (tasks, activities)". */
     @Test fun theAppsOwnPanelsJoinTheColumnButTheOnesDrawnAsTabs() {
         val answer = json(mapOf("panels" to listOf(
             appPanel("activity", "Activity", 10), appPanel("now", "Tasks", 20), appPanel("automation", "Automation", 40),

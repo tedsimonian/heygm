@@ -60,7 +60,7 @@ type Pending = {
  * process. The process is therefore handed one read at a time (the starts
  * waiting together count as one, since they share a snapshot): what it was
  * reading when it is ended or stops is known and refused alone, and the
- * reads still waiting go to a new process (INF-17287).
+ * reads still waiting go to a new process.
  */
 export class RecordReader {
   private child: HostChildProcess | undefined;
@@ -95,7 +95,7 @@ export class RecordReader {
     return this.read({ kind: "closed", input }) as Promise<ClosedTaskSearch>;
   }
 
-  /** One slice of the first mate's card search (`searchCards`). */
+  /** One slice of the GM's card search (`searchCards`). */
   cards(input: CardSearchSlice): Promise<CardSearchSliceAnswer> {
     return this.read({ kind: "cards", input }) as Promise<CardSearchSliceAnswer>;
   }
@@ -307,7 +307,7 @@ export class RecordReader {
   }
 
   /**
-   * The starts waiting go first, together, since a crewmate waits on them;
+   * The starts waiting go first, together, since a helper waits on them;
    * after them one other read has its turn, so neither kind waits for more
    * than one of the other's.
    */

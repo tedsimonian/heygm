@@ -32,7 +32,7 @@ export type EnrollHost = {
     body: string,
     actions: { label: string; run: () => Promise<void> }[],
   ) => void;
-  /** Keeps a pass only the program of the window `window` spends (`inf:secrets:enroll-confirm`). */
+  /** Keeps a pass only the program of the window `window` spends (`gm:secrets:enroll-confirm`). */
   offerTo: (
     group: string,
     window: string,
@@ -68,7 +68,7 @@ export type EnrollHost = {
  */
 export class SecretEnrollments {
   /**
-   * Paired devices whose switch the captain turned on, each with the window
+   * Paired devices whose switch the person turned on, each with the window
    * that turned it on (`askingWindow`, "" for this computer's own): each
    * offers its key when it next reads its approvals.
    */
@@ -187,7 +187,7 @@ export class SecretEnrollments {
 
   /**
    * A paired device offers its approval key. Nothing changes until the
-   * captain compares the code on both screens and confirms; a new key for
+   * person compares the code on both screens and confirms; a new key for
    * the same device enrolls it at the next generation.
    */
   async enroll(input: SecretEnrollInput): Promise<void> {

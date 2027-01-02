@@ -6,7 +6,7 @@ import { git, isGitRepo } from "../workspace/git";
 
 /**
  * A folder added as a project from the computer it is on (docs/fleet.md,
- * "A folder on another computer"; INF-15297's approved plan): that computer
+ * "A folder on another computer"; an approved plan): that computer
  * reads and bundles it, the home makes the copy in its projects folder. The
  * same functions run on every computer, the home included.
  *

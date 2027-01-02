@@ -6,7 +6,7 @@ export type BackgroundWait = { from: number; to: number; work: string[] };
 /**
  * What a builder's client still has to do once its prompt's turn ends. A command the builder started
  * in the background outlives that turn, and the client takes a turn of its own when it ends
- * (docs/claude-client.md, `continuation_started`), as every crewmate in the app relies on.
+ * (docs/claude-client.md, `continuation_started`), as every helper in the app relies on.
  */
 export class BackgroundWork {
   readonly waits: BackgroundWait[] = [];

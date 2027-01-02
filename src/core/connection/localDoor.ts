@@ -14,7 +14,7 @@ import { keyPin } from "../devices/identity";
 
 /**
  * The local door (docs/connection.md, "The local door"): how a client on
- * the first mate's own computer, as its own account, reaches the connection
+ * the GM's own computer, as its own account, reaches the connection
  * with no pairing and no row on its list of devices - the window there, and
  * any second local client.
  *
@@ -23,7 +23,7 @@ import { keyPin } from "../devices/identity";
  * writes that address, the pin of its own TLS key and a 256-bit key to three
  * files only their owner can read (0600) in a folder only its owner can
  * open (0700). Reading the key is the permission: only this account can,
- * and it could already read the first mate's record. The folder is emptied
+ * and it could already read the GM's record. The folder is emptied
  * each time the door opens and when it closes, so a run that was killed
  * leaves no key behind that answers. A run started by a command also names
  * itself there, by its process and start, before the key: the door that

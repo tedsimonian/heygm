@@ -98,9 +98,9 @@ function phoneCallControls(core: Core, voice: VoiceStandIn, goTo: { press: strin
       case "POST call-hang-up":
         voice.hangUp();
         return state();
-      // A second card beside the join's own, so the captain can look at another one during a call.
+      // A second card beside the join's own, so the person can look at another one during a call.
       case "POST call-card":
-        core.services.supervisor.addFirstmateCard({
+        core.services.supervisor.addGmCard({
           id: "phone-call-card",
           title: "Name the harbour",
           body: "<p>Two names fit the new harbour.</p>",

@@ -283,7 +283,7 @@ function readTtfWghtAxis(fvar: Buffer): { min: number; def: number; max: number 
 }
 
 /**
- * INF-9051 part 2: the phone's bundled TTFs cover every unicode-range that the design skill's
+ * The phone's bundled TTFs cover every unicode-range that the design skill's
  * tokens/fonts.css serves for that face, keeping family/PostScript names, metrics, and the wght axis.
  */
 describe("phone bundled fonts", () => {

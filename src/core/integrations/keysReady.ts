@@ -1,8 +1,8 @@
 /**
  * Whether the keys every connection reads are reachable yet. The app starts
  * its panels before it builds Secrets and attaches the code-host sign-ins,
- * so a call or a look made in that gap would read a kept key as missing
- * (INF-17628). Each waits here instead: `open` once Secrets and the sign-ins
+ * so a call or a look made in that gap would read a kept key as missing.
+ * Each waits here instead: `open` once Secrets and the sign-ins
  * are attached, or `end` when a start fails or the app quits, which answers
  * the waiting ones that the app was not ready.
  */
@@ -22,6 +22,6 @@ export function keysReadyGate(): KeysReady {
 }
 
 /** What a call or a look says when the app ended before its keys were reachable. */
-// i18n-exempt: words served to the crew and to panels, which stay English
+// i18n-exempt: words served to the studio and to panels, which stay English
 export const KEYS_NOT_READY_WORDS =
   "HeyGM stopped before its Secrets and sign-ins were ready, so nothing ran. Try again once it has started.";

@@ -21,7 +21,7 @@ describe("saved-data compatibility before writable initialization", () => {
     const expected = current.prepare("SELECT COUNT(*) AS n FROM schema_migrations").get();
     current.close();
     for (const through of [undefined, 1, 40]) {
-      const dir = scratchDir("fm-compat-supported-");
+      const dir = scratchDir("gm-compat-supported-");
       openDatabase(dir, through).close();
       const db = openDatabase(dir);
       expect(db.prepare("SELECT COUNT(*) AS n FROM schema_migrations").get()).toEqual(expected);
@@ -35,7 +35,7 @@ describe("saved-data compatibility before writable initialization", () => {
 
   // It read as data from a newer version, whose only way on was to start over.
   it("opens healthy data while the system's temporary folder is missing", () => {
-    const dir = scratchDir("fm-compat-no-temp-");
+    const dir = scratchDir("gm-compat-no-temp-");
     openDatabase(dir).close();
     const before = readdirSync(dir).sort();
     vi.stubEnv("TMPDIR", join(dir, "missing"));
@@ -50,7 +50,7 @@ describe("saved-data compatibility before writable initialization", () => {
   });
 
   it("refuses future migrations without altering database, views or saved files", () => {
-    const dir = scratchDir("fm-compat-future-");
+    const dir = scratchDir("gm-compat-future-");
     const db = openDatabase(dir);
     recordNewerMigration(db);
     db.close();
@@ -61,7 +61,7 @@ describe("saved-data compatibility before writable initialization", () => {
   });
 
   it("sees a future migration committed only in WAL without changing the source sidecars", () => {
-    const dir = scratchDir("fm-compat-wal-");
+    const dir = scratchDir("gm-compat-wal-");
     const db = openDatabase(dir);
     try {
       db.pragma("wal_autocheckpoint = 0");
@@ -80,7 +80,7 @@ describe("saved-data compatibility before writable initialization", () => {
     '{"schemaVersion":2,"revision":1}',
     '{"schemaVersion":1,"revision":1,"unknown":true}',
   ])("refuses unsupported format %s without writing", (format) => {
-    const dir = scratchDir("fm-compat-format-");
+    const dir = scratchDir("gm-compat-format-");
     openDatabase(dir).close();
     writeFileSync(join(dir, "saved-data-format.json"), format);
     const before = snapshot(dir);
@@ -89,12 +89,12 @@ describe("saved-data compatibility before writable initialization", () => {
   });
 
   it("does not guess a database with unknown tables or invalid migration history", () => {
-    const dir = scratchDir("fm-compat-unknown-");
-    const db = new Database(join(dir, "firstmate.db"));
+    const dir = scratchDir("gm-compat-unknown-");
+    const db = new Database(join(dir, "gm.db"));
     db.exec("CREATE TABLE unknown_data (value TEXT)");
     db.close();
     expect(() => assertSavedDataCompatible(dir)).toThrow(UnsupportedSavedDataError);
-    const known = scratchDir("fm-compat-gap-");
+    const known = scratchDir("gm-compat-gap-");
     const old = openDatabase(known);
     old.prepare("INSERT INTO schema_migrations (version) VALUES (?)").run(0);
     old.close();

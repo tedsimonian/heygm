@@ -12,18 +12,14 @@ import {
   ANNOTATION_TITLE,
   ANNOTATION_WORDS,
 } from "../../../tests/fixtures/cardAnnotations";
+import { decodeContext, setup as setupGm, tick as tickGm } from "../../../tests/helpers/gmHarness";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import {
-  decodeContext,
-  setup as setupFirstmate,
-  tick as tickFirstmate,
-} from "../../../tests/helpers/firstmateHarness";
+} from "../../../tests/helpers/studioHarness";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
 import { CardStore } from "../storage/cardStore";
 import { TaskTimeline } from "../tasks/taskTimeline";
@@ -32,7 +28,7 @@ import { AskCapture, askTitle } from "./askCapture";
 import { readOpenWork } from "./openWork";
 import { sourceFacts } from "./workShape";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 const note = (): CardNote => {
   const part = cardNavigationParts(ANNOTATION_BODY)[0];
   if (!part) throw new Error("missing example paragraph");
@@ -46,11 +42,11 @@ const note = (): CardNote => {
   };
 };
 
-/** Intent: the captain's approved annotation plan sends several notes as one reply to either author. */
+/** Intent: the person's approved annotation plan sends several notes as one reply to either author. */
 describe("annotation reply delivery", () => {
-  it("persists a note-only reply and delivers its Pointed at lines to a crewmate once", async () => {
-    const crew = fakeCrewmate();
-    const h = setup(crew);
+  it("persists a note-only reply and delivers its Pointed at lines to a helper once", async () => {
+    const studio = fakeHelper();
+    const h = setup(studio);
     const { taskId } = await h.supervisor.intake.commission({
       title: ANNOTATION_TITLE,
       intent: intentOf("name the queue batch on its check"),
@@ -78,7 +74,7 @@ describe("annotation reply delivery", () => {
     expect(reply.messages).toHaveLength(1);
     expect(reply.messages[0]).toMatchObject({ text: "", notes });
     expect(new CardStore(h.db).messages(card.id)[0]?.notes).toEqual(notes);
-    // Review f1: normal author reads and handoffs must retain a note-only captain reply.
+    // Review f1: normal author reads and handoffs must retain a note-only person reply.
     const lines = pointedAtLines(notes).join("\n");
     const read = h.supervisor.cards.cardRead(card.id);
     expect(read?.thread[0]?.text).toContain(lines);
@@ -113,24 +109,25 @@ describe("annotation reply delivery", () => {
     const summary = activity.find((entry) => entry.content.ref.source === "card-message")?.summary;
     expect(summary).toContain(noteLabel(note()));
     expect(summary).toContain(ANNOTATION_COMMENT);
-    const deliveries = [...crew.promptCalls, ...crew.steer.mock.calls.map(([text]) => text)].filter(
-      (text) => typeof text === "string" && text.includes("Pointed at:"),
-    );
+    const deliveries = [
+      ...studio.promptCalls,
+      ...studio.steer.mock.calls.map(([text]) => text),
+    ].filter((text) => typeof text === "string" && text.includes("Pointed at:"));
     expect(deliveries).toHaveLength(1);
     expect(deliveries[0]).toContain(pointedAtLines(notes).join("\n"));
   });
-  it("retains a note-only reply in the first mate's normal thread context (review f1 coverage)", async () => {
-    const h = setupFirstmate();
+  it("retains a note-only reply in the GM's normal thread context (review f1 coverage)", async () => {
+    const h = setupGm();
     try {
       // Let the normal boot recovery's queued work finish before closing its database.
       await Promise.resolve();
-      const id = h.supervisor.cards.addFirstmateCard({
+      const id = h.supervisor.cards.addGmCard({
         id: "annotation-context",
         title: ANNOTATION_TITLE,
         body: ANNOTATION_BODY,
         actions: [],
       });
-      h.supervisor.cards.addMessage(id, "captain", "", undefined, undefined, undefined, false, {
+      h.supervisor.cards.addMessage(id, "person", "", undefined, undefined, undefined, false, {
         notes: [note()],
       });
       const activity = decodeContext(h.agent.buildContextBlock()).thread_activity ?? [];
@@ -143,16 +140,16 @@ describe("annotation reply delivery", () => {
       h.db.close();
     }
   });
-  it("keeps words before notes in the first mate's turn and leaves the thread open", () => {
-    const h = setup(fakeCrewmate());
+  it("keeps words before notes in the GM's turn and leaves the thread open", () => {
+    const h = setup(fakeHelper());
     const converse = vi.fn();
-    h.supervisor.setFirstmateHooks({
+    h.supervisor.setGmHooks({
       notifyOp: vi.fn(),
       retryConverse: vi.fn(),
       converseAboutCard: converse,
     });
-    const id = h.supervisor.cards.addFirstmateCard({
-      id: "annotation-firstmate",
+    const id = h.supervisor.cards.addGmCard({
+      id: "annotation-gm",
       title: ANNOTATION_TITLE,
       body: ANNOTATION_BODY,
       actions: [],
@@ -181,11 +178,11 @@ describe("annotation reply delivery", () => {
     expect(reply.messages[0]).toMatchObject({ text: ANNOTATION_WORDS, notes });
     expect(h.supervisor.cards.snapshot().some((c) => c.id === id)).toBe(true);
   });
-  /** Bug: a card reply leaked model-only targets into the captain's live and saved receipts. */
+  /** Bug: a card reply leaked model-only targets into the person's live and saved receipts. */
   it("uses readable notes for accepted and busy receipts while the model keeps the detailed targets", async () => {
-    const h = setupFirstmate();
+    const h = setupGm();
     try {
-      const id = h.supervisor.cards.addFirstmateCard({
+      const id = h.supervisor.cards.addGmCard({
         title: ANNOTATION_TITLE,
         body: ANNOTATION_BODY,
         actions: [],
@@ -206,7 +203,7 @@ describe("annotation reply delivery", () => {
           endKey: end.key,
         },
       ];
-      // The model reads each note with the line holding its words (INF-11399's plan, part 1).
+      // The model reads each note with the line holding its words (a plan, part 1).
       const placed = notes.map((sent) => ({
         ...sent,
         where: {
@@ -231,7 +228,7 @@ describe("annotation reply delivery", () => {
           sentAt: expect.any(Number),
         },
       ]);
-      await tickFirstmate();
+      await tickGm();
       expect(h.session.prompts[0]).toContain(pointedAtLines(placed).join("\n"));
       h.supervisor.cardActions.replyToCard(
         id,
@@ -248,7 +245,7 @@ describe("annotation reply delivery", () => {
         askId: expect.any(String),
         sentAt: expect.any(Number),
       });
-      await tickFirstmate();
+      await tickGm();
       expect(h.session.steers.at(-1)).toContain(pointedAtLines(placed).join("\n"));
       expect(h.tasks.capture.lastTurn()).toMatchObject({
         you: [ANNOTATION_WORDS, ...notes.map(noteText)].join("\n"),
@@ -256,10 +253,10 @@ describe("annotation reply delivery", () => {
       });
     } finally {
       // The hook starts an async turn; settle it even when an assertion fails.
-      await tickFirstmate();
+      await tickGm();
       h.session.emitTurnEnd("I read both notes.");
       h.session.resolveNextPrompt();
-      await tickFirstmate();
+      await tickGm();
       h.agent.dispose();
       await h.supervisor.disposeAll();
       h.db.close();
@@ -267,7 +264,7 @@ describe("annotation reply delivery", () => {
   });
   /** Intent: the same receipt bug must not return through the saved Ask again control. */
   it("keeps the saved readable receipt when Ask again resends the detailed model text", async () => {
-    const h = setupFirstmate({
+    const h = setupGm({
       seedTasks: [
         { id: "annotation-question", title: ANNOTATION_TITLE, kind: "question", status: "idle" },
       ],
@@ -294,7 +291,7 @@ describe("annotation reply delivery", () => {
         createdAt: Date.now(),
       });
       h.supervisor.cardActions.act(notice.id, "ask-again");
-      await tickFirstmate();
+      await tickGm();
       expect(h.events.filter((e) => e.type === "user_turn")).toEqual([
         { type: "user_turn", text: receipt, askId: expect.any(String), sentAt: expect.any(Number) },
       ]);
@@ -305,10 +302,10 @@ describe("annotation reply delivery", () => {
         receipt,
       });
     } finally {
-      await tickFirstmate();
+      await tickGm();
       h.session.emitTurnEnd("I read the note.");
       h.session.resolveNextPrompt();
-      await tickFirstmate();
+      await tickGm();
       h.agent.dispose();
       await h.supervisor.disposeAll();
       h.db.close();
@@ -354,7 +351,7 @@ describe("annotation reply delivery", () => {
       });
       const said = capture.open({ text, receipt });
       capture.beginTurn();
-      capture.attach("existing-note", "steer_crewmate", false);
+      capture.attach("existing-note", "steer_helper", false);
       expect
         .soft(tasks.capture.originAbout("existing-note"))
         .toMatchObject({ kind: "said", text: receipt });
@@ -470,7 +467,7 @@ describe("annotation reply delivery", () => {
       });
       const picture = capture.open({ text: "", images: [{ mimeType: "image/png" }] });
       capture.beginTurn();
-      capture.attach("picture-ask", "steer_crewmate", false);
+      capture.attach("picture-ask", "steer_helper", false);
       const imageEvent = tasks.timeline("picture-ask").find((e) => e.kind === "ask");
       if (!imageEvent) throw new Error("missing image-only ask event");
       expect(

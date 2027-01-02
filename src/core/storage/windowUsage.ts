@@ -3,7 +3,7 @@ import { indexedByBuilt } from "./indexReadiness";
 import { firstRunsOf } from "./runTasks";
 import { prepared } from "./statements";
 import { everyTask } from "./taskInvariants";
-import { FIRSTMATE_USAGE_TASK_ID, PRICED_RECORD } from "./usageDays";
+import { GM_USAGE_TASK_ID, PRICED_RECORD } from "./usageDays";
 
 /**
  * A review window's token use (docs/axi-commands.md, "Reading a review
@@ -50,8 +50,8 @@ export type WindowTotals = {
   by_project: (WindowTokens & { project: string })[];
   by_rule: (WindowTokens & { rule: string; name?: string })[];
   by_model: WindowModelTokens[];
-  /** The first mate's own turns. */
-  first_mate: WindowTokens;
+  /** The GM's own turns. */
+  gm: WindowTokens;
   /** Rows under no task of the record, such as a question asked about none. */
   other?: WindowTokens;
 };
@@ -124,12 +124,12 @@ export function heaviest<T extends WindowTokens>(rows: Iterable<T>): T[] {
 
 /**
  * Each row once in the total, once by model, and once by its task's
- * project, the first mate's own turns or other; a task's rule adds it once
+ * project, the GM's own turns or other; a task's rule adds it once
  * more by rule.
  */
 function windowTotals(db: AppDatabase, rows: readonly WindowUsageRow[]): WindowTotals {
   const tokens = noTokens();
-  const firstMate = noTokens();
+  const gm = noTokens();
   const other = noTokens();
   const projects = new Map<string, WindowTokens & { project: string }>();
   const rules = new Map<string, WindowTokens & { rule: string; name?: string }>();
@@ -147,8 +147,8 @@ function windowTotals(db: AppDatabase, rows: readonly WindowUsageRow[]): WindowT
     };
     addTokens(model, row);
     models.set(modelKey, model);
-    if (row.taskId === FIRSTMATE_USAGE_TASK_ID) {
-      addTokens(firstMate, row);
+    if (row.taskId === GM_USAGE_TASK_ID) {
+      addTokens(gm, row);
       continue;
     }
     const project = projectOf.get(row.taskId);
@@ -175,7 +175,7 @@ function windowTotals(db: AppDatabase, rows: readonly WindowUsageRow[]): WindowT
     by_project: heaviest(projects.values()),
     by_rule: heaviest(rules.values()),
     by_model: heaviest(models.values()),
-    first_mate: firstMate,
+    gm: gm,
     ...(other.records > 0 ? { other } : {}),
   };
 }

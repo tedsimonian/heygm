@@ -1,20 +1,20 @@
 import type { CanUseTool, HookCallback } from "@anthropic-ai/claude-agent-sdk";
 import type { GateAction, GateVerdict } from "@shared/actionGate";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import {
   afterCall,
   afterWords,
   beforeCall,
   beforeWords,
-  type CrewHooks,
   hookAction,
+  type StudioHooks,
 } from "../hooks/hookStep";
 import { claudePass, editedPaths, gateAction } from "../policy/actionKinds";
 import { type ActionGateAsk, gateCall } from "../policy/gateCall";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
 
 /**
- * A Claude crewmate's two entry points to the action gate
+ * A Claude helper's two entry points to the action gate
  * (docs/action-gate.md, "Claude"):
  *
  * - The `PreToolUse` hook, which the client asks before every call in
@@ -23,7 +23,7 @@ import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
  *   managed rules still hold.
  * - `canUseTool`, which the client asks when its own check holds a call:
  *   in auto mode its reviewer escalated it, or a managed `ask` rule
- *   matched. Such a call is held: only the captain's yes on a consent card
+ *   matched. Such a call is held: only the person's yes on a consent card
  *   lets it run. In ask-first mode, where the client runs only when a
  *   Claude Code policy turns off both bypass and auto mode, the client asks
  *   for every call no rule allows: a read or an edit inside the working
@@ -39,7 +39,7 @@ import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
 
 export type ClaudeActionGateInput = {
   cwd: string;
-  approval: () => CrewApproval | undefined;
+  approval: () => StudioApproval | undefined;
   ask: ActionGateAsk | undefined;
   /**
    * The mode the client runs in: the one it reported at start, or the one
@@ -48,7 +48,7 @@ export type ClaudeActionGateInput = {
    */
   clientMode: () => string;
   /** The person's turned-on hooks for this task; none while Hooks is off. */
-  hooks?: CrewHooks;
+  hooks?: StudioHooks;
   /** Told each file a write or edit the hook lets run writes (`SessionSpec.edits`). */
   edits?: (path: string) => void;
   /**
@@ -80,7 +80,7 @@ export function claudeActionGate(input: ClaudeActionGateInput): {
       ...(held ? { held: true as const } : {}),
       // The client's own reviewer decides each call in auto mode, so HeyGM's is not asked as
       // well, except for the app's own tools while the app's allow rule lets them run unreviewed:
-      // a crewmate's command tool carries lines its shell's would have had reviewed.
+      // a helper's command tool carries lines its shell's would have had reviewed.
       ...(input.clientMode() === "auto" &&
       (input.managedRulesOnly || !tool.startsWith(CLAUDE_SEAT_TOOL_PREFIX))
         ? { runtimeReviews: true as const }
@@ -142,7 +142,7 @@ export function claudeActionGate(input: ClaudeActionGateInput): {
     ran.delete(options.toolUseID);
     // The hook's verdict stands unless the client held the call; a held call
     // still runs on the hook's consent, since that already used the
-    // captain's one yes for this exact call.
+    // person's one yes for this exact call.
     const verdict =
       earlier?.run && (!held || earlier.step === "consent")
         ? earlier

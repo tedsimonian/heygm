@@ -5,8 +5,8 @@ import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 
 /**
- * The sign-ins a moved first mate asks for again (docs/devices.md, "What
- * stays"): the move copies none, so the new home asks the captain for each
+ * The sign-ins a moved GM asks for again (docs/devices.md, "What
+ * stays"): the move copies none, so the new home asks the person for each
  * one the old home had, once, with one card each, and takes a card down
  * once that sign-in is here or, for a host where projects live, once
  * nothing here uses that host.
@@ -23,7 +23,7 @@ const signInSchema = z.object({
   name: z.string().min(1).max(64),
   /** A host's account by the host's permanent number, where the old home knew it. */
   user: z.string().min(1).max(100).optional(),
-  /** Its card went up once; a card the captain put away is not raised again. */
+  /** Its card went up once; a card the person put away is not raised again. */
   asked: z.boolean(),
 });
 const fileSchema = z.object({
@@ -80,7 +80,7 @@ export function keepSignInsToAsk(
  * where projects live that nothing here uses is dropped from the list with
  * its card, asked or not, since nothing waits on its sign-in. A card already
  * asked is offered to `cards.revise`, which brings one still up to the
- * current card and never raises one the captain closed. What cannot be read
+ * current card and never raises one the person closed. What cannot be read
  * asks nothing.
  */
 export function askSignInsAgain(

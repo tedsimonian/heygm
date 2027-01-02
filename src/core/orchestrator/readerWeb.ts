@@ -36,10 +36,10 @@ const FENCE_BYTES = 8;
 /** Where a task's project can be read, as `GithubGatewayService.projectVisibility` says. */
 type Visibility = "public" | "not-public" | "none" | "unknown";
 
-/** What the reader holds of the captain's, for the timeline and its own words. */
-// i18n-exempt: served to the crewmate as a tool answer
+/** What the reader holds of the person's, for the timeline and its own words. */
+// i18n-exempt: served to the helper as a tool answer
 const NOT_PUBLIC_PROJECT = "its project, which is not public";
-// i18n-exempt: served to the crewmate as a tool answer
+// i18n-exempt: served to the helper as a tool answer
 const UNKNOWN_PROJECT = "its project, whose host could not say it is public";
 
 /**
@@ -95,12 +95,12 @@ export function namedAddresses(text: string): Set<string> {
  * `web_read` reads a public https page signed out and serves its text
  * marked as web-data, in parts that each reach the model whole.
  *
- * The captain's rule: any public page opens at once while the reader holds
- * nothing of the captain's. Once it does - its project is not public, or a
- * read of the captain's own things marked it (`readerHolds`) - an address
+ * The person's rule: any public page opens at once while the reader holds
+ * nothing of the person's. Once it does - its project is not public, or a
+ * read of the person's own things marked it (`readerHolds`) - an address
  * could carry what it read, so only an address its brief names exactly, or
- * one the captain already opened for it, opens at once. Any other is kept
- * as an ask on the reader's one approval card, and the captain's Only this
+ * one the person already opened for it, opens at once. Any other is kept
+ * as an ask on the reader's one approval card, and the person's Only this
  * time opens it once.
  */
 export class ReaderWebService {
@@ -122,7 +122,7 @@ export class ReaderWebService {
   async read(taskId: string, input: WebReadInput, signal?: AbortSignal): Promise<string> {
     const task = this.options.tasks.get(taskId);
     if (task?.shape?.unsafe_data_reader !== true)
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return "Refused: web_read is only for an unsafe data reader. Nothing was read.";
     let url: URL;
     try {
@@ -141,7 +141,7 @@ export class ReaderWebService {
   }
 
   /**
-   * Open a kept address the captain's click took: Only this time reads its
+   * Open a kept address the person's click took: Only this time reads its
    * first part once; Not now and an unticked row open nothing. A read that
    * failed after its request went out is unknown, never repeated by the app.
    */
@@ -165,15 +165,15 @@ export class ReaderWebService {
       };
     };
     if (ask.kind !== "web")
-      // i18n-exempt: served to the crewmate as a write-answered outcome
+      // i18n-exempt: served to the helper as a write-answered outcome
       return done({ kind: "refused", why: "it is not a web page, so it was not opened" });
     if (choice === "deny")
-      // i18n-exempt: served to the crewmate as a write-answered outcome
+      // i18n-exempt: served to the helper as a write-answered outcome
       return done({ kind: "refused", why: "The user chose Not now. Nothing was opened." });
     if (choice !== "once")
       return done({
         kind: "refused",
-        // i18n-exempt: served to the crewmate as a write-answered outcome
+        // i18n-exempt: served to the helper as a write-answered outcome
         why: "a web page opens only on Only this time, so it was not opened",
       });
     try {
@@ -188,7 +188,7 @@ export class ReaderWebService {
   }
 
   /**
-   * What the reader holds of the captain's, or undefined while it holds
+   * What the reader holds of the person's, or undefined while it holds
    * nothing: the record's mark, or its project, which is marked the first
    * time it reads as not public. A host that cannot say counts as holding,
    * unmarked, so the next read asks it again.
@@ -208,7 +208,7 @@ export class ReaderWebService {
     return NOT_PUBLIC_PROJECT;
   }
 
-  /** The address is one the brief names, or one the captain already opened for this task. */
+  /** The address is one the brief names, or one the person already opened for this task. */
   private opensAtOnce(taskId: string, href: string): boolean {
     const asks = this.options.tasks.get(taskId)?.delivery?.writeAsks ?? [];
     if (
@@ -229,13 +229,13 @@ export class ReaderWebService {
     return briefed ? namedAddresses(this.options.tasks.servedBrief(briefed)).has(href) : false;
   }
 
-  /** Keep the address for the captain's click, or name the ask it already waits as. */
+  /** Keep the address for the person's click, or name the ask it already waits as. */
   private keep(taskId: string, url: URL, held: string): string {
     const waiting = (this.options.tasks.get(taskId)?.delivery?.writeAsks ?? []).find(
       (ask) => ask.kind === "web" && ask.url === url.href && ask.sentAt === undefined,
     );
     if (waiting)
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return `Not opened: ${url.href} already waits for the user as ask ${waiting.id} on the app's approval card. You hear what came of it (write-answered); do not ask again or emit a card for it.`;
     const ask: WebReadAsk = {
       id: `wa${randomUUID().replace(/-/g, "").slice(0, 12)}`,
@@ -247,11 +247,11 @@ export class ReaderWebService {
     this.options.tasks.delivery.keepWriteAsk(taskId, ask);
     this.options.presentAsk?.(taskId, ask);
     return [
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       `Not opened: this task holds ${held}, so a web address its brief does not name waits for the user: an address can carry what you read to whoever runs its site. Kept as ask ${ask.id}: GET ${url.href}.`,
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       "The app put it on its own approval card for the user, with its whole address, joined with this task's other waiting asks. Do not emit a card for it.",
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       "Only the user's click opens it, once, and you then hear its first part (write-answered); after that this address opens at once. Never open it another way.",
     ].join("\n");
   }
@@ -272,7 +272,7 @@ export class ReaderWebService {
         page.title.length > TITLE_CHARACTERS
           ? `${page.title.slice(0, TITLE_CHARACTERS)}...`
           : page.title;
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       const head = [`Address: ${page.address}`, title ? `Title: ${title}` : ""]
         .filter(Boolean)
         .join("\n");
@@ -289,14 +289,14 @@ export class ReaderWebService {
     const words = kept.parts[part - 1];
     if (words === undefined)
       throw new PageRefusal(
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         `Refused: ${href} has ${count} part${count === 1 ? "" : "s"}; part ${part} is not one of them.`,
         true,
       );
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     const next = part < count ? ` Read the next with part ${part + 1}.` : "";
     return {
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       text: `web_read ${href}: part ${part} of ${count}, answered ${kept.page.status}.${next}\n${fencedAnswer(
         words,
         {

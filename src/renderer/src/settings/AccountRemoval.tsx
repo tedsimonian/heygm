@@ -59,7 +59,7 @@ export function AccountRemoval({
     <section
       aria-label={m.settingsIntegrationsAccountRemoval({ account: name })}
       data-account-removal={account.key ?? account.host}
-      className="fm-integrations-renamed"
+      className="gm-integrations-renamed"
     >
       <p>
         {m.settingsIntegrationsAccountProjects({

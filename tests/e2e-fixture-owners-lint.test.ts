@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "./helpers/scratchDirs";
 import { lintFixtureOwners } from "./lint/e2eFixtureOwners";
 
-/** INF-2394 measure 4: the lint finds home preparation and saved-state seeds before their one-off migration. */
+/** An earlier task measure 4: the lint finds home preparation and saved-state seeds before their one-off migration. */
 function fixture(source: string, owner = "") {
   const dir = scratchDir("heygm-fixture-owner-lint-");
   const file = join(dir, "journey.spec.ts");
@@ -14,12 +14,12 @@ function fixture(source: string, owner = "") {
 }
 
 const gitHome = `import { writeFileSync as write } from "node:fs";
-const home = scratchDir("fm-gitlab-home-");
+const home = scratchDir("gm-gitlab-home-");
 const config = join(home, ".gitconfig");
 write(config, '[url "local.git"]\\n\\tinsteadOf = https://gitlab.com/octo/project.git\\n');`;
 
 // The raw forms come from add-project, personal-resources and model-lists journeys.
-describe("fixture ownership (INF-2394 measure 4)", () => {
+describe("fixture ownership (HGM-2394 measure 4)", () => {
   it("refuses an aliased home writer and asynchronous user-data destination, not reads or payload paths", () => {
     const { file } = fixture(`${gitHome}
 fs.promises.writeFile(join(app.userDataDir, "accounts", "registry.json"), registry);
@@ -28,13 +28,13 @@ writeFileSync(script, 'join(home, ".gitconfig")');`);
     expect(lintFixtureOwners([file]).map(({ line }) => line)).toEqual([4, 5]);
   });
 
-  // INF-2456: task-move and basis-placement wrote the vault's registry and a
+  // Task-move and basis-placement wrote the vault's registry and a
   // key's auth.json by hand through a helper's `dir` parameter, which the
-  // lint read as an unknown folder; INF-2417's ledger found them.
+  // lint read as an unknown folder; an earlier task's ledger found them.
   it("refuses an account file written under any data folder, however the folder is named", () => {
     const { file } = fixture(`
 function seedGrokKey(dir: string): void {
-  const account = join(dir, "accounts", "xai", "acct_crew");
+  const account = join(dir, "accounts", "xai", "acct_studio");
   mkdirSync(account, { recursive: true, mode: 0o700 });
   writeFileSync(join(account, "auth.json"), key, { mode: 0o600 });
   writeFileSync(join(dir, "accounts", "registry.json"), registry);
@@ -99,7 +99,7 @@ launchApp({ prepareHome(home) { seed(home); } });
     expect(lintFixtureOwners([declared])).toEqual([]);
   });
 
-  // INF-2455: the raw forms come from the subscriptions-instruments, task-model-why and
+  // The raw forms come from the subscriptions-instruments, task-model-why and
   // allowance-pending-on-connect journeys before they moved to seedQuotaFixture.
   it("refuses a quota snapshot written by hand in a scratch folder, not other scratch files", () => {
     const { file } = fixture(`
@@ -120,7 +120,7 @@ seedQuotaFixture(fixtureDir, { generatedAt, providers: [] });
 writeFileSync(join(userDataDir, "saved-data-format.json"), '{"schemaVersion":1,"revision":2}');
 writeFileSync(join(userDataDir, "saved-data-format.json"), '{}');
 // e2e-fixture: input -- the user's uncommitted work is the journey's input
-writeFileSync(join(userDataDir, "crew", "project", "notes.md"), "Keep this work.");
+writeFileSync(join(userDataDir, "studio", "project", "notes.md"), "Keep this work.");
 // e2e-fixture: mutation --
 writeFileSync(join(homeDir, ".gitconfig"), "");
 // e2e-fixture: mutation -- prove labels survive missing window caches

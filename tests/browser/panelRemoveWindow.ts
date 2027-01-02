@@ -6,7 +6,7 @@ import { expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences
 import { openSize, openWindow } from "./window";
 
 /**
- * Formal verification, rule 2 on the main window (the captain's report that
+ * Formal verification, rule 2 on the main window (the person's report that
  * a panel could not be removed by hand, and the approved plan's question
  * before every removal): a panel is removed only after Remove is pressed in
  * its question. Bounded: every sequence of up to three of the inputs a
@@ -98,7 +98,7 @@ export async function windowRemovals(
 ): Promise<{ checked: number; sent: unknown[][] }> {
   expectSlicesCover(INPUTS, SLICES);
   const bridge = notesWindow(() => ({ refused: "other-version" }));
-  bridge.answer("inf:plugins:remove", () => ({ removed: false, why: "unknown" }));
+  bridge.answer("gm:plugins:remove", () => ({ removed: false, why: "unknown" }));
   await openSize();
   await openWindow(bridge);
   await expect.poll(chevron).not.toBeNull();
@@ -164,7 +164,7 @@ export async function windowRemovals(
     await settle();
   };
 
-  const sent = () => bridge.requests("inf:plugins:remove") as unknown[][];
+  const sent = () => bridge.requests("gm:plugins:remove") as unknown[][];
   let checked = 0;
   const run = async (sequence: readonly Input[]) => {
     await reset();

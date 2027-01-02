@@ -80,13 +80,13 @@ export type PanelBuildToolsHost = {
   hold: (id: string, tree: string, taskId: string) => void;
 };
 
-/** What a capture the crewmate's stop ended says; the tool's line ends it with its own period. */
-// i18n-exempt: served to the crewmate's capture_panel result, which model-served text keeps in English.
+/** What a capture the helper's stop ended says; the tool's line ends it with its own period. */
+// i18n-exempt: served to the helper's capture_panel result, which model-served text keeps in English.
 export const CAPTURE_STOPPED_REASON =
   "the turn was stopped before its pictures were taken, so nothing was photographed";
 
 /**
- * The tools a crewmate building a personal panel calls: `lint_panel`,
+ * The tools a helper building a personal panel calls: `lint_panel`,
  * `capture_panel` and `place_panel` (docs/personal-panels.md).
  */
 export class PanelBuildTools {
@@ -95,12 +95,12 @@ export class PanelBuildTools {
   /**
    * `lint_panel`: the adherence findings for one extension (or every
    * touched one when the id is omitted), plus the compiler's verdict, as
-   * the crewmate reads them.
+   * the helper reads them.
    */
   async lint(id?: string): Promise<string> {
     const ids = id ? [id] : await this.host.touched();
     // Off (Step 5) nothing is compiled or mounted, so the findings stand
-    // alone and the crewmate is told why its panel is nowhere to be seen.
+    // alone and the helper is told why its panel is nowhere to be seen.
     const off = this.host.enabled()
       ? []
       : ["The user's panels are turned off right now, so nothing here is compiled or mounted."];
@@ -138,18 +138,18 @@ export class PanelBuildTools {
    * `capture_panel`: the panel in both token themes, at rail width - while
    * its working files differ from what the rails hold, its draft, which the
    * window draws out of sight under `personalDraftPanelId` ("Built apart");
-   * otherwise the docked panel, as the captain sees it, which is what a
+   * otherwise the docked panel, as the person sees it, which is what a
    * build photographs once `place` put it there. The host takes the picture
    * (`HostPanelCapture`); the files land under the task's own directory so
-   * a crewmate that cannot see an image can still open the file, and the
+   * a helper that cannot see an image can still open the file, and the
    * base64 rides the tool result for one that can. The signal is the
-   * crewmate's stop: it ends the host's picture at once, so a stopped turn
+   * helper's stop: it ends the host's picture at once, so a stopped turn
    * never waits for a window that may not answer (outside issue #1507).
    */
   async capture(id: string, taskId: string, signal?: AbortSignal): Promise<PanelCaptureResult> {
     // The switch answers first (Step 5): with the panels off nothing is
     // docked whatever this build can photograph, and that is the fact the
-    // crewmate needs.
+    // helper needs.
     if (!this.host.enabled()) {
       return {
         ok: false,
@@ -261,7 +261,7 @@ export class PanelBuildTools {
   /**
    * `place_panel` (docs/personal-panels.md, "Placed on the rail"): the
    * working files of one extension - or of every one with uncommitted
-   * changes when `id` is omitted - go on the captain's rails now, in place
+   * changes when `id` is omitted - go on the person's rails now, in place
    * of their last commit, and the answer is the window's own: drawn, or not
    * and why. An id with nothing uncommitted is only looked at. A placed
    * version stays until the report's commit, the task's end or a removal;

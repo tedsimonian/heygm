@@ -131,18 +131,18 @@ export function PlayerMailSetup({ mail }: { mail: PlayerMailView }) {
   return (
     // A place connects through a form of its own in here, so the sheet itself is none.
     <section
-      className="fm-game-mail-sheet"
+      className="gm-game-mail-sheet"
       aria-labelledby={`${ids}-title`}
       data-game-mail-sheet=""
     >
-      <h3 id={`${ids}-title`} className="fm-game-subtitle">
+      <h3 id={`${ids}-title`} className="gm-game-subtitle">
         {m.gameMailSheetTitle()}
       </h3>
-      <p className="fm-game-small">{m.gameMailPromise()}</p>
+      <p className="gm-game-small">{m.gameMailPromise()}</p>
       {GROUPS.map(({ title, kinds }) => (
         <section key={kinds[0]} aria-label={title()}>
-          <h4 className="fm-game-label">{title()}</h4>
-          <ul className="fm-game-mail-sources">
+          <h4 className="gm-game-label">{title()}</h4>
+          <ul className="gm-game-mail-sources">
             {kinds.map((kind) => (
               <Source
                 key={kind}
@@ -162,7 +162,7 @@ export function PlayerMailSetup({ mail }: { mail: PlayerMailView }) {
           </ul>
         </section>
       ))}
-      <div className="fm-game-mail-when">
+      <div className="gm-game-mail-when">
         <label htmlFor={`${ids}-often`}>{m.gameMailOften()}</label>
         <select
           id={`${ids}-often`}
@@ -190,8 +190,8 @@ export function PlayerMailSetup({ mail }: { mail: PlayerMailView }) {
           ))}
         </select>
       </div>
-      <p className="fm-game-small">{m.gameMailCost()}</p>
-      <div className="fm-game-mail-foot">
+      <p className="gm-game-small">{m.gameMailCost()}</p>
+      <div className="gm-game-mail-foot">
         <Button pending={busy} disabled={!ready} data-game-mail-save="" onClick={save}>
           {m.gameMailSave()}
         </Button>
@@ -242,10 +242,10 @@ function Source({
   const connected = kind === "steam" || rows.length > 0;
   return (
     <li data-game-mail-source={kind}>
-      <div className="fm-game-mail-source">
+      <div className="gm-game-mail-source">
         <span>
           <b>{name}</b>
-          <small className="fm-game-small">{ABOUT[kind]()}</small>
+          <small className="gm-game-small">{ABOUT[kind]()}</small>
         </span>
         {!connecting && (
           <Button
@@ -308,7 +308,7 @@ function PlaceFields({
   const put = (name: string, value: string) =>
     onChange({ where: { ...place.where, [name]: value } });
   return (
-    <div className="fm-game-mail-fields" data-game-mail-fields={place.kind}>
+    <div className="gm-game-mail-fields" data-game-mail-fields={place.kind}>
       {rows.length > 1 && (
         <div>
           <label htmlFor={`${ids}-row`}>{m.gameMailAccount()}</label>

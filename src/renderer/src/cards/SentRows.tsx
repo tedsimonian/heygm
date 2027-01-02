@@ -11,11 +11,11 @@ import { PictureViewer, type ViewerPicture } from "../design/cards/PictureViewer
 import "./sentRows.css";
 
 /**
- * What the captain sent beside their words (docs/composer.md, "Pictures you
+ * What the person sent beside their words (docs/composer.md, "Pictures you
  * sent" and "Files you sent"): each picture small, read once it comes into
  * view and opened large in the picture viewer, and each text file as a row
  * with its name and size, never the preview its reader got. One primitive
- * for the conversation, a card's thread, a past card and the Crewmate tab.
+ * for the conversation, a card's thread, a past card and the Helper tab.
  */
 
 /**
@@ -172,7 +172,7 @@ export function SentPictureRow({ sent }: { sent: SentPictures }) {
   }));
 
   return (
-    <div ref={row} className="fm-sent-pictures" data-sent-pictures="">
+    <div ref={row} className="gm-sent-pictures" data-sent-pictures="">
       {pictures.map((picture, index) => {
         const one = shown[index] ?? { state: "reading" };
         const name = nameOf(picture.name);
@@ -180,13 +180,13 @@ export function SentPictureRow({ sent }: { sent: SentPictures }) {
           return (
             <div
               key={picture.id}
-              className="fm-sent-gone"
+              className="gm-sent-gone"
               data-sent-picture-gone=""
               role="img"
               aria-label={`${name}. ${m.sentPictureGone()}`}
             >
-              <span className="fm-sent-gone-name">{name}</span>
-              <span className="fm-sent-gone-words">{m.sentPictureGone()}</span>
+              <span className="gm-sent-gone-name">{name}</span>
+              <span className="gm-sent-gone-words">{m.sentPictureGone()}</span>
             </div>
           );
         }
@@ -194,7 +194,7 @@ export function SentPictureRow({ sent }: { sent: SentPictures }) {
           <button
             key={picture.id}
             type="button"
-            className="fm-sent-picture"
+            className="gm-sent-picture"
             data-sent-picture={index + 1}
             aria-label={name}
             disabled={one.state !== "ready"}
@@ -235,7 +235,7 @@ function nameOf(name: string | undefined): string {
 
 export function SentFileRow({ files }: { files: readonly SentFile[] }) {
   return (
-    <div className="fm-sent-files" data-sent-files="">
+    <div className="gm-sent-files" data-sent-files="">
       {files.map((file, index) => {
         const name = file.pasted ? m.sentFilePasted() : file.name;
         return (
@@ -243,13 +243,13 @@ export function SentFileRow({ files }: { files: readonly SentFile[] }) {
             // The same name may come twice; a line's files never reorder.
             // biome-ignore lint/suspicious/noArrayIndexKey: files keep their order
             key={index}
-            className="fm-sent-file"
+            className="gm-sent-file"
             data-sent-file={index + 1}
           >
-            <span className="fm-sent-file-mark" aria-hidden="true" />
-            <span className="fm-sent-file-words">
-              <span className="fm-sent-file-name">{name}</span>
-              <span className="fm-sent-file-size">{fileSizeWords(file.bytes)}</span>
+            <span className="gm-sent-file-mark" aria-hidden="true" />
+            <span className="gm-sent-file-words">
+              <span className="gm-sent-file-name">{name}</span>
+              <span className="gm-sent-file-size">{fileSizeWords(file.bytes)}</span>
             </span>
           </div>
         );
@@ -258,7 +258,7 @@ export function SentFileRow({ files }: { files: readonly SentFile[] }) {
   );
 }
 
-/** Both rows under a captain's words, when they sent anything beside them. */
+/** Both rows under a person's words, when they sent anything beside them. */
 export function SentRows({
   sent,
   files,

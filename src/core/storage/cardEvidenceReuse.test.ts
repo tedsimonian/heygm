@@ -76,7 +76,7 @@ describe("a task's card evidence, converted once", () => {
           cardId,
           taskId,
           kind,
-          payload: kind === "seen" ? {} : { messageId: written, who: "crewmate" },
+          payload: kind === "seen" ? {} : { messageId: written, who: "helper" },
         };
         store.observe({
           id: row.id,
@@ -85,7 +85,7 @@ describe("a task's card evidence, converted once", () => {
           lifecycleId: `${cardId}-life`,
           taskId,
           at: written,
-          actor: "crewmate",
+          actor: "helper",
           source: "thread",
           payload: row.payload as never,
         });
@@ -142,9 +142,9 @@ describe("a task's card evidence, converted once", () => {
         lifecycleId: `life-${n}`,
         taskId,
         at: n,
-        actor: "crewmate",
+        actor: "helper",
         source: "thread",
-        payload: { messageId: n, who: "crewmate" },
+        payload: { messageId: n, who: "helper" },
       });
     }
     const checks = countChecks();
@@ -170,16 +170,16 @@ describe("a task's card evidence, converted once", () => {
     const { db, tasks, cardStore, make } = setup(undefined, () => clock);
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const shown = cards.emitCrewmateCard("t1", decision, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const shown = cards.emitHelperCard("t1", decision, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const first = cards.shown(shown) as Card;
     clock += 10;
     // Its author revises while the first version is still on the stage, and
-    // the captain chooses from what they see.
-    cards.emitCrewmateCard("t1", { ...decision, id: shown, title: "Which way now?" }, "m");
+    // the person chooses from what they see.
+    cards.emitHelperCard("t1", { ...decision, id: shown, title: "Which way now?" }, "m");
     cards.resolve(first, "right", "right");
     clock += 10;
-    const elsewhere = cards.addFirstmateCard({ ...decision, id: "fm-x", title: "Ship it?" });
+    const elsewhere = cards.addGmCard({ ...decision, id: "gm-x", title: "Ship it?" });
     cards.resolve(cards.shown(elsewhere) as Card, "left", "left");
 
     const evidence = cardStore.observationsForTask("t1");

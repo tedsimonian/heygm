@@ -1,53 +1,53 @@
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import {
-  CLAUDE_CREW_MODEL,
+  CLAUDE_STUDIO_MODEL,
   type Scenario,
   type ScenarioAnswer,
   SPAWN_PROMPT_MARKER,
 } from "../mockProvider";
-import { contextRepos, findCrewTaskId, indexTaskId, sinceLastUser } from "../providerRequest";
+import { contextRepos, findStudioTaskId, indexTaskId, sinceLastUser } from "../providerRequest";
 import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeStory";
 import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
- * Hermetic replay for FI3-304, not a claim that a live model obeys: one
- * captain click survives GitHub's conflict refusal. The crewmate commits,
+ * Hermetic replay for an earlier task, not a claim that a live model obeys: one
+ * person click survives GitHub's conflict refusal. The helper commits,
  * opens its pull request, reads its checks and puts up its completion
- * card; after the refusal the Firstmate steers it to bring the branch up
+ * card; after the refusal the GM steers it to bring the branch up
  * to date, and it rebases, declares the repair with check_change
  * conflictRepair from the heads git printed, and reports - the host merges.
- * The same script drives a Pi crewmate and a Claude one: words carrying
- * KEPT_MERGE_ON_CLAUDE pin the spawn to CLAUDE_CREW_MODEL (FI3-664).
+ * The same script drives a Pi helper and a Claude one: words carrying
+ * KEPT_MERGE_ON_CLAUDE pin the spawn to CLAUDE_STUDIO_MODEL.
  */
 export const KEPT_MERGE_MARKER = "exercise a kept merge";
 export const KEPT_MERGE_ON_CLAUDE = "on Claude";
 export const KEPT_MERGE_TITLE = "feat: keep the merge click";
 export const KEPT_MERGE_CARD = KEPT_MERGE_TITLE;
-// e2e-typed-words: the mock's own steer to the kept-merge crewmate; it only shares a phrase with the product's
+// e2e-typed-words: the mock's own steer to the kept-merge helper; it only shares a phrase with the product's
 export const KEPT_MERGE_REPAIR = `${KEPT_MERGE_MARKER} bring it up to date`;
 
 export const keptMerge: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) =>
-    wantsStream ? keptMergeMove(body, isFirstmate) : undefined;
+  ({ body, isGm, wantsStream }) =>
+    wantsStream ? keptMergeMove(body, isGm) : undefined;
 
-function keptMergeMove(body: string, firstmate: boolean): ScenarioAnswer | undefined {
-  const { user, results, pending } = firstmate
+function keptMergeMove(body: string, gm: boolean): ScenarioAnswer | undefined {
+  const { user, results, pending } = gm
     ? { ...sinceLastUser(body), pending: false }
     : mergeShellTurn(body, KEPT_MERGE_MARKER);
   if (!user.includes(KEPT_MERGE_MARKER)) return undefined;
   if (pending) return { text: "" };
   const onClaude = user.includes(`${KEPT_MERGE_MARKER} ${KEPT_MERGE_ON_CLAUDE}`);
   const title = `meterlab ${KEPT_MERGE_MARKER}${onClaude ? ` ${KEPT_MERGE_ON_CLAUDE}` : ""}`;
-  const taskId = indexTaskId(body, title) ?? findCrewTaskId(body, KEPT_MERGE_MARKER) ?? "missing";
-  if (firstmate) {
+  const taskId = indexTaskId(body, title) ?? findStudioTaskId(body, KEPT_MERGE_MARKER) ?? "missing";
+  if (gm) {
     if (user.includes(SPAWN_PROMPT_MARKER))
       return results.length
         ? { text: "Opened." }
         : {
             calls: [
               {
-                name: "spawn_crewmate",
+                name: "spawn_helper",
                 args: {
                   title,
                   goal: "Exercise a kept merge",
@@ -56,7 +56,7 @@ function keptMergeMove(body: string, firstmate: boolean): ScenarioAnswer | undef
                   shape: {
                     rigor_ask: "quick",
                     skipped_plan_because: "Kept-merge reproduction; implementation fixture",
-                    ...(onClaude ? { override_model_id: CLAUDE_CREW_MODEL } : {}),
+                    ...(onClaude ? { override_model_id: CLAUDE_STUDIO_MODEL } : {}),
                   },
                 },
               },
@@ -68,7 +68,7 @@ function keptMergeMove(body: string, firstmate: boolean): ScenarioAnswer | undef
         ? { text: "The repair is steered; the user's click stands." }
         : {
             calls: [
-              { name: "steer_crewmate", args: { task_id: taskId, message: KEPT_MERGE_REPAIR } },
+              { name: "steer_helper", args: { task_id: taskId, message: KEPT_MERGE_REPAIR } },
             ],
           };
     }

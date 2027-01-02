@@ -61,9 +61,9 @@ function ownPull(tasks: TaskService, taskId: string, number: number): boolean {
  * reviews.
  *
  * A changes request the task did not hold before, while no runbook reads
- * the pull request's comments for its crewmate, tells the captain once that
- * the Pull request comments runbook would let the crew handle it (the
- * captain's answer to INF-8759's question 2): the crew otherwise waits for
+ * the pull request's comments for its helper, tells the person once that
+ * the Pull request comments runbook would let the studio handle it (the
+ * person's answer to an earlier task's question 2): the studio otherwise waits for
  * their word, as it always has.
  */
 export function observePullReview(
@@ -120,7 +120,7 @@ export function observePullReview(
 }
 
 /**
- * Keep whether the crew's review draft is still a draft, as its host read it
+ * Keep whether the studio's review draft is still a draft, as its host read it
  * just now (docs/forge.md, "A project whose merges need a review"): a person
  * may mark it ready, or return it to a draft, where the project lives.
  */
@@ -155,7 +155,7 @@ export function offeredPullReview(
 }
 
 /**
- * The kept review of the crew's review draft at the version on offer
+ * The kept review of the studio's review draft at the version on offer
  * (docs/forge.md, "A project whose merges need a review"), whether or not a
  * review holds it yet: who marking it ready would ask, and whether the
  * sign-in may merge past the review.

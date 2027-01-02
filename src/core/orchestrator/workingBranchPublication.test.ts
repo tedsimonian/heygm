@@ -5,7 +5,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The captain's working-branch setting: a change opens onto that branch.
+// The person's working-branch setting: a change opens onto that branch.
 describe("opening onto a working branch", () => {
   it("offers the pull request onto the working branch and does not read the host default", async () => {
     const forge = new FakeForge();

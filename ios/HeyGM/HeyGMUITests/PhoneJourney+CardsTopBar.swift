@@ -2,13 +2,13 @@ import XCTest
 
 /// The cards-top-bar part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-6136, the captain: "now the header area is sticky and takes a massive vertical space, leaving not much space
+    /// The person: "now the header area is sticky and takes a massive vertical space, leaving not much space
     /// for card content, and the bottom action buttons area can't even show. i do appreciate a sticky header but i think
     /// it should limit to only the top bar to provide the minimize button row (whose Y offset seems off too, but
     /// vertically centered on the same line as the text line)".
-    /// Data: a crewmate's decision with the tallest head a card draws (task key, place, model, a four-line title and a
+    /// Data: a helper's decision with the tallest head a card draws (task key, place, model, a four-line title and a
     /// revised line), a body several screens long with a required question, three choices and a thread, beside a short
-    /// first mate card.
+    /// GM card.
     /// Completion, on an upright iPhone, for both cards, as each first shows and after the thread, a revision and Card, a
     /// choice pressed with the question unanswered, a swipe to the neighbour and back, and a turn onto the side and back:
     /// only a 44-point bar stays in place, the minus's centre sits on its line's centre, the title scrolls away with the
@@ -28,7 +28,7 @@ extension PhoneJourney {
         try await verifyCardReport()
         problems += readingFullScreenProblems()
 
-        // The thread, the crewmate's revision while it shows, then Card back to the face.
+        // The thread, the helper's revision while it shows, then Card back to the face.
         let cue = app.buttons["thread-cue"]
         XCTAssertTrue(cue.waitForPresence(timeout: 10), app.debugDescription)
         reveal(cue); tapOnPhone(cue)
@@ -73,20 +73,20 @@ extension PhoneJourney {
         XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
     }
 
-    /// INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
-    /// report of a model's words"): the crewmate's card offers Report in its bar, whose sheet asks why and lists what
+    /// The person's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
+    /// report of a model's words"): the helper's card offers Report in its bar, whose sheet asks why and lists what
     /// would go, the writer as the computer's preview names it. This test home's build has no address to send reports to,
     /// so with a reason picked Send stays off and the line under it says so; Cancel leaves the card as it was.
     private func verifyCardReport() async throws {
         let flag = app.buttons["card-report"]
-        XCTAssertTrue(flag.waitForPresence(timeout: 10), "A crewmate's card offers Report: \(app.debugDescription)")
+        XCTAssertTrue(flag.waitForPresence(timeout: 10), "A helper's card offers Report: \(app.debugDescription)")
         XCTAssertEqual(flag.label, "Report this card")
         tapOnPhone(flag)
         let send = app.buttons["report-send"]
         XCTAssertTrue(send.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(send.isEnabled, "Send waits for a reason")
         XCTAssertEqual(app.staticTexts["report-fact-1"].label, "That it was a card")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "That a crewmate wrote it"),
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "That a helper wrote it"),
                                              object: app.staticTexts["report-fact-2"], timeout: 10), .completed, app.debugDescription)
         let reason = app.buttons["report-reason-violent"]
         tapOnPhone(reason)
@@ -178,10 +178,10 @@ extension PhoneJourney {
         return problems
     }
 
-    /// INF-16351's approved plan, the captain: "allow the cards to be more "full screen" and those persistent elements
+    /// An approved plan, the person: "allow the cards to be more "full screen" and those persistent elements
     /// become more floating and can disappear when not needed" (`docs/ios.md`, "Reading a card nearly full screen").
     /// On the long card beside its short neighbour, at rest the pager's pill stands at the left of the bottom row with the
-    /// message box after it, reading Ask first mate; a slow swipe through the words steps the top bar and that row aside and
+    /// message box after it, reading Ask GM; a slow swipe through the words steps the top bar and that row aside and
     /// shows the count in the card's head, a tap just under the card's edge presses nothing of the foot standing there,
     /// and a short swipe back brings them in. A tap on the head brings them back with a line of the words where it stood,
     /// a drag as the bar leaves and as it returns moves a line by the finger's travel alone (`fingerHoldsTheLine`), the
@@ -200,7 +200,7 @@ extension PhoneJourney {
         if pager.frame.midX >= app.frame.midX { say("the pager's pill is not at the row's left") }
         if box.frame.minX <= pager.frame.maxX { say("the message box does not start after the pill") }
         if abs(box.frame.midY - pager.frame.midY) > 8 { say("the pill and the message box do not share a row") }
-        if box.placeholderValue != "Ask first mate" { say("the message box reads \(box.placeholderValue ?? "nothing"), not Ask first mate") }
+        if box.placeholderValue != "Ask GM" { say("the message box reads \(box.placeholderValue ?? "nothing"), not Ask GM") }
         picture("full-screen 1 at rest")
 
         scroll.swipeUp(velocity: .slow)
@@ -285,7 +285,7 @@ extension PhoneJourney {
         // and a draft stays as the keyboard goes.
         tapOnPhone(box)
         if !pager.waitForAbsence(timeout: 5) { say("the pill stayed beside the focused box") }
-        if box.placeholderValue == "Ask first mate" { say("the focused box kept the short placeholder") }
+        if box.placeholderValue == "Ask GM" { say("the focused box kept the short placeholder") }
         if !app.buttons["add-photos"].waitForPresence(timeout: 5) { say("the focused box shows no photo glyph") }
         let draft = "A draft beside the card"
         box.typeText(draft)

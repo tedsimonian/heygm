@@ -25,12 +25,12 @@ import { SettingsStore } from "./settingsStore";
 import { UsageStore } from "./usageStore";
 import { dropViews } from "./views";
 
-it("marks every captain message from before the answer-delivery check legacy, and opens new ones pending", () => {
+it("marks every person message from before the answer-delivery check legacy, and opens new ones pending", () => {
   const dir = tmpUserData();
   const legacy = openDatabase(dir, 61);
   legacy
     .prepare(
-      "INSERT INTO captain_asks (id, at, text, turn_state) VALUES ('old1', 1, 'before the check', 'closed')",
+      "INSERT INTO person_asks (id, at, text, turn_state) VALUES ('old1', 1, 'before the check', 'closed')",
     )
     .run();
   legacy.close();
@@ -56,7 +56,7 @@ it("marks every captain message from before the answer-delivery check legacy, an
   upgraded.close();
 });
 
-it("migrates legacy schedules without inventing captain authority", () => {
+it("migrates legacy schedules without inventing person authority", () => {
   const dir = tmpUserData();
   const legacy = openDatabase(dir, 59);
   legacy
@@ -67,8 +67,8 @@ it("migrates legacy schedules without inventing captain authority", () => {
   legacy.close();
   const upgraded = openDatabase(dir);
   expect(
-    upgraded.prepare("SELECT captain_requested FROM schedules WHERE id = ?").get("legacy"),
-  ).toEqual({ captain_requested: 0 });
+    upgraded.prepare("SELECT person_requested FROM schedules WHERE id = ?").get("legacy"),
+  ).toEqual({ person_requested: 0 });
   upgraded.close();
 });
 
@@ -289,7 +289,7 @@ describe("migration 51 (a pushed reading's status, W1 S3)", () => {
 
 const PUSHED_OVERAGE_COLUMNS = ["overage_status", "overage_reason", "using_overage"] as const;
 
-describe("migration 136 (a pushed reading's extra usage, INF-4104 piece 1)", () => {
+describe("migration 136 (a pushed reading's extra usage, HGM-4104 piece 1)", () => {
   it("adds the nullable columns, keeps every earlier reading silent on extra usage, records new ones, and reverses", () => {
     const dir = tmpUserData();
     const before = openDatabase(dir, 135);
@@ -432,7 +432,7 @@ describe("the usage-effort migration (each request's reasoning level)", () => {
     expect(columnsBefore).not.toContain("effort");
     before
       .prepare(
-        "INSERT INTO usage_events (task_id, provider, model, input, output, cache_read, cache_write, at) VALUES ('t1', 'fm-custom-0123456789abcdef', 'claude-opus-5-5', 6, 38, 41200, 30, 1)",
+        "INSERT INTO usage_events (task_id, provider, model, input, output, cache_read, cache_write, at) VALUES ('t1', 'gm-custom-0123456789abcdef', 'claude-opus-5-5', 6, 38, 41200, 30, 1)",
       )
       .run();
     before.close();
@@ -442,7 +442,7 @@ describe("the usage-effort migration (each request's reasoning level)", () => {
     expect(upgraded.prepare("SELECT effort FROM usage_events").get()).toEqual({ effort: null });
     const [written] = new UsageStore(upgraded).record({
       taskId: "t1",
-      model: { provider: "fm-custom-0123456789abcdef", id: "claude-opus-5-5" },
+      model: { provider: "gm-custom-0123456789abcdef", id: "claude-opus-5-5" },
       usage: { input: 6, output: 12, cacheRead: 41_230, cacheWrite: 18, effort: "xhigh" },
       at: 2,
     });
@@ -504,15 +504,15 @@ describe("migration 66 (an honest usage ledger, the Usage tab)", () => {
   });
 });
 
-describe("migration 68 (the reply line beside each captain message, FI3-1089)", () => {
+describe("migration 68 (the reply line beside each person message, PI3-1089)", () => {
   it("adds the nullable column, keeps an older message with no reply, keeps a reply, and reverses", () => {
     const dir = tmpUserData();
     const at67 = openDatabase(dir, 67);
-    const columnsAt67 = columnNames(at67, "captain_asks");
+    const columnsAt67 = columnNames(at67, "person_asks");
     expect(columnsAt67).not.toContain("reply");
     at67
       .prepare(
-        "INSERT INTO captain_asks (id, at, text, turn_state) VALUES ('old1', 1, 'before the line', 'closed')",
+        "INSERT INTO person_asks (id, at, text, turn_state) VALUES ('old1', 1, 'before the line', 'closed')",
       )
       .run();
     at67.close();
@@ -532,7 +532,7 @@ describe("migration 68 (the reply line beside each captain message, FI3-1089)", 
     upgraded.close();
 
     // An app restart reads the last turn back from disk, with the round
-    // before it (INF-1771: the last two rounds above the input).
+    // before it (the last two rounds above the input).
     const reopened = openDatabase(dir);
     expect(new TaskService({ db: reopened, strict: true }).capture.lastTurn()).toEqual({
       askId: "new1",
@@ -543,8 +543,8 @@ describe("migration 68 (the reply line beside each captain message, FI3-1089)", 
     });
     dropViews(reopened);
     reopened.exec(REVERSE_MIGRATION_68);
-    expect(columnNames(reopened, "captain_asks")).toEqual(columnsAt67);
-    expect(reopened.prepare("SELECT COUNT(*) AS n FROM captain_asks").get()).toEqual({ n: 2 });
+    expect(columnNames(reopened, "person_asks")).toEqual(columnsAt67);
+    expect(reopened.prepare("SELECT COUNT(*) AS n FROM person_asks").get()).toEqual({ n: 2 });
     reopened.close();
   });
 });
@@ -636,16 +636,16 @@ describe("immediate-welcome profile migration", () => {
   );
 });
 
-// INF-1610 piece 2: the captain's messages from before the app followed each
+// The person's messages from before the app followed each
 // to its answer are never asked about again; a new one is followed and keeps
 // its answer across a restart.
-it("INF-1610 leaves every older captain message unfollowed, follows a new one, keeps its answer across reopen and reverses", () => {
+it("HGM-1610 leaves every older person message unfollowed, follows a new one, keeps its answer across reopen and reverses", () => {
   const dir = tmpUserData();
   const old = openDatabase(dir, 101);
-  const columns = columnNames(old, "captain_asks");
+  const columns = columnNames(old, "person_asks");
   old
     .prepare(
-      "INSERT INTO captain_asks (id, at, text, turn_state, delivery) VALUES ('stack', 1, 'did something change about how we order the cards in the stack?', 'closed', 'covered')",
+      "INSERT INTO person_asks (id, at, text, turn_state, delivery) VALUES ('stack', 1, 'did something change about how we order the cards in the stack?', 'closed', 'covered')",
     )
     .run();
   old.close();
@@ -655,23 +655,23 @@ it("INF-1610 leaves every older captain message unfollowed, follows a new one, k
   expect(tasks.capture.getAsk("stack")).toMatchObject({ followed: false, answeredAt: null });
   tasks.capture.openAsk({ id: "taps", text: "the taps on the phone get lost" });
   tasks.capture.closeAsk("taps", "closed");
-  tasks.capture.markAnswered("taps", "card-firstmate-taps");
+  tasks.capture.markAnswered("taps", "card-gm-taps");
   upgraded.close();
   const reopened = openDatabase(dir);
   const again = new TaskService({ db: reopened, strict: true });
   expect(again.capture.getAsk("taps")).toMatchObject({
     followed: true,
-    answerCardId: "card-firstmate-taps",
+    answerCardId: "card-gm-taps",
   });
   dropViews(reopened);
   reopened.exec(REVERSE_MIGRATION_102);
-  expect(columnNames(reopened, "captain_asks")).toEqual(columns);
-  expect(reopened.prepare("SELECT COUNT(*) AS n FROM captain_asks").get()).toEqual({ n: 2 });
+  expect(columnNames(reopened, "person_asks")).toEqual(columns);
+  expect(reopened.prepare("SELECT COUNT(*) AS n FROM person_asks").get()).toEqual({ n: 2 });
   reopened.close();
 });
 
-// Intent: INF-1177 piece 3 reuses the installer records without reclassifying an existing panel.
-it("INF-1482 keeps installed panels through the runbook-kind upgrade, restart and reversal", async () => {
+// Intent: An earlier task reuses the installer records without reclassifying an existing panel.
+it("HGM-1482 keeps installed panels through the runbook-kind upgrade, restart and reversal", async () => {
   const dir = tmpUserData();
   const old = openDatabase(dir, PLUGIN_KIND_MIGRATION_VERSION - 1);
   const columns = columnNames(old, "plugins");

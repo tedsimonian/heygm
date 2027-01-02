@@ -46,7 +46,7 @@ vi.mock("./git", async (importOriginal) => {
 
 vi.setConfig({ testTimeout: 30_000 });
 
-// INF-13489, for INF-13480's finding: a move of the first mate carried saved
+// For an earlier task's finding: a move of the GM carried saved
 // work's commits into each project and left the refs naming them behind, so no
 // task could start from that work. The rule: after a launch, a ref the record
 // names is at its recorded commit if it was missing and git holds that commit
@@ -382,7 +382,7 @@ async function dueForCleanup(): Promise<{ project: string; save: string }> {
   return { project, save };
 }
 
-// INF-13489: main came to run git's cleanup after each fetch, and a launch
+// Main came to run git's cleanup after each fetch, and a launch
 // fetches. A ref made midway through a cleanup named a commit git then
 // deleted, and every later cleanup of the project failed.
 describe("saved work named again beside git's cleanup", () => {

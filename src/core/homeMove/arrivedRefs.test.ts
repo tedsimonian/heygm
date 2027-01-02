@@ -48,7 +48,7 @@ function keepRefs(repo: string): void {
   }
 }
 
-// INF-13480: a closed task's saved work lives only on these refs, so a move
+// A closed task's saved work lives only on these refs, so a move
 // that leaves them behind leaves a task built on that work unable to start
 // (docs/devices.md, "What crosses").
 describe("the refs the app keeps in a project, after a move", () => {

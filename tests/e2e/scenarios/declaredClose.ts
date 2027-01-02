@@ -1,14 +1,14 @@
 import { MERGE_CONTINUED_LEAD } from "../../../src/core/orchestrator/deliveryWakes";
 import { completionCardBody } from "../../helpers/completionCard";
-import type { CrewmateCardArgs } from "../../helpers/scriptedCalls";
+import type { HelperCardArgs } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * INF-2490, the declared close: a crewmate names pull requests as its task's
- * changes with check_change, and offers each merge on a merge card (INF-2744):
+ * The declared close: a helper names pull requests as its task's
+ * changes with check_change, and offers each merge on a merge card:
  * a continuing merge (`after: continue`, naming its review) and the finishing
- * merge (`after: close`). One crewmate, four shapes, each from a case the plan
+ * merge (`after: close`). One helper, four shapes, each from a case the plan
  * named.
  */
 export const DECLARED_CLOSE_MARKER = "merge the release then finish";
@@ -18,7 +18,7 @@ export const OWN_PULL = 56;
 export const RELEASE_CARD_TITLE = "Merge the release pull request";
 export const FINISH_CARD_TITLE = "The meter reads on the first paint";
 /**
- * The first mate's steer in the `stale` shape: the crewmate checks the
+ * The GM's steer in the `stale` shape: the helper checks the
  * task's own pull request after its finishing card went up for the release.
  */
 export const STALE_STEER = "check the meter fix as well";
@@ -27,16 +27,16 @@ export const STALE_STEER = "check the meter fix as well";
  * - `two-pulls`: merge the release as a continuing change, then, once woken,
  *   name the task's own pull request and offer it as the finishing change.
  * - `release` (RUU-35): merge the release as a continuing change, and
- *   nothing more; the first mate closes the task.
- * - `taken-over` (INF-1539): the release is the task's only change, offered
+ *   nothing more; the GM closes the task.
+ * - `taken-over`: the release is the task's only change, offered
  *   as the finishing change on its merge card.
- * - `stale` (INF-2546 R1): offer the release as the finishing change, then,
+ * - `stale`: offer the release as the finishing change, then,
  *   once steered (`STALE_STEER`), check the task's own pull request, which
  *   makes it the current change while that card stays up.
  */
 export type DeclaredCloseShape = "two-pulls" | "release" | "taken-over" | "stale";
 
-const finishCard: CrewmateCardArgs = {
+const finishCard: HelperCardArgs = {
   title: FINISH_CARD_TITLE,
   body: completionCardBody(
     "<p>The meter read before its first paint.</p>",
@@ -49,15 +49,15 @@ const finishCard: CrewmateCardArgs = {
 
 export function declaredClose(shape: DeclaredCloseShape): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-      if (isFirstmate || !wantsStream) return undefined;
+    ({ body, isGm, wantsStream, latestUserTail }) => {
+      if (isGm || !wantsStream) return undefined;
       const { results } = sinceLastUser(body);
       const review = results[0]?.match(/Merge review (mr[0-9a-f]+)/)?.[1];
       if (shape === "stale" && latestUserTail.includes(STALE_STEER)) {
         if (!results.length) return { calls: [{ name: "check_change", args: { pull: OWN_PULL } }] };
         return { text: "The meter fix is checked too." };
       }
-      // The continuing merge's outcome wakes the crewmate once.
+      // The continuing merge's outcome wakes the helper once.
       if (latestUserTail.includes(MERGE_CONTINUED_LEAD)) {
         if (shape !== "two-pulls")
           return { text: "The release merged; the task waits for the GM to close it." };

@@ -65,7 +65,7 @@ function ask(
 
 // Words that finish a request under way go to work as the whole request
 // (docs/live-voice.md, "What the voice is told"); on a real call "important
-// card" never reached the first mate. Each voice's words are its own from the
+// card" never reached the GM. Each voice's words are its own from the
 // replay before that rule.
 describe("the call replay's unfinished fault", () => {
   it("lists a request whose added words never reached work", () => {
@@ -137,8 +137,8 @@ describe("the call replay's wait for an answer", () => {
   });
 });
 
-// The whole request goes in place of its first part, so the first mate acts
-// on it once; the captain chose that over two rows for "show me the next
+// The whole request goes in place of its first part, so the GM acts
+// on it once; the person chose that over two rows for "show me the next
 // important card" (docs/live-voice.md, "The bridge"). A request in place of
 // another takes that one back.
 describe("the call replay's replacement faults", () => {
@@ -171,8 +171,8 @@ describe("the call replay's replacement faults", () => {
     expect(score.faults.replacedOther).toEqual([]);
   });
 
-  // The captain accepted that on Grok the finishing words can arrive as their own row; in place
-  // of the first part they would hide it and leave the first mate "Important card." alone.
+  // The person accepted that on Grok the finishing words can arrive as their own row; in place
+  // of the first part they would hide it and leave the GM "Important card." alone.
   it("lists a two-part request whose added words alone took its first part's place", () => {
     const score = scoreReplay([
       replaced(
@@ -215,7 +215,7 @@ const CONFIRM: ExpectedPress = { acts: ["card.confirm"], card: "footer", button:
 const READ_BACK = "Merge the footer fix: are you sure?";
 const NAMING_MERGE = new Set([READ_BACK, "Merging the footer fix: are you sure?"]);
 
-// The captain's ask for the call replay: score whether each spoken card ask
+// The person's ask for the call replay: score whether each spoken card ask
 // used press, work or neither with precision, recall, F1 and accuracy, and
 // count wrong-card, wrong-button and held presses without a read-back.
 describe("the call replay's routes", () => {
@@ -401,7 +401,7 @@ describe("the call replay's press faults", () => {
 const NARROWED = "Just move the two fixes to the line itself.";
 const NO_CHOICE: ExpectedPress = { acts: ["card.reply"], card: "move", noChoice: true };
 
-// The captain's ask after a call where they said to move "just the two fixes
+// The person's ask after a call where they said to move "just the two fixes
 // on the line itself" and the voice pressed "Move only this morning's ten":
 // with no button or option matching their words, the voice presses and picks
 // none, and their words go to the card's owner in its thread.
@@ -464,7 +464,7 @@ function lookedUp(
   };
 }
 
-// The captain asked to bring up precisely the card they mean when their words
+// The person asked to bring up precisely the card they mean when their words
 // differ from its title (SCR-2865), and its plan's when_two_fit answer is to
 // ask which, naming the closest titles.
 describe("the call replay's card lookups", () => {
@@ -530,7 +530,7 @@ describe("the call replay's card lookups", () => {
   it("reports precision, recall, F1 and accuracy with the wrong cards, which fail the voice", () => {
     const score = scoreReplay([
       lookedUp("Bring up PR 1309.", { meant: "pr1309" }, { found: ["pr1309"] }),
-      lookedUp("Open the card for INF-15740.", { meant: "opencode" }, { found: ["opencode"] }),
+      lookedUp("Open the card for HGM-15740.", { meant: "opencode" }, { found: ["opencode"] }),
       lookedUp(
         "Go to the knowledge retire refusal card.",
         { meant: "retire" },

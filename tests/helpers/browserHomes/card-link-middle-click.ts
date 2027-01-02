@@ -4,14 +4,14 @@ import type { HomeRead } from "../browserFreshHome";
 
 const CARD_ID = "card-link-middle-click";
 
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type LinkEntry = { name: string; href: string };
 type Input = { title: string; link: LinkEntry; answer: string };
 
 /**
- * A first mate card whose HTML body links to a web page, with the captain's
- * question and the first mate's answer naming another address as words
+ * A GM card whose HTML body links to a web page, with the person's
+ * question and the GM's answer naming another address as words
  * under it (issue #1623).
  */
 export default function seed(userDataDir: string, { title, link, answer }: Input): void {
@@ -20,8 +20,8 @@ export default function seed(userDataDir: string, { title, link, answer }: Input
     const cards = new CardStore(db);
     cards.upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body: `<p>See <a href="${link.href}">${link.name}</a>.</p>`,
@@ -31,10 +31,10 @@ export default function seed(userDataDir: string, { title, link, answer }: Input
     });
     cards.appendMessage({
       cardId: CARD_ID,
-      who: "captain",
+      who: "person",
       text: "Where is the shell module documented?",
     });
-    cards.appendMessage({ cardId: CARD_ID, who: "firstmate", text: answer });
+    cards.appendMessage({ cardId: CARD_ID, who: "gm", text: answer });
   } finally {
     db.close();
   }

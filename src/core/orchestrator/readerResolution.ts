@@ -27,10 +27,10 @@ export function servedNewestWords(cards: ReaderCards, taskId: string): string | 
 }
 
 /**
- * A task's newest captain resolution as the by-key read serves it
+ * A task's newest person resolution as the by-key read serves it
  * (`newestResolutionForTask`): a reader's card and closing offer with
  * their title, body, button labels and the option labels in the
- * captain's answers marked as data, the captain's own written words left
+ * person's answers marked as data, the person's own written words left
  * as written, with the same marks as the newest body, so a body the two
  * share is still shown once.
  */

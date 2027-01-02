@@ -30,9 +30,9 @@ import { RemoteLoginRefusedError } from "./remoteLogin";
 import { placeOwnKey } from "./sshPassword";
 
 /**
- * That user's password, asked once when the Mac did not let the captain's
+ * That user's password, asked once when the Mac did not let the person's
  * key in (docs/devices.md, "Adding a computer by its address"): it lets
- * Firstmate's own key in, goes only to the Mac whose check line it
+ * GM's own key in, goes only to the Mac whose check line it
  * remembers, and is kept nowhere, over a real SSH server that takes
  * passwords (`tests/helpers/remoteLoginHome.ts`).
  */
@@ -84,7 +84,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(made.filter((folder) => existsSync(folder))).toEqual([]);
   }
 
-  it("asks for that user's password once when the Mac did not let the captain's key in, lets Firstmate's own key in with it, and keeps none of it", async () => {
+  it("asks for that user's password once when the Mac did not let the person's key in, lets GM's own key in with it, and keeps none of it", async () => {
     const them = otherUser();
     const sshd = await startSshServer({ passwords: true, home: them.home });
     servers.push(sshd);
@@ -98,7 +98,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
 
     const checked = await at.remote.addOrAsk(sshd.address);
     if (!("asks" in checked) || checked.asks !== "confirm") throw new Error("No check line.");
-    // The captain's key is refused there: the password is asked, and nothing else happens.
+    // The person's key is refused there: the password is asked, and nothing else happens.
     const asked = await at.remote.addOrAsk(sshd.address, { confirm: checked.line });
     expect(asked).toEqual({ asks: "password", address: sshd.address, user: userInfo().username });
     expect(at.lines()).toEqual([remoteLoginWords.reaching(sshd.address)]);
@@ -142,7 +142,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(JSON.stringify(at.said)).not.toContain("not-the-password");
     expectAskpassGone(2);
 
-    // A later add reaches it with Firstmate's own key, and never asks for a password.
+    // A later add reaches it with GM's own key, and never asks for a password.
     const sent = sshd.sshRuns().length;
     const later = await home({ ssh, bundle: standInBundle(record), dir, inReach: () => true });
     await expect(later.remote.addOrAsk(sshd.address)).rejects.toMatchObject({
@@ -216,7 +216,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       address: sshd.address,
       trusted: hostTrustSshOptions(known, sshd.address, other),
       methods: ["password"],
-      publicLine: "ssh-ed25519 AAAA firstmate-3000",
+      publicLine: "ssh-ed25519 AAAA gm-3000",
       password,
     });
     // SSH refused the Mac before it signed in, so the askpass was never answered.
@@ -230,7 +230,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         address: sshd.address,
         trusted: [],
         methods: ["password"],
-        publicLine: "ssh-ed25519 AAAA firstmate-3000",
+        publicLine: "ssh-ed25519 AAAA gm-3000",
         password: none,
       }),
     ).toEqual({ refusal: "host-unknown" });

@@ -26,7 +26,7 @@ it("resumes the best surviving conversation after a Claude account disconnect", 
     for (const saved of [false, true]) {
       const home = scratchDir("claude-disconnect-");
       const cwd = join(home, "project");
-      const recordDir = join(home, "crewmates", "task", "sessions");
+      const recordDir = join(home, "helpers", "task", "sessions");
       const old = join(home, ".claude-heygm-max");
       const target = join(home, ".claude-heygm-pro");
       const sessionId = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
@@ -84,7 +84,7 @@ it("saves the client tail before removing the login folder while the turn is sti
   const terminal = accountDir("disconnect");
   const { ref, folder } = ownFolderAccount(terminal, "max");
   const cwd = join(dirname(terminal), "project");
-  const recordDir = join(dirname(terminal), "crewmates", "task", "sessions");
+  const recordDir = join(dirname(terminal), "helpers", "task", "sessions");
   const client = fakeClient();
   const auth = new ClaudeAuthBackend({
     run: client.run,

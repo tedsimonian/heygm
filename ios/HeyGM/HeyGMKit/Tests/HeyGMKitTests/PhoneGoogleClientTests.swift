@@ -3,9 +3,9 @@ import Testing
 @testable import HeyGMKit
 import PhoneTestIdentity
 
-/// INF-6342, the captain's choice setup-on-phone ("Bring the client file setup to the phone itself"): the phone's Google
+/// The person's choice setup-on-phone ("Bring the client file setup to the phone itself"): the phone's Google
 /// row reads the computer's client facts and says what the computer's row says, in the same order. Data: integrations
-/// views as a computer sends them (`inf:integrations:list`).
+/// views as a computer sends them (`gm:integrations:list`).
 @Suite struct PhoneGoogleClientTests {
     private func view(_ json: String) throws -> PhoneIntegrations {
         try JSONDecoder().decode(PhoneIntegrations.self, from: Data(json.utf8))
@@ -48,7 +48,7 @@ import PhoneTestIdentity
         #expect(PhoneGoogleClientState.of(ended, health: endedHealth, computer: "Studio Mac") == nil)
     }
 
-    /// INF-7012's approved plan, piece 1: "A row line with a link appears when Google refuses an unmarked client or a
+    /// An approved plan, piece 1: "A row line with a link appears when Google refuses an unmarked client or a
     /// service is off, on the computer and the phone. The row keeps its sign-in."
     @Test func googlesRefusalOfAnUnmarkedClientOpensItsPageAndOutranksWhenTheSignInStops() throws {
         let link = "https://console.cloud.google.com/auth/clients/582093176224-p8d0vq3hr5k1n6e2.apps.googleusercontent.com?project=582093176224"
@@ -56,14 +56,14 @@ import PhoneTestIdentity
             health: "ok", client: #"{"kept":true,"endsAt":1792771200000,"mcp":{"refused":"agent","link":"\#(link)"}}"#)
         let state = try #require(PhoneGoogleClientState.of(client, health: health, computer: "Studio Mac"))
         #expect(state.words == "Mark your client for agents")
-        // INF-7536's plan, A7: the phone checks again itself on the way back, so no line sends the person to the computer.
+        // A plan, A7: the phone checks again itself on the way back, so no line sends the person to the computer.
         #expect(state.detail.hasSuffix("and save. HeyGM checks again when you come back."))
         #expect(state.tone == .warning)
         #expect(state.next == .open(try #require(URL(string: link))))
         #expect(state.nextWords == "Open Google Cloud")
     }
 
-    /// INF-7536's ask, "what does this mean? it's unclear what i need to do": the row names what to turn on, what still
+    /// An earlier task's ask, "what does this mean? it's unclear what i need to do": the row names what to turn on, what still
     /// works and the presses on Google's page, in the computer's words.
     @Test func aServiceTurnedOffNamesWhatToTurnOnWhatWorksAndWhatToPress() throws {
         let link = "https://console.cloud.google.com/flows/enableapi?apiid=drivemcp.googleapis.com,docsmcp.googleapis.com,sheetsmcp.googleapis.com&project=582093176224"
@@ -86,7 +86,7 @@ import PhoneTestIdentity
         #expect(PhoneGoogleClientState.of(client, health: health, computer: "Studio Mac") == nil)
     }
 
-    /// The captain's answer 2a on INF-6447: "Keep Gmail and Calendar; Drive waits for a new sign-in". The row says so
+    /// The person's answer 2a on an earlier task: "Keep Gmail and Calendar; Drive waits for a new sign-in". The row says so
     /// quietly, with Sign in again, below every warning.
     @Test func aSignInWithoutDriveSaysSoQuietlyWithSignInAgain() throws {
         let (client, health) = try row(health: "ok", client: #"{"kept":true,"withoutDrive":true}"#)
@@ -108,7 +108,7 @@ import PhoneTestIdentity
         #expect(state.detail.hasPrefix("Gmail, Calendar, Docs and Sheets work. Drive is switched off in your Google Cloud project."))
     }
 
-    /// INF-7536's plan, A4 on the phone, and its careful review: a phone that only reads cannot ask its computer to
+    /// A plan, A4 on the phone, and its careful review: a phone that only reads cannot ask its computer to
     /// check, so pressing Google Cloud arms no return check and the row shows no refusal or keeps-checking line.
     @Test @MainActor func aPhoneThatOnlyReadsArmsNoReturnCheck() throws {
         let mac = JoinedMac(addresses: ["192.168.1.24:47321"], pin: "b8f1c3e0a9d24f7e8c6b5a4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f",

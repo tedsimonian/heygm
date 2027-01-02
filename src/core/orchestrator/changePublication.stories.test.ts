@@ -45,11 +45,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// INF-169 F4/F5/F6/F12: exercise the public service, not a source-text pin.
+// An earlier task F4/F5/F6/F12: exercise the public service, not a source-text pin.
 describe("shared story delivery boundaries", () => {
-  // INF-1365 (INF-1363's merge stopped on its story after the captain's words passed it): the
+  // An earlier task (an earlier task's merge stopped on its story after the person's words passed it): the
   // override on the saved story passes its publication at the merge, and only there.
-  describe("the captain's override on the saved story at the merge (INF-1365)", () => {
+  describe("the person's override on the saved story at the merge", () => {
     const words = "Merge without waiting for the saved story";
     function override(
       at: Awaited<ReturnType<typeof saved>>,
@@ -67,8 +67,8 @@ describe("shared story delivery boundaries", () => {
       });
     }
     /**
-     * INF-1363's shape: the story was published, then a push moved the pull request past it.
-     * Since INF-2509 the host republishes a story a push alone left behind, so its author
+     * An earlier task's shape: the story was published, then a push moved the pull request past it.
+     * Since an earlier task the host republishes a story a push alone left behind, so its author
      * has prepared a newer one too, never published: the story the merge would carry is stale.
      */
     async function stale(kind: "github" | "gitlab" = "github") {
@@ -125,7 +125,7 @@ describe("shared story delivery boundaries", () => {
         expect(outcome.text).toContain(
           "The current story and all evidence must be published and read back before the merge card or merge.",
         );
-        expect(outcome.text).toContain(softHoldWords("story", "firstmate"));
+        expect(outcome.text).toContain(softHoldWords("story", "gm"));
         expect(at.putIn).not.toHaveBeenCalled();
       },
     );
@@ -174,7 +174,7 @@ describe("shared story delivery boundaries", () => {
       expect(at.tasks.delivery.changePresentation("ab12cd34")?.published).toEqual(published);
     });
 
-    // The owned merge past the branch rules reads the same override (FI3-1571 piece 2).
+    // The owned merge past the branch rules reads the same override.
     it.each(["task", "none", "taken back"] as const)(
       "reads the override on a merge past the branch rules: %s",
       async (scope) => {
@@ -196,7 +196,7 @@ describe("shared story delivery boundaries", () => {
             merged: false,
             headSha: repaired,
             base: "main",
-            branch: "fm/task-ab12cd34",
+            branch: "heygm/task-ab12cd34",
             headRepo: "x/y",
             title: "fix: ship it",
             readiness: "clean",
@@ -216,7 +216,7 @@ describe("shared story delivery boundaries", () => {
           number: 23,
           headSha: repaired,
           base: "main",
-          branch: "fm/task-ab12cd34",
+          branch: "heygm/task-ab12cd34",
           method: "squash",
           title: "fix: ship it",
           skips: { rules: [], failedChecks: ["linux-checks"] },
@@ -239,7 +239,7 @@ describe("shared story delivery boundaries", () => {
         }
         expect(outcome.ok).toBe(false);
         expect(outcome.text).toContain("must be published and read back");
-        expect(outcome.text).toContain(softHoldWords("story", "firstmate"));
+        expect(outcome.text).toContain(softHoldWords("story", "gm"));
         expect(skipping).not.toHaveBeenCalled();
       },
     );
@@ -272,8 +272,8 @@ describe("shared story delivery boundaries", () => {
     });
   });
 
-  // INF-497 (the captain on INF-100's PR #138): correct only the words around the story.
-  it("corrects only the words around the published story through open_change (INF-497)", async () => {
+  // An earlier task (the person on an earlier task's PR #138): correct only the words around the story.
+  it("corrects only the words around the published story through open_change", async () => {
     const at = await saved();
     const obsolete = "This first publication advances the published protocol to 9.0.0.";
     const corrected =
@@ -313,7 +313,7 @@ describe("shared story delivery boundaries", () => {
     expect(at.update).toHaveBeenCalledTimes(1);
   });
 
-  // INF-717 (INF-100's PR #138 kept its old title): open_change says the rename, or the person's title.
+  // An earlier task (an earlier task's PR #138 kept its old title): open_change says the rename, or the person's title.
   it("says the story's title once open_change renames the pull request, and a person's rename whole", async () => {
     const at = await saved();
     at.bringBranchHome.mockResolvedValue("");
@@ -364,11 +364,11 @@ describe("shared story delivery boundaries", () => {
     expect(at.update).toHaveBeenCalledTimes(1);
   });
 
-  // INF-125 and INF-497 had the final proof gate recheck here; since INF-1876
+  // Earlier tasks had the final proof gate recheck here; since an earlier task
   // no host gate reads the proof, at any care: the open goes on and the
   // changed proof stays a recorded fact the reviewer reads.
   it.each(["story", "surroundings"] as const)(
-    "publishes after %s preflight at any care; a changed proof is a recorded fact, not a hold (INF-1876)",
+    "publishes after %s preflight at any care; a changed proof is a recorded fact, not a hold",
     async (mode) => {
       const at = await saved();
       at.tasks.placement.setDevice("ab12cd34", null);
@@ -422,12 +422,12 @@ describe("shared story delivery boundaries", () => {
     expect(completion).toHaveBeenCalledTimes(1);
   });
 
-  // INF-961: INF-899 published its story, pushed three repairs, and stopped
+  // An earlier task published its story, pushed three repairs, and stopped
   // when no completion card said how to show a story at the pushed version.
-  // INF-2509, INF-1868's answer 5, the captain: "The host republishes the
+  // An answer 5, the person: "The host republishes the
   // declared story at the new head itself and refuses nothing; the merge
   // still carries the story you saw."
-  it("republishes the published story when a push follows its publication (INF-961, INF-2509)", async () => {
+  it("republishes the published story when a push follows its publication", async () => {
     const at = await saved();
     at.bringBranchHome.mockResolvedValue("");
     at.forge.change = { ...(at.forge.change as ForgeChange), headSha: repaired };
@@ -465,7 +465,7 @@ describe("shared story delivery boundaries", () => {
     await expect(at.service.publication.completionPresentation("ab12cd34", 3)).rejects.toThrow(
       "Story revision 3 is prepared at the pushed version but not yet published and read back: publish it with open_change, then show the merge card with presentation 3.",
     );
-    // The merge path's words reach the captain, so they name no tool.
+    // The merge path's words reach the person, so they name no tool.
     await expect(
       at.presentations.assertPublished("ab12cd34", at.forge.change as ForgeChange, at.forge),
     ).rejects.toThrow(
@@ -496,7 +496,7 @@ describe("shared story delivery boundaries", () => {
     );
   });
 
-  it("republishes a story a push left behind before a merge with no kept approval (INF-2509)", async () => {
+  it("republishes a story a push left behind before a merge with no kept approval", async () => {
     const at = await saved();
     const putIn = vi.spyOn(at.forge, "putIn");
     at.forge.change = { ...(at.forge.change as ForgeChange), headSha: repaired };
@@ -529,7 +529,7 @@ describe("shared story delivery boundaries", () => {
       version: 1,
       id: "approved-story",
       generation: 2,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "approved-card", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -538,7 +538,7 @@ describe("shared story delivery boundaries", () => {
         owner: "x",
         name: "y",
         prNumber: 23,
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -582,7 +582,7 @@ describe("shared story delivery boundaries", () => {
     });
     expect(outcome.ok).toBe(true);
     expect(at.update).toHaveBeenCalledTimes(1);
-    // INF-169 R2 / INF-228 F2: the current description and its plain squash summary travel together.
+    // Earlier tasks F2: the current description and its plain squash summary travel together.
     expect(putIn).toHaveBeenCalledWith(
       { ...at.forge.change, squashMessage: presentationCommitMessage(at.story) },
       repaired,
@@ -597,8 +597,8 @@ describe("shared story delivery boundaries", () => {
     });
     expect(at.bringBranchHome).not.toHaveBeenCalled();
     expect(at.readHead).not.toHaveBeenCalled();
-    // INF-3623 (captain: "all non-code changes to the PR should keep my approval"), in
-    // PR #1450's order: a story the crewmate revised after the click, at the same code,
+    // An earlier task (person: "all non-code changes to the PR should keep my approval"), in
+    // PR #1450's order: a story the helper revised after the click, at the same code,
     // merges under the kept approval as the newest story, noted once on the record.
     const current = at.tasks.delivery
       .changePresentation("ab12cd34")
@@ -613,7 +613,7 @@ describe("shared story delivery boundaries", () => {
       "ab12cd34",
       revision,
       at.forge,
-      "fm/task-ab12cd34",
+      "heygm/task-ab12cd34",
       "fix: ship it",
     );
     const kept = await at.service.merges.merge("ab12cd34", {
@@ -636,12 +636,12 @@ describe("shared story delivery boundaries", () => {
     ).toHaveLength(1);
   });
 
-  // INF-2546 R9, under the captain's kept approval (FI3-304) and "others
+  // Under the person's kept approval and "others
   // merge as continuing": a request_merge approval of the task's own pull
   // request keeps the completion approval's repair path, so an accepted
   // unchanged repair republishes the unchanged story and the continuing
   // merge goes on at the repaired version.
-  it("republishes the unchanged story before a kept continuing merge of an accepted repair (INF-2546)", async () => {
+  it("republishes the unchanged story before a kept continuing merge of an accepted repair", async () => {
     const at = await saved();
     at.repos.configure(at.tasks.get("ab12cd34")?.repoId as string, {
       origin: "https://github.com/x/y.git",
@@ -656,7 +656,7 @@ describe("shared story delivery boundaries", () => {
         merged: false,
         headSha: at.forge.change?.headSha,
         base: "main",
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         headRepo: "x/y",
         title: "fix: ship it",
         readiness: "clean",
@@ -671,7 +671,7 @@ describe("shared story delivery boundaries", () => {
       number: 23,
       headSha: original,
       base: "main",
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       method: "squash",
       title: "fix: ship it",
       at: 1,
@@ -680,7 +680,7 @@ describe("shared story delivery boundaries", () => {
       version: 1,
       id: "approved-continuing",
       generation: 2,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "continue-card", offerId: "offer-c", actionId: "merge" },
       review,
@@ -690,7 +690,7 @@ describe("shared story delivery boundaries", () => {
         owner: "x",
         name: "y",
         prNumber: 23,
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -735,15 +735,15 @@ describe("shared story delivery boundaries", () => {
     });
   });
 
-  // INF-2546 R2, under the captain's "several changes per task, one per
+  // Under the person's "several changes per task, one per
   // PR" and the list of every pull request on the task: each change keeps
   // its own story, so a story prepared for another pull request starts its
   // own ledger, leaves the task's published story as it was, and the own
   // merge reads its own story.
-  it("keeps each change's own story: one prepared for another pull request leaves the published one as it was, and the own merge reads its own (INF-2546)", async () => {
+  it("keeps each change's own story: one prepared for another pull request leaves the published one as it was, and the own merge reads its own", async () => {
     const at = await saved();
     const own = at.tasks.delivery.changePresentation("ab12cd34");
-    expect(own).toMatchObject({ branch: "fm/task-ab12cd34", published: { number: 23 } });
+    expect(own).toMatchObject({ branch: "heygm/task-ab12cd34", published: { number: 23 } });
     const release: MergeReview = {
       id: "mrrelease57",
       kind: "github",
@@ -765,7 +765,7 @@ describe("shared story delivery boundaries", () => {
       prNumber: 57,
     });
     expect(at.tasks.delivery.changePresentation("ab12cd34")).toBeUndefined();
-    expect(at.tasks.delivery.changePresentation("ab12cd34", "fm/task-ab12cd34")).toEqual(own);
+    expect(at.tasks.delivery.changePresentation("ab12cd34", "heygm/task-ab12cd34")).toEqual(own);
     at.readHead.mockResolvedValueOnce(repaired);
     const revision = await at.presentations.prepare(
       "ab12cd34",
@@ -776,7 +776,7 @@ describe("shared story delivery boundaries", () => {
     const releaseStory = at.tasks.delivery.changePresentation("ab12cd34");
     expect(releaseStory).toMatchObject({ branch: release.branch, revisions: [{ revision: 1 }] });
     expect(releaseStory?.published).toBeUndefined();
-    expect(at.tasks.delivery.changePresentation("ab12cd34", "fm/task-ab12cd34")).toEqual(own);
+    expect(at.tasks.delivery.changePresentation("ab12cd34", "heygm/task-ab12cd34")).toEqual(own);
     // The own change current again: its story is back where older readers read it.
     seedDelivery(at.tasks, "ab12cd34", { checkTarget: undefined, prNumber: 23 });
     expect(at.tasks.get("ab12cd34")?.delivery).toMatchObject({
@@ -802,7 +802,7 @@ describe("shared story delivery boundaries", () => {
     expect(at.tasks.delivery.changePresentation("ab12cd34")).toBeUndefined();
   });
 
-  it("starts a saved story when the recorded pre-story PR has closed (INF-92 F1, captain's choice)", async () => {
+  it("starts a saved story when the recorded pre-story PR has closed (HGM-92 F1, person's choice)", async () => {
     const at = await saved();
     const story = at.tasks.delivery.changePresentation("ab12cd34")
       ?.revisions[0] as ChangePresentation;
@@ -836,7 +836,7 @@ describe("shared story delivery boundaries", () => {
       presentation: revision,
     });
     expect(opened).toContain("Opened");
-    expect(at.forge.calls).toContain("openChange fm/task-ab12cd34 feat: share the story");
+    expect(at.forge.calls).toContain("openChange heygm/task-ab12cd34 feat: share the story");
     const delivery = at.tasks.get("ab12cd34")?.delivery;
     expect(body).toContain("Keep the approved explanation");
     expect(body).not.toContain("heygm-story");
@@ -857,7 +857,7 @@ describe("shared story delivery boundaries", () => {
       "is private: everyone with access can read this story, and the project can turn public",
     ],
   ] as const)(
-    "tells the helper who reads a story prepared for a %s project (INF-2142's approved plan)",
+    "tells the helper who reads a story prepared for a %s project (HGM-2142's approved plan)",
     async (visibility, said) => {
       const at = await saved();
       const story = at.tasks.delivery.changePresentation("ab12cd34")
@@ -881,13 +881,13 @@ describe("shared story delivery boundaries", () => {
     },
   );
 
-  // Re-review INF-2587 U2, under INF-2142's approved plan (the crewmate is
-  // told who reads a story) and the captain's "several changes per task, one
+  // Re-review an earlier task U2, under an approved plan (the helper is
+  // told who reads a story) and the person's "several changes per task, one
   // per PR": a story prepared while the working copy has another branch
-  // checked out goes to that branch's own ledger, and the crewmate is told
+  // checked out goes to that branch's own ledger, and the helper is told
   // its audience from that ledger's revision, never from the task's own
   // story's revision of the same number.
-  it("tells the crewmate who reads a story prepared for the checked-out branch from that branch's own ledger (INF-2587)", async () => {
+  it("tells the helper who reads a story prepared for the checked-out branch from that branch's own ledger", async () => {
     const otherBranch = "reading-fix";
     const at = await saved("github", async () => ({ branch: otherBranch, head: original }));
     const own = at.tasks.delivery.changePresentation("ab12cd34");
@@ -914,13 +914,13 @@ describe("shared story delivery boundaries", () => {
     expect(at.tasks.delivery.changePresentation("ab12cd34", otherBranch)?.revisions).toMatchObject([
       { revision: 1, destination },
     ]);
-    expect(at.tasks.delivery.changePresentation("ab12cd34", "fm/task-ab12cd34")).toEqual(own);
+    expect(at.tasks.delivery.changePresentation("ab12cd34", "heygm/task-ab12cd34")).toEqual(own);
   });
 
   // The story call, the publish call naming no branch and the card call all
   // act on the checked-out branch, and a refused publish call leaves the
   // current change as it was, so the card comes up on the first try.
-  it("shows the card on the first try when the own pull request merged and the checked-out branch's is open (INF-3472's shape)", async () => {
+  it("shows the card on the first try when the own pull request merged and the checked-out branch's is open (HGM-3472's shape)", async () => {
     const { at, story } = await deliveringFromAnotherBranch();
     // Two story revisions for the checked-out branch; the own branch's newest stays 1.
     expect(await at.service.publication.preparePresentation("ab12cd34", story)).toContain(
@@ -998,7 +998,7 @@ describe("shared story delivery boundaries", () => {
     expect(at.forge.calls).not.toContain(`changeFor ${fork.branch}`);
   });
 
-  it("makes the checked-out branch's change current when the card call shows its story (INF-3717)", async () => {
+  it("makes the checked-out branch's change current when the card call shows its story", async () => {
     const { at, story } = await deliveringFromAnotherBranch();
     expect(await at.service.publication.preparePresentation("ab12cd34", story)).toContain(
       "Prepared presentation 1 ",
@@ -1033,19 +1033,19 @@ describe("shared story delivery boundaries", () => {
     });
   });
 
-  it("names the checked-out branch when the card call finds no open pull request for it (INF-3717)", async () => {
+  it("names the checked-out branch when the card call finds no open pull request for it", async () => {
     const { at } = await deliveringFromAnotherBranch();
     await expect(at.service.publication.completionPresentation("ab12cd34", 1)).rejects.toThrow(
       `no open pull request was found for ${phone}, the branch the working copy has checked out`,
     );
   });
 
-  // INF-3995, from INF-3994's takeover: the crewmate fast-forwarded its own
+  // From an earlier task's takeover: the helper fast-forwarded its own
   // branch to the existing pushed branch it was asked to open, prepared the
   // story there, and named the existing branch to open_change.
-  describe("a takeover opening the existing branch it was named (INF-3995)", () => {
-    const own = "fm/task-ab12cd34";
-    const named = "fm/task-f0dac6a9-record";
+  describe("a takeover opening the existing branch it was named", () => {
+    const own = "heygm/task-ab12cd34";
+    const named = "heygm/task-f0dac6a9-record";
     const title = "feat(i18n): translate task record details";
     async function takingOver() {
       const checkout: { now: { branch: string | null; head: string } } = {
@@ -1150,7 +1150,7 @@ describe("shared story delivery boundaries", () => {
       run("commit", "-m", "test: record a fixture");
       bringBranchHome.mockResolvedValue(home.path);
       const waiting = await at.service.mergeCard.walk("ab12cd34");
-      expect(waiting.stop).toMatchObject({ step: "pull", by: "crewmate" });
+      expect(waiting.stop).toMatchObject({ step: "pull", by: "helper" });
       expect(waiting.stop?.missing).toContain(`uses ${named}, not the checked-out ${own}`);
 
       // Detached at the named branch's commit (another working copy may hold
@@ -1226,11 +1226,11 @@ describe("shared story delivery boundaries", () => {
     });
   });
 
-  // INF-3717 piece 2, the captain's direction A: "One call that shows the
+  // The person's direction A: "One call that shows the
   // merge card or names the one thing missing". show_merge_card's walk does
   // the app's own steps and stops at the first one someone else supplies.
-  describe("show_merge_card's walk to the card (INF-3717 piece 2)", () => {
-    it("prepares, opens and reads back on the first call in INF-3472's shape, and repeats nothing when called again", async () => {
+  describe("show_merge_card's walk to the card", () => {
+    it("prepares, opens and reads back on the first call in HGM-3472's shape, and repeats nothing when called again", async () => {
       const { at, story: saved } = await deliveringFromAnotherBranch();
       // One title for the story, the pull request and the card.
       const story = { ...saved, title: "feat: share the story" };
@@ -1273,14 +1273,14 @@ describe("shared story delivery boundaries", () => {
       expect(walk.stop).toEqual({
         step: "commit",
         missing: "Work computer is asleep",
-        by: "crewmate",
+        by: "helper",
       });
     });
 
     it("stops at the story when the checked-out branch has none and none was given", async () => {
       const { at } = await deliveringFromAnotherBranch();
       const walk = await at.service.mergeCard.walk("ab12cd34");
-      expect(walk.stop).toMatchObject({ step: "story", by: "crewmate" });
+      expect(walk.stop).toMatchObject({ step: "story", by: "helper" });
       expect(walk.stop?.missing).toContain(`${phone} has no prepared story. Pass story`);
       expect(opens(at)).toBe(0);
     });
@@ -1295,7 +1295,7 @@ describe("shared story delivery boundaries", () => {
       expect(walk.stop).toEqual({
         step: "push",
         missing: `${phone} is pushed at another version than the committed one. Push it (git push).`,
-        by: "crewmate",
+        by: "helper",
       });
       expect(opens(at)).toBe(0);
     });
@@ -1312,10 +1312,10 @@ describe("shared story delivery boundaries", () => {
       expect(opens(at)).toBe(0);
     });
 
-    // INF-3883: three of three times on Nov 15 the captain let a change go on
-    // without live proof and the first mate recorded the override, yet the
+    // Three of three times on Nov 15 the person let a change go on
+    // without live proof and the GM recorded the override, yet the
     // merge card still waited for the proof read.
-    it("passes the proof step and shows the card on the captain's recorded proof override at this version", async () => {
+    it("passes the proof step and shows the card on the person's recorded proof override at this version", async () => {
       const { at, story: saved } = await deliveringFromAnotherBranch();
       const story = {
         ...saved,
@@ -1360,7 +1360,7 @@ describe("shared story delivery boundaries", () => {
       };
       const held = await at.service.mergeCard.walk("ab12cd34");
       expect(held.stop).toMatchObject({ step: "proof", by: "reviewer" });
-      expect(held.stop?.missing).toContain(softHoldWords("proof", "crewmate"));
+      expect(held.stop?.missing).toContain(softHoldWords("proof", "helper"));
       await expect(
         at.presentations.completion("ab12cd34", 1, original, phone, 1413),
       ).rejects.toThrow("Live validation is not accepted for this version");
@@ -1456,7 +1456,7 @@ describe("shared story delivery boundaries", () => {
     // requests keeps the story on the card, so the walk records the pushed
     // branch as the change and publishes nothing there.
     it("records the pushed branch on a host with no pull requests, keeping the story on the card", async () => {
-      // The crewmate delivers from a branch it checked out, as INF-3472 did.
+      // The helper delivers from a branch it checked out, as an earlier task did.
       const at = await saved("github", async () => ({ branch: phone, head: original }));
       const destination = { kind: "branch" as const, origin: "https://git.example.test/x/y.git" };
       const repoId = at.tasks.get("ab12cd34")?.repoId;
@@ -1502,7 +1502,7 @@ describe("shared story delivery boundaries", () => {
     });
   });
 
-  it("stops, opening nothing, when the recorded pre-story PR merged outside the app (INF-92 F3)", async () => {
+  it("stops, opening nothing, when the recorded pre-story PR merged outside the app (HGM-92 F3)", async () => {
     const at = await saved();
     const story = at.tasks.delivery.changePresentation("ab12cd34")
       ?.revisions[0] as ChangePresentation;
@@ -1524,7 +1524,7 @@ describe("shared story delivery boundaries", () => {
     expect(at.forge.calls.some((call) => call.startsWith("openChange"))).toBe(false);
   });
 
-  it("fails closed when the recorded pre-story PR cannot be read, and when it merges between prepare and open (INF-292 F5, F6)", async () => {
+  it("fails closed when the recorded pre-story PR cannot be read, and when it merges between prepare and open (HGM-292 F5, F6)", async () => {
     const at = await saved();
     const story = at.tasks.delivery.changePresentation("ab12cd34")
       ?.revisions[0] as ChangePresentation;
@@ -1559,7 +1559,7 @@ describe("shared story delivery boundaries", () => {
   });
 
   it.each(["missing task", "unsupported host", "recorded legacy", "unrecorded legacy"])(
-    "cleans staged copies when preparation refuses %s (INF-169 R4)",
+    "cleans staged copies when preparation refuses %s",
     async (reason) => {
       const at = await saved();
       const story = at.tasks.delivery.changePresentation("ab12cd34")
@@ -1625,7 +1625,7 @@ describe("shared story delivery boundaries", () => {
         .trim();
     run("config", "user.email", "test@example.com");
     run("config", "user.name", "Test");
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     writeFileSync(join(dir, "tracked.txt"), "Recorded fixture\n");
     run("add", "tracked.txt");
     run("commit", "-m", "test: record a fixture");
@@ -1642,7 +1642,7 @@ describe("shared story delivery boundaries", () => {
       "Commit the task's changes",
     );
   });
-  // INF-3585's story-selection finding and the captain's title choice:
+  // An earlier task's story-selection finding and the person's title choice:
   // a request's published comment belongs to its review, not checkTarget.
   it.each([false, true])(
     "a fork review merges its story title and summary after another change is selected (batched delivery: %s)",
@@ -1712,7 +1712,7 @@ describe("shared story delivery boundaries", () => {
         },
       };
       Object.assign(at.forge, { pull: async () => fork, api });
-      expect(await at.service.checkTool.checkForCrew(task.id, { pull: fork.number })).toContain(
+      expect(await at.service.checkTool.checkForStudio(task.id, { pull: fork.number })).toContain(
         "Merge review mr",
       );
       const review = at.tasks.get(task.id)?.delivery?.checkTarget;
@@ -1729,7 +1729,7 @@ describe("shared story delivery boundaries", () => {
       const pushRead = vi.spyOn(forge, "branchHead");
       prepareContribution.mockClear();
       const walk = await at.service.mergeCard.walk(task.id);
-      expect(walk).toMatchObject({ did: [], stop: { step: "story", by: "crewmate" } });
+      expect(walk).toMatchObject({ did: [], stop: { step: "story", by: "helper" } });
       expect(walk.stop?.missing).toMatch(
         /prepare_change.*open_change.*presentation.*emit_card.*asks_first/,
       );

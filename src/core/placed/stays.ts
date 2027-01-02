@@ -9,11 +9,11 @@ import type { TaskService } from "../tasks/taskService";
 /**
  * A computer that lists this change keeps a task's stay with what it holds,
  * judges each order by it and names it on what it sends
- * (`stay-numbers.md`, docs/helper.md "A task's stay").
+ * (`stay-numbers.md`, docs/work-mode.md "A task's stay").
  */
 export const STAY_NUMBERS = contractChange("stay-numbers");
 
-const MOVE_CHECK = "inf:working-copy:move-check";
+const MOVE_CHECK = "gm:working-copy:move-check";
 
 /** What the home's stay reads of a task: its stay and its move, when one is under way. */
 export type StayFacts = { stay: TaskStay; move: ComputerMove | undefined };

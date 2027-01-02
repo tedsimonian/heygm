@@ -1,25 +1,17 @@
 /**
- * A plan's steps for the captain (INF-7250 finding 3, which the captain chose
+ * A plan's steps for the person (which the person chose
  * to start: "i assume this just means every user step is its own task, with
  * the right dependency chain setup?"; docs/required-actions.md, "A plan's
- * steps"). The plan card declares each step only the captain can do; the
- * plan keeps it and starts nothing, whatever the captain chose, and the first
- * mate's start_plan makes each its own task with its own card, once.
+ * steps"). The plan card declares each step only the person can do; the
+ * plan keeps it and starts nothing, whatever the person chose, and the
+ * GM's start_plan makes each its own task with its own card, once.
  */
 import { cardNavigationParts } from "@shared/cardParts";
 import { inLanguage } from "@shared/i18n/current";
 import { wordSaidMarks } from "@shared/i18n/said";
 import { describe, expect, it, vi } from "vitest";
-import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  reboot,
-  setup,
-  tick,
-} from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
+import { gmSeat } from "../../../tests/helpers/gmTools";
 import {
   CHAIN,
   GOOGLE_REQUEST,
@@ -32,32 +24,40 @@ import {
   strip,
 } from "../../../tests/helpers/planCards";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  reboot,
+  setup,
+  tick,
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import type { BoundTool } from "../session/tools";
 import { bindTool } from "../session/tools";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { queueWaitOf } from "../tasks/queueWait";
 import { seedTask } from "../tasks/seedTask";
 import { queryTasks } from "../tasks/taskQuery";
-import type { CrewmateSpec } from "./crewSession";
 import { IDLE_IGNORED_MS } from "./idleLadder";
 import { Scheduler } from "./scheduler";
+import type { HelperSpec } from "./studioSession";
 import { lookOnClose, TASK_CLOSED_EVENT, TASK_EVENTS_ID, withTaskEvents } from "./taskEvents";
 import { renderWake, type WakeFacts } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("a plan's steps for the captain", () => {
-  const endFirstmateTurn = (h: Awaited<ReturnType<typeof plannerWithPlanCard>>) =>
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+describe("a plan's steps for the person", () => {
+  const endGmTurn = (h: Awaited<ReturnType<typeof plannerWithPlanCard>>) =>
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
 
-  it("are kept on the plan and start nothing until the first mate starts them, then each is its own task with its own card, once", async () => {
+  it("are kept on the plan and start nothing until the GM starts them, then each is its own task with its own card, once", async () => {
     const h = await plannerWithPlanCard();
     expect(h.tasks.get(h.taskId)?.delivery?.requiredActionOffer?.actions).toEqual([GOOGLE_REQUEST]);
     expect(h.steps()).toEqual([]);
 
-    // The captain's choice closes the plan; the host never reads it as approval.
+    // The person's choice closes the plan; the host never reads it as approval.
     h.supervisor.cardActions.act(h.plan.id, "build");
     await tick();
     await h.supervisor.watch.sweepGates(Date.now());
@@ -68,7 +68,7 @@ describe("a plan's steps for the captain", () => {
     expect(steps.map((step) => step.title)).toEqual([GOOGLE_REQUEST.title]);
     const [step] = steps;
     expect(step).toMatchObject({ kind: "operation", status: "open" });
-    endFirstmateTurn(h);
+    endGmTurn(h);
     const card = h.cardStore.listOpen().find((shown) => shown.taskId === step?.id);
     expect(card?.title).toBe(GOOGLE_REQUEST.title);
 
@@ -79,7 +79,7 @@ describe("a plan's steps for the captain", () => {
     expect(h.steps()).toHaveLength(1);
   });
 
-  // INF-14081's plan, part step-moment: a plan step lists its prerequisites, [] when none, as a part's needs do.
+  // A plan, part step-moment: a plan step lists its prerequisites, [] when none, as a part's needs do.
   it("are refused when the plan card leaves their prerequisites out, keeping the steps it showed", async () => {
     const h = await plannerWithPlanCard();
     const { prerequisites: _none, ...declared } = GOOGLE_REQUEST;
@@ -110,7 +110,7 @@ describe("a plan's steps for the captain", () => {
     await tick();
     const step = stepsOf(h.supervisor.startPlan(h.taskId))[0];
     if (!step) throw new Error("the plan's step filed no task");
-    endFirstmateTurn(h);
+    endGmTurn(h);
     const before = h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
     expect(before?.body).not.toContain("waits on this step");
 
@@ -120,7 +120,7 @@ describe("a plan's steps for the captain", () => {
       status: "queued",
       startPolicy: "when-ready",
     });
-    h.tasks.graph.link(step.id, part.id, "blocks", "firstmate");
+    h.tasks.graph.link(step.id, part.id, "blocks", "gm");
     await h.supervisor.watch.sweepGates(Date.now());
     const after = h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
     expect(after?.id).toBe(before?.id);
@@ -128,9 +128,9 @@ describe("a plan's steps for the captain", () => {
     expect(h.tasks.get(part.id)?.status).toBe("open");
   });
 
-  // The captain's answer to the review: a step's card is held until the crew finishes the
+  // The person's answer to the review: a step's card is held until the studio finishes the
   // work it needs, so planned work starts at the right moment, never before it can be done.
-  it("hold a step's card until the first mate's turn ends and the part it needs is done", async () => {
+  it("hold a step's card until the GM's turn ends and the part it needs is done", async () => {
     const h = await plannerWithPlanCard();
     h.supervisor.cardActions.act(h.plan.id, "build");
     await tick();
@@ -145,8 +145,8 @@ describe("a plan's steps for the captain", () => {
       title: "Publish the privacy page",
       status: "queued",
     });
-    h.tasks.graph.link(page.id, step.id, "blocks", "firstmate");
-    endFirstmateTurn(h);
+    h.tasks.graph.link(page.id, step.id, "blocks", "gm");
+    endGmTurn(h);
     await h.supervisor.watch.sweepGates(Date.now());
     expect(stepCard()).toBeUndefined();
 
@@ -162,7 +162,7 @@ describe("a plan's steps for the captain", () => {
     await tick();
     const step = stepsOf(h.supervisor.startPlan(h.taskId))[0];
     if (!step) throw new Error("the plan's step filed no task");
-    endFirstmateTurn(h);
+    endGmTurn(h);
     const stepCard = () => h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
     expect(stepCard()?.title).toBe(GOOGLE_REQUEST.title);
 
@@ -171,12 +171,12 @@ describe("a plan's steps for the captain", () => {
       title: "Publish the privacy page",
       status: "queued",
     });
-    h.tasks.graph.link(page.id, step.id, "blocks", "firstmate");
+    h.tasks.graph.link(page.id, step.id, "blocks", "gm");
     await h.supervisor.watch.sweepGates(Date.now());
     expect(stepCard()).toBeUndefined();
 
     h.supervisor.startPlan(h.taskId);
-    // A step activated again with changed words keeps the link the first mate made.
+    // A step activated again with changed words keeps the link the GM made.
     h.tasks.delivery.declareRequiredActions(
       h.taskId,
       {
@@ -186,7 +186,7 @@ describe("a plan's steps for the captain", () => {
       },
       true,
     );
-    endFirstmateTurn(h);
+    endGmTurn(h);
     await h.supervisor.watch.sweepGates(Date.now());
     expect(h.tasks.graph.blockers(step.id).map((row) => row.id)).toEqual([page.id]);
     expect(stepCard()).toBeUndefined();
@@ -197,7 +197,7 @@ describe("a plan's steps for the captain", () => {
   });
 });
 
-describe("the first mate's update_task start_plan", () => {
+describe("the GM's update_task start_plan", () => {
   function toolOf(tools: BoundTool[], name: string): BoundTool {
     const tool = tools.find((candidate) => candidate.name === name);
     if (!tool) throw new Error(`the GM has no ${name}`);
@@ -205,7 +205,7 @@ describe("the first mate's update_task start_plan", () => {
   }
 
   it("answers each step's key on a plan and refuses a task whose card declared none", async () => {
-    const { tools, tasks } = await firstmateSeat();
+    const { tools, tasks } = await gmSeat();
     seedTask(tasks, {
       id: "gemini-plan",
       title: "Plan the Gemini sign-in",
@@ -226,24 +226,24 @@ describe("the first mate's update_task start_plan", () => {
     const updateTask = toolOf(tools, "update_task");
 
     const { text } = await updateTask.run({ task: "gemini-plan", start_plan: {} } as never);
-    const step = tasks.list().find((row) => row.delivery?.captainAction);
+    const step = tasks.list().find((row) => row.delivery?.personAction);
     expect(text).toContain(
       `${step?.key} (google-request): ${GOOGLE_REQUEST.title} - its card shows when your turn ends`,
     );
 
-    // The first mate links the part a step needs as blocking the step itself.
+    // The GM links the part a step needs as blocking the step itself.
     await updateTask.run({ task: step?.key, blocked_by: ["guard"] } as never);
     expect(tasks.graph.blockers(step?.id ?? "").map((row) => row.id)).toEqual(["guard"]);
 
     const refused = await updateTask.run({ task: "guard", start_plan: {} } as never);
     expect(refused.text).toContain("declared no parts or steps on a plan card");
-    expect(tasks.list().filter((row) => row.delivery?.captainAction)).toHaveLength(1);
+    expect(tasks.list().filter((row) => row.delivery?.personAction)).toHaveLength(1);
   });
 
-  // INF-11057 finding 2, which the captain started: a step's outside event reaches the first mate
+  // Which the person started: a step's outside event reaches the GM
   // as a part's does, and a filed step holds on its event alone, as the delivery guide says.
   it("names a step's outside event in its answer, and holds a filed step on on_event with no time", async () => {
-    const { tools, tasks, supervisor } = await firstmateSeat();
+    const { tools, tasks, supervisor } = await gmSeat();
     const release = seedTask(tasks, {
       id: "library-release",
       title: "Ship the runtime library release",
@@ -285,7 +285,7 @@ describe("the first mate's update_task start_plan", () => {
       tasks
         .list()
         .find((row) =>
-          row.delivery?.captainAction?.requirements.some((entry) => entry.action.id === id),
+          row.delivery?.personAction?.requirements.some((entry) => entry.action.id === id),
         );
     const google = stepFor(GOOGLE_REQUEST.id);
     expect(text).toContain(
@@ -312,9 +312,9 @@ describe("the first mate's update_task start_plan", () => {
     expect(tasks.get("library-release")?.gate ?? null).toBeNull();
   });
 
-  // INF-7341's plan, part 2: the answer names each waiter whose wait moved to the filed parts.
+  // A plan, part 2: the answer names each waiter whose wait moved to the filed parts.
   it("names each task whose wait on the plan moved to the parts it filed", async () => {
-    const { tools, tasks } = await firstmateSeat();
+    const { tools, tasks } = await gmSeat();
     seedTask(tasks, {
       id: "gemini-plan",
       title: "Plan the Gemini sign-in",
@@ -358,7 +358,7 @@ describe("the first mate's update_task start_plan", () => {
 });
 
 /**
- * An approved plan's chain (INF-7341's approved plan, part 1: "this should be
+ * An approved plan's chain (an approved plan, part 1: "this should be
  * baked into the heygm app logic, not written as direction"; docs/task-graph.md,
  * "An approved plan's chain"). The plan card declares its parts and what each
  * needs; one start_plan call files every part, step and link in one write.
@@ -494,7 +494,7 @@ describe("an approved plan's chain", () => {
     expect(h.tasks.get(h.taskId)?.delivery?.requiredActionOffer?.chain?.filed).toBeUndefined();
   });
 
-  // The live plan-chain evaluation: a first mate that could not read the declared part ids
+  // The live plan-chain evaluation: a GM that could not read the declared part ids
   // guessed one, was refused, and filed the parts by hand.
   it("shows the declared parts on the plan's read, and a change naming no declared id lists them", async () => {
     const h = await plannerWithPlanCard(CHAIN);
@@ -511,7 +511,7 @@ describe("an approved plan's chain", () => {
     expect(h.tasks.list()).toHaveLength(before);
   });
 
-  // INF-7341's own approval: a part only for one answer, and the careful answer naming parts.
+  // An earlier task's own approval: a part only for one answer, and the careful answer naming parts.
   it("files a part with a when only for its answer, include files it anyway, and careful parts are Careful", async () => {
     const PHONE = {
       id: "phone",
@@ -554,7 +554,7 @@ describe("an approved plan's chain", () => {
     ).not.toBe("reviewed");
   });
 
-  // The captain's choice on the plan chain's review: a part needing approved work in another
+  // The person's choice on the plan chain's review: a part needing approved work in another
   // project waits for that work's merge, then starts.
   it("holds a part needing approved work in another project until that work merges", async () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
@@ -623,10 +623,10 @@ describe("an approved plan's chain", () => {
     ).rejects.toThrow(`part guard needs ${key}, which is this plan`);
   });
 
-  // The captain's choice on the plan chain's review: "this should behave as if i clicked
+  // The person's choice on the plan chain's review: "this should behave as if i clicked
   // \"approve and build\" on the original card where i pressed \"save\"".
   describe("a saved plan's build", () => {
-    /** A plan saved with Save and defer, its saved build filed and the first mate's seat hooked. */
+    /** A plan saved with Save and defer, its saved build filed and the GM's seat hooked. */
     async function saved(declared: Record<string, unknown>, cannot?: string) {
       const h = await plannerWithPlanCard(declared);
       h.supervisor.cardActions.act(h.plan.id, "defer");
@@ -636,19 +636,18 @@ describe("an approved plan's chain", () => {
         intent: intentOf("plan a Google sign-in for Gemini plans"),
         shape: { kind: "implement", basis: h.taskId },
       });
-      h.supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) =>
-          h.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => cannot,
+      h.supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => h.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => cannot,
         retryConverse: vi.fn(),
       });
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
-      const wakes = () => h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.facts);
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
+      const wakes = () => h.inbox.allFor(GM_RECIPIENT).map((row) => row.facts);
       return { ...h, build, wakes };
     }
     const TWO_PARTS = { parts: [PRIVACY, GUARD], required_actions: [] };
 
-    it("gives way to the parts the first mate's start_plan files on the captain's Start", async () => {
+    it("gives way to the parts the GM's start_plan files on the person's Start", async () => {
       const h = await saved(TWO_PARTS);
       const waiter = h.supervisor.intake.plan({
         title: "Announce the sign-in",
@@ -663,9 +662,9 @@ describe("an approved plan's chain", () => {
       });
       expect(h.supervisor.hostOps.runTaskOp(h.build.id, "start-task")).toBeUndefined();
       await tick();
-      const [row] = h.inbox.allFor(FIRSTMATE_RECIPIENT);
+      const [row] = h.inbox.allFor(GM_RECIPIENT);
       expect(row?.facts).toMatchObject({
-        kind: "captain-start",
+        kind: "person-start",
         task: { id: h.build.id },
         savedPlan: { id: h.taskId, key: h.tasks.get(h.taskId)?.key },
       });
@@ -685,8 +684,8 @@ describe("an approved plan's chain", () => {
           .map((title) => h.tasks.get(byTitle(h, title)?.id ?? "")?.key)
           .toSorted(),
       );
-      // The first mate's turn ends with no start_now, and the dropped build does not start.
-      expect(h.supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean")).toEqual([]);
+      // The GM's turn ends with no start_now, and the dropped build does not start.
+      expect(h.supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean")).toEqual([]);
       await tick();
       expect(h.tasks.get(h.build.id)?.status).toBe("done");
       expect(h.tasks.starts.startAttemptOf(h.build.id)).toBeUndefined();
@@ -698,7 +697,7 @@ describe("an approved plan's chain", () => {
       await tick();
       expect(h.wakes()).toEqual([
         expect.objectContaining({
-          kind: "captain-start",
+          kind: "person-start",
           move: "start",
           savedPlan: expect.anything(),
         }),
@@ -706,15 +705,15 @@ describe("an approved plan's chain", () => {
       expect(h.tasks.get(h.build.id)).toMatchObject({ status: "open", startPolicy: "on-request" });
     });
 
-    it("starts nothing whole while the first mate cannot answer, or when its turn files nothing", async () => {
+    it("starts nothing whole while the GM cannot answer, or when its turn files nothing", async () => {
       const h = await saved(TWO_PARTS, "your GM is paused");
       h.supervisor.hostOps.runTaskOp(h.build.id, "start-task");
       await tick();
       expect(h.tasks.get(h.build.id)?.status).toBe("open");
-      const [row] = h.inbox.allFor(FIRSTMATE_RECIPIENT);
-      expect(row?.facts).toMatchObject({ kind: "captain-start", savedPlan: expect.anything() });
+      const [row] = h.inbox.allFor(GM_RECIPIENT);
+      expect(row?.facts).toMatchObject({ kind: "person-start", savedPlan: expect.anything() });
       h.inbox.ack([row?.id ?? 0]);
-      h.supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean");
+      h.supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean");
       await tick();
       expect(h.tasks.get(h.build.id)?.status).toBe("open");
       expect(h.tasks.starts.startAttemptOf(h.build.id)).toBeUndefined();
@@ -730,8 +729,8 @@ describe("an approved plan's chain", () => {
       const h = await saved({ required_actions: [GOOGLE_REQUEST] });
       h.supervisor.hostOps.runTaskOp(h.build.id, "start-task");
       await tick();
-      const [row] = h.inbox.allFor(FIRSTMATE_RECIPIENT);
-      expect(row?.facts).toMatchObject({ kind: "captain-start", task: { id: h.build.id } });
+      const [row] = h.inbox.allFor(GM_RECIPIENT);
+      expect(row?.facts).toMatchObject({ kind: "person-start", task: { id: h.build.id } });
       expect(row?.facts).not.toHaveProperty("savedPlan");
       const started = h.supervisor.startPlan(h.taskId);
       if ("refused" in started) throw new Error(started.refused);
@@ -763,8 +762,8 @@ describe("an approved plan's chain", () => {
       expect(blockersOf(h, waiter.title)).toEqual([h.build.title]);
       // Its Start ends: starting it whole would build the plan beside its parts.
       expect(h.supervisor.hostOps.pendingStarts.has(h.build.id)).toBe(false);
-      const [row] = h.inbox.allFor(FIRSTMATE_RECIPIENT);
-      expect(h.supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean")).toEqual([]);
+      const [row] = h.inbox.allFor(GM_RECIPIENT);
+      expect(h.supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean")).toEqual([]);
       await tick();
       expect(h.tasks.get(h.build.id)).toMatchObject({ status: "open", startedAt: null });
       expect(h.tasks.starts.startAttemptOf(h.build.id)).toBeUndefined();
@@ -781,23 +780,22 @@ describe("an approved plan's chain", () => {
         intent: intentOf("polish it"),
         shape: { kind: "implement", basis: h.taskId },
       });
-      h.supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) =>
-          h.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => undefined,
+      h.supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => h.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       h.supervisor.hostOps.runTaskOp(later.id, "start-task");
       await tick();
-      const [row] = h.inbox.allFor(FIRSTMATE_RECIPIENT);
-      expect(row?.facts).toMatchObject({ kind: "captain-start", task: { id: later.id } });
+      const [row] = h.inbox.allFor(GM_RECIPIENT);
+      expect(row?.facts).toMatchObject({ kind: "person-start", task: { id: later.id } });
       expect(row?.facts).not.toHaveProperty("savedPlan");
     });
   });
 
   /**
-   * A wait on a later plan (INF-7341's approved plan, part 2: "a part waiting
+   * A wait on a later plan (an approved plan, part 2: "a part waiting
    * on a plan that declared parts stays unstarted when that plan is answered";
    * docs/task-graph.md, "A wait on a later plan"). The waiter is the Gemini
    * plan's announcement, which needs the sign-in built, not only planned.
@@ -813,15 +811,14 @@ describe("an approved plan's chain", () => {
         startPolicy: "when-ready",
         shape: { kind: "implement", needs_merge: [planTask?.key ?? h.taskId] },
       });
-      h.supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) =>
-          h.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
+      h.supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => h.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
         retryConverse: vi.fn(),
       });
       const sweep = () => h.supervisor.watch.sweepGates(Date.now());
       const waits = () =>
         h.inbox
-          .allFor(FIRSTMATE_RECIPIENT)
+          .allFor(GM_RECIPIENT)
           .map((row) => renderWake(row))
           .filter((line) => line.includes(`${waiter.key} "${waiter.title}" stays unstarted`));
       return { ...h, planTask, waiter, sweep, waits };
@@ -866,14 +863,14 @@ describe("an approved plan's chain", () => {
       expect(h.waits()).toEqual([]);
     });
 
-    it("tells the first mate once when the plan files nothing, and its start_now still starts the waiter", async () => {
+    it("tells the GM once when the plan files nothing, and its start_now still starts the waiter", async () => {
       const h = await waitingOnPlan();
       h.supervisor.cardActions.act(h.plan.id, "abandon");
       await tick();
-      // The first mate's turn on the plan's close comes first: that turn may file the parts.
+      // The GM's turn on the plan's close comes first: that turn may file the parts.
       await h.sweep();
       expect(h.waits()).toEqual([]);
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       await h.sweep();
       await h.sweep();
       expect(h.waits()).toHaveLength(1);
@@ -888,9 +885,9 @@ describe("an approved plan's chain", () => {
     });
 
     // Review finding at the first version: the go's repeats ignored the
-    // owner, and a plan saved for later files its parts only on the captain's
-    // Start of its build, so the first mate has nothing to do there.
-    it("tells the first mate once about a waiter on a plan saved for later, with no repeats", async () => {
+    // owner, and a plan saved for later files its parts only on the person's
+    // Start of its build, so the GM has nothing to do there.
+    it("tells the GM once about a waiter on a plan saved for later, with no repeats", async () => {
       const h = await waitingOnPlan();
       h.supervisor.cardActions.act(h.plan.id, "defer");
       await tick();
@@ -900,7 +897,7 @@ describe("an approved plan's chain", () => {
         shape: { kind: "implement", basis: h.taskId },
       });
       expect(h.tasks.get(build.id)?.startPolicy).toBe("on-request");
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       await h.sweep();
       await h.sweep();
       expect(h.waits()).toHaveLength(1);
@@ -908,7 +905,7 @@ describe("an approved plan's chain", () => {
         h.inbox.wokenTimes(h.waiter.id, `plan-parts-wait:${h.waiter.id}:${h.taskId}`).length;
       expect(told()).toBe(1);
       for (let repeat = 1; repeat <= 4; repeat += 1) {
-        h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+        h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
         vi.setSystemTime(Date.now() + IDLE_IGNORED_MS);
         await h.sweep();
       }
@@ -916,14 +913,14 @@ describe("an approved plan's chain", () => {
       expect(h.tasks.get(h.waiter.id)).toMatchObject({ status: "open", startedAt: null });
     });
 
-    it("tells the first mate once when the approval drops every part", async () => {
+    it("tells the GM once when the approval drops every part", async () => {
       const h = await waitingOnPlan({ parts: [GUARD], required_actions: [] });
       h.supervisor.cardActions.act(h.plan.id, "build");
       await tick();
       const started = h.supervisor.startPlan(h.taskId, { changes: [{ id: "guard", drop: true }] });
       if ("refused" in started) throw new Error(started.refused);
       expect(started.carried).toEqual([]);
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       await h.sweep();
       await h.sweep();
       expect(h.tasks.get(h.waiter.id)).toMatchObject({ status: "open", startedAt: null });
@@ -949,7 +946,7 @@ describe("an approved plan's chain", () => {
       expect(h.tasks.get(late.id)?.startedAt).toBeNull();
     });
 
-    it("keeps the wait on the plan when its only part needs the waiter, and tells the first mate once", async () => {
+    it("keeps the wait on the plan when its only part needs the waiter, and tells the GM once", async () => {
       const h = await waitingOnPlan({ parts: [GUARD], required_actions: [] });
       await h.planCard({
         parts: [{ ...GUARD, needs: [{ on: h.waiter.key ?? h.waiter.id }] }],
@@ -961,7 +958,7 @@ describe("an approved plan's chain", () => {
       if ("refused" in started) throw new Error(started.refused);
       expect(started.carried).toEqual([]);
       expect(blockersOf(h, h.waiter.title)).toEqual([h.planTask?.title]);
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       await h.sweep();
       await h.sweep();
       const guard = h.tasks.get(byTitle(h, GUARD.title)?.id ?? "");
@@ -977,41 +974,41 @@ describe("an approved plan's chain", () => {
       const h = await waitingOnPlan({ required_actions: [GOOGLE_REQUEST] });
       h.supervisor.cardActions.act(h.plan.id, "build");
       await tick();
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       await h.sweep();
       expect(h.tasks.get(h.waiter.id)?.startedAt).not.toBeNull();
       expect(h.waits()).toEqual([]);
     });
   });
 
-  // The approved plan: a missed call after a default-choice approval wakes the first mate once.
-  it("wakes the first mate once when a default-choice approval files nothing", async () => {
+  // The approved plan: a missed call after a default-choice approval wakes the GM once.
+  it("wakes the GM once when a default-choice approval files nothing", async () => {
     const h = await plannerWithPlanCard(CHAIN);
     const reminders = () => h.ops.filter((line) => line.includes("were never filed"));
     h.supervisor.cardActions.act(h.plan.id, "build");
     await tick();
-    // While the first mate has not finished a turn on the plan's close, that turn files it.
+    // While the GM has not finished a turn on the plan's close, that turn files it.
     await h.supervisor.watch.sweepGates(Date.now());
     expect(reminders()).toEqual([]);
-    h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+    h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
     await h.supervisor.watch.sweepGates(Date.now());
     await h.supervisor.watch.sweepGates(Date.now());
     expect(reminders()).toHaveLength(1);
     expect(reminders()[0]).toContain(
       `parts (${PRIVACY.title}, ${GUARD.title}, ${SIGN_IN.title}) and steps for the user (${GOOGLE_REQUEST.title}) were never filed`,
     );
-    // The reminder files nothing; the first mate's call still does.
+    // The reminder files nothing; the GM's call still does.
     expect(byTitle(h, GUARD.title)).toBeUndefined();
     const started = h.supervisor.startPlan(h.taskId);
     expect("filed" in started && started.filed).toHaveLength(4);
   });
 
-  it("does not wake the first mate after another choice or words sent with the approval", async () => {
+  it("does not wake the GM after another choice or words sent with the approval", async () => {
     const reminded = async (action: string, answers: unknown[]) => {
       const h = await plannerWithPlanCard(CHAIN);
       h.supervisor.cardActions.act(h.plan.id, action, "chrome", { answers });
       await tick();
-      h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       await h.supervisor.watch.sweepGates(Date.now());
       return h.ops.filter((line) => line.includes("were never filed"));
     };
@@ -1023,7 +1020,7 @@ describe("an approved plan's chain", () => {
     ).toEqual([]);
   });
 
-  it("does not send the unfiled reminder for a note-only approval (INF-8032)", async () => {
+  it("does not send the unfiled reminder for a note-only approval", async () => {
     const h = await plannerWithPlanCard(CHAIN);
     const excerpt =
       "Part 1 adds the guard. Part 2 is your request to Google. Part 3 adds the sign-in once Google answers.";
@@ -1047,18 +1044,18 @@ describe("an approved plan's chain", () => {
     await tick();
     expect(
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .map((row) => renderWake(row))
         .join("\n"),
     ).toContain('the user wrote: "Drop the guard."');
-    h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+    h.inbox.ack(h.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
     await h.supervisor.watch.sweepGates(Date.now());
     expect(h.ops.filter((line) => line.includes("were never filed"))).toEqual([]);
   });
 });
 
 /**
- * INF-7341's plan, part 4, which the captain chose to build now ("Build it now,
+ * A plan, part 4, which the person chose to build now ("Build it now,
  * as a fourth part"): a part can wait for an outside event, such as another
  * project's release, and start_plan records that wait so the part starts when
  * the event comes. Automation is the real Scheduler over a migrated store, with
@@ -1129,7 +1126,7 @@ describe("a part that waits for an outside event", () => {
       await rules.settled();
       await tick();
     };
-    /** The first mate's wakes saying nothing watches for a part's event any more. */
+    /** The GM's wakes saying nothing watches for a part's event any more. */
     const unwatchedWakes = () =>
       h.ops.filter((op) => op.includes("is gone, so nothing will start it"));
     /** The event each of the plan's waiting parts watches for, as declared. */
@@ -1186,7 +1183,7 @@ describe("a part that waits for an outside event", () => {
     ]);
     const docs = h.part(DOCS_PART.title);
     const [rule] = h.waiting(docs.id);
-    // One rule, tied to the part, turned on without the captain: it runs once.
+    // One rule, tied to the part, turned on without the person: it runs once.
     expect(rule).toMatchObject({ state: "enabled", task: docs.id, spec: { kind: "event" } });
     expect(docs.gate).toEqual({
       kind: "at-time",
@@ -1218,7 +1215,7 @@ describe("a part that waits for an outside event", () => {
   });
 
   // The plan card's strip names a part's outside event, so a part waiting only for it no longer
-  // reads "Starts when you approve this plan" (the gap INF-7360's builder found); the test above
+  // reads "Starts when you approve this plan" (the gap an earlier task's builder found); the test above
   // shows the parts start at exactly these moments.
   it("is named on the plan card's strip among the part's waits, never as a start at approval", async () => {
     const h = await withAutomation([GUARD_PART, SIGN_IN_PART, DOCS_PART]);
@@ -1273,7 +1270,7 @@ describe("a part that waits for an outside event", () => {
     expect(docs.startedAt).not.toBeNull();
   });
 
-  it("lifts on the first mate's hold null, taking its rule away", async () => {
+  it("lifts on the GM's hold null, taking its rule away", async () => {
     const h = await withAutomation([DOCS_PART]);
     h.supervisor.startPlan(h.taskId);
     const docs = h.part(DOCS_PART.title);
@@ -1288,16 +1285,16 @@ describe("a part that waits for an outside event", () => {
     expect(h.unwatchedWakes()).toEqual([]);
   });
 
-  // The captain's choice on the review of this part: when a waiting part's rule is deleted,
-  // "Tell the first mate, who restores the rule or asks you".
-  it("tells the first mate once when its rule is deleted, and watches again on hold with on_event", async () => {
+  // The person's choice on the review of this part: when a waiting part's rule is deleted,
+  // "Tell the GM, who restores the rule or asks you".
+  it("tells the GM once when its rule is deleted, and watches again on hold with on_event", async () => {
     const h = await withAutomation([DOCS_PART]);
     h.supervisor.startPlan(h.taskId);
     const docs = h.part(DOCS_PART.title);
     const [rule] = h.waiting(docs.id);
     if (!rule) throw new Error("no rule watches for the part's event");
     h.scheduler.cancel(rule.id);
-    // Its words are pinned with the other start wakes' (wakes.words.firstmate.starts.test.ts).
+    // Its words are pinned with the other start wakes' (wakes.words.gm.starts.test.ts).
     expect(h.unwatchedWakes()).toHaveLength(1);
     expect(h.unwatchedWakes()[0]).toContain(`unstarted part ${docs.id} ${docs.key}`);
     expect(h.unwatchedWakes()[0]).toContain(
@@ -1323,7 +1320,7 @@ describe("a part that waits for an outside event", () => {
     expect(h.part(DOCS_PART.title).startedAt).not.toBeNull();
   });
 
-  it("tells the first mate at the next start when an older build took its rule away", async () => {
+  it("tells the GM at the next start when an older build took its rule away", async () => {
     const h = await withAutomation([DOCS_PART]);
     h.supervisor.startPlan(h.taskId);
     const docs = h.part(DOCS_PART.title);
@@ -1331,10 +1328,10 @@ describe("a part that waits for an outside event", () => {
     if (!rule) throw new Error("no rule watches for the part's event");
     // An older build's letGo cancels a rule tied to an unstarted task, which it never kept.
     h.store.delete(rule.id);
-    // The next launch, in the app's order: Automation binds, then the first mate attaches its wakes.
+    // The next launch, in the app's order: Automation binds, then the GM attaches its wakes.
     const next = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      vi.fn(async () => fakeCrewmate()),
+      vi.fn(async () => fakeHelper()),
       { tasks: h.tasks, repos: h.repos },
     );
     const scheduler = new Scheduler({
@@ -1347,11 +1344,11 @@ describe("a part that waits for an outside event", () => {
     });
     next.holdRules.bindRules(scheduler);
     const wakes: WakeFacts[] = [];
-    next.setFirstmateHooks({
+    next.setGmHooks({
       notifyOp: (wake) => {
         if (typeof wake !== "string") wakes.push(wake.facts);
       },
-      notifyCaptainChoice: vi.fn(),
+      notifyPersonChoice: vi.fn(),
       retryConverse: vi.fn(),
     });
     await tick();
@@ -1373,9 +1370,9 @@ describe("a part that waits for an outside event", () => {
     expect(h.waiting(docs.id)).toEqual([]);
     expect(h.unwatchedWakes()).toEqual([]);
   });
-  // INF-11057 finding 2, which the captain started: a step for the captain reuses the task's
+  // Which the person started: a step for the person reuses the task's
   // own waits - "it should reuse the task primitive, then everything would have worked".
-  describe("on a step for the captain", () => {
+  describe("on a step for the person", () => {
     const stepCard = (h: Awaited<ReturnType<typeof withAutomation>>, id: string) =>
       h.cardStore.listOpen().find((shown) => shown.taskId === id);
     const RELEASE_STEP = { ...GOOGLE_REQUEST, waits_for: "outside" };
@@ -1396,20 +1393,20 @@ describe("a part that waits for an outside event", () => {
         reason: "the runtime library's release",
         ref: rule?.id,
       });
-      h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
       await h.supervisor.watch.sweepGates(Date.now());
       expect(stepCard(h, step.id)).toBeUndefined();
 
       await h.ship();
       await h.supervisor.watch.sweepGates(Date.now());
-      const cardId = h.tasks.get(step.id)?.delivery?.captainAction?.cardId;
-      expect(h.tasks.get(step.id)?.gate).toEqual({ kind: "captain", ref: cardId });
+      const cardId = h.tasks.get(step.id)?.delivery?.personAction?.cardId;
+      expect(h.tasks.get(step.id)?.gate).toEqual({ kind: "person", ref: cardId });
       expect(stepCard(h, step.id)?.title).toBe(GOOGLE_REQUEST.title);
       expect(h.tasks.get(step.id)).toMatchObject({ status: "open", startedAt: null });
       expect(h.waiting(step.id)).toEqual([]);
     });
 
-    // The plan card the captain approves shows when the step's card comes, as a part's row shows its start.
+    // The plan card the person approves shows when the step's card comes, as a part's row shows its start.
     it("is named on the plan card's strip among the step's waits", async () => {
       const h = await withAutomation([GUARD_PART], [RELEASE_STEP]);
       const shown = lines(strip(h.plan.body));
@@ -1427,7 +1424,7 @@ describe("a part that waits for an outside event", () => {
       const h = await withAutomation([], [GOOGLE_REQUEST]);
       const [step] = stepsOf(h.supervisor.startPlan(h.taskId));
       if (!step) throw new Error("the plan's step filed no task");
-      h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
       await h.supervisor.watch.sweepGates(Date.now());
       expect(stepCard(h, step.id)?.title).toBe(GOOGLE_REQUEST.title);
 
@@ -1448,7 +1445,7 @@ describe("a part that waits for an outside event", () => {
       expect(held.ok).toBe(true);
       await h.supervisor.watch.sweepGates(Date.now());
       expect(stepCard(h, step.id)).toBeUndefined();
-      expect(h.tasks.get(step.id)?.delivery?.captainAction?.state).toBe("blocked");
+      expect(h.tasks.get(step.id)?.delivery?.personAction?.state).toBe("blocked");
 
       await h.ship();
       await h.supervisor.watch.sweepGates(Date.now());
@@ -1464,10 +1461,10 @@ describe("a part that waits for an outside event", () => {
         ok: true,
         text: `Lifted ${step.key}'s wait for the runtime library's release; its card shows once its other waits clear.`,
       });
-      const cardId = h.tasks.get(step.id)?.delivery?.captainAction?.cardId;
-      expect(h.tasks.get(step.id)?.gate).toEqual({ kind: "captain", ref: cardId });
+      const cardId = h.tasks.get(step.id)?.delivery?.personAction?.cardId;
+      expect(h.tasks.get(step.id)?.gate).toEqual({ kind: "person", ref: cardId });
       expect(h.waiting(step.id)).toEqual([]);
-      h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
       await h.supervisor.watch.sweepGates(Date.now());
       expect(stepCard(h, step.id)?.title).toBe(GOOGLE_REQUEST.title);
     });
@@ -1489,7 +1486,7 @@ describe("a part that waits for an outside event", () => {
       );
     });
 
-    it("tells the first mate its step's card waits on a gone watch, naming the card", async () => {
+    it("tells the GM its step's card waits on a gone watch, naming the card", async () => {
       const h = await withAutomation([], [RELEASE_STEP]);
       const [step] = stepsOf(h.supervisor.startPlan(h.taskId));
       if (!step) throw new Error("the plan's step filed no task");
@@ -1505,14 +1502,14 @@ describe("a part that waits for an outside event", () => {
 
 describe("parts on a card that is not a plan's", () => {
   it("are refused on a task that ships a change", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     await h.supervisor.intake.commission({
       title: "Add the sign-in guard",
       intent: intentOf("add the sign-in guard"),
     });
     await tick();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await expect(
       emitCard.run({
         title: "Which guard",

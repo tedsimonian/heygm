@@ -3,7 +3,7 @@ import type { AppDatabase } from "../storage/db";
 import { prepared } from "../storage/statements";
 
 /**
- * The cards shared as links and the first mate's share fingerprint (docs/card-links.md, "Open links"). Empty on
+ * The cards shared as links and the GM's share fingerprint (docs/card-links.md, "Open links"). Empty on
  * every existing install. `CardLinkStore` is the only writer and no published view reads either table; dropping both
  * tables reverses it (docs/saved-data-compatibility.md, "Card links").
  */
@@ -195,7 +195,7 @@ export class CardLinkStore {
   }
 
   /**
-   * The saved fingerprint, when this first mate's first link was made, if it has one, and whether the share service
+   * The saved fingerprint, when this GM's first link was made, if it has one, and whether the share service
    * counts no open links for it.
    */
   fingerprint():
@@ -227,7 +227,7 @@ export class CardLinkStore {
     return this.fingerprint()?.fingerprint ?? fingerprint;
   }
 
-  /** What the share service's newest answer about a new link said of this first mate's count of open links. */
+  /** What the share service's newest answer about a new link said of this GM's count of open links. */
   countLifted(lifted: boolean): void {
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "UPDATE card_link_fingerprint SET unlimited = ? WHERE one = 1").run(

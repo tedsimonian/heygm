@@ -76,7 +76,7 @@ it("spends only a fresh desktop signature for this move, home, enrollment and de
   const lock = { device: randomUUID(), key: makeLock().publicKey };
   const move = randomUUID();
   const seal = () => owner.sealForMove(move, (_files, _home, to) => to);
-  const channel = "inf:devices:confirm-move";
+  const channel = "gm:devices:confirm-move";
   const ask = (answer: MoveWindow["ask"], active = () => true, from: string = paired) =>
     asAView(
       () =>

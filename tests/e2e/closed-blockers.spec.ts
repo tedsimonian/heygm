@@ -23,7 +23,7 @@ function seeded(): string {
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
-  // two could disagree on today (INF-4246). These tasks, closes and links were written yesterday,
+  // two could disagree on today. These tasks, closes and links were written yesterday,
   // so every wait recorded here is off today on both clocks.
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
@@ -43,9 +43,9 @@ function seeded(): string {
   seed("merged", "A blocker already put in");
   seed("dropped", "A blocker already dropped");
   seed("discarded", "A blocker already discarded");
-  tasks.close("merged", { status: "done", reason: "merged", actor: "captain" });
-  tasks.close("dropped", { status: "dropped", reason: "cancelled", actor: "captain" });
-  tasks.close("discarded", { status: "dropped", reason: "discarded", actor: "captain" });
+  tasks.close("merged", { status: "done", reason: "merged", actor: "person" });
+  tasks.close("dropped", { status: "dropped", reason: "cancelled", actor: "person" });
+  tasks.close("discarded", { status: "dropped", reason: "discarded", actor: "person" });
   seed("live-open", "A blocker still planned");
   seed("live-active", "A blocker still working", true);
   seed("mixed", "Wait only for unfinished work", true);
@@ -86,7 +86,7 @@ test.afterAll(async () => {
 async function openRecord(id: string): Promise<void> {
   const { page } = launched;
   const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
-  // Every open row here waits for the captain's word: the backlog.
+  // Every open row here waits for the person's word: the backlog.
   const backlog = nowFrame(page).locator('[data-now-group-header="backlog"]');
   if (detail.status === "open" && (await backlog.getAttribute("aria-expanded")) === "false") {
     await backlog.evaluate((el) => (el as HTMLElement).click());
@@ -110,7 +110,7 @@ test("an active task names only its open and active blockers", async () => {
   );
   // A recorded wait names the live blockers, draws the arrow and marks the
   // active row held: every wait holds the start and the merge until the
-  // other task closes (INF-3167), whoever recorded it.
+  // other task closes, whoever recorded it.
   expect(current?.flags.blocked).toBe(true);
   const detail = await page.evaluate(() => window.heygm.tasks.detail("mixed"));
   expect(detail.blockedBy).toEqual(current?.blockedBy);
@@ -138,7 +138,7 @@ test("a dropped edge still prevents starting without naming closed work as a liv
   await expect(recordBarButton(page, "next")).toHaveAccessibleName(RECORD_NEXT_LABELS.start);
   await expect(recordBarButton(page, "next")).toBeDisabled();
   await expect(recordCard(page).locator("[data-record-attention]")).toBeVisible();
-  // INF-1605 / INF-2363: dropped prerequisites still block Start and retain
+  // Dropped prerequisites still block Start and retain
   // their dates. The record owns structured waits; queueWait is the list's
   // older summary. An unknown END time must not erase a known recorded date.
   const waits = recordAttentionWaits(detail);

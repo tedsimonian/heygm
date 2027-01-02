@@ -20,20 +20,20 @@ import { openDatabase } from "../storage/db";
 import { type MergeAuthorization, type TaskDelivery, TaskStore } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
 
-// INF-1868 piece 1, the captain's approved plan: the host's typed change
+// The person's approved plan: the host's typed change
 // record - repository, base, head, versions, and per-version check facts,
 // review verdict, story and consent - with a read-through migration that
 // makes one change per open task with a pull request or branch, while every
 // reader keeps reading the delivery facts where they were.
 
 describe("the change a task carries after the upgrade", () => {
-  // INF-2546 R4, R6 and R7, under the captain's round-two answer: "the
+  // R6 and R7, under the person's round-two answer: "the
   // task's Info tab lists every one with its checks and whether it closes
   // the task". The list reads the changes the record keeps, so a pull
   // request opened without a review, or whose review the capped list no
   // longer keeps, stays on it with its own checks; and each change's merge
   // is its own, never the task's close.
-  it("lists every pull request the record keeps with its own checks and its own merge, whatever the capped review list and the task's close say (INF-2546)", () => {
+  it("lists every pull request the record keeps with its own checks and its own merge, whatever the capped review list and the task's close say", () => {
     const { db, tasks } = setup();
     addProject(db, "chart", "github");
     const store = new TaskStore(db);
@@ -52,7 +52,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Ship the chart and its release",
       status: "idle",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     const ownSlot: Partial<TaskDelivery> = {
       mode: "direct-pr",
@@ -112,7 +112,7 @@ describe("the change a task carries after the upgrade", () => {
     seedDelivery(tasks, "work", { mergeReviews: [merged], checkTarget: merged });
     seedDelivery(tasks, "work", { ...ownSlot, checkTarget: undefined });
     seedDelivery(tasks, "work", { ci: "merged", landedMode: "pr", mergedSha: PLAIN });
-    tasks.close("work", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("work", { status: "done", reason: "merged", actor: "person" });
     const releaseChange = store.changes
       .allForTask("work")
       .find((change) => change.handle?.number === 94);
@@ -136,7 +136,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Ship the release from its own branch",
       status: "idle",
       repoId: "chart",
-      branch: "fm/task-other",
+      branch: "heygm/task-other",
     });
     seedDelivery(tasks, "other", {
       ...ownSlot,
@@ -157,7 +157,7 @@ describe("the change a task carries after the upgrade", () => {
       checks: reading(95, theirs, "release", "success"),
     });
     seedDelivery(tasks, "other", { ci: "merged", landedMode: "pr", mergedSha: BASE });
-    tasks.close("other", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("other", { status: "done", reason: "merged", actor: "person" });
     const others = store.changes.allForTask("other");
     expect(others.find((change) => change.handle?.number === 95)?.receipt).toMatchObject({
       outcome: "merged",
@@ -218,7 +218,7 @@ describe("the change a task carries after the upgrade", () => {
     const approval: MergeAuthorization = {
       ...KEPT,
       id: "approval-12",
-      target: { ...KEPT.target, prNumber: 12, branch: "fm/task-fresh" },
+      target: { ...KEPT.target, prNumber: 12, branch: "heygm/task-fresh" },
       approvedHead: first,
       lineage: [],
       at: 7_900,
@@ -316,12 +316,11 @@ describe("the change a task carries after the upgrade", () => {
     });
 
     seedDelivery(tasks, "fresh", { ci: "merged", landedMode: "pr", mergedSha: BASE });
-    tasks.close("fresh", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("fresh", { status: "done", reason: "merged", actor: "person" });
     const closed = tasks.get("fresh");
     expect(closed?.status).toBe("done");
     change = store.changes.forTask("fresh");
-    // Read merged on the host with no merge the app sent: not approved
-    // (INF-15113).
+    // Read merged on the host with no merge the app sent: not approved.
     expect(change?.receipt).toEqual({
       outcome: "merged",
       origin: "found",
@@ -334,7 +333,7 @@ describe("the change a task carries after the upgrade", () => {
     expect(change?.versions).toHaveLength(2);
     expect(change?.updatedAt).toBe(closed?.updatedAt);
 
-    tasks.close("plain", { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close("plain", { status: "dropped", reason: "discarded", actor: "person" });
     expect(store.changes.forTask("plain")?.receipt).toEqual({
       outcome: "discarded",
       reason: "discarded",
@@ -368,7 +367,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Color the chart",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     // The host's own lines reading of the working copy, an independent review of
     // the committed version and a story prepared at it: none is a push.
@@ -419,7 +418,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Color the chart",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     // The profile as saved: the override at the first version, the checks already at the second.
     seedDelivery(tasks, "work", {
@@ -457,7 +456,7 @@ describe("the change a task carries after the upgrade", () => {
 
   it("places the version a declared repair carried the approval to after the one it repaired, whatever the host read in between", () => {
     // docs/task-record.md, "A task's change": versions in the order the host
-    // saw them. INF-1884 R5's carried approval, run live, showed a declared
+    // saw them. An earlier task's carried approval, run live, showed a declared
     // repair's head ordered before the approved head the slot still read.
     const { db, tasks } = setup();
     addProject(db, "chart", "github");
@@ -467,9 +466,9 @@ describe("the change a task carries after the upgrade", () => {
       title: "Color the chart",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-kept",
+      branch: "heygm/task-kept",
     });
-    // The profile as saved: the host read the approved head, the crewmate
+    // The profile as saved: the host read the approved head, the helper
     // declared the repair, and the read that follows a declaration did not
     // reach the repaired head.
     seedDelivery(tasks, "work", {
@@ -534,7 +533,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Watch the release",
       status: "idle",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     seedDelivery(tasks, "work", {
       mode: "direct-pr",
@@ -550,7 +549,7 @@ describe("the change a task carries after the upgrade", () => {
           id: "review-own",
           number: 12,
           headSha: own,
-          branch: "fm/task-work",
+          branch: "heygm/task-work",
           at: 7_100,
         },
       ],
@@ -586,7 +585,7 @@ describe("the change a task carries after the upgrade", () => {
       },
     });
     expect(facts(store.changes.forTask("work"))).toEqual(before);
-    // The captain's click merges that pull request: consent to it, and its receipt, are not this change's.
+    // The person's click merges that pull request: consent to it, and its receipt, are not this change's.
     seedDelivery(tasks, "work", {
       mergeAuthorization: {
         ...KEPT,
@@ -603,7 +602,7 @@ describe("the change a task carries after the upgrade", () => {
     expect(facts(store.changes.forTask("work"))).toEqual(before);
     // An override saved by an older app, before it named its pull request, in a
     // slot that records a referenced one, is nobody's: the host cannot tell
-    // whose version it was given for (INF-1873).
+    // whose version it was given for.
     seedDelivery(tasks, "work", {
       override: {
         words: "Merge the release; its only check is the upload.",
@@ -614,7 +613,7 @@ describe("the change a task carries after the upgrade", () => {
       } as unknown as TaskDelivery["override"],
     });
     expect(facts(store.changes.forTask("work"))).toEqual(before);
-    // INF-1884 R2: the check watch reads the release pull request at a newer
+    // The check watch reads the release pull request at a newer
     // head after its review; the slot's head and checks follow it, stamped with its number.
     const theirsLater = "8".repeat(40);
     seedDelivery(tasks, "work", {
@@ -630,7 +629,7 @@ describe("the change a task carries after the upgrade", () => {
       },
     });
     expect(facts(store.changes.forTask("work"))).toEqual(before);
-    // The first mate's override at that head, which no review recorded, names
+    // The GM's override at that head, which no review recorded, names
     // the pull request it was given for (`HoldOverride.prNumber`).
     seedDelivery(tasks, "work", {
       override: {
@@ -683,7 +682,7 @@ describe("the change a task carries after the upgrade", () => {
   });
 
   it("binds a reading at a commit both pull requests share by the pull request it names: the own pull request's reading is this change's though a referenced review names the same commit, a reading of a referenced pull request makes no version, and an override saved without its pull request there is neither's", () => {
-    // INF-1884 R9 and R10, re-keyed by INF-1873: a pull request another branch
+    // An earlier task and R10, re-keyed by an earlier task: a pull request another branch
     // opened at the same commit as the task's own is reviewed as referenced.
     // Every reading names the pull request it is of (`CheckSnapshot.prNumber`),
     // so two pull requests sharing a commit never share a reading: the own
@@ -717,7 +716,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Label the axis",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     seedDelivery(tasks, "work", {
       mode: "direct-pr",
@@ -733,7 +732,7 @@ describe("the change a task carries after the upgrade", () => {
       id: "review-mirror",
       number: 94,
       headSha: shared,
-      branch: "fm/task-mirror",
+      branch: "heygm/task-mirror",
       title: "feat(chart): label the axis",
       at: 7_100,
     };
@@ -868,7 +867,7 @@ describe("the change a task carries after the upgrade", () => {
   });
 
   it("binds a reading to the pull request it names: the own pull request's reading at a commit only a referenced review names so far is this change's version", () => {
-    // INF-1884 R9 (round 6), re-keyed by INF-1873: an ordinary check_change or
+    // An earlier task (round 6), re-keyed by an earlier task: an ordinary check_change or
     // check-watch read writes the own number and the head with its checks
     // together, stamped with the pull request it is of, and needs no earlier
     // own fact at that head. The number it names is what binds it, so the
@@ -901,7 +900,7 @@ describe("the change a task carries after the upgrade", () => {
       id,
       number: 94,
       headSha: head,
-      branch: "fm/task-mirror",
+      branch: "heygm/task-mirror",
       title: "feat(chart): label the axis",
       at,
     });
@@ -910,7 +909,7 @@ describe("the change a task carries after the upgrade", () => {
       id,
       number: 12,
       headSha: head,
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
       at,
     });
     const selection = {
@@ -930,7 +929,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Label the axis",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     expect(store.changes.forTask("since")?.versions).toEqual([]);
     // check_change(pull) reviews a pull request another branch opened at a commit the
@@ -968,7 +967,7 @@ describe("the change a task carries after the upgrade", () => {
   });
 
   it("refreshes what the slot says at a head the change already holds, though no pushed-head fact names it any more", () => {
-    // INF-1884 R7: a review, a lines reading or a story at an earlier version
+    // A review, a lines reading or a story at an earlier version
     // attaches to it after a newer push moved the slot's head and checks on.
     const { db, tasks } = setup();
     addProject(db, "chart", "github");
@@ -980,7 +979,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Color the chart",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     seedDelivery(tasks, "work", {
       mode: "direct-pr",
@@ -1033,7 +1032,7 @@ describe("the change a task carries after the upgrade", () => {
   });
 
   it("replaces a version's check reading and its review whole, and keeps its lines and the earlier version's last reading", () => {
-    // INF-1884 R8: a rerun's reading no longer names the finish time the last
+    // A rerun's reading no longer names the finish time the last
     // one had, and a new review no longer names the reading the last one rested on.
     const { db, tasks } = setup();
     addProject(db, "chart", "github");
@@ -1051,7 +1050,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Color the chart",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     seedDelivery(tasks, "work", {
       mode: "direct-pr",
@@ -1152,7 +1151,7 @@ describe("the change a task carries after the upgrade", () => {
       title: "Color the chart",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     seedTask(tasks, { id: "queued", title: "Not started", status: "queued", repoId: "chart" });
     seedTask(tasks, {
@@ -1161,14 +1160,14 @@ describe("the change a task carries after the upgrade", () => {
       status: "running",
       kind: "question",
       repoId: "chart",
-      branch: "fm/task-answer",
+      branch: "heygm/task-answer",
     });
     seedTask(tasks, {
       id: "review",
       title: "Review the pull request",
       status: "running",
       repoId: "chart",
-      branch: "fm/task-review",
+      branch: "heygm/task-review",
       parentId: "work",
       shape: { kind: "review", kind_source: "host:review" } as unknown as WorkShape,
     });
@@ -1184,14 +1183,14 @@ describe("the change a task carries after the upgrade", () => {
       id: "nowhere",
       title: "No project",
       status: "running",
-      branch: "fm/task-nowhere",
+      branch: "heygm/task-nowhere",
     });
     seedTask(tasks, {
       id: "unknown",
       title: "A project the app no longer has",
       status: "running",
       repoId: "gone",
-      branch: "fm/task-unknown",
+      branch: "heygm/task-unknown",
     });
     expect(Object.keys(byTask(store))).toEqual(["work"]);
     // A task's hard delete takes its change with it.

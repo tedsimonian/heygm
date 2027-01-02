@@ -7,7 +7,7 @@ import { needsMac } from "../tests/lint/e2eMacTag.ts";
 import { named as namedJourneys } from "./affected-journeys.ts";
 import { LOCAL_JOURNEY_WORKERS, localMacJourneyNeeds } from "./heavy-run-place.ts";
 
-/** INF-2259: a selected native source check owns build through cleanup under
+/** A selected native source check owns build through cleanup under
  * one declaration. No development-signing preparation or global CI-setting edit.
  * Rebuilding on every invocation conservatively follows all source/dependency changes.
  */

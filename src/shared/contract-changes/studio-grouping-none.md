@@ -1,0 +1,3 @@
+The look's `studioGrouping`, and the `grouping` that `gm:settings:studio-grouping:get` and `gm:settings:studio-grouping:set` read and set, may be `none`: every helper whose computer is in reach sits on the GM's ring.
+A view or phone without this change is never sent `none`: its look leaves `studioGrouping` out, and the pair answers `computer`, so it groups by computer.
+A phone with this change keeps its own grouping and never sets its home's; it reads `gm:settings:studio-grouping:get` at each reach and hears the look's pushes, and saves the first grouping it hears as its own when it has none, so later readings change nothing it draws.

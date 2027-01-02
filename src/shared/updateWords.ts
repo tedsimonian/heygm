@@ -115,12 +115,12 @@ export function updateWorded(said: string): string {
 }
 
 /**
- * How a crewmate's turn an update stopped opens again, naming the computer
+ * How a helper's turn an update stopped opens again, naming the computer
  * that was updated when it is not this one (docs/alpha.md, "Saving work
  * before an update"); a scripted stand-in recognizes it by it.
  */
 export function updateResumedWords(computer?: string): string {
-  // i18n-exempt: served only to the crewmate's model.
+  // i18n-exempt: served only to the helper's model.
   return `Your last turn stopped part way while HeyGM${computer ? ` on ${computer}` : ""} was updated; it is back now.`;
 }
 
@@ -143,7 +143,7 @@ export const WINDOWS_HAND_OVER_WORDS = {
   noCopy: (page: string) => m.updateWindowsNoCopy({ page }),
 };
 
-/** The crew's work around this computer's own update, in the update notice and on the Version row. */
+/** The studio's work around this computer's own update, in the update notice and on the Version row. */
 export const UPDATE_WORK_WORDS = {
   get saving() {
     return m.updateWorkSaving();

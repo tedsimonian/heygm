@@ -13,20 +13,20 @@ import {
   CONTRACT_TOOL,
   CONTRACT_TOOL_RESULT,
   type ContractWorld,
-  CREWMATE_TASK,
+  HELPER_TASK,
 } from "../../../tests/helpers/sessionContract";
 import { CLAUDE_MODEL_PROVIDER } from "../claude/claudeQueryCore";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID, type ModelSession } from "../session/session";
 import { boundTool } from "../session/tools";
 
 /**
- * INF-293's "Unknown model" card: the card's model chip is `crewSupervisor.ts`'s
+ * An earlier task's "Unknown model" card: the card's model chip is `studioSupervisor.ts`'s
  * `session.modelLabel() ?? session.modelRef()?.id ?? "Unknown model"`, read
- * while the crewmate's emit_card runs - mid-turn. This reads the same
+ * while the helper's emit_card runs - mid-turn. This reads the same
  * expression mid-turn, from inside a tool the turn runs, for a Claude
- * crewmate held on another computer and for one on this Mac.
+ * helper held on another computer and for one on this Mac.
  */
 
 const OPUS = { provider: CLAUDE_MODEL_PROVIDER, id: "claude-opus-5-5" };
@@ -47,18 +47,18 @@ async function midTurnChip(
     description: "Look the contract answer up.",
     parameters: Type.Object({}),
     run: async () => {
-      // The moment a crewmate's emit_card would read the chip.
+      // The moment a helper's emit_card would read the chip.
       during = chip(session);
       return { text: CONTRACT_TOOL_RESULT };
     },
   });
-  const spec = crewmateSessionSpec(
-    appPathsFor(join(world.homeDir, "..", "crew")),
+  const spec = helperSessionSpec(
+    appPathsFor(join(world.homeDir, "..", "studio")),
     {
-      taskId: CREWMATE_TASK,
+      taskId: HELPER_TASK,
       machineId: world.machine ?? LOCAL_MACHINE_ID,
       cwd: world.homeDir,
-      // The resume path (crewSupervisor.ts resume → openCrewmate) sends none.
+      // The resume path (studioSupervisor.ts resume → openHelper) sends none.
       ...(model ? { model } : {}),
     },
     world.binding,
@@ -67,7 +67,7 @@ async function midTurnChip(
   session = await world.factory.open({ ...spec, tools: [tool] });
   const atTurnEnd: string[] = [];
   session.subscribe((event) => {
-    // What the crew's recordUsage reads on turn_end (crewServing.ts recordUsage).
+    // What the studio's recordUsage reads on turn_end (studioServing.ts recordUsage).
     if (event.type === "turn_end") atTurnEnd.push(session.modelRef()?.id ?? "no model");
   });
   await session.prompt("Which way?");

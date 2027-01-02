@@ -14,23 +14,23 @@ import {
 } from "../../../tests/helpers/ownBatchChangeHome";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { MergeAuthorization } from "../storage/taskRecords";
-import { liveFirstmateTasks } from "../tasks/firstmateTasks";
+import { liveGmTasks } from "../tasks/gmTasks";
 import { renderWake } from "./wakes";
 
-// Intent: finding 3 of the nightly session audit, the captain's pick "Start a task now to
-// build it": a merge card listed a step for the first mate after merge ("Save and turn on
-// the Outside intake thank-yous rule"), the captain clicked it, a repair the app accepted
+// Intent: finding 3 of the nightly session audit, the person's pick "Start a task now to
+// build it": a merge card listed a step for the GM after merge ("Save and turn on
+// the Outside intake thank-yous rule"), the person clicked it, a repair the app accepted
 // moved the change to a newer main, its batch merged, and no step was filed or named.
 // "A step you saw on the card you clicked is filed, or the app says why not": the steps a
 // batched merge files are the clicked card's, and when a merge files none of the steps the
-// clicked card showed, the task's record says so and the first mate's wake names them.
+// clicked card showed, the task's record says so and the GM's wake names them.
 
 const REPAIRED = "e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80912";
 const CARD = `card-${TASK}-merge`;
 
-/** The first mate's step INF-8706's merge card listed, in the shape its story declares it. */
+/** The GM's step an earlier task's merge card listed, in the shape its story declares it. */
 const RULE_STEP: AfterMergeStep = {
-  doer: "firstmate",
+  doer: "gm",
   title: "Save and turn on the Outside intake thank-yous rule",
   goal: "Save the Outside intake thank-yous rule on GitHub release_published with the prompt in the method page, and turn it on.",
   why: "The change moves thank-yous to a rule that runs on each published release; until it is saved and on, no thank-you goes out.",
@@ -39,7 +39,7 @@ const RULE_STEP: AfterMergeStep = {
 /** The same step as the merge card showed it. */
 const SHOWN: AfterMergeShown[] = [
   {
-    doer: "firstmate",
+    doer: "gm",
     title: "Save and turn on the Outside intake thank-yous rule",
     goal: RULE_STEP.goal,
   },
@@ -47,7 +47,7 @@ const SHOWN: AfterMergeShown[] = [
 
 /**
  * The story with its step, confirmed on the pushed branch; the merge card that showed it,
- * on the stack with its offer recorded; and the captain's click on it, kept as the
+ * on the stack with its offer recorded; and the person's click on it, kept as the
  * approval, carried by an accepted repair to REPAIRED when `repaired`.
  */
 async function clicked(
@@ -63,7 +63,7 @@ async function clicked(
   kept.stack.put({
     id: CARD,
     taskId: TASK,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: STORY.title,
     meta: TASK,
@@ -75,7 +75,7 @@ async function clicked(
   });
   const card = kept.stack.get(CARD);
   const offerId = card?.offerId as string;
-  // The captain's click takes the card down, as the merge action's choice does.
+  // The person's click takes the card down, as the merge action's choice does.
   if (card) kept.stack.resolve(card, "merge", "merge");
   seedDelivery(at.tasks, TASK, {
     completionOffers: [
@@ -86,7 +86,7 @@ async function clicked(
     version: 1,
     id: "auth-1",
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 1_001,
     card: { id: CARD, offerId, actionId: "merge" },
     target: {
@@ -157,17 +157,17 @@ describe("the after-merge steps of a change that merges with its batch", () => {
 
       await mergeWithBatch(at, kept);
 
-      const [row] = liveFirstmateTasks(at.tasks);
+      const [row] = liveGmTasks(at.tasks);
       expect(row).toMatchObject({ title: RULE_STEP.title, goal: RULE_STEP.goal });
       const [wake] = settledWakes(kept);
-      expect(wake?.firstmateSteps).toEqual([
+      expect(wake?.gmSteps).toEqual([
         { title: RULE_STEP.title, goal: RULE_STEP.goal, why: RULE_STEP.why, key: row?.key },
       ]);
       expect(wake?.unfiledSteps).toBeUndefined();
     },
   );
 
-  // INF-3623, the captain's answer "Keep the card's lists; new ones need a new merge card".
+  // The person's answer "Keep the card's lists; new ones need a new merge card".
   it("files the clicked card's step when its author confirmed a revised story after the click", async () => {
     const at = home();
     const kept = keptMerge(at);
@@ -185,7 +185,7 @@ describe("the after-merge steps of a change that merges with its batch", () => {
 
     await mergeWithBatch(at, kept);
 
-    expect(liveFirstmateTasks(at.tasks).map((row) => row.title)).toEqual([RULE_STEP.title]);
+    expect(liveGmTasks(at.tasks).map((row) => row.title)).toEqual([RULE_STEP.title]);
   });
 
   it("files the clicked card's step from a ledger saved with only the repair's copy of the story", async () => {
@@ -213,7 +213,7 @@ describe("the after-merge steps of a change that merges with its batch", () => {
 
     await mergeWithBatch(at, kept);
 
-    expect(liveFirstmateTasks(at.tasks).map((row) => row.title)).toEqual([RULE_STEP.title]);
+    expect(liveGmTasks(at.tasks).map((row) => row.title)).toEqual([RULE_STEP.title]);
   });
 
   it("records and names the clicked card's steps when the merge files none of them", async () => {
@@ -234,7 +234,7 @@ describe("the after-merge steps of a change that merges with its batch", () => {
 
     await mergeWithBatch(at, kept);
 
-    expect(liveFirstmateTasks(at.tasks)).toEqual([]);
+    expect(liveGmTasks(at.tasks)).toEqual([]);
     const note = at.tasks
       .timeline(TASK)
       .find((event) => event.data && "afterMergeUnfiled" in event.data);
@@ -249,13 +249,13 @@ describe("the after-merge steps of a change that merges with its batch", () => {
 
   // A merge with no kept approval (a local branch, or a host with no checks) that leaves
   // its task open closes nothing, so who merged comes from the settle.
-  it("records and names the steps of the captain's own click on a merge that keeps the task open", async () => {
+  it("records and names the steps of the person's own click on a merge that keeps the task open", async () => {
     const at = home();
     const kept = keptMerge(at);
     kept.stack.put({
       id: CARD,
       taskId: TASK,
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title: STORY.title,
       meta: TASK,
@@ -267,7 +267,7 @@ describe("the after-merge steps of a change that merges with its batch", () => {
     });
     const offerId = kept.stack.get(CARD)?.offerId as string;
     seedDelivery(at.tasks, TASK, { mergeClick: { cardId: CARD, offerId, at: 1_001 } });
-    const merged = (actor: "captain" | "app") =>
+    const merged = (actor: "person" | "app") =>
       kept.settle.reportOutcome(
         TASK,
         STORY.title,
@@ -275,14 +275,14 @@ describe("the after-merge steps of a change that merges with its batch", () => {
         undefined,
         { ok: true, continued: true, text: "Merged" },
         undefined,
-        actor === "captain",
+        actor === "person",
         actor,
       );
 
     merged("app");
     expect(settledWakes(kept).flatMap((wake) => wake.unfiledSteps ?? [])).toEqual([]);
 
-    merged("captain");
+    merged("person");
     expect(at.tasks.get(TASK)?.status).not.toBe("done");
     const [wake] = settledWakes(kept).filter((facts) => facts.unfiledSteps);
     expect(wake?.unfiledSteps).toEqual(SHOWN);
@@ -292,13 +292,13 @@ describe("the after-merge steps of a change that merges with its batch", () => {
   });
 });
 
-// Intent: part 2 of INF-6496's plan, the captain's "Approve and build": a merge raised a
-// required action and filed no after-merge step, so no wake reached the first mate, and it
+// Intent: part 2 of a plan, the person's "Approve and build": a merge raised a
+// required action and filed no after-merge step, so no wake reached the GM, and it
 // never connected the step card to the open task already doing that work. "A merge that
 // raised required actions wakes even with no after-merge steps", naming each one with
 // "if another task already does one, drop it with replaced_by naming that task".
 describe("the required actions a change raises when it merges with its batch", () => {
-  /** The step INF-1784's merge card declared, as its crewmate wrote it. */
+  /** The step an earlier task's merge card declared, as its helper wrote it. */
   const SETUP: RequiredAction = {
     id: "external-testing-setup",
     target: "App Store Connect",
@@ -311,7 +311,7 @@ describe("the required actions a change raises when it merges with its batch", (
     completion: { kind: "manual", label: "I turned it on" },
   };
 
-  it("wakes the first mate naming the step card when the merge filed no after-merge step", async () => {
+  it("wakes the GM naming the step card when the merge filed no after-merge step", async () => {
     const at = home();
     const kept = keptMerge(at);
     const approval = await clicked(at, kept, { afterMerge: [], shown: [] });
@@ -326,7 +326,7 @@ describe("the required actions a change raises when it merges with its batch", (
 
     await mergeWithBatch(at, kept);
 
-    const step = at.tasks.listOpen().find((row) => row.delivery?.captainAction);
+    const step = at.tasks.listOpen().find((row) => row.delivery?.personAction);
     expect(step?.title).toBe(SETUP.title);
     const [wake] = settledWakes(kept);
     expect(wake?.afterMerge).toBeUndefined();
@@ -336,7 +336,7 @@ describe("the required actions a change raises when it merges with its batch", (
     );
   });
 
-  it("names no step card the captain already confirmed", async () => {
+  it("names no step card the person already confirmed", async () => {
     const at = home();
     const kept = keptMerge(at);
     const approval = await clicked(at, kept, { afterMerge: [], shown: [] });
@@ -349,11 +349,11 @@ describe("the required actions a change raises when it merges with its batch", (
     });
     approval.keep(false);
     await mergeWithBatch(at, kept);
-    const step = at.tasks.listOpen().find((row) => row.delivery?.captainAction);
+    const step = at.tasks.listOpen().find((row) => row.delivery?.personAction);
     const id = step?.id as string;
-    at.tasks.delivery.presentCaptainAction(id);
-    const generation = step?.delivery?.captainAction?.generation ?? 0;
-    expect(at.tasks.delivery.completeCaptainAction(id, generation, "confirmed")).toBe(true);
+    at.tasks.delivery.presentPersonAction(id);
+    const generation = step?.delivery?.personAction?.generation ?? 0;
+    expect(at.tasks.delivery.completePersonAction(id, generation, "confirmed")).toBe(true);
 
     expect(at.tasks.delivery.raisedRequiredActions(TASK)).toEqual([]);
   });

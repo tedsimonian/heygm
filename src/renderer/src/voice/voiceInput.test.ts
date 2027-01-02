@@ -21,7 +21,7 @@ describe("isLikelyHallucination", () => {
     expect(isLikelyHallucination("refactor the auth middleware")).toBe(false);
   });
 
-  it("keeps words in every script (INF-608)", () => {
+  it("keeps words in every script", () => {
     // The pinned Whisper model's own words for synthetic Mandarin, Japanese
     // and Korean recordings (macOS's Tingting, Kyoko and Eddy voices).
     expect(isLikelyHallucination("请帮我检查语音输入的效果,我希望说话的时候就能看到文字。")).toBe(

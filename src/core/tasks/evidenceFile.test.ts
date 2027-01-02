@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { expectBytesEqual } from "../../../tests/helpers/expectBytes";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { writeEvidenceFile } from "./evidenceFile";
 
-// INF-2330: a recording reaches evidence whole, outside a working copy, without replacing files.
+// A recording reaches evidence whole, outside a working copy, without replacing files.
 const RECORDING = readFileSync("tests/fixtures/demo/moving-box.mp4");
 const sha256 = createHash("sha256").update(RECORDING).digest("hex");
 

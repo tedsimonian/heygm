@@ -72,7 +72,7 @@ async function projectWith(dir: string, saves: readonly string[]): Promise<Map<s
   return commits;
 }
 
-/** The project as a move of the first mate that carried only branches and tags left it on the new computer. */
+/** The project as a move of the GM that carried only branches and tags left it on the new computer. */
 async function movedTo(to: string, from: string): Promise<void> {
   const bundle = join(scratchDir("heygm-saved-work-move-"), "project.bundle");
   await git(from, ["bundle", "create", bundle, "--all"]);
@@ -88,7 +88,7 @@ async function movedTo(to: string, from: string): Promise<void> {
   await git(to, ["remote", "remove", "origin"]);
 }
 
-// INF-13489, for INF-13480's finding: after a move of the first mate that
+// For an earlier task's finding: after a move of the GM that
 // carried only branches and tags, a task could not start from a closed task's
 // work, though its commit was there. A launch makes those refs again.
 it("makes the saved-work refs a move left behind again at launch, and never moves one that is there", async () => {
@@ -198,7 +198,7 @@ const cleaningUp = async (repo: string): Promise<string[]> =>
     .split("\n")
     .filter((lock) => existsSync(lock));
 
-// INF-13489: a launch fetches and fast-forwards a project's folder and commits
+// A launch fetches and fast-forwards a project's folder and commits
 // files of its own, git cleans up after each, and a cleanup deletes what no ref
 // named for two weeks. The launch starts none until the saves are named again.
 it("names a moved project's old saves before any cleanup its launch would start", async () => {
@@ -225,7 +225,7 @@ it("names a moved project's old saves before any cleanup its launch would start"
     // Git's own cleanup after a command the app runs here, such as the
     // launch's fast-forward, stays inside that command: one that detaches
     // drops its maintenance lock (git 2.53) before its gc takes `gc.pid`, so
-    // for a moment no lock says a gc is about to start (INF-14733).
+    // for a moment no lock says a gc is about to start.
     ["gc.autoDetach", "false"],
   ] as const)
     await git(shop, ["config", name, value]);
@@ -279,8 +279,8 @@ it("names a moved project's old saves before any cleanup its launch would start"
     { timeout: 20_000, interval: 250 },
   );
   // One pack is the cleanup's packing done, not the cleanup: it keeps its lock
-  // a moment longer, and the test's own gc refuses to start beside it
-  // (INF-14733). Nothing from here adds a pack, so a cleanup that starts later
+  // a moment longer, and the test's own gc refuses to start beside it.
+  // Nothing from here adds a pack, so a cleanup that starts later
   // finds nothing to do and takes no lock the gc needs.
   await vi.waitFor(async () => expect(await cleaningUp(shop)).toEqual([]), {
     timeout: 20_000,

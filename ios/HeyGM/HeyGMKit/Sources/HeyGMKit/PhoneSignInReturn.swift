@@ -1,7 +1,7 @@
 import Foundation
 import Network
 
-/// A sign-in page the computer would open for its view (`inf:app:sign-in-page`): the page, the return's id, and the
+/// A sign-in page the computer would open for its view (`gm:app:sign-in-page`): the page, the return's id, and the
 /// port of the computer's own loopback address the page sends the browser back to (docs/ios.md, "Google in Settings").
 public struct PhoneSignInPage: Sendable, Equatable {
     public let url: URL

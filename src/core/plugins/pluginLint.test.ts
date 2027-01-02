@@ -57,7 +57,7 @@ describe("refusals", () => {
     expect(bridge?.message).toContain("props");
   });
 
-  // INF-2334 piece 1: a call the manifest does not name is refused in the
+  // A call the manifest does not name is refused in the
   // same words the integrations service answers at run time.
   it("refuses an integration call, event or connection the manifest does not name, in the service's words", () => {
     const findings = lintPanelSources(extension("undeclared-integration")).filter(
@@ -167,7 +167,7 @@ describe("notes", () => {
   });
 });
 
-describe("the findings a crewmate reads back", () => {
+describe("the findings a helper reads back", () => {
   it("leads with refusals and names file, line and rule", () => {
     const findings = lintPanelSources([
       ...extension("emoji").map((file) => ({ ...file, path: `emoji/${file.path}` })),

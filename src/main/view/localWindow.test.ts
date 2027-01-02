@@ -8,10 +8,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// INF-4680's window-first cut, "notice the first mate at once": the window waited up to a
-// second after its first mate's door opened, because it dialed only once a second after its
+// An earlier task's window-first cut, "notice the GM at once": the window waited up to a
+// second after its GM's door opened, because it dialed only once a second after its
 // first three tries.
-describe("the window on its first mate's own computer while the first mate starts", () => {
+describe("the window on its GM's own computer while the GM starts", () => {
   it("dials the door again within a tenth of a second wherever in the start it opens", async () => {
     vi.useFakeTimers();
     const dials: number[] = [];
@@ -29,7 +29,7 @@ describe("the window on its first mate's own computer while the first mate start
     });
     const startedAt = Date.now();
     try {
-      // The door opens anywhere in a first mate's start of several seconds.
+      // The door opens anywhere in a GM's start of several seconds.
       for (const opensAt of [400, 1_300, 2_950, 4_700, 8_000]) {
         await vi.advanceTimersByTimeAsync(startedAt + opensAt - Date.now());
         await vi.advanceTimersByTimeAsync(100);
@@ -43,9 +43,9 @@ describe("the window on its first mate's own computer while the first mate start
   });
 });
 
-// docs/live-voice.md, "A call": a window ends its own call when its connection to the first mate
-// closes, since the first mate's word of that end has no connection left to come by.
-describe("a call in the window on its first mate's own computer", () => {
+// docs/live-voice.md, "A call": a window ends its own call when its connection to the GM
+// closes, since the GM's word of that end has no connection left to come by.
+describe("a call in the window on its GM's own computer", () => {
   const live: CallLive = { kind: "state", callId: "call-1", state: "live" };
   const ended: CallLive = {
     kind: "state",
@@ -60,7 +60,7 @@ describe("a call in the window on its first mate's own computer", () => {
     const window = new LocalWindow({
       door: "/no/door/yet",
       broadcast: (channel, payload) => {
-        if (channel === "inf:call:live") heard.push(payload);
+        if (channel === "gm:call:live") heard.push(payload);
       },
       link: (options) => {
         link = options;
@@ -68,7 +68,7 @@ describe("a call in the window on its first mate's own computer", () => {
       },
     });
     if (!link) throw new Error("The window opened no link");
-    link.onLive?.("inf:call:live", live);
+    link.onLive?.("gm:call:live", live);
     return { window, link, heard };
   }
 

@@ -23,7 +23,7 @@
       // the authoring types by the specifier the workspace serves, under
       // either name.
       "@heygm/contracts": ["./src/shared/personal/contracts.ts"],
-      "@firstmate/contracts": ["./src/shared/personal/contracts.ts"]
+      "@gm/contracts": ["./src/shared/personal/contracts.ts"]
     }
   },
   "include": [
@@ -40,7 +40,7 @@
     // The Batches panel's own copy of the held-batch rule; a unit test holds it equal to the shared one.
     "resources/runbooks/batches/panel/words.ts",
     // The card geometry is pure arithmetic the e2e specs read their layout
-    // constants from (docs/testing.md, the e2e assertion contract). The crew
+    // constants from (docs/testing.md, the e2e assertion contract). The studio
     // plane constants are pure too; the orbit e2e reads its capacity here.
     // Framework-free consumers joined to the real card/task producers in readyWaiting.test.
     // The Activity panel's project focus rule, which the phone's parity fixtures run (scripts/generate-phone-scene.ts).
@@ -86,13 +86,13 @@
     "src/renderer/src/settings/levelDrops.ts",
     // The native scene generator consumes desktop geometry and motion without React.
     "src/renderer/src/character/requests.ts",
-    "src/renderer/src/character/crew/crewGroups.ts",
-    "src/renderer/src/character/crew/focusLight.ts",
-    "src/renderer/src/character/crew/programProgress.ts",
-    "src/renderer/src/character/crew/roster.ts",
-    "src/renderer/src/character/crew/stageFrame.ts",
-    "src/renderer/src/character/crew/stateWords.ts",
-    "src/renderer/src/character/crew/programWords.ts",
+    "src/renderer/src/character/studio/studioGroups.ts",
+    "src/renderer/src/character/studio/focusLight.ts",
+    "src/renderer/src/character/studio/programProgress.ts",
+    "src/renderer/src/character/studio/roster.ts",
+    "src/renderer/src/character/studio/stageFrame.ts",
+    "src/renderer/src/character/studio/stateWords.ts",
+    "src/renderer/src/character/studio/programWords.ts",
     // The built-in manifest is pure data; the side-rails e2e reads the
     // Settings tabs it declares here.
     "src/renderer/src/plugins/builtin/manifest.ts",
@@ -102,12 +102,12 @@
     "src/renderer/src/app/firstTurn.ts",
     // The GM's moves are pure too; the emote e2e reads their lengths here.
     "src/renderer/src/character/machine.ts",
-    // The stage clock is pure too; the crew hover e2e reads its slow rate,
+    // The stage clock is pure too; the studio hover e2e reads its slow rate,
     // and the summary's beat from the hover measures.
     "src/renderer/src/character/stageClock.ts",
-    "src/renderer/src/character/crew/hoverMeasures.ts",
-    // The Crewmate tab's state is pure; placed-session checks read running calls through its owner.
-    "src/renderer/src/cards/crewmateState.ts",
+    "src/renderer/src/character/studio/hoverMeasures.ts",
+    // The Helper tab's state is pure; placed-session checks read running calls through its owner.
+    "src/renderer/src/cards/helperState.ts",
     // Words the e2e specs read from their owner (docs/e2e-contracts.md,
     // "Words come from their owner").
     "src/renderer/src/settings/addProjectWords.ts",
@@ -120,7 +120,7 @@
     "src/renderer/src/app/lastTurnWords.ts",
     // The last-turn journey reads the reading interval from its clock owner.
     "src/renderer/src/app/lastTurnFade.ts",
-    // A call's turns as the window places them, checked beside the first mate's
+    // A call's turns as the window places them, checked beside the GM's
     // computer's own turn rule (tests/call-turn-rounds.bounded.test.ts).
     "src/renderer/src/call/callTurns.ts",
     "src/renderer/src/design/core/wholeWords.ts",

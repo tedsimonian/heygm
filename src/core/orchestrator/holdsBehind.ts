@@ -6,11 +6,11 @@ import type { TypedWake } from "./wakes";
 const keyed = (task: TaskRecord) => ({ id: task.id, key: task.key || task.id, title: task.title });
 
 /**
- * Holds the captain chose behind other work (docs/task-graph.md, "A hold
- * behind another task"): a task stopped on the captain's word that waits on
+ * Holds the person chose behind other work (docs/task-graph.md, "A hold
+ * behind another task"): a task stopped on the person's word that waits on
  * other tasks. When the last of them closes, the stop ends
- * (`TaskStarts.endCaptainHold`) and the first mate hears it once, to ask the
- * captain about the task. It reads only typed facts - the stop line, the
+ * (`TaskStarts.endPersonHold`) and the GM hears it once, to ask the
+ * person about the task. It reads only typed facts - the stop line, the
  * task's waits and their closes - and starts nothing.
  */
 export class HoldsBehind {
@@ -49,18 +49,18 @@ export class HoldsBehind {
     for (const record of waiting) {
       if (seen.has(record.id)) continue;
       seen.add(record.id);
-      const ended = tasks.starts.endCaptainHold(record.id);
+      const ended = tasks.starts.endPersonHold(record.id);
       if (!ended) continue;
       this.options.notify({
         facts: {
-          kind: "captain-hold-ended",
+          kind: "person-hold-ended",
           task: keyed(record),
           behind: ended.behind.map((task) => ({
             ...keyed(task),
             closed: task.closedReason ?? task.status,
           })),
         },
-        once: `captain-hold-ended:${record.id}:${ended.stopAt}`,
+        once: `person-hold-ended:${record.id}:${ended.stopAt}`,
       });
     }
   }

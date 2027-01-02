@@ -6,12 +6,12 @@ import { presenceWatch } from "../presence";
 import { memoryPressureStandIn, readResourceMemory } from "./resourceMemory";
 
 /**
- * What this computer reads for its crew in hidden windows and from the
+ * What this computer reads for its studio in hidden windows and from the
  * system, the same in the app's window and in `<app> work`: a card's demo
  * recording and a preview's project font, each in a hidden window of its own
  * (../mediaProbe.ts), its memory for the work it takes on, and whether
  * someone is using it, which a standing direction may name
- * (docs/helper.md, "Which computer a new task starts on").
+ * (docs/work-mode.md, "Which computer a new task starts on").
  */
 export function hostProbes(): Pick<
   HostCapabilities,

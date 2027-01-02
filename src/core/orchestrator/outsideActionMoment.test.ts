@@ -1,41 +1,41 @@
 /**
- * Every outside action that waits on work says when it can happen (INF-14081's approved plan,
- * part step-moment; the captain: "why is this special? every step has a way to say when it should
+ * Every outside action that waits on work says when it can happen (an approved plan,
+ * part step-moment; the person: "why is this special? every step has a way to say when it should
  * start, right?" and "we can't hard code anything here"; docs/task-graph.md, "A side-effect task",
  * and docs/required-actions.md, "A step's moment"). A reply on an outside item, a side-effect
- * task, and a step for the captain take the same three answers: the merge, a tag holding the
+ * task, and a step for the person take the same three answers: the merge, a tag holding the
  * merged work, or an outside event such as a deploy run. Leaving all three out no longer files it
  * at the merge.
  */
 
 import type { RequiredAction } from "@shared/requiredActions";
 import { describe, expect, it, vi } from "vitest";
+import { freshDatabase } from "../../../tests/helpers/database";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   METER_RISK,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { freshDatabase } from "../../../tests/helpers/database";
+} from "../../../tests/helpers/studioHarness";
 import { git, shop } from "../../../tests/helpers/tagShop";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { createTaskTools } from "../pi/taskTools";
 import { piToolsOf } from "../pi/toolSpec";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import { bindTool } from "../session/tools";
 import { InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { seedTask } from "../tasks/seedTask";
-import type { CrewmateSpec } from "./crewSession";
-import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
+import { type GmTaskToolsHost, gmTaskTools } from "./gmTaskTools";
 import { momentsUnsaid } from "./momentsUnsaid";
 import { checkPlanDeclaration } from "./planStarts";
 import { Scheduler } from "./scheduler";
+import type { HelperSpec } from "./studioSession";
 import { lookOnClose, TASK_CLOSED_EVENT, TASK_EVENTS_ID, withTaskEvents } from "./taskEvents";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -44,12 +44,12 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** The words every refusal of a missing moment carries, at every door. */
 const UNSAID = "leaving it out no longer means the merge";
 
-/** A step for the captain as a crewmate declares one: telling the reporter a fix shipped. */
+/** A step for the person as a helper declares one: telling the reporter a fix shipped. */
 const TELL: RequiredAction = {
   id: "tell-reporter",
   target: "the community chat",
@@ -75,12 +75,12 @@ function harness() {
   });
   h.supervisor.holdRules.bindRules(scheduler);
   lookOnClose(h.tasks, scheduler);
-  const delegate = firstmateTaskTools({
+  const delegate = gmTaskTools({
     options: { supervisor: h.supervisor, tasks: h.tasks },
-    turn: { replyFacts: {}, origin: "captain-turn" },
+    turn: { replyFacts: {}, origin: "person-turn" },
     asks: { attach: () => {}, startOrigin: () => undefined },
     noteDelivery: () => {},
-  } as unknown as FirstmateTaskToolsHost);
+  } as unknown as GmTaskToolsHost);
   const tools = piToolsOf(createTaskTools(delegate)) as unknown as {
     name: string;
     execute(id: string, params: unknown): Promise<{ content: { text: string }[] }>;
@@ -132,7 +132,7 @@ function waitOf(h: Harness, wait: Wait, n: number): string | undefined {
       status: "running",
       repoId: "shop",
     }).id;
-  // A step already filed: its own operation task, waiting on the captain.
+  // A step already filed: its own operation task, waiting on the person.
   seedTask(h.tasks, {
     id: `asked-${n}`,
     title: `Ask the vendor for the meter's spec ${n}`,
@@ -151,7 +151,7 @@ function waitOf(h: Harness, wait: Wait, n: number): string | undefined {
   const step = h.tasks
     .listOpen()
     .find((row) =>
-      row.delivery?.captainAction?.requirements.some((entry) => entry.action.id === `vendor-${n}`),
+      row.delivery?.personAction?.requirements.some((entry) => entry.action.id === `vendor-${n}`),
     );
   if (!step) throw new Error("the step was not filed");
   return step.id;
@@ -220,7 +220,7 @@ async function declare(h: Harness, door: Door, wait: Wait, answer: Answer, n: nu
   try {
     if (door === "GM card") {
       seedTask(h.tasks, { id: `source-${n}`, title: `Fix the meter ${n}`, status: "completed" });
-      h.supervisor.addFirstmateCard({
+      h.supervisor.addGmCard({
         title: "Tell the reporter",
         body: "<p>The fix is in. One step is yours.</p>",
         actions: [{ id: "done", label: "Done", default: true }],
@@ -254,7 +254,7 @@ async function declare(h: Harness, door: Door, wait: Wait, answer: Answer, n: nu
   }
 }
 
-describe("an outside action's moment (INF-14081's plan, part step-moment)", () => {
+describe("an outside action's moment (HGM-14081's plan, part step-moment)", () => {
   // Formal verification, a bounded check: every door, every kind of wait and every answer.
   it("is refused at every door only when it waits on work, or a task on an answer, and names no moment", async () => {
     const h = harness();
@@ -269,7 +269,7 @@ describe("an outside action's moment (INF-14081's plan, part step-moment)", () =
           const row = `${door} / ${wait} / ${answer}`;
           seen.push(`${row}: ${text.includes(UNSAID) ? "refused" : "taken"}`);
           // A merge card's steps wait on its own merge, whatever else they name. A side-effect
-          // task is asked on an answer too: the captain's pick on INF-14355's review, since
+          // task is asked on an answer too: the person's pick on a review, since
           // the host carries an answer's wait onto the work built on it.
           const task = door === "create_task" || door === "update_task";
           const waitsOnWork =
@@ -296,14 +296,14 @@ describe("an outside action's moment (INF-14081's plan, part step-moment)", () =
   });
 
   // Formal verification, a bounded check: every door that adds a wait, every kind of wait and
-  // every answer; the captain's pick on INF-14355's review.
+  // every answer; the person's pick on a review.
   it("refuses a wait added to a side-effect task with no moment, unless the wait is a step", async () => {
     const h = harness();
     const seen: string[] = [];
     const expected: string[] = [];
     let n = 0;
     // The same-call doors give the moment, or the side_effect mark, in the call that adds the
-    // wait (INF-14401's re-review). An event never rides that call: update_task takes a hold
+    // wait (an earlier task's re-review). An event never rides that call: update_task takes a hold
     // alone, so the event answer is given in an earlier call at every door.
     const doors = [
       "update_task blocked_by",
@@ -407,7 +407,7 @@ describe("a reply's and a step's moment, held and then cleared", () => {
     const merge = fix(h, [{ ...TELL, ...(answer === "none" ? {} : stepAnswer(h, answer)) }]);
     merge();
     const step = () =>
-      h.tasks.list().find((row) => row.delivery?.captainAction?.requirements.length);
+      h.tasks.list().find((row) => row.delivery?.personAction?.requirements.length);
     return () => h.cardStore.listOpen().some((card) => card.taskId === step()?.id);
   }
 
@@ -433,12 +433,12 @@ describe("a reply's and a step's moment, held and then cleared", () => {
     });
   }
 
-  // INF-14355's review, finding step-event-dropped-without-work: a step filed now that waits on
+  // A review, finding step-event-dropped-without-work: a step filed now that waits on
   // no work still holds its card on the event it names, as docs/required-actions.md says.
-  it("a step filed now on the first mate's card, waiting on no work, holds its card until its event", async () => {
+  it("a step filed now on the GM's card, waiting on no work, holds its card until its event", async () => {
     const h = harness();
     seedTask(h.tasks, { id: "source", title: "Fix the meter", status: "completed" });
-    h.supervisor.addFirstmateCard({
+    h.supervisor.addGmCard({
       title: "Tell the reporter",
       body: "<p>The fix is in. One step is yours.</p>",
       actions: [{ id: "done", label: "Done", default: true }],
@@ -446,7 +446,7 @@ describe("a reply's and a step's moment, held and then cleared", () => {
       taskId: "source",
     });
     const step = () =>
-      h.tasks.list().find((row) => row.delivery?.captainAction?.requirements.length);
+      h.tasks.list().find((row) => row.delivery?.personAction?.requirements.length);
     const shown = () => h.cardStore.listOpen().some((card) => card.taskId === step()?.id);
     await look(h);
     expect(step()?.shape?.side_effect).toBeUndefined();
@@ -483,7 +483,7 @@ describe("a reply's and a step's moment, held and then cleared", () => {
 
 describe("work filed before the moment was asked for", () => {
   // An older computer cannot send a moment: its merge card is taken and its ids answered.
-  it("takes an older computer's merge card steps with no moment, naming each for the first mate", () => {
+  it("takes an older computer's merge card steps with no moment, naming each for the GM", () => {
     const h = harness();
     seedTask(h.tasks, { id: "fix", title: "Fix the negative reading", status: "running" });
     const unsaid = checkPlanDeclaration(
@@ -552,7 +552,7 @@ describe("work filed before the moment was asked for", () => {
         { ...TELL, id: "ask-vendor", prerequisites: [] },
       ],
     });
-    const step = h.tasks.list().find((row) => row.delivery?.captainAction);
+    const step = h.tasks.list().find((row) => row.delivery?.personAction);
     const wake = momentsUnsaid(h.tasks);
     expect(wake).toEqual({
       facts: {
@@ -565,10 +565,10 @@ describe("work filed before the moment was asked for", () => {
     });
   });
 
-  // INF-14355's review, finding door-wiring-untested: the start hook sends the notice, and the
-  // first mate's inbox keeps it to one telling.
-  it("tells the first mate once, at the supervisor's start, through its inbox", async () => {
-    const h = setup(fakeCrewmate());
+  // A review, finding door-wiring-untested: the start hook sends the notice, and the
+  // GM's inbox keeps it to one telling.
+  it("tells the GM once, at the supervisor's start, through its inbox", async () => {
+    const h = setup(fakeHelper());
     // Seeded before the start hook's microtask runs, as a record the app opens with.
     const work = seedTask(h.tasks, {
       id: "fix",
@@ -588,14 +588,14 @@ describe("work filed before the moment was asked for", () => {
     expect(sent.map((one) => one.wake.once)).toEqual(["moments-unsaid"]);
     const inbox = new InboxStore(freshDatabase());
     const wake = sent[0]?.wake as Parameters<InboxStore["enqueueWake"]>[1];
-    expect(inbox.enqueueWake("firstmate", wake, "agent")).not.toBeNull();
-    expect(inbox.enqueueWake("firstmate", wake, "agent")).toBeNull();
+    expect(inbox.enqueueWake("gm", wake, "agent")).not.toBeNull();
+    expect(inbox.enqueueWake("gm", wake, "agent")).toBeNull();
   });
 });
 
 describe("a merge card's steps from a computer running an older build", () => {
-  /** A crewmate whose task runs on another computer that does or does not list step-moment. */
-  async function crewmateOnMini(listsStepMoment: boolean) {
+  /** A helper whose task runs on another computer that does or does not list step-moment. */
+  async function helperOnMini(listsStepMoment: boolean) {
     const machines = {
       computers: () => ["mini"],
       ready: () => true,
@@ -610,9 +610,9 @@ describe("a merge card's steps from a computer running an older build", () => {
       served: async () => undefined,
       accountOf: () => undefined,
       cutOffOf: () => undefined,
-    } as unknown as CrewMachines;
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, { machines, checkCi: async () => "green" });
+    } as unknown as StudioMachines;
+    const helper = fakeHelper();
+    const h = setup(helper, { machines, checkCi: async () => "green" });
     const { taskId } = await h.supervisor.intake.commission({
       title: "Fix the negative reading",
       intent: intentOf("fix the negative reading"),
@@ -621,7 +621,7 @@ describe("a merge card's steps from a computer running an older build", () => {
     await tick();
     h.tasks.placement.setDevice(taskId, "mini");
     vi.spyOn(h.supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     const emit = () =>
       emitCard.run({
         required_actions: [{ ...TELL, whyOnlyYou: "The chat is the user's own account." }],
@@ -633,8 +633,8 @@ describe("a merge card's steps from a computer running an older build", () => {
     return { ...h, taskId, emit };
   }
 
-  it("takes them with no moment when that computer has not heard of it, and tells the first mate", async () => {
-    const h = await crewmateOnMini(false);
+  it("takes them with no moment when that computer has not heard of it, and tells the GM", async () => {
+    const h = await helperOnMini(false);
     const shown = await h.emit();
     expect(shown.text).toMatch(/^Card shown: Ready to merge/);
     const told = h.opWakes.filter((one) => one.wake.facts.kind === "steps-moment-unsaid");
@@ -643,7 +643,7 @@ describe("a merge card's steps from a computer running an older build", () => {
   });
 
   it("refuses them when that computer lists the change", async () => {
-    const h = await crewmateOnMini(true);
+    const h = await helperOnMini(true);
     await expect(h.emit()).rejects.toThrow(UNSAID);
     expect(h.opWakes.some((one) => one.wake.facts.kind === "steps-moment-unsaid")).toBe(false);
   });

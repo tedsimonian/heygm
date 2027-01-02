@@ -43,7 +43,7 @@ import { connectionKindLine } from "./words";
  * concepts at their places in three dimensions, seen through a camera that
  * orbits the fixed center, with the claims and read-together links among
  * them, and under it the selected concept's connections as a list the
- * keyboard reads. The camera moves only on the captain's drag, button or
+ * keyboard reads. The camera moves only on the person's drag, button or
  * key, and nothing moves by itself.
  */
 
@@ -353,9 +353,9 @@ export function GraphView({
         data-lit={isChosen ? "" : undefined}
         data-near={near ? "" : undefined}
       >
-        <line className="fm-kg-hit" data-knowledge-hit="" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+        <line className="gm-kg-hit" data-knowledge-hit="" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
         <line
-          className="fm-kg-line"
+          className="gm-kg-line"
           data-knowledge-line=""
           x1={a.x}
           y1={a.y}
@@ -363,7 +363,7 @@ export function GraphView({
           y2={end.y}
           markerEnd={
             connection.kind === "claim"
-              ? `url(#${isChosen ? "fm-kg-arrow-lit" : "fm-kg-arrow"})`
+              ? `url(#${isChosen ? "gm-kg-arrow-lit" : "gm-kg-arrow"})`
               : undefined
           }
         />
@@ -453,12 +453,12 @@ export function GraphView({
   };
 
   return (
-    <div className="fm-kg" data-knowledge-graph="">
-      <div className="fm-kb-pane-head">
-        <span className="fm-kb-count" data-knowledge-count="">
+    <div className="gm-kg" data-knowledge-graph="">
+      <div className="gm-kb-pane-head">
+        <span className="gm-kb-count" data-knowledge-count="">
           {countLine(graph)}
         </span>
-        <span className="fm-kb-spacer" />
+        <span className="gm-kb-spacer" />
         <Button
           variant="secondary"
           size="sm"
@@ -469,7 +469,7 @@ export function GraphView({
           {m.knowledgePanelFocusNearby()}
         </Button>
         <select
-          className="fm-kb-select"
+          className="gm-kb-select"
           aria-label={m.knowledgePanelNearbyReach()}
           value={hops}
           onChange={(event) => onHops(event.target.value === "2" ? 2 : 1)}
@@ -479,25 +479,25 @@ export function GraphView({
         </select>
       </div>
       {graph.total.concepts > graph.shown.concepts ? (
-        <p className="fm-kb-note" data-knowledge-omitted="">
+        <p className="gm-kb-note" data-knowledge-omitted="">
           {m.knowledgePanelConceptsNotDrawn({ count: graph.total.concepts - graph.shown.concepts })}
         </p>
       ) : null}
-      <div ref={holderRef} className="fm-kg-holder">
+      <div ref={holderRef} className="gm-kg-holder">
         {graph.concepts.length === 0 ? (
-          <p className="fm-kb-quiet fm-kg-empty">
+          <p className="gm-kb-quiet gm-kg-empty">
             {narrowed ? m.knowledgePanelNoConceptMatches() : m.knowledgePanelNoConceptYet()}
           </p>
         ) : null}
         <div
           ref={drawingRef}
-          className="fm-kg-drawing"
+          className="gm-kg-drawing"
           data-knowledge-drawing=""
           role="listbox"
           tabIndex={0}
           aria-label={m.knowledgePanelGraphLabel()}
-          aria-describedby="fm-kg-keys"
-          aria-activedescendant={node && projected.has(node) ? `fm-kg-node-${node}` : undefined}
+          aria-describedby="gm-kg-keys"
+          aria-activedescendant={node && projected.has(node) ? `gm-kg-node-${node}` : undefined}
           data-knowledge-camera={`${camera.yaw.toFixed(4)},${camera.pitch.toFixed(4)},${camera.zoom.toFixed(2)}`}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -510,7 +510,7 @@ export function GraphView({
           onKeyDown={onKeyDown}
         >
           <svg
-            className="fm-kg-svg"
+            className="gm-kg-svg"
             width={width}
             height={GRAPH_HEIGHT}
             viewBox={`0 0 ${width} ${GRAPH_HEIGHT}`}
@@ -518,24 +518,24 @@ export function GraphView({
           >
             <defs>
               <marker
-                id="fm-kg-arrow"
+                id="gm-kg-arrow"
                 markerWidth="7"
                 markerHeight="7"
                 refX="6"
                 refY="3.5"
                 orient="auto"
               >
-                <path className="fm-kg-arrowhead" d="M0 0L7 3.5L0 7Z" />
+                <path className="gm-kg-arrowhead" d="M0 0L7 3.5L0 7Z" />
               </marker>
               <marker
-                id="fm-kg-arrow-lit"
+                id="gm-kg-arrow-lit"
                 markerWidth="7"
                 markerHeight="7"
                 refX="6"
                 refY="3.5"
                 orient="auto"
               >
-                <path className="fm-kg-arrowhead-lit" d="M0 0L7 3.5L0 7Z" />
+                <path className="gm-kg-arrowhead-lit" d="M0 0L7 3.5L0 7Z" />
               </marker>
             </defs>
             <g data-dim={chosen ? "" : undefined}>{lines}</g>
@@ -544,7 +544,7 @@ export function GraphView({
               return (
                 <g
                   key={point.id}
-                  id={`fm-kg-node-${point.id}`}
+                  id={`gm-kg-node-${point.id}`}
                   role="option"
                   aria-selected={isLit}
                   aria-label={titles.get(point.id)}
@@ -555,21 +555,21 @@ export function GraphView({
                   data-depth={point.depth.toFixed(1)}
                 >
                   <circle
-                    className="fm-kg-hit"
+                    className="gm-kg-hit"
                     data-knowledge-hit=""
                     cx={point.x}
                     cy={point.y}
                     r={14}
                   />
                   <circle
-                    className="fm-kg-dot"
+                    className="gm-kg-dot"
                     cx={point.x}
                     cy={point.y}
                     r={isLit ? point.radius + 3 : point.radius}
                     fillOpacity={isLit ? 1 : depthOpacity(point.depth)}
                   />
                   {isLit ? (
-                    <circle className="fm-kg-ring" cx={point.x} cy={point.y} r={point.radius + 9} />
+                    <circle className="gm-kg-ring" cx={point.x} cy={point.y} r={point.radius + 9} />
                   ) : null}
                 </g>
               );
@@ -580,26 +580,26 @@ export function GraphView({
               return (
                 <g
                   key={id}
-                  className="fm-kg-label"
+                  className="gm-kg-label"
                   data-knowledge-label={id}
                   data-lit={lit.has(id) ? "" : undefined}
                 >
                   <line
-                    className="fm-kg-leader"
+                    className="gm-kg-leader"
                     x1={point.x}
                     y1={point.y}
                     x2={Math.max(box.x, Math.min(box.x + box.width, point.x))}
                     y2={Math.max(box.y, Math.min(box.y + box.height, point.y))}
                   />
                   <rect
-                    className="fm-kg-tag"
+                    className="gm-kg-tag"
                     x={box.x}
                     y={box.y}
                     width={box.width}
                     height={LABEL_HEIGHT}
                     rx={6}
                   />
-                  <text className="fm-kg-text" x={box.x + box.width / 2} y={box.y + 15}>
+                  <text className="gm-kg-text" x={box.x + box.width / 2} y={box.y + 15}>
                     {titles.get(id)}
                   </text>
                 </g>
@@ -608,26 +608,26 @@ export function GraphView({
             {edgeLabels.map(({ connection, a, b, box, text }) => (
               <g
                 key={`label:${connection.id}`}
-                className="fm-kg-predicate"
+                className="gm-kg-predicate"
                 data-knowledge-predicate={connection.id}
                 data-lit={connection.id === chosen ? "" : undefined}
               >
                 <line
-                  className="fm-kg-leader"
+                  className="gm-kg-leader"
                   x1={(a.x + b.x) / 2}
                   y1={(a.y + b.y) / 2}
                   x2={box.x + box.width / 2}
                   y2={box.y + LABEL_HEIGHT / 2}
                 />
                 <rect
-                  className="fm-kg-predicate-tag"
+                  className="gm-kg-predicate-tag"
                   x={box.x}
                   y={box.y}
                   width={box.width}
                   height={LABEL_HEIGHT}
                   rx={6}
                 />
-                <text className="fm-kg-text" x={box.x + box.width / 2} y={box.y + 15}>
+                <text className="gm-kg-text" x={box.x + box.width / 2} y={box.y + 15}>
                   {text}
                 </text>
               </g>
@@ -635,8 +635,8 @@ export function GraphView({
           </svg>
         </div>
       </div>
-      <p className="fm-kb-legend">{m.knowledgePanelGraphLegend()}</p>
-      <div className="fm-kb-controls">
+      <p className="gm-kb-legend">{m.knowledgePanelGraphLegend()}</p>
+      <div className="gm-kb-controls">
         <Button
           variant="secondary"
           size="sm"
@@ -675,10 +675,10 @@ export function GraphView({
         >
           {m.knowledgePanelZoomOut()}
         </Button>
-        <span className="fm-kb-count" data-knowledge-zoom="">
+        <span className="gm-kb-count" data-knowledge-zoom="">
           {Math.round(camera.zoom * 100)}%
         </span>
-        <span className="fm-kb-spacer" />
+        <span className="gm-kb-spacer" />
         <Button
           variant="secondary"
           size="sm"
@@ -692,25 +692,25 @@ export function GraphView({
           {m.knowledgePanelResetView()}
         </Button>
       </div>
-      <p id="fm-kg-keys" className="fm-kb-hint">
+      <p id="gm-kg-keys" className="gm-kb-hint">
         {m.knowledgePanelPointerHint()}
         <br />
         <KeyWords>{m.knowledgePanelKeyHint()}</KeyWords>
       </p>
-      <section className="fm-kb-connections" data-knowledge-connections={node ?? ""}>
+      <section className="gm-kb-connections" data-knowledge-connections={node ?? ""}>
         <h4>
           {nodeTitle
             ? m.knowledgePanelConnectionsFor({ title: nodeTitle })
             : m.knowledgePanelConnections()}
         </h4>
         {!nodeTitle ? (
-          <p className="fm-kb-quiet">{m.knowledgePanelSelectConceptPrompt()}</p>
+          <p className="gm-kb-quiet">{m.knowledgePanelSelectConceptPrompt()}</p>
         ) : listed.length === 0 ? (
-          <p className="fm-kb-quiet">{m.knowledgePanelNoConnection()}</p>
+          <p className="gm-kb-quiet">{m.knowledgePanelNoConnection()}</p>
         ) : (
           <div
             ref={listRef}
-            className="fm-kb-rows"
+            className="gm-kb-rows"
             role="listbox"
             aria-label={m.knowledgePanelConnections()}
           >
@@ -725,12 +725,12 @@ export function GraphView({
                   role="option"
                   aria-selected={row.id === chosen}
                   tabIndex={row.id === listStop ? 0 : -1}
-                  className="fm-kb-row"
+                  className="gm-kb-row"
                   data-knowledge-row={row.id}
                   onClick={() => pickLine(row, true, false)}
                   onKeyDown={(event) => onListKey(event, index)}
                 >
-                  <span className="fm-kb-row-title">
+                  <span className="gm-kb-row-title">
                     {line.kind === "claim" ? (
                       <>
                         {from} <strong>{line.predicate}</strong> → {to}
@@ -741,7 +741,7 @@ export function GraphView({
                       </>
                     )}
                   </span>
-                  <span className="fm-kb-row-detail">
+                  <span className="gm-kb-row-detail">
                     {connectionKindLine({ kind: line.kind, ...(standing ? { standing } : {}) })}
                   </span>
                 </div>

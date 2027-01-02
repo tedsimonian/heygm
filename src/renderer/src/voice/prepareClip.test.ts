@@ -67,7 +67,7 @@ it("reports a worker startup failure instead of leaving the clip pending", async
 
 afterEach(() => vi.unstubAllGlobals());
 
-// INF-12338's answer: a long recording is handed out in pieces while capture goes on.
+// An answer: a long recording is handed out in pieces while capture goes on.
 it("the real worker posts each piece and goes on capturing, then posts the rest at release", async () => {
   const ctx = { onmessage: null as unknown as (e: MessageEvent) => void, postMessage: vi.fn() };
   vi.stubGlobal("self", ctx);

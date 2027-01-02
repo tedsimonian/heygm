@@ -15,7 +15,7 @@ import { useCopyCode } from "../accounts/CopyCode";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { focusWithRing } from "../design/focus";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { isView } from "../devices/viewWords";
 
 /**
@@ -187,12 +187,12 @@ export function McpAddForm({
   });
   return (
     <form
-      className="fm-connect-aside fm-forges-aside"
+      className="gm-connect-aside gm-forges-aside"
       data-integration-mcp-form=""
       aria-label={INTEGRATIONS_MCP_WORDS.title}
       onSubmit={submit}
     >
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-name`}>{INTEGRATIONS_MCP_WORDS.name}</label>
         <Input
           id={`${ids}-name`}
@@ -210,7 +210,7 @@ export function McpAddForm({
           </span>
         )}
       </div>
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-runs`}>{INTEGRATIONS_MCP_WORDS.runs}</label>
         <Input
           mono
@@ -255,7 +255,7 @@ export function McpAddForm({
         </div>
       )}
       {takesKey && (
-        <div className="fm-forges-field">
+        <div className="gm-forges-field">
           <label htmlFor={`${ids}-key`}>{m.integrationsMcpKey()}</label>
           <Input
             mono
@@ -288,7 +288,7 @@ export function McpAddForm({
         {problem}
       </span>
       {waiting || (
-        <div className="fm-forges-aside-actions">
+        <div className="gm-forges-aside-actions">
           <Button
             type="submit"
             variant="primary"
@@ -345,7 +345,7 @@ export function McpSignInWait({
           </>
         ) : null}
       </div>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button ref={again} variant="secondary" size="sm" onClick={onAgain}>
           {INTEGRATIONS_BROWSER_SIGN_IN_WORDS.again}
         </Button>
@@ -392,12 +392,12 @@ function McpOwnAppFields({
           <div id={`${ids}-hint`} style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
             {m.integrationsMcpOwnAppHint()}
           </div>
-          <div className="fm-forges-field">
+          <div className="gm-forges-field">
             <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-2)" }}>
               {m.integrationsMcpOwnAppReturn()}
             </span>
             <div>
-              <code className="inf-mono" data-integration-mcp-own-app-return="">
+              <code className="gm-mono" data-integration-mcp-own-app-return="">
                 {address}
               </code>
               <Button
@@ -412,7 +412,7 @@ function McpOwnAppFields({
               {copying.status}
             </div>
           </div>
-          <div className="fm-forges-field">
+          <div className="gm-forges-field">
             <label htmlFor={`${ids}-id`}>{m.integrationsMcpOwnAppId()}</label>
             <Input
               mono
@@ -426,7 +426,7 @@ function McpOwnAppFields({
               onChange={(event) => onChange({ ...app, clientId: event.target.value })}
             />
           </div>
-          <div className="fm-forges-field">
+          <div className="gm-forges-field">
             <label htmlFor={`${ids}-secret`}>{m.integrationsMcpOwnAppSecret()}</label>
             <Input
               mono

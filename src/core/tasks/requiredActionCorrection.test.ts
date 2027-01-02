@@ -5,14 +5,14 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 /**
- * Correcting a required action's words (INF-2214's approved second piece,
- * carried out by INF-2225; docs/required-actions.md "Correcting the words").
- * The captain approved that wrong words stay correctable with who corrected
+ * Correcting a required action's words (an earlier task's approved second piece,
+ * carried out by an earlier task; docs/required-actions.md "Correcting the words").
+ * The person approved that wrong words stay correctable with who corrected
  * them and why, and that a correction changes only the selected
  * requirement's words: its target, ids, source, prerequisites, completion
  * and state stay, the generation moves only on a real change, and a
  * completed action refuses. The words are DOP-217's: a remover path the
- * captain could not find.
+ * person could not find.
  */
 
 const REMOVER = "C:\\FleetCheckSetup\\shell-pc-job-host-remove.cmd";
@@ -42,11 +42,11 @@ function setup() {
     );
   };
   const row = () => {
-    const found = tasks.listOpen().find((task) => task.delivery?.captainAction);
+    const found = tasks.listOpen().find((task) => task.delivery?.personAction);
     if (!found) throw new Error("no required action");
     return found;
   };
-  const by = { actor: "crewmate" as const, taskId: "helper", label: "the helper on INF-9" };
+  const by = { actor: "helper" as const, taskId: "helper", label: "the helper on HGM-9" };
   const correct = (
     input: Partial<Parameters<TaskService["delivery"]["reviseRequiredAction"]>[1]> & {
       generation: number;
@@ -82,7 +82,7 @@ describe("correcting a required action's words", () => {
     f.file("dop210", [
       removal({ id: "restart-pc", title: "Restart the shell PC", sharedId: "shell-pc" }),
     ]);
-    const before = f.row().delivery?.captainAction;
+    const before = f.row().delivery?.personAction;
     expect(before?.requirements).toHaveLength(2);
     const generation = before?.generation ?? 0;
     f.later();
@@ -93,7 +93,7 @@ describe("correcting a required action's words", () => {
       generation: generation + 1,
       changed: ["instructions"],
     });
-    const after = f.row().delivery?.captainAction;
+    const after = f.row().delivery?.personAction;
     expect(after?.generation).toBe(generation + 1);
     expect(after?.state).toBe(before?.state);
     const [corrected, other] = after?.requirements ?? [];
@@ -104,9 +104,9 @@ describe("correcting a required action's words", () => {
       corrections: [
         {
           operationId: "op-1",
-          actor: "crewmate",
+          actor: "helper",
           taskId: "helper",
-          label: "the helper on INF-9",
+          label: "the helper on HGM-9",
           at: 2_000,
           reason: "The remover lives under FleetCheckSetup",
           generation: generation + 1,
@@ -116,7 +116,7 @@ describe("correcting a required action's words", () => {
     });
     expect(other).toEqual(untouched);
     expect(f.tasks.timeline(f.row().id).at(-1)?.text).toBe(
-      "the helper on INF-9 corrected the required action's instructions: The remover lives under FleetCheckSetup",
+      "the helper on HGM-9 corrected the required action's instructions: The remover lives under FleetCheckSetup",
     );
   });
 
@@ -124,25 +124,25 @@ describe("correcting a required action's words", () => {
     const f = setup();
     f.file("dop208", [removal()]);
     const id = f.row().id;
-    f.tasks.delivery.presentCaptainAction(id);
-    f.tasks.delivery.deferCaptainAction(id);
-    const generation = f.row().delivery?.captainAction?.generation ?? 0;
+    f.tasks.delivery.presentPersonAction(id);
+    f.tasks.delivery.deferPersonAction(id);
+    const generation = f.row().delivery?.personAction?.generation ?? 0;
     f.correct({ generation, presented: true });
-    expect(f.row().delivery?.captainAction).toMatchObject({
+    expect(f.row().delivery?.personAction).toMatchObject({
       state: "deferred",
       generation: generation + 1,
       presentedGeneration: generation + 1,
     });
-    expect(f.tasks.delivery.completeCaptainAction(id, generation, "confirmed")).toBe(false);
+    expect(f.tasks.delivery.completePersonAction(id, generation, "confirmed")).toBe(false);
     expect(f.row().status).toBe("open");
 
     const g = setup();
     seedTask(g.tasks, { id: "pc-online", title: "Bring the PC online", status: "running" });
     g.file("dop208", [removal({ prerequisites: ["pc-online"] })]);
-    const blocked = g.row().delivery?.captainAction;
+    const blocked = g.row().delivery?.personAction;
     expect(blocked?.state).toBe("blocked");
     g.correct({ generation: blocked?.generation ?? 0 });
-    expect(g.row().delivery?.captainAction).toMatchObject({
+    expect(g.row().delivery?.personAction).toMatchObject({
       state: "blocked",
       requirements: [{ action: { prerequisites: ["pc-online"] } }],
     });
@@ -153,8 +153,8 @@ describe("correcting a required action's words", () => {
     const f = setup();
     f.file("dop208", [removal()]);
     const id = f.row().id;
-    const generation = f.row().delivery?.captainAction?.generation ?? 0;
-    const kept = JSON.stringify(f.row().delivery?.captainAction);
+    const generation = f.row().delivery?.personAction?.generation ?? 0;
+    const kept = JSON.stringify(f.row().delivery?.personAction);
 
     expect(f.correct({ generation: generation + 5 })).toMatchObject({
       effect: "refused",
@@ -164,10 +164,10 @@ describe("correcting a required action's words", () => {
     expect(f.correct({ generation, actionId: "no-such-action" })).toMatchObject({
       effect: "refused",
     });
-    expect(JSON.stringify(f.row().delivery?.captainAction)).toBe(kept);
+    expect(JSON.stringify(f.row().delivery?.personAction)).toBe(kept);
 
-    f.tasks.delivery.presentCaptainAction(id);
-    expect(f.tasks.delivery.completeCaptainAction(id, generation, "confirmed")).toBe(true);
+    f.tasks.delivery.presentPersonAction(id);
+    expect(f.tasks.delivery.completePersonAction(id, generation, "confirmed")).toBe(true);
     const completed = f.tasks.delivery.reviseRequiredAction(id, {
       source: "dop208",
       actionId: "remove-job-host",
@@ -176,12 +176,12 @@ describe("correcting a required action's words", () => {
       reason: "Late",
       operationId: "op-late",
       sameAction: true,
-      by: { actor: "firstmate", label: "your GM" },
+      by: { actor: "gm", label: "your GM" },
       presented: false,
     });
     expect(completed).toMatchObject({ effect: "refused" });
     if (completed.effect === "refused") expect(completed.refusal).toContain("already completed");
-    expect(f.tasks.get(id)?.delivery?.captainAction?.requirements[0]?.action.instructions).toEqual(
+    expect(f.tasks.get(id)?.delivery?.personAction?.requirements[0]?.action.instructions).toEqual(
       removal().instructions,
     );
   });
@@ -189,11 +189,11 @@ describe("correcting a required action's words", () => {
   it("leaves the generation alone for the same words, and answers a repeated operation with its first correction", () => {
     const f = setup();
     f.file("dop208", [removal()]);
-    const generation = f.row().delivery?.captainAction?.generation ?? 0;
+    const generation = f.row().delivery?.personAction?.generation ?? 0;
     expect(
       f.correct({ generation, patch: { instructions: removal().instructions } }),
     ).toMatchObject({ effect: "unchanged", generation });
-    expect(f.row().delivery?.captainAction?.generation).toBe(generation);
+    expect(f.row().delivery?.personAction?.generation).toBe(generation);
 
     f.correct({ generation });
     const again = f.correct({ generation });
@@ -202,7 +202,7 @@ describe("correcting a required action's words", () => {
       generation: generation + 1,
       correction: { operationId: "op-1", generation: generation + 1 },
     });
-    expect(f.row().delivery?.captainAction?.generation).toBe(generation + 1);
-    expect(f.row().delivery?.captainAction?.requirements[0]?.corrections).toHaveLength(1);
+    expect(f.row().delivery?.personAction?.generation).toBe(generation + 1);
+    expect(f.row().delivery?.personAction?.requirements[0]?.corrections).toHaveLength(1);
   });
 });

@@ -34,14 +34,14 @@ let defaultTag = SOURCE_LANGUAGE;
 
 /**
  * The window's default language, the one its preload marked: what it speaks
- * while the captain chose none (docs/i18n.md, "The default language").
+ * while the person chose none (docs/i18n.md, "The default language").
  */
 export function windowDefaultLanguage(): string {
   return defaultTag;
 }
 
 /**
- * Keeps the window in the language the captain chose (docs/i18n.md, "The
+ * Keeps the window in the language the person chose (docs/i18n.md, "The
  * language choice"): the one the saved look names when the catalog has it,
  * and otherwise `computerTag`, the computer's own language the preload marked
  * before the first paint. Each change loads the language's words, then sets

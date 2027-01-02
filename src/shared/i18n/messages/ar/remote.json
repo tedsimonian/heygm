@@ -87,7 +87,7 @@
   "remoteLoginNothingChangedThere": "لم يتغير شيء هناك.",
   "remoteLoginNothingChangedThereAskAgain": "لم يتغير شيء هناك. اطلب مجددًا.",
   "remoteLoginNothingThere": "لم يكن لدى {device} أي شيء لـ GM لإزالته.",
-  "remoteLoginOtherFirstMateNext": "أزله من GM ذاك، ثم اطلب مجددًا.",
+  "remoteLoginOtherGmNext": "أزله من GM ذاك، ثم اطلب مجددًا.",
   "remoteLoginOtherSystem": "لا يمكن لـ HeyGM العمل على نظام {address}.",
   "remoteLoginOtherSystemNext": "يشغّل العمل على حواسيب Mac، وعلى حواسيب Linux ذات شريحة x64 أو ARM64. لم يتغير شيء هناك.",
   "remoteLoginOutOfReach": "{name} خارج المتناول، لذا لا يستطيع {computer} تحديثه الآن.",

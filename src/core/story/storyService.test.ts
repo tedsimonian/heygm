@@ -207,7 +207,7 @@ describe("what a helper can do", () => {
     add(mara());
     expect(read({ action: "check", text: "Marra waves." })).toContain("misspelling of Mara Vell");
   });
-  it("reads only its own project, and the first mate names one", () => {
+  it("reads only its own project, and the GM names one", () => {
     add(mara());
     expect(story.answer({ projectId: OTHER }, { action: "read" })).toContain("approved no story");
     expect(story.projectNamed("lantern keeper")).toBe(PROJECT);

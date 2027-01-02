@@ -5,7 +5,7 @@ import {
   batchHoldState,
 } from "@shared/batches";
 
-/** A held batch that nothing moves, as the first mate hears it (docs/forge.md, "A held batch"). */
+/** A held batch that nothing moves, as the GM hears it (docs/forge.md, "A held batch"). */
 export type StalledBatch = {
   repoId: string;
   head: string;
@@ -19,7 +19,7 @@ export type StalledBatch = {
  * Held batches that read `stalled` under the stuck rule the Batches panel
  * and Settings draw (`batchHoldState`), from the same `batches.list` answer
  * and board rows. A version counts only once it read stalled on two looks
- * in a row: a repair's crewmate between its turn's end and the wait it
+ * in a row: a repair's helper between its turn's end and the wait it
  * declares, or a check the host has queued but the pass has not read yet,
  * reads stalled for a moment and moves again, and a wake about that moment
  * would spend the version's one telling on nothing.

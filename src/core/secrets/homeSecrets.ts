@@ -1,5 +1,5 @@
 import { approvesSecretUses, type DeviceView, isControllingComputer } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { saidLine } from "@shared/i18n/said";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
@@ -19,7 +19,7 @@ const RULE_NAME_SHOWN = 60;
 type SecretsOptions = Parameters<typeof startSecrets>[0];
 
 /**
- * The home's Secrets (docs/secrets.md), built once the crew it raises cards
+ * The home's Secrets (docs/secrets.md), built once the studio it raises cards
  * through holds the stack, with which paired devices may approve a use.
  */
 export function startHomeSecrets({
@@ -51,7 +51,7 @@ export function startHomeSecrets({
   deviceById: (id: string) => DeviceView | undefined;
   workDevices: HomeDevices["work"];
   devices: HomeDevices["pairing"];
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /** The home's own policy turns Always allowed off (`SecretsSettingsOptions.alwaysOff`). */
   alwaysOff: () => boolean;
   pageKeys: () => PageKeys | undefined;
@@ -94,8 +94,8 @@ export function startHomeSecrets({
       (rules() ?? [])
         .filter((rule) => rule.connection === connection && rule.state !== "completed")
         .map((rule) => rule.name?.trim() || rule.prompt.trim().slice(0, RULE_NAME_SHOWN)),
-    note: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line), tone: "info" }),
+    note: (line) => broadcastEvent({ type: "gm_note", ...saidLine(line), tone: "info" }),
   });
-  workDevices.onViewDevice(() => emit("inf:secrets:changed", {}));
+  workDevices.onViewDevice(() => emit("gm:secrets:changed", {}));
   return { secrets, secretBrings };
 }

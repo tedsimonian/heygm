@@ -33,7 +33,7 @@ export type TaskKeyProps = {
   onRest: (key: HTMLElement | null) => void;
   onOpen: (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => void;
   /**
-   * A rest elsewhere in the window lights this key's task (INF-237): the
+   * A rest elsewhere in the window lights this key's task: the
    * key takes the look its own rest gives it. The caller reads the window's
    * lit task; this library stays free of the store.
    */
@@ -112,7 +112,7 @@ const UNDERLINED: CSSProperties = {
 };
 
 /**
- * One task key as a link (FI3-1271): a Tab stop with the focus ring, whose
+ * One task key as a link: a Tab stop with the focus ring, whose
  * rest opens the task's summary and whose click or Enter opens the task.
  * It moves no words: it is the key, where the words write it.
  */
@@ -140,7 +140,7 @@ export function TaskKey({ children, look = "prose", onRest, onOpen, lit = false 
 export type TaskKeyPartName = "project" | "number";
 
 export type SplitTaskKeyProps = {
-  /** The whole key, `INF-9854`. */
+  /** The whole key, `HGM-9854`. */
   children: string;
   look?: TaskKeyLook;
   /** A part is rested on - its element, where its summary goes - or let go (null). */
@@ -157,7 +157,7 @@ export type SplitTaskKeyProps = {
 
 /**
  * A task key the window draws, as two links in one key (#311; the design
- * skill's core rule "Task keys", "Two parts"): the project part, `INF`,
+ * skill's core rule "Task keys", "Two parts"): the project part, `HGM`,
  * whose rest opens its project's summary, and the number part, `-9854`,
  * whose rest opens the task's. Each is a Tab stop of its own. In a dense
  * list the project part reads at full strength and the number stays dim,
@@ -214,8 +214,8 @@ export function SplitTaskKey({
       data-task-lit={lit ? "" : undefined}
       style={{ whiteSpace: "nowrap" }}
     >
-      {/* Both parts are named by the whole key, so a screen reader hears "INF-9854" on
-          either Tab stop, never "INF" or "-9854". role repeats the handlers' own so the
+      {/* Both parts are named by the whole key, so a screen reader hears "HGM-9854" on
+          either Tab stop, never "HGM" or "-9854". role repeats the handlers' own so the
           linter sees the label on a link. */}
       <a
         {...project.handlers}
@@ -247,10 +247,10 @@ export function SplitTaskKey({
 
 /**
  * A project's key alone, drawn as a split key's project part in the quiet
- * look (#311): a first mate card's head names the projects of its tasks
- * this way, before "first mate". Its rest opens the project's summary and
+ * look (#311): a GM card's head names the projects of its tasks
+ * this way, before "GM". Its rest opens the project's summary and
  * a click or Enter runs `onOpen`, as a split key's project part does. Its
- * caller names it in words, so a screen reader hears more than `INF`.
+ * caller names it in words, so a screen reader hears more than `HGM`.
  */
 export function ProjectKeyPart({
   children,
@@ -259,7 +259,7 @@ export function ProjectKeyPart({
   onOpen,
   lit = false,
 }: {
-  /** The project's key, `INF`. */
+  /** The project's key, `HGM`. */
   children: string;
   label: string;
   onRest: (key: HTMLElement | null) => void;
@@ -290,7 +290,7 @@ export function ProjectKeyPart({
  * A task key drawn as text in a split key's dense look (#311): a row that
  * is itself one control, such as a Cards list row, keeps its key as words,
  * yet its project reads at a glance as on the card's own head. Anything
- * that is not one whole key, such as "first mate", stays as written.
+ * that is not one whole key, such as "GM", stays as written.
  */
 export function TaskKeyText({ children }: { children: string }) {
   const split = splitTaskKey(children);
@@ -345,7 +345,7 @@ export type PanelTaskKeys = (key: string) => string | undefined;
 
 /**
  * Which of the keys `texts` write name tasks, for a panel that reads
- * `tasks.board` and `tasks.search` (FI3-1271): the board's own rows, and
+ * `tasks.board` and `tasks.search`: the board's own rows, and
  * for a key the board does not list, one exact search of earlier work.
  * Nothing is guessed: a key-shaped word that names no task stays text.
  */
@@ -418,7 +418,7 @@ export function usePanelTaskKeys(reads: PanelReads, texts: readonly string[]): P
 /**
  * `litTaskId` when one of the keys `texts` write names that task, else null:
  * a memoized row hands this to `PanelTaskKeyText`, so a rest elsewhere
- * draws again only the rows that write the lit task's key (INF-237).
+ * draws again only the rows that write the lit task's key.
  */
 export function litTaskIn(
   texts: readonly string[],
@@ -438,7 +438,7 @@ function boxOf(key: HTMLElement) {
 }
 
 /**
- * A panel's words with the task keys in them linked (FI3-1271), each in its
+ * A panel's words with the task keys in them linked, each in its
  * two parts (#311): resting on the number part opens the task's summary
  * beside the panel (`point.peekTask`), resting on the project part the
  * summary of the project the app reads for that task (`part: "project"`),
@@ -455,7 +455,7 @@ export function PanelTaskKeyText({
   taskOf: PanelTaskKeys;
   point: Pick<PanelPoint, "peekTask" | "openRecord">;
   look?: TaskKeyLook;
-  /** The panel's `view.litTaskId`: a key of that task takes its rest look (INF-237). */
+  /** The panel's `view.litTaskId`: a key of that task takes its rest look. */
   litTaskId?: string | null;
 }) {
   return (

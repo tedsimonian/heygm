@@ -173,7 +173,7 @@ beforeAll(() => {
   }
   byHand(dir, ["push", "--quiet", "origin", "pushed"]);
   byHand(dir, ["switch", "--quiet", "main"]);
-  byHand(dir, ["update-ref", "refs/heygm/kept/INF-1", "kept"]);
+  byHand(dir, ["update-ref", "refs/heygm/kept/HGM-1", "kept"]);
   byHand(dir, ["branch", "-D", "kept"]);
   unnamedCommit("loose and unnamed");
   for (const nth of [0, 1])

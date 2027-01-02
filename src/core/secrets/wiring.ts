@@ -117,7 +117,7 @@ export function startSecrets(options: {
   worktreesDir: string;
   /** A task's working copy on a computer that runs work, as that computer's roster names it. */
   placedCopyFolder?: (computer: string, task: string) => string | undefined;
-  /** HeyGM's own command folders here (`appCommandFolders`), which a crew use may never run. */
+  /** HeyGM's own command folders here (`appCommandFolders`), which a studio use may never run. */
   commandFolders?: readonly string[];
   beforeUse: () => Promise<void>;
   /**
@@ -135,7 +135,7 @@ export function startSecrets(options: {
   approvingComputer?: (paired: string) => boolean;
   /** Whether a paired device may still approve secret uses (`ProtectedSecretsOptions.approves`). */
   approves?: (paired: string) => boolean;
-  /** Whether a paired device is a computer that controls this first mate and sets up approving devices for it. */
+  /** Whether a paired device is a computer that controls this GM and sets up approving devices for it. */
   controller?: (device: string) => boolean;
   /** A paired device's name, for the feed line a change from its window adds. */
   computerName?: (device: string) => string | undefined;
@@ -152,7 +152,7 @@ export function startSecrets(options: {
   const taskOpen = (task: string) =>
     !TaskService.isClosed(tasks.get(task) ?? { status: "dropped" });
   const taskTitle = (task: string) => tasks.get(task)?.title;
-  const changed = () => emit("inf:secrets:changed", {});
+  const changed = () => emit("gm:secrets:changed", {});
   const seal = host?.custody.seal;
   const secrets = new SecretsSettings({
     beforeUse: options.beforeUse,

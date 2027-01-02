@@ -11,7 +11,7 @@ import { RECORD_FILE_SOURCE } from "./recordFile";
 
 /**
  * The freeze recorder's per-version tally (docs/freeze-recorder.md, "The
- * per-version tally"; INF-3044's plan): every stall each installed version
+ * per-version tally"; a plan): every stall each installed version
  * had, across every run on this computer, beside the bounded record and
  * never cut short by it. Each stall counts toward the version in its own
  * build identity, so an unfinished stall recovered at the next start counts
@@ -87,8 +87,8 @@ export type VersionTally = z.infer<typeof versionSchema>;
 
 /**
  * The locations a version's summary lists, those with the most time first.
- * One alpha's 6,500 locations made a saved report of 13.46 million characters
- * (INF-17426). In the 25 longest summaries one computer had kept, 200 held
+ * One alpha's 6,500 locations made a saved report of 13.46 million characters.
+ * In the 25 longest summaries one computer had kept, 200 held
  * about half or more of the version's stall time, and each later location
  * under a thousandth of it.
  */
@@ -108,7 +108,7 @@ const summarySchema = versionSchema.extend({
   otherLocations: otherLocationsSchema.optional(),
 });
 
-/** One version's tally, its locations most time first, as the first mate hears it. */
+/** One version's tally, its locations most time first, as the GM hears it. */
 export type VersionSummary = z.infer<typeof summarySchema>;
 
 /**
@@ -128,7 +128,7 @@ const STOP_WAIT_MS = 2_000;
  * it, only when something changed, and says it stopped through `stopped`. It
  * hands the disk each location's own bytes (./recordFile.ts), because asking
  * for one text of a tally's 13 million characters every minute could end the
- * app while memory was short (INF-17426).
+ * app while memory was short.
  */
 // i18n-exempt: code the tally's thread runs
 export const TALLY_SOURCE = String.raw`

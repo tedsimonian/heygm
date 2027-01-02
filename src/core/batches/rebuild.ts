@@ -33,7 +33,7 @@ import { BATCH_WORDS } from "./words";
  * A change rebuilt on an open batch (docs/forge.md, "A change rebuilt on an
  * open batch"): each change in line built on a batch version is marked so,
  * each other one is tried against the open batch's version, and a change that
- * clashes with it has its crewmate told once to rebuild on it. `Batches` owns
+ * clashes with it has its helper told once to rebuild on it. `Batches` owns
  * the record and its passes; these are the steps it hands over.
  */
 export type RebuildOwner = {
@@ -128,7 +128,7 @@ export class BatchRebuilds {
 
   /**
    * Each ordinary change in line whose branch builds on an open batch
-   * version, the one its crewmate was told to rebuild on or the open batch's
+   * version, the one its helper was told to rebuild on or the open batch's
    * version now, read from git's history whatever repair was declared, is
    * marked as built on it (`onBatch`, docs/forge.md, "A change rebuilt on an
    * open batch"), so it goes behind that batch's changes and is carried as
@@ -143,7 +143,7 @@ export class BatchRebuilds {
     let workBranch: Promise<string | undefined> | undefined;
     for (const change of record.line) {
       // A part built on another's version is marked too: the combine counts a batch version
-      // that carried that part as built on it (INF-6854). A stacked pull request is marked only
+      // that carried that part as built on it. A stacked pull request is marked only
       // once told to rebuild.
       if (change.onBatch || untoldStack(record, change)) continue;
       if (declarationsOf(record, change).length) continue;
@@ -186,7 +186,7 @@ export class BatchRebuilds {
    * While a batch is open and checked, each change waiting in line is tried
    * once against its version with `merge-tree`, which writes no ref a
    * person sees (docs/forge.md, "A change rebuilt on an open batch"): one
-   * that no longer combines with it has its crewmate told to rebuild it on
+   * that no longer combines with it has its helper told to rebuild it on
    * that version now, once per version of the change and set of changes in
    * the batch, rather than when the next batch leaves it out.
    */
@@ -200,7 +200,7 @@ export class BatchRebuilds {
       // A version rebuilt on a batch whose changes no longer stand in the open batch at their
       // versions, nor merged at them, is carried as its own difference from that version, as
       // the combine carries it; only one whose difference clashes with the open batch as it is
-      // now is told once to rebuild on it (INF-10199). One that practice tries behind the
+      // now is told once to rebuild on it. One that practice tries behind the
       // changes still waiting ahead of it is left to practice (`practiceJudges`).
       const isFix = declarationsOf(record, change).length > 0;
       if (change.onBatch && !isFix) {
@@ -233,7 +233,7 @@ export class BatchRebuilds {
       }
       // A fix, a stacked change and a part built on another's version that has not merged each
       // have their own place; the combine judges them. Once that part merged, the part's own
-      // difference from it is tried, as the combine carries it (INF-6854).
+      // difference from it is tried, as the combine carries it.
       const merged = change.after ? this.mergedBase(record, change.after) : undefined;
       // An older approved boundary needs the receipt-based combine, not a whole-branch clash probe.
       if (
@@ -545,14 +545,14 @@ export class BatchRebuilds {
   /**
    * Each change still at the version a merged batch told it to rebuild
    * (`rebuildStands`), in line or left out, whose version no merge approval
-   * covers any more, has its crewmate told once to bring it up to date with
+   * covers any more, has its helper told once to bring it up to date with
    * the branch work goes into, as a practice tells a clash with it (`merged`
-   * on the wake; INF-6854): the instruction it was told went out under an
+   * on the wake): the instruction it was told went out under an
    * approval that has since ended, or never went out. The told rebuild then no
    * longer stands, so that version goes in line as any other and the combine
    * judges it; a version rebuilt on the merged batch is still read as built on
    * it (`BatchRebuild.earlier`). Its merge reads its place again. A version
-   * the captain's approval still covers keeps its instruction until its
+   * the person's approval still covers keeps its instruction until its
    * rebuilt version comes back, which goes as its own difference from the
    * merged version. Nothing is told while that branch cannot be read.
    */
@@ -598,10 +598,10 @@ export class BatchRebuilds {
   }
 
   /**
-   * Whether the captain's merge approval still covers `change` at its version, or at the
+   * Whether the person's merge approval still covers `change` at its version, or at the
    * version an accepted repair carried it to from there: the line holds the old version until
    * the repaired one is enqueued, and a wake in that window would call the change unapproved
-   * and ask its crewmate for a merge card the captain already gave (INF-17680).
+   * and ask its helper for a merge card the person already gave.
    */
   private kept(repo: RepoView, change: Pick<BatchChange, "taskId" | "head">): boolean {
     const approved = (head: string) =>
@@ -630,8 +630,8 @@ export class BatchRebuilds {
    * change rebuilt while it waits"). Tried against the open batch alone, its
    * own difference clashes with lines only those changes add, and a rebuild
    * on the open batch's version leaves them out, so the next practice tells
-   * it back onto them, again and again with no change to its work
-   * (INF-10344). Practice tries it behind them and names a version that
+   * it back onto them, again and again with no change to its work.
+   * Practice tries it behind them and names a version that
    * carries them. The conditions are the ones under which practice tells a
    * clashing change at all: it never tells a part on a part that has not
    * merged, or a version whose rebuild stands. A stacked change is marked
@@ -650,7 +650,7 @@ export class BatchRebuilds {
   }
 
   /**
-   * The left-out changes whose crewmate was told to rebuild on the batch on
+   * The left-out changes whose helper was told to rebuild on the batch on
    * `branch`, which just ended, merged or not: their merge reads their place
    * again, which no longer asks them to rebuild on it.
    */
@@ -667,7 +667,7 @@ export class BatchRebuilds {
   }
 
   /**
-   * Tell a change's crewmate to rebuild it on the open batch's version, once
+   * Tell a change's helper to rebuild it on the open batch's version, once
    * per version of the change and set of changes in the batch, and keep
    * that on the record (`toldRebuild`).
    */

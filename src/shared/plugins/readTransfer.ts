@@ -6,7 +6,7 @@
 export type ReadArrayReuse = { key: string | null; indices: number[] };
 export type ReadTransfer = { value: unknown; reuse?: ReadArrayReuse[] };
 
-/** INF-2221: retain immutable read rows instead of cloning the entire board
+/** Retain immutable read rows instead of cloning the entire board
  * into every panel on every push. A new subscription always starts whole.
  * Only root arrays and an object's array fields are compacted; their members
  * are reused by identity, never by inspecting the row's words or identifiers.

@@ -11,7 +11,7 @@ import { openRecovery, type RecoveryFiles } from "./recoveryArchive";
 import { SecretRequests } from "./requests";
 import { SecretVault } from "./vault";
 
-// Intent: INF-1109's recovery export is a fresh, private native operation. A
+// Intent: An earlier task's recovery export is a fresh, private native operation. A
 // cancelled/locked/changed store writes nothing; uncertain file writes never retry.
 const TOKEN = ["ya29", "invented-recovery-owner-token"].join(".");
 afterEach(() => vi.restoreAllMocks());
@@ -116,7 +116,7 @@ describe("protected recovery export", () => {
     expect(opened).toEqual(Buffer.alloc(Buffer.byteLength(TOKEN)));
   });
 
-  // INF-11957's captain choice to count an app sign-in's older uses by day
+  // An earlier task's person choice to count an app sign-in's older uses by day
   // (docs/secrets.md, "History" and "Recovery boundary"): a build that
   // predates counted lines reads an archive strictly, so its history holds
   // the whole uses alone.

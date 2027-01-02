@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 
-// INF-27 (FI3-1540): a control that cannot be pressed for a reason stays a
+// A control that cannot be pressed for a reason stays a
 // keyboard stop, and assistive technology reads the reason.
 describe("a button marked off", () => {
   it("stays a Tab stop, marked aria-disabled, with its note as its description", () => {
@@ -32,7 +32,7 @@ describe("a button marked off", () => {
   });
 
   it("keeps an icon button off as a stop too, its label naming why", () => {
-    const label = `Back · ${viewDriverWords("crewmate", "art guy")}`;
+    const label = `Back · ${viewDriverWords("helper", "art guy")}`;
     const html = renderToStaticMarkup(
       <IconButton label={label} off>
         ‹

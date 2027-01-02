@@ -8,7 +8,7 @@ import { type CommandId, chordAccelerator, type KeyChord } from "./keyboard";
  * computer's own and off until a person turns it on in Keyboard settings.
  */
 
-/** Control+Shift+O: chosen on INF-7063's plan; ⌘ chords are the front app's own. */
+/** Control+Shift+O: chosen on a plan; ⌘ chords are the front app's own. */
 export const CARD_OVERLAY_DEFAULT_KEY: KeyChord = { key: "o", ctrl: true, shift: true };
 
 const overlayChordSchema = z.strictObject({
@@ -20,7 +20,7 @@ const overlayChordSchema = z.strictObject({
 });
 
 /**
- * Control+Shift+M: the captain's pick on INF-15581's plan ("Yes: ⌃⇧M mutes
+ * Control+Shift+M: the person's pick on a plan ("Yes: ⌃⇧M mutes
  * and unmutes from any app during a call").
  */
 export const CALL_MUTE_DEFAULT_KEY: KeyChord = { key: "m", ctrl: true, shift: true };
@@ -114,7 +114,7 @@ export const OVERLAY_EDGE = 24;
 const STAGE_AIR = 16;
 /** The panel's least width at a 100% Size setting: a regular card and the stage's own air on both sides of it. */
 export const OVERLAY_WIDTH = 560 + 2 * STAGE_AIR;
-/** The share of the display's width the panel may take: half, the captain's pick on INF-7215's plan. */
+/** The share of the display's width the panel may take: half, the person's pick on a plan. */
 export const OVERLAY_SHARE = 1 / 2;
 
 export type Rect = { x: number; y: number; width: number; height: number };
@@ -186,7 +186,7 @@ export function overlayBounds(workArea: Rect, rightToLeft = false, wide = false,
 }
 
 /** The preload's argument that makes a window's page the overlay's. */
-const CARD_OVERLAY_ARG = "--inf-card-overlay";
+const CARD_OVERLAY_ARG = "--gm-card-overlay";
 /** The `<html data-card-overlay>` mark the preload sets on the overlay's page before its first paint. */
 export const CARD_OVERLAY_ATTRIBUTE = "data-card-overlay";
 

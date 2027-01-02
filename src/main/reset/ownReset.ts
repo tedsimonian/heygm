@@ -3,7 +3,7 @@ import type { ResetAnswer } from "@shared/reset";
 
 /**
  * Whether a reset waits for the next start to wipe the folder (docs/reset.md,
- * "A first mate with no window"), as a window beside a run reads it to start
+ * "A GM with no window"), as a window beside a run reads it to start
  * again once the run ended. Only a mark at `asked` still has that wipe to do:
  * one left at `moved` for a few starts by a folder that could not be deleted
  * sits beside a fresh install already running, whose Stop must keep it stopped. A reset this program runs itself writes the mark

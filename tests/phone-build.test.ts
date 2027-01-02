@@ -14,7 +14,7 @@ import {
 import { GIT_KEY_ENV, hostEnv, shellScriptEnv } from "../src/core/hostEnv";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-6039's plan, part 1, as the captain approved it for careful review: "A mix-up could test an app built from another
+// A plan, part 1, as the person approved it for careful review: "A mix-up could test an app built from another
 // version and still pass." A job given a shared build that is not of its own version, Xcode, SDK and chip refuses it,
 // unpacks nothing and builds the app itself. The readings are a phone Mac's: two consecutive commits of this project,
 // Xcode 27.1's own `xcodebuild -version`, its iOS simulator SDK build and the chip.
@@ -128,8 +128,8 @@ describe("a shared phone build", () => {
   });
 });
 
-// INF-16766: "The local phone launcher should resolve its pinned public Swift packages through the existing app Git route
-// on an empty cache, without passing that access on to the app or test home." The shell is a crewmate's: its settings
+// "The local phone launcher should resolve its pinned public Swift packages through the existing app Git route
+// on an empty cache, without passing that access on to the app or test home." The shell is a helper's: its settings
 // route github.com to the app's git endpoint, and its key file answers the endpoint. What git does with each environment
 // is `src/core/hostEnv.gitSignIn.test.ts`'s.
 describe("the phone gate started from a task's shell", () => {

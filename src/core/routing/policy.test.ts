@@ -12,8 +12,8 @@ function shape(over: Partial<WorkShape> = {}): WorkShape {
   return { kind: "unclear", ...over };
 }
 
-describe("tierFor: the captain's table", () => {
-  // INF-974: a script's declared choice outranks kind, never the captain's choices.
+describe("tierFor: the person's table", () => {
+  // A script's declared choice outranks kind, never the person's choices.
   it.each(["low", "medium", "high"] as const)(
     "routes a program part at %s before its kind",
     (intelligence) => {
@@ -27,8 +27,8 @@ describe("tierFor: the captain's table", () => {
         bucket: intelligence,
       });
       expect(
-        tierFor(shape({ program_part: part, override_model_id: "captain-model" })),
-      ).toMatchObject({ rule: "R0", pin: "captain-model" });
+        tierFor(shape({ program_part: part, override_model_id: "person-model" })),
+      ).toMatchObject({ rule: "R0", pin: "person-model" });
       expect(tierFor(shape({ program_part: part, premium_ask: true }))).toMatchObject({
         rule: "R1a",
         bucket: "premium",
@@ -50,17 +50,17 @@ describe("tierFor: the captain's table", () => {
     });
   });
 
-  // Intent: INF-1177 piece 2 replaces feature-specific tier decisions with declared facts.
+  // Intent: An earlier task replaces feature-specific tier decisions with declared facts.
   it.each(["low", "medium", "high"] as const)(
-    "routes a first-mate request at %s without overriding user choices",
+    "routes a gm request at %s without overriding user choices",
     (intelligence) => {
       expect(tierFor(shape({ intelligence, kind: "chore" }))).toMatchObject({
         rule: "R11",
         bucket: intelligence,
       });
-      expect(tierFor(shape({ intelligence, override_model_id: "captain-model" }))).toMatchObject({
+      expect(tierFor(shape({ intelligence, override_model_id: "person-model" }))).toMatchObject({
         rule: "R0",
-        pin: "captain-model",
+        pin: "person-model",
       });
       expect(tierFor(shape({ intelligence, premium_ask: true }))).toMatchObject({
         rule: "R1a",
@@ -71,7 +71,7 @@ describe("tierFor: the captain's table", () => {
       ).toMatchObject({ rule: "R1b", bucket: "high" });
     },
   );
-  it("does not treat a first-mate premium hint as consent", () => {
+  it("does not treat a gm premium hint as consent", () => {
     expect(tierFor(shape({ kind: "chore", intelligence: "premium" }))).toMatchObject({
       rule: "R7",
       bucket: "low",
@@ -199,7 +199,7 @@ describe("tierFor: the captain's table", () => {
     expect(tierFor(shape({ kind: "fix", basis: "FM3K-9", basis_verified: false })).rule).toBe("R5");
   });
 
-  it("never reaches premium without a captain ask or an escalation", () => {
+  it("never reaches premium without a person ask or an escalation", () => {
     const automatic = (
       [
         "plan",
@@ -288,7 +288,7 @@ describe("legacyShapeFromDifficulty", () => {
       kind_source: "legacy-judgment",
       rigor: "quick",
     });
-    // premium was only ever set because the captain asked in words, and a
+    // premium was only ever set because the person asked in words, and a
     // named model is the same override under its old name.
     expect(legacyShapeFromDifficulty("premium")).toEqual({
       kind: "unclear",
@@ -311,7 +311,7 @@ describe("legacyShapeFromDifficulty", () => {
   });
 });
 
-// INF-1430's approved R12: skip the kind, retain every higher-priority choice.
+// Skip the kind, retain every higher-priority choice.
 describe("operation routing", () => {
   it("routes every operation medium below the four overrides", () => {
     const operation = shape({ kind: "chore", deliverable: "operation" });

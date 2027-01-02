@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { clonesFrom, copyClones, copyTree } from "./copy";
 
-// INF-1174: a Mac numbers each kind of disk as it registers at startup (xnu's
+// A Mac numbers each kind of disk as it registers at startup (xnu's
 // `vfs_fsadd`, from 24 in that order), so APFS's statfs type is 26 on one boot
 // and another number on the next. A virtual Mac that numbered it otherwise had
 // every unit of the move reported written, not cloned, while its copier cloned
@@ -22,7 +22,7 @@ vi.mock("node:fs", async (load) => {
 
 function dataFolder(root: string): void {
   mkdirSync(join(root, "fleet", "inside"), { recursive: true });
-  writeFileSync(join(root, "firstmate.db"), Buffer.alloc(64 * 1024, 7));
+  writeFileSync(join(root, "gm.db"), Buffer.alloc(64 * 1024, 7));
   writeFileSync(join(root, "fleet", "inside", "README.md"), "hello\n");
   writeFileSync(join(root, "update-channel.json"), '{"schemaVersion":1,"channel":"stable"}\n');
 }
@@ -30,8 +30,8 @@ function dataFolder(root: string): void {
 describe.runIf(process.platform === "darwin")("a Mac's copy of the data folder", () => {
   it("clones on a disk that clones, whatever number this boot gave its kind", async () => {
     const actual = await vi.importActual<typeof import("node:fs")>("node:fs");
-    const base = realpathSync(scratchDir("fm-copy-clones-"));
-    const root = join(base, "firstmate-3000");
+    const base = realpathSync(scratchDir("gm-copy-clones-"));
+    const root = join(base, "gm-3000");
     const staged = join(base, "heygm.moving-1");
     dataFolder(root);
     mkdirSync(staged);

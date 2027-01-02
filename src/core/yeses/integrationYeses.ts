@@ -19,8 +19,8 @@ import type { IntegrationSettingsStore } from "../integrations/store";
 
 /**
  * The yeses smaller than an action's rule (docs/integrations.md, "The
- * rules"): a task's Allow for this task (INF-2993), kept on its task, and
- * Always allow here (INF-7339 piece 2), a lasting yes for one place kept in
+ * rules"): a task's Allow for this task, kept on its task, and
+ * Always allow here, a lasting yes for one place kept in
  * `place-approvals.json`. `IntegrationsService` is their one writer through
  * this helper; each binds the action's signature and rule mark, so a change
  * of either ends it.
@@ -67,9 +67,9 @@ export function scopeOf(spec: IntegrationActionSpec, input: unknown): Integratio
  * place; no lasting yes for a removal or a change to the container itself,
  * whichever kind declares it (rule R6 of the one consent check's plan);
  * none for a paid action;
- * otherwise the place alone (the captain's pick "The same place only; the
+ * otherwise the place alone (the person's pick "The same place only; the
  * whole action stays a Settings choice"), which outside a container is the
- * exact place, such as a forge's method and path (the captain's pick "Let
+ * exact place, such as a forge's method and path (the person's pick "Let
  * Always allow here cover that exact account request").
  */
 export function lastingYes(
@@ -83,10 +83,10 @@ export function lastingYes(
 }
 
 /** Why Always allow kept nothing: the card it was clicked on offered no lasting yes for this call. */
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export const NO_LASTING_YES = "The user's card offered no lasting yes for this call. Nothing ran.";
 /** Why Always allow here kept nothing: its place is longer than a kept place may be (`PLACE_TEXT_MAX`). */
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export const PLACE_TOO_LONG =
   "This place is too long to keep as a lasting yes; Only this time can still run it. Nothing ran.";
 
@@ -125,7 +125,7 @@ export class IntegrationYeses {
   }
 
   /**
-   * The captain's Settings rule is Always allow for this action as it now
+   * The person's Settings rule is Always allow for this action as it now
    * reads; a view of many actions passes its one read of the rules (`RuleReads`).
    */
   ruleAllows(
@@ -147,7 +147,7 @@ export class IntegrationYeses {
 
   /**
    * The connection's standing group rule lets this action go: a tool the
-   * place added after the captain set its group to Always allowed, which no
+   * place added after the person set its group to Always allowed, which no
    * press on its own rule has set since (`groupFollows`).
    */
   groupAllows(
@@ -191,9 +191,9 @@ export class IntegrationYeses {
   }
 
   /**
-   * Whether the task's crewmate may run this call without a card: an
+   * Whether the task's helper may run this call without a card: an
    * allowance of the open task covers the same connection, action, scope and
-   * signature, chosen under the action's current rule mark (INF-2993).
+   * signature, chosen under the action's current rule mark.
    */
   taskAllows(taskId: string, ref: string, spec: IntegrationActionSpec, input: unknown): boolean {
     const scope = scopeOf(spec, input);
@@ -208,7 +208,7 @@ export class IntegrationYeses {
 
   /**
    * The task's yeses that still hold for this connection and action,
-   * whatever their scope: the job a decision model reads (INF-7339 piece 6).
+   * whatever their scope: the job a decision model reads.
    */
   taskYeses(taskId: string, ref: string, spec: IntegrationActionSpec): IntegrationAllowance[] {
     return (this.asks?.allowances?.(taskId) ?? []).filter(
@@ -233,8 +233,8 @@ export class IntegrationYeses {
   }
 
   /**
-   * Keep the captain's Allow for the rest of this task for the ask's task
-   * (INF-2993), bound to what ends Always allow; undefined when the ask
+   * Keep the person's Allow for the rest of this task for the ask's task,
+   * bound to what ends Always allow; undefined when the ask
    * carries no scope or nothing keeps allowances here, so the click ran it
    * once.
    */
@@ -255,7 +255,7 @@ export class IntegrationYeses {
       ...(ask.scope.forge ? { forge: ask.scope.forge } : {}),
       mark: this.ruleMark(ref, spec),
       at: this.now(),
-      // The card the captain clicked, which a grouped or asked-ahead row shares, and the row itself.
+      // The card the person clicked, which a grouped or asked-ahead row shares, and the row itself.
       card: ask.card ?? `integration-ask-${ask.id}`,
       ask: ask.id,
       ...(ask.reason ? { reason: ask.reason } : {}),
@@ -295,7 +295,7 @@ export class IntegrationYeses {
     return true;
   }
 
-  /** The captain's Remove in Settings: forget one place; true when one was kept. */
+  /** The person's Remove in Settings: forget one place; true when one was kept. */
   forget(ref: string, action: string, scope: string): boolean {
     const all = this.store.places();
     const kept = all[ref]?.[action] ?? [];
@@ -349,7 +349,7 @@ export class IntegrationYeses {
   }
 
   /**
-   * What Settings lists (INF-7339 piece 2): each saved place under its
+   * What Settings lists: each saved place under its
    * connection and action, and each open task's yeses that still hold, by task.
    */
   view(rows: readonly YesRow[], open: readonly OpenTaskAllowances[]): IntegrationPlacesView {

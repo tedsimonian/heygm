@@ -2,7 +2,7 @@ import koffi from "koffi";
 import { describe, expect, it } from "vitest";
 import { secretNativeCall } from "./linuxSecretCustody";
 
-// Intent: INF-1109 requires native credential-store calls off the main thread.
+// Intent: An earlier task requires native credential-store calls off the main thread.
 // The actual native worker reports its pthread identity; no sleep, credential
 // store, system bus, password or platform authentication is involved.
 describe.skipIf(process.platform !== "darwin" && process.platform !== "linux")(

@@ -15,13 +15,16 @@ import { FakeForge, insertDirectPrTask, setup } from "../../../tests/helpers/prC
 import { ForgeError, type ForgeRuleset } from "../forge";
 import type { MergeGuard } from "./changeMerge";
 
-describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
+describe("preparing a merge past the branch rules", () => {
   it("refuses, storing nothing, what it may not skip, word for word", async () => {
     const { service, task, host, reviews, skipInput, forge } = await onGitHub();
-    const ask = (input = skipInput()) => service.checkTool.checkForCrew(task.id, input);
+    const ask = (input = skipInput()) => service.checkTool.checkForStudio(task.id, input);
     host.pull = openPull({ readiness: "blocked" });
     expect(
-      await service.checkTool.checkForCrew(task.id, { pull: 0, skipRules: skipInput().skipRules }),
+      await service.checkTool.checkForStudio(task.id, {
+        pull: 0,
+        skipRules: skipInput().skipRules,
+      }),
     ).toBe("Merge review refused: pull must be the pull request's number.");
     expect(
       await ask({
@@ -102,14 +105,14 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
         rules: ["repository_delete", "repository_transfer", "repository_visibility"],
       },
     ];
-    const answer = await service.checkTool.checkForCrew(task.id, skipInput());
+    const answer = await service.checkTool.checkForStudio(task.id, skipInput());
     expect(answer).not.toContain("Merge review refused");
     expect(reviews().some((review) => review.skips)).toBe(true);
   });
 
   it("refuses, storing nothing, a pull request it cannot read or that is not open", async () => {
     const { service, task, host, reviews, skipInput } = await onGitHub();
-    const ask = () => service.checkTool.checkForCrew(task.id, skipInput());
+    const ask = () => service.checkTool.checkForStudio(task.id, skipInput());
     host.readFails = new ForgeError("refused", "GitHub answered 404 to GET /repos/x/y/pulls/23");
     expect(await ask()).toBe(
       "Merge review refused: could not read pull request 23. GitHub answered 404 to GET /repos/x/y/pulls/23",
@@ -136,7 +139,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     harness.repos.configure(repoId, { origin: "https://git.example.com/x/y.git" });
     Object.assign(gitlab, { pull: async () => openPull({ readiness: "blocked" }) });
     expect(
-      await harness.service.checkTool.checkForCrew("ab12cd34", {
+      await harness.service.checkTool.checkForStudio("ab12cd34", {
         pull: 23,
         skipRules: { headSha: HEAD, method: "squash" },
       }),
@@ -154,7 +157,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     ];
     forge.names = ["typecheck-lint-build", "critical-path"];
     forge.states = ["success", "failure"];
-    const answer = await service.checkTool.checkForCrew(task.id, skipInput());
+    const answer = await service.checkTool.checkForStudio(task.id, skipInput());
     const lines = answer.split("\n");
     expect(lines.find((line) => line.startsWith("Merge review mr"))).toMatch(
       new RegExp(
@@ -186,7 +189,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     host.rules = [EXEMPT];
     forge.names = ["typecheck-lint-build", "critical-path"];
     forge.states = ["success", "failure"];
-    const lines = (await service.checkTool.checkForCrew(task.id, skipInput())).split("\n");
+    const lines = (await service.checkTool.checkForStudio(task.id, skipInput())).split("\n");
     expect(lines.find((line) => line.startsWith("Merge review mr"))).toMatch(
       new RegExp(
         `^Merge review mr[0-9a-f]{12} for #23 at ${HEAD} into main on GitHub, past its failed checks\\.$`,
@@ -209,7 +212,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
 
   it("refuses under rule sets the sign-in is exempt from when no failed check holds the merge", async () => {
     const { service, task, host, skipInput, reviews } = await onGitHub();
-    const ask = () => service.checkTool.checkForCrew(task.id, skipInput());
+    const ask = () => service.checkTool.checkForStudio(task.id, skipInput());
     host.rules = [EXEMPT];
     host.pull = openPull({ readiness: "clean" });
     expect(await ask()).toBe(
@@ -230,7 +233,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     host.rules = [SKIPPABLE, { ...EXEMPT, name: "reviews", rules: ["pull_request"] }];
     forge.names = ["critical-path"];
     forge.states = ["failure"];
-    const lines = (await service.checkTool.checkForCrew(task.id, skipInput())).split("\n");
+    const lines = (await service.checkTool.checkForStudio(task.id, skipInput())).split("\n");
     expect(lines.find((line) => line.startsWith("Merge review mr"))).toMatch(
       /, skipping the branch rules\.$/,
     );
@@ -248,10 +251,9 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     });
   });
 
-  // Intent: text served to a model stays English whatever the captain's
+  // Intent: text served to a model stays English whatever the person's
   // language (docs/i18n.md, "What stays English"), while the review saves
-  // each rule's GitHub type for its card to word in the reader's language
-  // (INF-14031).
+  // each rule's GitHub type for its card to word in the reader's language.
   it("names the rules it skips in English while the app speaks German, saving each rule's type", async () => {
     const { service, task, host, forge, skipInput, reviews } = await onGitHub();
     host.pull = openPull({ readiness: "blocked" });
@@ -264,7 +266,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     setCurrentLanguage("de");
     let answer: string;
     try {
-      answer = await service.checkTool.checkForCrew(task.id, skipInput());
+      answer = await service.checkTool.checkForStudio(task.id, skipInput());
     } finally {
       setCurrentLanguage(SOURCE_LANGUAGE);
     }
@@ -277,7 +279,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     ]);
   });
 
-  // Intent: the captain's click covers only the rules the card named; a rule
+  // Intent: the person's click covers only the rules the card named; a rule
   // set that stops being exempt after the review would make the merge skip
   // its rules, so the click sends nothing.
   it("sends nothing when a rule set the review read as exempt can be skipped by the click", async () => {
@@ -286,7 +288,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     host.rules = [EXEMPT];
     forge.names = ["critical-path"];
     forge.states = ["failure"];
-    await service.checkTool.checkForCrew(task.id, skipInput());
+    await service.checkTool.checkForStudio(task.id, skipInput());
     const review = reviews().find((item) => item.skips);
     if (!review) throw new Error("no review stored");
     host.rules = [{ ...EXEMPT, bypass: "always" }];
@@ -299,7 +301,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
   });
 });
 
-describe("the captain's click on a merge past the rules: sent once, never again", () => {
+describe("the person's click on a merge past the rules: sent once, never again", () => {
   it("merges once and keeps its receipt; a second click sends nothing", async () => {
     const { service, task, host, prepareSkip, putInSkippingRules, reviews } = await onGitHub();
     host.pull = openPull({ readiness: "blocked" });
@@ -329,8 +331,8 @@ describe("the captain's click on a merge past the rules: sent once, never again"
     expect(putInSkippingRules).toHaveBeenCalledTimes(1);
   });
 
-  // Intent: the captain chose that the line after the merge say what it
-  // went past (INF-4883 review, f1): a review that skipped no rule merged
+  // Intent: the person chose that the line after the merge say what it
+  // went past (an earlier task review, f1): a review that skipped no rule merged
   // past its failed checks alone, so its line says that, worded in the
   // reader's language where Activity shows it.
   it("says a merge that skipped no rule went in with failed checks, in the reader's language", async () => {
@@ -341,7 +343,7 @@ describe("the captain's click on a merge past the rules: sent once, never again"
     ];
     forge.names = ["critical-path"];
     forge.states = ["failure"];
-    await service.checkTool.checkForCrew(task.id, skipInput());
+    await service.checkTool.checkForStudio(task.id, skipInput());
     const review = reviews().find((item) => item.skips);
     if (!review) throw new Error("no review stored");
     host.send = { status: "merged", sha: MERGED };
@@ -513,12 +515,12 @@ describe("the captain's click on a merge past the rules: sent once, never again"
   });
 });
 
-// INF-4360, direction A: "the app reads the sign-in's right to skip branch
-// rules, and when GitHub refuses a merge for a skippable rule the crewmate
+// "the app reads the sign-in's right to skip branch
+// rules, and when GitHub refuses a merge for a skippable rule the helper
 // puts up the skip card". The refusal and the rule set are the ones GitHub
 // gave a project whose main branch asks for an approval from someone other
 // than the last pusher, with an Admin role on the skip list.
-describe("a kept merge GitHub refuses for its branch rules (INF-4360)", () => {
+describe("a kept merge GitHub refuses for its branch rules", () => {
   const REFUSAL =
     "GitHub did not merge #23: Repository rule violations found\n\nNew changes require approval from someone other than the last pusher.\n\n";
   const MAIN_RULES = (bypass: ForgeRuleset["bypass"]): ForgeRuleset => ({
@@ -574,7 +576,7 @@ describe("a kept merge GitHub refuses for its branch rules (INF-4360)", () => {
     expect(answer.text).toContain(REFUSAL.trim());
   });
 
-  // INF-4373's review: check_change skipRules refuses a fork's branch, so
+  // A review: check_change skipRules refuses a fork's branch, so
   // the refusal must not steer to a card that cannot go up.
   it("records nothing for a branch outside the project, which skipRules refuses", async () => {
     const answer = await refused("always", "someone/y");

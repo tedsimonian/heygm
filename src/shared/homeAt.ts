@@ -12,15 +12,15 @@ import {
 } from "./remoteLogin";
 
 /**
- * Setting the first mate up on another computer over SSH, from the welcome
+ * Setting the GM up on another computer over SSH, from the welcome
  * screen's Another computer (docs/first-launch.md, "Setting it up from
  * here"). Seven steps: read its SSH key, sign in, check its system, send
- * HeyGM, start the first mate there with the copy's own
+ * HeyGM, start the GM there with the copy's own
  * `start-at-boot`, connect from here as Join by its address does, and
  * connect a subscription for it, which is the view's own first launch. The
- * first five are one request of the first mate here (`inf:devices:home-at`),
+ * first five are one request of the GM here (`gm:devices:home-at`),
  * asked again with each answer as Join by its address asks; the window then
- * joins with `inf:devices:join-at` and `inf:devices:join-held`.
+ * joins with `gm:devices:join-at` and `gm:devices:join-held`.
  */
 
 /** What the person agreed to on the way. */
@@ -42,7 +42,7 @@ export type HomeAtOptions = z.infer<typeof homeAtOptionsSchema>;
  * - `root`: a root sign-in on a Mac, where no account is made for it.
  * - `no-systemd`: a Linux computer with no systemd, which starts nothing at boot.
  * - `no-curl`: a Linux computer with no curl, which this computer asks for a link with.
- * - `controls`: the HeyGM open there controls a first mate on another computer.
+ * - `controls`: the HeyGM open there controls a GM on another computer.
  * - `no-link`: something there answered the link request but made no link, so one may run there.
  * - `not-started`: the copy's `start-at-boot` did not start it there.
  * - `cancelled`: the person pressed Cancel; it stopped at the next step.
@@ -82,7 +82,7 @@ const linuxInstallsSchema: z.ZodType<LinuxInstalls> = z.strictObject({
 /**
  * One answer: the key line, the password once, the question before making
  * an account, the offer to connect where HeyGM already runs, a stop at
- * a step, or the first mate started there with what the screen says of it.
+ * a step, or the GM started there with what the screen says of it.
  */
 export const homeAtAnswerSchema = z.union([
   z.strictObject({
@@ -121,7 +121,7 @@ export const homeAtAnswerSchema = z.union([
     name: z.string().min(1).max(255),
     /** The account it runs as there, which the administrator line names. */
     user: z.string().min(1).max(64).optional(),
-    /** A Linux account that does not linger: its first mate stops when it logs out. */
+    /** A Linux account that does not linger: its GM stops when it logs out. */
     lingerOff: z.boolean(),
     /** A Mac where that account is not logged in: it starts at its next login. */
     waitsForLogin: z.boolean(),
@@ -206,7 +206,7 @@ export function homeAtRefusalLines(
 }
 
 /**
- * What the screen says when the first mate started there and this computer
+ * What the screen says when the GM started there and this computer
  * could not connect to it: no private address, a firewall that may keep it
  * out, or its port that did not answer. `way` is the one command to run there.
  */

@@ -26,24 +26,24 @@ import type { CoreEventSink } from "../events";
 import type { SettingsStore } from "../storage/settingsStore";
 
 /**
- * The one writer of the captain's presentation preferences (talk-to-
+ * The one writer of the person's presentation preferences (talk-to-
  * personalize Step 1; `src/shared/preferences.ts`). Two callers share it -
- * the window's own controls over `inf:settings:appearance|layout:set`, and
- * the Firstmate's `personalize` tool - and every write ends the same way:
- * the row is stored and the WHOLE value is pushed as `inf:shell:preferences`,
+ * the window's own controls over `gm:settings:appearance|layout:set`, and
+ * the GM's `personalize` tool - and every write ends the same way:
+ * the row is stored and the WHOLE value is pushed as `gm:shell:preferences`,
  * the `shell.preferences` read's value, so the host applies a change the
  * moment it lands whoever made it. Nothing else writes the two rows.
  *
  * A per-panel record holds only a deviation from the panel's default (the
  * shared schema's rule): hiding a panel writes `true`, showing it again
  * deletes the key rather than writing `false`, and a cleared panel has no
- * record at all. The arrangement is the exception (INF-2344): it lists
+ * record at all. The arrangement is the exception: it lists
  * every panel the app knows, in its slot and in order, and `reconcile`
  * writes each new panel in. A panel's projects (`panelProjects`) are a
  * deviation too: All projects is no entry.
  *
  * Step 5 added the third row, `panels`: the host-owned switch over the
- * captain's own panels. It has no Firstmate caller - only the window's
+ * person's own panels. It has no GM caller - only the window's
  * control and the safe-mode boot write it - and the core's personal
  * extension host follows it through `subscribe`, which every write calls
  * after the push, so "off" reaches the renderer as an empty snapshot in
@@ -100,7 +100,7 @@ export class ShellPreferencesService {
     return this.settings.getOwnList();
   }
 
-  /** Saves either half of the list, as the first mate's own-style and own-theme lines do. */
+  /** Saves either half of the list, as the GM's own-style and own-theme lines do. */
   setOwnList(change: OwnListChange): OwnList {
     this.settings.setOwnList(change);
     return this.ownListChanged();
@@ -223,7 +223,7 @@ export class ShellPreferencesService {
 
   private push(): void {
     const value = this.get();
-    this.emit("inf:shell:preferences", value);
+    this.emit("gm:shell:preferences", value);
     for (const listener of this.listeners) listener(value);
   }
 }

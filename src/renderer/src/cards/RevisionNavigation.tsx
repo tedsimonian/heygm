@@ -220,8 +220,8 @@ export function RevisionNavigation({
       };
       requestAnimationFrame(() => reach(6));
     };
-    host.addEventListener("fm-next-revision", next);
-    return () => host.removeEventListener("fm-next-revision", next);
+    host.addEventListener("gm-next-revision", next);
+    return () => host.removeEventListener("gm-next-revision", next);
   }, [active, messages, onOpen]);
   return (
     <Context.Provider value={value}>

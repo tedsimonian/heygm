@@ -1,15 +1,15 @@
 import type { AbilityAnswer, DeviceAbility } from "@shared/deviceAbilities";
-import { leftBehind, type MoveLeave } from "@shared/firstMateRoles";
+import { leftBehind, type MoveLeave } from "@shared/gmRoles";
 import { keepCopyOnLeaving } from "../standby/stream";
 
 /**
  * What the computer a move leaves keeps on (docs/devices.md, "Moving the
- * first mate"; `leftBehind`): written at the stop into the record that
+ * GM"; `leftBehind`): written at the stop into the record that
  * crosses, on the Mac entry `addMovedHome` made for it. It keeps a copy,
- * so it can run the first mate again, unless the captain turned Can run off
+ * so it can run the GM again, unless the person turned Can run off
  * to start the move; and it keeps Can control unless that was the switch.
  * A refused switch leaves the move as it is and is logged, since the move
- * has already stopped the first mate there.
+ * has already stopped the GM there.
  */
 export function leaveBehind(
   userData: string,

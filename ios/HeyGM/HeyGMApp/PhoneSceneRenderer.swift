@@ -4,18 +4,18 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
-/// INF-2566 (the captain's approved B): the crew scene draws on a render thread of its own, on its own display clock,
+/// An earlier task (the person's approved B): the studio scene draws on a render thread of its own, on its own display clock,
 /// so work on the main thread (a board read, a card's web view, SwiftUI's layout) no longer holds the motion.
 /// The main thread only hands it new inputs - the roster, the state, the pan - when they change; it never observes
 /// a display tick. The painters are the scene's own (`ScenePen`), so the drawing and the motion stay the desktop's.
-/// The pen records each frame for the graphics chip (`PenBatch`, `ScenePenGPU`, INF-3851 piece 2), which draws it
+/// The pen records each frame for the graphics chip (`PenBatch`, `ScenePenGPU`), which draws it
 /// straight into the drawable, so this thread paints no pixels itself.
 final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
     /// Everything one frame draws from that the main thread owns.
     struct Input {
         var roster: PhoneSceneRoster
         var state: PhoneCharacter.State
-        /// The first mate shortening its conversation (CharacterCinch).
+        /// The GM shortening its conversation (CharacterCinch).
         var fold = CharacterFold()
         /// A settled drawing: Reduce Motion, hidden, behind a record or in the background.
         var still: Bool
@@ -25,13 +25,13 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
         var offset: CGSize
         var scale: CGFloat = 1
         var palette: CharacterPainter.Palette
-        /// The crewmate keyboard browsing selected, by its touch identity.
+        /// The helper keyboard browsing selected, by its touch identity.
         var selection: String?
-        /// The crewmate whose summary is open, by task and computer, which wears the desktop's corner brackets.
+        /// The helper whose summary is open, by task and computer, which wears the desktop's corner brackets.
         var bracketed: (task: String, computer: String)?
-        /// The project in light (`PhoneFocusLight`): every other project's crew keep a quarter of their light. Nil lights all.
+        /// The project in light (`PhoneFocusLight`): every other project's studio keep a quarter of their light. Nil lights all.
         var lit: String?
-        /// Whether `lit` names a computer: a grouped crewmate's rest lights its computer's crew across every group, while the
+        /// Whether `lit` names a computer: a grouped helper's rest lights its computer's studio across every group, while the
         /// held focus still lights a project (the desktop's `restedLight` with `computerOf`).
         var litComputer = false
         /// Names the drawing for the DEBUG frame sample (`characterEvidenceSource`).
@@ -39,7 +39,7 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
     }
 
     let character = CharacterMotion()
-    let crew = PhoneSceneMotion()
+    let studio = PhoneSceneMotion()
 
     private let lock = NSLock()
     // Guarded by `lock`: written on the main thread, read by the render thread at each frame.
@@ -59,10 +59,10 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
     private var now = 0.0
     private var last: Double?
     private var rate: Float?
-    /// Each crewmate's light as it eases toward the lit project (`PhoneFocusLight`), and when it last moved, on the
+    /// Each helper's light as it eases toward the lit project (`PhoneFocusLight`), and when it last moved, on the
     /// display's clock: the light eases in real time, even while an open summary holds the scene's clock.
     private var lights: [String: Double] = [:]
-    /// The last frame's crew while `lights` is empty, everyone at full light.
+    /// The last frame's studio while `lights` is empty, everyone at full light.
     private var restful: [PhoneSceneMotion.Glyph] = []
     private var lightAt: Double?
     private var lightMoving = false
@@ -89,14 +89,14 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
         layer.isOpaque = false
         layer.colorspace = PenColor.space
         layer.maximumDrawableCount = PhoneSceneRenderer.buffers
-        // INF-3851: the screen's full rate, up to 120, or 30 while Low Power Mode is on (`PhoneSceneRate`).
+        // The screen's full rate, up to 120, or 30 while Low Power Mode is on (`PhoneSceneRate`).
         let screen = (layer.delegate as? UIView)?.window?.screen.maximumFramesPerSecond ?? UIScreen.main.maximumFramesPerSecond
         let generation = lock.withLock { () -> Int in
             self.generation += 1
             return self.generation
         }
         let thread = Thread { [self] in run(generation) }
-        thread.name = "crew-scene-render"
+        thread.name = "studio-scene-render"
         thread.qualityOfService = .userInteractive
         lock.withLock {
             self.layer = layer; self.device = device
@@ -158,7 +158,7 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
         link.invalidate()
         Thread.current.threadDictionary.removeObject(forKey: Self.linkKey)
     }
-    private static let linkKey = "crew-scene-link"
+    private static let linkKey = "studio-scene-link"
 
     /// Runs on the render thread, whose own display link it starts again.
     @objc private func resume() { (Thread.current.threadDictionary[Self.linkKey] as? CADisplayLink)?.isPaused = false }
@@ -228,7 +228,7 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
         commands.commit()
     }
 
-    /// The scene as the Canvas drew it: the warp's backdrop, the supernova's blast and a meteor fidget's sky, the crew, the first mate,
+    /// The scene as the Canvas drew it: the warp's backdrop, the supernova's blast and a meteor fidget's sky, the studio, the GM,
     /// a storm's nearest streaks, then the selection and brackets.
     func paint(_ input: Input, lightElapsed: Double, in pen: inout ScenePen) {
         #if DEBUG
@@ -237,57 +237,57 @@ final class PhoneSceneRenderer: NSObject, @unchecked Sendable {
         let roster = input.roster, still = input.still, now = still ? 0 : self.now
         let pose = still ? CharacterPose.still(input.state, folding: input.fold.folding, at: 0)
             : character.advance(to: now, state: input.state, fold: input.fold, stormHome: cache.stormHome)
-        // A warp takes the home crew along (CharacterWarp), as the first mate's 280-point drawing plays it.
-        let frame = lit(crew.frame(roster: roster, now: now, settled: still, warp: CharacterWarp.frame(pose, coreR: 280 * 0.27),
+        // A warp takes the home studio along (CharacterWarp), as the GM's 280-point drawing plays it.
+        let frame = lit(studio.frame(roster: roster, now: now, settled: still, warp: CharacterWarp.frame(pose, coreR: 280 * 0.27),
                                    supernova: CharacterSupernova.frame(pose, coreR: 280 * 0.27),
                                    meteors: CharacterMeteors.frame(pose, coreR: 280 * 0.27, home: cache.stormHome)),
                         project: input.lit, byComputer: input.litComputer, elapsed: lightElapsed, duration: still ? 0 : PhoneTheme.surfaceSeconds)
         let palette = input.palette
-        // A warp's wormhole and stars lie behind every crewmate and the first mate.
-        if let warp = crew.warp {
-            CharacterWarp.drawBackdrop(warp, at: CGPoint(x: roster.homeX, y: roster.height / 2), riders: crew.riders,
+        // A warp's wormhole and stars lie behind every helper and the GM.
+        if let warp = studio.warp {
+            CharacterWarp.drawBackdrop(warp, at: CGPoint(x: roster.homeX, y: roster.height / 2), riders: studio.riders,
                                        scale: PhoneSceneRoster.ringScale, palette: palette, in: &pen)
         }
-        // A supernova's blast lies behind them too, reaching through the crew's orbits.
-        if let supernova = crew.supernova {
+        // A supernova's blast lies behind them too, reaching through the studio's orbits.
+        if let supernova = studio.supernova {
             CharacterSupernova.drawBlast(supernova, at: CGPoint(x: roster.homeX, y: roster.height / 2), scale: PhoneSceneRoster.ringScale, palette: palette, in: &pen)
         }
-        // A meteor fidget's sky lies behind them too; only the storm's nearest streaks pass in front, after the first mate.
-        let meteors = crew.meteors
+        // A meteor fidget's sky lies behind them too; only the storm's nearest streaks pass in front, after the GM.
+        let meteors = studio.meteors
         if let meteors {
             CharacterMeteors.drawSky(meteors, at: CGPoint(x: roster.homeX, y: roster.height / 2), scale: PhoneSceneRoster.ringScale, palette: palette, near: false, in: &pen)
         }
-        PhoneCrewPainter.draw(frame, roster: roster, now: now, still: still, in: &pen, palette: palette, inspected: input.bracketed?.task)
-        var firstmate = pen
-        firstmate.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
-        CharacterPainter.draw(pose, in: &firstmate, size: CGSize(width: 280, height: 280), cache: cache, palette: palette, source: input.source)
+        PhoneStudioPainter.draw(frame, roster: roster, now: now, still: still, in: &pen, palette: palette, inspected: input.bracketed?.task)
+        var gm = pen
+        gm.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
+        CharacterPainter.draw(pose, in: &gm, size: CGSize(width: 280, height: 280), cache: cache, palette: palette, source: input.source)
         if let meteors {
             CharacterMeteors.drawSky(meteors, at: CGPoint(x: roster.homeX, y: roster.height / 2), scale: PhoneSceneRoster.ringScale, palette: palette, near: true, in: &pen)
         }
-        PhoneCrewPainter.drawMarks(frame, selection: input.selection, bracketed: input.bracketed, in: &pen, palette: palette)
+        PhoneStudioPainter.drawMarks(frame, selection: input.selection, bracketed: input.bracketed, in: &pen, palette: palette)
         #if DEBUG
-        // The scene scope excludes the nested first mate's separate character reading.
+        // The scene scope excludes the nested GM's separate character reading.
         CharacterFrameMetrics.shared.record(start: started, source: input.source, mode: pose.mode.rawValue, heat: pose.heat, rotation: pose.a, drawing: .scene)
         #endif
     }
 }
 
 extension PhoneSceneRenderer {
-    /// The frame with each crewmate's light eased toward the lit project and folded into its alpha; nothing moves.
+    /// The frame with each helper's light eased toward the lit project and folded into its alpha; nothing moves.
     fileprivate func lit(_ frame: PhoneSceneMotion.Frame, project: String?, byComputer: Bool, elapsed: Double, duration: Double) -> PhoneSceneMotion.Frame {
         // With nothing in light and nothing easing back, everyone keeps full light: only who was drawn is remembered, so
         // the next project lit eases from there.
         if project == nil, lights.isEmpty { restful = frame.glyphs; lightMoving = false; return frame }
-        if lights.isEmpty { for glyph in restful { lights[glyph.mate.id] = 1 } }
+        if lights.isEmpty { for glyph in restful { lights[glyph.gm.id] = 1 } }
         restful = []
-        lightMoving = PhoneFocusLight.step(frame.glyphs.map { ($0.mate.id, byComputer ? PhoneSceneRoster.computerID($0.mate.task) : $0.mate.task.projectId) },
+        lightMoving = PhoneFocusLight.step(frame.glyphs.map { ($0.gm.id, byComputer ? PhoneSceneRoster.computerID($0.gm.task) : $0.gm.task.projectId) },
                                            lit: project, state: &lights, elapsed: elapsed, duration: duration)
         guard lights.values.contains(where: { $0 != 1 }) else {
             if project == nil { lights = [:]; restful = frame.glyphs }
             return frame
         }
         var drawn = frame
-        for i in drawn.glyphs.indices { drawn.glyphs[i].alpha *= lights[drawn.glyphs[i].mate.id] ?? 1 }
+        for i in drawn.glyphs.indices { drawn.glyphs[i].alpha *= lights[drawn.glyphs[i].gm.id] ?? 1 }
         return drawn
     }
 }
@@ -317,10 +317,10 @@ final class PhoneSceneSurfaceView: UIView {
     }
 }
 
-/// INF-3462, the captain's "never clipped" and "it can sit underneath other elements": the crew scene's stage hands up
+/// The person's "never clipped" and "it can sit underneath other elements": the studio scene's stage hands up
 /// its frame and its drawing's inputs, and Home draws the scene from them as its bottom layer, across the whole window.
 /// The bars, the messages, the message box, the sidebar and the keyboard draw over it, and nothing cuts it at the stage's
-/// edge. The stage keeps its touch, so tapping a crewmate, panning and crew browsing stay in the middle space. With a card
+/// edge. The stage keeps its touch, so tapping a helper, panning and studio browsing stay in the middle space. With a card
 /// up the stage leaves Home, its frame with it, and nothing is drawn.
 struct PhoneSceneBackdrop {
     let stage: Anchor<CGRect>
@@ -345,7 +345,7 @@ struct PhoneSceneBackdrop {
 }
 
 extension View {
-    /// Draws the crew scene a stage inside this view hands up, under this view and across the whole window.
+    /// Draws the studio scene a stage inside this view hands up, under this view and across the whole window.
     func phoneSceneBackdrop() -> some View {
         backgroundPreferenceValue(PhoneSceneBackdrop.Key.self) { backdrop in
             GeometryReader { window in

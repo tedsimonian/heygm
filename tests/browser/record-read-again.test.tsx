@@ -6,7 +6,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * A task's record whose read the link to the first mate's computer refused
+ * A task's record whose read the link to the GM's computer refused
  * (issue #1487: its header read Loading for good, and a board push or
  * opening it again was the only way on). The header says the record could
  * not be read, with Try again, and the record comes by itself once the link
@@ -40,10 +40,10 @@ let asked = 0;
 beforeAll(async () => {
   const home = subscribed(await seededHome());
   bridge = fakeBridge(home);
-  const detailOf = home["inf:tasks:detail"];
+  const detailOf = home["gm:tasks:detail"];
   if (typeof detailOf !== "function") throw new Error("the seeded home answers its tasks' records");
-  bridge.answer("inf:devices:this-mac", controlling("in-reach"));
-  bridge.answer("inf:tasks:detail", (...request) => {
+  bridge.answer("gm:devices:this-mac", controlling("in-reach"));
+  bridge.answer("gm:tasks:detail", (...request) => {
     asked += 1;
     if (carries) return detailOf(...request);
     return Promise.reject(new Error("The connection to the other Mac went mid-request."));
@@ -89,10 +89,10 @@ test("a refused record is read again by Try again, from the keyboard, as often a
 
 test("a refused record is read by itself once the link is back, with nothing else changed", async () => {
   await openRefused("sound-channel");
-  bridge.push("inf:devices:this-mac", controlling("lost"));
+  bridge.push("gm:devices:this-mac", controlling("lost"));
 
   carries = true;
-  bridge.push("inf:devices:this-mac", controlling("in-reach", 1));
+  bridge.push("gm:devices:this-mac", controlling("in-reach", 1));
   await expect.poll(() => words("title")).toBe("Sound the channel");
   expect(words("unread")).toBeUndefined();
 });

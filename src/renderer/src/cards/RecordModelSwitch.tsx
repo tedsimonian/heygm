@@ -9,14 +9,14 @@ type Answer = Promise<{ ok: boolean; text?: string }>;
 /**
  * A started task's switch to another model on its record (docs/task-record.md,
  * "Switching a started task to another model"): the switch that waits for
- * the crewmate's turn to end, and Keep, which ends it.
+ * the helper's turn to end, and Keep, which ends it.
  */
 export type RecordModelSwitch = {
   view: ModelSwitchView;
   /** Ends the switch still waiting: the task goes on on the model it runs on. */
   keep: () => Answer;
   /**
-   * Stops the running turn as the Crewmate tab's Stop does, so the waiting
+   * Stops the running turn as the Helper tab's Stop does, so the waiting
    * switch runs at that turn's end now.
    */
   switchNow: () => Answer;
@@ -25,7 +25,7 @@ export type RecordModelSwitch = {
 /**
  * A started task's change of reasoning effort on its record
  * (docs/task-record.md, "Changing a started task's effort"): the change that
- * waits for the crewmate's turn to end, Change now and Keep.
+ * waits for the helper's turn to end, Change now and Keep.
  */
 export type RecordEffortSwitch = {
   view: EffortSwitchView;
@@ -43,7 +43,7 @@ export type RecordEffortSwitch = {
  */
 export function ModelSwitchLine({ change }: { change: RecordModelSwitch }) {
   const { view } = change;
-  const to = view.to ?? m.crewmateModelSwitchAnother();
+  const to = view.to ?? m.helperModelSwitchAnother();
   return (
     <WaitingLine
       mark="switch"

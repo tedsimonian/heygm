@@ -14,15 +14,15 @@ import { boardCard, boardPage } from "./taskBoard";
 import { focusedRegion, regionAfter, runFromSearch } from "./windowKeys";
 
 /**
- * Finding and grouping work by tag from the keyboard (INF-6632's plan,
- * piece 4, the captain's "Approve and build" with an All tags chip): Filter
+ * Finding and grouping work by tag from the keyboard (a plan,
+ * piece 4, the person's "Approve and build" with an All tags chip): Filter
  * tasks by tag puts the keyboard on the Tasks search's tag row, the arrows
  * move along it and Enter presses a tag, which lists only its tasks, and
  * closing the search lets go of it. Group tasks opens its menu on the
  * current choice, and ↓ and Enter pick By tag, which a restart keeps. In a
  * tag group, → opens it, ↓ reaches its rows, and ← from a task with parts
  * goes back to the group's header, folding nothing in By status. Group tasks
- * lists By priority third (INF-11097's plan, the captain's words "support
+ * lists By priority third (a plan, the person's words "support
  * grouping by priority"): ↓ and Enter pick it, Urgent lists open and Normal
  * and Low folded, → opens a level, ← from a task with parts or from a part
  * goes back to its level's header, ← there folds it, and a restart keeps
@@ -59,19 +59,19 @@ function seeded(): string {
       createdAt: clock,
       ...(parentId ? { parentId } : {}),
     });
-    if (tags.length > 0) tasks.replaceTags(id, { names: tags }, "captain");
+    if (tags.length > 0) tasks.replaceTags(id, { names: tags }, "person");
   };
   seed("tg-plan", "Make sign-in survive a restart", []);
   const projectId = tasks.get("tg-plan")?.projectId ?? "";
   for (const name of ["bug", "ios"])
     tasks.changeProjectTags({ op: "add", projectId, name, description: `Tasks about ${name}.` });
-  tasks.replaceTags("tg-plan", { names: ["bug"] }, "captain");
+  tasks.replaceTags("tg-plan", { names: ["bug"] }, "person");
   seed("tg-keep", "Keep the session token", [], "tg-plan");
   seed("tg-test", "Test a restart mid-sign-in", [], "tg-plan");
   seed("tg-photo", "Crash when a photo is too large", ["bug", "ios"]);
   seed("tg-tidy", "Tidy the settings page", []);
-  tasks.updateFields("tg-photo", { priority: 3 }, "firstmate");
-  tasks.updateFields("tg-tidy", { priority: 0 }, "firstmate");
+  tasks.updateFields("tg-photo", { priority: 3 }, "gm");
+  tasks.updateFields("tg-tidy", { priority: 0 }, "gm");
   db.close();
   return userDataDir;
 }

@@ -9,11 +9,11 @@ import { describe, expect, it, vi } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { ComputerResourceFeed, crewAtWork } from "./computerResourceFeed";
-import { crewWorkDevices } from "./homeAwake";
+import { ComputerResourceFeed, studioAtWork } from "./computerResourceFeed";
+import { studioWorkDevices } from "./homeAwake";
 
-// INF-1621 piece 1: crew work, not a screen, must keep the shared reading alive.
-describe("resource demand while crew work exists", () => {
+// Studio work, not a screen, must keep the shared reading alive.
+describe("resource demand while studio work exists", () => {
   it("starts on task activity, shares the screen cadence, and stops when both demands end", async () => {
     vi.useFakeTimers();
     let working = false;
@@ -56,11 +56,11 @@ describe("resource demand while crew work exists", () => {
   });
 });
 
-// INF-2420, approved on its card: a task change re-sent every computer's
-// reading to every window. It re-sends only when crew work starts or a
+// Approved on its card: a task change re-sent every computer's
+// reading to every window. It re-sends only when studio work starts or a
 // declared run moved, so a wait in the line still shows at once.
 describe("what a task change re-sends", () => {
-  it("sends when crew work starts or a declared run moves, and nothing for other task writes", async () => {
+  it("sends when studio work starts or a declared run moves, and nothing for other task writes", async () => {
     vi.useFakeTimers();
     let working = false;
     let worked = () => {};
@@ -112,7 +112,7 @@ describe("what a task change re-sends", () => {
       expect(sent).toHaveLength(started + 1);
       expect(sent.at(-1)?.computers[0]?.load?.runs).toEqual([waiting]);
 
-      // A run's age moves on every reading (INF-7916): an older wait is not a run that moved.
+      // A run's age moves on every reading: an older wait is not a run that moved.
       runs = [{ ...waiting, ageMs: 76 * 60_000 }];
       for (let write = 0; write < 10; write++) worked();
       expect(sent).toHaveLength(started + 1);
@@ -123,8 +123,8 @@ describe("what a task change re-sends", () => {
   });
 });
 
-// INF-17679, "the app names it": the proof run found that a program stopped on
-// another Mac with no crewmate mid-turn and no screen open was never named.
+// "the app names it": the proof run found that a program stopped on
+// another Mac with no helper mid-turn and no screen open was never named.
 it("reads what a computer at rest kept in its load line, and starts no round of its own", async () => {
   vi.useFakeTimers();
   const stop = { id: "mfz3k1-1", taskId: "795ec4ec", device: "microphone", program: "recorder" };
@@ -206,11 +206,11 @@ it("polls disk only while idle and returns to full sampling when work starts", a
 
 // The approved readings-at-rest plan: at rest with a task waiting for review,
 // the background started ps, vm_stat and sysctl every two seconds because any
-// active task kept the feed sampling. Only a screen's ask or crew work keeps
-// it going now - a turn, a crewmate's background command, a run the load line
+// active task kept the feed sampling. Only a screen's ask or studio work keeps
+// it going now - a turn, a helper's background command, a run the load line
 // holds - and placement's own ask still starts a round at rest.
 describe("what keeps the feed sampling with no screen asking", () => {
-  it("samples while a turn, a crewmate's command or a held run goes on, never for a task waiting on the captain", async () => {
+  it("samples while a turn, a helper's command or a held run goes on, never for a task waiting on the person", async () => {
     vi.useFakeTimers();
     const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
     const waiting = seedTask(tasks, {
@@ -222,12 +222,12 @@ describe("what keeps the feed sampling with no screen asking", () => {
     });
     const line = { active: false };
     const jobs = new Map<string, number>();
-    const crew = {
+    const studio = {
       workDevices: () =>
-        crewWorkDevices({
+        studioWorkDevices({
           tasks,
           jobs: { runningByOwner: () => jobs },
-          crew: { clientWorkDevices: () => [] },
+          studio: { clientWorkDevices: () => [] },
         }),
     };
     let samples = 0;
@@ -244,7 +244,7 @@ describe("what keeps the feed sampling with no screen asking", () => {
       onComputers: () => () => {},
       onWork: (listener) => tasks.onChange(() => listener()),
       onContact: () => () => {},
-      working: () => crewAtWork(crew, line, { keepsAsking: () => false }),
+      working: () => studioAtWork(studio, line, { keepsAsking: () => false }),
       emit: () => {},
       now: () => Date.now(),
     });
@@ -290,10 +290,10 @@ describe("what keeps the feed sampling with no screen asking", () => {
   });
 });
 
-// INF-16323's approved plan, part idle-info, the captain's pick "Use four
+// An approved plan, part idle-info, the person's pick "Use four
 // seconds: more savings, slower idle updates": while a task record's Use cell
-// is all that asks and no crew work goes on, rounds wait four seconds; a panel,
-// any other reader, a start or crew work brings back two seconds at once.
+// is all that asks and no studio work goes on, rounds wait four seconds; a panel,
+// any other reader, a start or studio work brings back two seconds at once.
 describe("a task record's Use cell alone", () => {
   function home() {
     const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
@@ -320,7 +320,7 @@ describe("a task record's Use cell alone", () => {
       onWork: (listener) => tasks.onChange(() => listener()),
       onContact: () => () => {},
       working: () =>
-        crewAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
+        studioAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
       emit: () => {},
       now: () => Date.now(),
     });

@@ -28,7 +28,7 @@ export type StandIns = {
   earlyLaunchMs?: number;
   /** The grace between the durable inbox's delivery attempts. */
   inboxGraceMs?: number;
-  /** How long a moved first mate's destination stays out of reach before Start here is offered (docs/devices.md). */
+  /** How long a moved GM's destination stays out of reach before Start here is offered (docs/devices.md). */
   homeMoveOfferMs?: number;
   /** Fixture files the quota sensor reads instead of the live APIs. */
   quotaFixtureDir?: string;
@@ -56,7 +56,7 @@ export type StandIns = {
   /** Disposable server-managed settings used to exercise placed Claude admission. */
   placedClaudePolicy?: string;
   /**
-   * Disposable server-managed Claude Code settings the first mate's
+   * Disposable server-managed Claude Code settings the GM's
    * computer's Claude sessions and Settings read as its Claude Code policy
    * (docs/harness-policies.md, "In a journey").
    */
@@ -91,13 +91,13 @@ export type StandIns = {
   antigravityMultiAccount?: boolean;
   /** This Mac's network name, instead of asking the network. */
   networkName?: string;
-  /** The account set up from your first mate's computer names here, instead of this run's own. */
+  /** The account set up from your GM's computer names here, instead of this run's own. */
   user?: string;
   /** The loopback port of the throwaway SSH server every one of this computer's addresses answers with. */
   ownSshPort?: number;
   /** The tap a computer of another system gets its HeyGM from. */
   publishedTap?: string;
-  /** The program that stands in for the captain's own SSH. */
+  /** The program that stands in for the person's own SSH. */
   ssh?: string;
   /** The program that stands in for macOS's dns-sd. */
   dnsSd?: string;
@@ -134,7 +134,7 @@ export type StandIns = {
   terminalOpener?: string;
   /**
    * The task channel does not open, as when it fails to (`openTaskChannel`), so
-   * every crewmate here has no shell commands (docs/axi-commands.md, "With no
+   * every helper here has no shell commands (docs/axi-commands.md, "With no
    * task channel").
    */
   taskChannelRefused?: true;

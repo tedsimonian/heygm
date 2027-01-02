@@ -144,7 +144,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         row.kind === "idle" ||
         row.kind === "open-ended-wait" ||
         row.kind === "passed-over" ||
-        (row.kind === "firstmate-task" && row.handed) ||
+        (row.kind === "gm-task" && row.handed) ||
         (row.kind === "linked-wait" && row.waits.some((wait) => !wait.stopped));
     }
     const candidates = Array.from(covered.keys(), (id) => tasks.get(id)).filter(
@@ -158,7 +158,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         task.backlogSince == null &&
         liveGates(task).decision &&
         now - (task.idleSince ?? task.updatedAt) >= IDLE_ROW_MS &&
-        host.waits.witnesses(id, now).captainGateOwed
+        host.waits.witnesses(id, now).personGateOwed
       ) {
         const c = cause(id, task, task.idleSince ?? task.updatedAt);
         c.signals.add("user gate without a reachable decision");
@@ -169,7 +169,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         task.status !== "open" ||
         task.startPolicy !== "on-request" ||
         !task.startNotice ||
-        tasks.starts.startIsCaptains(task)
+        tasks.starts.startIsPeople(task)
       )
         continue;
       if (tasks.graph.waitingOn(id).length) continue;

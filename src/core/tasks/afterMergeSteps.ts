@@ -5,15 +5,15 @@ import {
   type AfterMergeStep,
   afterMergeShapeRefusal,
   type FiledAfterMergeStep,
-  type FirstmateAfterMergeStep,
+  type GmAfterMergeStep,
 } from "@shared/afterMerge";
-import type { CaptainAllowance } from "@shared/captainAllowances";
 import { type Said, said, saidLine } from "@shared/i18n/said";
+import type { PersonAllowance } from "@shared/personAllowances";
 import { keepAppToolMentions } from "../axi/appToolWords";
 import { renderFollowupBrief } from "../orchestrator/intentBrief";
 import type { TaskRecord } from "../storage/taskRecords";
-import { fileFirstmateSteps } from "./firstmateSteps";
-import { captainMergeClick, mergedStoryRevision } from "./mergeClick";
+import { fileGmSteps } from "./gmSteps";
+import { mergedStoryRevision, personMergeClick } from "./mergeClick";
 import { TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
 import { keyOrId, type TaskWriter } from "./taskWriter";
@@ -28,11 +28,11 @@ export class AfterMergeSteps {
   constructor(
     private readonly writer: TaskWriter,
     private readonly tasks: TaskService,
-    private readonly recordAllowance: (id: string, entry: CaptainAllowance) => void,
+    private readonly recordAllowance: (id: string, entry: PersonAllowance) => void,
   ) {}
 
   /**
-   * Why a story's after-merge steps cannot stand (INF-2796), read when the
+   * Why a story's after-merge steps cannot stand, read when the
    * story is prepared: a step's shape (`afterMergeShapeRefusal`), and each
    * task and project it names. An existing task the merge would start must
    * be open and not yet started: a running or closed task has nothing to
@@ -81,7 +81,7 @@ export class AfterMergeSteps {
   }
 
   /**
-   * Where a new step works (INF-4220): its project's repository it names,
+   * Where a new step works: its project's repository it names,
    * else the origin's in the origin's project, else the step's project's
    * only one. A step filed in another project of several repositories must
    * name one, and is refused with their names, so nothing is guessed.
@@ -126,11 +126,11 @@ export class AfterMergeSteps {
   }
 
   /**
-   * Why a step's `holds` cannot stand (INF-3846 piece 4): each key must name
+   * Why a step's `holds` cannot stand: each key must name
    * live work that waits on this task now, held by one step only, and never
    * the step's own task or work the step waits for, whose wait on the step
    * would close a cycle. Which waiters still need the rest is the
-   * crewmate's judgment; the host checks only that the move can be made.
+   * helper's judgment; the host checks only that the move can be made.
    */
   private holdsRefusal(
     sourceId: string,
@@ -186,12 +186,12 @@ export class AfterMergeSteps {
         ...(waitsFor.length ? { waitsFor } : {}),
         ...(step.uses?.trim() ? { uses: step.uses.trim() } : {}),
       };
-      // The first mate's change in the app is its own row, never a Continue task, so it has no Continue title.
-      if (step.doer === "firstmate")
+      // The GM's change in the app is its own row, never a Continue task, so it has no Continue title.
+      if (step.doer === "gm")
         return {
           title: (step.title ?? "").trim(),
           ...(step.goal ? { goal: step.goal } : {}),
-          doer: "firstmate",
+          doer: "gm",
         };
       const named = step.task ? this.tasks.resolve(step.task) : undefined;
       if (named)
@@ -210,7 +210,7 @@ export class AfterMergeSteps {
   }
 
   /**
-   * The after-merge steps of the story the merge carried (INF-2796): called
+   * The after-merge steps of the story the merge carried: called
    * inside a merged close's transaction, beside the required actions. A new
    * step is filed once as a Continue task of its own, in the project it
    * names or the origin's; an existing task the step names is set to start
@@ -219,10 +219,10 @@ export class AfterMergeSteps {
    * into its task, so it starts only once those merge. A story that declared
    * none does nothing, the same as before. A new step's id is derived from
    * the story's change, revision and the step's place, so a restart or a
-   * second activation answers the task already filed. A first-mate step is
-   * a task assigned to the first mate instead (`activateFirstmateSteps`).
+   * second activation answers the task already filed. A gm step is
+   * a task assigned to the GM instead (`activateGmSteps`).
    * `closedBy` is who settled the merge, which says whether a merge with no
-   * kept approval was the captain's own click (`captainMergeClick`).
+   * kept approval was the person's own click (`personMergeClick`).
    */
   activateAfterMergeSteps(sourceId: string, closedBy?: string): FiledAfterMergeStep[] {
     const source = this.writer.mustGet(sourceId);
@@ -270,7 +270,7 @@ export class AfterMergeSteps {
       }
     };
     // Each task the step holds keeps waiting, now for the step that does the
-    // rest of the work (INF-3846 piece 4), before the close's sweep reads it:
+    // rest of the work, before the close's sweep reads it:
     // it is never told to carry on at this merge. A move that would close a
     // cycle since the card was shown is skipped and noted on the waiter.
     const holdOn = (carrier: TaskRecord, step: AfterMergeStep) => {
@@ -293,13 +293,13 @@ export class AfterMergeSteps {
         );
       }
     };
-    // The captain's own click on the merge card allows what each step there
-    // named it would use (INF-4574, the captain's yes to
+    // The person's own click on the merge card allows what each step there
+    // named it would use (the person's yes to
     // merge_click_allows_listed_step): the yes is recorded on the task the
     // step starts. A merge the app made on its own records nothing.
     // Only steps read from the revision the clicked card showed: a yes never
-    // covers words the captain did not see on that card.
-    const clicked = captainMergeClick(source, closedBy);
+    // covers words the person did not see on that card.
+    const clicked = personMergeClick(source, closedBy);
     const seen = clicked !== undefined && clicked.revision === mergedStoryRevision(source);
     const allow = (taskId: string, step: AfterMergeStep) => {
       const covers = step.uses?.trim();
@@ -311,7 +311,7 @@ export class AfterMergeSteps {
         at,
       });
     };
-    const listed = this.crewmateAfterMergeSteps(sourceId);
+    const listed = this.helperAfterMergeSteps(sourceId);
     // What the brief of a step the app files says about its merge's other steps.
     const stepName = (step: AfterMergeStep): string => {
       const named = step.task ? this.tasks.resolve(step.task) : undefined;
@@ -332,7 +332,7 @@ export class AfterMergeSteps {
         allow(named.id, step);
         // The same link a filed step carries: the named task does the rest
         // of this work, so the message this task served covers it and its
-        // brief reads this task's report and card (INF-3846 piece 4). Its line
+        // brief reads this task's report and card. Its line
         // says the merge did not file it, so its own origin stays its line's.
         this.tasks.graph.linkMergeStep(named.id, sourceId, at, false);
         if (named.startPolicy !== "when-ready") {
@@ -371,7 +371,7 @@ export class AfterMergeSteps {
         goal,
         // The posture is written at its start (`withDeliveryLine`), and the
         // origin's report and card reach it through the discovered-from link.
-        // Its crewmate reads it in words known only once its conversation opens.
+        // Its helper reads it in words known only once its conversation opens.
         prompt: keepAppToolMentions(() =>
           renderFollowupBrief(
             {
@@ -391,8 +391,8 @@ export class AfterMergeSteps {
           ),
         ),
         ...("refused" in placed ? { repoId: source.repoId, projectId: source.projectId } : placed),
-        // The app filed it, so the captain did not ask for its result
-        // (INF-4574 change 2): the same typed mark the first mate's own work
+        // The app filed it, so the person did not ask for its result
+        // (an earlier task change 2): the same typed mark the GM's own work
         // carries. Its kind is still the classifier's to establish.
         shape: { kind: "unclear", kind_source: "none", internal_step: true },
         startPolicy: "when-ready",
@@ -418,7 +418,7 @@ export class AfterMergeSteps {
 
   /** The tasks a merge filed from its story's after-merge steps, as the settled wake names them. */
   filedAfterMergeSteps(sourceId: string): FiledAfterMergeStep[] {
-    return this.crewmateAfterMergeSteps(sourceId).flatMap(({ id, step }) => {
+    return this.helperAfterMergeSteps(sourceId).flatMap(({ id, step }) => {
       const record = step.task ? this.tasks.resolve(step.task) : this.tasks.get(id);
       if (!record) return [];
       const closed = step.task && (record.status === "done" || record.status === "dropped");
@@ -442,36 +442,36 @@ export class AfterMergeSteps {
   }
 
   /**
-   * The merged story's steps that are the first mate's change in the app
-   * (finding 4 of INF-3060), as the merge's settled wake hands them to the
-   * first mate: each by the key of the row the merge filed for it
-   * (`activateFirstmateSteps`).
+   * The merged story's steps that are the GM's change in the app
+   * (finding 4 of an earlier task), as the merge's settled wake hands them to the
+   * GM: each by the key of the row the merge filed for it
+   * (`activateGmSteps`).
    */
-  firstmateAfterMergeSteps(sourceId: string): FirstmateAfterMergeStep[] {
-    return this.firstmateSteps(sourceId).map(({ id, step }) => {
+  gmAfterMergeSteps(sourceId: string): GmAfterMergeStep[] {
+    return this.gmSteps(sourceId).map(({ id, step }) => {
       const row = this.tasks.get(id);
       return {
         title: (step.title ?? "").trim(),
         goal: (step.goal ?? "").trim(),
         ...(step.why?.trim() ? { why: step.why.trim() } : {}),
-        ...(row?.delivery?.firstmateStep ? { key: keyOrId(row) } : {}),
+        ...(row?.delivery?.gmStep ? { key: keyOrId(row) } : {}),
       };
     });
   }
 
-  /** Files the merged story's first-mate steps as tasks assigned to the first mate (`fileFirstmateSteps`). */
-  activateFirstmateSteps(sourceId: string): void {
-    fileFirstmateSteps(this.writer, this.tasks, sourceId, this.firstmateSteps(sourceId));
+  /** Files the merged story's gm steps as tasks assigned to the GM (`fileGmSteps`). */
+  activateGmSteps(sourceId: string): void {
+    fileGmSteps(this.writer, this.tasks, sourceId, this.gmSteps(sourceId));
   }
 
-  private firstmateSteps(
+  private gmSteps(
     sourceId: string,
   ): { id: string; index: number; revision: number; step: AfterMergeStep }[] {
-    return this.afterMergeSteps(sourceId).filter(({ step }) => step.doer === "firstmate");
+    return this.afterMergeSteps(sourceId).filter(({ step }) => step.doer === "gm");
   }
 
-  private crewmateAfterMergeSteps(sourceId: string): { id: string; step: AfterMergeStep }[] {
-    return this.afterMergeSteps(sourceId).filter(({ step }) => step.doer !== "firstmate");
+  private helperAfterMergeSteps(sourceId: string): { id: string; step: AfterMergeStep }[] {
+    return this.afterMergeSteps(sourceId).filter(({ step }) => step.doer !== "gm");
   }
 
   /** The merged story's after-merge steps, each with the id its filing takes. */

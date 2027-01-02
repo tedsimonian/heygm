@@ -6,7 +6,7 @@ import { dnsSdLine, instanceLabel, windowsLookAsk } from "./windowsDnsSd";
 
 /**
  * A Windows PC finding a home through Windows' own network browsing
- * (docs/devices.md, "Finding the home again"; INF-4260 piece 9): what its
+ * (docs/devices.md, "Finding the home again"): what its
  * PowerShell prints, said as dns-sd says it, so the readers a Mac uses read
  * it unchanged.
  */

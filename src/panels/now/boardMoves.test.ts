@@ -28,7 +28,7 @@ function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
   const { moves: _given, ...rest } = overrides;
   const row: PanelTaskRow = {
     id: "t1",
-    key: "FI3-12",
+    key: "PI3-12",
     projectId: "proj-r1",
     parentId: null,
     kind: "work",
@@ -67,7 +67,7 @@ const move = (row: PanelTaskRow, target: BoardTarget, context = NO_CARD) =>
 const backlog = task();
 const queued = task({ startPolicy: "when-ready" });
 const blocked = task({
-  blockedBy: ["FI3-3"],
+  blockedBy: ["PI3-3"],
   flags: { blocked: true, held: false, needsYou: false, ready: false },
 });
 const held = task({ flags: { blocked: false, held: true, needsYou: false, ready: false } });
@@ -95,7 +95,7 @@ describe("the task board's moves", () => {
     expect(move(blocked, "queued")).toMatchObject({
       kind: "now",
       op: "queue-task",
-      done: "FI3-12 moved to Queued. It starts on its own once FI3-3 is done.",
+      done: "PI3-12 moved to Queued. It starts on its own once PI3-3 is done.",
     });
     expect(move(held, "queued")).toMatchObject({ kind: "now", op: "queue-task" });
     expect(move(queued, "backlog")).toMatchObject({ kind: "now", op: "unqueue-task" });
@@ -117,7 +117,7 @@ describe("the task board's moves", () => {
     });
     expect(move(blocked, "working")).toEqual({
       kind: "refused",
-      text: "FI3-3 must finish first. The dependency stays.",
+      text: "PI3-3 must finish first. The dependency stays.",
     });
     for (const row of [held, parent, queued]) expect(move(row, "working").kind).toBe("refused");
     expect(move(waiting, "working").kind).toBe("refused");
@@ -139,13 +139,13 @@ describe("the task board's moves", () => {
     }
   });
 
-  // INF-2062: the captain moves a started task back to the backlog, and Start picks it up again.
+  // The person moves a started task back to the backlog, and Start picks it up again.
   it("moves started work to Backlog at once, keeping its work, and asks before starting it again", () => {
     expect(move(working, "backlog")).toEqual({
       kind: "now",
       op: "unqueue-task",
       text: STARTED_BACKLOG_TEXT,
-      done: "FI3-12 moved to Backlog. Its work is kept; Start picks it up.",
+      done: "PI3-12 moved to Backlog. Its work is kept; Start picks it up.",
     });
     const parked = task({ ...working, activity: "idle", backlogSince: 9 });
     expect(lane(parked)).toBe("backlog");
@@ -185,34 +185,34 @@ describe("the task board's moves", () => {
     expect(move(backlog, "drop")).toEqual({
       kind: "ask",
       op: "drop-task",
-      sentence: dropConfirmLead("FI3-12"),
+      sentence: dropConfirmLead("PI3-12"),
       confirm: DROP_TASK_LABEL,
     });
     expect(move(working, "drop")).toEqual({
       kind: "ask",
       op: "stop-task",
-      sentence: dropConfirmLead("FI3-12", true),
+      sentence: dropConfirmLead("PI3-12", true),
       confirm: DROP_TASK_LABEL,
     });
     expect(move(waiting, "drop")).toMatchObject({ kind: "ask", op: "stop-task" });
-    // The one drop (INF-3169's piece 4) keeps a parent's open parts planned.
+    // The one drop keeps a parent's open parts planned.
     expect(move(parent, "drop")).toMatchObject({ kind: "ask", op: "drop-task" });
     // With the record's effects, the sentence is the record's own.
     const effects = {
       parts: [],
-      waiting: [{ key: "FI3-20", title: "Use it" }],
+      waiting: [{ key: "PI3-20", title: "Use it" }],
       underway: [],
     };
-    expect(dropAskOf("FI3-12", effects)).toEqual({
+    expect(dropAskOf("PI3-12", effects)).toEqual({
       kind: "ask",
-      sentence: `${dropConfirmLead("FI3-12")} FI3-20 is still waiting on this work. Dropping this task will not start it.`,
-      review: { parts: [], waiting: ["FI3-20"], underway: [] },
+      sentence: `${dropConfirmLead("PI3-12")} PI3-20 is still waiting on this work. Dropping this task will not start it.`,
+      review: { parts: [], waiting: ["PI3-20"], underway: [] },
     });
-    const parts = [{ key: "FI3-13", title: "A part", started: false }];
-    expect(dropAskOf("FI3-12", { parts, waiting: [], underway: [] })).toEqual({
+    const parts = [{ key: "PI3-13", title: "A part", started: false }];
+    expect(dropAskOf("PI3-12", { parts, waiting: [], underway: [] })).toEqual({
       kind: "ask",
-      sentence: `${dropConfirmLead("FI3-12")} Its part FI3-13 stays planned.`,
-      review: { parts: ["FI3-13"], waiting: [], underway: [] },
+      sentence: `${dropConfirmLead("PI3-12")} Its part PI3-13 stays planned.`,
+      review: { parts: ["PI3-13"], waiting: [], underway: [] },
     });
   });
 
@@ -254,12 +254,12 @@ describe("a tile's ⋯ menu", () => {
     const entries = boardMenuOf(blocked, "backlog", NO_CARD);
     expect(entries[1]).toMatchObject({
       label: "Queue it",
-      detail: "Starts by itself once FI3-3 is done · at once",
+      detail: "Starts by itself once PI3-3 is done · at once",
       disabled: false,
     });
     expect(entries[2]).toMatchObject({
       label: "Start now",
-      detail: "FI3-3 must finish first. The dependency stays.",
+      detail: "PI3-3 must finish first. The dependency stays.",
       disabled: true,
     });
     const queuedEntries = boardMenuOf(queued, "queued", NO_CARD);
@@ -273,7 +273,7 @@ describe("a tile's ⋯ menu", () => {
     ]);
     expect(queuedEntries[1]).toMatchObject({ detail: "Waits for your word again · at once" });
     expect(queuedEntries[2]).toMatchObject({ disabled: true });
-    // A parent's Drop task runs with its parts open, which stay planned (INF-3169's one drop).
+    // A parent's Drop task runs with its parts open, which stay planned (an earlier task's one drop).
     expect(boardMenuOf(parent, "backlog", NO_CARD).at(-1)).toMatchObject({
       label: "Drop task",
       disabled: false,
@@ -288,7 +288,7 @@ describe("a tile's ⋯ menu", () => {
       "---",
       "Drop task",
     ]);
-    // INF-2062: started work offers Back to backlog, which keeps its work.
+    // Started work offers Back to backlog, which keeps its work.
     expect(labels(boardMenuOf(interrupted, "working", NO_CARD))).toEqual([
       "Open record",
       "Continue",
@@ -297,7 +297,7 @@ describe("a tile's ⋯ menu", () => {
       "---",
       "Drop task",
     ]);
-    // The captain's choice on INF-9997's review (card-c5184a71-review-finding-crash-hold):
+    // The person's choice on a review (card-c5184a71-review-finding-crash-hold):
     // a turn held after the app stopped under it twice offers no Continue.
     const crashHeld = {
       ...interrupted,
@@ -324,7 +324,7 @@ describe("a tile's ⋯ menu", () => {
     expect(boardMenuOf(dropped, "dropped", NO_CARD)).toEqual([]);
   });
 
-  // The captain's reach for the pin (INF-3127): Pin and Unpin on the board's tile menu, at once,
+  // The person's reach for the pin: Pin and Unpin on the board's tile menu, at once,
   // after the moves, so a menu walked by keys to a move finds it where it was.
   it("offers Pin on an unpinned tile and Unpin on a pinned one", () => {
     const pinOf = (entries: BoardMenuEntry[]) =>

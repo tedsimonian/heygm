@@ -20,7 +20,7 @@ import { focusOn, pressKey } from "./windowKeys";
 /**
  * An anchor to a genuine `.localhost` subdomain opens through the host's
  * opener from a note, a decision and a scripted body alike; a public http
- * anchor opens nothing. A link opens only from the captain's own click or
+ * anchor opens nothing. A link opens only from the person's own click or
  * Enter on it, never from the body's own script (docs/keyboard.md, "Cards
  * and frames"). The system browser is a recorder here.
  */
@@ -28,14 +28,14 @@ import { focusOn, pressKey } from "./windowKeys";
 const recordOpens = (launched: LaunchedApp) =>
   launched.app.evaluate(({ shell }) => {
     const recorded: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = recorded;
+    (globalThis as { __gmOpened?: string[] }).__gmOpened = recorded;
     shell.openExternal = async (url: string) => {
       recorded.push(url);
     };
   });
 
 const opened = (launched: LaunchedApp) =>
-  launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+  launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
 test("local-subdomain links in notes, decisions and scripted cards reach the host opener", async () => {
   const launched = await launchApp({ withMockProvider: true, scenarios: [localLinkCards] });
@@ -73,14 +73,14 @@ const DRAFT = "ship the login fix today";
 
 /**
  * A body whose script, ten times over two seconds, clicks its own link and
- * posts the bridge's link message itself, while the captain types elsewhere.
+ * posts the bridge's link message itself, while the person types elsewhere.
  */
 function linkForgingCard(): Card {
-  const forged = JSON.stringify({ fm: 2, type: "link", href: LOCAL_LINK_HREF });
+  const forged = JSON.stringify({ gm: 2, type: "link", href: LOCAL_LINK_HREF });
   return {
-    id: "card-fm-link-forger",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-link-forger",
+    author: "gm",
+    meta: "gm",
     priority: 30,
     title: FORGER,
     body:
@@ -102,7 +102,7 @@ function linkForgingCard(): Card {
   };
 }
 
-test("a card's script cannot open its own link; the captain's click and Enter on it do", async () => {
+test("a card's script cannot open its own link; the person's click and Enter on it do", async () => {
   const userDataDir = scratchDir("heygm-card-links-");
   const db = openDatabase(userDataDir);
   try {
@@ -134,7 +134,7 @@ test("a card's script cannot open its own link; the captain's click and Enter on
       expect(await opened(launched)).toEqual([]);
     });
 
-    await test.step("the captain's own click on the link opens it once", async () => {
+    await test.step("the person's own click on the link opens it once", async () => {
       await pressPointer(page, link);
       await expect.poll(() => opened(launched)).toEqual([LOCAL_LINK_HREF]);
     });

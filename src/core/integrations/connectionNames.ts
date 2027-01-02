@@ -31,7 +31,7 @@ export class IntegrationConnectionNames {
    * Names and ids an addition or a sign-in holds while it waits for the
    * place (docs/integrations.md, "Names"), by their compared form: another
    * addition, sign-in or rename cannot take one before it is published or
-   * let go (INF-948).
+   * let go.
    */
   private readonly claims = new Map<string, { kind: IntegrationKind; by: symbol }>();
 

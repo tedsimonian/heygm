@@ -21,15 +21,15 @@ import { focusOn, pressKey } from "./windowKeys";
 const GOAL = "Chart the harbour's soundings.";
 
 /**
- * INF-2261, the captain's approved Info tab: "tab_order: Info, Cards,
- * Activity, Crewmate, then Browser. tab_counts: Cards shows how many,
- * Activity none", the captain's words "Folded under the goal, closed", the
+ * The person's approved Info tab: "tab_order: Info, Cards,
+ * Activity, Helper, then Browser. tab_counts: Cards shows how many,
+ * Activity none", the person's words "Folded under the goal, closed", the
  * row of facts in the body, and "One closed More row at the end of Info,
- * remembered per task". A closed task a crewmate ran, with the captain's
+ * remembered per task". A closed task a helper ran, with the person's
  * words and two cards, has Info, Timeline (the plan for outside request
- * #457: "a \"timeline\" tab next to info"), Cards, Activity and Crewmate.
+ * #457: "a \"timeline\" tab next to info"), Cards, Activity and Helper.
  */
-test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info ends in a More row that stays open per task", async () => {
+test("a task card's tabs run Info, Timeline, Cards, Activity, Helper, and Info ends in a More row that stays open per task", async () => {
   const userDataDir = scratchDir("heygm-record-info-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
@@ -47,7 +47,7 @@ test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info
     intent: { goal: "Survey the reef.", userWords: "Survey the reef." },
     status: "completed",
   });
-  tasks.close(other.id, { status: "done", reason: "answered", actor: "captain", text: "answered" });
+  tasks.close(other.id, { status: "done", reason: "answered", actor: "person", text: "answered" });
   const store = new CardStore(db);
   const at = Date.now() - 3_600_000;
   for (const [index, title] of ["Soundings are in", "Chart is ready"].entries()) {
@@ -55,7 +55,7 @@ test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info
       id: `info-card-${index}`,
       taskId: task.id,
       title,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
       meta: "harbour",
       body: `<p>${title}.</p>`,
@@ -65,7 +65,7 @@ test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info
     });
     store.resolve(`info-card-${index}`, "close");
   }
-  tasks.close(task.id, { status: "done", reason: "answered", actor: "captain", text: "answered" });
+  tasks.close(task.id, { status: "done", reason: "answered", actor: "person", text: "answered" });
   db.close();
 
   const launched = await launchApp({ userDataDir });
@@ -83,13 +83,13 @@ test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info
     await expect(tabs).toHaveCount(5);
     expect(
       await tabs.evaluateAll((all) => all.map((tab) => tab.getAttribute("data-task-tab"))),
-    ).toEqual(["info", "timeline", "cards", "activity", "crewmate"]);
+    ).toEqual(["info", "timeline", "cards", "activity", "helper"]);
     await expect(recordTab(page, "info")).toHaveAttribute("aria-selected", "true");
     await expect(recordTab(page, "cards").locator("[data-task-tab-count]")).toHaveText("2");
     await expect(recordTab(page, "activity").locator("[data-task-tab-count]")).toHaveCount(0);
-    await expect(recordTab(page, "crewmate").locator("[data-task-tab-count]")).toHaveCount(0);
+    await expect(recordTab(page, "helper").locator("[data-task-tab-count]")).toHaveCount(0);
 
-    // Info is the quest list; the goal, with the captain's words folded
+    // Info is the quest list; the goal, with the person's words folded
     // closed under it, and the row of facts stand in Advanced information.
     await expect(pane.locator("[data-job-quest]")).toBeVisible();
     await expect(pane.locator("[data-record-goal]")).toHaveCount(0);

@@ -1,7 +1,7 @@
 import type { ToolOutput } from "./tools";
 
 /**
- * How long the first mate's turn waits on one app command. Past it the
+ * How long the GM's turn waits on one app command. Past it the
  * command goes on by itself and its answer arrives as a message
  * (`../orchestrator/commandWaits.ts`).
  */

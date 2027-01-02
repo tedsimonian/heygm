@@ -1,5 +1,5 @@
 /**
- * The two rules a spent allowance's carry-on makes (INF-17071's approved plan
+ * The two rules a spent allowance's carry-on makes (an approved plan
  * for #657; docs/inbox.md, "A lane on a withheld account"):
  *
  *   `unstick` move, given no provider's refusal, takes a started task only
@@ -25,17 +25,17 @@ import type { AccountView } from "@shared/accounts";
 import { offeringKey } from "@shared/modelSlots";
 import { describe, expect, it, vi } from "vitest";
 import { computerSelectors, homeAttachment } from "../../../tests/helpers/accountSelectors";
-import {
-  endTurn,
-  type FakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  tick,
-} from "../../../tests/helpers/crewHarness";
 import { grok, slotsOf, sol, sonnet } from "../../../tests/helpers/levelPool";
 import { startedOnGrok } from "../../../tests/helpers/startedOnGrok";
+import {
+  endTurn,
+  type FakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  tick,
+} from "../../../tests/helpers/studioHarness";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HOLDS = ["none", "spent-account", "spent-model", "signed-out"] as const;
 const LANES = ["free", "crashed", "refused"] as const;
@@ -106,7 +106,7 @@ async function held(mix: Mix) {
       providerName: () => "Grok",
     },
   });
-  await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+  await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
   // A hold comes before the reading that shows it, so a held model still reads as room.
   h.left.set(offeringKey(grok), 90);
   h.left.set(offeringKey(sol), mix.solAt === "none" ? 0 : 60);
@@ -203,7 +203,7 @@ describe("a model the only account serving it holds, outside a carry-on", () => 
     });
   });
 
-  it("still takes a started task the captain switches to it by name, on that account", async () => {
+  it("still takes a started task the person switches to it by name, on that account", async () => {
     const h = await held({ ...room, hold: "none", solAt: "held" });
     const answer = await h.supervisor.moves.switchModel(h.taskId, { model: offeringKey(sol) });
     expect(answer.ok).toBe(true);

@@ -81,7 +81,7 @@ export const PHONE_DOOR_FOLDER = "phone-door";
 /**
  * Where an account's HeyGM keeps its data: the folder this app was told
  * to use, then the release's and a development run's, on a Mac and on Linux.
- * Firstmate 3000's are only looked at for a running app that is too old.
+ * GM 3000's are only looked at for a running app that is too old.
  */
 const DATA_FOLDERS = [
   '"$HEYGM_USER_DATA_DIR"',
@@ -91,10 +91,7 @@ const DATA_FOLDERS = [
   '"$HOME/Library/Application Support/heygm-dev"',
   '"${XDG_CONFIG_HOME:-$HOME/.config}/heygm-dev"',
 ];
-const OLDER_FOLDERS = [
-  '"$HOME/Library/Application Support/firstmate-3000"',
-  '"$HOME/.config/firstmate-3000"',
-];
+const OLDER_FOLDERS = ['"$HOME/Library/Application Support/gm-3000"', '"$HOME/.config/gm-3000"'];
 
 const say = (words: string) => `echo "$h ${PHONE_LINK_VERSION} ${words}"`;
 

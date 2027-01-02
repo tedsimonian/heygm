@@ -58,7 +58,7 @@ export function statusApi(context: string, workflow: string) {
         ...(target ? { target_url: target } : {}),
       }),
     // The plain list, filtered here: GitHub's search by result has answered no
-    // run while the plain list held passing ones (INF-850).
+    // run while the plain list held passing ones.
     passingRequests: async (branch: string) => {
       const read = (await call(
         "GET",

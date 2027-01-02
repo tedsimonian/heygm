@@ -20,7 +20,7 @@ import type { TypedWake } from "./wakes";
 import { queueAfter, watchTimedOut } from "./watchQueue";
 
 /**
- * How long a run watch reads one run before it wakes the crewmate that the
+ * How long a run watch reads one run before it wakes the helper that the
  * run is still going, not counting time the run waits in its CI's queue
  * while another run of the project runs; every watch ends by
  * `WATCH_LIMIT_MS` (`./watchQueue.ts`).
@@ -101,7 +101,7 @@ export function watchReadingOf(
 }
 
 /**
- * A watched run's reading for the checks cell (INF-594): the same run's
+ * A watched run's reading for the checks cell: the same run's
  * newer reading replaces the one shown, and so does a run the host started
  * at or after it; an older run leaves the newer one shown, and gives none.
  */
@@ -141,7 +141,7 @@ export function recordRunChecks(
 }
 
 /**
- * Keeps a run's failed jobs on the task's repair ledger (INF-688): a job a
+ * Keeps a run's failed jobs on the task's repair ledger: a job a
  * reading names failed is an observed failing head/check at the run's
  * version, so its diagnosis and rerun reservation need no pull request.
  */
@@ -201,8 +201,8 @@ export class RunWatcher {
        */
       newerRun?: (taskId: string, runId: number) => Promise<WorkflowRun | undefined>;
       /**
-       * The batch of the captain's approved changes a run checks, when the
-       * task is not one of its changes (INF-4574): absent where no batch is read.
+       * The batch of the person's approved changes a run checks, when the
+       * task is not one of its changes: absent where no batch is read.
        */
       batchOf?: (taskId: string, run: WorkflowRun) => RunBatchFacts | undefined;
       /**
@@ -238,7 +238,7 @@ export class RunWatcher {
           .filter((watch) => watch.nextAt <= now)
           .map((watch) =>
             this.pollRun(task.id, watch, now).catch((caught: unknown) => {
-              console.warn("[crew] run watch could not read a task:", caught);
+              console.warn("[studio] run watch could not read a task:", caught);
             }),
           ),
       ),
@@ -263,7 +263,7 @@ export class RunWatcher {
         read = await inTurn(this.host.read(taskId, watch.runId));
       } catch (caught) {
         if (!this.current(taskId, watch)) return;
-        // The host's rate limit is a wait, not a verdict (INF-2149): no read
+        // The host's rate limit is a wait, not a verdict: no read
         // before the time it named, and a minute or more, doubling while it
         // keeps refusing, as GitHub's rate-limit page asks.
         const resetAt = allowanceResetOf(caught);
@@ -301,13 +301,13 @@ export class RunWatcher {
         });
         return;
       }
-      // A close or a crewmate read during this request owns the newer facts.
+      // A close or a helper read during this request owns the newer facts.
       if (!this.current(taskId, watch)) return;
       this.waits.delete(waitKey(taskId, watch));
       // What this read observed: the checks cell at the read's own time and
       // any failed jobs for the repair ledger. An ordinary read saves them
-      // with its next read in one write (INF-2220); a read that wakes the
-      // crewmate saves them before the wake goes out.
+      // with its next read in one write; a read that wakes the
+      // helper saves them before the wake goes out.
       // Worked out as it is saved: another run's reading may land during a wait below.
       const observed = (): ChangeEvidenceUpdate => {
         const delivery = this.host.tasks.get(taskId)?.delivery;
@@ -422,7 +422,7 @@ export class RunWatcher {
     try {
       return await inTurn(this.host.newerRun(taskId, watch.runId));
     } catch (caught) {
-      console.warn("[crew] could not read whether a newer run replaced a cancelled one:", caught);
+      console.warn("[studio] could not read whether a newer run replaced a cancelled one:", caught);
       return undefined;
     }
   }
@@ -430,7 +430,7 @@ export class RunWatcher {
   /**
    * Moves a cancelled run's watch to the newer run in one write, so a restart
    * finds one watch or the other. A newer run that is watched already keeps
-   * its own watch, and one whose end the crewmate already heard starts none.
+   * its own watch, and one whose end the helper already heard starts none.
    */
   private moveOn(taskId: string, watch: RunWatch, newer: WorkflowRun, now: number): void {
     if (!this.current(taskId, watch)) return;
@@ -460,7 +460,7 @@ export class RunWatcher {
     if (!standing && !heard)
       this.host.tasks.note(
         taskId,
-        said("recordNoteCrewRunWatchStarted", { name: newer.name, run: String(newer.id) }),
+        said("recordNoteStudioRunWatchStarted", { name: newer.name, run: String(newer.id) }),
         { news: false },
       );
   }
@@ -468,7 +468,7 @@ export class RunWatcher {
   private noteStopped(taskId: string, watch: RunWatch): void {
     this.host.tasks.note(
       taskId,
-      said("recordNoteCrewRunWatchStopped", { name: watch.name, run: String(watch.runId) }),
+      said("recordNoteStudioRunWatchStopped", { name: watch.name, run: String(watch.runId) }),
       { news: false },
     );
   }
@@ -520,7 +520,7 @@ export class RunWatcher {
     this.noteStopped(taskId, watch);
   }
 
-  /** Every wake goes through here, so each names the run the crewmate asked about. */
+  /** Every wake goes through here, so each names the run the helper asked about. */
   private wake(
     taskId: string,
     watch: RunWatch,

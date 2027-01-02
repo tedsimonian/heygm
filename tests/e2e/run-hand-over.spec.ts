@@ -16,12 +16,12 @@ import { readSavedData } from "./savedData";
 
 /**
  * HeyGM started by a command at the one-time move (docs/run.md,
- * "Before it starts"; INF-5468's plan, piece 3: a new version "stops that
+ * "Before it starts"; a plan, piece 3: a new version "stops that
  * copy cleanly and carries on", and "The run command does the same"): the
- * built app as `<app> run` finds Firstmate 3000's folder held by an older
+ * built app as `<app> run` finds GM 3000's folder held by an older
  * copy's run, asks it to save and stop, brings the saved work over, and
  * starts fully from its own folder with no window and no question. Data: a
- * hermetic HOME (`runEnv`) whose Firstmate 3000 folder holds a
+ * hermetic HOME (`runEnv`) whose GM 3000 folder holds a
  * freshly made record with one task, and a stand-in older run - Node,
  * started under the older Linux program's name - that holds the folder by
  * Chromium's lock and saves and exits on the ordinary stop. The run has no
@@ -60,7 +60,7 @@ test.afterEach(() => {
     if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
 });
 
-/** Starts the older run under Firstmate 3000's Linux program name, and waits until it holds the folder. */
+/** Starts the older run under GM 3000's Linux program name, and waits until it holds the folder. */
 async function olderRun(from: string) {
   const dir = scratchDir("heygm-run-hand-over-older-");
   const script = join(dir, "older-run.cjs");
@@ -69,7 +69,7 @@ async function olderRun(from: string) {
   writeFileSync(log, "");
   const child = spawn(process.execPath, [script, from, log, "run"], {
     // The name the program check reads (`/proc/<pid>/cmdline`, src/core/folderMove/takeOver.ts).
-    argv0: join(dir, "firstmate-3000"),
+    argv0: join(dir, "gm-3000"),
     stdio: "ignore",
   });
   olderRuns.push(child);
@@ -88,8 +88,8 @@ test("a run takes over from an older copy's run, brings the saved work over, and
   const appData = env.XDG_CONFIG_HOME;
   if (!appData) throw new Error("runEnv should name XDG_CONFIG_HOME inside its HOME.");
   // A run from source with nothing isolating it opens the person's own folders, the release's.
-  const from = join(appData, userDataFolderOf("fm", "release"));
-  const to = join(appData, userDataFolderOf("inf", "release"));
+  const from = join(appData, userDataFolderOf("gm", "release"));
+  const to = join(appData, userDataFolderOf("gm", "release"));
   const db = openDatabase(from);
   seedTask(new TaskService({ db, strict: true }), {
     id: "older-task",
@@ -106,7 +106,7 @@ test("a run takes over from an older copy's run, brings the saved work over, and
   ran.child.kill("SIGTERM");
   expect(await ran.exited, ran.error()).toBe(0);
 
-  const names = { from: APP_IDENTITIES.fm.app.release, to: APP_IDENTITIES.inf.app.release };
+  const names = { from: APP_IDENTITIES.gm.app.release, to: APP_IDENTITIES.gm.app.release };
   const lines = ran.lines();
   expect(lines.slice(0, 4)).toEqual([
     m.handoverStoppingTitle({ from: names.from }),

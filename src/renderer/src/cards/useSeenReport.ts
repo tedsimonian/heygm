@@ -1,6 +1,6 @@
 import type { Card } from "@shared/cards";
 import { readsSeenUpdate } from "@shared/contractFeatures";
-import type { FirstmateApi } from "@shared/windowApi";
+import type { GmApi } from "@shared/windowApi";
 import { useEffect, useState } from "react";
 import { usePresence } from "../ambient/presence";
 import { useShellStore } from "../app/store";
@@ -21,7 +21,7 @@ function frameFocusNotice(event: MessageEvent): boolean {
 }
 
 /**
- * INF-7038's plan, Part 1: a touch this long before an update drew still
+ * A plan, Part 1: a touch this long before an update drew still
  * counts as someone being there to see it.
  */
 export const TOUCHED_BEFORE_MS = 10_000;
@@ -121,7 +121,7 @@ const windowTouches: Touches = {
 export async function reportDrawnUpdate(
   card: Pick<Card, "id" | "offerId" | "lifecycleId" | "currentUpdateId">,
   readsUpdate: boolean,
-  reporter: Pick<FirstmateApi["cards"], "seen" | "seenUpdate">,
+  reporter: Pick<GmApi["cards"], "seen" | "seenUpdate">,
 ): Promise<void> {
   if (readsUpdate) {
     if (card.lifecycleId && card.currentUpdateId)
@@ -134,7 +134,7 @@ export async function reportDrawnUpdate(
 /**
  * How long a sighting the owner did not take waits before it goes again: each
  * wait in turn, then the last one for as long as the update stays drawn in
- * front (INF-13019: a failed sighting left the shown card new for good).
+ * front (a failed sighting left the shown card new for good).
  */
 export const SEEN_RETRY_MS = [2_000, 5_000, 15_000, 30_000] as const;
 
@@ -182,7 +182,7 @@ async function sendSighting(
       : viewReads;
   if (!still()) return;
   const { id, lifecycleId, currentUpdateId } = card;
-  // INF-4541: the sighting reads at once (the intent table's `seen`), so "N new" walks on
+  // The sighting reads at once (the intent table's `seen`), so "N new" walks on
   // before the owner's mark comes back; one the owner did not take leaves the card new.
   const intent =
     reads && lifecycleId && currentUpdateId
@@ -215,7 +215,7 @@ export function useSeenReport(card: Card | undefined, drawn: boolean): (() => vo
   const canReport = mac?.role !== "view" || mac.readOnly === null;
   const reachable = canReport && (mac?.role !== "view" || mac.contact === "in-reach");
   // A view knows from its home's welcome (docs/view.md, "What the cards there read"), so a
-  // sighting there is one request; the first mate's own computer asks its own first mate.
+  // sighting there is one request; the GM's own computer asks its own GM.
   const viewReads = mac?.role === "view" ? mac.seenUpdates === true : null;
   useEffect(() => {
     const update = () => setPresent(windowPresent());

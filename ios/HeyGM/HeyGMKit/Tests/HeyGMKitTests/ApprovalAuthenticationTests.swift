@@ -3,7 +3,7 @@ import LocalAuthentication
 import Testing
 @testable import HeyGMKit
 
-/// INF-1109: the captain asks for the native error in a failed approval journey, never a successful refusal.
+/// The person asks for the native error in a failed approval journey, never a successful refusal.
 struct ApprovalAuthenticationTests {
     @Test func isolatedRefusalKeepsTheObservedNativeFailure() throws {
         // The earlier retained native failure was LAError -1000: UI activation timed out after 5 seconds.

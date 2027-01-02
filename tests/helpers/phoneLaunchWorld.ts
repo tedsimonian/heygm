@@ -1,10 +1,10 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { joinHome } from "@core/helper/join";
-import { type HelperRun, startHelper } from "@core/helper/run";
 import type { Core } from "@core/index";
 import type { EmittedAction } from "@core/session/tools";
 import { seedTask } from "@core/tasks/seedTask";
+import { joinHome } from "@core/workMode/join";
+import { startWorkMode, type WorkModeRun } from "@core/workMode/run";
 import { DEVICE_SETUP_ACTIONS, deviceSetupCardId } from "@shared/deviceSetup";
 import type { PersonalSnapshot } from "@shared/personal/manifest";
 import { MOCK_PROVIDER_ID } from "../e2e/mockModels";
@@ -16,7 +16,7 @@ import { scratchDir } from "./scratchDirs";
 /**
  * The App Store pictures' computer (docs/ios.md, "The pictures"): the launch video's made-up work, as the website's
  * launch recordings stage it, on the phone check's disposable test home. Everything here is invented: a launch with
- * eight crewmates, a game's weekend playtest, a seed shop's returns, a plant shop's Monday sales report and a running
+ * eight helpers, a game's weekend playtest, a seed shop's returns, a plant shop's Monday sales report and a running
  * club's panel. Nothing reaches a real project, account or sign-in.
  */
 
@@ -43,7 +43,7 @@ export const LAUNCH_MODELS = [
 type LaunchModel = (typeof LAUNCH_MODELS)[number]["id"];
 
 /** The eight launch tasks and their models, in the order the launch recording starts them. */
-const LAUNCH_CREW: {
+const LAUNCH_STUDIO: {
   id: string;
   title: string;
   model: LaunchModel;
@@ -59,7 +59,7 @@ const LAUNCH_CREW: {
   { id: "support", title: "Brief the support team", model: "grok-4.7", on: "Linux VPS" },
 ];
 
-/** What each crewmate is doing now, the line its summary shows. */
+/** What each helper is doing now, the line its summary shows. */
 const NOW: Record<string, string> = {
   social: "Writing the second post, about the helpers working while you sleep.",
 };
@@ -79,10 +79,10 @@ const question = (
   options: { value: string; label: string; recommended?: boolean }[],
 ) =>
   [
-    `<fieldset data-inf-options-only><legend>${legend}</legend>`,
+    `<fieldset data-gm-options-only><legend>${legend}</legend>`,
     ...options.map(
       (o) =>
-        `<label><input type="radio" name="${name}" value="${o.value}" required${o.recommended ? " data-inf-recommended" : ""}> ${o.label}</label>`,
+        `<label><input type="radio" name="${name}" value="${o.value}" required${o.recommended ? " data-gm-recommended" : ""}> ${o.label}</label>`,
     ),
     "</fieldset>",
   ].join("");
@@ -306,14 +306,14 @@ export function phoneLaunchWorld(
   const cards = core.services.supervisor.cards;
   const card: Record<string, string> = {};
   const computers: Record<string, string> = {};
-  const helpers: HelperRun[] = [];
+  const helpers: WorkModeRun[] = [];
   const showOnly = async (shown: string[]) => {
     // Joining leaves its own note, which no picture shows: only the launch's cards stay.
     const launchCards = new Set(Object.values(card));
-    for (const other of await core.dispatch("inf:cards:list", []))
-      if (!launchCards.has(other.id)) await core.dispatch("inf:cards:close", [other.id]);
+    for (const other of await core.dispatch("gm:cards:list", []))
+      if (!launchCards.has(other.id)) await core.dispatch("gm:cards:close", [other.id]);
     for (const [name, id] of Object.entries(card))
-      await core.dispatch("inf:cards:minimize", [id, !shown.includes(name)]);
+      await core.dispatch("gm:cards:minimize", [id, !shown.includes(name)]);
     cards.flushBroadcast();
   };
   return {
@@ -324,18 +324,14 @@ export function phoneLaunchWorld(
     /** Everything but the other computers, before the phone joins, so its first read shows the launch. */
     async seed() {
       // Withdrawn by its author: a Got it would put the test home's own note in the conversation above the ask, and a
-      // note only put aside still waits on the captain in Tasks.
-      for (const open of await core.dispatch("inf:cards:list", []))
-        cards.close(
-          open.id,
-          { kind: "firstmate" },
-          "The launch pictures show only the launch's work.",
-        );
+      // note only put aside still waits on the person in Tasks.
+      for (const open of await core.dispatch("gm:cards:list", []))
+        cards.close(open.id, { kind: "gm" }, "The launch pictures show only the launch's work.");
       for (const open of tasks.list())
         if (open.status !== "done" && open.status !== "dropped")
           tasks.close(open.id, { status: "dropped", reason: "cancelled", actor: "host" });
       const repo = async (project: { name: string; key: string }) =>
-        (await core.dispatch("inf:repos:setup", [{ kind: "init", ...project }])).repo.id;
+        (await core.dispatch("gm:repos:setup", [{ kind: "init", ...project }])).repo.id;
       const repos = {
         launch: await repo(PROJECTS.launch),
         game: await repo(PROJECTS.game),
@@ -345,24 +341,24 @@ export function phoneLaunchWorld(
       const model = (id: LaunchModel) => ({ provider: MOCK_PROVIDER_ID, id });
       const modelName = (id: LaunchModel) => LAUNCH_MODELS.find((each) => each.id === id)?.name;
 
-      // The ask the launch video opens on, and the first mate's line beside it.
+      // The ask the launch video opens on, and the GM's line beside it.
       const ask = tasks.capture.openAsk({ id: "launch-ask", text: LAUNCH_ASK });
       tasks.capture.setAskReply(ask.id, { text: LAUNCH_REPLY });
 
-      for (const crewmate of LAUNCH_CREW) {
-        const id = `launch-${crewmate.id}`;
+      for (const helper of LAUNCH_STUDIO) {
+        const id = `launch-${helper.id}`;
         seedTask(tasks, {
           id,
-          title: crewmate.title,
-          goal: `${crewmate.title} for our launch.`,
+          title: helper.title,
+          goal: `${helper.title} for our launch.`,
           status: "running",
           repoId: repos.launch,
-          model: model(crewmate.model),
+          model: model(helper.model),
         });
-        tasks.noteProgress(id, NOW[crewmate.id] ?? `${crewmate.title}.`);
+        tasks.noteProgress(id, NOW[helper.id] ?? `${helper.title}.`);
       }
 
-      // The deck: three crewmates of the game project, each waiting on its card.
+      // The deck: three helpers of the game project, each waiting on its card.
       for (const each of DECK) {
         const id = `launch-deck-${each.id}`;
         seedTask(tasks, {
@@ -372,13 +368,13 @@ export function phoneLaunchWorld(
           repoId: repos.game,
           model: model("claude-opus-5.5"),
         });
-        card[each.id] = cards.emitCrewmateCard(
+        card[each.id] = cards.emitHelperCard(
           id,
           { id: each.id, title: each.title, body: each.body, actions: each.actions },
           each.task,
           modelName("claude-opus-5.5"),
         );
-        cards.closeOut({ kind: "crewmate", taskId: id }, "idle");
+        cards.closeOut({ kind: "helper", taskId: id }, "idle");
       }
 
       // The returns merge card, the launch video's rigor part: its risk, its proof picture and its map of order states.
@@ -390,7 +386,7 @@ export function phoneLaunchWorld(
         repoId: repos.shop,
         model: model("claude-opus-5.5"),
       });
-      const media = join(userData, "crewmates", returns, "cards");
+      const media = join(userData, "helpers", returns, "cards");
       mkdirSync(media, { recursive: true });
       const before = `${returns}-${"d".repeat(32)}.png`;
       const after = `${returns}-${"e".repeat(32)}.png`;
@@ -398,7 +394,7 @@ export function phoneLaunchWorld(
       copyFileSync(join(FIXTURES, "order-before.png"), join(media, before));
       copyFileSync(join(FIXTURES, "order-after.png"), join(media, after));
       const map = readFileSync(join(FIXTURES, "map-data.json"), "utf8");
-      card.rigor = cards.emitCrewmateCard(
+      card.rigor = cards.emitHelperCard(
         returns,
         {
           id: "returns-merge",
@@ -430,9 +426,9 @@ export function phoneLaunchWorld(
         "Let shoppers return an order",
         modelName("claude-opus-5.5"),
       );
-      cards.closeOut({ kind: "crewmate", taskId: returns }, "idle");
+      cards.closeOut({ kind: "helper", taskId: returns }, "idle");
 
-      // The Monday sales report, the launch video's automation part: a rule's crewmate brought it back.
+      // The Monday sales report, the launch video's automation part: a rule's helper brought it back.
       const report = "launch-sales";
       seedTask(tasks, {
         id: report,
@@ -441,13 +437,13 @@ export function phoneLaunchWorld(
         repoId: repos.plants,
         model: model("claude-opus-5.5"),
       });
-      card.automation = cards.emitCrewmateCard(
+      card.automation = cards.emitHelperCard(
         report,
         { title: "Monday morning sales report", body: SALES_BODY, actions: [], answering: true },
         "Weekly sales report",
         modelName("claude-opus-5.5"),
       );
-      cards.closeOut({ kind: "crewmate", taskId: report }, "idle");
+      cards.closeOut({ kind: "helper", taskId: report }, "idle");
 
       // The running club's panel, built as the computer builds a person's own panel.
       Object.assign(frameLib.pins, (await buildPanelLibrary(frameLib.dir)).pins);
@@ -462,7 +458,7 @@ export function phoneLaunchWorld(
         core,
         async () =>
           (
-            (await core.dispatch("inf:plugins:personal:list", [])) as PersonalSnapshot
+            (await core.dispatch("gm:plugins:personal:list", [])) as PersonalSnapshot
           ).extensions.some(
             (extension) => extension.id === RUNS_PANEL_ID && Boolean(extension.frame),
           ),
@@ -470,7 +466,7 @@ export function phoneLaunchWorld(
       );
       await showOnly([]);
       return {
-        crew: LAUNCH_CREW.map((each) => each.title),
+        studio: LAUNCH_STUDIO.map((each) => each.title),
         deck: DECK.map((each) => each.title),
         panel: RUNS_PANEL_TITLE,
       };
@@ -482,12 +478,12 @@ export function phoneLaunchWorld(
         return await this.stage((await body()).trim() as LaunchStage);
       return undefined;
     },
-    /** One picture's stage: the cards it shows, and for the vendor picture the other two computers and their crew. */
+    /** One picture's stage: the cards it shows, and for the vendor picture the other two computers and their studio. */
     async stage(stage: LaunchStage) {
       if (stage === "vendor") {
         for (const name of LAUNCH_COMPUTERS) {
           if (computers[name]) continue;
-          const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+          const invitation = await core.dispatch("gm:devices:invite", [{ kind: "mac" }]);
           await ready();
           // A real computer's run of HeyGM, joined by the link and kept running, so the home has it in reach.
           const dataDir = scratchDir("heygm-launch-computer-");
@@ -496,11 +492,11 @@ export function phoneLaunchWorld(
             platform: name === "Linux VPS" ? "linux" : "win32",
             dataDir,
             io: { say: () => {}, ask: async () => "yes" },
-            device: { name, user: { name: "crew", uid: 502 } },
+            device: { name, user: { name: "studio", uid: 502 } },
             timeoutMs: 10_000,
           });
           if (!joined.ok) throw new Error(joined.reason);
-          const started = startHelper({ dataDir, say: () => {} });
+          const started = startWorkMode({ dataDir, say: () => {} });
           if (!started.ok) throw new Error(`${name} did not start: ${started.reason}`);
           helpers.push(started.run);
           const grant = joined.grant;
@@ -509,7 +505,7 @@ export function phoneLaunchWorld(
         await heard(
           core,
           async () => {
-            const reach = await core.dispatch("inf:computers:presence", []);
+            const reach = await core.dispatch("gm:computers:presence", []);
             return LAUNCH_COMPUTERS.every((name) =>
               reach.some((computer) => computer.name === name && computer.inReach),
             );
@@ -527,16 +523,16 @@ export function phoneLaunchWorld(
           "The other computers never raised their setup cards",
         );
         for (const name of LAUNCH_COMPUTERS) {
-          const deferred = await core.dispatch("inf:cards:act", [
+          const deferred = await core.dispatch("gm:cards:act", [
             deviceSetupCardId(computers[name] as string),
             DEVICE_SETUP_ACTIONS.notNow,
             "chrome",
           ]);
           if (deferred.refusal) throw new Error(deferred.refusal);
         }
-        for (const crewmate of LAUNCH_CREW)
-          if (crewmate.on)
-            tasks.placement.setDevice(`launch-${crewmate.id}`, computers[crewmate.on] as string);
+        for (const helper of LAUNCH_STUDIO)
+          if (helper.on)
+            tasks.placement.setDevice(`launch-${helper.id}`, computers[helper.on] as string);
         // The phone shows the two newest rounds, and each Not now is one: two later messages keep them off the screen.
         for (const [id, text, reply] of [
           ["launch-ask-again", LAUNCH_ASK, LAUNCH_REPLY],
@@ -565,7 +561,7 @@ export function phoneLaunchWorld(
 }
 
 /** Readies the test home for the launch pictures before its core starts, and gives back the stand-in provider's models
- * with the launch video's names added, so each crewmate's model reads as it does there. */
+ * with the launch video's names added, so each helper's model reads as it does there. */
 export function prepareLaunchHome(models: {
   providers: Record<string, { models: { id: string; name: string }[] }>;
 }) {

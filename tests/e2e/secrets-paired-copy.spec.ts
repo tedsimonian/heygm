@@ -29,11 +29,11 @@ async function openSecrets(page: Page) {
   return { section, row };
 }
 
-// INF-7970 part 3: only the enrolled window confirms and receives the value.
+// Only the enrolled window confirms and receives the value.
 // Two isolated Electron apps exercise the authenticated link, real P-256 signing,
 // protected storage and the Settings controls; only authentication and clipboard
 // are stand-ins. The receiving writer, the home journal and the DOM are the oracles.
-test("an enrolled Mac copies to its own clipboard and the first mate names it in history", {
+test("an enrolled Mac copies to its own clipboard and the GM names it in history", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   const testInfo = test.info();

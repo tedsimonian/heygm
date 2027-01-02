@@ -32,7 +32,7 @@ const ENTRA = {
 };
 
 describe("the organization's rules in a task's browser", () => {
-  it("refuses a crewmate's open of a blocked address and names the organization", async () => {
+  it("refuses a helper's open of a blocked address and names the organization", async () => {
     const h = withRules({ blocked: ["example.com/admin"] });
     const browser = h.browsers.forTask("t1");
     const refused = await browser.navigate({ url: "https://example.com/admin" });
@@ -56,7 +56,7 @@ describe("the organization's rules in a task's browser", () => {
     );
   });
 
-  it("marks a page that rests on a blocked address, and tells the crewmate after the captain's return", async () => {
+  it("marks a page that rests on a blocked address, and tells the helper after the person's return", async () => {
     const h = withRules({});
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: "https://example.com/" });
@@ -84,7 +84,7 @@ describe("the organization's rules in a task's browser", () => {
     expect(page.opened.headers?.("https://example.com/")).toEqual([]);
   });
 
-  it("with downloads off, saves nothing and tells the crewmate why", async () => {
+  it("with downloads off, saves nothing and tells the helper why", async () => {
     const h = withRules({ downloadsOff: true });
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: "https://example.com/" });
@@ -134,7 +134,7 @@ describe("the organization's rules in a task's browser", () => {
     expect(h.pages).toHaveLength(0);
   });
 
-  it("with Open over http removed, says so on the fact and refuses the captain's http address", async () => {
+  it("with Open over http removed, says so on the fact and refuses the person's http address", async () => {
     const h = withRules({ httpLocked: true });
     await h.browsers.forTask("t1").navigate({ url: "https://example.com/" });
     const page = h.pages[0] as FakePage;
@@ -147,10 +147,10 @@ describe("the organization's rules in a task's browser", () => {
       ok: false,
       text: "neverssl.com did not answer over https, and your organization does not let task browsers open websites over plain http.",
     };
-    expect(await h.browsers.captainInput("t1", { kind: "open", url: "neverssl.com" })).toEqual(
+    expect(await h.browsers.personInput("t1", { kind: "open", url: "neverssl.com" })).toEqual(
       locked,
     );
-    expect(await h.browsers.captainInput("t1", { kind: "http", url: "neverssl.com" })).toEqual(
+    expect(await h.browsers.personInput("t1", { kind: "http", url: "neverssl.com" })).toEqual(
       locked,
     );
     expect(page.effects).not.toContain("load http://neverssl.com/");

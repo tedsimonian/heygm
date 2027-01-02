@@ -3,7 +3,7 @@ import type { InvokeResponse } from "@shared/ipc";
 import type { StandbyViews } from "@shared/standby";
 import { useEffect, useState } from "react";
 
-type SavedAddresses = InvokeResponse<"inf:standby:saved-addresses">;
+type SavedAddresses = InvokeResponse<"gm:standby:saved-addresses">;
 
 /** Reads the selected copy's kept record at home, never its listener or its current network. */
 export function TakeoverAddresses({
@@ -38,7 +38,7 @@ export function TakeoverAddresses({
     [null, m.settingsDevicesOtherAddress()],
   ] as const;
   return (
-    <div className="fm-device-address-details" data-device-saved-addresses="">
+    <div className="gm-device-address-details" data-device-saved-addresses="">
       <div>{m.settingsDevicesTakeoverAddress()}</div>
       <dl>
         {groups.map(([network, title]) => {

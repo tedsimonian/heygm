@@ -16,7 +16,7 @@ import {
  * that takes the next step, with at most one more control beside it. While
  * it offers a version not yet being installed, that control is Check for
  * updates, since a newer version may be out, and the version in the line
- * opens its release page (INF-3405, the captain's direction B). The
+ * opens its release page (the person's direction B). The
  * Version row in Settings → General and the top-right update notice both
  * draw it (UpdateStepView.tsx), so the words and the button sit together and
  * agree wherever a person looks. It reads only the typed status the core

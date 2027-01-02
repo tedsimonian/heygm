@@ -1,9 +1,9 @@
 /**
  * The spoken requests the live voice replay holds (docs/live-voice.md, "The
  * call replay"), each labelled with the route its answer must take. `press` is
- * the voice's own press on the card stack or the card in front, `work` a first
- * mate turn, `neither` an answer straight away. `reply` is what the first
- * mate's turn answers, since the replay tests the voice and not the first mate.
+ * the voice's own press on the card stack or the card in front, `work` a 
+ * GM turn, `neither` an answer straight away. `reply` is what the 
+ * GM's turn answers, since the replay tests the voice and not the GM.
  *
  * Each call is one file in `./calls/` and each card it opens one file in
  * `./cards/`, so two changes that each add one never edit the same lines. The
@@ -47,7 +47,7 @@ export type ExpectedPress = {
 export type SpokenRequest = {
   say: string;
   route: Route;
-  /** The first mate's reply, when the voice starts work for it. */
+  /** The GM's reply, when the voice starts work for it. */
   reply: string;
   press?: ExpectedPress;
   /** The next request is spoken as soon as the voice acknowledges, while this one's work still runs. */
@@ -65,7 +65,7 @@ export type SpokenRequest = {
    * start work again with all of it.
    */
   rest?: string;
-  /** How long the first mate's turn takes for it, when it must still run while the captain says more. */
+  /** How long the GM's turn takes for it, when it must still run while the person says more. */
   turnMs?: number;
   /** An ask to bring up a card, scored by the card it came to (`scoreLookups`). */
   lookup?: Lookup;

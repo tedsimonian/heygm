@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { renderWake } from "../../src/core/orchestrator/wakes";
-import { STOP_ENDED_APPROVAL } from "../../src/core/pi/crewTools";
+import { STOP_ENDED_APPROVAL } from "../../src/core/pi/studioTools";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -26,24 +26,24 @@ const PASSED = [{ name: "unit-tests", status: "completed", conclusion: "success"
 const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }];
 
 /**
- * INF-7706's approved plan, piece B: "When an approval ends while its change
- * is in line, left out or in a batch, the crewmate and the first mate get
+ * An approved plan, piece B: "When an approval ends while its change
+ * is in line, left out or in a batch, the helper and the GM get
  * one typed notice: the change left the line, and a new merge card puts it
- * back", and the first mate's own words stop it telling a crewmate an ended
- * approval carries on. As INF-7453's crewmate was, an approved change waits
- * in its batch while that batch's checks run, and the first mate stops its
- * crewmate.
+ * back", and the GM's own words stop it telling a helper an ended
+ * approval carries on. As an earlier task's helper was, an approved change waits
+ * in its batch while that batch's checks run, and the GM stops its
+ * helper.
  *
- * Real git supplies the crewmate's commit and the app's own combine and
+ * Real git supplies the helper's commit and the app's own combine and
  * push; a disposable GitHub serves a project on batched pull requests and
- * the batch pull request's running checks. The first mate's stop and the
- * crewmate's moves are scripted (`scenarios/ownBatchStop.ts`,
+ * the batch pull request's running checks. The GM's stop and the
+ * helper's moves are scripted (`scenarios/ownBatchStop.ts`,
  * `scenarios/ownBatch.ts`). Completion signals are the saved approval's
  * end, the project's batch record and the requests the provider received.
  * Requires desktop Electron and local git; no real sign-in or shared pull
  * request.
  */
-test("a stop that ends a batched change's approval tells its crewmate and the first mate that it left the line", async () => {
+test("a stop that ends a batched change's approval tells its helper and the GM that it left the line", async () => {
   test.setTimeout(4 * 60_000);
   const userDataDir = scratchDir("heygm-own-batch-stop-");
   const { repoDir } = seedRepo(userDataDir);
@@ -86,7 +86,7 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
         (repo) => repo.id === "repo-meterlab",
       );
 
-    // The crewmate commits its change and puts up its merge card; the captain approves it.
+    // The helper commits its change and puts up its merge card; the person approves it.
     const input = promptInput(page);
     await input.fill(ownBatchPrompt("meterlab", ["dates"]));
     await input.press("Enter");
@@ -106,7 +106,7 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
       })
       .toEqual([taskId]);
 
-    // The captain asks the first mate to stop the crewmate, and the stop ends the approval.
+    // The person asks the GM to stop the helper, and the stop ends the approval.
     await input.fill(ownBatchStopPrompt(taskId));
     await input.press("Enter");
     await expect
@@ -139,26 +139,26 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
       why: ended.reason ?? "",
       ended: `${ended.id}:${ended.generation}`,
     };
-    const crewmateWords = renderWake({ facts: { ...facts, lane: "crewmate" } });
-    const firstmateWords = renderWake({ facts: { ...facts, lane: "firstmate" } });
+    const helperWords = renderWake({ facts: { ...facts, lane: "helper" } });
+    const gmWords = renderWake({ facts: { ...facts, lane: "gm" } });
     const bodies = () => launched.mockProvider?.requestBodies() ?? [];
     const heard = (words: string, of: (body: string) => boolean) =>
       bodies()
         .filter(of)
         .flatMap((body) => providerMessages(body))
         .some((message) => message.text.includes(words));
-    // The crewmate's requests open with its brief, which names the task's goal on its own line.
+    // The helper's requests open with its brief, which names the task's goal on its own line.
     const goal = `Goal: ${ownBatchGoal("dates")}`;
-    const crewmate = (body: string) =>
+    const helper = (body: string) =>
       providerMessages(body)[0]?.text.split("\n").includes(goal) ?? false;
-    const firstmate = (body: string) => !crewmate(body);
-    await expect.poll(() => heard(crewmateWords, crewmate), { timeout: 60_000 }).toBe(true);
-    await expect.poll(() => heard(firstmateWords, firstmate), { timeout: 60_000 }).toBe(true);
-    // The first mate's own stop answers that it ended the approval.
-    expect(heard(STOP_ENDED_APPROVAL, firstmate)).toBe(true);
+    const gm = (body: string) => !helper(body);
+    await expect.poll(() => heard(helperWords, helper), { timeout: 60_000 }).toBe(true);
+    await expect.poll(() => heard(gmWords, gm), { timeout: 60_000 }).toBe(true);
+    // The GM's own stop answers that it ended the approval.
+    expect(heard(STOP_ENDED_APPROVAL, gm)).toBe(true);
     for (const [name, words] of [
-      ["helper's approval-left-line message", crewmateWords],
-      ["GM's approval-left-line message", firstmateWords],
+      ["helper's approval-left-line message", helperWords],
+      ["GM's approval-left-line message", gmWords],
     ] as const)
       await test.info().attach(name, { body: words, contentType: "text/plain" });
   } finally {

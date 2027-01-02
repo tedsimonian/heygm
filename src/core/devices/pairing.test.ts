@@ -29,7 +29,7 @@ import type { DevicePairing } from "./pairing";
 describe("device pairing", () => {
   const pairingAt = pairingFixture();
 
-  // INF-64 piece 2: first-phone discovery must track the actual invitation's lifetime.
+  // First-phone discovery must track the actual invitation's lifetime.
   it("offers phone discovery only for unspent direct invitations, until Stop or expiry", () => {
     const { pairing, clock } = pairingAt();
     const seen: boolean[] = [];
@@ -166,7 +166,7 @@ describe("device pairing", () => {
     ]);
   });
 
-  // INF-4260's plan, piece 10 (the captain: "Yes, as part of piece 10"): a
+  // A plan, piece 10 (the person: "Yes, as part of piece 10"): a
   // second Windows account on the home's own PC runs its work, and the home's
   // own account, which Windows names by its identifier, is refused.
   it("refuses work run as the home's own Windows account on this PC, and lets another account join", () => {
@@ -214,7 +214,7 @@ describe("device pairing", () => {
       ok: true,
       grant: { kind: "mac" },
     });
-    // On this Mac: Firstmate at a second app's first launch only controls,
+    // On this Mac: GM at a second app's first launch only controls,
     // whoever runs it; its work mode as another user only runs work, and as
     // the home's own user is refused, keeping the link.
     const here = { from: "127.0.0.1" } as const;
@@ -246,7 +246,7 @@ describe("device pairing", () => {
       { name: "Second app", window: true },
       { name: "MacBook Pro", window: false },
     ]);
-    // A Mac says its user; Firstmate at its first launch takes no link for another user.
+    // A Mac says its user; GM at its first launch takes no link for another user.
     expect(
       pairing.claim(
         {
@@ -254,7 +254,7 @@ describe("device pairing", () => {
           kind: "mac",
           name: "X",
         },
-        shown(createKeyIdentity("Firstmate device")),
+        shown(createKeyIdentity("GM device")),
       ),
     ).toMatchObject({ ok: false, refused: "malformed" });
     expect(
@@ -264,8 +264,8 @@ describe("device pairing", () => {
     ).toMatchObject({ ok: false, refused: "kind" });
   });
 
-  // The several first mates plan (docs/devices.md, "A computer that only
-  // controls"): a computer that hosts its own first mate or runs work for
+  // The several GMs plan (docs/devices.md, "A computer that only
+  // controls"): a computer that hosts its own GM or runs work for
   // another joins with a link made for a Mac as one that only controls.
   it("joins a computer that says it only controls as one, and refuses a field it does not know before spending the link", () => {
     const { pairing } = pairingAt();
@@ -277,7 +277,7 @@ describe("device pairing", () => {
       user: { name: "sam", uid: HOME_UID },
       window: true,
     };
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     // An older home knows no `controls`: its strict request refuses a field it does not
     // know, as this one refuses one it does not, and the link stays for the join as before.
     expect(pairing.claim({ ...body, later: true }, shown(device))).toMatchObject({
@@ -297,7 +297,7 @@ describe("device pairing", () => {
     ).toMatchObject({ ok: true, grant: { kind: "mac" } });
   });
 
-  // INF-4260 piece 9: a Windows PC joins with its window and says its security
+  // A Windows PC joins with its window and says its security
   // identifier in place of a user number. Piece 10: it then runs work too, as
   // a Mac that joined by its window does ("A PC joined as a window can also
   // run work, with no new link").
@@ -313,7 +313,7 @@ describe("device pairing", () => {
           window: true,
           system: "windows",
         },
-        shown(createKeyIdentity("Firstmate device")),
+        shown(createKeyIdentity("GM device")),
       );
     const kunChen = { name: "Kun Chen", sid: "S-1-5-21-3623811015-3361044348-30300820-1001" };
     expect(windowsClaim(kunChen)).toMatchObject({ ok: true, grant: { kind: "mac" } });
@@ -327,7 +327,7 @@ describe("device pairing", () => {
     });
   });
 
-  // INF-64 piece 1: a phone joins as a view whichever link it used, so it is never under Runs on.
+  // A phone joins as a view whichever link it used, so it is never under Runs on.
   it("joins a phone as a view by a link for a Mac or an older view, never as a computer that runs work", () => {
     const { pairing } = pairingAt();
     const phoneClaim = (
@@ -439,7 +439,7 @@ describe("device pairing", () => {
 
   it("keeps the kind of a computer that finds this Mac again with a link for a Mac", () => {
     const { pairing } = pairingAt();
-    const mini = createKeyIdentity("Firstmate device");
+    const mini = createKeyIdentity("GM device");
     const joined = claimWith(pairing, pairing.invite({ kind: "work" }).link, "work", "Mini", mini);
     expect(joined).toMatchObject({ ok: true, grant: { kind: "work" } });
     const again = pairing.claim(
@@ -456,7 +456,7 @@ describe("device pairing", () => {
     expect(again).toMatchObject({ ok: true, grant: { kind: "work" } });
     expect(pairing.list()).toEqual([expect.objectContaining({ name: "Mini", kind: "work" })]);
     // One that only controls never finds this Mac with a link for one that runs work.
-    const air = createKeyIdentity("Firstmate device");
+    const air = createKeyIdentity("GM device");
     claimWith(pairing, pairing.invite({ kind: "view" }).link, "view", "Air", air);
     expect(
       pairing.claim(
@@ -525,7 +525,7 @@ describe("device pairing", () => {
     expect(joined).toEqual([{ name: "MacBook Air", listed: 1 }]);
   });
 
-  // INF-1156 accepted option A: phone-only preference, with every local fallback retained.
+  // Phone-only preference, with every local fallback retained.
   it("prefers private addresses only for phone invitations and falls back locally", () => {
     let interfaces = { en0: [iface("192.168.1.20")], utun4: [iface("100.101.7.3")] };
     const { pairing } = pairingAt(undefined, undefined, { interfaces: () => interfaces });
@@ -550,7 +550,7 @@ describe("device pairing", () => {
     });
   });
 
-  // INF-1909: a Mac with nine private addresses and a local name showed "Too big: expected array
+  // A Mac with nine private addresses and a local name showed "Too big: expected array
   // to have <=8 items" on "also" instead of a phone code. A link carries what its readers take,
   // in preference order; the rest reach the device in its welcome.
   it("makes a link on a Mac with more addresses than a link carries", () => {
@@ -700,7 +700,7 @@ describe("device pairing", () => {
     expect(heard).toEqual([null]);
 
     // A new address beside the one in use is told too, so Devices can offer it;
-    // the captain's choice of it is told once, by the choice.
+    // the person's choice of it is told once, by the choice.
     interfaces = { en0: [iface("192.168.65.77")], utun4: [iface("100.101.7.3")] };
     look();
     look();
@@ -732,7 +732,7 @@ describe("device pairing", () => {
     expect(at({ kind: "view" })).toBe(`192.168.1.20:${CONNECTION_PORT}`);
   });
 
-  it("lets a command read an open work link to get Firstmate, without spending it", () => {
+  it("lets a command read an open work link to get GM, without spending it", () => {
     const { pairing, clock } = pairingAt();
     const work = pairing.invite({ kind: "work" });
     const code = parsePairingLink(work.link).code;
@@ -751,20 +751,20 @@ describe("device pairing", () => {
     expect(pairing.opened({ code: parsePairingLink(late.link).code })).toBe("expired");
   });
 
-  it("lets a computer that runs work on its list get Firstmate by its own key to update, and nobody else", () => {
+  it("lets a computer that runs work on its list get GM by its own key to update, and nobody else", () => {
     const { pairing } = pairingAt();
-    const mini = createKeyIdentity("Firstmate device");
+    const mini = createKeyIdentity("GM device");
     expect(
       claimWith(pairing, pairing.invite({ kind: "work" }).link, "work", "Mac mini", mini),
     ).toMatchObject({ ok: true });
-    const air = createKeyIdentity("Firstmate device");
+    const air = createKeyIdentity("GM device");
     expect(
       claimWith(pairing, pairing.invite({ kind: "view" }).link, "view", "MacBook Air", air),
     ).toMatchObject({ ok: true });
     expect(pairing.opened({}, shown(mini))).toBeNull();
-    // A Mac that controls this Firstmate runs no work to update.
+    // A Mac that controls this GM runs no work to update.
     expect(pairing.opened({}, shown(air))).toBe("kind");
-    expect(pairing.opened({}, shown(createKeyIdentity("Firstmate device")))).toBe("unknown");
+    expect(pairing.opened({}, shown(createKeyIdentity("GM device")))).toBe("unknown");
     expect(pairing.opened({}, shown(null))).toBe("unknown");
     expect(pairing.opened({})).toBe("unknown");
     const [listed] = pairing.list().filter((device) => device.kind === "work");
@@ -777,7 +777,7 @@ describe("device pairing", () => {
     const { pairing, dir, clock } = pairingAt(undefined, undefined, {
       onJoined: (device, _found, again) => told.push({ name: device.name, again }),
     });
-    const key = createKeyIdentity("Firstmate device");
+    const key = createKeyIdentity("GM device");
     const findAgain = (link: string, device: KeyIdentity) =>
       pairing.claim(
         {
@@ -830,7 +830,7 @@ describe("device pairing", () => {
     expect(told.at(-1)).toEqual({ name: "Mac mini", again: false });
     // A key that was never on the list hears the same.
     expect(
-      findAgain(pairing.invite({ kind: "work" }).link, createKeyIdentity("Firstmate device")),
+      findAgain(pairing.invite({ kind: "work" }).link, createKeyIdentity("GM device")),
     ).toMatchObject({ ok: false, refused: "removed" });
   });
 });

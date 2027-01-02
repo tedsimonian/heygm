@@ -4,7 +4,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-136 #5/#8. App-hosted tests use only the fresh simulator owned by test-phone.ts.
+/// An earlier task #5/#8. App-hosted tests use only the fresh simulator owned by test-phone.ts.
 @MainActor final class RecoveryTests: XCTestCase {
     override func setUpWithError() throws {
         #if !targetEnvironment(simulator)
@@ -12,7 +12,7 @@ import XCTest
         #endif
     }
 
-    // INF-136 re-review #1: only evidence of protection should suggest unlocking.
+    // An earlier task re-review #1: only evidence of protection should suggest unlocking.
     func testSavedMacErrorsDistinguishProtectionFromOtherReadFailures() throws {
         for (code, available, unlock) in [
             (CocoaError.Code.fileReadNoPermission, true, true),

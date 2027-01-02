@@ -52,7 +52,7 @@ export function assertCustomModelLimits(limits: CustomModelLimits): void {
     throw new CustomApiError("limits");
 }
 
-/** Admission and output protection are Firstmate's; Pi owns model mechanics. */
+/** Admission and output protection are GM's; Pi owns model mechanics. */
 export async function generateCustomApi(
   transport: CustomApiTransport,
   input: CustomGeneration,
@@ -88,7 +88,7 @@ function assertCustomGeneration(input: CustomGeneration): void {
   if (!customCacheRetentions(input.protocol, input.capabilities).includes(retention))
     throw new CustomApiError("incompatible");
   // Pi sizes the request and compacts. A documented window is not a reason to
-  // refuse before anything is sent (INF-202, captain: rely on Pi).
+  // refuse before anything is sent (person: rely on Pi).
   assertPairedHistory(input.context.messages);
   const tools = getCurrentTools(input.context.messages);
   if (

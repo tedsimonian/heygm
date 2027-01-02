@@ -23,8 +23,8 @@ export type ModelMenuMarks = {
 };
 
 /**
- * A model menu's items from what the host listed (`inf:task:switch-options`,
- * or a review button's `inf:cards:review-models`): one row per Difficulty
+ * A model menu's items from what the host listed (`gm:task:switch-options`,
+ * or a review button's `gm:cards:review-models`): one row per Difficulty
  * level, its badge's bars beside its word and a check on the level chosen,
  * each opening Auto, which names the app's pick there now, then each model
  * placed there with its provider or its tag, a check on the one chosen and
@@ -121,7 +121,7 @@ export function missingModelItems(): CascadeItem[] {
  * model the task runs on, or while a switch waits the running model, dim,
  * an arrow and the pick. For started work that may switch it is a button
  * that opens the model menu, and `task.switch-model` presses it; a pick asks
- * the host's switch as the captain, which waits for a running turn to end.
+ * the host's switch as the person, which waits for a running turn to end.
  */
 export function RecordModelValue({
   taskId,
@@ -178,7 +178,7 @@ export function RecordModelValue({
   };
 
   const waiting = modelSwitch?.state === "waiting";
-  const to = modelSwitch?.to ?? m.crewmateModelSwitchAnother();
+  const to = modelSwitch?.to ?? m.helperModelSwitchAnother();
   const words = !modelSwitch ? (
     <span data-task-fact="model" title={model}>
       {model}

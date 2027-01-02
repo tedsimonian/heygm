@@ -1,7 +1,7 @@
-// INF-1258's accepted mac-unit-only option: Linux runs the complete Vitest
+// An earlier task's accepted mac-unit-only option: Linux runs the complete Vitest
 // suite; the full-check Mac lane runs only cases/readings Linux cannot cover.
 // An edited file here keeps three local rounds beside the branch check's three
-// on Linux, which skips its Mac cases (scripts/unit-repeats.ts, INF-17739).
+// on Linux, which skips its Mac cases (scripts/unit-repeats.ts).
 // Keep mixed files whole: their platform-independent cases may run twice, but
 // their Mac-only cases must not disappear. Mock-only macOS tests stay on Linux.
 // This is a reviewed list, not a guess from filenames or test-source strings.
@@ -114,7 +114,7 @@ export const MAC_UNIT_FILES = [
  * The live pi.dev catalog probe, which reads a service outside the project:
  * pi.dev serving a newer model fails it with no change at fault. A merge
  * batch runs it in a step of its own that warns and never holds the batch
- * (the captain's pick in the daily velocity review of 2026-12-22, after it
+ * (the person's pick in the daily velocity review of 2026-12-22, after it
  * held seven approved changes for 49.6 minutes); every other run, an alpha's
  * included, keeps it in the unit step that gates the lane.
  */

@@ -2,13 +2,13 @@
 
 A game map is one file in a game's own folder, `.heygm/game-map.json`, that says how to open the game, how HeyGM checks it and what a player can do.
 Each step is a plain command, so any engine fits, and a game with no engine too.
-HeyGM runs the map's checks itself on the exact version a crewmate offers, before its merge card goes up, so the result is a fact the app saw and never a crewmate's word.
+HeyGM runs the map's checks itself on the exact version a helper offers, before its merge card goes up, so the result is a fact the app saw and never a helper's word.
 A game with no map gets the basic check below, and a project that is not a game is delivered as before.
 
 ## The file
 
 `gameMapSchema` (`src/shared/factory/gameMap.ts`) is its one definition,
-and the `game-map` skill (`resources/runbooks/game-craft/skills/game-map/SKILL.md`) teaches a crewmate to write one,
+and the `game-map` skill (`resources/runbooks/game-craft/skills/game-map/SKILL.md`) teaches a helper to write one,
 with an example.
 
 - `checks`: 1 to 20 checks, each with an `id`, a `kind`, `what` it proves in words for the person, and either the command it `run`s from the game's folder or the `plan` file HeyGM plays.
@@ -31,7 +31,7 @@ and everything it started is stopped at its time limit,
 when the task closes and when the app quits.
 
 `show_merge_card` waits 20 seconds for the result (`GAME_CHECK_WAIT_MS`).
-A longer run goes on without it: the crewmate ends its turn, and the result wakes it as a finished job.
+A longer run goes on without it: the helper ends its turn, and the result wakes it as a finished job.
 A run the app's quit stopped leaves no result, and the next call starts it again.
 
 ## A play plan
@@ -43,8 +43,8 @@ A Windows program asks before each of its two plays, because each takes the pers
 A no reads as not tested, with that reason, and holds nothing.
 A play that passes is played once more with no keys pressed, and that second play must fail;
 a plan that passes either way answers could not tell.
-A failed play goes back to the crewmate with each failed check and the folder of its pictures.
-A plan that is missing, is not JSON or cannot be played fails, since only the crewmate can mend it.
+A failed play goes back to the helper with each failed check and the folder of its pictures.
+A plan that is missing, is not JSON or cannot be played fails, since only the helper can mend it.
 
 ## A game with no map
 

@@ -4,17 +4,17 @@ import { encode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
 import {
   cardIdFromCommandResult,
-  resolveCrewCommandCall,
+  resolveStudioCommandCall,
   tokenizeShellCommand,
   unwrapCommandResult,
 } from "../scripts/replay/commandCalls.ts";
 import { replaySession } from "../scripts/replay/engine.ts";
-import { discoverSources } from "../scripts/replay-captain-session.ts";
+import { discoverSources } from "../scripts/replay-person-session.ts";
 import { frameServedInput } from "../src/shared/servedFrame.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * Intent: INF-9584 part 4 (`replay-and-checks`).
+ * Intent: An earlier task (`replay-and-checks`).
  * The replay harness plays a recorded bridged task-command call through the
  * same card, report, progress and follow-up hooks as the direct tool call, so
  * a recording with command calls replays the same as one with tool calls.
@@ -58,10 +58,10 @@ const said = (when: number, text: string): Line => ({
     content: [{ type: "text", text }],
   },
 });
-const captain = (words: string) =>
+const person = (words: string) =>
   frameServedInput([
-    { kind: "context", body: "[fm-op] context (not the user)\nrepos: []" },
-    { kind: "user", body: `[user]\n${words}`, origin: "captain" },
+    { kind: "context", body: "[gm-op] context (not the user)\nrepos: []" },
+    { kind: "user", body: `[user]\n${words}`, origin: "person" },
   ]).text;
 
 function shellQuote(arg: string): string {
@@ -86,7 +86,7 @@ function buildRecording(mode: "tools" | "commands"): string {
   };
   const reportText = "Intent\nVerified command replay.\n\nWhat changed\nAdded parity check.";
 
-  const crewLines: Line[] =
+  const studioLines: Line[] =
     mode === "tools"
       ? [
           user(at(0, 5), "Build the replay parity check."),
@@ -113,7 +113,7 @@ function buildRecording(mode: "tools" | "commands"): string {
           call(at(0, 14), "c5", "file_followup", followupArgs),
           result(at(0, 15), "c5", "file_followup", "Filed follow-up."),
           said(at(0, 16), "Waiting on your choice."),
-          user(at(0, 25), "Thread reply from captain: Which is safer?"),
+          user(at(0, 25), "Thread reply from person: Which is safer?"),
           call(at(0, 26), "c6", "reply", {
             card_id: mainCardId,
             text: "Safe mode validates every token before dispatch.",
@@ -187,7 +187,7 @@ function buildRecording(mode: "tools" | "commands"): string {
             encode({ result: "Filed follow-up.", help: ["Run `heygm-task-axi`"] }),
           ),
           said(at(0, 16), "Waiting on your choice."),
-          user(at(0, 25), "Thread reply from captain: Which is safer?"),
+          user(at(0, 25), "Thread reply from person: Which is safer?"),
           call(at(0, 26), "c6", "bash", {
             command: `heygm-card-axi reply --card-id ${shellQuote(mainCardId)} --text ${shellQuote("Safe mode validates every token before dispatch.")}`,
           }),
@@ -209,14 +209,14 @@ function buildRecording(mode: "tools" | "commands"): string {
           said(at(0, 30), "Done."),
         ];
 
-  const firstmateLines: Line[] = [
-    user(at(0, 1), captain("Build the replay parity check.")),
-    call(at(0, 2), "fm1", "spawn_crewmate", {
+  const gmLines: Line[] = [
+    user(at(0, 1), person("Build the replay parity check.")),
+    call(at(0, 2), "fm1", "spawn_helper", {
       title: "Build replay parity",
       goal: "Build the replay parity check.",
       repo: "heygm",
     }),
-    result(at(0, 3), "fm1", "spawn_crewmate", `Started helper on task ${taskId}`),
+    result(at(0, 3), "fm1", "spawn_helper", `Started helper on task ${taskId}`),
     said(at(0, 4), "Started a helper on the replay parity check."),
   ];
 
@@ -238,8 +238,8 @@ function buildRecording(mode: "tools" | "commands"): string {
     );
   };
 
-  writeSession(["firstmate", "sessions"], "fm", firstmateLines);
-  writeSession(["crewmates", taskId, "sessions"], "crew", crewLines);
+  writeSession(["gm", "sessions"], "gm", gmLines);
+  writeSession(["helpers", taskId, "sessions"], "studio", studioLines);
 
   const tables = {
     tasks: [],
@@ -271,19 +271,19 @@ function buildRecording(mode: "tools" | "commands"): string {
       {
         id: 1,
         card_id: mainCardId,
-        who: "captain",
+        who: "person",
         text: "Which is safer?",
         at: at(0, 24),
       },
     ],
     supervision_outcomes: [],
-    captain_asks: [],
+    person_asks: [],
   };
   writeFileSync(join(root, "tables.json"), JSON.stringify(tables));
   return root;
 }
 
-describe("replay harness bridged command calls (INF-9584 part 4)", () => {
+describe("replay harness bridged command calls", () => {
   it("replays a recording with bridged command calls the same as one with direct tool calls", async () => {
     const toolRoot = buildRecording("tools");
     const cmdRoot = buildRecording("commands");
@@ -291,15 +291,15 @@ describe("replay harness bridged command calls (INF-9584 part 4)", () => {
     const fromTools = await replaySession(discoverSources({ name: "tools", root: toolRoot }));
     const fromCommands = await replaySession(discoverSources({ name: "commands", root: cmdRoot }));
 
-    // Both recordings play both crewmate turns, withdraw the draft card,
-    // deliver the captain's thread reply, file the follow-up, and report.
-    expect(fromTools.fidelity.played_crewmate_turns).toBe(2);
+    // Both recordings play both helper turns, withdraw the draft card,
+    // deliver the person's thread reply, file the follow-up, and report.
+    expect(fromTools.fidelity.played_helper_turns).toBe(2);
     expect(fromCommands.fidelity).toEqual(fromTools.fidelity);
     expect(fromCommands.details.withdrawn_cards).toEqual(["Draft check"]);
     expect(fromCommands.details.withdrawn_cards).toEqual(fromTools.details.withdrawn_cards);
-    expect(fromCommands.details.unplayed_crewmate_turns).toEqual([]);
-    expect(fromCommands.details.unplayed_crewmate_turns).toEqual(
-      fromTools.details.unplayed_crewmate_turns,
+    expect(fromCommands.details.unplayed_helper_turns).toEqual([]);
+    expect(fromCommands.details.unplayed_helper_turns).toEqual(
+      fromTools.details.unplayed_helper_turns,
     );
     expect(fromCommands.metrics).toEqual(fromTools.metrics);
   });
@@ -314,25 +314,25 @@ describe("replay harness bridged command calls (INF-9584 part 4)", () => {
     expect(tokenizeShellCommand("heygm-task-axi progress --text 'unterminated")).toBeNull();
 
     expect(
-      resolveCrewCommandCall("Bash", {
+      resolveStudioCommandCall("Bash", {
         command: `/usr/local/bin/heygm-task-axi progress --text 'Step one'`,
       }),
     ).toEqual({ name: "note_progress", args: { text: "Step one" } });
 
     expect(
-      resolveCrewCommandCall("bash", {
+      resolveStudioCommandCall("bash", {
         command: `C:\\bin\\heygm-card-axi.cmd close --card-id card-1 --reason obsolete`,
       }),
     ).toEqual({ name: "close_card", args: { card_id: "card-1", reason: "obsolete" } });
 
     // Help, bare commands, non-bridged shell commands, and non-bash tools are ignored.
     expect(
-      resolveCrewCommandCall("bash", { command: "heygm-task-axi report --help" }),
+      resolveStudioCommandCall("bash", { command: "heygm-task-axi report --help" }),
     ).toBeUndefined();
-    expect(resolveCrewCommandCall("bash", { command: "heygm-task-axi" })).toBeUndefined();
-    expect(resolveCrewCommandCall("bash", { command: "git status" })).toBeUndefined();
+    expect(resolveStudioCommandCall("bash", { command: "heygm-task-axi" })).toBeUndefined();
+    expect(resolveStudioCommandCall("bash", { command: "git status" })).toBeUndefined();
     expect(
-      resolveCrewCommandCall("read_file", { command: "heygm-task-axi progress --text hi" }),
+      resolveStudioCommandCall("read_file", { command: "heygm-task-axi progress --text hi" }),
     ).toBeUndefined();
 
     // TOON result unwrapping and error handling.

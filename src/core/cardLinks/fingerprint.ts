@@ -2,7 +2,7 @@ import { createPrivateKey, hkdfSync } from "node:crypto";
 import type { CardLinkStore } from "./cardLinkStore";
 
 /**
- * The first mate's share fingerprint (docs/card-links.md, "The first mate's fingerprint"): what the share service counts open
+ * The GM's share fingerprint (docs/card-links.md, "The GM's fingerprint"): what the share service counts open
  * links against, with no account. It is derived one way, with HKDF-SHA256, from the private half of the home's
  * identity key, so it says nothing of the key and cannot be matched to a paired device's pin, which hashes the public
  * half. The salt names the scheme, so another use of the same key derives other bytes.

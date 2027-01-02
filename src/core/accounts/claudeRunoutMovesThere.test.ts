@@ -7,9 +7,9 @@ import { claudeRunOutTarget, startClaudeAccountCards } from "./claudeAccountCard
 
 /**
  * Work on a computer that runs work, on a Claude account there that ran
- * out, from INF-8296's approved plan ("First mate and crew" move by
+ * out, from an approved plan ("GM and studio" move by
  * themselves when an account actually runs out, never by spend priority)
- * and the captain's answer to build that move on computers that run work:
+ * and the person's answer to build that move on computers that run work:
  * it moves between turns to another of that computer's own Claude accounts
  * whose Use on allows the task's project, never to this Mac's or another
  * computer's (docs/subscriptions-tab.md, "Use on").
@@ -87,7 +87,7 @@ function world(computers: Record<string, AccountView[]>, model = CLAUDE_MODEL, r
     switchAccount: async (taskId, to, ranOut) => {
       state.moves.push({ taskId, to, from: ranOut.fromLabel });
       state.bound = to;
-      return { ok: true, said: { m: "crewmateSwitchDone" } as never };
+      return { ok: true, said: { m: "helperSwitchDone" } as never };
     },
     couldNotMove: (_taskId, _from, error) => {
       throw error;
@@ -125,7 +125,7 @@ describe("work on a spent Claude account on a computer that runs work", () => {
     expect(state.up.size).toBe(0);
   });
 
-  it("moves to the account there with the most room, not the one pinned for crew work", async () => {
+  it("moves to the account there with the most room, not the one pinned for studio work", async () => {
     const { state, sync } = world(
       {
         [MINI]: [
@@ -188,7 +188,7 @@ describe("work on a spent Claude account on a computer that runs work", () => {
   });
 });
 
-describe("the account the first mate's cut-off wake reads as moving there", () => {
+describe("the account the GM's cut-off wake reads as moving there", () => {
   const target = (accounts: AccountView[]) => {
     const said = (deviceId: string) => (deviceId === MINI ? signIns(accounts) : null);
     return claudeRunOutTarget({

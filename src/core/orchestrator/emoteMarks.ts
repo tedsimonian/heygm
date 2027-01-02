@@ -1,7 +1,7 @@
-import { type AgentEmote, FIRSTMATE_EMOTES } from "@shared/emotes";
+import { type AgentEmote, GM_EMOTES } from "@shared/emotes";
 
 /**
- * The first mate's emote as a mark in its own words (`<emote>greet</emote>`),
+ * The GM's emote as a mark in its own words (`<emote>greet</emote>`),
  * which the host plays and strips, in place of a tool call. A tool call
  * needs its result served back, so an answer that emoted cost the turn a
  * second model request only to read "Emote requested"; a mark rides the
@@ -15,7 +15,7 @@ const EMOTE_MARK_CLOSE = "</emote>";
 /** Any mark, a known name or not: an unknown one is stripped and plays nothing. */
 const ANY_MARK = /<emote>\s*([A-Za-z_-]*)\s*<\/emote>/g;
 
-const KNOWN: ReadonlySet<string> = new Set(FIRSTMATE_EMOTES);
+const KNOWN: ReadonlySet<string> = new Set(GM_EMOTES);
 
 export function emoteMark(emote: AgentEmote): string {
   return `${EMOTE_MARK_OPEN}${emote}${EMOTE_MARK_CLOSE}`;

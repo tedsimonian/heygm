@@ -6,7 +6,7 @@ import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { directionsTable, renderDirections } from "./directions";
 
 /**
- * The captain, on INF-16813's plan: "need to make sure after compact the first mate still has at
+ * The person, on a plan: "need to make sure after compact the GM still has at
  * least the same instructions as a fresh new session". The rule, over seeded sets of directions:
  *
  * Every standing direction reads from the table after a fold with the id, scope, origin,
@@ -20,7 +20,7 @@ const CASES = 400;
 const FROM: KnowledgeDirectionHeard["from"][] = [
   "turn",
   "card",
-  "crewmate-tab",
+  "helper-tab",
   "standing",
   "window",
 ];
@@ -50,7 +50,7 @@ function directions(seed: number): KnowledgeDirectionRow[] {
   const next = seededRandom(seed);
   const maybe = () => next() < 0.5;
   return Array.from({ length: Math.floor(next() * 6) }, (_, n) => {
-    const origin = pickFrom(next, ["captain-turn", "firstmate"] as const);
+    const origin = pickFrom(next, ["person-turn", "gm"] as const);
     const words = Array.from({ length: 1 + Math.floor(next() * 5) }, () => pickFrom(next, PIECES));
     const heard: KnowledgeDirectionHeard = {
       from: pickFrom(next, FROM),
@@ -65,7 +65,7 @@ function directions(seed: number): KnowledgeDirectionRow[] {
       scope: pickFrom(next, ["b3483155", "42390e91", "everywhere"]),
       scopeName: pickFrom(next, ["harbor", "Everywhere", "tide, and lab"]),
       origin,
-      authority: origin === "captain-turn" ? "instruction" : "advice",
+      authority: origin === "person-turn" ? "instruction" : "advice",
       revision: 1 + Math.floor(next() * 12),
       updatedAt: 1_762_400_000_000,
       ...(maybe() ? { heard } : {}),

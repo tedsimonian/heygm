@@ -11,7 +11,7 @@ export function widthMessage(
   picture?: number,
 ): HostMessage {
   return {
-    fm: FRAME_BRIDGE_VERSION,
+    gm: FRAME_BRIDGE_VERSION,
     type: "width",
     width,
     ...(maximized ? { maximized } : {}),

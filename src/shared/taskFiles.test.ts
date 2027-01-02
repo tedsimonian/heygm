@@ -9,7 +9,7 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 /** A kept copy's minted id, random per card as the host mints them (`src/core/pi/cardImages.ts`). */
 const minted = () => `${TASK}-${randomBytes(16).toString("hex")}`;
 
-/** A letter and a receipt, as a crewmate hands the captain documents to send. */
+/** A letter and a receipt, as a helper hands the person documents to send. */
 const LETTER = "Dear Ms. Alvarez,\n\nThe heating in flat 4 has been off since Monday morning.\n";
 const RECEIPT = "Boiler service, 12 March: 140.00 paid in full.\n";
 
@@ -155,7 +155,7 @@ function listed(cards: ReturnType<typeof cardOf>[]) {
 }
 
 describe("taskFilesOf", () => {
-  // Formal verification, bounded check (INF-9315's plan, part files-place-mac):
+  // Formal verification, bounded check (a plan, part files-place-mac):
   // "The Files list holds each distinct file, recording and digested picture of
   // the task's cards exactly once, and a sound clip or a picture kept without a
   // digest once per card copy, named by the newest card holding it, newest card

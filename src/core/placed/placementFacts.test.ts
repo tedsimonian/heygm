@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { windowsMachineIdentity } from "./placementFacts";
 
 /**
- * INF-4650: a task on a Windows PC waited on "physical computer could not be
+ * A task on a Windows PC waited on "physical computer could not be
  * identified", since the app read no identity there. Every account on the PC
  * reads the one MachineGuid Windows wrote at install, and this is how
  * `reg query HKLM\SOFTWARE\Microsoft\Cryptography /v MachineGuid` prints it,

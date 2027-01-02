@@ -12,7 +12,7 @@ import type { ProjectView, TaskBoard, TaskView } from "./tasks";
 import { presentBoard } from "./taskWaiting";
 
 /**
- * Which projects get a pill and what each counts (INF-1091: every project
+ * Which projects get a pill and what each counts (every project
  * set up in Settings in board order, Scratch while it has tasks, a pill's
  * counts the collapsed Tasks panel's; the mono tail "N waiting elsewhere").
  */
@@ -33,7 +33,7 @@ function task(id: string, projectId: string, more: Partial<TaskView> = {}) {
     requiredAction: null,
     waitingCardId: null,
     minimizedCardId: null,
-    captainWait: null,
+    personWait: null,
     startPolicy: "when-ready",
     startAttempt: null,
     activity: "running",
@@ -41,7 +41,7 @@ function task(id: string, projectId: string, more: Partial<TaskView> = {}) {
   } as TaskView;
 }
 
-const app = project("p-app", "INF", "heygm");
+const app = project("p-app", "HGM", "heygm");
 const site = project("p-site", "WEB", "website");
 const scratch = project("p-scratch", "SCR", "Scratch", { repo: null });
 const old = project("p-old", "OLD", "old-site", { archived: true });
@@ -51,9 +51,9 @@ const personal = project("p-personal", "PER", "personal", {
 });
 
 describe("projectPillsOf", () => {
-  // INF-7344: a task resting on someone outside, or on the captain's own
+  // A task resting on someone outside, or on the person's own
   // put-off, leaves the pill's counts; a clock wait keeps counting, as idle
-  // since INF-9261 split Working by each row's mark.
+  // since an earlier task split Working by each row's mark.
   it("leaves tasks resting at Working's end out of the counts and counts a clock wait idle", () => {
     const pills = projectPillsOf({
       projects: [app],
@@ -61,7 +61,7 @@ describe("projectPillsOf", () => {
         task("a1", "p-app", {
           workPosture: { state: "idle", reason: "checks", maintainers: true },
         }),
-        task("a2", "p-app", { workPosture: { state: "idle", reason: "captain", putOff: "word" } }),
+        task("a2", "p-app", { workPosture: { state: "idle", reason: "person", putOff: "word" } }),
         task("a3", "p-app", {
           workPosture: { state: "idle", reason: "inactive", outside: "the caterer" },
         }),
@@ -71,7 +71,7 @@ describe("projectPillsOf", () => {
       ],
     });
     expect(pills.projects).toEqual([
-      { id: "p-app", key: "INF", name: "heygm", waiting: 0, working: 0, idle: 1 },
+      { id: "p-app", key: "HGM", name: "heygm", waiting: 0, working: 0, idle: 1 },
     ]);
     expect([pills.working, pills.idle]).toEqual([0, 1]);
   });
@@ -87,7 +87,7 @@ describe("projectPillsOf", () => {
     });
     expect(pills).toEqual({
       projects: [
-        { id: "p-app", key: "INF", name: "heygm", waiting: 1, working: 1, idle: 0 },
+        { id: "p-app", key: "HGM", name: "heygm", waiting: 1, working: 1, idle: 0 },
         { id: "p-site", key: "WEB", name: "website", waiting: 0, working: 0, idle: 0 },
       ],
       waiting: 1,
@@ -97,9 +97,9 @@ describe("projectPillsOf", () => {
     });
   });
 
-  // INF-9261, the captain's "Split by color: ember counts crew working now,
-  // cyan the rest": a pill counts crew working now apart from idle Working.
-  it("counts each project's crew working now apart from its idle Working tasks", () => {
+  // The person's "Split by color: ember counts studio working now,
+  // cyan the rest": a pill counts studio working now apart from idle Working.
+  it("counts each project's studio working now apart from its idle Working tasks", () => {
     const pills = projectPillsOf({
       projects: [app, site],
       tasks: [
@@ -112,7 +112,7 @@ describe("projectPillsOf", () => {
     });
     expect(pills).toEqual({
       projects: [
-        { id: "p-app", key: "INF", name: "heygm", waiting: 0, working: 1, idle: 2 },
+        { id: "p-app", key: "HGM", name: "heygm", waiting: 0, working: 1, idle: 2 },
         { id: "p-site", key: "WEB", name: "website", waiting: 0, working: 1, idle: 1 },
       ],
       waiting: 0,
@@ -125,26 +125,26 @@ describe("projectPillsOf", () => {
   it("keeps Scratch only while it has a task, and never an archived project", () => {
     expect(
       projectPillsOf({ projects: [app, scratch, old], tasks: [] }).projects.map((p) => p.key),
-    ).toEqual(["INF"]);
+    ).toEqual(["HGM"]);
     const withScratch = projectPillsOf({
       projects: [app, scratch, old],
       tasks: [task("x1", "p-scratch"), task("o1", "p-old")],
     });
-    expect(withScratch.projects.map((p) => p.key)).toEqual(["INF", "SCR"]);
+    expect(withScratch.projects.map((p) => p.key)).toEqual(["HGM", "SCR"]);
   });
 
-  // INF-1292: one project of yours plus the idle workspace showed the pill,
-  // and the captain chose "while it has a task the Tasks panel lists, as
+  // One project of yours plus the idle workspace showed the pill,
+  // and the person chose "while it has a task the Tasks panel lists, as
   // Scratch does".
   it("keeps the app's own workspace only while it has a task, so one project shows no pill", () => {
     const idle = projectPillsOf({ projects: [personal, app, scratch], tasks: [] });
-    expect(idle.projects.map((p) => p.key)).toEqual(["INF"]);
+    expect(idle.projects.map((p) => p.key)).toEqual(["HGM"]);
     expect(pillShown(idle)).toBe(false);
     const working = projectPillsOf({
       projects: [personal, app, scratch],
       tasks: [task("w1", "p-personal", { status: "open", activity: null })],
     });
-    expect(working.projects.map((p) => p.key)).toEqual(["PER", "INF"]);
+    expect(working.projects.map((p) => p.key)).toEqual(["PER", "HGM"]);
     expect(pillShown(working)).toBe(true);
   });
 });
@@ -165,7 +165,7 @@ describe("the focus that holds", () => {
     expect(heldFocus("p-app", one)).toBeNull();
   });
 
-  it("counts what waits on the captain in the other projects for the tail", () => {
+  it("counts what waits on the person in the other projects for the tail", () => {
     const pills = projectPillsOf({
       projects: [app, site],
       tasks: [
@@ -179,26 +179,26 @@ describe("the focus that holds", () => {
     expect(waitingElsewhere(pills, null)).toBe(0);
   });
 
-  // Issue #1690: with the first mate's own card put aside, the tail read
+  // Issue #1690: with the GM's own card put aside, the tail read
   // "4 waiting elsewhere" for 3 cards in other projects. That card is about
   // no task, so the focus lets it through and it waits nowhere else.
   it("leaves a put-aside card about no task out of the tail, and still counts an archived project's", () => {
     const decision = (id: string, taskId: string, more: Partial<Card> = {}): Card => ({
       id,
       taskId,
-      author: "crewmate",
+      author: "helper",
       priority: 10,
       title: id,
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>Pick one.</p>",
       actions: [{ id: "yes", label: "Yes" }],
       status: "ready",
       createdAt: 1,
       ...more,
     });
-    const { taskId: _none, ...firstMateCard } = decision("card-fm", "", {
-      author: "firstmate",
-      meta: "firstmate",
+    const { taskId: _none, ...gmCard } = decision("card-gm", "", {
+      author: "gm",
+      meta: "gm",
       title: "Which release should the notes cover?",
       minimized: true,
     });
@@ -218,7 +218,7 @@ describe("the focus that holds", () => {
         decision("c2", "s1"),
         decision("c3", "s2"),
         decision("c4", "o1"),
-        firstMateCard,
+        gmCard,
       ],
     );
     const pills = projectPillsOf(board);
@@ -229,7 +229,7 @@ describe("the focus that holds", () => {
 });
 
 describe("the cards the focus holds back", () => {
-  // The captain's answer to INF-1091's question 2: "Hold other projects' cards back until focus changes".
+  // The person's answer to an earlier task's question 2: "Hold other projects' cards back until focus changes".
   const board = new Map([
     ["a1", "p-app"],
     ["s1", "p-site"],
@@ -248,14 +248,14 @@ describe("the cards the focus holds back", () => {
   });
 });
 
-// The captain's ask for #311's plan: "the project key part hover previews the
+// The person's ask for #311's plan: "the project key part hover previews the
 // project" - its name and key, its pill's counts and, past one, its repositories.
 describe("projectSummaryOf", () => {
   const tasks = [
     task("a1", "p-app", { workPosture: { state: "active", reason: "turn" } }),
     task("a2", "p-app", { waitingCardId: "card-merge" }),
     task("a3", "p-app", { activity: "idle" }),
-    task("a4", "p-app", { workPosture: { state: "idle", reason: "captain", putOff: "word" } }),
+    task("a4", "p-app", { workPosture: { state: "idle", reason: "person", putOff: "word" } }),
     task("a5", "p-app", { status: "done", activity: null }),
     task("s1", "p-site", { workPosture: { state: "active", reason: "job" } }),
   ];
@@ -263,7 +263,7 @@ describe("projectSummaryOf", () => {
   it("counts only its own project's tasks, as its pill does", () => {
     expect(projectSummaryOf({ projects: [app, site], tasks }, "p-app")).toEqual({
       id: "p-app",
-      key: "INF",
+      key: "HGM",
       name: "heygm",
       waiting: 1,
       working: 1,
@@ -278,7 +278,7 @@ describe("projectSummaryOf", () => {
       delivery: "direct-pr",
       autonomy: false,
     } as const;
-    const two = project("p-app", "INF", "heygm", { repos: [repo, docs] });
+    const two = project("p-app", "HGM", "heygm", { repos: [repo, docs] });
     expect(projectSummaryOf({ projects: [two], tasks: [] }, "p-app")?.repositories).toEqual([
       "kunchenguid/heygm",
       "kunchenguid/heygm-docs",

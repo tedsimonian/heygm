@@ -8,17 +8,17 @@ import { pageSettings, type SettingChanger } from "./panelSettingChange";
 /**
  * Changing a setting from a panel, the window's side (docs/ui-plugins.md,
  * "Changing settings"): `PanelProps.settings`, for a panel whose manifest
- * names settings in its `actions` grant and that the captain agreed to when
+ * names settings in its `actions` grant and that the person agreed to when
  * he added it. A change counts only while his own click or key is in that
  * page (`gate`, as a task move does): the panel's frame holds the window's
  * focus. Focus is the gate, not a count of presses, because a panel's own
  * script can post the window's press notice itself. The core reads
- * the grant again and runs the setting's own catalog line as the captain,
+ * the grant again and runs the setting's own catalog line as the person,
  * naming the panel on the feed.
  */
 
 /**
- * A press while the first mate's computer is out of reach, or this window
+ * A press while the GM's computer is out of reach, or this window
  * may only read, answers at once in the words a card's button says, and is
  * never sent later: the grant stays through a drop so the page is not
  * rebuilt (`viewPanelChanges`).
@@ -43,7 +43,7 @@ const changeForReal: SettingChanger = (extensionId, action, value) =>
 
 /**
  * `PanelProps.settings` for one page of `panel` in this window
- * (`pageSettings`). `gate` says the captain's own click or key is on this
+ * (`pageSettings`). `gate` says the person's own click or key is on this
  * page now.
  */
 export function panelSettings(
@@ -56,12 +56,12 @@ export function panelSettings(
 
 /**
  * The granted settings a panel may change in this window (docs/ui-plugins.md,
- * "Changing settings"): every one in the window of the first mate's computer.
- * In a window of another computer, none while the first mate there does not
+ * "Changing settings"): every one in the window of the GM's computer.
+ * In a window of another computer, none while the GM there does not
  * take the change from a view (`panelSettings`, the
  * `panel-settings-from-a-view` contract change) or this window may only read
- * (`readOnly`); otherwise the settings that live with the first mate and this
- * window's own, never those that stay with the first mate's computer. A
+ * (`readOnly`); otherwise the settings that live with the GM and this
+ * window's own, never those that stay with the GM's computer. A
  * contact drop keeps them: the grant is in the frame's config, so dropping it
  * would rebuild the page on every drop and return, and a press meanwhile
  * answers with the wait words instead (`changeFrom`).

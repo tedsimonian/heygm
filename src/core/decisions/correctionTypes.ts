@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const correctionSourceSchema = z.object({
   key: z.string().min(1),
-  kind: z.enum(["composer", "card", "crewmate-tab"]),
+  kind: z.enum(["composer", "card", "helper-tab"]),
   at: z.number(),
   taskId: z.string().optional(),
   cardId: z.string().optional(),
@@ -17,8 +17,8 @@ export const correctionOfferSchema = z.object({
   cardOfferId: z.string().optional(),
   directionId: z.string(),
   /**
-   * The reach Keep saves at: a project's id, `everywhere` or `captain` (First
-   * mate only). Once the captain presses the second Keep, it is that reach.
+   * The reach Keep saves at: a project's id, `everywhere` or `person` (
+   * GM only). Once the person presses the second Keep, it is that reach.
    */
   projectId: z.string(),
   text: z.string(),

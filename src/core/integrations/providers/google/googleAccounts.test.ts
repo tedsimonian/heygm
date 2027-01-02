@@ -57,7 +57,7 @@ const lastCaller = (google: GoogleStandIn) => {
 };
 
 /**
- * INF-14501's approved plan, part 2 ("google-accounts"): "two Google rows
+ * An approved plan, part 2 ("google-accounts"): "two Google rows
  * read and send as their own accounts; signing one out leaves the other
  * working"; "Signing in again as a different account never swaps the row:
  * the app offers to add it".
@@ -100,7 +100,7 @@ describe("several Google accounts", () => {
   });
 
   it("lets the account left take back Google's name, or reset to it, once the first is removed", async () => {
-    // INF-15015's review of this change, F9: a name the app gives a row is never refused back to it.
+    // A review of this change, F9: a name the app gives a row is never refused back to it.
     const world = await twoAccounts();
     await world.integrations.remove("google");
     const nameOf = () => world.integrations.view().integrations.map((row) => row.name);
@@ -174,7 +174,7 @@ describe("several Google accounts", () => {
   });
 
   it("keeps another row's sign-in on the same client when an add fails before Google says whose it is", async () => {
-    // INF-15015's review of this change, F3: Google's revoke ends the account's whole grant to the client.
+    // A review of this change, F3: Google's revoke ends the account's whole grant to the client.
     const world = await googleWorld(cleanup, undefined, false, undefined, undefined, false);
     await world.binding.keepClient(client(OWN_CLIENT_ID, OWN_CLIENT_SECRET));
     await world.integrations.signIn("google", NOTICE_ACCEPTED);

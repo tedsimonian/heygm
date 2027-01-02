@@ -1,6 +1,6 @@
 # The phone parts near a change
 
-Repo rule: an affected phone request runs the parts near its change, and every other part waits for the next full run (DOP-535, the captain's "Nearby parts, plus every part once a day on main").
+Repo rule: an affected phone request runs the parts near its change, and every other part waits for the next full run (DOP-535, the person's "Nearby parts, plus every part once a day on main").
 `requestedParts` in `scripts/affected-phone.ts` keeps, by the distances in `docs/testing.md`, "The phone parts a request runs":
 
 - every part whose test code the change edits, on each device its row names and with its repeat rounds, always;

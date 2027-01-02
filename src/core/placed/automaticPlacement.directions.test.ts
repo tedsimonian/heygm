@@ -15,7 +15,7 @@ import type { ComputerResourceFeed } from "./computerResourceFeed";
 import { memoryUsedBytes } from "./memoryUsed";
 
 /**
- * INF-14679, piece 1 of INF-14670's plan, less the hours, which INF-16603's
+ * Piece 1 of a plan, less the hours, which an earlier task's
  * plan made each computer's own setting: Automatic follows standing
  * directions, "not while I am using it" included. A kept answer that keeps
  * the task off a computer for now is asked again once a local quarter hour,
@@ -179,9 +179,9 @@ describe("follows the conditions in standing directions", () => {
     }
   });
 
-  // INF-16960: Activity's line named the first mate's own computer by its
+  // Activity's line named the GM's own computer by its
   // row's English name, "This computer", mid-sentence in every language.
-  it("says this computer in Activity when a direction sends the task to the first mate's own computer", async () => {
+  it("says this computer in Activity when a direction sends the task to the GM's own computer", async () => {
     const w = pickWorld({
       allowed: () => true,
       pick: async () => ({
@@ -210,7 +210,7 @@ describe("follows the conditions in standing directions", () => {
       expect(inLanguage("cs", () => wordSaid(fact))).toBe(
         "Režim „Automaticky“ vybral tento počítač podle vaší trvalé zásady „Run ledger work on the home computer“.",
       );
-      // Another computer's window names the first mate's computer.
+      // Another computer's window names the GM's computer.
       expect(englishOf(placesAs(fact, "Mac mini"))).toBe(
         "Automatic chose Mac mini, following your standing direction “Run ledger work on the home computer”.",
       );
@@ -319,7 +319,7 @@ describe("follows the conditions in standing directions", () => {
     }
   });
 
-  it("starts a task the captain started with Start now as before, never held for a direction", async () => {
+  it("starts a task the person started with Start now as before, never held for a direction", async () => {
     let asks = 0;
     const w = pickWorld({
       allowed: () => true,
@@ -340,7 +340,7 @@ describe("follows the conditions in standing directions", () => {
         ledger,
         task.title,
         { kind: "fix" },
-        { captainStart: true },
+        { personStart: true },
       );
       expect(started).toMatchObject({ computerId: null });
       expect(asks).toBe(1);
@@ -349,7 +349,7 @@ describe("follows the conditions in standing directions", () => {
     }
   });
   /**
-   * INF-16142's daily review, fix 1: overnight a direction let the MacBook
+   * An earlier task's daily review, fix 1: overnight a direction let the MacBook
    * take work only while the Mac mini was busy, and Automatic kept starting
    * tasks on the Mac mini while dozens of runs waited in its heavy-run line,
    * because its processors and memory still read room. A line with runs

@@ -12,12 +12,12 @@ import { launchApp } from "./launch";
 import { shownCard } from "./stack";
 
 /**
- * The gate the sanitizer's removal came with (captain decision, 2026-09-15,
+ * The gate the sanitizer's removal came with (person decision, 2026-09-15,
  * point 2): an effect-bearing action - settle, open, or a host op - is the
  * host chrome's own button and is never declared to the card's frame, so a
  * card script cannot run one. It is the one live vector the sanitizer never
- * touched: a prompt-injected or over-eager crewmate could otherwise merge
- * its own PR at mount, before the captain had read the card.
+ * touched: a prompt-injected or over-eager helper could otherwise merge
+ * its own PR at mount, before the person had read the card.
  *
  * The card here is the Sep 4-5 completion card with a body that tries it,
  * on a real repository with a real task worktree. Nothing stands in except
@@ -27,12 +27,12 @@ import { shownCard } from "./stack";
 const SETTLE_MERGE = { kind: "merge", after: "close" } as const;
 const CARD_TITLE = "The work is ready";
 
-test("a card script calling inf.action for a settle at mount does not settle the task", async () => {
+test("a card script calling gm.action for a settle at mount does not settle the task", async () => {
   const userDataDir = scratchDir("heygm-effect-gate-");
   const taskId = "gatetask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `fm/task-${taskId}`;
+  const branch = `heygm/task-${taskId}`;
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -56,13 +56,13 @@ test("a card script calling inf.action for a settle at mount does not settle the
   new CardStore(db).upsert({
     id: `card-${taskId}-1`,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: CARD_TITLE,
     meta: "helper 1",
     body:
       "<p>The work is ready to settle.</p><p role='status'>pending</p>" +
-      "<script>inf.action('land-it').then(function () {" +
+      "<script>gm.action('land-it').then(function () {" +
       "document.querySelector('[role=status]').textContent = 'settled';" +
       "}, function (error) {" +
       "document.querySelector('[role=status]').textContent = error.code;" +
@@ -98,7 +98,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
       .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active", closedReason: null });
 
-    // The captain's own click, on the host's chrome, still settles it.
+    // The person's own click, on the host's chrome, still settles it.
     await page.getByRole("button", { name: "Add it to the game", exact: true }).click();
     await expect
       .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId), {

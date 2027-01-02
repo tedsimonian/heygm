@@ -48,9 +48,9 @@ import { removalEntries, screenshot, uninstallerOf } from "./windowsMachine";
 
 /**
  * The card overlay on Windows 11 (docs/card-overlay.md, "On Windows";
- * INF-7335's approved plan, change 1): the installed app, its switch turned
+ * an approved plan, change 1): the installed app, its switch turned
  * on in Settings → Keyboard as a person turns it on, a waiting decision from
- * the stand-in first mate, and a stand-in borderless game in front. Every
+ * the stand-in GM, and a stand-in borderless game in front. Every
  * key and click the person makes goes through Windows' own input
  * (`SendInput`), and what Windows says of its windows - which is in front,
  * where the panel sits, its style, which window a click reaches - is read
@@ -221,7 +221,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
     });
 
     await test.step("a mute key another program holds is refused, and calls keep Ctrl+Shift+M", async () => {
-      // INF-15581's approved plan: Ctrl+Shift+M mutes and unmutes a call from any app.
+      // An approved plan: Ctrl+Shift+M mutes and unmutes a call from any app.
       const muteRow = page.locator('[data-setting="keyboard-call-mute"]');
       await expect(muteRow.locator("[data-keyboard-call-mute-key]")).toHaveAttribute(
         "data-keyboard-call-mute-key",
@@ -309,7 +309,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
       await expect(change).toHaveAttribute("aria-pressed", "false");
     });
 
-    await test.step("the first mate puts up a decision that waits", async () => {
+    await test.step("the GM puts up a decision that waits", async () => {
       await page.keyboard.press("Escape");
       const input = promptInput(page);
       await input.click();
@@ -400,7 +400,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
       if (file) screenshot(file);
     });
 
-    await test.step("a reply typed in the card reaches the first mate, and no key of it reaches the game", async () => {
+    await test.step("a reply typed in the card reaches the GM, and no key of it reaches the game", async () => {
       const panel = shownPanel as DeskWindow;
       const overlay = await overlayPage(app);
       const before = standIn.events().length;
@@ -430,7 +430,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
     });
 
     await test.step("Call in the panel with no live voice model says to pick one in the window, and opens no window", async () => {
-      // INF-15581's approved plan: nothing the overlay does brings HeyGM's window over the game.
+      // An approved plan: nothing the overlay does brings HeyGM's window over the game.
       const panel = shownPanel as DeskWindow;
       const overlay = await overlayPage(app);
       const call = overlay.locator("[data-call-start]");

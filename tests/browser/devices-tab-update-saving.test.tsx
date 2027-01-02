@@ -19,11 +19,11 @@ import { openSize, openWindow } from "./window";
 
 const row = (id: string) => document.querySelector<HTMLElement>(`[data-device-row="${id}"]`);
 
-// The ask: a computer that runs work saves its crew's work before its update,
+// The ask: a computer that runs work saves its studio's work before its update,
 // shown on Settings -> Devices as Saving work, Updating, Resuming work and
 // Update later (docs/devices.md, "Saving work before an update"; design
 // skill components/devices/DevicesTab, "Updating").
-test("a computer's row says its crew's work is being saved, offers Update later by keyboard, and says it is resuming after", async () => {
+test("a computer's row says its studio's work is being saved, offers Update later by keyboard, and says it is resuming after", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
   const mini = deviceLabel(MINI);
@@ -31,16 +31,16 @@ test("a computer's row says its crew's work is being saved, offers Update later 
     ...MINI,
     updateWork: { state: "saving", tasks: ["Fix the footer", "Add the pricing page"] },
   };
-  bridge.answer("inf:devices:list", () => [AIR, saving, STUDIO]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", (watching) => ({
+  bridge.answer("gm:devices:list", () => [AIR, saving, STUDIO]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", (watching) => ({
     state: watching ? "looking" : "off",
     user: null,
     macs: [],
   }));
   const later: string[] = [];
-  bridge.answer("inf:devices:update-later", (deviceId) => {
+  bridge.answer("gm:devices:update-later", (deviceId) => {
     later.push(deviceId);
     return true;
   });
@@ -69,7 +69,7 @@ test("a computer's row says its crew's work is being saved, offers Update later 
   await expect.poll(() => later).toEqual(["mini"]);
 
   // The update went on and is over: the row says it is resuming until each stopped turn started again.
-  bridge.push("inf:devices", [
+  bridge.push("gm:devices", [
     AIR,
     {
       ...MINI,
@@ -85,7 +85,7 @@ test("a computer's row says its crew's work is being saved, offers Update later 
     m.devicesUpdateResuming({ device: mini }),
   );
 
-  bridge.push("inf:devices", [AIR, { ...MINI, otherVersion: undefined }, STUDIO]);
+  bridge.push("gm:devices", [AIR, { ...MINI, otherVersion: undefined }, STUDIO]);
   await gone(resuming);
   expect(unansweredOf(bridge)).toEqual([]);
 });

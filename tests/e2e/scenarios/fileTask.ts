@@ -4,8 +4,8 @@ export const FILE_TASK_PROMPT_MARKER = "file a task:";
 
 export const fileTask: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (hasToolResults || !latestUserTail.includes(FILE_TASK_PROMPT_MARKER)) return undefined;
     const title =
       latestUserTail.match(/file a task: ([^"\\]+)/)?.[1]?.trim() ?? "Mock planned task";

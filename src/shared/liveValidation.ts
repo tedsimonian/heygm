@@ -22,7 +22,7 @@ export const validationScenarioSchema = z.object({
   /** The actual product, service or device the claim requires. */
   boundary: words,
   /**
-   * INF-1824: what a run uses or reaches that needs the captain's consent, in
+   * What a run uses or reaches that needs the person's consent, in
    * the check's own words. Declared, a run of this check needs its approval.
    */
   resources: words.optional(),
@@ -31,7 +31,7 @@ export const validationScenarioSchema = z.object({
   /**
    * The test, journey or manual step that observes this scenario, named at
    * plan time. Absent when no check the task can run reaches it: its gap
-   * goes to the captain with the plan, before code (a planned gap).
+   * goes to the person with the plan, before code (a planned gap).
    */
   observedBy: words.optional(),
 });
@@ -50,7 +50,7 @@ export const validationObservationSchema = z.object({
 });
 /**
  * A run's observation of an unchanged scenario, carried from an earlier run
- * by its revision instead of restated (INF-11899 part F): the host copies
+ * by its revision instead of restated: the host copies
  * that run's observation, and its evidence stays kept on that run.
  */
 export const carriedObservationSchema = z
@@ -68,16 +68,16 @@ function formatBadEvidenceRef(
   ref: string,
   ids: readonly string[],
 ): string {
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   const shape =
     ref.includes("/") || ref.includes("\\")
       ? "a file path"
       : ref.includes(".")
         ? "a file name"
         : "not a valid evidence id";
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   const available = ids.length ? `: ${ids.join(", ")}` : " (none declared)";
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   return `observations[${obsIndex}].evidence[${refIndex}] ("${ref}") is ${shape}; it must name an evidence id from validation.evidence${available}.`;
 }
 
@@ -165,8 +165,8 @@ export const validationRunSchema = z.object({
   deviceId: z.string().nullable(),
   at: z.number(),
   /**
-   * The check approvals, or the approved effect whose one run it observed
-   * (INF-15072), that authorized this run's live observations, kept for the
+   * The check approvals, or the approved effect whose one run it observed,
+   * that authorized this run's live observations, kept for the
    * private audit.
    */
   checkApprovals: z.array(id).optional(),
@@ -177,7 +177,7 @@ export const validationReviewSchema = z.object({
   head,
   revision,
   code: z.enum(["clear", "findings", "blocked"]),
-  /** The findings the code judgment rests on (INF-1875): the verdict is this record, never a line of the report. */
+  /** The findings the code judgment rests on: the verdict is this record, never a line of the report. */
   findings: z.array(reviewFindingSchema).max(100).optional(),
   /** The reviewer's risk of merging the change as it stands, recorded beside the checks and never a hold. */
   risk: z.object({ level: reviewRiskSchema, why: words }).optional(),
@@ -208,7 +208,7 @@ export const validationEffectSchema = z.object({
   action: words,
   destination: words,
   audience: words,
-  visibility: z.enum(["captain-only", "others", "uncertain"]),
+  visibility: z.enum(["person-only", "others", "uncertain"]),
   persistent: z.boolean(),
   purpose: words,
   lastingEffects: words,
@@ -224,7 +224,7 @@ export const validationEffectSchema = z.object({
   /** Current consent to use after exact independent review: direction id, standing, or a kept yes card. */
   allowance: z.string().min(1).max(200).optional(),
   /**
-   * INF-8125: the id of the finding that blocks in this version's review
+   * The id of the finding that blocks in this version's review
    * whose evidence this effect gathers, such as a check run showing a
    * repaired test fails. A review that keeps that finding may clear the
    * effect; that clears neither the finding nor the code.
@@ -244,13 +244,13 @@ export const validationGapSchema = z.object({
     .max(20),
   remedies: z.array(words).min(1).max(20),
   /**
-   * INF-11899 part F: asked with the plan, before any run, for a required
+   * Asked with the plan, before any run, for a required
    * scenario that names no `observedBy`. Not bound to a run or a version.
    */
   planned: z.boolean().optional(),
 });
 /**
- * INF-1824: one approval of a check's declared resources and cost per run,
+ * One approval of a check's declared resources and cost per run,
  * kept by the check's id for every later run and version of the task while
  * the check declares the same resources and cost.
  */
@@ -260,9 +260,9 @@ export const validationCheckSchema = z.object({
   head,
   scenario: id,
   /**
-   * INF-4446: the yes on the task's Already allowed list that the crewmate
+   * The yes on the task's Already allowed list that the helper
    * judged covers the check's declared resources and cost per run: a kept
-   * yes's card, `standing` for the captain's standing override, or a `d:` direction id. The
+   * yes's card, `standing` for the person's standing override, or a `d:` direction id. The
    * approval rests on that yes, with no new card, while it stands.
    */
   allowance: z.string().min(1).max(200).optional(),
@@ -336,12 +336,12 @@ export const validationPermissionSchema = z.object({
   answer: z.object({ at: z.number(), action: z.string(), label: z.string() }).optional(),
   outcome: words.optional(),
   /**
-   * INF-16179: the version a validation write started at when it is not the
+   * The version a validation write started at when it is not the
    * one it was asked at, since its yes carries to later versions; the one
    * run of a check it started is observed there.
    */
   startHead: head.optional(),
-  /** Source of the approval, once granted: a kept card, standing override, or a direction the task's crew is served. */
+  /** Source of the approval, once granted: a kept card, standing override, or a direction the task's studio is served. */
   yes: z.string().min(1).max(200).optional(),
   /** The named source as of the request, never rebound to later words under the same id. */
   allowanceSnapshot: z
@@ -358,15 +358,15 @@ type CarriedWriteRequest = EffectRequest & {
 };
 
 /**
- * INF-16179: a validation write, bound to the exact call the forge gateway
+ * A validation write, bound to the exact call the forge gateway
  * checks when it sends (host, method, path and body digest), that is not a
  * prerequisite publication, a pre-change reproduction or a diagnostic,
  * which keep their own versions. What it sends cannot change with the
- * code, so the reviewer's clearance and the captain's yes stay with it at
+ * code, so the reviewer's clearance and the person's yes stay with it at
  * later versions, runs and plan revisions while its scenario reads as it
  * was asked; a request id never names changed contents (`recordValidation`).
- * On INF-16040 a commit and then another check's rewording each voided the
- * same two environment writes, and the captain approved them four times.
+ * On an earlier task a commit and then another check's rewording each voided the
+ * same two environment writes, and the person approved them four times.
  */
 export function carriedWrite(request: ValidationRequest): request is CarriedWriteRequest {
   return (
@@ -428,8 +428,8 @@ export const liveValidationSchema = z.object({
   permissions: z.array(validationPermissionSchema),
 });
 export type LiveValidation = z.infer<typeof liveValidationSchema>;
-/** INF-1824: the host-drawn checklist's field, whose ticked values are the gaps the captain accepts. */
-export const VALIDATION_GAPS_FIELD = "inf-accepted-gaps";
+/** The host-drawn checklist's field, whose ticked values are the gaps the person accepts. */
+export const VALIDATION_GAPS_FIELD = "gm-accepted-gaps";
 export const LIVE_VALIDATION_WORDS = {
   demonstrated: "Demonstrated for this version",
   noSurface: "No running surface",
@@ -475,10 +475,10 @@ export function sameScenario(a: ValidationScenario, b: ValidationScenario): bool
 }
 /** Why a scenario cannot take a planned gap, or undefined when it can. */
 export function plannedGapProblem(scenario: ValidationScenario): string | undefined {
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   if (scenario.importance !== "required")
     return `Scenario ${scenario.id} has importance ${scenario.importance}, not required; a gap covers only a required scenario.`;
-  // i18n-exempt: served only to crewmates as a report tool refusal
+  // i18n-exempt: served only to helpers as a report tool refusal
   if (scenario.observedBy !== undefined)
     return `Scenario ${scenario.id} names what observes it (observedBy: ${JSON.stringify(scenario.observedBy)}), so its gap is asked from a run, not the plan: run it, and only if it cannot be observed record it untested and ask then. A planned gap is for a required scenario that names no observedBy.`;
   return undefined;
@@ -488,19 +488,19 @@ export function plannedGapProblem(scenario: ValidationScenario): string | undefi
  * The run verdicts a gap from a run may be asked against. A no-go run is
  * one: its failure is another scenario's, and it keeps the run no-go, while
  * a scenario it left untested is still missing proof the proof-read hold
- * asks a gap for (INF-16241, where both Nova voices could not run beside
+ * asks a gap for (where both Nova voices could not run beside
  * three failed voices). The gap itself covers only an untested scenario.
  */
 export const GAP_RUN_VERDICTS: readonly ValidationRun["verdict"][] = ["inconclusive", "no-go"];
 
 /**
- * A gap request the captain's answer can still count for (INF-11899 parts F
+ * A gap request the person's answer can still count for (an earlier task
  * and G), the one rule for binding its card, its click and the proof-read
  * hold. A planned gap, asked with the plan before any run, stands while its
  * check reads the same, still takes a planned gap, and no run recorded since
  * it was asked (up to `run`) observes the check failing: its card shows no
  * run, so a click after a failure would accept the gap over a failure the
- * captain never saw (INF-17756). A gap from a run stands
+ * person never saw. A gap from a run stands
  * while its check reads the same and the run (the latest by default) leaves
  * it untested for the same missing capability and reason, whatever version
  * the request was asked at: a commit records no run, so a builder's fix while
@@ -545,7 +545,7 @@ export function demonstrated(observation: ValidationObservation): boolean {
   return observation.result === "pass" && observation.live && observation.unproven.length === 0;
 }
 /**
- * INF-1824: an accepted gap is kept by the check's id through rewording,
+ * An accepted gap is kept by the check's id through rewording,
  * plan changes and later versions; it ends only when that check runs and
  * fails or leaves the list of checks (`recordValidation`).
  */
@@ -572,9 +572,9 @@ export function sameCheckReach(a: ValidationScenario, b: ValidationScenario): bo
   return a.resources === b.resources && a.cost === b.cost;
 }
 /**
- * INF-9366 finding 2: the fields a check's own approval card shows (the
- * Check approval panel in `crewmateCards`), in the order it shows them.
- * The captain's click on that card counts while these are unchanged; the
+ * The fields a check's own approval card shows (the
+ * Check approval panel in `helperCards`), in the order it shows them.
+ * The person's click on that card counts while these are unchanged; the
  * check's other fields were never in front of them.
  */
 export const SHOWN_CHECK_FIELDS = ["action", "resources", "cost"] as const;
@@ -586,9 +586,9 @@ export function changedShownCheck(
   return SHOWN_CHECK_FIELDS.filter((key) => asked[key] !== now[key]);
 }
 /**
- * INF-1824: the approval kept on a check, current while it declares the same
- * reach and cost. INF-4446: and while the yes it rests on is still on the
- * task's Already allowed list (`kept`, the captain's yeses by card and when
+ * The approval kept on a check, current while it declares the same
+ * reach and cost. And while the yes it rests on is still on the
+ * task's Already allowed list (`kept`, the person's yeses by card and when
  * each was given), so taking that yes back, or replacing it, ends it.
  */
 export type ValidationAllowance = { card: string; at: number; revision?: number };
@@ -614,8 +614,8 @@ export function checkApproval(
   );
 }
 /**
- * INF-4446: what a yes on a check's own approval card covers, as the one
- * record of the captain's yeses keeps it: the check's declared resources and
+ * What a yes on a check's own approval card covers, as the one
+ * record of the person's yeses keeps it: the check's declared resources and
  * the cost of one run, the words its card showed.
  */
 export function checkYesCovers(scenario: ValidationScenario): string {
@@ -656,14 +656,14 @@ export function checkValidationRun(
       seen.add(item.scenario);
     }
     const parts: string[] = [];
-    // i18n-exempt: served only to crewmates as a report tool refusal
+    // i18n-exempt: served only to helpers as a report tool refusal
     if (missing.length) parts.push(`missing ${missing.join(", ")}`);
-    // i18n-exempt: served only to crewmates as a report tool refusal
+    // i18n-exempt: served only to helpers as a report tool refusal
     if (unknown.length) parts.push(`unknown ${unknown.join(", ")}`);
-    // i18n-exempt: served only to crewmates as a report tool refusal
+    // i18n-exempt: served only to helpers as a report tool refusal
     if (duplicates.size) parts.push(`duplicate ${[...duplicates].join(", ")}`);
     const expected = [...ids].join(", ") || "none";
-    // i18n-exempt: served only to crewmates as a report tool refusal
+    // i18n-exempt: served only to helpers as a report tool refusal
     return `Record one observation for every scenario in revision ${state.scenarioRevision} (${expected}), including ones that could not run: ${parts.join("; ")}.`;
   }
   const evidence = new Set(run.evidence.map((item) => item.id));
@@ -675,12 +675,12 @@ export function checkValidationRun(
     const unkept = observation.evidence.filter((ref) => !evidence.has(ref));
     if (unkept.length > 0) {
       const kept = [...evidence];
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       observationProblems.push(
         `Observation for scenario ${observation.scenario} names evidence not kept in validation.evidence: ${unkept.join(", ")} (kept: ${kept.length ? kept.join(", ") : "none"}). Name kept evidence ids or add them to validation.evidence.`,
       );
     }
-    // i18n-exempt: served only to crewmates as a report tool refusal
+    // i18n-exempt: served only to helpers as a report tool refusal
     if (observation.result !== "untested" && observation.evidence.length === 0)
       observationProblems.push(
         `Observation for scenario ${observation.scenario} is an executed result and needs kept evidence.`,
@@ -690,14 +690,14 @@ export function checkValidationRun(
       (observation.live || !observation.reason || observation.attempted.length === 0)
     ) {
       const problems: string[] = [];
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       if (observation.live) problems.push("live is true (must be false)");
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       if (!observation.reason) problems.push("reason is missing");
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       if (observation.attempted.length === 0)
         problems.push("attempted is empty (list at least one attempted alternative)");
-      // i18n-exempt: served only to crewmates as a report tool refusal
+      // i18n-exempt: served only to helpers as a report tool refusal
       observationProblems.push(
         `Untested observation for scenario ${observation.scenario} cannot be recorded: ${problems.join("; ")}. Set live false and give attempted alternatives and a reason.`,
       );
@@ -738,7 +738,7 @@ export function runWithCarried(
 }
 
 /**
- * INF-11899 part F: a run waits for no proof read while a required scenario
+ * A run waits for no proof read while a required scenario
  * in it is neither demonstrated live nor observed failing, nor covered by an
  * accepted gap or a gap request still current: a read of it could only say
  * inconclusive.
@@ -756,7 +756,7 @@ export function proofReadHold(
       const observation = run.observations.find((item) => item.scenario === scenario.id);
       if (observation && (demonstrated(observation) || observation.result === "fail")) return false;
       if (observation && gapPermission(state, scenario, observation)) return false;
-      // A request the captain's answer could no longer count for, for another
+      // A request the person's answer could no longer count for, for another
       // reason or a reworded check, does not release the run: it is asked again.
       return !state.permissions.some(
         (permission) =>
@@ -788,9 +788,9 @@ export function unprovenRequired(
 /**
  * The verdicts a run's own observations rule out: closed contradictions,
  * not a judgment of whether the evidence proves the claim. The run and
- * every review of it obey them alike (INF-3664), so a review never records
+ * every review of it obey them alike, so a review never records
  * a verdict its run could not carry, which acceptance would refuse as a
- * mismatch: a gap the captain accepted is still missing proof, so its run
+ * mismatch: a gap the person accepted is still missing proof, so its run
  * and its review stay inconclusive.
  */
 export function verdictContradiction(
@@ -839,9 +839,9 @@ export function scenariosOfRun(
   );
 }
 /**
- * Whether a review leaves no coverage missing (INF-3883). A required
- * scenario the run left untested under the captain's accepted gap is not
- * omitted coverage: the captain's consent is the typed fact, so a review
+ * Whether a review leaves no coverage missing. A required
+ * scenario the run left untested under the person's accepted gap is not
+ * omitted coverage: the person's consent is the typed fact, so a review
  * whose only omissions are exactly such scenarios' ids still covers the
  * change. The gap stays missing proof and acceptance shows it as an
  * exception. Coverage missing with no omission named stays incomplete: the
@@ -867,7 +867,7 @@ function reviewCovers(
   );
 }
 /**
- * Which part of a review holds acceptance, and who supplies it (INF-3717
+ * Which part of a review holds acceptance, and who supplies it (an earlier task
  * piece 1): a refusal names the one thing missing, never the whole rule.
  */
 function reviewGap(
@@ -883,12 +883,12 @@ function reviewGap(
   if (review.code !== "clear")
     return {
       missing: `The review at this version did not clear the code (code: ${review.code}); the helper answers its findings and the reviewer reviews again.`,
-      by: "crewmate",
+      by: "helper",
     };
   if (!reviewCovers(state, review, run))
     return {
       missing: `The review at this version found coverage incomplete${review.omitted.length ? ` (omitted: ${review.omitted.join("; ")})` : ""}: ${review.coverageReason} The helper covers it and the reviewer reviews again.`,
-      by: "crewmate",
+      by: "helper",
     };
   return {
     missing: `The review's verdict (${review.verdict}) differs from the run's (${run.verdict}); the reviewer re-reads the run and records the verdict it supports, or the helper runs the scenarios again.`,
@@ -897,11 +897,11 @@ function reviewGap(
 }
 
 /**
- * Who supplies the part of acceptance that is missing (INF-3717 piece 2):
- * the crewmate's own run or fix, or the independent reviewer, which the
- * host returns the crewmate's report to.
+ * Who supplies the part of acceptance that is missing:
+ * the helper's own run or fix, or the independent reviewer, which the
+ * host returns the helper's report to.
  */
-export type ValidationSupplier = "crewmate" | "reviewer";
+export type ValidationSupplier = "helper" | "reviewer";
 /**
  * Whether two versions hold the same files: the same version, or git read
  * the same tree id for both and the same change reading against the
@@ -935,12 +935,12 @@ const MISSING_PROOF =
   "Required proof is missing without the user's exception for this specific gap.";
 
 /**
- * Proof accepted at a version (INF-2672): the latest run of the current
+ * Proof accepted at a version: the latest run of the current
  * scenarios, judged by an independent review at that version. The run may
  * sit at an earlier version: a review at this version that judged it is
  * the reviewer's typed word that the difference since reaches none of its
  * scenarios, so a wording commit keeps the proof already run. A version
- * with the same files as the reviewed one (INF-7520) reads that review as
+ * with the same files as the reviewed one reads that review as
  * its own: nothing a scenario runs differs between them.
  */
 export function acceptedValidation(
@@ -962,7 +962,7 @@ export function acceptedValidation(
       missing: !run
         ? "No live validation run is recorded; the helper runs the current scenarios and records the run."
         : "The latest run does not cover the current scenarios; the helper runs them and records the run.",
-      by: "crewmate",
+      by: "helper",
     };
   const review =
     state.reviews.findLast((item) => item.head === head && item.revision === run.revision) ??
@@ -974,16 +974,16 @@ export function acceptedValidation(
         "This version needs live validation of the current scenarios, or an independent review that the earlier run still reaches it.",
       missing:
         "The latest run is at another version and no review at this version judged it; the helper runs the scenarios again, or the reviewer reviews that the earlier run still reaches this version.",
-      by: "crewmate",
+      by: "helper",
     };
-  // INF-11899 part F: the proof read waits for the crewmate, never a reader.
+  // The proof read waits for the helper, never a reader.
   const hold = review ? undefined : proofReadHold(state, run);
   if (hold)
     return {
       ready: false,
       reason: MISSING_PROOF,
       missing: hold.words,
-      by: "crewmate",
+      by: "helper",
     };
   if (
     !review ||
@@ -1005,7 +1005,7 @@ export function acceptedValidation(
       ready: false,
       reason: "Interrupted, unknown or failed validation cannot be accepted.",
       missing: `The latest run is ${run.completion !== "complete" ? run.completion : run.verdict === "no-go" ? "no-go" : "a failure"}; the helper fixes the cause and runs the scenarios again.`,
-      by: "crewmate",
+      by: "helper",
     };
   if (run.verdict === "no-surface")
     return { ready: true, label: LIVE_VALIDATION_WORDS.noSurface, reason: review.reason };
@@ -1017,7 +1017,7 @@ export function acceptedValidation(
         ready: false,
         reason: "A scenario has no observation.",
         missing: `Scenario ${scenario.id} has no observation in the latest run; the helper runs it.`,
-        by: "crewmate",
+        by: "helper",
       };
     if (scenario.importance === "supplementary" || demonstrated(observation)) continue;
     if (!gapPermission(state, scenario, observation))
@@ -1025,7 +1025,7 @@ export function acceptedValidation(
         ready: false,
         reason: MISSING_PROOF,
         missing: `Scenario ${scenario.id} has no live proof and no exception for its gap; the helper drives it live, or asks the user for an exception.`,
-        by: "crewmate",
+        by: "helper",
       };
     exception = true;
   }
@@ -1035,7 +1035,7 @@ export function acceptedValidation(
       reason: "An empty scenario set needs an accepted no-running-surface reason.",
       missing:
         "No scenario is planned and no run says there is no running surface; the helper plans scenarios or records a no-surface run for review.",
-      by: "crewmate",
+      by: "helper",
     };
   return {
     ready: true,
@@ -1048,7 +1048,7 @@ export function acceptedValidation(
 export type ProofAwaitingReader = { run: number; head: string };
 
 /**
- * The proof that waits for an independent reader (INF-6536 finding 3):
+ * The proof that waits for an independent reader:
  * acceptance at the version the task last recorded validation for, or at
  * the latest run's own version while it has recorded none, names the reviewer as what is
  * missing. Whether a review is open to read it is the caller's typed fact.

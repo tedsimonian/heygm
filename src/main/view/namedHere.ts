@@ -6,7 +6,7 @@ import { englishOf, type Said } from "@shared/i18n/said";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { namedCard, namedCards } from "@shared/namedCards";
 import {
-  speaksAsFirstMatesComputer,
+  speaksAsGmsComputer,
   type TaskActivityLine,
   type TaskActivityRow,
   type TaskDetail,
@@ -14,18 +14,18 @@ import {
 import type { TimelineContentKind, TimelineReading } from "@shared/timeline";
 
 /**
- * The first mate's own words, as a computer that controls it shows them
- * (docs/view.md, "The first mate's own words"). The first mate's core
+ * The GM's own words, as a computer that controls it shows them
+ * (docs/view.md, "The GM's own words"). The GM's core
  * writes its computer as this computer (`HERE`), and some lines say here,
- * which there names the computer the captain is at. Here each such sentence
- * names the first mate's computer by `name` instead (`hereAs`, and
+ * which there names the computer the person is at. Here each such sentence
+ * names the GM's computer by `name` instead (`hereAs`, and
  * `placesAs` for a fact that says this computer or here as a place), read
  * only when one does:
  *
  * - each feed line it marks as its own words (`saidHere`), never one of the
- *   captain's or a crewmate's words;
+ *   person's or a helper's words;
  * - in a task's record, each Activity line it marks the same way, each
- *   reading of its timeline the host, its own steering or the first mate
+ *   reading of its timeline the host, its own steering or the GM
  *   wrote, its newest problem, why its start could not begin, and where it
  *   runs and why Automatic chose that computer;
  * - each card it wrote itself (`author: "host"`): its title and body, in
@@ -35,7 +35,7 @@ import type { TimelineContentKind, TimelineReading } from "@shared/timeline";
  *   beside `ok: true`;
  * - a request it refused with an error (`HomeRefusalError`).
  *
- * The first mate's own window never comes here, so it shows each sentence
+ * The GM's own window never comes here, so it shows each sentence
  * as written.
  */
 export function namedHere(
@@ -43,16 +43,16 @@ export function namedHere(
   answer: unknown,
   name: () => string,
 ): unknown {
-  if (channel === "inf:feed:recent" && Array.isArray(answer))
+  if (channel === "gm:feed:recent" && Array.isArray(answer))
     return answer.map((line: FeedLine) => namedLine(line, name));
-  if (channel === "inf:cards:list") return namedCards(answer, name);
+  if (channel === "gm:cards:list") return namedCards(answer, name);
   if (
-    channel === "inf:cards:show" ||
-    channel === "inf:cards:past" ||
-    channel === "inf:cards:show-past"
+    channel === "gm:cards:show" ||
+    channel === "gm:cards:past" ||
+    channel === "gm:cards:show-past"
   )
     return namedCard(answer, name);
-  if (channel === "inf:tasks:detail") return namedDetail(answer, name);
+  if (channel === "gm:tasks:detail") return namedDetail(answer, name);
   if (!answer || typeof answer !== "object" || Array.isArray(answer)) return answer;
   const fields = answer as Record<string, unknown>;
   const field =
@@ -71,7 +71,7 @@ export function namedHereError(caught: unknown, name: () => string): unknown {
 }
 
 /**
- * A line in the first mate's computer's own words, a feed line or a record's
+ * A line in the GM's computer's own words, a feed line or a record's
  * Activity line: its fact's places named (`placesAs`) and its English worded
  * again from them, then each this computer left in those words, with where
  * each offset of that English moved. A line whose words still said this
@@ -102,7 +102,7 @@ function namedLine(line: FeedLine, name: () => string): FeedLine {
 }
 
 /**
- * A task's record, named where the first mate's computer speaks for itself:
+ * A task's record, named where the GM's computer speaks for itself:
  * each Activity line it marks (`saidHere`), folded ones included, with the
  * pull request a line links moved with its words; each timeline reading
  * that writer wrote, which the record's Activity draws in place of its line
@@ -110,7 +110,7 @@ function namedLine(line: FeedLine, name: () => string): FeedLine {
  * could not begin (`startNotice`), which the host wrote from the same failure
  * as its own Activity line; and Details' Runs on and Computer choice
  * (`runsOn`), whose reason is the line Activity names when Automatic chose.
- * The brief, the crewmate's words and the captain's stay as written.
+ * The brief, the helper's words and the person's stay as written.
  */
 function namedDetail(answer: unknown, name: () => string): unknown {
   if (!answer || typeof answer !== "object" || !Array.isArray((answer as TaskDetail).activityLog))
@@ -156,21 +156,18 @@ function namedRunsOn(
 
 /**
  * The evidence a timeline keeps exactly as it was served or decided: the
- * brief, which quotes the captain and was the crewmate's instructions, and
+ * brief, which quotes the person and was the helper's instructions, and
  * a turn's decision.
  */
 const AS_SERVED: ReadonlySet<TimelineContentKind> = new Set(["brief", "decision"]);
 
 /**
- * A timeline reading in the first mate's computer's own words, named as its
+ * A timeline reading in the GM's computer's own words, named as its
  * Activity line is: its summary, its whole text and its retained details,
  * and the facts the window words its summary and text from.
  */
 function namedReading(reading: TimelineReading, name: string): TimelineReading {
-  if (
-    !speaksAsFirstMatesComputer(reading.entry.actor?.kind) ||
-    AS_SERVED.has(reading.entry.content.kind)
-  )
+  if (!speaksAsGmsComputer(reading.entry.actor?.kind) || AS_SERVED.has(reading.entry.content.kind))
     return reading;
   const summary = hereAs(reading.entry.summary, name);
   const text = reading.text === null ? null : hereAs(reading.text, name);

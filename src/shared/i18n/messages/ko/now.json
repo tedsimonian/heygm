@@ -166,8 +166,8 @@
     "plural": "count",
     "other": "{count}개 시작하지 못함"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "{key}에서 발견",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "보류",
   "nowPanelRowMaintainers": "메인테이너",
   "nowPanelRowNewCount": {

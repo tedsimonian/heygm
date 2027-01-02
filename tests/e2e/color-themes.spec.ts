@@ -5,7 +5,7 @@ import type { Card } from "../../src/shared/cards";
 import { BUILT_IN_THEME_IDS } from "../../src/shared/colorThemes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
@@ -21,7 +21,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
-// The approved plan for color themes (INF-6888, part 1): Settings → Appearance → Theme is one
+// The approved plan for color themes: Settings → Appearance → Theme is one
 // group of tiles, a pick applies at once to the window and to every open card and panel, and
 // a card drawn later is drawn in it. The accents are the plan's: Dracula's purple, Night Owl's
 // blue, and Dark's and Light's own (src/renderer/src/design/tokens/colors.css).
@@ -38,8 +38,8 @@ const TERMINAL_BLUE_ACCENT = "#7fd6ff";
 function seedCard(userDataDir: string): void {
   const card: Card = {
     id: "card-color-themes",
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title: TITLE,
     body: '<p>The chart reaches every dock. <a href="#north">One link</a> sits in the accent.</p>',
@@ -115,7 +115,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
     await showCard(page, TITLE);
     await everywhere(page, DARK_ACCENT);
 
-    // A look saved elsewhere, as the first mate's theme line saves it, reaches the open card
+    // A look saved elsewhere, as the GM's theme line saves it, reaches the open card
     // without building it again: the mark set in its document survives.
     for (const frame of page.frames()) {
       if (frame !== page.mainFrame())
@@ -150,7 +150,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
     const dracula = themes.getByRole("radio", { name: "Dracula", exact: true });
     await expect(dracula).toBeChecked();
     // The tab opens on one row of seven, the worn theme among them, with the rest behind a button
-    // (INF-17677, candidate 15).
+    // (candidate 15).
     await expect(themes.getByRole("radio")).toHaveCount(7);
     await pressKey(settingRow(page, "theme").locator("[data-theme-all]"), "Enter");
     await expect(themes.getByRole("radio")).toHaveCount(BUILT_IN_THEME_IDS.length + 2);
@@ -182,14 +182,14 @@ test("a color theme picked in Settings recolors the window and every open frame 
   }
 });
 
-// The approved plan for color themes (INF-6888, part 2): asked in plain words, the first mate
+// The approved plan for color themes: asked in plain words, the GM
 // saves a theme of the person's own and the window that asked wears it at once, an open card
 // included; asked again under that name, the same theme changes; a theme with a fault is sent
 // back and nothing changes; removed, a worn theme leaves the window on its base. Settings lists
 // the theme under Yours, Remove takes away the one worn, and Describe your own starts the ask.
 // Data: a fresh profile, one card, and the trial's terminal and all-orange asks. Completion: the
 // window's and the card's --accent and the saved own-color-themes row. No network.
-test("the first mate saves, changes and removes a theme of the person's own", async () => {
+test("the GM saves, changes and removes a theme of the person's own", async () => {
   const userDataDir = scratchDir("heygm-own-color-themes-");
   seedCard(userDataDir);
   const { page, close } = await launchApp({
@@ -207,7 +207,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
     await showCard(page, TITLE);
     await everywhere(page, DARK_ACCENT);
 
-    await askFirstmate(page, OWN_THEME_PROMPT);
+    await askGm(page, OWN_THEME_PROMPT);
     await expect
       .poll(() => page.evaluate(() => document.body.dataset.colorTheme))
       .toBe("own-old-terminal");
@@ -216,7 +216,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
       .poll(() => savedOwnThemes(userDataDir))
       .toEqual([expect.objectContaining({ id: "own-old-terminal" })]);
 
-    await askFirstmate(page, OWN_THEME_BLUE_PROMPT);
+    await askGm(page, OWN_THEME_BLUE_PROMPT);
     await everywhere(page, TERMINAL_BLUE_ACCENT);
     expect(savedOwnThemes(userDataDir)).toEqual([
       expect.objectContaining({
@@ -225,7 +225,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
       }),
     ]);
 
-    await askFirstmate(page, OWN_THEME_ORANGE_PROMPT);
+    await askGm(page, OWN_THEME_ORANGE_PROMPT);
     await everywhere(page, TERMINAL_BLUE_ACCENT);
     expect(savedOwnThemes(userDataDir).map((own) => own.id)).toEqual(["own-old-terminal"]);
 
@@ -264,12 +264,12 @@ test("the first mate saves, changes and removes a theme of the person's own", as
     await promptInput(page).fill("");
     await page.keyboard.press("Escape");
 
-    // The first mate removes a worn theme by its name, and the window keeps its base.
-    await askFirstmate(page, OWN_THEME_PROMPT);
+    // The GM removes a worn theme by its name, and the window keeps its base.
+    await askGm(page, OWN_THEME_PROMPT);
     await expect
       .poll(() => page.evaluate(() => document.body.dataset.colorTheme))
       .toBe("own-old-terminal");
-    await askFirstmate(page, OWN_THEME_REMOVE_PROMPT);
+    await askGm(page, OWN_THEME_REMOVE_PROMPT);
     await expect.poll(() => page.evaluate(() => document.body.dataset.colorTheme)).toBeUndefined();
     await showCard(page, TITLE);
     await everywhere(page, DARK_ACCENT);

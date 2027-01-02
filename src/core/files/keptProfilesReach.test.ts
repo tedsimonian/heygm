@@ -10,12 +10,12 @@ import { openDatabase } from "../storage/db";
 import { FileReach, FileRefusal, isProtectedFile, protectedPlaces } from "./fileReach";
 
 /**
- * INF-15896: the files command refuses the kept browser profiles in an app
- * data folder, which hold the captain's website sign-ins, as it refuses the
+ * The files command refuses the kept browser profiles in an app
+ * data folder, which hold the person's website sign-ins, as it refuses the
  * work folder's Chromium folder they come from. A hand-over moves the work
  * service's kept profiles into the app data folder (`handOverWebSignIns`),
  * where a scratch hand-over let the command copy a kept Chrome profile's
- * cookies while INF-15884 was fixed (docs/files.md, "What is refused";
+ * cookies while an earlier task was fixed (docs/files.md, "What is refused";
  * docs/task-browser.md, "Signed-in sites").
  *
  * A bounded check: the real hand-over over every mix of which kept profiles
@@ -62,8 +62,8 @@ function reachOver(home: string, userData: string) {
 /** A refusal for another reason, such as an empty file, does not establish that the place is closed. */
 async function refused(reach: FileReach, path: string): Promise<boolean> {
   try {
-    const copy = await reach.answer("inf:files:snapshot", [{ path }]);
-    await reach.answer("inf:files:release", [{ id: copy.id }]);
+    const copy = await reach.answer("gm:files:snapshot", [{ path }]);
+    await reach.answer("gm:files:release", [{ id: copy.id }]);
     return false;
   } catch (error) {
     if (!(error instanceof FileRefusal)) throw error;
@@ -98,7 +98,7 @@ function everyMix(): Record<string, HeldIn>[] {
 
 describe("the files command and the kept browser profiles in an app data folder", () => {
   it("refuses every kept profile file a hand-over moves out of the work folder, for every mix of what each half holds", async () => {
-    // The first mate's record and its devices folder with the home's key, made once so the
+    // The GM's record and its devices folder with the home's key, made once so the
     // cases share one migration, and copied into each case's data folder.
     const record = realpathSync(scratchDir("heygm-kept-profiles-record-"));
     openDatabase(record).close();

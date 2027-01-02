@@ -17,7 +17,7 @@ import { openWindow } from "./window";
  */
 
 const PROJECTS = [
-  { repoId: "repo-inf", name: "heygm", key: "INF" },
+  { repoId: "repo-gm", name: "heygm", key: "HGM" },
   { repoId: "repo-web", name: "website", key: "WEB" },
   { repoId: "repo-lab", name: "quota-lab", key: "LAB" },
 ];
@@ -44,7 +44,7 @@ const box = (selector: string) => {
 test("the bar's left part keeps to itself at the smallest window", async () => {
   const home = subscribed(await seededHome({ projects: PROJECTS }));
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:this-mac", CONTROLLING);
+  bridge.answer("gm:devices:this-mac", CONTROLLING);
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
   await expect.poll(() => box("[data-project-focus-pill]")).not.toBeNull();
@@ -73,7 +73,7 @@ test("the bar's left part keeps to itself at the smallest window", async () => {
     })
     .toBeGreaterThanOrEqual(0);
   const work = box("[data-work-setup-line]") as DOMRect;
-  const name = document.querySelector<HTMLElement>("[data-remote-control] .fm-remote-name");
+  const name = document.querySelector<HTMLElement>("[data-remote-control] .gm-remote-name");
   expect(name?.textContent).toBe(CONTROLLING.name);
   // The name gives up its room, cut short, and the folded line keeps its words.
   expect((name as HTMLElement).scrollWidth).toBeGreaterThan((name as HTMLElement).clientWidth);

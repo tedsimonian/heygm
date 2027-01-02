@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { checkJobs, checkJourneys, chosenJourneys } from "../scripts/windows-journeys.ts";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 
-// The captain's pick on INF-7512's velocity review: "Let a Windows check
+// The person's pick on an earlier task's velocity review: "Let a Windows check
 // request run only the journeys it names, on an installer kept from an
 // earlier run with the same build files. ... The trade: such a round is a
 // diagnostic, and the batch still runs the whole Windows check."

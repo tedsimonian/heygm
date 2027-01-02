@@ -37,7 +37,7 @@ it("groups the failed pair under its working ask and revisits it after two hours
       host.supervisor.cards.put({
         id: `placement-${task.id}`,
         taskId: task.id,
-        author: "crewmate",
+        author: "helper",
         status: "ready",
         priority: 0,
         title: "Repair placement",
@@ -75,7 +75,7 @@ it("lists only the automation review beyond twelve outside waits", async () => {
       text: "Waiting for the GM to request the review.",
       declared: {
         workWait: {
-          owner: "first mate",
+          owner: "GM",
           end: "review starts",
           observation: "No reviewer has started.",
           cheapestWay: "Start the review.",

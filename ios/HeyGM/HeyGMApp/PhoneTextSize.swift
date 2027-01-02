@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// The captain's Approve and build (INF-4713, direction A): a card's and a panel's words follow the device's Text Size,
+/// The person's Approve and build: a card's and a panel's words follow the device's Text Size,
 /// as HeyGM's own words already do (docs/ios.md, "Text size"). Their pages draw every Mac size times one factor,
 /// the device's body size over the Mac's card body, so a card's body reads at the phone's own 17 points at iOS's default.
 /// It grows to iOS's largest standard size and holds there at the accessibility sizes.

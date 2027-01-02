@@ -13,7 +13,7 @@ import {
 
 /**
  * The signed-in sites a computer keeps (docs/task-browser.md, "Signed-in
- * sites"): INF-4585's plan, "WebSignIns becomes the list of signed-in sites
+ * sites"): HGM-4585's plan, "WebSignIns becomes the list of signed-in sites
  * and their rule, per computer, with no cookies in it", and old saved
  * sign-ins retire.
  */
@@ -62,7 +62,7 @@ describe("the list of signed-in sites", () => {
     expect(store.get("AURORA.EXAMPLE")).toMatchObject({ via: ["login.example"] });
   });
 
-  it("keeps the captain's rule across a restart, bound to the entry Settings showed", () => {
+  it("keeps the person's rule across a restart, bound to the entry Settings showed", () => {
     const root = folder();
     const store = new WebSignIns(root);
     const record = store.record("aurora.example", { automatic: false });
@@ -189,7 +189,7 @@ describe("which cookies make up a site's sign-in", () => {
   });
 });
 
-describe("the site a sign-in covers (INF-6279's plan: key each entry by the site its own cookies cover)", () => {
+describe("the site a sign-in covers (HGM-6279's plan: key each entry by the site its own cookies cover)", () => {
   it("is the widest name the page's parent shares its cookies under, never a sibling's or a name under the page", () => {
     const cookies = [
       cookie(".apple.example", "myacinfo"),

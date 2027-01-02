@@ -1,17 +1,17 @@
 /**
- * Trusted bridge code for a block of exact text a card holds for the captain
+ * Trusted bridge code for a block of exact text a card holds for the person
  * to take out of the app (docs/card-authoring.md, "Text to take out"),
  * spliced into `FRAME_BRIDGE_SCRIPT` after `FRAME_PRESS_SCRIPT`, whose
  * `press` it reads.
  *
  * `decorateCopies()` draws one Copy button in the top-right corner of each
- * body element marked `data-inf-copy`. A `button` so marked is the
+ * body element marked `data-gm-copy`. A `button` so marked is the
  * administrator command's own Copy from before the mark (0.8.19 and earlier
  * cards), which its card's own script still drives, so it is never a block.
  *
- * The button's word is drawn by the stylesheet from its `data-inf-word`
+ * The button's word is drawn by the stylesheet from its `data-gm-word`
  * (`::before`), never as its text, so the block's `innerText` - the text the
- * captain sees, every line, blank line and indent, without a hidden part -
+ * person sees, every line, blank line and indent, without a hidden part -
  * holds no Copy. The words come from the document's own `<html>`
  * (`FRAME_COPY_WORD_ATTRIBUTE` in ./bridge.ts, written by
  * ./frameDocument.ts), in the frame's language; the bridge carries no words
@@ -26,7 +26,7 @@
  * colors nor a body's own copy handler reach the clipboard. Where the
  * browser refuses the copy command - a phone's web view may - the frame asks
  * its host with the one-way `copy` message, which a phone's host hands to
- * the device's own clipboard only inside the captain's press.
+ * the device's own clipboard only inside the person's press.
  */
 import {
   FRAME_COPIED_WORD_ATTRIBUTE,
@@ -38,7 +38,7 @@ import {
 export const FRAME_COPIED_MS = 1500;
 
 export const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
-  var COPY_BLOCK = "[data-inf-copy]:not(button):not(input):not(select):not(textarea):not(option)";
+  var COPY_BLOCK = "[data-gm-copy]:not(button):not(input):not(select):not(textarea):not(option)";
   listen.call(window, "copy", function (event) {
     if (copying.text === null) return;
     event.clipboardData.setData("text/plain", copying.text);
@@ -48,10 +48,10 @@ export const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
   }, true);
   function copyShow(button, copied) {
     var word = document.documentElement.getAttribute(copied ? ${JSON.stringify(FRAME_COPIED_WORD_ATTRIBUTE)} : ${JSON.stringify(FRAME_COPY_WORD_ATTRIBUTE)}) || "";
-    button.setAttribute("data-inf-word", word);
+    button.setAttribute("data-gm-word", word);
     button.setAttribute("aria-label", word);
-    if (copied) button.setAttribute("data-inf-copied", "");
-    else button.removeAttribute("data-inf-copied");
+    if (copied) button.setAttribute("data-gm-copied", "");
+    else button.removeAttribute("data-gm-copied");
   }
   function copyPress(event) {
     if (!event.isTrusted && event !== press.clicking) return;
@@ -69,18 +69,18 @@ export const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
       post({ type: "copy", text: text });
     }
     copyShow(button, true);
-    clearTimeout(button.infCopied);
-    button.infCopied = setTimeout(function () { copyShow(button, false); }, ${FRAME_COPIED_MS});
+    clearTimeout(button.gmCopied);
+    button.gmCopied = setTimeout(function () { copyShow(button, false); }, ${FRAME_COPIED_MS});
   }
   function decorateCopies() {
     var blocks = document.querySelectorAll(COPY_BLOCK);
     for (var i = 0; i < blocks.length; i++) {
       var block = blocks[i];
       var first = block.firstElementChild;
-      if (first && first.hasAttribute("data-inf-copy-button")) continue;
+      if (first && first.hasAttribute("data-gm-copy-button")) continue;
       var button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("data-inf-copy-button", "");
+      button.setAttribute("data-gm-copy-button", "");
       copyShow(button, false);
       listen.call(button, "click", copyPress);
       block.insertBefore(button, block.firstChild);
@@ -93,5 +93,5 @@ export const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
       var record = records[i];
       if (record.type === "attributes" || record.addedNodes.length) { decorateCopies(); return; }
     }
-  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-inf-copy"] });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-gm-copy"] });
 `;

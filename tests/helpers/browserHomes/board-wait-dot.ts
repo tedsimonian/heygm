@@ -6,9 +6,9 @@ import { TaskService } from "../../../src/core/tasks/taskService";
 type Input = { origin: string; asked: string; filed: string };
 
 /**
- * Two tasks waiting in Backlog for the captain's Start: one the captain
- * asked for, which reads the plain start wait, and one a crewmate filed
- * while working on the origin, which reads the crew filing's wait.
+ * Two tasks waiting in Backlog for the person's Start: one the person
+ * asked for, which reads the plain start wait, and one a helper filed
+ * while working on the origin, which reads the studio filing's wait.
  */
 export default function seed(userDataDir: string, { origin, asked, filed }: Input): void {
   const db = openDatabase(userDataDir);

@@ -1,7 +1,7 @@
 import type { SpokenCall } from "../calls.ts";
 import { talk, work } from "../requests.ts";
 
-/** Questions on a card longer than its note, one only the section left out answers (INF-17106). */
+/** Questions on a card longer than its note, one only the section left out answers. */
 export default {
   stack: ["alert", "notes"],
   requests: [

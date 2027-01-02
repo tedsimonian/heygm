@@ -12,7 +12,7 @@ import java.time.ZoneId
  * A card shared as a link, from the phone (docs/card-links.md, "Sharing from the app"; docs/android.md, "Sharing a card
  * as a link"): the computer's shapes as the Share sheet and From the link read them (src/shared/cardLinks.ts,
  * src/shared/cardLinkInput.ts), and the words the Mac's SharePanel.tsx and LinkInputPanel.tsx write, written the same
- * way. The phone never seals or sends a card: every step is one request to the first mate's computer.
+ * way. The phone never seals or sends a card: every step is one request to the GM's computer.
  */
 object PhoneCardLinks {
     /** The lengths a link may last, in days, as the sheet lists them. */
@@ -21,7 +21,7 @@ object PhoneCardLinks {
     /** One length in the Share sheet's Link lasts list: open to pick now, or listed with the day it opens. */
     data class Length(val days: Int, val open: Boolean, val words: String)
 
-    /** [unlimited]: the share service counts no open links for this first mate; an older computer never says so. */
+    /** [unlimited]: the share service counts no open links for this GM; an older computer never says so. */
     data class Allowance(val inUse: Int, val links: Int, val days: Int, val grows: Double?, val unlimited: Boolean = false) {
         companion object {
             fun read(value: JsonElement?): Allowance = Allowance(
@@ -44,7 +44,7 @@ object PhoneCardLinks {
         }
     }
 
-    /** `inf:card-links:get` and its push: whether sharing is off for this computer, its open links and its allowance. */
+    /** `gm:card-links:get` and its push: whether sharing is off for this computer, its open links and its allowance. */
     data class View(val disabled: Boolean, val links: List<Link>, val allowance: Allowance) {
         companion object {
             fun read(value: JsonElement?): View? {
@@ -54,7 +54,7 @@ object PhoneCardLinks {
         }
     }
 
-    /** `inf:card-links:card`: whether the card's menu offers Share now, and the card's open link. */
+    /** `gm:card-links:card`: whether the card's menu offers Share now, and the card's open link. */
     data class ShareState(val shareable: Boolean, val closed: Boolean, val link: Link?) {
         companion object {
             fun read(value: JsonElement?): ShareState? {
@@ -158,7 +158,7 @@ object PhoneCardLinks {
         }
     }
 
-    /** `inf:card-link-input:card`: every vote and note from the card's links; `value` is what the card's frame draws counts from. */
+    /** `gm:card-link-input:card`: every vote and note from the card's links; `value` is what the card's frame draws counts from. */
     data class Input(
         val cardId: String, val votes: Int, val notes: Int, val questions: List<Question>, val buttons: List<Counted>,
         val earlierVotes: List<Counted>, val now: List<Note>, val earlier: List<Note>, val value: JsonElement,
@@ -190,7 +190,7 @@ object PhoneCardLinks {
      */
     data class Counts(val votes: Int, val notes: Int, val revision: Long)
 
-    /** `inf:card-link-input:counts` and its push, by card id. */
+    /** `gm:card-link-input:counts` and its push, by card id. */
     fun counts(value: JsonElement?): Map<String, Counts>? {
         if (value !is JsonObject) return null
         return value["cards"].list.mapNotNull { c ->

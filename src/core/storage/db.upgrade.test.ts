@@ -15,7 +15,7 @@ import {
 } from "./db";
 import { UnsupportedSavedDataError } from "./savedDataCompatibility";
 
-// Guardrails for the database's split into owners (INF-2625's plan, the
+// Guardrails for the database's split into owners (a plan, the
 // database row: "an upgraded database matches a fresh one table for table;
 // no two saved-version numbers are equal"). A saved database records the
 // version of every migration it ran, so each one keeps its number and its
@@ -49,7 +49,11 @@ it("names each saved-version boundary by a distinct migration of the ledger", ()
   const named = namedVersions().filter(([name]) => name !== "DATABASE_VERSION");
   // The read sees the boundaries db.ts names, so the checks below cannot pass on none.
   expect(named.map(([name]) => name)).toEqual(
-    expect.arrayContaining(["CREW_RESPONSE_VERSION", "CHANGES_VERSION", "INTERIM_ANSWERS_VERSION"]),
+    expect.arrayContaining([
+      "STUDIO_RESPONSE_VERSION",
+      "CHANGES_VERSION",
+      "INTERIM_ANSWERS_VERSION",
+    ]),
   );
   for (const [name, version] of named) {
     expect({ name, inLedger: Number.isInteger(version) && version >= 1 }).toEqual({
@@ -68,7 +72,7 @@ it("upgrades a database one saved version at a time, and from the first, to the 
   expect(appliedVersions(fresh)).toHaveLength(DATABASE_VERSION);
   fresh.close();
 
-  // Every release the captain's computer may have run, opened in turn.
+  // Every release the person's computer may have run, opened in turn.
   const stepped = scratchDir("heygm-db-stepped-");
   for (let version = 1; version < DATABASE_VERSION; version++) {
     openDatabase(stepped, version).close();
@@ -85,9 +89,9 @@ it("upgrades a database one saved version at a time, and from the first, to the 
   jumped.close();
 });
 
-it("refuses a firstmate.db that is not a database, and leaves its bytes alone", () => {
+it("refuses a gm.db that is not a database, and leaves its bytes alone", () => {
   const dir = scratchDir("heygm-db-corrupt-");
-  const path = join(dir, "firstmate.db");
+  const path = join(dir, "gm.db");
   // A file cut short by a failed disk or a copy that never finished.
   writeFileSync(path, "SQLite format 3\0 cut short");
   const before = readFileSync(path);
@@ -96,7 +100,7 @@ it("refuses a firstmate.db that is not a database, and leaves its bytes alone", 
   expect(readFileSync(path)).toEqual(before);
 });
 
-// The captain chose that an older build refuse a profile whose write asks
+// The person chose that an older build refuse a profile whose write asks
 // keep a reword's id and a ninth unpruned ask, rather than send or prune them.
 it("leaves a build without the write-ask entry refusing a profile this build opened", () => {
   const dir = scratchDir("heygm-db-write-asks-");
@@ -116,7 +120,7 @@ it("keeps a version-16 status this build does not know, rather than guessing ano
   old
     .prepare(
       `INSERT INTO tasks (id, kind, title, prompt, repo_id, repo_dir, worktree_dir, branch, status, created_at)
-       VALUES ('later', 'work', 'Draw the chart', 'brief', NULL, '/repo', '/worktrees/later', 'fm/task-later', 'paused', 1000)`,
+       VALUES ('later', 'work', 'Draw the chart', 'brief', NULL, '/repo', '/worktrees/later', 'heygm/task-later', 'paused', 1000)`,
     )
     .run();
   old.close();

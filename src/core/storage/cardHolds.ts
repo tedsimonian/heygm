@@ -123,7 +123,7 @@ function bodyMedia(body: string): BodyMedia {
 
 /**
  * What a card's latest version holds for its task's Files tab
- * (`@shared/taskFiles`): its files for the captain as kept on the row, a
+ * (`@shared/taskFiles`): its files for the person as kept on the row, a
  * merge card's from its saved story among them; its verified pictures at
  * the addresses its body names them by, a demo poster with its recording;
  * and its sound clips. A picture its body no longer names is left out, as

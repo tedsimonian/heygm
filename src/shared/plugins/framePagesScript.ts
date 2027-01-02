@@ -15,7 +15,7 @@
  */
 export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
     if (form.page === undefined || form.locked) return [];
-    var sets = Array.prototype.filter.call(document.querySelectorAll("fieldset.inf-picture-options"), function (set) {
+    var sets = Array.prototype.filter.call(document.querySelectorAll("fieldset.gm-picture-options"), function (set) {
       return !!set.querySelector('input[name]:is([type="radio"], [type="checkbox"])');
     });
     if (sets.length < 2) return [];
@@ -29,7 +29,7 @@ export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
     return roots.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   }
   function pageField(root) {
-    return root.querySelector("textarea[name]:not([data-inf-write-in-field])");
+    return root.querySelector("textarea[name]:not([data-gm-write-in-field])");
   }
   // A lone field's question is its label's first line; a suggestion may stand under it.
   function firstLine(field) {
@@ -45,9 +45,9 @@ export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
       var asked = ownWording(root) || { raw: firstLine(field) };
       var page = { title: wording(asked.raw).text };
       if (picks.length) {
-        var mine = picks.find(function (control) { return control.hasAttribute("data-inf-recommended"); });
+        var mine = picks.find(function (control) { return control.hasAttribute("data-gm-recommended"); });
         page.pick = { name: picks[0].name, picked: picks.filter(function (control) { return control.checked; }).map(function (control) { return wording(labelOf(control)).text; }) };
-        if (mine && !picks.concat(Array.prototype.filter.call(root.querySelectorAll("input[data-inf-write-in]"), rowPicked)).some(function (control) { return isWriteIn(control); })) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
+        if (mine && !picks.concat(Array.prototype.filter.call(root.querySelectorAll("input[data-gm-write-in]"), rowPicked)).some(function (control) { return isWriteIn(control); })) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
       }
       if (field) page.words = { name: field.name, value: field.value, hint: picks.length ? wording(labelOf(field)).text : "" };
       return page;
@@ -61,18 +61,18 @@ export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
     var roots = pageRoots();
     var html = document.documentElement;
     var mode = roots.length ? (form.page === "all" ? "all" : "one") : "";
-    if ((html.getAttribute("data-inf-paged") || "") !== mode) {
-      if (mode) html.setAttribute("data-inf-paged", mode);
-      else html.removeAttribute("data-inf-paged");
+    if ((html.getAttribute("data-gm-paged") || "") !== mode) {
+      if (mode) html.setAttribute("data-gm-paged", mode);
+      else html.removeAttribute("data-gm-paged");
     }
     var at = Math.min(form.page, roots.length - 1);
     roots.forEach(function (root, index) {
       var field = pageField(root);
-      setMark(root, "data-inf-page", true);
-      setMark(root, "data-inf-page-on", index === at);
+      setMark(root, "data-gm-page", true);
+      setMark(root, "data-gm-page-on", index === at);
       var label = field && field.closest("label");
-      if (field) setMark(label && root.querySelector("input[name]") ? label : field, "data-inf-page-field", true);
-      setMark(root.parentElement, "data-inf-pages", true);
+      if (field) setMark(label && root.querySelector("input[name]") ? label : field, "data-gm-page-field", true);
+      setMark(root.parentElement, "data-gm-pages", true);
       // In the list each page is one button, and its controls are part of it.
       if (mode === "all") {
         root.tabIndex = 0;
@@ -82,12 +82,12 @@ export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
         root.removeAttribute("role");
       }
       root.querySelectorAll("input, select").forEach(function (control) { control.tabIndex = mode === "all" ? -1 : 0; });
-      var said = root.querySelector(":scope > [data-inf-page-words]");
+      var said = root.querySelector(":scope > [data-gm-page-words]");
       var typed = mode === "all" && field ? field.value.trim() : "";
       if (!typed) { if (said) said.remove(); return; }
       if (!said) {
         said = document.createElement("span");
-        said.setAttribute("data-inf-page-words", "");
+        said.setAttribute("data-gm-page-words", "");
         root.appendChild(said);
       }
       if (said.textContent !== typed) said.textContent = typed;
@@ -108,7 +108,7 @@ export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
   function askPage(event) {
     if (form.page !== "all" || form.locked) return false;
     var target = event.target;
-    var root = target && target.closest ? target.closest("[data-inf-page]") : null;
+    var root = target && target.closest ? target.closest("[data-gm-page]") : null;
     var at = root ? pageRoots().indexOf(root) : -1;
     if (at < 0) return false;
     event.preventDefault();

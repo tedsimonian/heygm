@@ -4,7 +4,7 @@ import { deliveringFromAnotherBranch, original } from "../../../tests/helpers/sa
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 
-// INF-6536 finding 3: show_merge_card on a takeover whose committed version
+// show_merge_card on a takeover whose committed version
 // is the very commit an earlier task's review passed shows that pass, and
 // the proof accepted with it, naming the task that earned them.
 describe("show_merge_card on a takeover at the reviewed commit", () => {
@@ -17,7 +17,7 @@ describe("show_merge_card on a takeover at the reviewed commit", () => {
       title: "Share the story",
       status: "idle",
     });
-    at.tasks.graph.link(earned.id, "ab12cd34", "replaced-by", "firstmate");
+    at.tasks.graph.link(earned.id, "ab12cd34", "replaced-by", "gm");
     seedDelivery(at.tasks, earned.id, {
       headSha: reviewSha,
       reviewVerdict: "pass",

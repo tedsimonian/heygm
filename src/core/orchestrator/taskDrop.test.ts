@@ -1,44 +1,41 @@
 /**
- * The one drop (INF-3169's plan, piece 4; the captain's pick "Also fold the
+ * The one drop (a plan, piece 4; the person's pick "Also fold the
  * three into one drop, as a fourth piece after the close"): Discard and the
- * captain's Drop task, on started and never-started work, end a task by
- * one set of rules. Each case drives a real CrewSupervisor through the crew
- * harness (tests/helpers/crewHarness.ts) and reads the record it leaves.
+ * person's Drop task, on started and never-started work, end a task by
+ * one set of rules. Each case drives a real StudioSupervisor through the studio
+ * harness (tests/helpers/studioHarness.ts) and reads the record it leaves.
  */
 
 import { dropReviewKeys } from "@shared/recordDrop";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { discardedText } from "./settleWords";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-async function idleTask(
-  harness: ReturnType<typeof setup>,
-  crewmate: ReturnType<typeof fakeCrewmate>,
-) {
+async function idleTask(harness: ReturnType<typeof setup>, helper: ReturnType<typeof fakeHelper>) {
   const { taskId } = await harness.supervisor.intake.commission({
     title: "Sketch the reef",
     intent: intentOf("sketch it"),
   });
   await tick();
-  crewmate.finishPrompt();
+  helper.finishPrompt();
   await tick();
   return taskId;
 }
 
 describe("the one drop", () => {
   it("keeps a copy whose work cannot be saved on Discard, says so, and removes it on the next drop", async () => {
-    const crewmate = fakeCrewmate();
-    const harness = setup(crewmate);
+    const helper = fakeHelper();
+    const harness = setup(helper);
     const { supervisor, tasks, workspace } = harness;
-    const taskId = await idleTask(harness, crewmate);
+    const taskId = await idleTask(harness, helper);
     vi.mocked(workspace.retireTaskWorktree).mockResolvedValueOnce({
       outcome: "kept",
       reason: "the working copy could not be read",
@@ -65,17 +62,17 @@ describe("the one drop", () => {
     expect(tasks.get(taskId)).toMatchObject({ status: "dropped", workspaceState: "removed" });
   });
 
-  it("closes the task's own open pull request before the captain's Drop task on started work closes it", async () => {
-    const crewmate = fakeCrewmate();
+  it("closes the task's own open pull request before the person's Drop task on started work closes it", async () => {
+    const helper = fakeHelper();
     const statusAtPullClose: (string | undefined)[] = [];
     let harness: ReturnType<typeof setup> | undefined;
     const closePullRequest = vi.fn(async (id: string) => {
       statusAtPullClose.push(harness?.tasks.get(id)?.status);
       return { ok: true, text: "Closed PR #9 on GitHub." };
     });
-    harness = setup(crewmate, { closePullRequest });
+    harness = setup(helper, { closePullRequest });
     const { supervisor, tasks } = harness;
-    const taskId = await idleTask(harness, crewmate);
+    const taskId = await idleTask(harness, helper);
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
 
     expect(supervisor.hostOps.runTaskOp(taskId, "stop-task")).toBeUndefined();
@@ -87,16 +84,16 @@ describe("the one drop", () => {
         .timeline(taskId)
         .find((event) => event.kind === "status" && event.data?.status === "dropped"),
     ).toMatchObject({
-      actor: "captain",
+      actor: "person",
       data: { via: "task-card", reason: "cancelled" },
     });
   });
 
-  it("holds the first mate's own drop on open parts, and keeps them planned on the captain's", async () => {
-    const crewmate = fakeCrewmate();
-    const harness = setup(crewmate);
+  it("holds the GM's own drop on open parts, and keeps them planned on the person's", async () => {
+    const helper = fakeHelper();
+    const harness = setup(helper);
     const { supervisor, tasks } = harness;
-    const parentId = await idleTask(harness, crewmate);
+    const parentId = await idleTask(harness, helper);
     const part = supervisor.intake.plan({
       title: "Mark the bar",
       intent: intentOf("mark it"),
@@ -114,8 +111,8 @@ describe("the one drop", () => {
   });
 
   it("drops never-started work with an open part from the record, which stays planned, and refuses a changed review", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper);
     const parent = supervisor.intake.plan({ title: "Chart the coast", intent: intentOf("all") });
     const part = supervisor.intake.plan({
       title: "Sound the channel",

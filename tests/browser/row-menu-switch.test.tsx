@@ -8,7 +8,7 @@ import { userEvent } from "vitest/browser";
 import { RowMenu } from "../../src/renderer/src/design/core/RowMenu";
 import { accountMenu, accountSettingItems } from "../../src/renderer/src/settings/AccountRow";
 
-// INF-5970, from the captain's "some of the items are buttons, some of them
+// From the person's "some of the items are buttons, some of them
 // are toggles, and it's not clear enough": an account menu's on/off settings
 // are switches that say their state, and a pick by keys flips one with the
 // menu left open, while an action still closes it. The account is a Codex

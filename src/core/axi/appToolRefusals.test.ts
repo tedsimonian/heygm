@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import {
   type AppToolAnswer,
   type AppToolConnection,
@@ -16,15 +16,15 @@ import { appCommandsNote } from "./appToolSwitch";
 import { parseAxiArguments, runTaskAxiCli } from "./cli";
 
 /**
- * Intent: INF-13056's approved plan, part `forgiving-calls`, after principles
- * 3, 6 and 9 of axi.md. In INF-11344's Claude run 8 of 14 malformed calls gave
+ * Intent: An approved plan, part `forgiving-calls`, after principles
+ * 3, 6 and 9 of axi.md. In an earlier task's Claude run 8 of 14 malformed calls gave
  * a lone required text without its flag (`progress "..."`, `report "..."`),
- * a refusal sent the crewmate to read help before its retry, one refusal
+ * a refusal sent the helper to read help before its retry, one refusal
  * echoed a 1,569-character argument whole, and every answer ended by
  * pointing at help. Each rule here is a closed fact of the tool's schema.
  */
 
-const SPECS: readonly BridgeToolSpec[] = CREWMATE_TOOLS.filter((tool) =>
+const SPECS: readonly BridgeToolSpec[] = HELPER_TOOLS.filter((tool) =>
   isBridgedAppTool(tool.name),
 ).map((tool) => ({
   name: tool.name,
@@ -62,7 +62,7 @@ async function run(
   }
 }
 
-/** A report's text as INF-11344's runs wrote one, 1,569 characters long. */
+/** A report's text as an earlier task's runs wrote one, 1,569 characters long. */
 const LONG_REPORT = (() => {
   const sentence =
     "Intent: keep the release notes check green. Verified: pnpm check:changed passed and the journey ran three times. ";
@@ -189,9 +189,9 @@ describe("a refused call", () => {
 });
 
 /**
- * Intent: INF-14424, then INF-14533's approved part `json-array`. On INF-9709's
- * alpha day ten crewmate sessions passed `report --files '["/abs/x.md"]'`; the
- * bridge sent the array's text as one path. INF-14424 refused it, and on the
+ * Intent: Then an earlier task's approved part `json-array`. On an earlier task's
+ * alpha day ten helper sessions passed `report --files '["/abs/x.md"]'`; the
+ * bridge sent the array's text as one path. An earlier task refused it, and on the
  * second alpha day that refusal still fired on 12 of Claude's 94 refused reports
  * and cards and 3 of Pi's 11, so one JSON array of strings given alone now runs
  * as the flag's -json form, and every other array is still refused.
@@ -211,10 +211,10 @@ describe("a list flag given a JSON array", () => {
       "/Users/me/evidence/summary.txt",
     ]);
 
-    const waits = await run("heygm-task-axi", [...REPORT, "--waits-on", '["INF-1"]']);
-    const waitsJson = await run("heygm-task-axi", [...REPORT, "--waits-on-json", '["INF-1"]']);
+    const waits = await run("heygm-task-axi", [...REPORT, "--waits-on", '["HGM-1"]']);
+    const waitsJson = await run("heygm-task-axi", [...REPORT, "--waits-on-json", '["HGM-1"]']);
     expect(waits.exitCode).toBe(0);
-    expect(waits.calls[0]?.params.waits_on).toEqual(["INF-1"]);
+    expect(waits.calls[0]?.params.waits_on).toEqual(["HGM-1"]);
     expect(waits.calls).toEqual(waitsJson.calls);
   });
 
@@ -288,7 +288,7 @@ describe("the prompt block for commands", () => {
   it("says several task commands may share one line joined by ;", () => {
     const note =
       appCommandsNote(
-        CREWMATE_TOOLS.filter((tool) => tool.name === "report" || tool.name === "note_progress"),
+        HELPER_TOOLS.filter((tool) => tool.name === "report" || tool.name === "note_progress"),
       ) ?? "";
     expect(note.split("\n").at(-1)).toBe(
       "Several of these commands may share one shell line joined by `;`, and each answers in turn.",
@@ -297,7 +297,7 @@ describe("the prompt block for commands", () => {
 });
 
 /**
- * Intent: INF-9709's approved plan, part `command-templates`: on the alpha day five calls were
+ * Intent: An approved plan, part `command-templates`: on the alpha day five calls were
  * refused for an unknown flag such as `--check-back-minutes`, and seven for JSON that did not
  * parse, most often report's check_back. A small object's fields now take a flag each.
  */
@@ -359,7 +359,7 @@ describe("a small object's fields given a flag each", () => {
 
     const help = await run("heygm-task-axi", ["report", "--help"]);
     expect((help.out.forms as Record<string, string>).flat).toBe(
-      "a small object's fields also take a flag each, --waiting-on-captain-<field>, such as --waiting-on-captain-reason, in place of its JSON",
+      "a small object's fields also take a flag each, --waiting-on-person-<field>, such as --waiting-on-person-reason, in place of its JSON",
     );
 
     // A merge-card story has many fields, so it is written as JSON alone.
@@ -376,7 +376,7 @@ describe("a small object's fields given a flag each", () => {
 });
 
 describe("a JSON flag given @file", () => {
-  // Intent: INF-9709 part command-templates. Help's forms say a JSON flag also takes @file, and
+  // Intent: An earlier task part command-templates. Help's forms say a JSON flag also takes @file, and
   // screening sessions sent emit's `--parts-json @parts.json`, which was refused as invalid JSON.
   it("reads progress's --plan-json from the file it names", async () => {
     const dir = mkdtempSync(join(tmpdir(), "plan-json-"));

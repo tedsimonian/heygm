@@ -2,14 +2,14 @@ import XCTest
 
 /// The talk-tasks part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2125 direction C, the second talk test: Tasks after a relaunch pair, search, start, interrupt, continue, steer
+    /// The second talk test: Tasks after a relaunch pair, search, start, interrupt, continue, steer
     /// with a library photo from the steer box's Photos, and the notice that opens its card.
     func testTasksAndSteer() async throws {
         let fixture = try await launchWithLastTurn()
         try await tasksAndSteer(fixture)
     }
 
-    /// INF-2935: the record's status pill, which reads the Mac's word for the task.
+    /// The record's status pill, which reads the Mac's word for the task.
     private func recordReads(_ word: String) -> XCUIElement {
         app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "task-record-status", word)).firstMatch
     }
@@ -20,7 +20,7 @@ extension PhoneJourney {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
     }
 
-    /// INF-6073: a task row's left swipe, as a slow drag that keeps touching for two seconds or more. Every touch first
+    /// A task row's left swipe, as a slow drag that keeps touching for two seconds or more. Every touch first
     /// waits on SpringBoard, which decides whether it is a system gesture before the app's own gestures may act, and
     /// XCTest takes its virtual touch screen away about a tenth of a second after the lift. A plain swipe lasts a fifth
     /// of a second, so on a busy simulator SpringBoard can still be deciding when that screen goes; backboardd then
@@ -33,7 +33,7 @@ extension PhoneJourney {
         from.press(forDuration: 0.05, thenDragTo: to, withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.3)
     }
 
-    /// INF-2928 piece 3, the captain's "Every move the Mac allows on that row": a swipe on a Backlog row shows the Mac's
+    /// The person's "Every move the Mac allows on that row": a swipe on a Backlog row shows the Mac's
     /// row Start, dim with the Mac's reason when it cannot start; a long press shows the row's moves under its summary,
     /// a move that cannot run stays dim, and Drop task asks in the record's words before the Mac drops it. One press on
     /// a Start that can run sends the Mac's start, and a refusal says why. The long press offers that same Start, as the
@@ -77,7 +77,7 @@ extension PhoneJourney {
         let writes = try XCTUnwrap(dropped["writes"] as? [[String: Any]])
         XCTAssertTrue(writes.contains { write in
             let args = write["args"] as? [Any] ?? []
-            return write["channel"] as? String == "inf:task:run" && args.first as? String == id
+            return write["channel"] as? String == "gm:task:run" && args.first as? String == id
                 && args.dropFirst().first as? String == "drop-task" && args.count == 3
         }, "Drop task sends the Mac's drop with what it asked about: \(writes)")
         // A Start that can run: one press sends the Mac's start, with no ask, and its refusal says why.
@@ -90,7 +90,7 @@ extension PhoneJourney {
         XCTAssertTrue(start.isEnabled)
         picture("task-row-start")
         let refusal = "This task changed on your computer. Look at it again."
-        _ = try await home("refuse-next-change", body: #"{"channel":"inf:task:run","words":"\#(refusal)"}"#)
+        _ = try await home("refuse-next-change", body: #"{"channel":"gm:task:run","words":"\#(refusal)"}"#)
         tapOnPhone(start)
         let notice = app.buttons["change-notice"]
         XCTAssertTrue(notice.waitForPresence(timeout: 10), app.debugDescription)
@@ -106,7 +106,7 @@ extension PhoneJourney {
         XCTAssertTrue(pressed.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(pressed.isEnabled, "The long press's Start runs where the row's does")
         picture("task-moves-start")
-        _ = try await home("refuse-next-change", body: #"{"channel":"inf:task:run","words":"\#(refusal)"}"#)
+        _ = try await home("refuse-next-change", body: #"{"channel":"gm:task:run","words":"\#(refusal)"}"#)
         tapOnPhone(pressed)
         XCTAssertTrue(notice.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(app.alerts.firstMatch.exists, "The long press's Start asks nothing, as the Mac's row does not")
@@ -118,7 +118,7 @@ extension PhoneJourney {
         return seeded
     }
 
-    /// INF-6022: a start that could not begin says why in the record's bar, above Drop task and its next step, in the
+    /// A start that could not begin says why in the record's bar, above Drop task and its next step, in the
     /// Mac's record's words, and the title row's pill says nothing beside it, as on the Mac. Answers the task the row
     /// moves' fixture seeds.
     private func failedStartRecord(_ seeded: [String: Any]) async throws {
@@ -144,7 +144,7 @@ extension PhoneJourney {
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label BEGINSWITH %@", "tag-chip-", name)).firstMatch
     }
 
-    /// INF-6620 piece 5: once the project has tags, the search shows the Mac's tag row; a pressed tag narrows the list,
+    /// Once the project has tags, the search shows the Mac's tag row; a pressed tag narrows the list,
     /// and the record names the tags the task carries.
     private func tagRowAndRecord() async throws {
         _ = try await home("tags-fixture")
@@ -176,7 +176,7 @@ extension PhoneJourney {
         picture("task-record-tags")
     }
 
-    /// INF-6075: a task row's long press, held three seconds. UIKit opens the row's menu only when its long-press timer
+    /// A task row's long press, held three seconds. UIKit opens the row's menu only when its long-press timer
     /// runs on the app's main thread; a lift that reaches the app before then reads as a tap on the row, which opens its
     /// record instead. XCTest lifts at a fixed time whatever the app is doing, so on a busy runner a main thread that stops
     /// from just after touch-down until past a 1.2 s lift turns the press into that tap (phone run 44991488174, where it
@@ -187,7 +187,7 @@ extension PhoneJourney {
         row.press(forDuration: 3)
     }
 
-    /// The captain's "long press on a task row in the ios app should at least give all the actions i can take when hovering
+    /// The person's "long press on a task row in the ios app should at least give all the actions i can take when hovering
     /// the same task row in desktop app tasks panel": a Done row, which the Mac's board offers no menu for, keeps Open
     /// record and pins from its long press as the Mac's row does at rest, and a pinned Done row unpins the same way.
     private func pinDoneRow(_ id: String) {
@@ -216,7 +216,7 @@ extension PhoneJourney {
         XCTAssertTrue(row.waitForPresence(timeout: 10), "Unpinned, it lists under Done again")
     }
 
-    /// INF-3127, the captain's "when a task is pinned, it always show in a "pinned" section in the tasks panel at the
+    /// The person's "when a task is pinned, it always show in a "pinned" section in the tasks panel at the
     /// top, no matter what state it's in": Pin from a row's long press lists it once, under Pinned above every group,
     /// and Unpin lists it under its state again.
     private func pinRow(_ id: String) {
@@ -241,11 +241,11 @@ extension PhoneJourney {
     }
 
     private func tasksAndSteer(_ fixture: [String: Any]) async throws {
-        // INF-1735's one dark and light relaunch pair, with the hero pictures; INF-4241 removed its twenty-pair soak.
+        // An earlier task's one dark and light relaunch pair, with the hero pictures; an earlier task removed its twenty-pair soak.
         try await relaunchPairs(1, pictured: true)
         XCTAssertTrue(app.buttons["group-backlog"].waitForPresence(timeout: 10))
         picture("tasks")
-        // INF-2928 piece 1: as on the Mac, a group with no tasks does not show.
+        // As on the Mac, a group with no tasks does not show.
         for empty in ["waiting", "working", "queued", "landed"] {
             XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "group-\(empty)").firstMatch.exists, "\(empty) has no tasks")
         }
@@ -256,7 +256,7 @@ extension PhoneJourney {
         try await failedStartRecord(seeded)
         pinRow("phone-work")
         pinDoneRow(try XCTUnwrap(seeded["done"] as? String))
-        // INF-589 item 9: search waits above the list until it is pulled down, and Find a task opens it by key, as on the Mac.
+        // Search waits above the list until it is pulled down, and Find a task opens it by key, as on the Mac.
         let search = app.textFields["task-search"]
         XCTAssertFalse(search.exists)
         pullDownOnPhone(app.scrollViews["tasks-list"])
@@ -267,7 +267,7 @@ extension PhoneJourney {
         let pressed = Date().timeIntervalSince1970 * 1000
         try await pressPhoneKey("f", modifiers: [.command, .shift], in: app)
         if !search.waitForPresence(timeout: 10) {
-            // INF-6074 (the captain's choice "Check only"): on a starved simulator the system's keyboard can take back the
+            // An earlier task (the person's choice "Check only"): on a starved simulator the system's keyboard can take back the
             // caret Find a task put in the search while XCTest waits for the app after the key, and the phone puts an empty
             // search away when its caret goes. Only the app's own log proving that opens the search again, by the same
             // pull, and puts the caret back once; the key is never pressed a second time.
@@ -286,9 +286,9 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["start-task"].waitForPresence(timeout: 10))
         picture("task-before-start")
         _ = try await home("capture-talk-start")
-        // INF-2553, the captain's "everything at once, the task record included": a start the computer still holds
+        // The person's "everything at once, the task record included": a start the computer still holds
         // already reads Starting on the record.
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:task:run"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:task:run"}"#)
         tapOnPhone(app.buttons["start-task"])
         _ = try await home("card-action-held")
         XCTAssertTrue(recordReads("Starting").waitForPresence(timeout: 10), "A start shows at the tap, before the computer answers")
@@ -297,37 +297,37 @@ extension PhoneJourney {
         let started = try await home("talk-started")
         XCTAssertNotNil(started["startedAt"] as? Double)
         XCTAssertTrue(started["executionDeviceId"] is NSNull, "The phone starts work on its Mac, never on the phone")
-        // INF-4463: talk-started answers once the Mac holds the crewmate's first card, before the record's next read
-        // brings that card to the phone, and that read puts the Cards tab ahead of Activity and Crewmate. A press made
-        // in between found Crewmate where the strip was about to draw Activity, the strip moved under it, and the record
+        // Talk-started answers once the Mac holds the helper's first card, before the record's next read
+        // brings that card to the phone, and that read puts the Cards tab ahead of Activity and Helper. A press made
+        // in between found Helper where the strip was about to draw Activity, the strip moved under it, and the record
         // stayed on Info. So the press waits for the strip to show the card the Mac answered with: all four of the
         // record's tabs are then in place, and a later card only changes the count beside Cards.
         let cards = try XCTUnwrap(started["cards"] as? [[String: Any]])
-        XCTAssertFalse(cards.isEmpty, "talk-started answers once the crewmate's card is on the Mac's record")
+        XCTAssertFalse(cards.isEmpty, "talk-started answers once the helper's card is on the Mac's record")
         XCTAssertTrue(app.buttons["record-tab-cards"].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-2935: the Mac's tabs; the Crewmate tab's status line carries Stop, the Mac's word for Interrupt.
-        let crewmateTab = app.buttons["record-tab-crewmate"]
-        XCTAssertTrue(crewmateTab.waitForPresence(timeout: 10)); tapOnPhone(crewmateTab)
-        let stop = app.buttons["crew-stop"]
+        // The Mac's tabs; the Helper tab's status line carries Stop, the Mac's word for Interrupt.
+        let helperTab = app.buttons["record-tab-helper"]
+        XCTAssertTrue(helperTab.waitForPresence(timeout: 10)); tapOnPhone(helperTab)
+        let stop = app.buttons["studio-stop"]
         XCTAssertTrue(stop.waitForPresence(timeout: 10))
         XCTAssertEqual(stop.label, "Stop")
-        picture("crewmate-working")
+        picture("helper-working")
         _ = try await home("capture-stop")
-        // INF-2553's Stopping at the tap is PhoneIntentsTests' anInterruptReadsStoppingUntilTheTurnEnds; INF-4241 keeps the
+        // An earlier task's Stopping at the tap is PhoneIntentsTests' anInterruptReadsStoppingUntilTheTurnEnds; an earlier task keeps the
         // held Start and steer here, the same at-the-tap rule on the record, and lets the Stop through.
         tapOnPhone(stop)
         let interrupted = try await home("talk-interrupted")
         let events = try XCTUnwrap(interrupted["events"] as? [[String: Any]])
-        XCTAssertTrue(events.contains { $0["kind"] as? String == "interrupted" && $0["actor"] as? String == "captain" })
+        XCTAssertTrue(events.contains { $0["kind"] as? String == "interrupted" && $0["actor"] as? String == "person" })
         XCTAssertEqual(interrupted["activity"] as? String, "idle", "Interrupt stops the turn and keeps it steerable")
         _ = try await home("talk-resumable")
-        // The record bar, with Continue, ends Info; the Crewmate tab ends with its status line and the message box.
+        // The record bar, with Continue, ends Info; the Helper tab ends with its status line and the message box.
         tapOnPhone(app.buttons["record-tab-info"])
         XCTAssertTrue(recordReads("Interrupted").waitForPresence(timeout: 10))
         XCTAssertTrue(app.buttons["continue-task"].waitForPresence(timeout: 10))
         picture("task-interrupted")
         tapOnPhone(app.buttons["continue-task"])
-        tapOnPhone(crewmateTab)
+        tapOnPhone(helperTab)
         XCTAssertTrue(stop.waitForPresence(timeout: 20))
         let steer = try XCTUnwrap(fixture["steer"] as? String)
         let steerField = app.textFields["steer-box"]
@@ -343,11 +343,11 @@ extension PhoneJourney {
         // The record is a sheet, so this also holds that a box in a sheet keeps its keys there.
         try await openPhoneWaitingPhotoByKeys(steerField, chip: "steer-photo-chip")
         XCTAssertEqual(steerField.value as? String, steer, "The keys that open a photo type nothing")
-        // INF-2553: a steer the computer still holds already shows in the transcript, marked sending, and the box clears.
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:task:steer"}"#)
+        // A steer the computer still holds already shows in the transcript, marked sending, and the box clears.
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:task:steer"}"#)
         tapOnPhone(app.buttons["steer-task"])
         _ = try await home("card-action-held")
-        XCTAssertTrue(app.staticTexts["crew-sending"].waitForPresence(timeout: 10), "A steer shows at the tap, before the computer answers")
+        XCTAssertTrue(app.staticTexts["studio-sending"].waitForPresence(timeout: 10), "A steer shows at the tap, before the computer answers")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", steer)).firstMatch.exists, "The sending line carries the steer's words")
         XCTAssertNotEqual(steerField.value as? String, steer, "The steer box clears at the tap")
         XCTAssertEqual(app.buttons.matching(identifier: "steer-photo-chip").count, 0, "The steer box lets go of its photo at the tap")
@@ -357,34 +357,34 @@ extension PhoneJourney {
         let task = try XCTUnwrap(steered["task"] as? [String: Any])
         XCTAssertEqual(task["outcome"] as? String, fixture["report"] as? String)
         let allWrites = try XCTUnwrap(steered["writes"] as? [[String: Any]])
-        for write in allWrites { XCTAssertEqual((write["actor"] as? [String: Any])?["kind"] as? String, "captain") }
-        XCTAssertTrue(allWrites.contains { $0["channel"] as? String == "inf:task:run" && ($0["args"] as? [String])?.last == "continue-task" })
-        let steerWrite = try XCTUnwrap(allWrites.last { $0["channel"] as? String == "inf:task:steer" })
+        for write in allWrites { XCTAssertEqual((write["actor"] as? [String: Any])?["kind"] as? String, "person") }
+        XCTAssertTrue(allWrites.contains { $0["channel"] as? String == "gm:task:run" && ($0["args"] as? [String])?.last == "continue-task" })
+        let steerWrite = try XCTUnwrap(allWrites.last { $0["channel"] as? String == "gm:task:steer" })
         let steerArgs = try XCTUnwrap(steerWrite["args"] as? [Any])
         XCTAssertEqual(steerArgs[1] as? String, steer)
         let steerImages = try XCTUnwrap((steerArgs.last as? [String: Any])?["images"] as? [[String: Any]])
         XCTAssertEqual(steerImages.count, 1, "The steer carries the photo added to its box")
         XCTAssertEqual(steerImages.first?["mimeType"] as? String, "image/jpeg")
         XCTAssertGreaterThan(try XCTUnwrap(steerImages.first?["bytes"] as? Int), 0)
-        picture("crewmate-steered")
+        picture("helper-steered")
         tapOnPhone(app.buttons["close-record"])
-        // INF-589 item 6: the notice is a quiet pill under the title on any tab, and a tap opens its card.
+        // The notice is a quiet pill under the title on any tab, and a tap opens its card.
         let notice = app.buttons["phone-notice"]
         XCTAssertTrue(notice.waitForPresence(timeout: 10))
-        // INF-1062: the notice sits under the top bar on any tab, never over its strip.
+        // The notice sits under the top bar on any tab, never over its strip.
         let bar = app.navigationBars.firstMatch
         XCTAssertGreaterThanOrEqual(notice.frame.minY, bar.frame.maxY, "The notice sits under the bar, not over it")
         XCTAssertTrue(app.buttons["tab-tasks"].isSelected, "The notice shows on Tasks, where the record was")
         picture("foreground-notice")
-        // INF-1541 piece 1: turned, an iPhone's strip moves into the bar; an iPad brings Home's stage beside the sidebar,
-        // where INF-1524 counts the new card beside the pager, so its count is what the turn carries into view.
-        // INF-4241: the layout the turn shows decides, never the kind of device.
+        // Turned, an iPhone's strip moves into the bar; an iPad brings Home's stage beside the sidebar,
+        // where an earlier task counts the new card beside the pager, so its count is what the turn carries into view.
+        // The layout the turn shows decides, never the kind of device.
         let turned = phoneTurnedLayout(app)
         turnPhone(to: .landscapeLeft, in: app, moving: turned == .wide ? app.buttons["card-new"] : app.buttons["tab-home"])
         XCTAssertEqual(phoneShownLayout(app), turned, "Turned, the app shows the layout read before the turn")
         if turned == .wide {
-            // INF-589 item 16: in landscape the stage is Home, beside the sidebar rather than across it.
-            // INF-1524, the captain's pick: Home counts the new card beside the pager instead of a pill over the stage.
+            // In landscape the stage is Home, beside the sidebar rather than across it.
+            // The person's pick: Home counts the new card beside the pager instead of a pill over the stage.
             let sidebar = phoneSidebar(app)
             XCTAssertTrue(sidebar.waitForPresence(timeout: 10))
             let fresh = app.buttons["card-new"]
@@ -394,7 +394,7 @@ extension PhoneJourney {
             XCTAssertGreaterThanOrEqual(fresh.frame.minX, sidebar.frame.maxX, "The count belongs to the stage")
             picture("notice-landscape")
         } else {
-            // INF-589 item 17: on its side the card gets the height; the one-row bar keeps its strip and the notice waits.
+            // On its side the card gets the height; the one-row bar keeps its strip and the notice waits.
             XCTAssertTrue(notice.waitForAbsence(timeout: 10))
             XCTAssertTrue(waitForPhonePress(app.buttons["tab-home"]), "The strip stays in the bar on its side")
             picture("on-its-side")

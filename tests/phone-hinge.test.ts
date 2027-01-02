@@ -12,7 +12,7 @@ import {
 import { PHONE_PARTS, partDevices, partHinge } from "../scripts/phone-test-plan";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-4241 piece 8 (the brief's "a helper in scripts/ opens and closes the simulated hinge, reads the pose back and
+// An earlier task (the brief's "a helper in scripts/ opens and closes the simulated hinge, reads the pose back and
 // fails the part by name with no retry"). The readings are `devicectl device info displays` on a simulated iPhone Duo
 // on iOS 27.1 under Xcode 27.1, closed and then open after the helper's sweep; only the output file's path is renamed.
 const CLOSED = "tests/fixtures/phone-hinge/duo-displays-closed.json";
@@ -99,8 +99,8 @@ describe("moving the Duo's hinge", () => {
 });
 
 describe("turning the open Duo", () => {
-  // INF-4539 (the captain's "Yes, start it once INF-4330 merges" for a check that turns the open Duo): the gate turns
-  // it once and reads the inner screen back, wide like a book and tall on its side. INF-6069: it reads the turn from
+  // An earlier task (the person's "Yes, start it once HGM-4330 merges" for a check that turns the open Duo): the gate turns
+  // it once and reads the inner screen back, wide like a book and tall on its side. It reads the turn from
   // SpringBoard through `phone-hinge orientation`, which printed these words on a simulated iPhone Duo on iOS 27.1
   // under Xcode 27.1, open like a book and then turned onto each side.
   it("reads the inner screen's shape from the turn SpringBoard holds", () => {
@@ -130,7 +130,7 @@ describe("turning the open Duo", () => {
     await turnPhone({ run: open.run, simulator: "duo-1", helper: "/h", to: "side-left" });
     expect(open.turns()).toEqual(["xcrun simctl spawn duo-1 /h turn landscape-left"]);
   });
-  // INF-6069: in phone run 44987427933 SpringBoard and backboardd turned the open Duo onto its side, and for the whole
+  // In phone run 44987427933 SpringBoard and backboardd turned the open Duo onto its side, and for the whole
   // settle time devicectl still read its inner screen at the book pose's quarter turn: the display information daemon
   // answers from a cache that refreshes only when a notification arrives, and the one refresh after the turn kept the
   // old turn. The gate reads SpringBoard, so a turn it holds is read as taken whatever devicectl answers.
@@ -144,7 +144,7 @@ describe("turning the open Duo", () => {
     await turnPhone({ run, simulator: "duo-1", helper: "/h", to: "side-left", settle: 0 });
     expect(open.turns()).toEqual(["xcrun simctl spawn duo-1 /h turn landscape-left"]);
   });
-  // INF-5183: the simulated Duo dropped a turn that was the first pose event SpringBoard heard after the hinge closed
+  // The simulated Duo dropped a turn that was the first pose event SpringBoard heard after the hinge closed
   // and reopened: it took the event and kept its inner screen wide. The gate states the hinge's angle once more
   // first, where it already stands, so that event is never the turn.
   it("states the hinge's angle where it stands before the turn, so the turn follows a pose event", async () => {
@@ -173,7 +173,7 @@ describe("turning the open Duo", () => {
     );
     expect(stuck.turns()).toEqual(["xcrun simctl spawn duo-1 /h turn landscape-right"]);
   });
-  // INF-4241 piece 8: a failure of the helper names itself and the phone check fails the part, so an answer that names
+  // A failure of the helper names itself and the phone check fails the part, so an answer that names
   // no turn is a failure that says what the helper printed, never a guess at the screen's shape.
   it("fails, naming what SpringBoard said, when it answers no turn", async () => {
     const unread = duo([""]);
@@ -193,7 +193,7 @@ describe("turning the open Duo", () => {
 });
 
 describe("pressing a key on the open Duo", () => {
-  // INF-5183: XCTest's own key reaches no app on the open Duo, so the gate presses it once through the helper, as an
+  // XCTest's own key reaches no app on the open Duo, so the gate presses it once through the helper, as an
   // attached keyboard does, and reads where the simulator sent it.
   type Outcome = { outcome: string; proof: string[] };
   const delivered: Outcome = {

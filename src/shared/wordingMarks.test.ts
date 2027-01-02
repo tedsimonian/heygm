@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { cardBodyMarkup, escapeHtml } from "./cardBodyMarkup";
 import { markWordings, type WordingPart, withWordings } from "./wordingMarks";
 
-// Intent: INF-11387's approved plan, part 2 (outside request #406): the Keep
+// Intent: An approved plan, part 2 (outside request #406): the Keep
 // card shows the current and proposed wording of a direction with what the
 // new wording removes and adds marked word by word, punctuation apart from
 // words, and both unmarked when they are too long or share almost nothing.
@@ -68,7 +68,7 @@ describe("markWordings", () => {
     });
   });
 
-  // Review of INF-11387's part 2: a changed skin tone or flag marks the whole
+  // Review of an earlier task: a changed skin tone or flag marks the whole
   // emoji, never one code point of it.
   it("marks a changed emoji whole", () => {
     expect(markWordings("Ship it 👍🏽 today.", "Ship it 👍🏿 today.")).toEqual({
@@ -113,48 +113,48 @@ describe("markWordings", () => {
   });
 });
 
-// Intent: INF-11387's approved plan, part any-card-wording (outside request
+// Intent: An approved plan, part any-card-wording (outside request
 // #406): any card shows wording already in force beside the proposed wording
-// in <figure data-inf-wording>, plain-text quotes the author writes, and every
+// in <figure data-gm-wording>, plain-text quotes the author writes, and every
 // reader draws them labelled and marked through cardBodyMarkup.
 describe("withWordings", () => {
   it("labels both quotes and marks what changed, keeping each quote's own tag and escaping", () => {
     expect(
       withWordings(
-        "<p>Reword it?</p><figure data-inf-wording>" +
-          "<blockquote data-inf-before>\n  Merge &lt;only&gt; on green.\n</blockquote>" +
-          '<blockquote data-inf-after data-inf-target="40">Merge &lt;only&gt; on green &amp; reviewed.</blockquote>' +
+        "<p>Reword it?</p><figure data-gm-wording>" +
+          "<blockquote data-gm-before>\n  Merge &lt;only&gt; on green.\n</blockquote>" +
+          '<blockquote data-gm-after data-gm-target="40">Merge &lt;only&gt; on green &amp; reviewed.</blockquote>' +
           "</figure>",
       ),
     ).toBe(
-      "<p>Reword it?</p><figure data-inf-wording>" +
-        '<div data-inf-wording-side="before"><p class="inf-quote-k">Current wording</p>' +
-        "<blockquote data-inf-before>Merge &lt;only&gt; on green.</blockquote></div>" +
-        '<div data-inf-wording-side="after"><p class="inf-quote-k">Proposed wording</p>' +
-        '<blockquote data-inf-after data-inf-target="40">Merge &lt;only&gt; on green <ins>&amp; reviewed</ins>.</blockquote></div>' +
+      "<p>Reword it?</p><figure data-gm-wording>" +
+        '<div data-gm-wording-side="before"><p class="gm-quote-k">Current wording</p>' +
+        "<blockquote data-gm-before>Merge &lt;only&gt; on green.</blockquote></div>" +
+        '<div data-gm-wording-side="after"><p class="gm-quote-k">Proposed wording</p>' +
+        '<blockquote data-gm-after data-gm-target="40">Merge &lt;only&gt; on green <ins>&amp; reviewed</ins>.</blockquote></div>' +
         "</figure>",
     );
   });
 
   it("leaves a figure it cannot draw as written", () => {
     const written = [
-      "<figure data-inf-wording><blockquote data-inf-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote></figure>",
-      "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote></figure>",
-      "<figure data-inf-wording><blockquote data-inf-before>One.</blockquote><blockquote data-inf-before>Two.</blockquote><blockquote data-inf-after>Three.</blockquote></figure>",
-      "<figure><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote></figure>",
-      "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</figure><p>Keep it?</p>",
-      "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote>",
+      "<figure data-gm-wording><blockquote data-gm-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-gm-after>Run the reached tests.</blockquote></figure>",
+      "<figure data-gm-wording><blockquote data-gm-before>Run the full suite.</blockquote></figure>",
+      "<figure data-gm-wording><blockquote data-gm-before>One.</blockquote><blockquote data-gm-before>Two.</blockquote><blockquote data-gm-after>Three.</blockquote></figure>",
+      "<figure><blockquote data-gm-before>Run the full suite.</blockquote><blockquote data-gm-after>Run the reached tests.</blockquote></figure>",
+      "<figure data-gm-wording><blockquote data-gm-before>Run the full suite.</blockquote><blockquote data-gm-after>Run the reached tests.</figure><p>Keep it?</p>",
+      "<figure data-gm-wording><blockquote data-gm-before>Run the full suite.</blockquote><blockquote data-gm-after>Run the reached tests.</blockquote>",
     ];
     for (const body of written) expect(withWordings(body)).toBe(body);
   });
 
   it("is drawn by cardBodyMarkup, the function every reader builds a body with", () => {
     const { html } = cardBodyMarkup(
-      "<p>Reword it?</p><figure data-inf-wording><blockquote data-inf-before>Ask before merging.</blockquote><blockquote data-inf-after>Ask before merging docs.</blockquote></figure>",
+      "<p>Reword it?</p><figure data-gm-wording><blockquote data-gm-before>Ask before merging.</blockquote><blockquote data-gm-after>Ask before merging docs.</blockquote></figure>",
     );
     const drawn = parseDocument(html, { decodeEntities: true });
     expect(
-      DomUtils.findAll((e) => e.attribs["data-inf-wording-side"] !== undefined, drawn.children).map(
+      DomUtils.findAll((e) => e.attribs["data-gm-wording-side"] !== undefined, drawn.children).map(
         (side) => DomUtils.textContent(side),
       ),
     ).toEqual(["Current wordingAsk before merging.", "Proposed wordingAsk before merging docs."]);
@@ -252,10 +252,10 @@ const AROUND = [
 ] as const;
 /** Figures the app leaves as written: markup in a quote, a quote missing, doubled or unclosed. */
 const UNDRAWN = [
-  "<figure data-inf-wording><blockquote data-inf-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote></figure>",
-  "<figure data-inf-wording><blockquote data-inf-after>Only the new wording.</blockquote></figure>",
-  "<figure data-inf-wording><blockquote data-inf-before>One.</blockquote><blockquote data-inf-before>Two.</blockquote><blockquote data-inf-after>Three.</blockquote></figure>",
-  "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</figure>",
+  "<figure data-gm-wording><blockquote data-gm-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-gm-after>Run the reached tests.</blockquote></figure>",
+  "<figure data-gm-wording><blockquote data-gm-after>Only the new wording.</blockquote></figure>",
+  "<figure data-gm-wording><blockquote data-gm-before>One.</blockquote><blockquote data-gm-before>Two.</blockquote><blockquote data-gm-after>Three.</blockquote></figure>",
+  "<figure data-gm-wording><blockquote data-gm-before>Run the full suite.</blockquote><blockquote data-gm-after>Run the reached tests.</figure>",
 ] as const;
 
 /** A quote's wording as an author writes it: escaped, sometimes with entities and edge lines. */
@@ -286,7 +286,7 @@ describe("withWordings over generated card bodies", () => {
           const edits = Math.floor(next() * 4);
           for (let edit = 0; edit < edits; edit += 1) proposed = reword(next, proposed);
           segments.push({
-            html: `<figure data-inf-wording><blockquote data-inf-before>${written(next, current)}</blockquote><blockquote data-inf-after>${written(next, proposed)}</blockquote></figure>`,
+            html: `<figure data-gm-wording><blockquote data-gm-before>${written(next, current)}</blockquote><blockquote data-gm-after>${written(next, proposed)}</blockquote></figure>`,
             wordings: [current.trim(), proposed.trim()],
           });
         }
@@ -307,10 +307,10 @@ describe("withWordings over generated card bodies", () => {
         const end = drawn.indexOf("</figure>", at) + "</figure>".length;
         const figure = parseDocument(drawn.slice(at, end), { decodeEntities: true });
         const sides = DomUtils.findAll(
-          (e) => e.attribs["data-inf-wording-side"] !== undefined,
+          (e) => e.attribs["data-gm-wording-side"] !== undefined,
           figure.children,
         ).map((side) => ({
-          key: side.attribs["data-inf-wording-side"],
+          key: side.attribs["data-gm-wording-side"],
           label: DomUtils.textContent(DomUtils.findAll((e) => e.name === "p", side.children)),
           words: DomUtils.textContent(
             DomUtils.findAll((e) => e.name === "blockquote", side.children),

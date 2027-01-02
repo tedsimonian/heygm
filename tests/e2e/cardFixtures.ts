@@ -1,11 +1,11 @@
 import { existsSync, mkdirSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { appPathsFor, crewmateCardPicturesDir } from "../../src/core/paths";
+import { appPathsFor, helperCardPicturesDir } from "../../src/core/paths";
 import { verifyCardImages } from "../../src/core/pi/cardImages";
 import { scratchDir } from "../helpers/scratchDirs";
 
 /**
- * INF-2394 measure 4: staged card media uses the same directory as its real publisher.
+ * An earlier task measure 4: staged card media uses the same directory as its real publisher.
  * @journey-area src/core/pi/changePresentation.ts
  * @journey-area src/core/pi/cardImages.ts
  * @journey-area src/core/orchestrator/cardService.ts
@@ -13,13 +13,13 @@ import { scratchDir } from "../helpers/scratchDirs";
  * @journey-area src/core/orchestrator/cardEvidence.ts
  */
 export function seedCardMediaDirectory(userDataDir: string, taskId: string): string {
-  const dir = crewmateCardPicturesDir(appPathsFor(userDataDir), taskId);
+  const dir = helperCardPicturesDir(appPathsFor(userDataDir), taskId);
   mkdirSync(dir, { recursive: true });
   return dir;
 }
 
 /**
- * A crewmate's card body naming its data file at `file` (docs/card-authoring.md,
+ * A helper's card body naming its data file at `file` (docs/card-authoring.md,
  * "Data by reference"), kept as the host keeps it when the card goes up: the
  * host's own check copies `data` into the task's card folder and gives back the
  * body naming the kept copy's address.
@@ -43,9 +43,9 @@ export async function keepCardData(
  * to a window on another computer (docs/view.md).
  */
 export function withholdCardLibraries(userDataDir: string): () => void {
-  const tasks = join(userDataDir, "crewmates");
+  const tasks = join(userDataDir, "helpers");
   const kept = readdirSync(tasks)
-    .map((task) => crewmateCardPicturesDir(appPathsFor(userDataDir), task))
+    .map((task) => helperCardPicturesDir(appPathsFor(userDataDir), task))
     .filter((dir) => existsSync(dir))
     .flatMap((dir) => readdirSync(dir).map((name) => join(dir, name)))
     .filter((file) => file.endsWith(".js"));

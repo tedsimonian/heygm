@@ -1,4 +1,4 @@
-import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
+import type { PersonAction, RequiredAction } from "@shared/requiredActions";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { describe, expect, it } from "vitest";
 import { type TerminalStepReads, terminalStepFor } from "../connection/terminalStepCompatibility";
@@ -6,17 +6,17 @@ import { REQUIRED_ACTION_TERMINAL, requiredActionCard } from "./requiredActionCa
 
 // The #399 plan (docs/required-actions.md, "A step that runs in your
 // terminal"): a step's card draws its command whole in mono with Copy (the
-// #501 plan: the block marked data-inf-copy, whose Copy the card frame draws), the
+// #501 plan: the block marked data-gm-copy, whose Copy the card frame draws), the
 // computers where Run in Terminal opens it, its folder and version, and the
-// button carries the step's task, generation and computers. INF-14990, the
-// captain's choice "every step with a command also gets 'I ran it myself'":
+// button carries the step's task, generation and computers. The
+// person's choice "every step with a command also gets 'I ran it myself'":
 // one completion button with those words beside Run in Terminal, whichever
 // completes the step.
 
 const COMMAND = "cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' && echo <done>";
 const VERSION = "0123456789abcdef0123456789abcdef01234567";
 
-function step(completion: RequiredAction["completion"]): CaptainAction {
+function step(completion: RequiredAction["completion"]): PersonAction {
   return {
     requirements: [
       {
@@ -52,7 +52,7 @@ const NAMES: Record<string, string> = { "this-mac": "Studio", "dev-1": "Build bo
 
 function card(completion: RequiredAction["completion"]) {
   return requiredActionCard("task-1", step(completion), 10, {
-    filedFrom: () => "INF-1",
+    filedFrom: () => "HGM-1",
     computerName: (id) => NAMES[id] ?? id,
   });
 }
@@ -61,7 +61,7 @@ describe("a terminal step's card", () => {
   it("draws the command whole in mono, escaped, with Copy, where to press, its folder and version", () => {
     const { body } = card({ kind: "terminal" });
     expect(body).toContain(
-      `<pre class="inf-mono" data-inf-copy>cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' &amp;&amp; echo &lt;done&gt;</pre>`,
+      `<pre class="gm-mono" data-gm-copy>cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' &amp;&amp; echo &lt;done&gt;</pre>`,
     );
     expect(body).not.toContain("<button");
     expect(body).not.toContain("<script");
@@ -99,7 +99,7 @@ describe("a terminal step's card", () => {
     ]);
   });
 
-  it("gives a step the captain confirms by hand the same one button, I ran it myself, as its default", () => {
+  it("gives a step the person confirms by hand the same one button, I ran it myself, as its default", () => {
     const { actions, body } = card({ kind: "manual", label: "I rebuilt it" });
     expect(actions.map((action) => [action.label, action.default === true])).toEqual([
       ["Not now", false],

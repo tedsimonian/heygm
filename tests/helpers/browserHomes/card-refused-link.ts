@@ -4,7 +4,7 @@ import type { HomeRead } from "../browserFreshHome";
 
 const CARD_ID = "card-refused-link";
 
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type LinkEntry = { name: string; href: string };
 type Input = { title: string; links: LinkEntry[] };
@@ -18,8 +18,8 @@ export default function seed(userDataDir: string, { title, links }: Input): void
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body:

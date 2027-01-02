@@ -1,6 +1,6 @@
 import {
-  FIRSTMATE_REQUEST_TIMEOUT_MS,
-  FIRSTMATE_TURN_TIMEOUT_MS,
+  GM_REQUEST_TIMEOUT_MS,
+  GM_TURN_TIMEOUT_MS,
   type SeatBinding,
   type ServedInstructions,
   seatSessionSpec,
@@ -16,7 +16,7 @@ import type { BoundTool } from "../../src/core/session/tools";
  * exactly the spec production hands the backend.
  */
 export type SeatTestSpec = {
-  /** The neutral firstmate home. */
+  /** The neutral gm home. */
   cwd: string;
   /** Where a Pi-served seat keeps its rolling file. */
   sessionsDir: string;
@@ -36,9 +36,9 @@ export type SeatTestSpec = {
 export function seatSpec(input: SeatTestSpec): SessionSpec {
   const spec = seatSessionSpec({
     paths: {
-      firstmateHomeDir: input.cwd,
-      firstmateSessionsDir: input.sessionsDir,
-      firstmateClaudeDir: input.claudeDir ?? input.sessionsDir,
+      gmHomeDir: input.cwd,
+      gmSessionsDir: input.sessionsDir,
+      gmClaudeDir: input.claudeDir ?? input.sessionsDir,
     },
     binding: input.binding,
     model: input.model,
@@ -53,8 +53,8 @@ export function seatSpec(input: SeatTestSpec): SessionSpec {
     bounds: {
       ...spec.bounds,
       watched: {
-        requestTimeoutMs: input.requestTimeoutMs ?? FIRSTMATE_REQUEST_TIMEOUT_MS,
-        turnTimeoutMs: input.turnTimeoutMs ?? FIRSTMATE_TURN_TIMEOUT_MS,
+        requestTimeoutMs: input.requestTimeoutMs ?? GM_REQUEST_TIMEOUT_MS,
+        turnTimeoutMs: input.turnTimeoutMs ?? GM_TURN_TIMEOUT_MS,
       },
     },
   };

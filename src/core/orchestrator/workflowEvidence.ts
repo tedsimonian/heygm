@@ -42,7 +42,7 @@ import {
 /**
  * Writes an artifact, or a selection of its files (`part`), into the
  * working copy of a task that runs on another computer, there
- * (`PlacedCopies.writeArtifact`, docs/helper.md "Its working copies");
+ * (`PlacedCopies.writeArtifact`, docs/work-mode.md "Its working copies");
  * throws `EEXIST` when a file is already there. Answers the path there.
  */
 export type ArtifactElsewhere = (
@@ -260,7 +260,7 @@ export class WorkflowEvidenceService {
       // A new watch's name is its run's number until a reading names it.
       this.options.tasks.note(
         taskId,
-        said("recordNoteCrewRunWatchStartedUnnamed", { run: String(runId) }),
+        said("recordNoteStudioRunWatchStartedUnnamed", { run: String(runId) }),
         { news: false },
       );
     }
@@ -282,7 +282,7 @@ export class WorkflowEvidenceService {
         });
         this.options.tasks.note(
           taskId,
-          said("recordNoteCrewRunWatchStoppedRead", { name: run.name, run: String(run.id) }),
+          said("recordNoteStudioRunWatchStoppedRead", { name: run.name, run: String(run.id) }),
           { news: false },
         );
       }
@@ -300,7 +300,7 @@ export class WorkflowEvidenceService {
       attempt: run.attempt,
       nextAt: now + RUN_WATCH_TICK_MS,
       ...(reading ? { reading } : {}),
-      // A crewmate reading the failure itself already knows: suppress that early wake only.
+      // A helper reading the failure itself already knows: suppress that early wake only.
       failureSeen: existing?.failureSeen === true || failedRunJobs(list).length > 0,
     };
     this.options.tasks.delivery.recordChangeEvidence(taskId, {
@@ -309,7 +309,7 @@ export class WorkflowEvidenceService {
     if (!existing)
       this.options.tasks.note(
         taskId,
-        said("recordNoteCrewRunWatchStarted", { name: run.name, run: String(run.id) }),
+        said("recordNoteStudioRunWatchStarted", { name: run.name, run: String(run.id) }),
         { news: false },
       );
     return "The app watches this run every minute for up to 3 hours, not counting time it waits in its CI's queue behind another run of the project and never past 24 hours, and wakes you once on its first failed job and once when it ends. A failure you already read sends no early wake. End your turn and wait; never sleep or loop on reads.";
@@ -464,7 +464,7 @@ export class WorkflowEvidenceService {
   /**
    * The task's forge and where its working copy is: this Mac's folder, or
    * the computer that runs work holding it there, when its record names one
-   * (docs/helper.md, "Its working copies"). Both upstream and prepared
+   * (docs/work-mode.md, "Its working copies"). Both upstream and prepared
    * fork reads use the project's existing forge host and sign-in.
    */
   private context(taskId: string) {

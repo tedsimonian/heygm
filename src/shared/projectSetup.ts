@@ -19,15 +19,15 @@ import {
 } from "./vocabulary";
 
 /**
- * The setup card (docs/fleet.md, "Asking the first mate to add a project";
- * design skill `components/projects/SetupCard`): Firstmate proposes a
+ * The setup card (docs/fleet.md, "Asking the GM to add a project";
+ * design skill `components/projects/SetupCard`): GM proposes a
  * project at any time, the app checks the request without changing
  * anything and writes the card from what it checked, and only the
- * captain's click on its Start or Add project button adds it, with the settings they chose
+ * person's click on its Start or Add project button adds it, with the settings they chose
  * there. Settings' own Add project adds at once and never shows it.
  */
 
-/** What Firstmate may suggest for a project; the card starts at these, or at today's defaults. */
+/** What GM may suggest for a project; the card starts at these, or at today's defaults. */
 const rowSuggestions = {
   delivery: repoDeliverySchema.optional(),
   autonomy: z.boolean().optional(),
@@ -36,14 +36,14 @@ const rowSuggestions = {
   runsOn: z.string().min(1).max(64).nullable().optional(),
 };
 
-/** What Firstmate may suggest on a single proposal, including the waiting work. */
+/** What GM may suggest on a single proposal, including the waiting work. */
 const suggestions = {
   ...rowSuggestions,
-  /** The work Firstmate starts once the project is added, in a few words. */
+  /** The work GM starts once the project is added, in a few words. */
   work: z.string().trim().min(1).max(240).optional(),
 };
 
-/** What Firstmate may suggest for one row of a batch proposal, plus an optional one-line note. */
+/** What GM may suggest for one row of a batch proposal, plus an optional one-line note. */
 const batchRowSuggestions = {
   ...rowSuggestions,
   /** Optional one-line note shown beside this project's row on the batch card. */
@@ -92,7 +92,7 @@ export type BatchProjectSetupItem = z.infer<typeof batchProjectSetupItemSchema>;
 
 /**
  * `app_change project-setup`'s value: one project (clone, init, adopt) or a
- * batch of 2 to 24 projects shown on one card, with what Firstmate suggests.
+ * batch of 2 to 24 projects shown on one card, with what GM suggests.
  */
 export const projectSetupProposalSchema = z.discriminatedUnion("kind", [
   z.strictObject({
@@ -134,7 +134,7 @@ export type BatchProjectSetupProposal = Extract<ProjectSetupProposal, { kind: "b
 
 /**
  * What the card's Start or Add project does, carried on its own host effect: the
- * setup it runs, the clone it runs instead when the captain picks one, and
+ * setup it runs, the clone it runs instead when the person picks one, and
  * what the card showed selected, which an answer that did not arrive keeps.
  */
 export const projectSetupOfferSchema = z.strictObject({
@@ -149,8 +149,8 @@ export const projectSetupOfferSchema = z.strictObject({
   }),
   work: z.string().optional(),
   /**
-   * The captain dropped the folder on the main message box (docs/composer.md,
-   * "Files"): the first mate never asked, so it hears nothing of the answer.
+   * The person dropped the folder on the main message box (docs/composer.md,
+   * "Files"): the GM never asked, so it hears nothing of the answer.
    */
   dropped: z.literal(true).optional(),
 });
@@ -205,9 +205,9 @@ export function workTitleText(work: string): string {
 
 export const SETUP_CARD_WORDS = {
   title: (name: string) => `Add ${name} as a project?`,
-  /** A repository joining an existing project (INF-4220). */
+  /** A repository joining an existing project. */
   titleInto: (name: string, project: string) => `Add ${name} to ${project}?`,
-  /** A single setup card that carries work (INF-9573 part 2). */
+  /** A single setup card that carries work. */
   titleWorkNew: (work: string) =>
     englishOf(said("projectsSetupWorkTitleNew", { work: workTitleText(work) })),
   titleWorkFolder: (work: string, name: string) =>
@@ -228,24 +228,24 @@ export const SETUP_CARD_WORDS = {
   delivery: "Where changes go",
   autonomy: AUTONOMY_SWITCH_NAME,
   care: "Rigor",
-  /** The fact naming the task key Firstmate asked for, when it named one. */
+  /** The fact naming the task key GM asked for, when it named one. */
   key: "Task key",
   /** The fact naming the project a repository joins, and its key. */
   project: "Project",
   projectFact: (name: string, key: string) => `${name} · ${key}`,
 } as const;
 
-/** How the captain answered a setup card, as Firstmate hears it once. */
+/** How the person answered a setup card, as GM hears it once. */
 export type ProjectSetupOutcome = "added" | "already" | "not-now" | "failed";
 
-/** One row's outcome on a batch setup card, as Firstmate hears it once. */
+/** One row's outcome on a batch setup card, as GM hears it once. */
 export type ProjectSetupRowOutcome =
   | { outcome: "added"; name: string; repoId: string; settings: string; reason?: string }
   | { outcome: "already"; name: string; repoId: string }
   | { outcome: "not-ticked"; name: string }
   | { outcome: "failed"; name: string; reason: string };
 
-/** The settings a project was added with, as the Firstmate hears them. */
+/** The settings a project was added with, as the GM hears them. */
 export function setupSettingsWords(
   repo: RepoView,
   devices: Parameters<typeof devicePlace>[0],

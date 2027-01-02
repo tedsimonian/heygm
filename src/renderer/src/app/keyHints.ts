@@ -76,7 +76,7 @@ export function panelKeys(
 
 /**
  * A panel's `keys` from the installed keys, a new value only when they
- * change; none for no panel (a crewmate's draft, whose commands reach
+ * change; none for no panel (a helper's draft, whose commands reach
  * nothing).
  */
 export function usePanelKeys(panel: string | null): PanelKeys {

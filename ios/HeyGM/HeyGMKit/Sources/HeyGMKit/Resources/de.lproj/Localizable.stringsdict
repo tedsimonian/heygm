@@ -1379,7 +1379,7 @@
       <string>Änderst du %2$@, betrifft das %1$ld andere Sachen.</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
+  <key>studioAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1395,7 +1395,7 @@
       <string>%2$@, %1$ld Helfer</string>
     </dict>
   </dict>
-  <key>crewShowAll</key>
+  <key>studioShowAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1411,7 +1411,7 @@
       <string>Alle %1$ld zeigen</string>
     </dict>
   </dict>
-  <key>crewmateCut</key>
+  <key>helperCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1427,7 +1427,7 @@
       <string>%1$ld weitere Zeichen werden nicht angezeigt.</string>
     </dict>
   </dict>
-  <key>crewmateEarlier</key>
+  <key>helperEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1443,7 +1443,7 @@
       <string>%1$ld frühere Zeilen werden nicht angezeigt.</string>
     </dict>
   </dict>
-  <key>crewmateMoreLines</key>
+  <key>helperMoreLines</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1459,7 +1459,7 @@
       <string>+%1$ld Zeilen</string>
     </dict>
   </dict>
-  <key>crewmatePicturesMissing</key>
+  <key>helperPicturesMissing</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2531,7 +2531,7 @@
       <string>%2$@ von %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
+  <key>phoneRecordStudioEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3459,7 +3459,7 @@
       <string>vor %1$ld Minuten</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
+  <key>recordNoteStudioAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3475,7 +3475,7 @@
       <string>Antwortet erneut nach %1$ld fehlgeschlagenen Versuchen bei seinem Anbieter</string>
     </dict>
   </dict>
-  <key>recordNoteCrewLintAtCommit</key>
+  <key>recordNoteStudioLintAtCommit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3491,7 +3491,7 @@
       <string>Lint beim Commit: %1$ld Befunde – %2$@</string>
     </dict>
   </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
+  <key>recordNoteStudioQuietSteersUnread</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>

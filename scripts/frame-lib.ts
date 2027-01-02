@@ -15,14 +15,14 @@ import { FILE_VIEWER_LIB_DIR } from "../src/shared/fileViewer";
 /**
  * The frame realm's library, built with the app (one plugin vehicle, Phase A
  * item 4; docs/ui-plugins.md "The frame realm"). A panel drawn in a
- * sandboxed frame - one the captain added from elsewhere, and the app's own
+ * sandboxed frame - one the person added from elsewhere, and the app's own
  * Tasks and Activity - loads React, the JSX runtime, the design library and
  * the runtime that builds `PanelProps` from `app-frame://lib/`, which the
  * shell answers from `out/frame-lib/`.
  *
  * `frameLibPlugin` runs in the MAIN build (electron.vite.config.ts): before
  * main is bundled it builds the lib, hashes every file it wrote, and hands
- * main those pins as the virtual module `virtual:fm-frame-lib`. So the pins
+ * main those pins as the virtual module `virtual:gm-frame-lib`. So the pins
  * live in the main bundle - inside the integrity-checked archive in a
  * packaged app - and the shell serves a lib file only while its bytes still
  * match (src/main/frames/frameProtocol.ts), and every panel document carries
@@ -43,7 +43,7 @@ import { FILE_VIEWER_LIB_DIR } from "../src/shared/fileViewer";
  * `builtin/<id>/` and pinned with the rest.
  */
 
-export const FRAME_LIB_VIRTUAL_ID = "virtual:fm-frame-lib";
+export const FRAME_LIB_VIRTUAL_ID = "virtual:gm-frame-lib";
 const RESOLVED_VIRTUAL_ID = `\0${FRAME_LIB_VIRTUAL_ID}`;
 
 /** Every file the lib serves, by the name the shell answers it at. */
@@ -199,7 +199,7 @@ export async function compileAppPanels(root: string): Promise<Map<string, Uint8A
       resolve: { alias: { "@shared": resolve(root, "src/shared") } },
     },
   );
-  const cacheRoot = await mkdtemp(join(tmpdir(), "fm-app-panels-"));
+  const cacheRoot = await mkdtemp(join(tmpdir(), "gm-app-panels-"));
   const files = new Map<string, Uint8Array>();
   try {
     for (const id of BUILTIN_FRAME_PANELS) {
@@ -225,7 +225,7 @@ export async function compileAppPanels(root: string): Promise<Map<string, Uint8A
 export function frameLibPlugin(root: string, outDir: string): Plugin {
   let pins: Record<string, string> | null = null;
   return {
-    name: "fm-frame-lib",
+    name: "gm-frame-lib",
     async buildStart() {
       pins = await buildFrameLib(root, outDir);
     },

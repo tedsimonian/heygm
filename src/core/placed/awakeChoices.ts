@@ -38,7 +38,7 @@ export type AwakeChoicesOptions = {
 type Kept = { key: string; answer: AwakeAnswer };
 
 /**
- * The home's side of staying awake (docs/helper.md, "Staying awake while it
+ * The home's side of staying awake (docs/work-mode.md, "Staying awake while it
  * works"): it asks the awake question for a computer when work starts
  * there, keeps the answer until the directions change, the person turns the
  * awake use on or off or, for an answer that depends on the time or names no
@@ -166,7 +166,7 @@ export class AwakeChoices {
 }
 
 /**
- * Follows where crewmates work - a turn (`TaskService.workingDevices`), or a
+ * Follows where helpers work - a turn (`TaskService.workingDevices`), or a
  * background run that goes on after it - and tells `setWorking` each
  * computer whose first work started or last work ended. It reads again on
  * every task write, as a turn's start and end are written to its task, and

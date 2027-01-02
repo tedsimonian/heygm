@@ -253,11 +253,11 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       },
     });
     const response = used.state === "completed" ? used.result : undefined;
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     // A use that ran and failed may have reached Discord; any other did not start.
     if (used.state === "unknown") throw new Error("the request to Discord failed on its way");
     if (!(response instanceof Response))
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       throw new DiscordNotSent("Secrets could not lend the bot's token, so nothing was sent");
     return response;
   };
@@ -388,18 +388,18 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       return server;
     },
     attachment: async (url) => {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       if (!url.startsWith(cdn)) throw new Error(`HeyGM saves attachments only from ${cdn}.`);
       const response = await cdnFetch(url, {
         redirect: "error",
         signal: AbortSignal.timeout(60_000),
       });
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       if (!response.ok)
         throw new Error(`Discord's attachment address answered ${response.status}.`);
       const bytes = Buffer.from(await response.arrayBuffer());
       // A size the message did not give is checked here, once the file is read.
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       if (bytes.length > ATTACHMENT_MAX) throw new Error("That attachment is over 50 MB.");
       const type = response.headers.get("content-type") ?? undefined;
       return { bytes, ...(type ? { type } : {}) };
@@ -485,7 +485,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       await loaded;
       const bot = byId(id);
       const spec = DISCORD_ACTIONS.find((each) => each.name === action);
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       if (!spec) return { text: `Discord has no action ${action}.`, refused: "invalid" };
       return spec.run(context(bot), input as never);
     },

@@ -1,9 +1,9 @@
 // A task's title: the one line the board, the feed, a card's strip and the
-// task's record show for it. An author naming a task - the first mate's
-// spawn_crewmate, create_task or update_task, a crewmate's file_followup or
+// task's record show for it. An author naming a task - the GM's
+// spawn_helper, create_task or update_task, a helper's file_followup or
 // start_program - is refused a title past its room, told the room and the
 // title's length, and says it shorter; nothing is saved cut. A title the
-// host makes itself from longer words - the captain's first sentence, a
+// host makes itself from longer words - the person's first sentence, a
 // card's title, a prefix on another task's title, a required action's or a
 // program part's label - has no author to refuse, so it ends on its last
 // whole word that fits, marked with an ellipsis, never mid-word.
@@ -47,7 +47,7 @@ export function savedTaskTitle(title: string): string {
 }
 
 // A task's short title: its name where a label holds only a few words, such
-// as a crewmate's label in the crew animation. Whoever writes a title writes
+// as a helper's label in the studio animation. Whoever writes a title writes
 // it, in the title's language; past its room it is refused as a title is,
 // and nothing is saved cut. A task with none - an older one, or one the host
 // titled itself - reads its title's first three whole words instead

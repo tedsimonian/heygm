@@ -7,7 +7,7 @@ import { hostEnv } from "../hostEnv";
 import { ProtectedSecrets } from "./protected";
 import { SecretRequests } from "./requests";
 
-// Intent: INF-7917's approved plan, part 2 - a start the system refuses ends
+// Intent: An approved plan, part 2 - a start the system refuses ends
 // unavailable with its code, never an unknown outcome (docs/secrets.md, "Why a
 // run failed"). Only a Mac refuses this one: Node starts a program with
 // posix_spawn there, and on Linux with execvp, which runs a file with no #!

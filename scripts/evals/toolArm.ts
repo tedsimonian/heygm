@@ -16,14 +16,14 @@ import { SETTING_PREFIXES } from "../../src/shared/envSettings.ts";
 import { SEAT_COMMAND_TOOL_NAME, seatCommandsNote } from "../../src/core/axi/seatCommands.ts";
 import { SEAT_COMMAND_TABLE, seatCommandWords } from "../../src/core/axi/seatRegistry.ts";
 import { inSeatCommands } from "../../src/core/axi/appToolWords.ts";
-import { buildFirstmateSystemPrompt } from "../../src/core/pi/piResources.ts";
-import { CREW_COMMAND_TOOL, heldCommandTool } from "../../src/core/axi/crewCommandTool.ts";
+import { buildGmSystemPrompt } from "../../src/core/pi/piResources.ts";
+import { STUDIO_COMMAND_TOOL, heldCommandTool } from "../../src/core/axi/studioCommandTool.ts";
 import { APP_COMMAND_TOOL_NAME } from "../../src/core/axi/names.ts";
 import { commandShell, ownShell, SHELL_STAND_IN, seatShell } from "./commandShell.ts";
 import { ShellFiles } from "./shellFiles.ts";
 
 /**
- * Which way an evaluated crewmate reaches the app's tools (docs/account-evaluation.md, "Tools or
+ * Which way an evaluated helper reaches the app's tools (docs/account-evaluation.md, "Tools or
  * commands"): `tools` or `commands`, with the switch (src/core/axi/appToolSwitch.ts) turned off
  * or on for every runtime by its environment setting.
  */
@@ -42,12 +42,12 @@ export const ARM_ENV: Readonly<Record<ToolArm, Readonly<Record<string, string>>>
 };
 
 /**
- * The switch an evaluated crewmate reads in `arm`: the real switch, with every runtime on in
+ * The switch an evaluated helper reads in `arm`: the real switch, with every runtime on in
  * `commands` and off in `tools`, whatever the shipped table's release row says.
  */
 export function armSwitch(arm: ToolArm): (backend: string) => boolean {
   return (backend) =>
-    appToolCommandsOn("crewmate", backend, { version: "evaluation", env: ARM_ENV[arm] });
+    appToolCommandsOn("helper", backend, { version: "evaluation", env: ARM_ENV[arm] });
 }
 
 /**
@@ -76,15 +76,15 @@ export function toolArm(): ToolArm {
 
 /**
  * Why a prepared seat does not serve `arm`, or undefined when it does: in `commands` a builder has
- * the stand-in, or else its own shell's task commands (`own`), and no bridged app tool, a first mate
+ * the stand-in, or else its own shell's task commands (`own`), and no bridged app tool, a GM
  * its command tool alone, and a fenced reader its command tool and no bridged app tool. Neither a
- * reader nor a first mate gets the stand-in. A tools-arm builder gains its stand-in in `servedInArm` itself, whatever
+ * reader nor a GM gets the stand-in. A tools-arm builder gains its stand-in in `servedInArm` itself, whatever
  * its module did, so only the commands arm can be ignored by a module, and is refused here rather
  * than run as tools twice.
  */
 export function armMismatch(
   arm: ToolArm,
-  role: "firstmate" | "builder",
+  role: "gm" | "builder",
   tools: readonly { name: string }[],
   fenced = false,
   own = false,
@@ -92,7 +92,7 @@ export function armMismatch(
   const shell = tools.some((tool) => tool.name === SHELL_STAND_IN);
   const bridged = tools.filter((tool) => isBridgedAppTool(tool.name)).map((tool) => tool.name);
   const seat = fenced ? "fenced reader" : role;
-  if (role === "firstmate" || fenced) {
+  if (role === "gm" || fenced) {
     if (shell) return `A ${seat} seat in the ${arm} arm was served the shell stand-in`;
     if (arm === "tools") return undefined;
     if (fenced)
@@ -116,7 +116,7 @@ export function armMismatch(
 
 /**
  * Each distinctive bridged tool name (`note_progress`, never `report`, which prose uses too) in
- * `text` named as its command, as the app names it to a crewmate served commands. Text the app
+ * `text` named as its command, as the app names it to a helper served commands. Text the app
  * already rendered in commands words names no tool, so it passes unchanged.
  */
 export function inCommandWords(text: string): string {
@@ -160,11 +160,11 @@ type ArmSeat = {
 };
 
 /** The commands a seat's tools belong to, with the verbs it holds of each. */
-function heldVerbs(role: "firstmate" | "builder", host: ArmSeat): Map<string, string[]> {
+function heldVerbs(role: "gm" | "builder", host: ArmSeat): Map<string, string[]> {
   const verbs = new Map<string, string[]>();
   for (const tool of host.spec.tools) {
     const owner =
-      role === "firstmate"
+      role === "gm"
         ? appCommandForTool(tool.name, SEAT_COMMAND_TABLE)
         : isBridgedAppTool(tool.name)
           ? appCommandForTool(tool.name)
@@ -176,11 +176,11 @@ function heldVerbs(role: "firstmate" | "builder", host: ArmSeat): Map<string, st
 
 /**
  * The help reads a seat's first use of its task commands may take: one per command its bridged
- * tools belong to, in the commands arm only. INF-9584's approved plan counts one extra request at a
+ * tools belong to, in the commands arm only. An approved plan counts one extra request at a
  * command's first use as the form's own cost, so a case's request allowance carries them rather than
  * cutting a commands case short of what its tools twin could finish.
  */
-export function firstUseReads(arm: ToolArm, role: "firstmate" | "builder", host: ArmSeat): number {
+export function firstUseReads(arm: ToolArm, role: "gm" | "builder", host: ArmSeat): number {
   if (arm === "tools") return 0;
   return heldVerbs(role, host).size;
 }
@@ -194,12 +194,12 @@ export function firstUseReads(arm: ToolArm, role: "firstmate" | "builder", host:
  */
 export async function commandHelpBytes(
   arm: ToolArm,
-  role: "firstmate" | "builder",
+  role: "gm" | "builder",
   host: ArmSeat,
   served: ArmSeat,
 ): Promise<number> {
   if (arm === "tools") return 0;
-  const seat = role === "firstmate";
+  const seat = role === "gm";
   const shell = served.spec.tools.find(
     (tool) =>
       tool.name === (seat ? SEAT_COMMAND_TOOL_NAME : host.fenced ? APP_COMMAND_TOOL_NAME : SHELL_STAND_IN),
@@ -214,7 +214,7 @@ export async function commandHelpBytes(
       ? (line: string) => shell.run({ command: line })
       : undefined;
   if (!read) return 0;
-  // The first mate's prompt names a verb's whole help for a field's whole rule, so its allowance
+  // The GM's prompt names a verb's whole help for a field's whole rule, so its allowance
   // carries the whole help, as it did when the prompt asked for that read before every first call.
   const whole = seat ? " --full" : "";
   let bytes = 0;
@@ -225,26 +225,26 @@ export async function commandHelpBytes(
 }
 
 /**
- * A first mate seat as the app serves it with its commands on (docs/axi-commands.md, "The first
- * mate's commands"): its one command tool over the tools the case holds, after its module wrapped
+ * A GM seat as the app serves it with its commands on (docs/axi-commands.md, "The 
+ * GM's commands"): its one command tool over the tools the case holds, after its module wrapped
  * them, the app's prompt listing exactly those, and the module's own words naming them as commands.
  */
-function firstmateInCommands<H extends ArmSeat>(host: H): H {
+function gmInCommands<H extends ArmSeat>(host: H): H {
   const held = host.spec.tools.filter((tool) => seatCommandWords(tool.name) !== undefined);
   const note = seatCommandsNote(held);
   const { base } = host.spec.instructions;
   // Pi's prompt opens both of the others, so it is the last one tried.
   const backend = (["claude", "antigravity", "pi"] as const).find((each) =>
-    base.includes(buildFirstmateSystemPrompt(each)),
+    base.includes(buildGmSystemPrompt(each)),
   );
   if (!backend) throw new Error("The GM's case host does not serve the app's own prompt");
   const served = (host.spec.instructions as { served?: { text: string; sha: string } }).served;
   const instructions = {
     ...host.spec.instructions,
     base: base
-      .split(buildFirstmateSystemPrompt(backend))
+      .split(buildGmSystemPrompt(backend))
       .map(inSeatCommands)
-      .join(buildFirstmateSystemPrompt(backend, note)),
+      .join(buildGmSystemPrompt(backend, note)),
     ...(served ? { served: { ...served, text: inSeatCommands(served.text) } } : {}),
   };
   return {
@@ -268,7 +268,7 @@ function readerInCommands<H extends ArmSeat>(host: H): H {
     { tools: held, files: false, shell: false, ...(host.commands?.home ? { home: host.commands.home } : {}) },
     "",
   );
-  const name = host.spec.binding?.backend === "claude" ? CREW_COMMAND_TOOL : APP_COMMAND_TOOL_NAME;
+  const name = host.spec.binding?.backend === "claude" ? STUDIO_COMMAND_TOOL : APP_COMMAND_TOOL_NAME;
   const note = appCommandsNote(held, { kind: "tool", name, files: false }) ?? "";
   const instructions = {
     ...host.spec.instructions,
@@ -291,17 +291,17 @@ function readerInCommands<H extends ArmSeat>(host: H): H {
  * with (`openCaseChannel`).
  * Either stand-in keeps the files the seat writes, which the seat carries so the runner reads a typed
  * card call's body file from them.
- * A first mate keeps its tools in the tools arm and is served its own commands in the other
- * (`firstmateInCommands`); a fenced reader keeps its tools in the tools arm and is served its command
+ * A GM keeps its tools in the tools arm and is served its own commands in the other
+ * (`gmInCommands`); a fenced reader keeps its tools in the tools arm and is served its command
  * tool in the other (`readerInCommands`).
  */
 export function servedInArm<H extends ArmSeat>(
   arm: ToolArm,
-  role: "firstmate" | "builder",
+  role: "gm" | "builder",
   host: H,
 ): H & Pick<ArmSeat, "ownShell"> {
   if (host.fenced) return arm === "commands" ? readerInCommands(host) : host;
-  if (role === "firstmate") return arm === "commands" ? firstmateInCommands(host) : host;
+  if (role === "gm") return arm === "commands" ? gmInCommands(host) : host;
   const held = host.spec.tools.filter((tool) => isBridgedAppTool(tool.name));
   if (held.length === 0) return host;
   const files = new ShellFiles(host.cardBodiesDir);

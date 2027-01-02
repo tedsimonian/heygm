@@ -5,7 +5,7 @@ import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
 import { DeviceOutOfReachError } from "../connection/connection";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { ModelSession } from "../session/session";
@@ -16,7 +16,7 @@ import { PlacedSessions } from "./placedSessions";
 import { WorkDevices } from "./workDevices";
 
 /**
- * The rule (docs/helper.md, "Its own sign-ins"): while a computer that runs
+ * The rule (docs/work-mode.md, "Its own sign-ins"): while a computer that runs
  * work is in reach, in any order of switches to another of its accounts,
  * resumes, let-gos, contacts and switches a dropped connection cut off, the
  * account the home reads for a task there (`accountOf`) is the one the task's
@@ -83,15 +83,15 @@ function computer(task: string, startsOpen: boolean) {
       losing = true;
     },
     answer(channel: string, args: unknown): Promise<unknown> {
-      if (channel === "inf:session:roster")
+      if (channel === "gm:session:roster")
         return Promise.resolve(
-          workOrders["inf:session:roster"].response.parse({
+          workOrders["gm:session:roster"].response.parse({
             tasksDir: join("/there", "tasks"),
             tasks: [row()],
           }),
         );
-      if (channel === "inf:session:open") {
-        const [{ spec }] = workOrders["inf:session:open"].request.parse(args);
+      if (channel === "gm:session:open") {
+        const [{ spec }] = workOrders["gm:session:open"].request.parse(args);
         // An open that names no account keeps the one the conversation last ran on there.
         if (spec.binding.accountId) bound = spec.binding.accountId;
         open = true;
@@ -100,12 +100,12 @@ function computer(task: string, startsOpen: boolean) {
           losing = false;
           return Promise.reject(new DeviceOutOfReachError());
         }
-        return Promise.resolve(workOrders["inf:session:open"].response.parse({ state: state() }));
+        return Promise.resolve(workOrders["gm:session:open"].response.parse({ state: state() }));
       }
-      if (channel === "inf:session:detach") {
+      if (channel === "gm:session:detach") {
         open = false;
         return Promise.resolve(
-          workOrders["inf:session:detach"].response.parse({ ok: true, letGo: true }),
+          workOrders["gm:session:detach"].response.parse({ ok: true, letGo: true }),
         );
       }
       // The record's copy and the rest go unanswered: none moves the account.
@@ -152,11 +152,11 @@ async function misreads(order: readonly Step[], startsOpen: boolean): Promise<st
   const factory = placed.factories(THERE)?.pi;
   if (!factory) throw new Error("no factory for that computer");
   let held: ModelSession | undefined;
-  // Out of reach, or dropped on the way, nothing opens: the crew's lane waits for that computer.
+  // Out of reach, or dropped on the way, nothing opens: the studio's lane waits for that computer.
   const open = async (accountId: string | undefined) => {
     held = await factory
       .open(
-        crewmateSessionSpec(
+        helperSessionSpec(
           paths,
           { taskId: task, machineId: THERE, cwd: `/there/${task}`, model: MODEL },
           fakeBinding(accountId),
@@ -196,7 +196,7 @@ async function misreads(order: readonly Step[], startsOpen: boolean): Promise<st
           contact({ deviceId: THERE, contact: "gone" });
         }
       } else if (step === "resume") {
-        // A resume keeps the account the home reads it last ran on (`CrewSessions.accountThere`).
+        // A resume keeps the account the home reads it last ran on (`StudioSessions.accountThere`).
         const ranOn = placed.accountOf(THERE, task);
         if (!held) await open(ranOn ? parseAccountKey(ranOn)?.accountId : undefined);
       } else if (step === "let go") letGo();

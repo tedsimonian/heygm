@@ -30,7 +30,7 @@ afterEach(() => {
   home.check.mockReset();
 });
 
-// INF-14651's plan, the captain's "doesn't even allow manual checking for update": the row says a
+// A plan, the person's "doesn't even allow manual checking for update": the row says a
 // check failed only while that is so. It stood beside a version a later reading had found.
 it("says a check failed until a later reading's source answered since", async () => {
   home.check.mockResolvedValue(KNOWN);

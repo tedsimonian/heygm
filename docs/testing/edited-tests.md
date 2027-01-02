@@ -5,10 +5,10 @@ Repo rule: this is how this repository's changes are checked, and no app behavio
 Every edited Vitest file runs three fresh rounds with no retries in the branch check on hosted Linux,
 whichever cohort it is in,
 a probe or a browser test included,
-and the check ends its rounds at the first failed one (INF-17739,
-the captain's pick "Repeat on GitHub,
+and the check ends its rounds at the first failed one (an earlier task,
+the person's pick "Repeat on GitHub,
 start now",
-which replaces his INF-2273 override for these files),
+which replaces his an earlier task override for these files),
 except on a conflict repair (`docs/testing.md`,
 "A conflict repair's gate").
 Why: on Dec 24 those rounds were 36 of the 156 runs waiting in the Mac mini's heavy-run line, a median 93 minutes each, and 17 finished changes waited on nothing else.

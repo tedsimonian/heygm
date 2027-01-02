@@ -1,52 +1,52 @@
 /**
- * The app's own choice on a crewmate's decision card under the Decision
- * cards setting (docs/fleet.md, "Decision cards"). The captain's words on
+ * The app's own choice on a helper's decision card under the Decision
+ * cards setting (docs/fleet.md, "Decision cards"). The person's words on
  * the approved plan: "it should be a user choice per project or repo, so it
  * doesn't apply to everyone" and "make sure this can be overriden at task
  * level"; and on its merge card: "the 2nd option should be named
  * “recommend defaults” (and make behavior reflect that as well)" and "let’s
  * use “decide automatically” as the 3rd". Each case raises a card through a
- * crewmate's turn and reads the record, the stage, the card's draft and what
- * the crewmate heard.
+ * helper's turn and reads the record, the stage, the card's draft and what
+ * the helper heard.
  */
 
 import type { DecisionCards } from "@shared/decisionCards";
 import * as m from "@shared/i18n/messages.generated";
 import { pastCardEndingWords } from "@shared/pastCard";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   askedOn,
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { seedProject } from "../workspace/seedProject";
 import { automaticChoiceNoteId } from "./automaticChoice";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const PLAN_BODY = `<p>Two ways to store the meter readings.</p>
-<fieldset data-inf-options-only><legend>Where readings live</legend>
-<input type="radio" name="store" id="store-sqlite" value="sqlite" required data-inf-recommended><label for="store-sqlite">SQLite file</label>
+<fieldset data-gm-options-only><legend>Where readings live</legend>
+<input type="radio" name="store" id="store-sqlite" value="sqlite" required data-gm-recommended><label for="store-sqlite">SQLite file</label>
 <input type="radio" name="store" id="store-json" value="json" required><label for="store-json">JSON files</label>
 </fieldset>`;
 
 /** The same question, revised to recommend JSON files instead. */
-const JSON_BODY = PLAN_BODY.replace(" data-inf-recommended>", ">").replace(
+const JSON_BODY = PLAN_BODY.replace(" data-gm-recommended>", ">").replace(
   'value="json" required>',
-  'value="json" required data-inf-recommended>',
+  'value="json" required data-gm-recommended>',
 );
 /** The same question, revised to recommend nothing. */
-const UNRECOMMENDED_BODY = PLAN_BODY.replace(" data-inf-recommended>", ">");
+const UNRECOMMENDED_BODY = PLAN_BODY.replace(" data-gm-recommended>", ">");
 
 type Raised = {
   project: DecisionCards | undefined;
@@ -56,8 +56,8 @@ type Raised = {
 };
 
 async function raised(given: Raised) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -73,8 +73,8 @@ async function raised(given: Raised) {
   });
   await tick();
   if (given.task !== undefined)
-    h.tasks.updateFields(taskId, { policies: { decisionCards: given.task } }, "firstmate");
-  const before = crewmate.promptCalls.length;
+    h.tasks.updateFields(taskId, { policies: { decisionCards: given.task } }, "gm");
+  const before = helper.promptCalls.length;
   await h.specs[0]?.onCard?.({
     id: "readings-store",
     title: "Pick the readings store",
@@ -84,16 +84,16 @@ async function raised(given: Raised) {
       { id: "not-now", label: "Not now", declines: true },
     ]) as never,
   });
-  await endTurn(crewmate, taskId, "The store question is up.");
+  await endTurn(helper, taskId, "The store question is up.");
   await tick();
   const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
-  const heard = crewmate.promptCalls.slice(before);
-  return { ...h, crewmate, taskId, card, heard };
+  const heard = helper.promptCalls.slice(before);
+  return { ...h, helper, taskId, card, heard };
 }
 
-/** The crewmate's next turn, on the first mate's word, revises its card with `body`. */
+/** The helper's next turn, on the GM's word, revises its card with `body`. */
 async function revised(h: Awaited<ReturnType<typeof raised>>, body: string) {
-  await h.supervisor.steer.steerCrewmate(h.taskId, "Revise the store question.", "firstmate");
+  await h.supervisor.steer.steerHelper(h.taskId, "Revise the store question.", "gm");
   await tick();
   await h.specs[0]?.onCard?.({
     id: "readings-store",
@@ -104,7 +104,7 @@ async function revised(h: Awaited<ReturnType<typeof raised>>, body: string) {
       { id: "not-now", label: "Not now", declines: true },
     ] as never,
   });
-  await endTurn(h.crewmate, h.taskId, "The store question is revised.");
+  await endTurn(h.helper, h.taskId, "The store question is revised.");
   await tick();
 }
 
@@ -112,8 +112,8 @@ function draftOf(h: Awaited<ReturnType<typeof raised>>) {
   return h.cardDrafts.read().find((draft) => draft.cardId === h.card?.id)?.answers ?? [];
 }
 
-describe("a crewmate's decision card under the Decision cards setting", () => {
-  it("waits for the captain in a project left on Ask me, the default", async () => {
+describe("a helper's decision card under the Decision cards setting", () => {
+  it("waits for the person in a project left on Ask me, the default", async () => {
     const h = await raised({ project: undefined });
     expect(h.card?.title).toBe("Pick the readings store");
     expect(h.supervisor.cards.snapshot().map((card) => card.id)).not.toContain(
@@ -146,10 +146,10 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     expect(words).toContain("sqlite");
   });
 
-  // The plan's rule that anything carrying a consent waits for the captain in every setting:
+  // The plan's rule that anything carrying a consent waits for the person in every setting:
   // knowledge retire_many stands on the task's closing resolution (docs/knowledge.md,
   // "Retiring an entry"), which `closingResolutionOf` reads without the app's choice.
-  it("never serves the app's choice as the captain's closing resolution, which retire_many's approval reads", async () => {
+  it("never serves the app's choice as the person's closing resolution, which retire_many's approval reads", async () => {
     const h = await raised({ project: "choose" });
     const decisionId = h.supervisor.cards
       .snapshot()
@@ -163,7 +163,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     });
   });
 
-  it("leaves the card for the captain with its recommended answer picked in a project set to Recommend defaults", async () => {
+  it("leaves the card for the person with its recommended answer picked in a project set to Recommend defaults", async () => {
     const h = await raised({ project: "recommend" });
     expect(
       h.supervisor.cards
@@ -179,8 +179,8 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     expect(h.heard.join("\n")).not.toContain("automatically");
   });
 
-  it("moves an untouched recommended pick to a revised card's newest recommendation, and keeps the captain's own pick", async () => {
-    // The captain's choice on the review: "Re-pick the newest recommendation where you have not touched the pick".
+  it("moves an untouched recommended pick to a revised card's newest recommendation, and keeps the person's own pick", async () => {
+    // The person's choice on the review: "Re-pick the newest recommendation where you have not touched the pick".
     const untouched = await raised({ project: "recommend" });
     await revised(untouched, JSON_BODY);
     expect(draftOf(untouched)).toEqual([
@@ -205,7 +205,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     expect(draftOf(touched)).toEqual([mine]);
   });
 
-  it("moves an untouched recommended pick when the card comes back after the captain's reply", async () => {
+  it("moves an untouched recommended pick when the card comes back after the person's reply", async () => {
     const h = await raised({ project: "recommend" });
     h.supervisor.cardActions.replyToCard(h.card?.id ?? "", "Would JSON files be simpler?");
     await tick();
@@ -220,7 +220,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
       reply: "JSON files are simpler here, so the card now recommends them.",
       answersMessage: askedOn(h.supervisor, h.card?.id ?? ""),
     });
-    await endTurn(h.crewmate, h.taskId, "JSON files are simpler here.");
+    await endTurn(h.helper, h.taskId, "JSON files are simpler here.");
     await tick();
     expect(h.supervisor.cards.shown(h.card?.id ?? "")?.body).toBe(JSON_BODY);
     expect(draftOf(h)).toEqual([
@@ -238,7 +238,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     expect(chooses.heard.join("\n")).toContain("under this task's Decision cards setting");
   });
 
-  it("leaves a card that carries an effect for the captain", async () => {
+  it("leaves a card that carries an effect for the person", async () => {
     const h = await raised({
       project: "choose",
       body: "<p>The fix is ready.</p>",
@@ -255,19 +255,19 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     expect(h.card?.title).toBe("Pick the readings store");
   });
 
-  it("leaves a card whose required question recommends nothing for the captain", async () => {
+  it("leaves a card whose required question recommends nothing for the person", async () => {
     const h = await raised({
       project: "choose",
-      body: PLAN_BODY.replace(" data-inf-recommended", ""),
+      body: PLAN_BODY.replace(" data-gm-recommended", ""),
     });
     expect(h.card?.title).toBe("Pick the readings store");
   });
 
-  // The captain's answer on the plan: "Yes: Approve and build is taken too". A planner is an
+  // The person's answer on the plan: "Yes: Approve and build is taken too". A planner is an
   // answer task, so the choice closes it; its parts still start from the answers the app took.
   it("approves a planner's plan with its recommended answers, closes the planner, keeps the note and files the parts those answers pick", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, {
+    const helper = fakeHelper();
+    const h = setup(helper, {
       classifier: {
         classify: async () =>
           ({ kind: "research", source: "classifier:test", version: "kc1" }) as const,
@@ -287,15 +287,15 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
       repoId: "meter",
     });
     await tick();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await emitCard.run({
       id: "export-plan",
       title: "Export the readings in two parts",
       body: `<p>Part 1 adds the export. Part 2 shows it.</p>
 <fieldset><legend>Where the export shows</legend>
 <label><input type="radio" name="show" value="chart" required> As a chart</label>
-<label><input type="radio" name="show" value="table" required data-inf-recommended> As a table</label>
-<label><input type="radio" name="show" value="other" data-inf-write-in> Something else</label>
+<label><input type="radio" name="show" value="table" required data-gm-recommended> As a table</label>
+<label><input type="radio" name="show" value="other" data-gm-write-in> Something else</label>
 </fieldset>`,
       actions: [
         { id: "abandon", label: "Abandon", declines: true },
@@ -328,7 +328,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
         },
       ],
     } as never);
-    await endTurn(crewmate, taskId, "The plan is up.");
+    await endTurn(helper, taskId, "The plan is up.");
     await tick();
 
     expect(h.tasks.get(taskId)?.status).toBe("done");
@@ -343,7 +343,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     expect(started.filed.map((entry) => entry.id)).toEqual(["export", "table"]);
     const filed = (title: string) => h.tasks.list().find((row) => row.title === title);
     expect(filed("Chart the export")).toBeUndefined();
-    // The app's choice is no click of the captain's, so no part says "You chose" (INF-9788 finding 1).
+    // The app's choice is no click of the person's, so no part says "You chose".
     expect(h.tasks.capture.originAbout(filed("Add the readings export")?.id ?? "")?.kind).not.toBe(
       "chose",
     );
@@ -353,11 +353,11 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
   });
 
   // "make sure this can be overriden at task level": a reviewer's finding card asks about the
-  // builder's work, so the builder's own Ask me keeps it for the captain in a choosing project.
-  it("leaves a reviewer's finding card for the captain when the reviewed task is set to Ask me in a choosing project", async () => {
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
-    const h = setup(builder, { crewmates: [reviewer] });
+  // builder's work, so the builder's own Ask me keeps it for the person in a choosing project.
+  it("leaves a reviewer's finding card for the person when the reviewed task is set to Ask me in a choosing project", async () => {
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
+    const h = setup(builder, { helpers: [reviewer] });
     seedProject(h.db, {
       id: "meter",
       name: "meter",
@@ -373,7 +373,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
       shape: { rigor_ask: "reviewed" },
     });
     await tick();
-    h.tasks.updateFields(builderId, { policies: { decisionCards: "ask" } }, "firstmate");
+    h.tasks.updateFields(builderId, { policies: { decisionCards: "ask" } }, "gm");
     await reportTurn(
       builder,
       builderId,
@@ -401,7 +401,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
       ],
       risk: { level: "low", why: "one line of copy." },
     });
-    (h.specs[1] as CrewmateSpec).onCard?.({
+    (h.specs[1] as HelperSpec).onCard?.({
       id: "review-meter",
       title: "Review of the meter fix",
       body: "<p>Keep the Later copy?</p>",

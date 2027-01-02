@@ -74,7 +74,7 @@ export function install(
     /** Ends the download with an error the host did not write, as a dropped connection does. */
     drop: (_: string) => {},
     /**
-     * The crew's work as an update saves it (`CrewWorkForUpdate`): with
+     * The studio's work as an update saves it (`StudioWorkForUpdate`): with
      * `holdSave`, the save waits on `waitingFor` until `saved()`, and
      * Update later withdraws it; otherwise there is no running work to wait for.
      */
@@ -178,19 +178,19 @@ export function install(
     },
   });
   for (const name of [
-    "inf:update:status",
-    "inf:update:check",
-    "inf:update:channel",
-    "inf:update:install",
-    "inf:update:later",
-    "inf:update:open-release",
+    "gm:update:status",
+    "gm:update:check",
+    "gm:update:channel",
+    "gm:update:install",
+    "gm:update:later",
+    "gm:update:open-release",
   ])
     ipcMain.removeHandler(name);
-  ipcMain.handle("inf:update:status", () => checker.getStatus());
-  ipcMain.handle("inf:update:check", () => checker.checkNow());
-  ipcMain.handle("inf:update:channel", (_, channel) => checker.setChannel?.(channel));
-  ipcMain.handle("inf:update:install", () => checker.install());
-  ipcMain.handle("inf:update:later", () => checker.later?.() ?? checker.getStatus());
-  ipcMain.handle("inf:update:open-release", () => checker.openReleasePage());
+  ipcMain.handle("gm:update:status", () => checker.getStatus());
+  ipcMain.handle("gm:update:check", () => checker.checkNow());
+  ipcMain.handle("gm:update:channel", (_, channel) => checker.setChannel?.(channel));
+  ipcMain.handle("gm:update:install", () => checker.install());
+  ipcMain.handle("gm:update:later", () => checker.later?.() ?? checker.getStatus());
+  ipcMain.handle("gm:update:open-release", () => checker.openReleasePage());
   return state;
 }

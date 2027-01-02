@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The captain's report (INF-17105): "the first audio response cannot be heard", "the response comes back and the user
+/// The person's report: "the first audio response cannot be heard", "the response comes back and the user
 /// cannot hear anything". iOS stops a call's audio engine by itself on a route change ("the engine stops itself (see
 /// `AVAudioEngine(stop)`)", Apple's AVAudioEngine.h).
 /// Data: Apple's own engine and player, rendering without a device; pieces in the shape a call's voice comes in, 24 kHz

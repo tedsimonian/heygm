@@ -15,8 +15,8 @@ const TRIMMED_SQL = `'${[
 
 /**
  * The ids of every task live work builds on, the live tasks included,
- * through closed intermediates, in one statement that composes no record
- * (INF-3641): the live tasks, then from each held task the task it was
+ * through closed intermediates, in one statement that composes no record:
+ * the live tasks, then from each held task the task it was
  * filed from (`discovered-from`), the tasks waiting on it or carrying it
  * on (`blocks`, `replaced-by`), its basis and the attempt it retries
  * (`retry-of`, read only on a task with a shape, as its record reads
@@ -46,7 +46,7 @@ export function retentionHolds(
   // Left to itself SQLite seeks the escalations through task_events_ref
   // by kind alone and walks every escalation in the record for each held
   // task: 475 ms on a record of 2,946 held tasks and 462 escalations,
-  // against 8.6 ms through this index (INF-15578's closed-task part).
+  // against 8.6 ms through this index (an earlier task's closed-task part).
   const escalations = indexedBy(db, "task_events_escalated");
   // Walk back through reached edges only: a closed cycle cannot witness
   // its own hold. Keep every path so either of two live holders suffices.

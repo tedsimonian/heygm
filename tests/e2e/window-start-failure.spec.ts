@@ -42,7 +42,7 @@ function appWithoutItsCode(): { dir: string; missing: string } {
 }
 
 /**
- * INF-15924: a window start that throws before the app is ready says why and ends with exit code
+ * A window start that throws before the app is ready says why and ends with exit code
  * 1, rather than staying up with no window, which past the folder's lock would take every later
  * launch. Data: the built app started as its window on an isolated folder, as a person's click
  * starts it, with the app's own code missing (`appWithoutItsCode`); on Linux the journeys' own X

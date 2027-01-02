@@ -21,7 +21,7 @@ struct MessageComposer: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The card mark on a card round: 14 points at the default text size, growing with the strip's words.
     @ScaledMetric(relativeTo: .subheadline) private var cardMarkSize: CGFloat = 14
-    /// INF-6366: the Conversation, open at the strip round pressed, and what it read, kept only while a card a tile
+    /// The Conversation, open at the strip round pressed, and what it read, kept only while a card a tile
     /// opened is in front.
     @State private var conversationOpen: ConversationOpening?
     @State private var conversation = PhoneConversationModel()
@@ -29,12 +29,12 @@ struct MessageComposer: View {
     @State private var fadeKey: String?
     @State private var remaining = Self.readingTime
     @State private var faded = false
-    /// INF-6763's plan, part 3: the message an Edit put back in the box, which the next send replaces; and a tick that
+    /// A plan, part 3: the message an Edit put back in the box, which the next send replaces; and a tick that
     /// draws the strip again when the newest message leaves the minute. The window rule reads the clock itself.
     @State private var replacing: String?
     @State private var now = Date()
 
-    /// The Mac's `READING_MS` (src/renderer/src/app/lastTurnFade.ts): the captain's choice.
+    /// The Mac's `READING_MS` (src/renderer/src/app/lastTurnFade.ts): the person's choice.
     private static let readingTime = Duration.seconds(15)
 
     private var compact: Bool { phoneOnItsSide(verticalSize) }
@@ -88,14 +88,14 @@ struct MessageComposer: View {
     typealias Photo = PhonePhoto
     private var photoSizes: [Int] { photos.map(\.data.count) }
 
-    /// The captain's full-screen cards: beside the pager's pill and not focused, the box is the narrow field of the bottom
+    /// The person's full-screen cards: beside the pager's pill and not focused, the box is the narrow field of the bottom
     /// row, with the short placeholder, no photo glyph and no last turn; a tap focuses it where it stands, and focused it
     /// takes the whole row, the glyph and the last turn back.
     private var besideRest: Bool { messageContext.besideRow && !focused }
 
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            // INF-589 item 17: on its side an iPhone gives the card this height; the last turn returns upright.
+            // On its side an iPhone gives the card this height; the last turn returns upright.
             // Beside a card's pager the last turn waits for focus, but a live call's words stay, as the call holds the row.
             if !compact, !messageContext.replyTucked {
                 if let caption = session.call.caption { onCall(caption) }
@@ -123,7 +123,7 @@ struct MessageComposer: View {
                                     here: enabled && messageContext.cardsVisible) { focused = true }
                         .frame(maxWidth: compact ? PhonePhotoChips.pair : .infinity)
                 }
-                // INF-1517, the captain's pick from ChatGPT's input: 48 points tall, the photo glyph 16 points in,
+                // The person's pick from ChatGPT's input: 48 points tall, the photo glyph 16 points in,
                 // the words 52 points in, and send a 32-point circle 8 points from the end, each in a 44-point touch area.
                 // A call grows the box by one row under the words; on its side, where height is short, the row stands beside them.
                 (compact ? AnyLayout(HStackLayout(alignment: .bottom, spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))) {
@@ -163,20 +163,20 @@ struct MessageComposer: View {
                             .background(canSend ? PhoneTheme.accent : PhoneTheme.muted, in: Circle())
                             .frame(width: 44, height: 48).padding(.trailing, 2).contentShape(Rectangle())
                     }
-                        // INF-1208's direction C: a panel's own field beside Home on a foldable's pages, such as a
+                        // A panel's own field beside Home on a foldable's pages, such as a
                         // record's steer box, takes Command-Return for its own send while it holds focus.
                         .keyboardShortcut(messageContext.panelFieldFocused ? nil : KeyboardShortcut(.return, modifiers: .command))
                         .disabled(!canSend)
                         .accessibilityLabel(PhoneMessages.phoneCommonSend())
                         .accessibilityIdentifier("send-message")
-                        // INF-3106 direction B: the keyboard-down circle before send, matching its 32 points.
+                        // The keyboard-down circle before send, matching its 32 points.
                         .hidesKeyboardBefore(focused && messageContext.keyboardUp, diameter: 32, height: 48)
                     }
                 }
                     if session.call.on { PhoneCallRow(call: session.call).frame(maxWidth: compact ? 260 : .infinity) }
                 }
-                    // INF-589 item 11: out of reach, the input dims; a draft stays typeable and is kept. INF-3462: only what
-                    // the box holds dims, so its glass keeps blurring the crew scene that passes behind it.
+                    // Out of reach, the input dims; a draft stays typeable and is kept. only what
+                    // the box holds dims, so its glass keeps blurring the studio scene that passes behind it.
                     .opacity(session.canMessage ? 1 : 0.5)
                     .phoneInput(floating: true, lit: session.call.on)
             }
@@ -187,20 +187,20 @@ struct MessageComposer: View {
                 PhoneCallNotice(problem: problem, computer: session.mac.name, again: dial) { session.call.dismissProblem() }
             }
             if loading { ProgressView(PhoneMessages.phoneComposerAddingPhotos()) }
-            // INF-4012 piece 2: reading only, the first mate still hears plain words, and the line says so.
+            // Reading only, the GM still hears plain words, and the line says so.
             if let words = session.messageLine ?? session.changesOffLine {
                 Text(words).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
                     .frame(maxWidth: .infinity).multilineTextAlignment(.center)
                     .accessibilityIdentifier("connection-refusal")
             }
-            // INF-4012's direction 1: between versions, or while it moves, the computer's own update, with Update.
+            // Between versions, or while it moves, the computer's own update, with Update.
             PhoneHomeUpdateControls(session: session)
-            // INF-2553: on its side there is no notice pill, so a message taken back says why here, as a refusal did before.
+            // On its side there is no notice pill, so a message taken back says why here, as a refusal did before.
             if let problem = problem ?? (compact ? session.takenBack[PhoneIntent.messagePlace] : nil) {
                 Text(problem).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("message-problem")
             }
         }.font(PhoneFont.callout).padding(.top, compact || messageContext.besideRow ? PhoneTheme.space2 : PhoneTheme.space3)
-            // INF-589 item 15: the message box lines up with the card above it, inside the gutters the footer keeps.
+            // The message box lines up with the card above it, inside the gutters the footer keeps.
             // Beside the pager's pill the lines over and under the box take the whole row, as the pill and the box do.
             .frame(maxWidth: besideRest ? .infinity : PhoneColumn.inside).frame(maxWidth: .infinity)
             .photoLibrary(isPresented: $libraryOpen,
@@ -217,7 +217,7 @@ struct MessageComposer: View {
             // An emptied box replaces nothing: the next words are a new message, as on the Mac.
             .onChange(of: text) { _, text in if text.isEmpty && photos.isEmpty { replacing = nil } }
             .onDisappear { if focused { messageContext.composerFocused = false } }
-            // INF-1524: a card's draft button puts its words at the start of the box, unsent, for the captain to finish.
+            // A card's draft button puts its words at the start of the box, unsent, for the person to finish.
             .onChange(of: messageContext.draft, initial: true) { _, draft in
                 guard let draft else { return }
                 messageContext.draft = nil
@@ -231,13 +231,13 @@ struct MessageComposer: View {
                 text = PhoneCardLinks.putInReply(typed: text, quote: quote)
                 focused = true
             }
-            // INF-7417: the widget's message box opens Home ready to type.
+            // The widget's message box opens Home ready to type.
             .onChange(of: messageContext.focusComposer, initial: true) { _, focus in
                 guard focus else { return }
                 messageContext.focusComposer = false
                 focused = true
             }
-            // INF-589 item 12: a soft tap once the computer accepts the message.
+            // A soft tap once the computer accepts the message.
             .sensoryFeedback(.phone, trigger: sent)
             .sheet(item: $conversationOpen) { opening in
                 PhoneConversationSheet(session: session, model: conversation, landing: opening.landing, openCard: openCard)
@@ -251,21 +251,21 @@ struct MessageComposer: View {
             .onChange(of: messageContext.cardsVisible) { _, visible in if !visible { conversation.opened = nil } }
     }
 
-    /// The Mac's last turn (src/renderer/src/app/LastTurn.tsx), drawn as INF-1770's Chat layout: the last two rounds, the
-    /// older at half strength and only the newest while a card is up. A message round is the captain's words in a soft
-    /// grey bubble on the right and the first mate's reply beside its mark on the left; while the first mate works, the
-    /// newest round's mark turns ember and spins (INF-2483), beside its reply or Working…. A card round (INF-6337's plan)
-    /// is one row: a card glyph and the card's title, then Chose “…” or the typed words in the filled bubble (INF-9586's
-    /// plan); every press on it opens the Conversation, whose tile opens the card (INF-6623's plan). After 15 seconds of a complete newest round on screen the older round
-    /// dissolves and keeps its room, so the input never moves. INF-1846 chose "A quiet glance": 15-point rows, 12 points
+    /// The Mac's last turn (src/renderer/src/app/LastTurn.tsx), drawn as an earlier task's Chat layout: the last two rounds, the
+    /// older at half strength and only the newest while a card is up. A message round is the person's words in a soft
+    /// grey bubble on the right and the GM's reply beside its mark on the left; while the GM works, the
+    /// newest round's mark turns ember and spins, beside its reply or Working…. A card round (a plan)
+    /// is one row: a card glyph and the card's title, then Chose “…” or the typed words in the filled bubble (an earlier task's
+    /// plan); every press on it opens the Conversation, whose tile opens the card (a plan). After 15 seconds of a complete newest round on screen the older round
+    /// dissolves and keeps its room, so the input never moves. An earlier task chose "A quiet glance": 15-point rows, 12 points
     /// between rounds and 12 above the box, one line each. With the box at the top for Apple Pencil only the newest round
     /// shows, card or no card, so a card coming or going never moves the box. Pressing a round anywhere else opens the
     /// Conversation at it.
     private func lastTurn(_ rounds: [PhoneConversationRound]) -> some View {
         let key = PhoneConversation.fadeKey(rounds[0])
         let hidden = faded && key != nil && key == fadeKey
-        // The count runs only while Home is shown, the app is open, the phone is upright and the first mate is idle.
-        let readable = messageContext.cardsVisible && phase == .active && !compact && !session.firstmateBusy
+        // The count runs only while Home is shown, the app is open, the phone is upright and the GM is idle.
+        let readable = messageContext.cardsVisible && phase == .active && !compact && !session.gmBusy
         let cardUp = messageContext.cardsVisible && messageContext.cardShown
         let older = cardUp || messageContext.pencilRoom || rounds.count < 2 ? nil : rounds[1]
         return VStack(spacing: 12) {
@@ -291,7 +291,7 @@ struct MessageComposer: View {
     private func onCall(_ caption: PhoneCallCaption) -> some View {
         let cardUp = messageContext.cardsVisible && messageContext.cardShown
         let shape = PhoneConversationBubble()
-        let working = session.call.working || session.firstmateBusy
+        let working = session.call.working || session.gmBusy
         return VStack(spacing: 12) {
             if !cardUp, !messageContext.pencilRoom, let before = session.stripRounds.first { round(before, newest: false) }
             VStack(alignment: .leading, spacing: 4) {
@@ -307,22 +307,22 @@ struct MessageComposer: View {
                     }
                 }
                 HStack(spacing: 8) {
-                    MateMark(working: working, still: reduceMotion).frame(width: 16, height: 16)
+                    GmMark(working: working, still: reduceMotion).frame(width: 16, height: 16)
                     // The newest words stay in sight as the reply grows past the line.
-                    Text(caption.mate.isEmpty ? (working ? PhoneMessages.phoneComposerWorking() : " ") : caption.mate)
+                    Text(caption.gm.isEmpty ? (working ? PhoneMessages.phoneComposerWorking() : " ") : caption.gm)
                         .truncationMode(.head).foregroundStyle(PhoneTheme.secondary)
-                        .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading).accessibilityIdentifier("call-caption-mate")
+                        .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading).accessibilityIdentifier("call-caption-gm")
                 }
             }
         }.font(PhoneFont.subheadline).lineLimit(1).frame(maxWidth: .infinity).padding(.bottom, 4)
     }
 
-    /// One round: the captain's bubble, then the first mate's line, 4 points apart. The bubble hugs its words up to three
+    /// One round: the person's bubble, then the GM's line, 4 points apart. The bubble hugs its words up to three
     /// quarters of the column, and the reply row is 24 points tall, in the secondary colour, pressable across its width.
     /// A card round has no reply row unless its words were also a message. The older round's identifiers carry `older`.
     private func round(_ round: PhoneConversationRound, newest: Bool) -> some View {
         let id = newest ? "last-turn" : "last-turn-older"
-        let busy = newest && session.firstmateBusy && round.sentAsMessage
+        let busy = newest && session.gmBusy && round.sentAsMessage
         let strength = newest ? 1.0 : 0.5
         // A press opens the Conversation afresh (docs/composer.md, "The conversation"): only the return after a tile's
         // card keeps the reading. A round the phone made itself is on no page, so the Conversation lands on the newest.
@@ -332,12 +332,12 @@ struct MessageComposer: View {
         }
         return VStack(alignment: .leading, spacing: 4) {
             if let card = round.card {
-                cardRow(round, card: card, id: id, working: newest && session.firstmateBusy && !round.sentAsMessage, open: open)
+                cardRow(round, card: card, id: id, working: newest && session.gmBusy && !round.sentAsMessage, open: open)
                     .opacity(strength)
             } else {
                 BubbleColumn {
                     HStack(spacing: 4) {
-                        // The captain's words on the plan: a revert icon, never a button reading Take back.
+                        // The person's words on the plan: a revert icon, never a button reading Take back.
                         if newest, let ask = revertible, ask == round.askId {
                             Button { Task { await session.takeBack(ask: ask) } } label: {
                                 Image(systemName: "arrow.uturn.backward").font(.system(size: 14, weight: .medium))
@@ -355,7 +355,7 @@ struct MessageComposer: View {
             }
             if round.sentAsMessage && (round.reply != nil || busy || (newest && session.messageSending && round.card == nil)) {
                 HStack(spacing: 8) {
-                    MateMark(working: busy, still: reduceMotion).frame(width: 16, height: 16)
+                    GmMark(working: busy, still: reduceMotion).frame(width: 16, height: 16)
                     if let reply = round.reply {
                         Button(action: open) {
                             WholeWordsLine(words: reply.shown).foregroundStyle(reply.problem == true ? PhoneTheme.danger : PhoneTheme.secondary)
@@ -371,7 +371,7 @@ struct MessageComposer: View {
                                 }
                             }
                     } else if newest && session.messageSending {
-                        // INF-2553: the message is the last turn at the tap, marked sending until the computer has it.
+                        // The message is the last turn at the tap, marked sending until the computer has it.
                         Text(PhoneMessages.phoneCommonSendingEllipsis()).foregroundStyle(PhoneTheme.muted)
                             .frame(minHeight: 24).accessibilityElement(children: .combine).accessibilityIdentifier("last-turn-sending")
                     } else {
@@ -385,8 +385,8 @@ struct MessageComposer: View {
         }
     }
 
-    /// The captain's words in the filled bubble: typed words, or Chose “…” for a press of a card's button (INF-9586's
-    /// plan). INF-3462, the captain's pick: the bubble is solid in the colour it always showed, so the crew scene passing
+    /// The person's words in the filled bubble: typed words, or Chose “…” for a press of a card's button (an earlier task's
+    /// plan). The person's pick: the bubble is solid in the colour it always showed, so the studio scene passing
     /// behind it is hidden. A message's bubble stays words with a tap, its reply line the round's button; a card round's
     /// bubble is its button.
     @ViewBuilder
@@ -422,11 +422,11 @@ struct MessageComposer: View {
         }
     }
 
-    /// A card round's one row, drawn as the Mac's (INF-8555's plan): the card mark and title beside the bubble at the
+    /// A card round's one row, drawn as the Mac's (a plan): the card mark and title beside the bubble at the
     /// trailing edge, each opening the Conversation at the round; the card itself opens from the Conversation's tile
-    /// (INF-6623's plan). The row's first 24 points are the first mate's logo column, so the card mark never stands where
-    /// the logo does: a round that is not also a message has no reply line, so while it is the newest and the first mate
-    /// works the logo spins there with no words (INF-6365's review, the captain's choice), and leaving moves nothing.
+    /// (a plan). The row's first 24 points are the GM's logo column, so the card mark never stands where
+    /// the logo does: a round that is not also a message has no reply line, so while it is the newest and the GM
+    /// works the logo spins there with no words (a review, the person's choice), and leaving moves nothing.
     private func cardRow(_ round: PhoneConversationRound, card: PhoneConversationRound.Card, id: String, working: Bool,
                          open: @escaping () -> Void) -> some View {
         ZStack(alignment: .leading) {
@@ -442,7 +442,7 @@ struct MessageComposer: View {
                 bubble(round, id: id, open: open)
             }
             if working {
-                MateMark(working: true, still: reduceMotion).frame(width: 16, height: 16)
+                GmMark(working: true, still: reduceMotion).frame(width: 16, height: 16)
                     .accessibilityElement(children: .ignore).accessibilityLabel(PhoneMessages.phoneComposerWorking())
                     .accessibilityIdentifier("\(id)-card-working")
             }
@@ -480,7 +480,7 @@ struct MessageComposer: View {
         focused = true
     }
 
-    /// INF-2553: the box clears at the tap and the message is the last turn, marked sending; a refusal puts the words and
+    /// The box clears at the tap and the message is the last turn, marked sending; a refusal puts the words and
     /// pictures back in front of anything typed since, and the session says why.
     private func send() {
         // The Send button's own rule, which also keeps photos back while reading only. Command-Return reaches here
@@ -534,7 +534,7 @@ struct MessageComposer: View {
     }
 }
 
-/// The captain's bubble on the right, hugging its words up to three quarters of the width it is offered.
+/// The person's bubble on the right, hugging its words up to three quarters of the width it is offered.
 struct BubbleColumn: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let bubble = subviews.first?.sizeThatFits(widest(proposal.width)) ?? .zero
@@ -552,8 +552,8 @@ struct BubbleColumn: Layout {
     }
 }
 
-/// A card round's name and bubble at the row's trailing edge, 8 points apart, clear of the first mate's 24-point logo
-/// column (INF-8555's plan, the captain's staged `card_mark`: the card mark beside the answer, which keeps up to 55% of
+/// A card round's name and bubble at the row's trailing edge, 8 points apart, clear of the GM's 24-point logo
+/// column (a plan, the person's staged `card_mark`: the card mark beside the answer, which keeps up to 55% of
 /// the row). The bubble keeps its words up to that share and the name takes the room left; each cuts on a whole word.
 struct CardRoundRow: Layout {
     static let logoColumn: CGFloat = 24
@@ -643,30 +643,30 @@ private struct ConversationOpening: Identifiable {
     let landing: String?
 }
 
-/// The first mate's mark beside each reply line: the app's hexagon in accent, as the Mac draws it (lastTurn.css,
-/// LastTurn.tsx). While the first mate works it turns ember over 0.16 s and spins one steady turn every 2 s (INF-2483's
-/// plan, the captain's Approve and build: "turn the mark to orange and spin it"); when work ends it eases on to its next
+/// The GM's mark beside each reply line: the app's hexagon in accent, as the Mac draws it (lastTurn.css,
+/// LastTurn.tsx). While the GM works it turns ember over 0.16 s and spins one steady turn every 2 s (an earlier task's
+/// plan, the person's Approve and build: "turn the mark to orange and spin it"); when work ends it eases on to its next
 /// resting sixth of a turn over 0.36 s as it fades back to accent. Under reduced motion it turns ember and stands still.
-struct MateMark: View {
+struct GmMark: View {
     let working: Bool
     let still: Bool
-    /// One whole turn, in seconds: INF-2483's chosen steady turn.
+    /// One whole turn, in seconds: An earlier task's chosen steady turn.
     static let turn = 2.0
 
-    var body: some View { MateMarkPicture(working: working, still: still).accessibilityHidden(true) }
+    var body: some View { GmMarkPicture(working: working, still: still).accessibilityHidden(true) }
 }
 
-private struct MateMarkPicture: UIViewRepresentable {
+private struct GmMarkPicture: UIViewRepresentable {
     let working: Bool
     let still: Bool
 
-    func makeUIView(context: Context) -> MateMarkView { MateMarkView() }
-    func updateUIView(_ view: MateMarkView, context: Context) { view.show(working: working, turning: working && !still) }
+    func makeUIView(context: Context) -> GmMarkView { GmMarkView() }
+    func updateUIView(_ view: GmMarkView, context: Context) { view.show(working: working, turning: working && !still) }
 }
 
 /// Drawn as one picture that iOS's render server turns: a mark SwiftUI turned drew again in the app on every frame of the
-/// screen, a fifth of a processor core for as long as the first mate worked.
-final class MateMarkView: UIView {
+/// screen, a fifth of a processor core for as long as the GM worked.
+final class GmMarkView: UIView {
     static let turnKey = "turn"
     let mark = CALayer()
     private var working: Bool?
@@ -678,7 +678,7 @@ final class MateMarkView: UIView {
         isUserInteractionEnabled = false
         isAccessibilityElement = false
         layer.addSublayer(mark)
-        registerForTraitChanges([UITraitUserInterfaceStyle.self, PhoneColorThemeTrait.self, UITraitDisplayScale.self]) { (view: MateMarkView, _: UITraitCollection) in
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, PhoneColorThemeTrait.self, UITraitDisplayScale.self]) { (view: GmMarkView, _: UITraitCollection) in
             view.draw(over: nil)
         }
     }
@@ -708,7 +708,7 @@ final class MateMarkView: UIView {
         setRest(0)
         let turn = CABasicAnimation(keyPath: "transform.rotation.z")
         turn.fromValue = 0; turn.toValue = 2 * Double.pi
-        turn.duration = MateMark.turn; turn.repeatCount = .infinity
+        turn.duration = GmMark.turn; turn.repeatCount = .infinity
         turn.preferredFrameRateRange = CAFrameRateRange(minimum: 24, maximum: 30, preferred: 30)
         // Core Animation removes an animation as its app or tab leaves the screen, and nothing would start this one again.
         turn.isRemovedOnCompletion = false
@@ -769,7 +769,7 @@ final class MateMarkView: UIView {
     }
 }
 
-/// A photo the captain adds to a message or a card's reply: scaled to at most 2,048 pixels and sent as a JPEG.
+/// A photo the person adds to a message or a card's reply: scaled to at most 2,048 pixels and sent as a JPEG.
 struct PhonePhoto: Identifiable {
     /// Every photo goes by this name: the picker and the pasteboard hand over bytes, not the file's own name.
     static let name = "Photo.jpg" // i18n-exempt: a file name

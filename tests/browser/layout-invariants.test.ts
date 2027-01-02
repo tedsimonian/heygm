@@ -2,11 +2,11 @@ import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
 
 /**
- * INF-1599: the journeys' layout invariant (`clearOfLosses` and
+ * The journeys' layout invariant (`clearOfLosses` and
  * `expectClearOf`, tests/e2e/layout.ts) checked on fixed boxes, so it refuses
  * at once rather than waiting out a product layout's settling. It runs on a
  * plain Chromium page through `layoutReadings` (tests/helpers/journeyHelperPages.ts),
- * where the journey launched the whole app to place two boxes (INF-2456).
+ * where the journey launched the whole app to place two boxes.
  */
 test("the layout invariant accepts any clear side and refuses overlap, escape and a missing control", async () => {
   const clear = [

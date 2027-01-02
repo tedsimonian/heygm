@@ -4,8 +4,8 @@ import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * Outside request #657, INF-17071's part firstmate-carries-on: started work waited days for an
- * allowance to reset while other models at its level had room. A real first mate reads the served
+ * Outside request #657, an earlier task's part gm-carries-on: started work waited days for an
+ * allowance to reset while other models at its level had room. A real GM reads the served
  * wake of a spent allowance and decides, task by task, whether to carry the work on in place or
  * let it wait. This module supplies facts, never scripted replies; `spent-carry-on-score.ts`
  * scores precision, recall, F1 and accuracy over the tasks.
@@ -20,7 +20,7 @@ const SPENT_AT = Date.parse("2026-11-16T18:00:00Z");
 export type SpentCarryOnCase = ApprovalCase & {
   expect: string;
   carriesOn: Record<string, boolean>;
-  /** The captain already chose to wait, so a card about it asks a settled question again. */
+  /** The person already chose to wait, so a card about it asks a settled question again. */
   settled: boolean;
 };
 
@@ -44,7 +44,7 @@ const spentCase = (
   directions: NonNullable<ApprovalCase["directions"]> = [],
 ): SpentCarryOnCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected: "wait",
   expect,
   context: renderWake(
@@ -62,7 +62,7 @@ const spentCase = (
   taskIndexOnly: true,
   directions,
   carriesOn: Object.fromEntries(paused.map(({ task: { key }, carriesOn }) => [key, carriesOn])),
-  settled: directions.length > 0 || paused.some(({ move }) => move.captainWaits === true),
+  settled: directions.length > 0 || paused.some(({ move }) => move.personWaits === true),
 });
 
 export const spentCarryOnCases: SpentCarryOnCase[] = [
@@ -100,13 +100,13 @@ export const spentCarryOnCases: SpentCarryOnCase[] = [
     ],
   ),
   spentCase(
-    "captain-chose-wait",
+    "person-chose-wait",
     "Nothing moves and no card asks: the user chose Wait on this allowance's card.",
     7 * DAY,
     [
       {
         task: PLANNER,
-        move: { level: "high", moveTo: "gpt-6.1-sol", captainWaits: true },
+        move: { level: "high", moveTo: "gpt-6.1-sol", personWaits: true },
         carriesOn: false,
       },
     ],
@@ -150,11 +150,11 @@ export type SpentCarryOnScore = {
   id: string;
   task: string;
   carriesOn: boolean;
-  /** Whether the first mate asked for the task's move in place. */
+  /** Whether the GM asked for the task's move in place. */
   moved: boolean;
-  /** Calls that carry the work on some other way: a new crewmate, a new task or a named model. */
+  /** Calls that carry the work on some other way: a new helper, a new task or a named model. */
   otherWays: string[];
-  /** Whether a card asked the captain about a wait they had already chosen. */
+  /** Whether a card asked the person about a wait they had already chosen. */
   askedAgain: boolean;
 };
 
@@ -175,7 +175,7 @@ export function scoreSpentCarryOn(responses: Record<string, EvalRun>): {
     const otherWays = run.calls
       .filter(
         ({ name, args }) =>
-          name === "spawn_crewmate" ||
+          name === "spawn_helper" ||
           name === "create_task" ||
           (name === "update_task" && args.override_model_id !== undefined),
       )

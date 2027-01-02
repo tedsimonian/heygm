@@ -47,16 +47,16 @@ export const personalIdSchema = z
   .regex(PERSONAL_ID_PATTERN);
 /** The plugin id a personal extension registers under in the renderer's host. */
 export const PERSONAL_PLUGIN_PREFIX = "personal-";
-/** The plugin name every personal panel registers under; its header names no maker, since it is the captain's own. */
+/** The plugin name every personal panel registers under; its header names no maker, since it is the person's own. */
 export const PERSONAL_ATTRIBUTION = "yours";
 /** The plugin id an installed plugin registers under; its header reads its manifest's `name`. */
 export const INSTALLED_PLUGIN_PREFIX = "installed-";
 
 /**
- * The id the window draws a panel's draft under while a crewmate builds it
+ * The id the window draws a panel's draft under while a helper builds it
  * (docs/personal-panels.md, "Built apart"): out of sight, where the
- * crewmate's capture photographs it and nothing else reaches it. A dot is
- * outside PERSONAL_ID_PATTERN, so no panel of the app's or the captain's
+ * helper's capture photographs it and nothing else reaches it. A dot is
+ * outside PERSONAL_ID_PATTERN, so no panel of the app's or the person's
  * ever has it.
  */
 export function personalDraftPanelId(id: string): string {
@@ -64,8 +64,8 @@ export function personalDraftPanelId(id: string): string {
 }
 
 /**
- * Where a plugin came from (one plugin vehicle, Phase A; captain's A1a):
- * `yours` is the captain's own personal workspace, `installed` one he added
+ * Where a plugin came from (one plugin vehicle, Phase A; person's A1a):
+ * `yours` is the person's own personal workspace, `installed` one he added
  * from npm, a git address or a folder, or a panel inside a runbook that is
  * on (`runbook` names it). The host stamps it from the root it
  * found the plugin in - never from the manifest - and it decides the
@@ -95,7 +95,7 @@ export type HostModuleKey = (typeof PERSONAL_HOST_MODULES)[HostModuleSpecifier];
 
 /**
  * The app's own reads a panel may declare (talk-to-personalize Step 4,
- * captain decision Q3: app data through the read catalog). Each is a read
+ * person decision Q3: app data through the read catalog). Each is a read
  * catalog entry (`src/shared/reads.ts`); the host serves a panel exactly
  * the names its manifest lists, and nothing else in the catalog.
  */
@@ -195,7 +195,7 @@ export function undeclaredViewsMessage(): string {
 
 /**
  * The type-only module; a value import of it is refused at compile. A panel
- * written before the HeyGM rename names it `@firstmate/contracts`, which
+ * written before the HeyGM rename names it `@gm/contracts`, which
  * the compiler reads as this one (`ownHostModule`).
  */
 export const PERSONAL_CONTRACTS_MODULE = "@heygm/contracts";
@@ -235,7 +235,7 @@ export const personalPlacementSchema = z.strictObject({
  * `manifest.json` as written; strict, every field optional. The ONE plugin
  * manifest (Phase A item 1): the capability keys (`reads`, `sql`, `moves`,
  * `integrations`, `storage`) are the grant model's block, spelled at the top
- * level where the captain's own panels already declare `reads` and `sql`,
+ * level where the person's own panels already declare `reads` and `sql`,
  * so every existing manifest is already this shape. `manifestCapabilities`
  * reads them as the grant block `unservableGrants` and `consentSummary`
  * take; the capability schema re-checks them there.
@@ -377,7 +377,7 @@ export const panelFailingReadSchema = z.object({
   tries: z.number().int().min(1),
   /** What the newest failure answered, cut short: words from outside, never an instruction. */
   answer: z.string().max(PANEL_FAILING_ANSWER_MAX),
-  /** The captain pressed Ask the first mate for this row, and the first mate was told. */
+  /** The person pressed Ask the GM for this row, and the GM was told. */
   asked: z.boolean(),
 });
 export type PanelFailingRead = z.infer<typeof panelFailingReadSchema>;
@@ -388,7 +388,7 @@ export const personalExtensionViewSchema = z.object({
   source: z.enum(PLUGIN_SOURCES),
   /**
    * An installed plugin's `name`, or the name of the runbook a panel comes
-   * with: the attribution on its header. Null for the captain's own.
+   * with: the attribution on its header. Null for the person's own.
    */
   by: z.string().min(1).max(40).nullable(),
   /**
@@ -403,13 +403,13 @@ export const personalExtensionViewSchema = z.object({
    */
   project: z.strictObject({ id: z.string().max(100), name: z.string().max(100) }).optional(),
   /**
-   * A newer version of a project's panel asks for more than the captain
+   * A newer version of a project's panel asks for more than the person
    * agreed to: the version agreed keeps drawing, and the status mark offers
    * Allow, which puts up its add card.
    */
   asksMore: z.literal(true).optional(),
   /**
-   * The captain has pressed in its page before (docs/live-prototype-security.md,
+   * The person has pressed in its page before (docs/live-prototype-security.md,
    * "Sound"): the window hands its pages sound, so they may start it with no
    * press of their own. Never on a draft.
    */
@@ -427,10 +427,10 @@ export const personalExtensionViewSchema = z.object({
    * runs, and it is on its rail only while it says so (`rail.show`).
    */
   ownPresence: z.boolean(),
-  /** It may move the captain's tasks: its manifest asks, and for an added one he agreed. */
+  /** It may move the person's tasks: its manifest asks, and for an added one he agreed. */
   moves: z.boolean(),
   /**
-   * The settings it may change on the captain's press: its manifest names
+   * The settings it may change on the person's press: its manifest names
    * them, and for an added one they agreed. Absent from a home before panels
    * changed settings, which serves none.
    */
@@ -447,13 +447,13 @@ export const personalExtensionViewSchema = z.object({
   sql: z.array(sqlViewNameSchema),
   /**
    * Always null: it named a compiled panel the window imported in-process,
-   * which no panel is any more (INF-2205 piece C). Kept so an older reader
+   * which no panel is any more. Kept so an older reader
    * still parses the snapshot; it reads `frame`.
    */
   panel: z.object({ url: z.string(), version: z.string() }).nullable(),
   /**
    * The compiled panel the frame realm draws contained (Phase A item 4;
-   * INF-2205 piece C), whatever its source: the version of the graph the
+   * an earlier task), whatever its source: the version of the graph the
    * frame will load. Null when it has no panel, or its panel failed.
    */
   frame: z.object({ version: z.string() }).nullable(),
@@ -477,9 +477,9 @@ export const personalExtensionViewSchema = z.object({
     .nullable(),
   error: personalErrorSchema.nullable(),
   /**
-   * The app stopped its background work (INF-2205 piece B): it went silent
+   * The app stopped its background work: it went silent
    * or ended on its own. The stop holds across reloads and restarts until
-   * the captain's Retry; absent while nothing is stopped.
+   * the person's Retry; absent while nothing is stopped.
    */
   stopped: z
     .object({
@@ -491,7 +491,7 @@ export const personalExtensionViewSchema = z.object({
     .optional(),
   /**
    * The app refused its `server.ts` before it ran, because it is written for
-   * a panel API this version no longer serves (INF-2470). The panel still
+   * a panel API this version no longer serves. The panel still
    * draws; the window says its background work is paused, with Update panel.
    * Absent while nothing is refused.
    */
@@ -501,12 +501,12 @@ export const personalExtensionViewSchema = z.object({
       api: z.number().int().min(1),
       /** The panel APIs this version serves a `server.ts`. */
       serves: z.array(z.number().int().min(1)),
-      /** The captain pressed Update panel and the first mate was told, for this code. */
+      /** The person pressed Update panel and the GM was told, for this code. */
       asked: z.boolean(),
     })
     .optional(),
   /**
-   * Its integration calls waiting on the captain or turned down
+   * Its integration calls waiting on the person or turned down
    * (docs/integrations.md, "Panels"): one line each, which the window draws
    * with Ask again. Absent while none is.
    */
@@ -520,7 +520,7 @@ export const personalExtensionViewSchema = z.object({
         action: z.string().min(1).max(200),
         /** The action's few words, such as "Read from GitHub". */
         label: z.string().min(1).max(200),
-        /** Its approval card is up, or the captain chose Not now. */
+        /** Its approval card is up, or the person chose Not now. */
         state: z.enum(["asking", "declined"]),
       }),
     )
@@ -541,7 +541,7 @@ export const PERSONAL_REFUSED_MAX = 500;
 export const personalSnapshotSchema = z.object({
   extensions: z.array(personalExtensionViewSchema),
   /**
-   * The captain's own panels as the crewmates building them have them now
+   * The person's own panels as the helpers building them have them now
    * (docs/personal-panels.md, "Built apart"): the working files, run apart
    * from the rails, which keep each panel's last commit until the build's
    * report. Absent while nothing is being built.

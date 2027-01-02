@@ -1,6 +1,6 @@
 /**
- * The words that name guidance still waiting for a task's crewmate
- * (INF-4072, finding 4), shared by a refused close and the finished-open
+ * The words that name guidance still waiting for a task's helper,
+ * shared by a refused close and the finished-open
  * wake. Pure, so the wake words can import it; the reads and the drop are
  * `waitingGuidance.ts`'s.
  */
@@ -8,7 +8,7 @@
 import { formatDurationShort } from "@shared/quotaSignals";
 import { seatTool } from "../axi/appToolWords";
 
-/** One message waiting for a crewmate, as a refusal or a wake names it. */
+/** One message waiting for a helper, as a refusal or a wake names it. */
 export type WaitingMessage = {
   /** The inbox row's id, which `drop_waiting` takes. */
   id: number;
@@ -21,7 +21,7 @@ export type WaitingMessage = {
   state: "handed" | "tried" | "queued";
   /** Delivery attempts spent on it. */
   attempts: number;
-  /** Its words as the crewmate would read them, on one line and shortened. */
+  /** Its words as the helper would read them, on one line and shortened. */
   excerpt: string;
 };
 

@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// The captain's Approve and build on comfortable Apple Pencil input: with a Pencil in hand the message box stands at
+/// The person's Approve and build on comfortable Apple Pencil input: with a Pencil in hand the message box stands at
 /// the top of Home's column, upright and beside an iPad's sidebar, and the stage takes the room under it; a window with a
 /// fold and the switch turned off keep the box at the foot. The frames come from the shipped layout drawn in a window.
 @MainActor final class PhonePencilLayoutTests: XCTestCase {

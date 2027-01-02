@@ -2,7 +2,7 @@
  * Scores the computer question (`src/core/placed/computerChoice.ts`) offline
  * against labelled cases: a task, the standing directions that apply to it
  * and each computer's facts, with the pick those directions call for
- * (docs/helper.md, "Which computer a new task starts on").
+ * (docs/work-mode.md, "Which computer a new task starts on").
  *
  * The question and the facts are built by the app's own functions, and the
  * answer comes through the app's own decision service, so a score here is a
@@ -46,7 +46,7 @@
  * land right, recall the share of cases a direction decides that land right.
  * A case may
  * name a `reserved` computer kept for urgent and high priority work. The
- * report scores the ordinary cases and the reserved ones apart (INF-10678's
+ * report scores the ordinary cases and the reserved ones apart (an earlier task's
  * gate compares answerers on the ordinary ones): `confidentWrong` counts
  * answers that name a computer yet land the task wrong, and
  * `reservedStarted` counts normal and low priority tasks an answer starts

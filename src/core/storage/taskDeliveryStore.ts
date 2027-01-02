@@ -50,7 +50,7 @@ function tableExists(db: AppDatabase, name: string): boolean {
 }
 
 /**
- * A task's change evidence and its permissions and effects (INF-1296 piece
+ * A task's change evidence and its permissions and effects (an earlier task piece
  * 4, `docs/task-record.md` "A task's change evidence and permissions"): one
  * `task_delivery_evidence` row and one `task_permissions` row per task that
  * has any. A record still reads every field on its delivery facts, and its
@@ -59,7 +59,7 @@ function tableExists(db: AppDatabase, name: string): boolean {
  */
 /**
  * A task's approval record holding a merge sent whose outcome was never read
- * back: an attempt, or unsettled entries carried past it (INF-5193). Kept
+ * back: an attempt, or unsettled entries carried past it. Kept
  * after the task closes, so the partial index `task_permissions_unresolved_send`
  * (queryIndexes.ts) seeks those rows alone, never closed history.
  */
@@ -69,7 +69,7 @@ export const UNRESOLVED_SEND = `CASE WHEN json_valid(merge_authorization_json)
     OR json_type(merge_authorization_json, '$.unsettled') = 'array' END`;
 
 /**
- * A plan card's chain that start_plan never filed and whose first mate was not
+ * A plan card's chain that start_plan never filed and whose GM was not
  * yet told so (docs/task-graph.md, "An approved plan's chain"). The gate sweep
  * reads these rows at least once a minute, so the partial index
  * `task_permissions_unfiled_chain` (queryIndexes.ts) holds them alone: seeking
@@ -182,7 +182,7 @@ export class TaskDeliveryStore {
 
   /**
    * What saving a task's whole delivery facts moves, read against the rows
-   * it is saved in (INF-2220): the evidence row when any of its columns
+   * it is saved in: the evidence row when any of its columns
    * would hold another value, and each delivery permission column whose
    * value would change. A record already holding what it would be given is
    * not written again, so a CI read that moved only its evidence leaves the

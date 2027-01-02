@@ -180,10 +180,10 @@ export class DevicePairing implements PairedDevices {
   private readonly farewells: PairingFarewells;
   /** How this Mac reaches each computer it set up over Remote Login. */
   private readonly sshRecords: PairingSshRecords;
-  /** The yeses on a check line, by the address the captain typed. */
+  /** The yeses on a check line, by the address the person typed. */
   private readonly updatePeers = new Map<string, string>();
   private readonly packageUpdates: PairingPackageUpdate;
-  /** The captain's yes for each address's host key, and HeyGM's own SSH key. */
+  /** The person's yes for each address's host key, and HeyGM's own SSH key. */
   private readonly hostTrust: PairingHostTrust;
   /** Where each device last reached this Mac. */
   private reachedAt = new Map<string, string>();
@@ -207,7 +207,7 @@ export class DevicePairing implements PairedDevices {
   readonly names: PairingNames;
   /** The hours each computer takes work the app places (docs/devices.md, "Work hours"). */
   readonly hours: PairingHours;
-  /** What the captain allows each device (docs/devices.md, "What a computer can do"). */
+  /** What the person allows each device (docs/devices.md, "What a computer can do"). */
   private readonly abilities: PairingAbilities;
   /** null when the saved list cannot be read: then nobody is admitted and nothing is written. */
   private unreadable: string | null = null;
@@ -546,7 +546,7 @@ export class DevicePairing implements PairedDevices {
    * connection listens for it meanwhile.
    * With `cleanUpThere`, a computer this Mac reaches over its own SSH
    * connection leaves a cleanup-only record (`sshCleanups`), so what
-   * Firstmate set up there is removed over SSH once it can be.
+   * GM set up there is removed over SSH once it can be.
    */
   remove(
     deviceId: string,
@@ -664,7 +664,7 @@ export class DevicePairing implements PairedDevices {
     if (this.keepSystem(deviceId, said)) this.changed();
   }
 
-  /** The version of Firstmate that did not start on a computer that runs work, if one did not. */
+  /** The version of GM that did not start on a computer that runs work, if one did not. */
   failedUpdate(deviceId: string): string | undefined {
     return this.failedUpdates.get(deviceId);
   }
@@ -687,12 +687,12 @@ export class DevicePairing implements PairedDevices {
     return true;
   }
 
-  /** Whether the captain let this computer run this Mac's source. */
+  /** Whether the person let this computer run this Mac's source. */
   sourceAllowed(deviceId: string): boolean {
     return this.sourceAllowedIds.has(deviceId);
   }
 
-  /** Keeps the captain's yes to this computer running this Mac's source; true when it was new. */
+  /** Keeps the person's yes to this computer running this Mac's source; true when it was new. */
   noteSourceAllowed(deviceId: string): boolean {
     if (this.unreadable || this.sourceAllowedIds.has(deviceId)) return false;
     if (!this.entries.some((entry) => entry.id === deviceId)) return false;
@@ -810,7 +810,7 @@ export class DevicePairing implements PairedDevices {
     this.changed();
   }
 
-  /** Whether the captain chose to remove the device once it is back. */
+  /** Whether the person chose to remove the device once it is back. */
   removingWhenBack(deviceId: string): boolean {
     return this.whenBack.has(deviceId);
   }
@@ -819,7 +819,7 @@ export class DevicePairing implements PairedDevices {
    * What a reset keeps of the computers in `ids` it cannot tell it was
    * removed (docs/reset.md, "Computers out of reach"): this home's key, each
    * one's key pin, and where this Mac reaches it over Remote Login with the
-   * host key the captain checked. Null when none of them is on the list.
+   * host key the person checked. Null when none of them is on the list.
    */
   resetRemoval(ids: readonly string[], at: number): ResetRemoval | null {
     if (this.unreadable) return null;
@@ -955,7 +955,7 @@ export class DevicePairing implements PairedDevices {
     if (link.spent) return refuse("used");
     if (link.expiresAt <= this.now()) return refuse("expired");
     if (link.kind !== request.data.kind) return refuse("kind");
-    // Firstmate open at its first launch takes no link made for another user here.
+    // GM open at its first launch takes no link made for another user here.
     if (request.data.window && link.kind === "work") return refuse("kind");
     // A phone controls and runs nothing, so a link made for another user here is not for it.
     const { system } = request.data;
@@ -980,7 +980,7 @@ export class DevicePairing implements PairedDevices {
       request.data.controls === true,
     );
     // Work run as the home's own user on this Mac could read and change
-    // everything the captain can: it must run as another user here.
+    // everything the person can: it must run as another user here.
     // On Windows the user says its identifier, and the home compares its own.
     if (deviceRunsWork(kind) && onThisMac && user && sameUser(user, this.ownUid, this.ownSid()))
       return refuse("same-user");
@@ -1098,7 +1098,7 @@ export class DevicePairing implements PairedDevices {
   }
 
   /**
-   * Whether a command may get Firstmate with this code (docs/devices.md,
+   * Whether a command may get GM with this code (docs/devices.md,
    * "Getting HeyGM from this Mac"): null for an open link made for a
    * computer that runs work, else why not. It only reads the link: the
    * code is spent by `/pair` alone. With no code, a computer that runs work
@@ -1230,7 +1230,7 @@ export class DevicePairing implements PairedDevices {
   }
 
   /**
-   * Whether a device on the list may control this first mate now
+   * Whether a device on the list may control this GM now
    * (docs/devices.md, "What a computer can do"): it has the window part and
    * its Can control is on. The connection asks it at each welcome and each
    * request of a window.
@@ -1256,14 +1256,14 @@ export class DevicePairing implements PairedDevices {
     return this.readable() && !this.abilitiesUnreadable();
   }
 
-  /** Whether the first mate may place a new task on a device on the list: its Can take work is on. */
+  /** Whether the GM may place a new task on a device on the list: its Can take work is on. */
   takesWork(deviceId: string): boolean {
     const entry = this.unreadable ? undefined : this.entries.find((each) => each.id === deviceId);
     return !!entry && this.abilities.choice(entry.id, entry.kind).work;
   }
 
   /**
-   * Turns one switch of a device (`inf:devices:set-ability`). The sibling
+   * Turns one switch of a device (`gm:devices:set-ability`). The sibling
    * file is written before the list, and either order cut short reads the
    * narrower of the two (`PairingAbilities.restore`). Listeners hear it
    * before this returns, so the connection has cut a window that may no
@@ -1295,7 +1295,7 @@ export class DevicePairing implements PairedDevices {
 
   /**
    * Takes a higher home number for this home, said in every welcome from now
-   * on: a first mate started here again after a move whose destination never
+   * on: a GM started here again after a move whose destination never
    * answered (docs/devices.md, "A destination that never answers").
    */
   raiseHomeNumber(homeNumber: number): void {
@@ -1344,8 +1344,8 @@ export class DevicePairing implements PairedDevices {
   }
 
   /**
-   * A computer's work hours (`PairingHours.set`), or `"this"` for the first
-   * mate's own computer; null is any time. Only a computer that runs work
+   * A computer's work hours (`PairingHours.set`), or `"this"` for the
+   * GM's own computer; null is any time. Only a computer that runs work
    * holds hours.
    */
   setHours(target: string, hours: WorkHours | null): { ok: true } {
@@ -1365,10 +1365,10 @@ export class DevicePairing implements PairedDevices {
   /** A Mac on the list for this home itself, with a key made here. */
   private addOwnEntry(name: string): ReturningIdentity {
     if (this.unreadable) throw new Error(this.unreadable);
-    const own = createKeyIdentity("Firstmate device");
+    const own = createKeyIdentity("GM device");
     const entry: Entry = {
       id: randomUUID(),
-      // The old home stays a computer that controls the first mate and runs its work.
+      // The old home stays a computer that controls the GM and runs its work.
       kind: "mac",
       name: name.trim().slice(0, 64) || COMPUTER.one,
       pairedAt: this.now(),

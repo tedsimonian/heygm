@@ -10,7 +10,7 @@ import type {
   PanelReadTurnedFailing,
 } from "./panelReadFailures";
 
-/** A read of the captain's panel that just turned failing, as the first mate hears it once. */
+/** A read of the person's panel that just turned failing, as the GM hears it once. */
 export type PanelFailingTold = {
   id: string;
   title: string;
@@ -21,14 +21,14 @@ export type PanelFailingTold = {
   failing: PanelFailingRead;
 };
 
-/** The captain's Ask the first mate on a panel's failing reads. */
+/** The person's Ask the GM on a panel's failing reads. */
 export type PanelFailingAsk = { id: string; title: string; failing: PanelFailingRead[] };
 
 /**
- * The reads of the captain's own panels that keep failing
+ * The reads of the person's own panels that keep failing
  * (docs/personal-panels.md, "Reads that keep failing"): the count, and
- * where the first mate hears a read turn failing and the captain's Ask the
- * first mate.
+ * where the GM hears a read turn failing and the person's Ask the
+ * GM.
  */
 export type PanelFailingReadsOptions = {
   failures: PanelReadFailures;
@@ -49,7 +49,7 @@ export type CountedPanel = {
 
 /**
  * The panels service's side of the count: whose reads count, which code they
- * were counted against, and what its snapshot and first mate hear. The
+ * were counted against, and what its snapshot and GM hear. The
  * count itself is `PanelReadFailures`'.
  */
 export class PanelReadCounting {
@@ -71,7 +71,7 @@ export class PanelReadCounting {
     },
   ) {}
 
-  /** Any panel's failing reads changed, or a read turned failing and the first mate hears it. */
+  /** Any panel's failing reads changed, or a read turned failing and the GM hears it. */
   watch(changed: () => void): (() => void)[] {
     const failures = this.options?.failures;
     if (!failures) return [];
@@ -79,7 +79,7 @@ export class PanelReadCounting {
   }
 
   /**
-   * Whose reads are counted: the captain's own panels on the rail. A draft
+   * Whose reads are counted: the person's own panels on the rail. A draft
    * shares its panel's key but is still being built; a panel added from
    * elsewhere, or a runbook's, is its maker's to fix.
    */
@@ -107,7 +107,7 @@ export class PanelReadCounting {
   }
 
   /**
-   * What the captain's panel's background process reports of each run,
+   * What the person's panel's background process reports of each run,
    * heard from that process alone: a stopped or replaced one says nothing
    * more, and its first run can end before its panel is on the rail.
    */
@@ -120,7 +120,7 @@ export class PanelReadCounting {
   }
 
   /**
-   * New background code starts for the captain's panel: its reads start
+   * New background code starts for the person's panel: its reads start
    * over, before its first run reports, and at the drawing it starts beside
    * so the next sweep keeps what that run counts.
    */
@@ -131,7 +131,7 @@ export class PanelReadCounting {
     this.drawings.set(key, drawing ?? "");
   }
 
-  /** The captain's panel left the rail: its failing reads go with it. */
+  /** The person's panel left the rail: its failing reads go with it. */
   drop(id: string): void {
     const key = this.panels.keyOf({ source: "yours", id, runbook: null, slice: id });
     this.drawings.delete(key);
@@ -158,7 +158,7 @@ export class PanelReadCounting {
   }
 
   /**
-   * The captain's Ask the first mate: the first mate is told of each failing
+   * The person's Ask the GM: the GM is told of each failing
    * read not asked about yet, once. False, telling no one, when nothing is
    * failing or every read was asked already.
    */

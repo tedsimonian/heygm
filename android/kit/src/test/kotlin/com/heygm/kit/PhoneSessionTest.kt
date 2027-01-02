@@ -196,19 +196,19 @@ class PhoneSessionTest {
         h.welcome(second, seq = 1, catchUp = "replay")
         assertEquals(PhoneReach.CatchingUp, h.session.reach.value)
         assertEquals(PhoneCatchUp.Replay, h.session.catchingUp.value)
-        // The message area's rounds are read at each reach, as on the iPhone (INF-6366). Of the first reads only the first
-        // mate's activity goes again, which the phone dropped with the last connection (INF-17523).
+        // The message area's rounds are read at each reach, as on the iPhone. Of the first reads only the 
+        // GM's activity goes again, which the phone dropped with the last connection.
         assertEquals("A replay sends no other first read again",
             listOf(PhoneRequest.`conversationState`.raw, PhoneRequest.`conversation`.raw), second.invokes.map { it["channel"].text })
         val withoutChart = JsonArray(home.list.filter { it["id"].text != "c-chart" })
-        second.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to withoutChart)
+        second.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to withoutChart)
         runCurrent()
         assertEquals(PhoneReach.InReach, h.session.reach.value)
         assertNull(h.session.catchingUp.value)
         assertEquals(listOf("c-buoys", "c-tide"), h.session.cards.value.map { it.id })
     }
 
-    /** INF-17557: a call's frame can come in the middle of a replay, which still shows its changes together at its end. */
+    /** A call's frame can come in the middle of a replay, which still shows its changes together at its end. */
     @Test fun aCallsFrameInAReplayShowsNoneOfItEarly() = runTest {
         val h = harness()
         val first = h.computer()
@@ -222,18 +222,18 @@ class PhoneSessionTest {
         advanceTimeBy(PhoneSession.PATIENCE_MS + 1)
         runCurrent()
         h.welcome(second, seq = 2, catchUp = "replay")
-        second.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list.filter { it["id"].text != "c-chart" }))
-        second.inbox.trySend("\n" + """{"t":"live","channel":"inf:call:live","payload":{"kind":"cut","callId":"call-1"}}""")
+        second.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(home.list.filter { it["id"].text != "c-chart" }))
+        second.inbox.trySend("\n" + """{"t":"live","channel":"gm:call:live","payload":{"kind":"cut","callId":"call-1"}}""")
         runCurrent()
         assertEquals(before, h.session.cards.value.map { it.id })
-        second.frame("t" to "push", "seq" to 2, "channel" to "inf:cards", "payload" to JsonArray(home.list.filter { it["id"].text == "c-tide" }))
+        second.frame("t" to "push", "seq" to 2, "channel" to "gm:cards", "payload" to JsonArray(home.list.filter { it["id"].text == "c-tide" }))
         runCurrent()
         assertEquals(PhoneReach.InReach, h.session.reach.value)
         assertEquals(listOf("c-tide"), h.session.cards.value.map { it.id })
     }
 
     /**
-     * INF-14706: a task change can reach the phone while its first board read is out, ahead of that read's answer, which
+     * A task change can reach the phone while its first board read is out, ahead of that read's answer, which
      * holds the board as the computer read it, older or newer than the change. Whatever the order, the phone ends with
      * the computer's newest board and reads the board again only when the answer holds a version between two changes one
      * push brought, which no delta folds onto. Every way the computer's four newest versions go out in pushes, every
@@ -243,7 +243,7 @@ class PhoneSessionTest {
 
     /** The task the computer's board version `version` adds: version v holds moorings 1 to v. */
     private fun mooring(version: Int) = mapOf(
-        "id" to "t-mooring-$version", "key" to "INF-${20 + version}", "projectId" to "proj-harbour", "parentId" to null,
+        "id" to "t-mooring-$version", "key" to "HGM-${20 + version}", "projectId" to "proj-harbour", "parentId" to null,
         "kind" to "work", "title" to "Chart the harbour's mooring $version", "status" to "queued",
         "createdAt" to 1_793_000_000_000 + version, "startPolicy" to "on-request", "blockedBy" to emptyList<Any>(),
         "waitingCardId" to null,
@@ -274,7 +274,7 @@ class PhoneSessionTest {
                 // The computer answers in the order asked: the small reads first, the board, asked last, still out.
                 for (read in computer.invokes.map { it["channel"].text!! }.toSet() - PhoneRequest.`board`.raw) computer.answer(only = read)
                 fun push(index: Int) = computer.frame(
-                    "t" to "push", "seq" to index + 1, "channel" to "inf:tasks:delta",
+                    "t" to "push", "seq" to index + 1, "channel" to "gm:tasks:delta",
                     "payload" to mooringsDelta(pushes.getOrNull(index - 1) ?: 0, pushes[index]),
                 )
                 for (index in 0 until before) push(index)
@@ -293,7 +293,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * INF-14775: a phone whose board was read at a version between two of the computer's pushes cannot fold the push
+     * A phone whose board was read at a version between two of the computer's pushes cannot fold the push
      * that spans it, so its catch-up reads the board whole, and a board read still out when the connection ended is
      * sent again at the return. Either way the catch-up shows before that read answers. The board shown keeps what it
      * showed until the read answers and then changes once, to the computer's newest board; with no read out, it changes
@@ -316,7 +316,7 @@ class PhoneSessionTest {
                 val firstRead = first.invokes.single { it["channel"].text == PhoneRequest.`board`.raw }
                 first.frame("t" to "result", "id" to firstRead["id"].whole, "ok" to true, "value" to moorings(answered))
                 fun push(computer: Computer, index: Int) = computer.frame(
-                    "t" to "push", "seq" to index + 1, "channel" to "inf:tasks:delta",
+                    "t" to "push", "seq" to index + 1, "channel" to "gm:tasks:delta",
                     "payload" to mooringsDelta(pushes.getOrNull(index - 1) ?: 0, pushes[index]),
                 )
                 for (index in 0 until heard) push(first, index)
@@ -349,7 +349,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * INF-17514: opening a card's thread while its author writes keeps every line. No answer to a thread read takes away
+     * Opening a card's thread while its author writes keeps every line. No answer to a thread read takes away
      * a line the phone has shown, and once everything has landed the thread holds every line the computer accepted. Every
      * version of a thread its author writes three lines to that one read can answer with, landing after every number of
      * the lines' pushes, on a thread the phone has not read or holds from an earlier read, with each frame settled before
@@ -363,7 +363,7 @@ class PhoneSessionTest {
         )
         val newest = lines.size
         fun thread(count: Int) = mapOf("cardId" to card, "messages" to lines.take(count).mapIndexed { index, words ->
-            mapOf("id" to index + 1, "cardId" to card, "who" to "crewmate", "text" to words, "at" to 1_000 + index)
+            mapOf("id" to index + 1, "cardId" to card, "who" to "helper", "text" to words, "at" to 1_000 + index)
         })
         for (heldBefore in listOf(false, true)) for (oneGo in listOf(false, true))
             for (answered in 1..newest) for (before in 0 until newest) runTest {
@@ -382,7 +382,7 @@ class PhoneSessionTest {
                 }
                 fun land(read: Int?, count: Int) = computer.frame("t" to "result", "id" to read, "ok" to true, "value" to thread(count))
                 fun push(index: Int) {
-                    computer.frame("t" to "push", "seq" to index + 1, "channel" to "inf:cards:thread", "payload" to thread(index + 2))
+                    computer.frame("t" to "push", "seq" to index + 1, "channel" to "gm:cards:thread", "payload" to thread(index + 2))
                     if (!oneGo) runCurrent()
                 }
                 if (heldBefore) { land(ask(), 1); runCurrent(); assertEquals(case, lines.take(1), shown()) }
@@ -458,7 +458,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * #426, "Critique on plan cards", and the captain's choice to send a critiqued plan away until its critique is in:
+     * #426, "Critique on plan cards", and the person's choice to send a critiqued plan away until its critique is in:
      * a Critique action sent through `change` goes as the card's `act`, leaves the stage at once and a refusal brings it
      * back with why. That the tap takes this route is `PhoneSwipeToDecideTest.critiqueIsNeverThrownAndItsTapFliesTheCardDown`'s.
      */
@@ -544,7 +544,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * The desktop takes `inf:cards:seen-update` as card, lifecycle and update (src/shared/channels/cards.ts); the live
+     * The desktop takes `gm:cards:seen-update` as card, lifecycle and update (src/shared/channels/cards.ts); the live
      * proof showed it refusing any other shape. A sighting it refuses leaves the card new and says nothing, as on the
      * iPhone.
      */
@@ -563,13 +563,13 @@ class PhoneSessionTest {
         assertEquals("The sighting names card, lifecycle and update",
             JsonArray(listOf(JsonPrimitive("c-chart"), JsonPrimitive("life-chart-1"), JsonPrimitive("update-chart-1"))), sighting["args"])
 
-        computer.frame("t" to "result", "id" to sighting["id"].whole, "ok" to false, "error" to mapOf("message" to "Rejected inf:cards:seen-update: malformed request"))
+        computer.frame("t" to "result", "id" to sighting["id"].whole, "ok" to false, "error" to mapOf("message" to "Rejected gm:cards:seen-update: malformed request"))
         runCurrent()
         assertNull("A refused sighting says nothing", h.session.changeNotice.value)
     }
 
     /**
-     * INF-11813, as the iPhone's `owedSightings`: a sighting the computer refused is sent again once a reconnect brings it
+     * As the iPhone's `owedSightings`: a sighting the computer refused is sent again once a reconnect brings it
      * back in reach, so a card the person read does not stay new; one for a card the computer has marked since is let go.
      */
     @Test fun aRefusedSightingIsSentAgainOnceTheComputerIsBackInReach() = runTest {
@@ -611,9 +611,9 @@ class PhoneSessionTest {
     }
 
     /**
-     * INF-11856, the iPhone's new-card notice (`docs/ios.md`, "Notifications"): the cards of the first read are learned,
+     * The iPhone's new-card notice (`docs/ios.md`, "Notifications"): the cards of the first read are learned,
      * not announced; a card that arrives later is named by the notice, and reading that card takes the notice down.
-     * The captain's answer on why their phone went quiet: the computer's Notifications switch covers computers only, so
+     * The person's answer on why their phone went quiet: the computer's Notifications switch covers computers only, so
      * the notice rises with it off and the phone never asks for it.
      */
     @Test fun aCardThatArrivesAfterTheFirstReadRaisesTheNoticeUntilItIsRead() = runTest {
@@ -625,7 +625,7 @@ class PhoneSessionTest {
         h.answer(computer)
         assertNull("The first read's cards are learned, not announced", h.session.notice.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list + lights))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(home.list + lights))
         runCurrent()
         assertEquals(PhoneNotice("c-lights", "Three buoys need new lights", reply = false), h.session.notice.value)
         assertTrue("The phone does not ask for the computer's switch", computer.invokes.none { it["channel"].text == PhoneRequest.`notifications`.raw })
@@ -635,7 +635,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * docs/ios.md, "Talk and tasks": a card that waited on its author after the captain's answer comes back as a reply,
+     * docs/ios.md, "Talk and tasks": a card that waited on its author after the person's answer comes back as a reply,
      * which the notice names as one, while a card new to the phone is named as new.
      */
     @Test fun aCardBackFromItsAuthorRaisesAReplyNotice() = runTest {
@@ -648,7 +648,7 @@ class PhoneSessionTest {
         h.answer(computer, waiting)
         assertNull(h.session.notice.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to home)
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to home)
         runCurrent()
         h.answer(computer)
         val buoys = home.list.single { it["id"].text == "c-buoys" }
@@ -664,7 +664,7 @@ class PhoneSessionTest {
         h.session.start()
         runCurrent()
         val hello = computer.sent.first { it["t"].text == "hello" }
-        assertTrue(hello["changes"].list.any { it.text == PhoneContract.crewmateTranscriptTails })
+        assertTrue(hello["changes"].list.any { it.text == PhoneContract.helperTranscriptTails })
         h.welcome(computer, 0, "reload")
         h.answer(computer)
         assertEquals(PhoneFirstRun(gateOpen = false, greetingState = "stage", firstTurnAt = null), h.session.firstRun.value)
@@ -755,7 +755,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * The captain's cap on Android's photo set: a message longer than OkHttp sends would close the connection and be
+     * The person's cap on Android's photo set: a message longer than OkHttp sends would close the connection and be
      * lost, so it is refused before anything is sent, the box gets its message back and the connection stays up.
      */
     @Test fun aMessageTooLongToSendIsRefusedBeforeSendingAndPutBack() = runTest {
@@ -808,7 +808,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * INF-11839: a card's choice tapped once the computer is out of reach comes back with the words that say changes
+     * A card's choice tapped once the computer is out of reach comes back with the words that say changes
      * are off, as the iPhone's `settle` takes an unavailable change back, and never the join screen's words.
      */
     @Test fun aChoiceTappedOutOfReachComesBackWithTheChangesOffWords() = runTest {
@@ -837,7 +837,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * docs/ios.md, "Reaching the computer", INF-13694: coming back to the app cuts a kept connection only when it answered
+     * docs/ios.md, "Reaching the computer", an earlier task: coming back to the app cuts a kept connection only when it answered
      * no ping sent after the return for a whole window, and only once a replacement opened. Every order of what was already
      * on its way, the ping's answer and the replacement runs here, each expected outcome worked out from those times.
      */
@@ -869,7 +869,7 @@ class PhoneSessionTest {
                 val expectCut = cutAt != null && (answeredAt == null || answeredAt > cutAt)
 
                 val events = buildList {
-                    frameAt?.let { add(it to { kept.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to home) }) }
+                    frameAt?.let { add(it to { kept.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to home) }) }
                     oldPongAt?.let { add(it - 500 to { kept.pongs = 1 }) }
                     add(9_000L.coerceAtMost(answeredAt ?: 9_000L) - 500 to { kept.pings = 2 })
                     answeredAt?.let { add(it to { kept.pongs = 2 }) }
@@ -919,7 +919,7 @@ class PhoneSessionTest {
         assertEquals(PhoneReach.Lost, session.reach.value)
     }
 
-    /** docs/ios.md, "Reaching the computer": each round dials every saved and nearby address together (INF-2157). */
+    /** docs/ios.md, "Reaching the computer": each round dials every saved and nearby address together. */
     @Test fun aComputerFoundOnThisNetworkAtANewAddressIsReachedAndNamedThere() = runTest {
         val computer = Computer()
         val session = PhoneSession(

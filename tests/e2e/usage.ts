@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/storage/usageStore.ts
  */
 import { execFileSync } from "node:child_process";
@@ -180,29 +180,29 @@ export function focusOnModel(page: Page): Promise<string | null> {
 /** The seeded ledger's tasks: title, project, saved kind (none for an older task), tokens, estimate. */
 export const SEEDED_TASKS: readonly [
   string,
-  "fm" | "web",
+  "gm" | "web",
   WorkKind | null,
   number,
   number | null,
 ][] = [
-  ["Build command search", "fm", "implement", 6_800_000, 10.5],
-  ["Repair the project picker", "fm", "fix", 5_400_000, 8.2],
+  ["Build command search", "gm", "implement", 6_800_000, 10.5],
+  ["Repair the project picker", "gm", "fix", 5_400_000, 8.2],
   ["Refresh the homepage", "web", "implement", 2_100_000, 3.75],
-  ["Improve search results", "fm", "implement", 1_600_000, 2.44],
-  ["Update project dependencies", "fm", "chore", 1_200_000, null],
-  ["Compare search approaches", "fm", "research", 890_000, 1.32],
+  ["Improve search results", "gm", "implement", 1_600_000, 2.44],
+  ["Update project dependencies", "gm", "chore", 1_200_000, null],
+  ["Compare search approaches", "gm", "research", 890_000, 1.32],
   ["Improve the contact form", "web", "fix", 890_000, 1.3],
   ["Add a page index", "web", "implement", 820_000, 1.27],
-  ["Earlier project work", "fm", null, 740_000, 1.18],
-  ["Review keyboard changes", "fm", "review", 640_000, 0.97],
-  ["Correct a date display", "fm", "fix", 470_000, 0.7],
+  ["Earlier project work", "gm", null, 740_000, 1.18],
+  ["Review keyboard changes", "gm", "review", 640_000, 0.97],
+  ["Correct a date display", "gm", "fix", 470_000, 0.7],
   ["Reproduce the loading problem", "web", "reproduce", 460_000, 0.69],
-  ["Reproduce delayed search", "fm", "reproduce", 360_000, 0.55],
-  ["Fix the empty state", "fm", "fix", 350_000, 0.51],
-  ["Refine Usage in Settings", "fm", "plan", 320_000, 0.48],
+  ["Reproduce delayed search", "gm", "reproduce", 360_000, 0.55],
+  ["Fix the empty state", "gm", "fix", 350_000, 0.51],
+  ["Refine Usage in Settings", "gm", "plan", 320_000, 0.48],
   ["Plan the pricing page", "web", "plan", 280_000, 0.42],
   ["Review the contact form", "web", "review", 230_000, 0.35],
-  ["Plan command hints", "fm", "plan", 180_000, 0.27],
+  ["Plan command hints", "gm", "plan", 180_000, 0.27],
   ["Compare hosting options", "web", "research", 170_000, 0.26],
   ["Review the page index", "web", "review", 140_000, 0.2],
   ["Earlier website work", "web", "unclear", 120_000, null],
@@ -223,15 +223,15 @@ function gitRepo(dir: string): string {
 }
 
 /** The seeded project whose tasks grow dearer in the cost ledger, by its name. */
-export const SEEDED_COST_PROJECT = "firstmate-3000";
+export const SEEDED_COST_PROJECT = "gm-3000";
 
 function seedUsageProjects(db: AppDatabase, userDataDir: string, now: number): void {
   seedProject(db, {
-    id: "repo-fm",
-    path: gitRepo(join(userDataDir, "fm")),
+    id: "repo-gm",
+    path: gitRepo(join(userDataDir, "gm")),
     name: SEEDED_COST_PROJECT,
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -257,7 +257,7 @@ function seedUsageProjects(db: AppDatabase, userDataDir: string, now: number): v
  * before the app starts: two projects, tasks of every saved kind created a
  * few hours apart (one with no saved kind, some finished, one dropped), a
  * record of each over the last weeks - priced by category, priced whole
- * the way Claude prices, unpriced, or missing a category - the Firstmate's
+ * the way Claude prices, unpriced, or missing a category - the GM's
  * own conversation and a model call made for no task.
  */
 export function seedUsageLedger(
@@ -284,7 +284,7 @@ export function seedUsageLedger(
       title,
       status: index % 7 === 3 ? "cancelled" : "queued",
       startPolicy: "on-request",
-      repoId: project === "fm" ? "repo-fm" : "repo-web",
+      repoId: project === "gm" ? "repo-gm" : "repo-web",
       ...(kind ? { shape: { kind } } : {}),
     });
     if (index % 4 === 1) tasks.close(id, { status: "done", reason: "finished", actor: "host" });
@@ -322,7 +322,7 @@ export function seedUsageLedger(
     }
   });
   usage.record({
-    taskId: "firstmate",
+    taskId: "gm",
     model: codex,
     usage: {
       input: 240_000,
@@ -370,7 +370,7 @@ export function seedToolCalls(userDataDir: string): void {
         db,
         {
           type: "tool_end",
-          taskId: title ? (idOf.get(title) as string) : "firstmate",
+          taskId: title ? (idOf.get(title) as string) : "gm",
           callId: `${call}`,
           toolName,
           isError: call < failed,
@@ -397,16 +397,16 @@ const COST_TITLES: Readonly<Record<"implement" | "fix" | "chore" | "plan", reado
 
 /**
  * What each seeded day finishes, per project: one entry a task, by its
- * kind, its estimate on the first day, and on the last. firstmate-3000's
+ * kind, its estimate on the first day, and on the last. gm-3000's
  * implementation work grows dearer over the weeks, as a codebase gathering
  * complexity does; the website's stays level.
  */
-const COST_DAY: readonly ["fm" | "web", keyof typeof COST_TITLES, first: number, last: number][] = [
-  ["fm", "implement", 6, 14],
-  ["fm", "fix", 3, 4],
-  ["fm", "implement", 6, 14],
-  ["fm", "chore", 0.9, 0.9],
-  ["fm", "plan", 2.2, 2.2],
+const COST_DAY: readonly ["gm" | "web", keyof typeof COST_TITLES, first: number, last: number][] = [
+  ["gm", "implement", 6, 14],
+  ["gm", "fix", 3, 4],
+  ["gm", "implement", 6, 14],
+  ["gm", "chore", 0.9, 0.9],
+  ["gm", "plan", 2.2, 2.2],
   ["web", "implement", 3.5, 3.5],
   ["web", "fix", 2, 2],
 ];
@@ -473,7 +473,7 @@ export function seedCostPerTaskLedger(userDataDir: string): void {
         id,
         title: titles[count % titles.length] ?? kind,
         status: "completed",
-        repoId: project === "fm" ? "repo-fm" : "repo-web",
+        repoId: project === "gm" ? "repo-gm" : "repo-web",
         shape: { kind },
       });
       record(id, usd);
@@ -483,7 +483,7 @@ export function seedCostPerTaskLedger(userDataDir: string): void {
           title: "Review the change",
           status: "completed",
           parentId: id,
-          repoId: project === "fm" ? "repo-fm" : "repo-web",
+          repoId: project === "gm" ? "repo-gm" : "repo-web",
           shape: { kind: "review" },
         });
         record(`${id}-review`, usd === null ? null : Math.round(usd * 35) / 100);
@@ -506,7 +506,7 @@ export function seedTokenCoverageLedger(userDataDir: string): void {
     usage: Parameters<UsageStore["record"]>[0]["usage"],
   ) =>
     store.record({
-      taskId: "firstmate",
+      taskId: "gm",
       model: { provider, id: starterFor(provider, tier) },
       usage,
       at,

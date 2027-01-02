@@ -50,17 +50,17 @@ vi.mock("node:fs", async (importOriginal) => {
   return { ...fs, default: { ...fs, rmSync, linkSync }, rmSync, linkSync };
 });
 
-// Intent: INF-8182 - on WSL 2 with WSLg, Windows' default, /tmp/.X11-unix is WSLg's own read-only
+// Intent: On WSL 2 with WSLg, Windows' default, /tmp/.X11-unix is WSLg's own read-only
 // mount, where Xvfb cannot make its socket file; the work mode's own display never started there,
 // so a joined WSL computer never ran its work or reached its home.
-// Intent: INF-8502 - Hyprland's Xwayland holds its display by a socket file and a lock alone, with
+// Intent: Hyprland's Xwayland holds its display by a socket file and a lock alone, with
 // no abstract socket; the work mode's Xvfb took that display's abstract name, deleted its socket
 // file, and the person's X programs could no longer open their own display.
-// Intent: INF-8200 - a work mode that ended without removing its lock, as one killed while it waits
+// Intent: A work mode that ended without removing its lock, as one killed while it waits
 // for Xvfb does, left that display number skipped until a restart; a lock whose process still runs is held.
-// Intent: INF-12619 - where two users run work on one Linux computer, the lock one user's stopped work
+// Intent: Where two users run work on one Linux computer, the lock one user's stopped work
 // left in /tmp is theirs alone to remove; the other user's work failed to take it over and never started.
-// Intent: INF-15783 - the run and the controller the home's SSH connection starts begin on one folder
+// Intent: The run and the controller the home's SSH connection starts begin on one folder
 // at once; a start that removed and re-created the display key failed on the file the other had just
 // made and stayed running with nothing on stdout or in its work log, and a fresh key at each start
 // replaced the one the other's Xvfb had loaded, so that display refused the next connections.
@@ -133,7 +133,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   async function start(socketDir?: string) {
     expect(xvfb, "Xvfb on this Linux computer's search path").toBeDefined();
     const env: NodeJS.ProcessEnv = {};
-    const dataDir = join(scratchDir("inf-own-display-"), "work");
+    const dataDir = join(scratchDir("gm-own-display-"), "work");
     started = await startOwnDisplay({
       platform: "linux",
       env,
@@ -164,7 +164,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   it.skipIf(process.getuid?.() === 0)(
     "starts on the abstract socket alone where its socket folder is one this user may not write, as WSLg's read-only mount is",
     async () => {
-      const dir = join(scratchDir("inf-x-socket-"), ".X11-unix");
+      const dir = join(scratchDir("gm-x-socket-"), ".X11-unix");
       mkdirSync(dir);
       chmodSync(dir, 0o555);
       await reachedOnAbstractSocketAlone(dir);
@@ -172,7 +172,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   );
 
   it("starts on the abstract socket alone where its socket folder is a link, as WSLg's was before its mount", async () => {
-    const dir = join(scratchDir("inf-x-socket-"), ".X11-unix");
+    const dir = join(scratchDir("gm-x-socket-"), ".X11-unix");
     mkdirSync(dir);
     symlinkSync(dir, `${dir}-link`);
     await reachedOnAbstractSocketAlone(`${dir}-link`);
@@ -209,7 +209,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
 
   it("starts on the key another work mode on the same folder wrote while this one wrote its own", async () => {
     expect(xvfb, "Xvfb on this Linux computer's search path").toBeDefined();
-    const dataDir = join(scratchDir("inf-own-display-"), "work");
+    const dataDir = join(scratchDir("gm-own-display-"), "work");
     const auth = join(dataDir, "display.auth");
     const theirs = xauthority(randomBytes(16));
     Object.assign(otherStart, { at: auth, key: theirs });
@@ -242,12 +242,12 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
     expect(await session.reachedThroughFile()).toBe(true);
   });
 
-  // Intent: INF-8200 - where Xvfb was installed but would not start, the work said it needs Xvfb, and
-  // only once its 10-second wait ran out: INF-8501's journal of a Ubuntu computer with no xkbcomp.
+  // Intent: Where Xvfb was installed but would not start, the work said it needs Xvfb, and
+  // only once its 10-second wait ran out: An earlier task's journal of a Ubuntu computer with no xkbcomp.
   it("says what an installed Xvfb that would not start said, as soon as it stops", async () => {
     expect(xvfb, "Xvfb on this Linux computer's search path").toBeDefined();
     // Xvfb itself, given a keymap folder that does not exist: it fails as it does with no xkbcomp.
-    const dir = scratchDir("inf-own-display-");
+    const dir = scratchDir("gm-own-display-");
     const failing = join(dir, "Xvfb");
     writeFileSync(failing, `#!/bin/sh\nexec '${xvfb}' "$@" -xkbdir '${dir}/nowhere'\n`, {
       mode: 0o755,

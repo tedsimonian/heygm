@@ -7,7 +7,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 
 /**
- * What the host checks of a program before it files one (INF-799 piece 2,
+ * What the host checks of a program before it files one (an earlier task,
  * docs/programs.md "Filing a program"), and the digest that keys a call in
  * the journal. Nothing here reads what a script means: that it compiles
  * as the body of an async function, that it imports nothing, and that its
@@ -67,12 +67,12 @@ export function callDigest(op: string, input: readonly unknown[]): string {
 
 /**
  * The model a part's script named that sits at premium while its program
- * carries no premium ask (INF-7694), or undefined. Read when the part is
- * filed and again at each start, since the captain may move the model to
- * premium meanwhile; a model the first mate later names for the part in its
- * place is the captain's own pick, so only the script's name is read. The
- * model the captain named for the task that started the program is their
- * consent for it there too (`captainModel`, INF-8592 finding 3), so a part
+ * carries no premium ask, or undefined. Read when the part is
+ * filed and again at each start, since the person may move the model to
+ * premium meanwhile; a model the GM later names for the part in its
+ * place is the person's own pick, so only the script's name is read. The
+ * model the person named for the task that started the program is their
+ * consent for it there too (`personModel`), so a part
  * whose model is an offering that name reaches passes.
  *
  * `opens` is the offering a session is about to open on, and decides when
@@ -85,13 +85,13 @@ export function namedPremiumUnasked(
   router: Pick<Router, "namedOfferings" | "slotsOf"> | undefined,
   part: { model?: string | undefined; override_model_id?: string | undefined },
   program: Pick<TaskRecord, "shape"> | undefined,
-  captainModel?: string,
+  personModel?: string,
   opens?: PiModelRef,
 ): string | undefined {
   const { model } = part;
   if (!model || !router || part.override_model_id !== model || program?.shape?.premium_ask)
     return undefined;
-  const consented = new Set(captainModel ? router.namedOfferings(captainModel) : []);
+  const consented = new Set(personModel ? router.namedOfferings(personModel) : []);
   const unasked = (key: string) =>
     !consented.has(key) && router.slotsOf(parseOfferingKey(key)).includes("premium");
   if (opens) return unasked(offeringKey(opens)) ? model : undefined;
@@ -100,16 +100,16 @@ export function namedPremiumUnasked(
 }
 
 /**
- * The model the captain named for the task whose crewmate started this
+ * The model the person named for the task whose helper started this
  * program (its `override_model_id`), read live so a later rename by the
- * first mate is the one that counts; undefined for a program the first mate
+ * GM is the one that counts; undefined for a program the GM
  * filed, which has no such task.
  */
-export function programCaptainModel(
-  tasks: Pick<TaskService, "crewFilingOrigin">,
+export function programPersonModel(
+  tasks: Pick<TaskService, "studioFilingOrigin">,
   program: Pick<TaskRecord, "id"> | undefined,
 ): string | undefined {
   return program
-    ? tasks.crewFilingOrigin(program.id)?.shape?.override_model_id?.trim() || undefined
+    ? tasks.studioFilingOrigin(program.id)?.shape?.override_model_id?.trim() || undefined
     : undefined;
 }

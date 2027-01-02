@@ -134,7 +134,7 @@ function mark(step: HomeMoveStep): { state: PlanItemState; tone?: "warn" } {
   return step.state === "now" ? { state: "current" } : { state: "current", tone: "warn" };
 }
 
-/** Under the bar: when the move began, and the time left until the first mate pauses, or how long it has paused. */
+/** Under the bar: when the move began, and the time left until the GM pauses, or how long it has paused. */
 function subLine(
   move: HomeMoveSteps,
   stage: HomeMoveProgress["stage"],
@@ -227,18 +227,18 @@ export function MovePanel({
   const stepWords = current ? stepName(current.id, computer) : title;
   return (
     <section
-      className="fm-move-panel"
+      className="gm-move-panel"
       data-home-move-panel=""
       data-tone={warn ? "warn" : undefined}
       data-end={ended ? stage : undefined}
       aria-label={title}
     >
-      <div className="fm-move-panel-head">
-        <span className="fm-move-panel-title">{title}</span>
-        {!stopped && <span className="fm-move-panel-pct">{shown}%</span>}
+      <div className="gm-move-panel-head">
+        <span className="gm-move-panel-title">{title}</span>
+        {!stopped && <span className="gm-move-panel-pct">{shown}%</span>}
       </div>
       <div
-        className="fm-move-panel-bar"
+        className="gm-move-panel-bar"
         role="progressbar"
         aria-label={m.devicesMovePanelBarLabel({ computer })}
         aria-valuemin={0}
@@ -263,7 +263,7 @@ export function MovePanel({
           return (
             <span
               key={step.id}
-              className="fm-move-panel-segment"
+              className="gm-move-panel-segment"
               data-step={step.id}
               data-tone={step.state === "waiting" || step.state === "failed" ? "warn" : undefined}
               data-busy={busy ? "" : undefined}
@@ -274,7 +274,7 @@ export function MovePanel({
           );
         })}
       </div>
-      <div className="fm-move-panel-sub">
+      <div className="gm-move-panel-sub">
         <span>{since}</span>
         {left && (
           <span data-move-left="" data-tone={left.tone}>
@@ -282,7 +282,7 @@ export function MovePanel({
           </span>
         )}
       </div>
-      <ol className="fm-move-panel-steps">
+      <ol className="gm-move-panel-steps">
         {move.steps.map((step) => {
           const { state, tone } = mark(step);
           return (
@@ -294,17 +294,17 @@ export function MovePanel({
               data-tone={tone}
             >
               <PlanMark state={state} {...(tone ? { tone } : {})} />
-              <span className="fm-move-panel-step-name">{stepName(step.id, computer)}</span>
-              <span className="fm-move-panel-step-detail">{stepDetail(step, move.rate)}</span>
-              <span className="fm-move-panel-step-time">{stepTime(step, now)}</span>
+              <span className="gm-move-panel-step-name">{stepName(step.id, computer)}</span>
+              <span className="gm-move-panel-step-detail">{stepDetail(step, move.rate)}</span>
+              <span className="gm-move-panel-step-time">{stepTime(step, now)}</span>
             </li>
           );
         })}
       </ol>
       {say}
-      <div className="fm-move-panel-foot">
+      <div className="gm-move-panel-foot">
         {foot ? <p>{foot}</p> : <span />}
-        <div className="fm-move-panel-actions">{actions}</div>
+        <div className="gm-move-panel-actions">{actions}</div>
       </div>
     </section>
   );

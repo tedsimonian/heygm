@@ -3,7 +3,7 @@ import type { ActionLine } from "./actions";
 
 /**
  * The built-in Settings sections by id, with the name the window shows each
- * (`src/renderer/src/plugins/builtin`), for the first mate's words. Observe
+ * (`src/renderer/src/plugins/builtin`), for the GM's words. Observe
  * is a development and alpha build's own. What opens is decided where it
  * opens: a section the window offers now, the same check a panel's
  * `point.openSettings` meets, which opens nothing for one it does not offer.
@@ -21,7 +21,7 @@ export const SETTINGS_SECTION_NAMES = {
   integrations: "Games and tools",
   secrets: "Keys and sign-ins",
   devices: "Devices",
-  // i18n-exempt: the section's name in the first mate's own words, which stay English; the window words its tab from the catalog
+  // i18n-exempt: the section's name in the GM's own words, which stay English; the window words its tab from the catalog
   community: "Community",
   observe: "Observe",
 } as const;
@@ -41,9 +41,9 @@ export const settingsItemSchema = z
   .regex(/^[^\r\n]*$/);
 
 /**
- * The request that opens Settings in the captain's window, a section and
- * what it shows: one shape for a panel's `point.openSettings` and the first
- * mate's `show-settings`.
+ * The request that opens Settings in the person's window, a section and
+ * what it shows: one shape for a panel's `point.openSettings` and the
+ * GM's `show-settings`.
  */
 export const settingsShowSchema = z.strictObject({
   section: settingsSectionSchema,
@@ -53,7 +53,7 @@ export type SettingsShow = z.infer<typeof settingsShowSchema>;
 
 /**
  * Pointing, as `show-card` points at a card (docs/primitives/app-actions.md):
- * the first mate opens what a panel already can with `point.openTask` and
+ * the GM opens what a panel already can with `point.openTask` and
  * `point.openSettings`. Each changes nothing, and each leaves one feed line
  * saying what it showed.
  */
@@ -61,10 +61,10 @@ export const showLines = {
   "show-task": {
     area: "general",
     tier: "asked",
-    change: "inf:tasks:show",
-    current: "inf:app:healthcheck",
+    change: "gm:tasks:show",
+    current: "gm:app:healthcheck",
     value: z.strictObject({ task: z.string().trim().min(1).max(64) }),
-    line: "Open a task's record in the user's window when they ask to see it: task is its key (INF-12) or id. It changes nothing and makes no card; show-card brings a card forward instead.",
+    line: "Open a task's record in the user's window when they ask to see it: task is its key (HGM-12) or id. It changes nothing and makes no card; show-card brings a card forward instead.",
     alwaysTrail: true,
     toRequest: (v) => [v.task],
     readValue: () => ({}),
@@ -73,8 +73,8 @@ export const showLines = {
   "show-settings": {
     area: "general",
     tier: "asked",
-    change: "inf:settings:show",
-    current: "inf:app:healthcheck",
+    change: "gm:settings:show",
+    current: "gm:app:healthcheck",
     value: settingsShowSchema,
     line: `Open Settings in the user's window on a section when they ask to see it: section is one of ${Object.keys(SETTINGS_SECTION_NAMES).join(", ")} (subscriptions is AI and spending; observe only on a build that has it). A window that does not offer that section opens nothing. item opens one thing there: a project's or repository's id in projects, a computer's id in devices, a page in secrets (decisions, phone, history, copy), an automation's id, or kept:<id> for a kept job, in automation, or reader:<account id> in subscriptions for that account's allowance reader sheet, or a row an open effect's item names, such as inbox in integrations, with its control ringed. It changes nothing; every control there stays the user's.`,
     alwaysTrail: true,

@@ -8,7 +8,7 @@ import "../../src/renderer/src/design/styles.css";
 
 /**
  * A press on a card's choice holds the card still from the press's first
- * listener (INF-9786). On a hosted Mac the answer card's Got it press hit
+ * listener. On a hosted Mac the answer card's Got it press hit
  * the button, then a document listener's state change (the key reminder's
  * hide) let React commit the card's pending body growth, the shell jumped
  * to its new height before the card's own press handler held it, and the

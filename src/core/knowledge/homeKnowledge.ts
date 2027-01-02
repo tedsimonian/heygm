@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { AppPaths } from "../paths";
 import { declaredChoice } from "../storage/cardRowEnding";
 import type { CardResolution } from "../storage/cardStore";
@@ -8,7 +8,7 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import { type KnowledgeApproval, KnowledgeService } from "./knowledgeService";
 
 /**
- * The captain's closing resolution on a task as the approval a bulk
+ * The person's closing resolution on a task as the approval a bulk
  * retirement stands on: the choice they clicked, none for Got it or Done on
  * a note, whatever id the card declared (`declaredChoice`).
  */
@@ -24,9 +24,9 @@ export function knowledgeApprovalOf(key: string, resolution: CardResolution): Kn
 }
 
 /**
- * Home wiring for the captain's knowledge (docs/knowledge.md, "Where it is
+ * Home wiring for the person's knowledge (docs/knowledge.md, "Where it is
  * kept"): the one service over the collection, reading projects, task
- * reports and the captain's closing choices, then the active directions
+ * reports and the person's closing choices, then the active directions
  * carried before any agent starts ("Carrying the active directions").
  */
 export function startHomeKnowledge({
@@ -42,9 +42,9 @@ export function startHomeKnowledge({
   paths: AppPaths;
   repos: RepoRegistry;
   tasks: TaskService;
-  /** The newest card the captain resolved on a task; the crew is built later. */
+  /** The newest card the person resolved on a task; the studio is built later. */
   closingResolutionOf: (taskId: string) => CardResolution | undefined;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   now: () => number;
 }): KnowledgeService {
   const knowledge = new KnowledgeService({
@@ -75,7 +75,7 @@ export function startHomeKnowledge({
         return record && resolution ? knowledgeApprovalOf(record.key, resolution) : undefined;
       },
     },
-    announce: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    announce: (text) => broadcastEvent({ type: "gm_note", text }),
     now,
     // The browser reads again after a write commits and after the purge.
     changed: () => broadcastEvent({ type: "knowledge_changed" }),

@@ -1,7 +1,7 @@
 import type { Said } from "@shared/i18n/said";
 
 /**
- * Crew work on a Claude account that ran out moves by itself
+ * Studio work on a Claude account that ran out moves by itself
  * (docs/claude-client.md, "Moving work between Claude accounts"): once a
  * spent allowance cut the account off, each started task still bound to
  * it moves between turns to the account with the most room whose Use on

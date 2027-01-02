@@ -2,7 +2,7 @@ import HeyGMKit
 import QuickLook
 import SwiftUI
 
-/// INF-7850 part 2: a card's files for the captain on the phone (docs/ios.md, "Files on a card"), the desktop's rows
+/// A card's files for the person on the phone (docs/ios.md, "Files on a card"), the desktop's rows
 /// (`CardFiles.tsx`) with Open in place of Save. Open reads the file from the computer with a progress bar and
 /// Cancel, then shows it in the system viewer, whose Share hands it on; its copy goes when the viewer closes.
 /// Five or more files fold as the desktop's do, with no Save all.

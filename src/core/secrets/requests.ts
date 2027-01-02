@@ -9,8 +9,8 @@ import {
   type RecipientFacts,
 } from "./recipient";
 
-/** Metadata only. Values never cross this contract. Task labels are not authority (INF-1093). */
-/** One listed secret: metadata only, with the captain's environment label when it has one. */
+/** Metadata only. Values never cross this contract. Task labels are not authority. */
+/** One listed secret: metadata only, with the person's environment label when it has one. */
 export type SecretReference = { ref: string; label: string; version: string; environment?: string };
 export type Injection = {
   id: string;
@@ -65,15 +65,15 @@ export type UseFailure = SecretUseFailure;
  */
 export type InjectAnswer = UseReceipt & { privateCopy?: true; allowedBy?: "setting" };
 
-/** What the crew's pre-check reads: an injection's run, before it is asked with a reason. */
+/** What the studio's pre-check reads: an injection's run, before it is asked with a reason. */
 export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
 /**
- * Which check a run failed, as a typed fact (docs/secrets.md, "The crew's
- * pre-check"): a named secret the crew cannot use, the working folder, a
+ * Which check a run failed, as a typed fact (docs/secrets.md, "The studio's
+ * pre-check"): a named secret the studio cannot use, the working folder, a
  * variable a recipient cannot receive a secret in, the program, the
  * interpreter its `#!` line names, one of HeyGM's own task commands
  * named as the program, its interpreter or a file argument (`task-command`),
- * protection that cannot answer now, or a run that would need the captain's
+ * protection that cannot answer now, or a run that would need the person's
  * card on a computer where no allow can be carried out (`confirmation`,
  * docs/secrets.md, "On a computer that cannot confirm you").
  */
@@ -89,7 +89,7 @@ export type UseCheckProblem =
 /**
  * The pre-check's answer: the failed check, or the checked run - the program
  * and interpreter by real path, the file arguments bound by content, the
- * working folder - and the saved decision it meets, so the crew knows whether
+ * working folder - and the saved decision it meets, so the studio knows whether
  * asking raises a card, runs at once or is refused. `privateCopy` says the
  * script or a file argument would run from a private copy, which a run its
  * task's allowance covers does not; `copies` names each part that would, and
@@ -101,7 +101,7 @@ export type UseCheck =
   | {
       decision: "never" | "ask" | "allow";
       /**
-       * Why it runs with no card when that is a typed fact the crew is told:
+       * Why it runs with no card when that is a typed fact the studio is told:
        * every secret it names is set to Always allowed, or the asking task's
        * allowance covers it (docs/secrets.md, "Allow for this task").
        */
@@ -206,7 +206,7 @@ export type PreparedUse = {
 };
 /**
  * A use the backend checked and refused before asking anyone, for a typed
- * reason: only the captain's card could allow it, and no allow can be carried
+ * reason: only the person's card could allow it, and no allow can be carried
  * out where Secrets is kept (docs/secrets.md, "On a computer that cannot confirm you").
  */
 export type UseRefused = { refused: "confirmation" };
@@ -215,7 +215,7 @@ export type UseGone = { gone: true };
 /** What a backend's prepare answers: the checked use, a typed refusal, or a refusal naming nothing. */
 export type Prepared = PreparedUse | UseRefused | undefined;
 export interface SecretsBackend {
-  /** The captain's own entries' metadata, never system credentials or values. */
+  /** The person's own entries' metadata, never system credentials or values. */
   list(): Promise<SecretReference[]>;
   /**
    * Unsupported or unavailable protection refuses before policy; no plaintext fallback.
@@ -260,7 +260,7 @@ export interface SecretsBackend {
 
 /**
  * How long one confirmation stays good once it is asked for, also used for a
- * Settings rule proposal. A use a task asked for waits for the captain without
+ * Settings rule proposal. A use a task asked for waits for the person without
  * it (docs/secrets.md, "Trusted approvals"); one no task asked for still ends
  * once this passes.
  */
@@ -275,7 +275,7 @@ type Kept = {
   receipt: UseReceipt;
   /** Refused because a secret it names is no longer kept. */
   gone?: true;
-  /** When a waiting use ends unanswered; null while it waits for the captain however long. */
+  /** When a waiting use ends unanswered; null while it waits for the person however long. */
   expires: number | null;
   disposing?: boolean;
   notified?: UseReceipt;
@@ -388,7 +388,7 @@ export class SecretRequests {
   }
 
   /**
-   * The crew's pre-check: what asking for this exact run would meet, before a
+   * The studio's pre-check: what asking for this exact run would meet, before a
    * reason or an intent is spent on it. It records, approves and runs nothing.
    */
   async check(input: UseCheckInput, asker?: UseAsker): Promise<UseCheck> {
@@ -472,7 +472,7 @@ export class SecretRequests {
   /**
    * Trusted consumers submit brokered operations; AXI still exposes no raw
    * result reader. `waits` is a use an agent asked for, which waits for the
-   * captain however long, as a task's run does.
+   * person however long, as a task's run does.
    */
   async broker(input: BrokeredUse, waits = false): Promise<UseReceipt> {
     if (!validBrokeredUse(input)) throw new Error("Invalid brokered request.");
@@ -877,7 +877,7 @@ function controlVariable(name: string): boolean {
     name.startsWith("LD_") ||
     name.startsWith("DYLD_") ||
     name.startsWith("HEYGM_") ||
-    name.startsWith("FM3000_") // Firstmate 3000's launcher controls remain forbidden.
+    name.startsWith("FM3000_") // GM 3000's launcher controls remain forbidden.
   );
 }
 
@@ -887,7 +887,7 @@ export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" 
   /** A lazy native owner may need to read its durable receipts before answering. */
   status: (request: string) => UseReceipt | undefined | Promise<UseReceipt | undefined>;
   /**
-   * Asks the captain to keep secrets by name, place and reason, never a value
+   * Asks the person to keep secrets by name, place and reason, never a value
    * (docs/secrets.md, "Asking to keep a secret"); the outcome reaches the
    * task's inbox once.
    */

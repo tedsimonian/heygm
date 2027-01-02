@@ -5,7 +5,7 @@ import { seededHome } from "./freshHome";
 import { answerStack, cardLeave, SHOWN_ENTRY, shownEntry, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
-// INF-1011, captain: closing a card must remove it without a brief flash.
+// Person: closing a card must remove it without a brief flash.
 // Ordinary ready notes reproduce the alpha's failure without model or network work.
 
 type Sample = { role: string | null; opacity: number; connected: boolean };
@@ -47,7 +47,7 @@ async function closeShown(bridge: FakeBridge, id: string): Promise<Sample[]> {
   const samples = sampleWhileItLeaves(closing);
   await page.elementLocator(cardLeave()).click();
   await expect.poll(() => document.querySelector(`[data-stage-entry-id="${id}"]`)).toBeNull();
-  expect(bridge.requests("inf:cards:close").at(-1)?.[0]).toBe(id);
+  expect(bridge.requests("gm:cards:close").at(-1)?.[0]).toBe(id);
   return samples;
 }
 

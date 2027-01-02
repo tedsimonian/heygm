@@ -7,13 +7,13 @@ import { changeFrom, panelSettings, viewPanelChanges } from "./panelSettings";
 
 /**
  * Intent: the approved plan's "PanelProps.settings.change gated like task
- * moves", with the captain's later choice to rely on focus as task moves do
+ * moves", with the person's later choice to rely on focus as task moves do
  * (docs/ui-plugins.md, "Changing settings"): a change counts only while the
- * captain's own click or key is in the panel's page.
+ * person's own click or key is in the panel's page.
  */
 
 describe("settings.change", () => {
-  it("changes a setting only while the captain's click or key is in the panel", async () => {
+  it("changes a setting only while the person's click or key is in the panel", async () => {
     const change = vi.fn<SettingChanger>(async () => ({ ok: true }));
     const away = panelSettings({ id: "look-away" }, async () => false, change);
     await expect(away.change("theme", { theme: "light" })).resolves.toEqual({
@@ -27,7 +27,7 @@ describe("settings.change", () => {
   });
 
   it("answers the core's refusal in its words, and refuses a name that is not a setting's", async () => {
-    const refusal = m.panelChangeNotGranted({ setting: "crew-model-names" });
+    const refusal = m.panelChangeNotGranted({ setting: "studio-model-names" });
     const settings = panelSettings(
       { id: "look-refused" },
       async () => true,
@@ -44,9 +44,9 @@ describe("settings.change", () => {
   });
 });
 
-// Intent: the captain asked why the Batches panel on another device shows no
+// Intent: the person asked why the Batches panel on another device shows no
 // Start or Pause; the approved plan's part 1 gives a window of another
-// computer the panel's granted settings once the first mate's computer takes
+// computer the panel's granted settings once the GM's computer takes
 // the change from a view, and keeps it as today against an older one.
 describe("the settings a panel may change in this window", () => {
   const granted = ["project-batch-control", "theme", "start-at-login"];
@@ -63,7 +63,7 @@ describe("the settings a panel may change in this window", () => {
   });
 
   // A panel changes dictation on the pressing computer only when both ends know that route (docs/view.md).
-  it("hands a panel local speech controls only with a first mate that can target this window", () => {
+  it("hands a panel local speech controls only with a GM that can target this window", () => {
     const speech = ["dictation", "voice-model"];
     expect(
       viewPanelChanges(studio({ panelSettings: true, windowDictation: true }), speech),
@@ -71,18 +71,18 @@ describe("the settings a panel may change in this window", () => {
     expect(viewPanelChanges(studio({ panelSettings: true }), speech)).toEqual([]);
   });
 
-  it("is the whole grant in the first mate's computer's own window", () => {
+  it("is the whole grant in the GM's computer's own window", () => {
     expect(viewPanelChanges(null, granted)).toEqual(granted);
   });
 
-  it("is none in another computer's window against an older first mate, or while it may only read", () => {
+  it("is none in another computer's window against an older GM, or while it may only read", () => {
     expect(viewPanelChanges(studio(), granted)).toEqual([]);
     expect(
       viewPanelChanges(studio({ panelSettings: true, readOnly: "older-there" }), granted),
     ).toEqual([]);
   });
 
-  // The captain's answer to the review's question on a connection drop: keep the
+  // The person's answer to the review's question on a connection drop: keep the
   // buttons through a drop, and a press then says to wait.
   it("stays through a connection drop, and a press meanwhile says to wait and sends nothing", async () => {
     const lost = studio({ panelSettings: true, contact: "lost" });
@@ -102,7 +102,7 @@ describe("the settings a panel may change in this window", () => {
     expect(send).toHaveBeenCalledWith("batches", "project-batch-control", { pause: true });
   });
 
-  it("leaves out what stays with the first mate's computer once it takes the change", () => {
+  it("leaves out what stays with the GM's computer once it takes the change", () => {
     expect(viewPanelChanges(studio({ panelSettings: true }), granted)).toEqual([
       "project-batch-control",
       "theme",

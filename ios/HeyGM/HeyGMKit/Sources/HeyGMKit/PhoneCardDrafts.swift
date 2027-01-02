@@ -1,10 +1,10 @@
 import Foundation
 import Observation
 
-/// INF-5445 piece 2: each open card's unsent draft on the phone - the body's answers as it last read them, the words in
+/// Each open card's unsent draft on the phone - the body's answers as it last read them, the words in
 /// the card's field and its queued notes - kept in memory while the app runs and shared with every other screen through
-/// the first mate's computer (docs/ios.md, "Unsent picks on the phone"; `PhoneDraftSync` holds the rules). Nothing here
-/// is written to the phone's saved connection file, and nothing is sent to anyone until the captain presses a button or
+/// the GM's computer (docs/ios.md, "Unsent picks on the phone"; `PhoneDraftSync` holds the rules). Nothing here
+/// is written to the phone's saved connection file, and nothing is sent to anyone until the person presses a button or
 /// sends a reply.
 @MainActor @Observable public final class PhoneCardDrafts {
     /// Each card's answers as its body last read them, the reading's `answers` list.
@@ -24,7 +24,7 @@ import Observation
     @ObservationIgnored private var sync: PhoneDraftSync!
 
     /// `send` sends one change to the computer, `canSend` says whether one can reach it now, and `later` runs a closure
-    /// after the captain's pause.
+    /// after the person's pause.
     public init(send: @escaping @MainActor (String, PhoneJSON) async throws -> PhoneJSON, canSend: @escaping @MainActor () -> Bool,
                 later: @escaping @MainActor (@escaping @MainActor () -> Void) -> PhoneDraftTimer = PhoneDraftDeps.pause) {
         let local: @MainActor (String) -> PhoneDraftLocal = { [unowned self] in self.local($0) }
@@ -49,7 +49,7 @@ import Observation
         sync.changed(cardID, before: before, after: local(cardID), read: true)
     }
 
-    /// The captain changed the words in the card's field.
+    /// The person changed the words in the card's field.
     public func type(_ cardID: String, words typed: String) {
         let typed = typed.isEmpty ? nil : typed
         guard words[cardID] != typed else { return }
@@ -58,7 +58,7 @@ import Observation
         sync.changed(cardID, before: before, after: local(cardID))
     }
 
-    /// The captain queued, edited or removed a note, or a reply took them.
+    /// The person queued, edited or removed a note, or a reply took them.
     public func note(_ cardID: String, notes queued: [PhoneJSON]) {
         let queued = queued.isEmpty ? nil : queued
         guard notes[cardID] != queued else { return }
@@ -68,7 +68,7 @@ import Observation
     }
 
     /// The card's field holds the keyboard, or lets it go; words that waited on it show once it lets go, unless the
-    /// captain typed there since they arrived.
+    /// person typed there since they arrived.
     public func typing(_ cardID: String, _ holds: Bool) {
         if holds { typing.insert(cardID); return }
         typing.remove(cardID)

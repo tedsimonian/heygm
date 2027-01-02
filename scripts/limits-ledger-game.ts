@@ -6,22 +6,22 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/gameAssets/assetFacts.ts": {
     PIXELS_READ_MAX: physical(
-      "past 40 million pixels only the header is read, and the check says the pixels were not; the crewmate splits the sheet or looks at it",
+      "past 40 million pixels only the header is read, and the check says the pixels were not; the helper splits the sheet or looks at it",
     ),
   },
   "src/core/gameAssets/checks.ts": {
     ASSET_BYTES_MAX: physical(
-      "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
+      "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the helper shrinks or splits the file",
     ),
   },
   "src/core/gameAssets/lineup.ts": {
     LINEUP_MAX: physical(
-      "past 40 sprites one sheet no longer fits a card at play size; it refuses, saying so, and the crewmate draws one family at a time",
+      "past 40 sprites one sheet no longer fits a card at play size; it refuses, saying so, and the helper draws one family at a time",
     ),
   },
   "src/core/gameAssets/packs.ts": {
     PACK_FILES_MAX: physical(
-      "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the crewmate scans one folder inside at a time",
+      "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the helper scans one folder inside at a time",
     ),
   },
   // The game's saved answers and pictures (docs/game-path.md); the answers cross
@@ -61,7 +61,7 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a picture over 2 MiB is named and not carried, so 8 fit the 25 MB of one message; the person adds it to a message",
     ),
     SIDE_MAX: physical(
-      "a picture with a side over 4,096 pixels is named and not carried, since a provider refuses the whole message over a larger one; a crewmate splits it",
+      "a picture with a side over 4,096 pixels is named and not carried, since a provider refuses the whole message over a larger one; a helper splits it",
     ),
     SEEN_MAX: physical(
       "past 5,000 entries the count stops, so a whole disk picked by mistake is not walked; the person picks a folder inside",
@@ -74,7 +74,7 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/game/gamePlay.ts": {
     MAP_MAX_BYTES: physical(
-      "a game map over 256 KiB is not read for its start command; the crewmate keeps the map short, or the game's own page opens",
+      "a game map over 256 KiB is not read for its start command; the helper keeps the map short, or the game's own page opens",
     ),
   },
   "src/shared/game/answers.ts": {
@@ -145,21 +145,21 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/editors/editor.ts": {
     EDITOR_FILE_MAX_BYTES: physical(
-      "the editor says its file cannot be read and offers Ask the GM to fix it; the crewmate splits it into two editors",
+      "the editor says its file cannot be read and offers Ask the GM to fix it; the helper splits it into two editors",
     ),
     EDITOR_DATA_MAX_BYTES: physical(
-      "the editor names the game file it cannot read and offers Ask the GM to fix it; the crewmate splits that file",
+      "the editor names the game file it cannot read and offers Ask the GM to fix it; the helper splits that file",
     ),
   },
   "src/shared/editors/changes.ts": {
     LINES_MAX: physical(
-      "the notice says how many more changes there are, and the crewmate reads the game's file for them",
+      "the notice says how many more changes there are, and the helper reads the game's file for them",
     ),
     VALUE_MAX: physical(
-      "a longer value is shown cut, and the crewmate reads the game's file for the whole",
+      "a longer value is shown cut, and the helper reads the game's file for the whole",
     ),
     NAMES_MAX: physical(
-      "a new property's line names the first ones, and the crewmate reads the game's file for the rest",
+      "a new property's line names the first ones, and the helper reads the game's file for the rest",
     ),
   },
 };

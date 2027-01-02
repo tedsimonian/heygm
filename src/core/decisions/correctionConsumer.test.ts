@@ -2,7 +2,7 @@ import type { DecisionAnswer } from "@shared/decisions";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS, CorrectionConsumer } from "./correctionConsumer";
 import { CORRECTION_QUESTION, correctionState } from "./correctionQuestion";
@@ -86,7 +86,7 @@ describe("durable correction consumer", () => {
     expect(h.inbox.allFor(CORRECTION_QUESTIONS)).toEqual([]);
     const cases = h.inbox.allFor(CORRECTION_CASES);
     expect(cases).toHaveLength(1);
-    expect(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.facts)).toEqual([
+    expect(h.inbox.allFor(GM_RECIPIENT).map((row) => row.facts)).toEqual([
       { kind: "correction-review", source: h.source, inputId: cases[0]?.id },
     ]);
     h.consumer.dispose();
@@ -95,7 +95,7 @@ describe("durable correction consumer", () => {
     restarted.enqueue(h.source, h.state);
     await restarted.drain();
     expect(h.decide).toHaveBeenCalledTimes(1);
-    expect(h.inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
+    expect(h.inbox.allFor(GM_RECIPIENT)).toHaveLength(1);
     expect((h.db.prepare("SELECT COUNT(*) AS n FROM tasks").get() as { n: number }).n).toBe(0);
   });
 
@@ -103,17 +103,14 @@ describe("durable correction consumer", () => {
     { ...review, value: "ordinary" },
     { ...review, value: "unclear", outcome: "abstained" },
     { ...review, value: "unclear", outcome: "failed", reason: "provider" },
-  ])(
-    "quietly records $outcome/$value without a first-mate event or fallback duty",
-    async (answer) => {
-      const h = fixture(answer);
-      h.consumer.enqueue(h.source, h.state);
-      await h.consumer.drain();
-      expect(h.ledger.correction(h.source.key)?.answer).toEqual(answer);
-      expect(h.inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
-      expect(h.inbox.allFor(CORRECTION_CASES)).toEqual([]);
-    },
-  );
+  ])("quietly records $outcome/$value without a gm event or fallback duty", async (answer) => {
+    const h = fixture(answer);
+    h.consumer.enqueue(h.source, h.state);
+    await h.consumer.drain();
+    expect(h.ledger.correction(h.source.key)?.answer).toEqual(answer);
+    expect(h.inbox.allFor(GM_RECIPIENT)).toEqual([]);
+    expect(h.inbox.allFor(CORRECTION_CASES)).toEqual([]);
+  });
 
   it("does not dispatch unapproved data or revive a withdrawn in-flight reply after a new grant", async () => {
     const h = fixture(review, true);
@@ -130,7 +127,7 @@ describe("durable correction consumer", () => {
     h.grant(true);
     h.release();
     await running;
-    expect(h.inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(h.inbox.allFor(GM_RECIPIENT)).toEqual([]);
     expect(h.inbox.allFor(CORRECTION_QUESTIONS)).toEqual([]);
     expect(h.ledger.correction(h.source.key)).toBeUndefined();
   });

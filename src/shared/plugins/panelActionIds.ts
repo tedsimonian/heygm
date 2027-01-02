@@ -1,5 +1,5 @@
 /**
- * The action ids a panel's frame asks its host through (`inf.action`), shared by every host that answers one: the
+ * The action ids a panel's frame asks its host through (`gm.action`), shared by every host that answers one: the
  * desktop window (`framePanelActions`, src/renderer/src/plugins/panelActions.ts) and the phone's panel page
  * (ios/HeyGM/CardRuntime/panelHost.ts). Names and the checks of their values only, so a host imports them
  * without the window's own code.
@@ -24,7 +24,7 @@ export const PANEL_POINT_ACTIONS = [
 ] as const;
 
 /**
- * The two pointings every panel's page has, whatever it reads: starting the captain's next message (`point.draft`)
+ * The two pointings every panel's page has, whatever it reads: starting the person's next message (`point.draft`)
  * and opening a Settings section (`point.openSettings`).
  */
 export const PANEL_DRAFT_ACTION = "point.draft";

@@ -10,7 +10,7 @@ import {
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { formatDurationShort } from "../../src/shared/quotaSignals";
@@ -26,16 +26,16 @@ import {
 import { cardReply, expectNoCard, shownCard, shownEntry } from "./stack";
 
 /**
- * The idle ladder's last rung, from the captain's chair (idle crew recovery,
- * captain-approved 2026-09-26; the sibling of report-sort.spec.ts). A
- * crewmate stopped with nothing running and no question for him; it was
- * nudged, the Firstmate was told twice and did nothing, and then the app
+ * The idle ladder's last rung, from the person's chair (idle studio recovery,
+ * person-approved 2026-09-26; the sibling of report-sort.spec.ts). A
+ * helper stopped with nothing running and no question for him; it was
+ * nudged, the GM was told twice and did nothing, and then the app
  * closed. At the next launch the saved clock is overdue, so the host puts
  * the task to him on a card of its own - once, in plain words, with three
- * ways out and a reply row. INF-1670, the captain's words: "i would remove
+ * ways out and a reply row. The person's words: "i would remove
  * the "drop task" option and leave nuanced operations to the reply". His
- * question under it reaches the first mate, whose answer lands in the
- * card's thread. INF-3143, the captain's direction A ("Park it where it
+ * question under it reaches the GM, whose answer lands in the
+ * card's thread. The person's direction A ("Park it where it
  * shows up"): Back to backlog, in Keep waiting's place, parks a task whose
  * blocker nothing will change soon instead of a Nudge starting the cycle
  * again - the card leaves, and the task stays started with its work kept.
@@ -43,7 +43,7 @@ import { cardReply, expectNoCard, shownCard, shownEntry } from "./stack";
  * Promised result: the alert shows Nudge, Back to backlog and Discard and a
  * reply row; a reply is answered in its thread; Back to backlog parks the
  * task in the backlog with its working copy kept.
- * Data: a task saved idle past both wakes, and the stand-in first mate.
+ * Data: a task saved idle past both wakes, and the stand-in GM.
  * Completion: the answer in the thread, then the card gone and the board
  * reading the task as started in the backlog. Platform: Electron, the hermetic launcher and the stand-in
  * provider; no account, outside service or shared resource.
@@ -58,7 +58,7 @@ const WAIT_TITLE = "Publish the docs";
  * The stall card's title, derived from its own record: the host names how
  * long the task has been stuck from the same moment it saves as the card's
  * `createdAt` (`raiseStallCard`), so a launch slowed by a loaded Mac reads
- * "1h 31m" and is still exact (INF-1436: the fixed "1h 30m" held only when
+ * "1h 31m" and is still exact (the fixed "1h 30m" held only when
  * the card went up within 30 seconds of seeding).
  */
 async function stallTitle(page: Page, taskId: string, taskTitle: string, idleSince: number) {
@@ -72,7 +72,7 @@ async function stallTitle(page: Page, taskId: string, taskTitle: string, idleSin
   return stallCardTitle(taskTitle, formatDurationShort(raisedAt - idleSince));
 }
 
-test("a crewmate stuck past every nudge and wake is the app's own card, which takes a reply the first mate answers", async () => {
+test("a helper stuck past every nudge and wake is the app's own card, which takes a reply the GM answers", async () => {
   const userDataDir = scratchDir("heygm-idle-ladder-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
@@ -105,7 +105,7 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
     const title = await stallTitle(page, "stuck-task", TASK_TITLE, idleSince);
     await expect(shownCard(page, title)).toBeVisible();
     // Its head names the task once, by its title, a button that opens the
-    // task as on every card about one (INF-418: it read "SCR-1 · SCR-1").
+    // task as on every card about one (it read "SCR-1 · SCR-1").
     const key = await taskKey(page, TASK_TITLE);
     const head = shownCard(page, title).locator("[data-card-head]");
     await expect(head.locator("[data-card-task]")).toHaveText([TASK_TITLE]);
@@ -164,23 +164,23 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
 
 /**
  * The same last rung on a task that reached its limit of tries at the
- * checks, whose question the Firstmate never put to the captain: its
- * captain gate does not hold the card back. The card's words are
+ * checks, whose question the GM never put to the person: its
+ * person gate does not hold the card back. The card's words are
  * idleLadder.test.ts's.
  */
 
 /**
- * A wait its crewmate declared with no card up (FI3-435, and INF-11 from the
- * captain's words "make this missed escalation structurally impossible"):
- * the outcome is up to the captain, and the crewmate said so in its report -
+ * A wait its helper declared with no card up (and an earlier task from the
+ * person's words "make this missed escalation structurally impossible"):
+ * the outcome is up to the person, and the helper said so in its report -
  * here after he closed its note and it judged he may still want something.
- * Nothing on his screen asks him, so the first mate owes the card; its
+ * Nothing on his screen asks him, so the GM owes the card; its
  * clock is as overdue as the stuck task's above, with both wakes let go, so
  * the app puts the wait to him on its own card. The card's words are
  * idleLadder.waits.test.ts's; only a ready card lists a task under "waiting
- * on you" (FI3-702), which task-wait-reason.spec.ts owns.
+ * on you", which task-wait-reason.spec.ts owns.
  */
-test("a crewmate's declared wait on the captain with no card up is put to him on the app's own card", async () => {
+test("a helper's declared wait on the person with no card up is put to him on the app's own card", async () => {
   const userDataDir = scratchDir("heygm-idle-ladder-wait-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
@@ -200,7 +200,7 @@ test("a crewmate's declared wait on the captain with no card up is put to him on
   });
   // The gate the wait placed when it was reported, so the launch reads the
   // same hold rather than placing it afresh.
-  tasks.placement.setGate("waiting-task", { kind: "captain", reason });
+  tasks.placement.setGate("waiting-task", { kind: "person", reason });
   const now = Date.now();
   const idleSince = now - IDLE_MS;
   tasks.turns.recordRecovery("waiting-task", {
@@ -216,7 +216,7 @@ test("a crewmate's declared wait on the captain with no card up is put to him on
     const { page } = launched;
     const title = await stallTitle(page, "waiting-task", WAIT_TITLE, idleSince);
     await expect(shownCard(page, title)).toBeVisible();
-    // It names what the crewmate waits on him to do.
+    // It names what the helper waits on him to do.
     await expect(cardBody(page, title).getByText(reason)).toBeVisible();
     const cards = await page.evaluate(() => window.heygm.cards.list());
     expect(cards.map((card) => [card.id, card.author])).toEqual([
@@ -230,15 +230,15 @@ test("a crewmate's declared wait on the captain with no card up is put to him on
 });
 
 /**
- * A finished crewmate that stopped behind its own outcome note without
- * declaring a wait (FI3-438). A note holds nothing, so the ladder still
+ * A finished helper that stopped behind its own outcome note without
+ * declaring a wait. A note holds nothing, so the ladder still
  * climbs - but what it sends names the note instead of claiming no card is
- * up: the nudge, so the crewmate names it in a declared wait rather than
- * posting it again, and the Firstmate's wake, so it does not ask for the
+ * up: the nudge, so the helper names it in a declared wait rather than
+ * posting it again, and the GM's wake, so it does not ask for the
  * card again. The served words are the unit tests' to own; this reads the
  * typed facts the ledger keeps, and that each served wake names the note.
  */
-test("a crewmate stopped behind its outcome note is nudged about that note, and Firstmate hears the note is up", async () => {
+test("a helper stopped behind its outcome note is nudged about that note, and GM hears the note is up", async () => {
   const userDataDir = scratchDir("heygm-idle-ladder-note-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
@@ -258,7 +258,7 @@ test("a crewmate stopped behind its outcome note is nudged about that note, and 
     cards.upsert({
       ...note,
       taskId: id,
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       meta: record.key,
       body: "<p>It is out.</p>",
@@ -303,7 +303,7 @@ test("a crewmate stopped behind its outcome note is nudged about that note, and 
         kind: "idle-stall",
         note: wokenNote,
       });
-    // Each wake names its note; the Firstmate was served its own, byte for
+    // Each wake names its note; the GM was served its own, byte for
     // byte (its context block lists the note too, so the wake is matched).
     expect(factsOf("nudged-task", "idle-nudge")?.wake).toContain(nudgedNote.id);
     const served = factsOf("woken-task", "idle-stall")?.wake.split("\n")[0] ?? "";
@@ -327,7 +327,7 @@ test("a crewmate stopped behind its outcome note is nudged about that note, and 
           sorts: sorts().filter(
             (row) => row.taskId === "nudged-task" || row.taskId === "woken-task",
           ),
-          firstmateServed: (launched.mockProvider?.requestBodies() ?? []).filter(
+          gmServed: (launched.mockProvider?.requestBodies() ?? []).filter(
             (body) => body.includes(wokenNote.id) || body.includes(nudgedNote.id),
           ),
         },
@@ -341,24 +341,24 @@ test("a crewmate stopped behind its outcome note is nudged about that note, and 
 });
 
 /**
- * INF-15889's plan, part owner-first, from the captain's chair: a question
- * reaches them only when the wait is theirs, and the first mate is asked first
- * and again before any card ("in general, the first mate needs to try to
+ * A plan, part owner-first, from the person's chair: a question
+ * reaches them only when the wait is theirs, and the GM is asked first
+ * and again before any card ("in general, the GM needs to try to
  * resolve such gaps by itself here, not letting a meaningless decision
- * reach the user"). The captain's safety-net answer: a card after two
- * unanswered wakes, saying the first mate was silent.
+ * reach the user"). The person's safety-net answer: a card after two
+ * unanswered wakes, saying the GM was silent.
  *
  * Promised result: started work in the backlog that nobody owns, whose two
- * wakes the first mate let go, is the app's own card saying the first mate
- * was told twice and did not answer; started work whose crew stop the first
- * mate owns wakes the first mate again and raises no card.
+ * wakes the GM let go, is the app's own card saying the GM
+ * was told twice and did not answer; started work whose studio stop the
+ * GM owns wakes the GM again and raises no card.
  * Data: two tasks parked in the backlog 100 minutes before launch, each
- * with the wakes already sent saved in the first mate's inbox, and the
- * stand-in first mate. Completion: the card on screen and the second wake in
- * what the first mate was served. Platform: Electron, the hermetic launcher
+ * with the wakes already sent saved in the GM's inbox, and the
+ * stand-in GM. Completion: the card on screen and the second wake in
+ * what the GM was served. Platform: Electron, the hermetic launcher
  * and the stand-in provider; no account, outside service or shared resource.
  */
-test("a standing task's card comes only after the first mate let two wakes go, and a wait the first mate owns only wakes it again", async () => {
+test("a standing task's card comes only after the GM let two wakes go, and a wait the GM owns only wakes it again", async () => {
   const userDataDir = scratchDir("heygm-idle-ladder-owner-");
   const db = openDatabase(userDataDir);
   const parkedAt = Date.now() - 100 * 60_000;
@@ -379,7 +379,7 @@ test("a standing task's card comes only after the first mate let two wakes go, a
     createdAt: parkedAt,
   });
   tasks.starts.setQueued("silent-task", "unqueue-task", {
-    actor: "firstmate",
+    actor: "gm",
     reason: "the export waits for the new schema",
   });
   const owned = seedTask(tasks, {
@@ -390,13 +390,13 @@ test("a standing task's card comes only after the first mate let two wakes go, a
     createdAt: parkedAt,
   });
   tasks.starts.setQueued("owned-task", "unqueue-task", {
-    actor: "crewmate",
+    actor: "helper",
     reason: "the reply on #519 is the GM's to send",
     stop: {
-      by: "crewmate",
+      by: "helper",
       why: "the reply on #519 is the GM's to send",
       until: "the GM sends the reply on #519",
-      owner: "firstmate",
+      owner: "gm",
     },
   });
   // The wakes already sent, each handled with no outcome: two for the
@@ -404,7 +404,7 @@ test("a standing task's card comes only after the first mate let two wakes go, a
   const sent = (record: typeof silent, once: string, at: number) => {
     const inbox = new InboxStore(db, { now: () => at });
     const id = inbox.enqueueWake(
-      FIRSTMATE_RECIPIENT,
+      GM_RECIPIENT,
       {
         facts: {
           kind: "next-move",
@@ -441,7 +441,7 @@ test("a standing task's card comes only after the first mate let two wakes go, a
     ).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: test.info().outputPath("idle-ladder-net-card.png") });
-    // The first mate owns the other wait: it is woken again, and no card
+    // The GM owns the other wait: it is woken again, and no card
     // about that task goes up.
     await expect
       .poll(() =>

@@ -6,24 +6,24 @@ import { type AutomationOrigin, runSelector, type SavedOrigin } from "../tasks/t
 import type { TurnOrigin } from "./askCapture";
 
 /**
- * The origin one served wake offers the work a turn files or starts
- * (INF-2326): an automation run names its automation as it was named when
- * it ran; the captain's click on a first mate card, or the choice that
+ * The origin one served wake offers the work a turn files or starts:
+ * an automation run names its automation as it was named when
+ * it ran; the person's click on a GM card, or the choice that
  * closed an answer task, names the card, the button's words and what they
- * wrote with it; a crewmate's report names its task, and the captain's words
- * it passes on with when he typed them (INF-3202); a reviewer's verdict or
- * a response a crewmate was asked for names the task that sent it, or the
+ * wrote with it; a helper's report names its task, and the person's words
+ * it passes on with when he typed them; a reviewer's verdict or
+ * a response a helper was asked for names the task that sent it, or the
  * run an automation leads that task to. A script's click is not
- * the captain's; any other typed wake about a task offers the automation
+ * the person's; any other typed wake about a task offers the automation
  * run that task leads back to, and none when it leads to none or tells of
- * the captain's own Start. An automation run is named by its rule's id, and
+ * the person's own Start. An automation run is named by its rule's id, and
  * by that id and its number (`runSelector`), which tells two runs of one
  * rule apart.
  */
 export function turnOriginOf(
   row: InboxRow,
   keyOf: (taskId: string) => string | undefined,
-  /** The automation a task leads back to with no words of the captain's (`TaskCapture.automationLead`). */
+  /** The automation a task leads back to with no words of the person's (`TaskCapture.automationLead`). */
   leadOf: (taskId: string) => AutomationOrigin | undefined = () => undefined,
 ): TurnOrigin | undefined {
   const facts = row.facts;
@@ -39,7 +39,7 @@ export function turnOriginOf(
       return { origin, refs: runRefs(origin) };
     }
     case "card-choice": {
-      if (facts.to !== "firstmate" || facts.source === "frame") return undefined;
+      if (facts.to !== "gm" || facts.source === "frame") return undefined;
       const written = anythingElseOf(facts.choice.answers);
       const files = facts.choice.carried?.keptFiles;
       return {
@@ -74,7 +74,7 @@ export function turnOriginOf(
         origin: {
           kind: "report",
           taskId: facts.task.id,
-          ...(facts.captainWords ? { words: facts.captainWords } : {}),
+          ...(facts.personWords ? { words: facts.personWords } : {}),
         },
         refs: [facts.task.id, ...(key ? [key] : [])],
       };
@@ -87,11 +87,11 @@ export function turnOriginOf(
       return reporterOrigin(facts.contributorTask, keyOf, leadOf);
     default: {
       // A notice about a task an automation leads to offers that automation's
-      // run, so work filed while serving it stays the crew's (INF-7712 part
-      // 1); one about the captain's own Start is theirs and offers none.
-      const captains =
-        facts?.kind === "captain-start" || (facts && "by" in facts && facts.by === "captain");
-      const lead = facts && row.ref && !captains ? leadOf(row.ref) : undefined;
+      // run, so work filed while serving it stays the studio's (an earlier task part
+      // 1); one about the person's own Start is theirs and offers none.
+      const people =
+        facts?.kind === "person-start" || (facts && "by" in facts && facts.by === "person");
+      const lead = facts && row.ref && !people ? leadOf(row.ref) : undefined;
       if (!lead || !row.ref) return undefined;
       const key = keyOf(row.ref);
       return { origin: lead, refs: [row.ref, ...(key ? [key] : []), ...runRefs(lead)] };
@@ -100,12 +100,12 @@ export function turnOriginOf(
 }
 
 /**
- * A crewmate's word that is not a typed report - a reviewer's verdict, a
- * reviewer's report that states none, a response the first mate asked for -
+ * A helper's word that is not a typed report - a reviewer's verdict, a
+ * reviewer's report that states none, a response the GM asked for -
  * names the task that sent it by id and key, as a typed report does, so
  * `origin` takes the reporting task (#2108). Where an automation leads to
  * that task, it offers that run, as a notice about the task does, so work
- * filed while serving it keeps the run (INF-7712 part 1).
+ * filed while serving it keeps the run.
  */
 function reporterOrigin(
   taskId: string,
@@ -125,11 +125,11 @@ function runRefs(run: AutomationOrigin): string[] {
 }
 
 /**
- * The captain's choice a resolved card records, as the origin work filed
+ * The person's choice a resolved card records, as the origin work filed
  * from it keeps (docs/card-authoring.md, "The You asked line"): the card, the
  * button's words and what they wrote with it. A dismissal, a declining
  * choice, an agent's or the app's own choice under Decision cards, and any
- * other ending whatever its spelling, is no choice of the captain's and
+ * other ending whatever its spelling, is no choice of the person's and
  * gives none (`declaredChoice`).
  */
 export function choiceOrigin(resolution: CardResolution | undefined): SavedOrigin | undefined {

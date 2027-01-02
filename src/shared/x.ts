@@ -36,7 +36,7 @@ export const X_NAME = "X";
 /**
  * The scopes an X sign-in asks for, of those X's server names in its
  * documents' `scopes_supported`: reading posts and people, posting and
- * replying (the captain's answer on the X plan; X Chat, X's direct
+ * replying (the person's answer on the X plan; X Chat, X's direct
  * messages, is encrypted end to end and stays out), with `offline.access` for a lasting key that renews. Nothing else.
  */
 export const X_SCOPES: readonly string[] = [
@@ -58,7 +58,7 @@ export const X_CONNECTED_APPS_PAGE = "https://x.com/settings/connected_apps";
 /** The label X's words reach every agent under (docs/integrations.md, "Data from outside"). */
 export const X_DATA_FENCE = "x-data";
 
-/** How many days X's words stay in saved conversations (the captain's answer A on the X plan, as Google's). */
+/** How many days X's words stay in saved conversations (the person's answer A on the X plan, as Google's). */
 export const X_DATA_KEPT_DAYS = 30;
 
 /** What a person calls X's words a pass replaces: the Data row's and the note's word. */

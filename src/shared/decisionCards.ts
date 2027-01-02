@@ -2,13 +2,13 @@ import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * Who answers a crewmate's decision card in a repository (docs/fleet.md,
- * "Decision cards"): `ask`, the captain, as every card has always waited;
- * `recommend`, the card still waits for the captain, its recommended answers
+ * Who answers a helper's decision card in a repository (docs/fleet.md,
+ * "Decision cards"): `ask`, the person, as every card has always waited;
+ * `recommend`, the card still waits for the person, its recommended answers
  * already picked so one press of its default accepts them; `choose`, the app
  * takes the card's default action and every recommended answer at once and
  * shows a note saying so. A card that carries a consent or an effect waits
- * for the captain, unpicked, in every setting (`automaticChoice`,
+ * for the person, unpicked, in every setting (`automaticChoice`,
  * `src/core/orchestrator/automaticChoice.ts`).
  */
 export const DECISION_CARDS = ["ask", "recommend", "choose"] as const;
@@ -32,7 +32,7 @@ export function decisionCardsOf(value: unknown): DecisionCards {
 }
 
 /**
- * The setting a task's cards follow, in the captain's order (their words on
+ * The setting a task's cards follow, in the person's order (their words on
  * the approved plan: "make sure this can be overriden at task level"): the
  * task's own setting, present in its live edits, else its repository's. A
  * task with no repository, or in the personal workspace, always asks.

@@ -1,10 +1,10 @@
 import Foundation
 import Observation
 
-/// What the computer says of its connections (`inf:integrations:list`), as far as Google's row reads it.
+/// What the computer says of its connections (`gm:integrations:list`), as far as Google's row reads it.
 public struct PhoneIntegrations: Decodable, Sendable, Equatable {
     /// What the computer says of the person's own client for a row whose sign-in runs as it (`IntegrationClientView`).
-    /// A computer from before INF-6342 sends none, and its sign-in needs no setup.
+    /// A computer from before an earlier task sends none, and its sign-in needs no setup.
     public struct Client: Decodable, Sendable, Equatable {
         /// Google refused the sign-in's calls to its MCP servers, though the sign-in stands: the client is not marked
         /// for an AI-powered agent (`agent`), or the MCP services of `off` are off (`service`). `link` is the Google
@@ -159,7 +159,7 @@ public struct PhoneGoogleClientState: Equatable, Sendable {
 private struct PhoneSignedIn: Decodable, Sendable { let id: String; let view: PhoneIntegrations }
 private struct PhoneOtherAnswered: Decodable, Sendable { let id: String?; let view: PhoneIntegrations }
 
-/// Google's row in the phone's Settings (INF-3454's phone part; docs/ios.md, "Google in Settings"). The sign-in runs
+/// Google's row in the phone's Settings (an earlier task's phone part; docs/ios.md, "Google in Settings"). The sign-in runs
 /// on the computer, which keeps Google's keys; this phone shows its page, catches the browser's return on its own
 /// loopback address and passes it to the computer, or passes the address the person pastes when it cannot listen.
 @MainActor @Observable public final class PhoneGoogle {
@@ -274,7 +274,7 @@ private struct PhoneOtherAnswered: Decodable, Sendable { let id: String?; let vi
         returning = true; cleared = nil; pressedOn = clientState(of: row)
     }
 
-    /// Back from Google Cloud: the computer asks Google again (`inf:integrations:check`), and keeps asking for a few
+    /// Back from Google Cloud: the computer asks Google again (`gm:integrations:check`), and keeps asking for a few
     /// minutes after (docs/integrations.md, "Google").
     public func returned(now: Date = Date()) async {
         guard returning, let row = rows.first(where: { $0.id == returnRow }) else { return }

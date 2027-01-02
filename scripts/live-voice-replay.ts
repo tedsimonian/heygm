@@ -3,7 +3,7 @@
  * requests (`scripts/live-voice/calls.ts`) with real live voice models and
  * scores what each did. It runs the app's own list, test call, sessions,
  * call service, the voice's press on the card in front and the window's own
- * go-to; only the first mate's turn, the window's card stack and the home's
+ * go-to; only the GM's turn, the window's card stack and the home's
  * side of the cards are stood in for.
  *
  * It spends money at the provider, so it runs by hand and never in CI: with
@@ -33,7 +33,7 @@ import type { CardPlaces, OwnCardPlace } from "../src/shared/cardPlace.ts";
 import type { SecretBroker } from "../src/core/secrets/brokers.ts";
 import type { CardDraft } from "../src/shared/cardDrafts.ts";
 import type { Card, cardSchema as CardSchema } from "../src/shared/cards.ts";
-import type { FmEvent } from "../src/shared/events.ts";
+import type { GmEvent } from "../src/shared/events.ts";
 import type {
   CallMoved,
   LiveVoicePick,
@@ -68,7 +68,7 @@ const VOICES = Object.fromEntries(
   await entries<Voice>(join(import.meta.dirname, "live-voice/voices")),
 );
 
-/** How long the first mate's turn takes to answer, about what a quick one does. */
+/** How long the GM's turn takes to answer, about what a quick one does. */
 const TURN_MS = 2_500;
 /** The longest one request may take before the next is spoken. */
 const REQUEST_MS = 25_000;
@@ -172,7 +172,7 @@ const withoutKeys = (text: string) =>
   [...secrets].reduce<string>((clean, key) => clean.replaceAll(key, "<key>"), text);
 
 /**
- * The home's answer to the window's `inf:cards:places` for the go-to now
+ * The home's answer to the window's `gm:cards:places` for the go-to now
  * running, which the desk sets. A card put aside comes back through the
  * home's minus, whose answer never comes here: the desk moves it itself.
  */
@@ -563,7 +563,7 @@ class Desk {
       id,
       title: shown.title,
       body: shown.body,
-      author: "crewmate",
+      author: "helper",
       meta: shown.title,
       priority: 1,
       status: "ready",
@@ -586,7 +586,7 @@ class Desk {
     return [...this.open, ...this.aside, ...Object.keys(this.waiting)];
   }
 
-  /** The home's places for the desk's cards, as `inf:cards:places` answers: open, aside, waiting and the rows inside their automation cards. */
+  /** The home's places for the desk's cards, as `gm:cards:places` answers: open, aside, waiting and the rows inside their automation cards. */
   places(): CardPlaces {
     const ids = this.ids();
     const rows = Object.entries(this.rows).flatMap(([holder, held]) =>
@@ -663,7 +663,7 @@ class Desk {
   }
 
   /**
-   * Runs one of the voice's moves, answering as the window's `inf:call:moved`
+   * Runs one of the voice's moves, answering as the window's `gm:call:moved`
    * does, with the card a move that brings one forward found.
    */
   async move(
@@ -819,7 +819,7 @@ async function holdCall(
   /** Every message the voice's requests opened, by the spoken request each belongs to. */
   const asks = new Map<string, RequestRecord>();
   const takenBack = new Set<string>();
-  const listeners = new Set<(event: FmEvent) => void>();
+  const listeners = new Set<(event: GmEvent) => void>();
   const speaker = new Speaker();
   const startedAt = Date.now();
   let lastVoiceAt = 0;
@@ -895,7 +895,7 @@ async function holdCall(
       return () => listeners.delete(listener);
     },
     recordUsage: (used) => usage.push(used.usage),
-    firstMate: {
+    gm: {
       converse: async ({ text, onAsk, replaces }) => {
         const askId = `ask-${++turn}`;
         onAsk(askId);
@@ -926,7 +926,7 @@ async function holdCall(
           toSay = record;
         }
         for (const listener of listeners)
-          listener({ type: "firstmate_reply", askId, text: reply } as FmEvent);
+          listener({ type: "gm_reply", askId, text: reply } as GmEvent);
         open.delete(askId);
       },
       // The replay scores the voice, not the answer-delivery check.
@@ -989,13 +989,13 @@ async function holdCall(
           line("  cut off", "");
         } else if (live.kind === "words") {
           const record = records.at(-1);
-          if (live.who !== "captain") {
+          if (live.who !== "person") {
             said.add(live.text, Date.now());
             // A read-back is what the voice says after making a held press ready, before the person speaks again.
             if (arming?.press.armed && arming.record === record)
               arming.press.armed.readBack += live.text;
           } else if (record) record.heard += `${live.text} `;
-          line(live.who === "captain" ? "  heard:" : "  voice:", live.text);
+          line(live.who === "person" ? "  heard:" : "  voice:", live.text);
         } else if (live.kind === "state" && live.state === "ended") ended = live.ended;
       },
     },

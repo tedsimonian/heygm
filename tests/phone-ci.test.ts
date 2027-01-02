@@ -21,23 +21,23 @@ import { WHOLE_REQUEST_TITLES } from "../scripts/phone-repeat-request";
 import { PHONE_DEVICES, PHONE_PART_TIMES, PHONE_PARTS } from "../scripts/phone-test-plan";
 import { workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-79 / INF-136: the captain requested a Mac mini lane for phone changes; since INF-2139 it
+// The person requested a Mac mini lane for phone changes; since an earlier task it
 // runs on request and in the phone release, never on a pull request.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
 const workflow = yaml.load(readFileSync(".github/upstream-workflows/phone.yml", "utf8"));
-// The native job, and the one step that runs both device gates (INF-2101).
+// The native job, and the one step that runs both device gates.
 const NATIVE_JOB = "native-phone";
 const BOTH = "Read and recover on iPhone and iPad";
 
-// The native job's condition with its gate step's (INF-2125 P1: the job chooses its own parts).
+// The native job's condition with its gate step's (an earlier task P1: the job chooses its own parts).
 function gateCondition(): string {
   const scope = (workflow.jobs["native-phone"].steps as { id?: string; env?: { GATE: string } }[])
     .find((step) => step.id === "scope")!
     .env!.GATE.replace(/^\$\{\{\s*|\s*\}\}$/g, "");
   return `(${workflow.jobs["native-phone"].if}) && (${scope})`;
 }
-// INF-5387's plan, piece 2: the recorded part times the chooser deals a request's passes by, and a request's selection
+// A plan, piece 2: the recorded part times the chooser deals a request's passes by, and a request's selection
 // as the chooser reads it, here of the iPhone's reached parts.
 const TIMES = JSON.parse(readFileSync(PHONE_PART_TIMES, "utf8"));
 const EVERY_PART = PHONE_PARTS.map((part) => part.name);
@@ -70,7 +70,7 @@ function eligible(run: boolean | "", evidenceRun = ""): string {
   );
 }
 
-// INF-2202: old switch values must no longer redirect, suppress setup or create clones.
+// Old switch values must no longer redirect, suppress setup or create clones.
 const OFF = "";
 const IN_TURN = "in-turn";
 const TOGETHER = "together";
@@ -135,10 +135,10 @@ function condition(step: Step): string {
     : `success() && (${written})`;
 }
 
-// A request's first attempt; a rerun of a failed job is its own (INF-4496's fix 2).
+// A request's first attempt; a rerun of a failed job is its own.
 const BRANCH_REQUEST = {
   event_name: "workflow_dispatch",
-  ref: "refs/heads/fm/task-1",
+  ref: "refs/heads/heygm/task-1",
   run_attempt: "1",
 };
 // The native job's steps that run, in order, for a value of the switch, with every
@@ -184,15 +184,15 @@ function stepsThatRun(
 const RESULTS = "Keep native results and connection readings";
 const SAVE_PACKAGES = "Save the Swift packages from main";
 const KEEP_PASSES = "Keep the passes for a rerun of this job";
-// INF-6039's plan, part 1: a dealt request's first job builds and shares, its other jobs fetch; a call runs none of them.
+// A plan, part 1: a dealt request's first job builds and shares, its other jobs fetch; a call runs none of them.
 const BUILD_ONCE = "Build the app once for this check's jobs";
 const SHARE_BUILD = "Share the build with this check's other jobs";
 const FETCH_BUILD = "Fetch the build this check's first job shared";
 const SHARED_BUILD_STEPS = [BUILD_ONCE, SHARE_BUILD, FETCH_BUILD];
-// INF-7175: only a dealt job keeps its passes' times for the joined part times, and INF-7181 their work for the joined
+// Only a dealt job keeps its passes' times for the joined part times, and an earlier task their work for the joined
 // part work; a call's job keeps its own records.
 const PASS_TIMES = "Keep the passes' times and work for the joined records";
-// INF-9620 part 2: the unsigned libtailscale compile runs only when the tailscale part or a release call runs.
+// The unsigned libtailscale compile runs only when the tailscale part or a release call runs.
 const TAILSCALE_BUILD_STEPS = [
   "Provision Go for the embedded Tailscale build",
   "Build the phone app with embedded libtailscale (unsigned)",
@@ -214,26 +214,26 @@ describe("the native gate on an affected request", () => {
     "tests/helpers/phoneScene.ts",
     "scripts/generate-phone-scene.ts",
     "scripts/phone-recording.ts",
-    // INF-355: changing the native registration witness must exercise its simulator consumer.
+    // Changing the native registration witness must exercise its simulator consumer.
     "tests/helpers/phoneKeyboard.ts",
-    // INF-663: the gate's checks before its simulator tests.
+    // The gate's checks before its simulator tests.
     "scripts/phone-checks.ts",
     "scripts/phone-activity.ts",
-    // INF-1596: the gate's start removes what killed runs left.
+    // The gate's start removes what killed runs left.
     "scripts/phone-leftovers.ts",
     "scripts/phone-test-plan.ts",
-    // INF-1552: the extracted selector still reaches the device gate.
+    // The extracted selector still reaches the device gate.
     "scripts/phone-simulator.ts",
-    // INF-1645: a new pin must start the device gate on the pinned simulator.
+    // A new pin must start the device gate on the pinned simulator.
     "scripts/phone-pin.json",
-    // INF-1936 / INF-2185: an edit to one new runner-side diagnostic still reaches its native consumer.
+    // An edit to one new runner-side diagnostic still reaches its native consumer.
     "scripts/phone-guest-observer.ts",
     "tests/helpers/phoneWebStacks.ts",
     "tests/helpers/phoneGuestLaunches.ts",
     "tests/helpers/phoneLauncherLog.ts",
     "tests/helpers/phoneLookupWait.ts",
     "tests/helpers/phoneProxyLaunches.ts",
-    // INF-1242: the rest of what the launcher loads or reads on every part. Each module it loads is
+    // The rest of what the launcher loads or reads on every part. Each module it loads is
     // named here, so a change to one runs the walk below.
     "tests/helpers/phoneLogs.ts",
     "tests/helpers/phoneStacks.ts",
@@ -248,19 +248,19 @@ describe("the native gate on an affected request", () => {
     "scripts/heavy-run-place.ts",
     "scripts/phone-hinge.ts",
     "scripts/phone-hinge.m",
-    // INF-7013: the Face ID helper's source, which the gate builds and runs before every part.
+    // The Face ID helper's source, which the gate builds and runs before every part.
     "scripts/phone-face-id.m",
     "scripts/phone-work.json",
     "scripts/phone-part-times.json",
     "tests/fixtures/pictures/activity-settles-setting-runs-light.png",
-    // INF-1242: the test home's Google sign-in stand-in.
+    // The test home's Google sign-in stand-in.
     "tests/helpers/phoneGoogle.ts",
-    // INF-2625: the test home's crewmates and first mate are the journey stand-in's.
+    // The test home's helpers and GM are the journey stand-in's.
     "tests/e2e/mockProvider.ts",
-    "tests/e2e/crewScripts.ts",
+    "tests/e2e/studioScripts.ts",
     "tests/e2e/mockModels.ts",
     "tests/e2e/providerRequest.ts",
-    // INF-3563: the script the phone's Settings pages are built by, and the test home's accounts, rules and usage.
+    // The script the phone's Settings pages are built by, and the test home's accounts, rules and usage.
     "scripts/generate-phone-settings.ts",
     "tests/helpers/phoneSettings.ts",
     // The task-list fixture owner must select its native consumers even when it changes alone.
@@ -268,9 +268,9 @@ describe("the native gate on an affected request", () => {
   ])("runs the actual workflow condition when %s changes", (path) => {
     expect(eligible(phoneDecision([path]).run)).toBe("true");
   });
-  // INF-1242: every module the launcher loads selects the gate, so a change to one alone cannot
+  // Every module the launcher loads selects the gate, so a change to one alone cannot
   // pass with no phone check. The walk leaves out the app's own code under src/, which alone never
-  // selects the gate (INF-79 / INF-136), and stops at the test home, whose own helpers are chosen
+  // selects the gate, and stops at the test home, whose own helpers are chosen
   // one by one above.
   it("runs the actual workflow condition for every module the launcher loads", () => {
     const read = (file: string) => {
@@ -296,7 +296,7 @@ describe("the native gate on an affected request", () => {
     const skipped = [...loaded].filter((file) => eligible(phoneDecision([file]).run) !== "true");
     expect(skipped).toEqual([]);
   });
-  // INF-827 (the captain's "skip changes to unused setup"): the device gates never run the
+  // An earlier task (the person's "skip changes to unused setup"): the device gates never run the
   // chooser or the local test home, nor the virtual Mac scripts while the switch is off.
   it.each([
     "scripts/phone-test-home.ts",
@@ -307,7 +307,7 @@ describe("the native gate on an affected request", () => {
   ])("skips setup the device gates do not use, %s alone", (path) => {
     expect(eligible(phoneDecision([path]).run)).toBe("false");
   });
-  // INF-524: the virtual Mac path the switch turns on.
+  // The virtual Mac path the switch turns on.
   it.each([
     "scripts/virtual-mac/phone.sh",
     "scripts/virtual-mac/phone-job.sh",
@@ -329,7 +329,7 @@ describe("the native gate on an affected request", () => {
   ])("honors the user's narrower lane by skipping %s alone", (path) => {
     expect(eligible(phoneDecision([path]).run)).toBe("false");
   });
-  // INF-496 (captain: "Skip it too: the phone still sees only a number"): the phone sees
+  // An earlier task (person: "Skip it too: the phone still sees only a number"): the phone sees
   // docs/contract.json only as the version line of its generated file.
   const generated = (...lines: string[]) =>
     ["--- a/f", "+++ b/f", "@@ -3 +3 @@", ...lines].join("\n");
@@ -365,9 +365,9 @@ describe("the native gate on an affected request", () => {
     expect(eligible(phoneDecision([]).run)).toBe("false");
     expect(eligible(phoneDecision(undefined).run)).toBe("true");
   });
-  it("gives every phone run and attempt its own group, without cancelling work (INF-2202)", () => {
+  it("gives every phone run and attempt its own group, without cancelling work", () => {
     // Each run's request group, which a newer same-selection request cancels, is
-    // tests/workflow-request-groups.test.ts's (INF-3380); the device jobs keep their own.
+    // tests/workflow-request-groups.test.ts's; the device jobs keep their own.
     const runs = [
       { ref: "refs/pull/79/merge", run_id: "18800000001", run_attempt: "1" },
       { ref: "refs/pull/136/merge", run_id: "18800000002", run_attempt: "1" },
@@ -375,7 +375,7 @@ describe("the native gate on an affected request", () => {
     ];
     const vars = { PHONE_VIRTUAL_MAC: TOGETHER, MAC_RUNNER: "mini-mac-any" };
     const native = workflow.jobs[NATIVE_JOB].concurrency;
-    // INF-2582 and INF-2970's fix 1: a run's jobs share a run and attempt, and each waits for its own guest; INF-5387's
+    // A fix 1: a run's jobs share a run and attempt, and each waits for its own guest; an earlier task's
     // plan, piece 2: so does each job a request was dealt into.
     const groups = runs.flatMap((github) =>
       FULL_JOBS.map((job) =>
@@ -392,10 +392,10 @@ describe("the native gate on an affected request", () => {
     expect(native.queue).toBe("max");
     expect(native["cancel-in-progress"]).toBe(false);
   });
-  // INF-4241 piece 6: PHONE_PARTS is the one list of devices; the device the phone check accepts, the devices its
+  // PHONE_PARTS is the one list of devices; the device the phone check accepts, the devices its
   // job of every device runs and the phone release's call follow it, so a device the table adds or drops is checked
-  // or refused everywhere. INF-4241 piece 8: a job dealt nothing is one job whose one gate runs every device the table
-  // names; the phone release's call names no device and is dealt (INF-7079's fix 5, "the phone release's call" below).
+  // or refused everywhere. A job dealt nothing is one job whose one gate runs every device the table
+  // names; the phone release's call names no device and is dealt ("the phone release's call" below).
   it("checks the devices PHONE_PARTS names, in the request, its matrix and the phone release", () => {
     const devices = [...PHONE_DEVICES].sort();
     const native = workflow.jobs[NATIVE_JOB];
@@ -416,7 +416,7 @@ describe("the native gate on an affected request", () => {
     expect(release.jobs.phone.with.device).toBeUndefined();
   });
   it("keeps TestFlight uploads in a line of their own, apart from the phone checks", () => {
-    // INF-989 (captain: "keep TestFlight uploads in their own line").
+    // An earlier task (person: "keep TestFlight uploads in their own line").
     const release = yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8"));
     const testflight = release.jobs.testflight.concurrency;
     expect(testflight.group).not.toMatch(/\$\{\{/);
@@ -425,7 +425,7 @@ describe("the native gate on an affected request", () => {
     expect(testflight.queue).toBe("max");
     expect(testflight["cancel-in-progress"]).toBe(false);
   });
-  // INF-7079's fix 4 (the captain's "Give TestFlight's phone check a release queue that your machines start before
+  // An earlier task (the person's "Give TestFlight's phone check a release queue that your machines start before
   // branch phone checks"): the phone release's call waits in the release phone queue, every other phone check in the
   // phone queue, and until MAC_QUEUES names the release phone queue the release's call waits in the phone queue too.
   it("sends the phone release's call to the release phone queue and every other phone check to the phone queue", () => {
@@ -448,7 +448,7 @@ describe("the native gate on an affected request", () => {
     };
     expect(placed(call)).toBe("mini-mac-release-phone");
     expect(placed(call, { phone: "mini-mac-phone" })).toBe("mini-mac-phone");
-    // A release dealt into one or two jobs still goes ahead of small branch checks (INF-7079's fix 1 and fix 4).
+    // A release dealt into one or two jobs still goes ahead of small branch checks (an earlier task and fix 4).
     expect(placed(call, queues, "true")).toBe("mini-mac-release-phone");
     expect(placed({})).toBe("mini-mac-phone");
     expect(placed({ waits: true })).toBe("mini-mac-phone");
@@ -460,17 +460,17 @@ describe("the native gate on an affected request", () => {
         /scripts\/test-phone\.ts|scripts\/virtual-mac\/phone\.sh gate/.test(step.run ?? ""),
       )
       .map((step: { name: string }) => step.name);
-    // INF-2101: one gate a job, never a second gate step beside it.
+    // One gate a job, never a second gate step beside it.
     expect(gates).toEqual([BOTH]);
   });
-  // INF-1083 / INF-1072: the gate, not just its lease, ends on every route. INF-2052: the captain raised its
+  // The gate, not just its lease, ends on every route. the person raised its
   // limit from 60 to 90 minutes for every part on both devices; alone, a full check passed in 59.
-  // INF-2582: the two edited-part passes run in the same gate, each with the same 90 minutes, and the job
+  // The two edited-part passes run in the same gate, each with the same 90 minutes, and the job
   // keeps 165 minutes for the ordinary pass and 90 more for each further pass.
-  // INF-5387's plan, piece 2: the edited-part passes ride a request's dealt jobs, a dealt job is stopped at 34 minutes
-  // and its gate at 30 (INF-6058 raised both about 2 minutes for the wait on the simulator's wallpaper prewarm, and
-  // INF-6234's approved plan raised them with the job size from 14 recorded minutes to 20); a call, which runs no further pass, keeps its gate's 90 and its job's limit.
-  // INF-6039's plan, part 1, and the captain's answer on its review ("Give the first job 12 more minutes, the build
+  // A plan, piece 2: the edited-part passes ride a request's dealt jobs, a dealt job is stopped at 34 minutes
+  // and its gate at 30 (an earlier task raised both about 2 minutes for the wait on the simulator's wallpaper prewarm, and
+  // an approved plan raised them with the job size from 14 recorded minutes to 20); a call, which runs no further pass, keeps its gate's 90 and its job's limit.
+  // A plan, part 1, and the person's answer on its review ("Give the first job 12 more minutes, the build
   // step's own limit"): job 1 of a check of several jobs builds and uploads before its gate, so its job keeps 46.
   it("caps an undealt job's gate at ninety minutes and a dealt job's gate at 30, each within its job's limit", () => {
     const limits = (matrix: Plain, strategy: Plain = { "job-total": 1 }) => {
@@ -505,12 +505,12 @@ describe("the native gate on an affected request", () => {
     expect(limits({ ...FULL_JOBS[0], key: "job-1" })).toEqual([30, 34]);
   });
   it("runs only on request or a reusable call, never on a pull request", () => {
-    // INF-2139 (captain: "let's pull journeys and phone checks off PRs now"); the phone
-    // release calls it, and main no longer does (INF-2492).
+    // An earlier task (person: "let's pull journeys and phone checks off PRs now"); the phone
+    // release calls it, and main no longer does.
     expect(Object.keys(workflow.on)).toEqual(["workflow_call", "workflow_dispatch"]);
     expect(workflow.on.workflow_dispatch.inputs).toMatchObject({
       parts: { type: "string" },
-      // INF-3205: a request names its one device as a call does; empty, the default, checks both.
+      // A request names its one device as a call does; empty, the default, checks both.
       device: { type: "string", default: "" },
       starve: { type: "boolean", default: false },
       perf: { type: "boolean", default: false },
@@ -521,7 +521,7 @@ describe("the native gate on an affected request", () => {
     expect(workflow.on.workflow_dispatch.inputs.mac_runner).toBeUndefined();
     expect(workflow.jobs["native-phone"]["continue-on-error"]).toBeUndefined();
   });
-  // INF-1066: exporting attachments must not supersede a failed native check with a skipped check of the same name.
+  // Exporting attachments must not supersede a failed native check with a skipped check of the same name.
   it.each(["", "40035937592"])(
     "keeps the native-check name distinct for evidence_run=%s",
     (evidenceRun) => {
@@ -535,7 +535,7 @@ describe("the native gate on an affected request", () => {
       else expect(legacyJobName(name)).toBe(NATIVE_JOB);
     },
   );
-  // INF-1066: record only on an explicit evidence request, never on ordinary checks.
+  // Record only on an explicit evidence request, never on ordinary checks.
   it.each([false, true])(
     "selects recording=%s through the native gate's real environment",
     (recording) => {
@@ -553,7 +553,7 @@ describe("the native gate on an affected request", () => {
       ).toBe(recording ? "1" : "");
     },
   );
-  it("runs setup and the direct gate regardless of a stale clone switch (INF-2202)", () => {
+  it("runs setup and the direct gate regardless of a stale clone switch", () => {
     const all = names(workflow.jobs[NATIVE_JOB].steps);
     for (const route of [OFF, IN_TURN, TOGETHER]) {
       const ran = stepsThatRun(route);
@@ -579,9 +579,9 @@ describe("the native gate on an affected request", () => {
     }
     // The shell execution and both-device arguments belong to release-workflows-journey-suites.test.ts.
   });
-  // These mappings name no small phone queue, so a small request (INF-7079's fix 1) lands where any other does.
+  // These mappings name no small phone queue, so a small request lands where any other does.
   const REQUESTS = ["true", "false"].map((small) => ({ request: { outputs: { small } } }));
-  it("ignores former runner overrides for every device job (INF-2202)", () => {
+  it("ignores former runner overrides for every device job", () => {
     for (const id of [NATIVE_JOB])
       for (const mode of [OFF, IN_TURN, TOGETHER])
         for (const needs of REQUESTS)
@@ -599,7 +599,7 @@ describe("the native gate on an affected request", () => {
             }),
           ).toBe("mini-mac-phone");
   });
-  it("supplies no runnable destination when the phone queue is absent (INF-2202)", () => {
+  it("supplies no runnable destination when the phone queue is absent", () => {
     for (const id of [NATIVE_JOB])
       for (const needs of REQUESTS) {
         const resolve = (mapping: string) =>
@@ -617,7 +617,7 @@ describe("the native gate on an affected request", () => {
         for (const mapping of ["", "not json"]) expect(() => resolve(mapping)).toThrow();
       }
   });
-  it("never starts or deletes a fixed clone, failed checks included (INF-2202)", () => {
+  it("never starts or deletes a fixed clone, failed checks included", () => {
     for (const mode of [OFF, IN_TURN, TOGETHER])
       for (const failed of [false, true]) {
         const ran = names(stepsThatRun(mode, failed));
@@ -627,15 +627,15 @@ describe("the native gate on an affected request", () => {
   });
 });
 
-// INF-2125 piece 3 (the captain's "i want to get to a state where each PR's phone check finishes very
+// An earlier task (the person's "i want to get to a state where each PR's phone check finishes very
 // quickly", approved plan: "reuse main's SwiftPM package cache"): a run on a branch reads the Swift
-// packages main saved, and only main saves them, since a branch's own save no other run reads (INF-724).
+// packages main saved, and only main saves them, since a branch's own save no other run reads.
 describe("the phone check's Swift packages", () => {
   const steps = workflow.jobs[NATIVE_JOB].steps as (Step & { with?: Plain })[];
   const restore = steps.find((step) => step.id === "swift-packages")!;
   const save = steps.find((step) => step.name === SAVE_PACKAGES)!;
   const MAIN = { event_name: "workflow_dispatch", ref: "refs/heads/main" };
-  const BRANCH = { event_name: "workflow_dispatch", ref: "refs/heads/fm/task-1" };
+  const BRANCH = { event_name: "workflow_dispatch", ref: "refs/heads/heygm/task-1" };
   const ran = (github: Plain, hit = "", virtualMac = OFF) =>
     names(stepsThatRun(virtualMac, false, {}, github, { "swift-packages": { "cache-hit": hit } }));
   it("restores into the folder the gate reads, and saves that folder under the restore's own key", () => {
@@ -663,14 +663,14 @@ describe("the phone check's Swift packages", () => {
     ).toBe(true);
     expect(ran(MAIN, "true")).not.toContain(SAVE_PACKAGES);
   });
-  it("a stale clone switch cannot suppress the placed guest's package cache (INF-2202)", () => {
+  it("a stale clone switch cannot suppress the placed guest's package cache", () => {
     for (const github of [BRANCH, MAIN]) expect(ran(github, "", TOGETHER)).toEqual(ran(github));
   });
 });
 
-// INF-4496's fix 2 (the captain's "Let a passing phone retry clear the failed run it retried, so nobody reruns
+// An earlier task (the person's "Let a passing phone retry clear the failed run it retried, so nobody reruns
 // the whole failed job"): a rerun of a failed device job reads the passes its run's earlier attempts kept, so
-// its gate runs only the rest, and its pass turns that same run green. INF-5387's plan, piece 2: each dealt job keeps
+// its gate runs only the rest, and its pass turns that same run green. A plan, piece 2: each dealt job keeps
 // and restores its own, by its key.
 describe("a rerun of a failed phone job", () => {
   const steps = workflow.jobs[NATIVE_JOB].steps as (Step & { with?: Plain })[];
@@ -738,7 +738,7 @@ describe("a rerun of a failed phone job", () => {
   });
 });
 
-// Fix 2 of the phone queue review, the captain's "a request after a failed one keeps the parts that passed, when edits
+// Fix 2 of the phone queue review, the person's "a request after a failed one keeps the parts that passed, when edits
 // since reach none of them": every dealt job and the request itself keep their pass records where the branch's next
 // request downloads them, and that request hands them and the failed version to the chooser.
 describe("a phone request after a failed one", () => {
@@ -796,12 +796,12 @@ describe("a phone request after a failed one", () => {
   });
 });
 
-// INF-1343 (the captain's "Stop a failing pull request check at its first failed part" and
-// "Upload the 530 MB phone results only when a check fails"); since INF-2139 the early stop
-// belongs to a complete branch selection and its edited-part passes, and since INF-2811 to any
+// An earlier task (the person's "Stop a failing pull request check at its first failed part" and
+// "Upload the 530 MB phone results only when a check fails"); since an earlier task the early stop
+// belongs to a complete branch selection and its edited-part passes, and since an earlier task to any
 // request with edited-part passes, whose failed pass stops the later ones.
 describe("a failing phone check", () => {
-  // INF-5387's plan, piece 2: the chooser decides it, and the first failed job of such a request cancels the others.
+  // A plan, piece 2: the chooser decides it, and the first failed job of such a request cancels the others.
   it("stops at its first failed part for a complete selection or edited-part passes, and only then", () => {
     const gate = stepsThatRun(OFF).find(isGate) as Step;
     const native = workflow.jobs[NATIVE_JOB];
@@ -831,7 +831,7 @@ describe("a failing phone check", () => {
         names(stepsThatRun(virtualMac, failed, { recording }));
       expect(kept(false)).not.toContain(RESULTS);
       expect(kept(true)).toContain(RESULTS);
-      // INF-1066: the evidence export reads a recording run's clips from its results.
+      // The evidence export reads a recording run's clips from its results.
       expect(kept(false, "true")).toContain(RESULTS);
       for (const failed of [false, true])
         expect(kept(failed)).toEqual(
@@ -843,14 +843,14 @@ describe("a failing phone check", () => {
         );
     }
   });
-  // INF-2053: a full gate's live simulator logs, one per part and device, 1.5 to 17 MB each packed, took
+  // A full gate's live simulator logs, one per part and device, 1.5 to 17 MB each packed, took
   // phone-logs to 86 to 94 MB, past the app's 64 MiB artifact download, while every other
   // file in it came to 1.5 MiB. Each upload's paths are read as upload-artifact reads them,
   // every line a glob and a leading ! leaving out what it matches, against files real gates
   // kept: a failed full gate's (run 41145496442) and two failed parts' log readings (run 40937645392).
   it("keeps each part's simulator log in its own artifact and every other log with the small ones", () => {
     const temp = "/runner/temp";
-    // INF-2970's fix 1: each job names its artifacts for its key, its device or its dealt number (INF-5387's plan, piece 2).
+    // Each job names its artifacts for its key, its device or its dealt number (a plan, piece 2).
     const uploaded = (name: string, files: string[]) => {
       const step = (workflow.jobs[NATIVE_JOB].steps as (Step & { with?: Plain })[]).find(
         (each) =>
@@ -875,7 +875,7 @@ describe("a failing phone check", () => {
       ...(["iphone", "ipad"] as const).flatMap((device) =>
         PHONE_PARTS.map((part) => `${device}/${part.name}/simulator-live.log`),
       ),
-      // INF-2582: an edited part's further passes write folders beside its ordinary pass's.
+      // An edited part's further passes write folders beside its ordinary pass's.
       "ipad/talk-tasks-round-2/simulator-live.log",
       "iphone/talk-tasks-round-3/simulator-live.log",
     ];
@@ -899,7 +899,7 @@ describe("a failing phone check", () => {
       "iphone/talk-tasks-round-3/9-xcodebuild.log",
       "ipad/rest/phone.xcresult/Staging/1_Test/Diagnostics/HeyGMUITests-71653F01-C0E0-418C-AAA9-959D2FAC473C-Configuration-Test Scheme Action-Iteration-1/scheduling.log",
     ];
-    // INF-7181: a full gate's part work rides beside its part times, as docs/testing.md says the logs carry it; the
+    // A full gate's part work rides beside its part times, as docs/testing.md says the logs carry it; the
     // passes' own records and each part's work.json, which the full gate's records hold, stay out.
     const files = [
       ...commandLogs,
@@ -916,7 +916,7 @@ describe("a failing phone check", () => {
       "part-times.json",
       "part-work.json",
     ]);
-    // INF-2582: a release call of one device keeps that device's part times and work under its folder.
+    // A release call of one device keeps that device's part times and work under its folder.
     const deviceRecords = [
       "ipad/part-times.json",
       "iphone/part-times.json",
@@ -928,7 +928,7 @@ describe("a failing phone check", () => {
   });
 });
 
-// INF-663 (captain: "add a nightly phone check" on main): a run started on request checks
+// An earlier task (person: "add a nightly phone check" on main): a run started on request checks
 // both devices whatever changed, and every gate's failure reaches the run.
 describe("the phone check on request", () => {
   it("runs every part on a default request, and what the chooser keeps on an affected one", () => {
@@ -937,7 +937,7 @@ describe("the phone check on request", () => {
     expect(eligible(false)).toBe("false");
   });
   it("starts the device gate in each device's job and each dealt job", () => {
-    // INF-2970's fix 1: each device's job runs its own gate; INF-5387's plan, piece 2: so does each dealt job.
+    // Each device's job runs its own gate; a plan, piece 2: so does each dealt job.
     const matrices: Plain[] = [
       ...["ipad", "duo", "iphone", "every"].map((device) => ({ device, key: device })),
       ...FULL_JOBS,
@@ -957,7 +957,7 @@ describe("the phone check on request", () => {
       ),
     ).toEqual(["every", "ipad", "duo", "iphone"].map((device) => [{ device, key: device }]));
   });
-  // INF-6039's plan, part 1: only a dealt check's jobs share a build, the first job's, within their own run attempt; the
+  // A plan, part 1: only a dealt check's jobs share a build, the first job's, within their own run attempt; the
   // gate then decides whether it may use it (tests/phone-build.test.ts). A job dealt nothing builds in its gate.
   it("shares the first job's build with the other jobs of its own run attempt, and only in a dealt request", () => {
     const steps = workflow.jobs[NATIVE_JOB].steps as (Step & { with?: Plain })[];
@@ -1004,8 +1004,8 @@ describe("the phone check on request", () => {
   });
 });
 
-// INF-3205: a replacement proof of one device runs that device's passes alone at the branch's current version, with
-// the part selection it would have beside the other devices', and nothing else. INF-5387's plan, piece 2: the chooser
+// A replacement proof of one device runs that device's passes alone at the branch's current version, with
+// the part selection it would have beside the other devices', and nothing else. A plan, piece 2: the chooser
 // deals those passes into the request's jobs, so the selection is read where the chooser makes it.
 describe("a request that names one device", () => {
   const PLACEMENT = "Keep the chosen and left parts";
@@ -1084,20 +1084,20 @@ describe("a request that names one device", () => {
   });
 });
 
-// INF-1066: extracting a saved native scene capture uses Xcode, but starts no new device gate.
+// Extracting a saved native scene capture uses Xcode, but starts no new device gate.
 it("exports existing native evidence without starting simulators", () => {
   expect(eligible("", "40023566877")).toBe("false");
   expect(eligible("")).toBe("true");
 });
 
-// INF-1258: the captain picked touched parts only for crewmate requests, not PR/nightly gates.
+// The person picked touched parts only for helper requests, not PR/nightly gates.
 describe("affected request routing", () => {
   const request = (workflow.jobs.request.steps as Step[]).find(
     (step) => step.id === "request-select",
   )!;
   const gate = (workflow.jobs[NATIVE_JOB].steps as Step[]).find(isGate)!;
   it("accounts for affected, full and explicit requests without changing main", () => {
-    // INF-5387's plan, piece 2: the chooser deals every manual request's passes, named parts included.
+    // A plan, piece 2: the chooser deals every manual request's passes, named parts included.
     // Boolean inputs must remain BooleanData, not the truthy string "false".
     for (const [affected, parts] of [
       [true, ""],
@@ -1111,7 +1111,7 @@ describe("affected request routing", () => {
           inputs: { affected, parts },
         }),
       ).toBe(true);
-    // INF-2259: explicit diagnostic parts never silently become a complete verification request, even when they name
+    // Explicit diagnostic parts never silently become a complete verification request, even when they name
     // the whole live part table: they run no further pass and never stop early.
     const named = chooseRequest(EVERY_PART, [], { explicit: true, named: true });
     expect(requestPasses(named).every((pass) => pass.round === 1)).toBe(true);
@@ -1130,7 +1130,7 @@ describe("affected request routing", () => {
       { device: "iphone", part: "cards-form", round: 1 },
     ]);
   });
-  // INF-16773's fix 2: the chooser's package test job takes a phone Mac and its gate, names its suites to the gate and
+  // The chooser's package test job takes a phone Mac and its gate, names its suites to the gate and
   // builds and shares no app; a dealt job names none.
   it("starts the gate of a package test job with its suites and no shared build", () => {
     const job = packageTestJob(["HeyGMKitTests/PhoneWordsTests"]);
@@ -1151,7 +1151,7 @@ describe("affected request routing", () => {
     for (const step of SHARED_BUILD_STEPS) expect(ran).not.toContain(step);
     expect(ran).toContain(BOTH);
   });
-  // INF-2970's fix 1 with INF-2582's "iPhone only; iPad waits for the release check": no iPad pass is dealt when
+  // An earlier task with an earlier task's "iPhone only; iPad waits for the release check": no iPad pass is dealt when
   // every kept part runs on the iPhone alone.
   it("deals no iPad pass when the iPhone runs every kept part alone", () => {
     const reached = chooseRequest(["rest"], [{ part: "rest", distance: 1, why: "reached" }]);
@@ -1182,7 +1182,7 @@ describe("affected request routing", () => {
   });
 });
 
-// Fix 4 of the daily velocity review, the captain's "After a pass, let a phone request find its last pass itself":
+// Fix 4 of the daily velocity review, the person's "After a pass, let a phone request find its last pass itself":
 // only an affected request of the whole change on every device carries the title the finder looks for, and a branch
 // request that names no last pass hands the found one to the chooser.
 describe("a phone request's last pass", () => {
@@ -1231,10 +1231,10 @@ describe("a phone request's last pass", () => {
   });
 });
 
-// INF-2259: full ordinary coverage and exactly two further edited-test passes, at one workflow
-// version, never retries after a failure. INF-2582 direction A (the captain's "A: wait once and
+// Full ordinary coverage and exactly two further edited-test passes, at one workflow
+// version, never retries after a failure. An earlier task (the person's "A: wait once and
 // trim the soak"): both further passes run on the iPhone; scripts/phone-test-plan.ts orders the passes, and since
-// INF-5387's plan, piece 2, the chooser deals them into the request's jobs like any other pass.
+// a plan, piece 2, the chooser deals them into the request's jobs like any other pass.
 describe("complete-selection phone CI repeats", () => {
   it("runs no job on a phone Mac but the one native job", () => {
     const onPhoneMac = Object.entries(workflow.jobs as Record<string, { "runs-on": string }>)
@@ -1260,7 +1260,7 @@ describe("complete-selection phone CI repeats", () => {
   });
 });
 
-// Approved cut 4: the Linux request's jobs keep an empty request from taking a phone Mac. INF-5387's plan, piece 2:
+// Approved cut 4: the Linux request's jobs keep an empty request from taking a phone Mac. A plan, piece 2:
 // one job for each job the chooser dealt.
 it("uses the dealt jobs and skips native work when Linux selects none", () => {
   const native = workflow.jobs[NATIVE_JOB];
@@ -1272,18 +1272,18 @@ it("uses the dealt jobs and skips native work when Linux selects none", () => {
   expect(holds(native.if, { inputs: {}, needs: { request: { outputs: { jobs: "[]" } } } })).toBe(
     false,
   );
-  // A wait-clock or tool request deals nothing and runs every device in one job (INF-4241 piece 8).
+  // A wait-clock or tool request deals nothing and runs every device in one job.
   expect(workflowValue(native.strategy.matrix.include, { inputs: {}, needs: {} })).toEqual([
     { device: "every", key: "every" },
   ]);
 });
 
-// INF-7079's fix 1 (the captain's "When the phone places are full, start phone checks of one or two jobs before bigger
+// An earlier task (the person's "When the phone places are full, start phone checks of one or two jobs before bigger
 // ones"): the request job marks a check dealt into one or two jobs, whose jobs ask for the small phone queue.
 it("sends a check dealt into one or two jobs to the small phone queue and every other phone check to the phone queue", () => {
   const native = workflow.jobs[NATIVE_JOB];
   const queues = { phone: "mini-mac-phone", phone_small: "mini-mac-phone-small" };
-  // A branch request's inputs name no release (INF-7079's fix 4 owns the release call's queue).
+  // A branch request's inputs name no release (an earlier task owns the release call's queue).
   const placed = (needs: Plain, named: Record<string, string> = queues) =>
     workflowValue(native["runs-on"], {
       inputs: { release: false },
@@ -1326,7 +1326,7 @@ it("sends a check dealt into one or two jobs to the small phone queue and every 
   expect(placed({})).toBe("mini-mac-phone");
 });
 
-// The captain's "i want the full priority order to be respected, not just one urgent lane": a request names its task's
+// The person's "i want the full priority order to be respected, not just one urgent lane": a request names its task's
 // priority, and each priority but normal has its own twin of the phone and small phone queues.
 describe("a phone request's priority", () => {
   const queues = {
@@ -1397,8 +1397,8 @@ describe("a phone request's priority", () => {
   });
 });
 
-// Release calls inherit their caller's dispatch event, but must never run manual preselection. INF-7079's fix 5 (the
-// captain's "Split TestFlight's every-device phone check into jobs of about 20 minutes that run side by side, as branch
+// Release calls inherit their caller's dispatch event, but must never run manual preselection. An earlier task (the
+// person's "Split TestFlight's every-device phone check into jobs of about 20 minutes that run side by side, as branch
 // phone checks already are"): the call's own steps deal every part on every device into jobs instead
 // (tests/phone-release-dealing.test.ts runs them).
 describe("the phone release's call", () => {

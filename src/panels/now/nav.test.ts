@@ -35,8 +35,8 @@ describe("the Tasks list's stops", () => {
     expect(rovingKey([], null)).toBeNull();
   });
 
-  // INF-902: the task a row stands for moves to another group as its
-  // crewmate begins, finishes or puts up a card, under the keyboard's rest.
+  // The task a row stands for moves to another group as its
+  // helper begins, finishes or puts up a card, under the keyboard's rest.
   it("stay with a task that moves to another group: its row there, or the header of the closed group it moved into", () => {
     const queued: NavGroup = { group: "queued", open: true, collapsible: false, taskIds: ["q1"] };
     const resting = rowNavKey("q1");
@@ -63,7 +63,7 @@ describe("the Tasks list's stops", () => {
     expect(rovingKey(waiting, inTag)).toBe(rowNavKey("u2"));
   });
 
-  // INF-6803's plan, choice 1b: a folded tag group keeps its rows waiting on
+  // A plan, choice 1b: a folded tag group keeps its rows waiting on
   // you listed under its header, so the keyboard reaches them too.
   it("include a folded tag group's rows waiting on you, after its header", () => {
     const folded = nowNavItems([

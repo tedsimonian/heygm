@@ -334,7 +334,7 @@ describe("a computer that runs work seals its sign-ins under its own native cust
     expect(elsewhere.stateOf(HOST)).toBe("needs_reauth");
   });
 
-  it("moves into the home's Secrets once a first mate starts on the same computer", async () => {
+  it("moves into the home's Secrets once a GM starts on the same computer", async () => {
     const h = setup(keyHost("ghp_enterprise_key"));
     earlierFile(h.root, { token: "ghp_enterprise_key", scopes: [], login: "octo", createdAt: 1 });
     const lock = disposableCustody();
@@ -572,7 +572,7 @@ describe("a kept sign-in's renewal the host or Secrets cannot answer", () => {
   });
 });
 
-/** A renewing GitHub sign-in moved into the home's Secrets, as the home keeps one before its first mate leaves. */
+/** A renewing GitHub sign-in moved into the home's Secrets, as the home keeps one before its GM leaves. */
 async function keptAtHome(provider: ForgeSignInProvider) {
   const h = setup(provider);
   earlierFile(h.root, {
@@ -590,9 +590,9 @@ async function keptAtHome(provider: ForgeSignInProvider) {
   return { h, lock, home };
 }
 
-describe("before a first mate moves away, the home seals its Secrets-kept sign-ins for the computer's work", () => {
-  // INF-15617, from the captain's "start the sealing now": the computer a
-  // first mate leaves keeps working sign-ins, and the new home's Secrets
+describe("before a GM moves away, the home seals its Secrets-kept sign-ins for the computer's work", () => {
+  // From the person's "start the sealing now": the computer a
+  // GM leaves keeps working sign-ins, and the new home's Secrets
   // keeps no entry for them (docs/forge.md, "Where a sign-in is kept").
   it("leaves a seal the work half opens with the same lock, and no Secrets entry", async () => {
     const github = renewingGitHub({ token: "gho_from_file", refresh: "ghr_1" });
@@ -616,7 +616,7 @@ describe("before a first mate moves away, the home seals its Secrets-kept sign-i
     expect(token && github.live(token)).toBe(true);
   });
 
-  it("is taken back into one Secrets entry when the move fails and the first mate starts here again", async () => {
+  it("is taken back into one Secrets entry when the move fails and the GM starts here again", async () => {
     const github = renewingGitHub({ token: "gho_from_file", refresh: "ghr_1" });
     const { h, lock, home } = await keptAtHome(github.provider);
     await home.sealForLeaving(sealedSignInValues(lock));

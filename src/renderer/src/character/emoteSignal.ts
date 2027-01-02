@@ -1,4 +1,4 @@
-import type { FirstmateEmote } from "./machine";
+import type { GmEmote } from "./machine";
 import { characterRequested } from "./requests";
 
 // Side channel from the store's event stream to the character, as a module
@@ -6,7 +6,7 @@ import { characterRequested } from "./requests";
 // request an emote here and the character drains the queue on its next
 // animation frame, so no React re-render rides on a purely visual reaction.
 
-const pending: FirstmateEmote[] = [];
+const pending: GmEmote[] = [];
 let noticePending = false;
 let movePending = false;
 let stageClearedPending = false;
@@ -30,16 +30,16 @@ function cue(moment: CharacterCue): void {
 /**
  * Queue an emote request for the character (dropped if it piles up, and
  * once is enough: the same emote already waiting is not queued twice - a
- * crewmate's failed turn and its task's failure are one confusion).
+ * helper's failed turn and its task's failure are one confusion).
  */
-export function requestCharacterEmote(emote: FirstmateEmote): void {
+export function requestCharacterEmote(emote: GmEmote): void {
   if (emote === "celebrate") cue("celebrate");
   if (pending.length >= 4 || pending.includes(emote)) return;
   pending.push(emote);
   characterRequested();
 }
 
-export function takeCharacterEmote(): FirstmateEmote | undefined {
+export function takeCharacterEmote(): GmEmote | undefined {
   return pending.shift();
 }
 
@@ -74,9 +74,9 @@ export function takeCharacterMove(): boolean {
 }
 
 /**
- * The captain's own press in this window took the last card off the stage
+ * The person's own press in this window took the last card off the stage
  * (../app/stageCleared.ts): the character plays one fidget
- * (FirstmateMachine.stageCleared). Several before the next frame are one.
+ * (GmMachine.stageCleared). Several before the next frame are one.
  */
 export function requestStageClearedFidget(): void {
   stageClearedPending = true;

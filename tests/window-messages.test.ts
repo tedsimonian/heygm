@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { changedMessages } from "../scripts/window-messages.ts";
 
 /**
- * The guardrail INF-2625's plan puts before the window API's channels move
+ * The guardrail a plan puts before the window API's channels move
  * out of src/shared/ipc.ts: the journey chooser (scripts/window-messages.ts)
  * still sees a change to every channel the window asks, wherever its entry
  * is written. A chooser that missed an entry would choose no journey for a
@@ -20,7 +20,7 @@ describe("the window messages a change edits, on today's contract", () => {
     }
   };
   const channels = new Set<string>(Object.keys(invokeContract));
-  const entry = /^ {2}"((?:inf|fm):[^"]+)": \{/gm;
+  const entry = /^ {2}"((?:gm|gm):[^"]+)": \{/gm;
   const modules = (readdirSync(new URL("src/shared/", root), { recursive: true }) as string[])
     .map((path) => `src/shared/${path.split("\\").join("/")}`)
     .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
@@ -41,7 +41,7 @@ describe("the window messages a change edits, on today's contract", () => {
     const messages = changedMessages(modules, (file) => edited.get(file) ?? read(file), read);
     const preload = ["src/preload/api.ts", "src/preload/index.ts"].map(read).join("\n");
     const asked = new Set(
-      [...preload.matchAll(/invoke\(\s*"((?:inf|fm):[^"]+)"/g)].map((match) => match[1]),
+      [...preload.matchAll(/invoke\(\s*"((?:gm|gm):[^"]+)"/g)].map((match) => match[1]),
     );
     expect(asked.size).toBeGreaterThan(0);
     const found = new Set(messages.methods.values());

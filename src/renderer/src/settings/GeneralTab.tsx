@@ -65,13 +65,13 @@ export function PrivateDetailsRow() {
 }
 
 /**
- * The host-owned switch over the captain's panels (talk-to-personalize
+ * The host-owned switch over the person's panels (talk-to-personalize
  * Step 5): his own and, since one plugin vehicle (Phase A, A3a), the ones
  * he added. It is the ONE control that takes back the trust a panel runs
  * on: off, the core stops every one of them and the module behind it, in
  * one tick. It follows the core's push rather than its own state,
  * because a safe-mode boot writes the same row - which is why the row says
- * WHY they are off instead of reading as a setting the captain forgot.
+ * WHY they are off instead of reading as a setting the person forgot.
  */
 export function YourPanelsRow() {
   const save = useSettingSave(async () => (await window.heygm.settings.getPreferences()).panels);
@@ -124,17 +124,17 @@ export function YourPanelsRow() {
   );
 }
 
-export function firstmateModelKey(model: PiModelRefView): string {
+export function gmModelKey(model: PiModelRefView): string {
   return `${model.provider}/${model.id}`;
 }
 
 /** Provider catalog name and model id; never the raw provider id. */
-export function firstmateModelOptionLabel(
+export function gmModelOptionLabel(
   model: PiModelRefView,
   /** The name each model's Settings row gives it, by key; its id until those rows are read. */
   names?: ReadonlyMap<string, string>,
 ): string {
-  const label = names?.get(firstmateModelKey(model));
+  const label = names?.get(gmModelKey(model));
   const name = modelProviderName(model.provider);
   // "Claude Opus 5.5" names its provider already.
   if (label?.startsWith(`${name} `)) return label;
@@ -142,36 +142,35 @@ export function firstmateModelOptionLabel(
 }
 
 /**
- * The Firstmate picker uses the catalog's role gate; custom providers pass
+ * The GM picker uses the catalog's role gate; custom providers pass
  * it. A provider off for now lists no models, since the core runs none.
  */
-export function firstmateModelChoices(models: readonly PiModelRefView[]): PiModelRefView[] {
-  return models.filter((model) => catalogServesRole(model.provider, "firstmate"));
+export function gmModelChoices(models: readonly PiModelRefView[]): PiModelRefView[] {
+  return models.filter((model) => catalogServesRole(model.provider, "gm"));
 }
 
-export function firstmatePinIsOffered(
+export function gmPinIsOffered(
   chosen: PiModelRefView | null,
   choices: readonly PiModelRefView[],
 ): boolean {
   if (!chosen) return true;
-  const key = firstmateModelKey(chosen);
-  return choices.some((model) => firstmateModelKey(model) === key);
+  const key = gmModelKey(chosen);
+  return choices.some((model) => gmModelKey(model) === key);
 }
 
 /** Auto is empty string and always clears. A stranded pin stays selectable. */
-export function nextFirstmateModel(
+export function nextGmModel(
   value: string,
   chosen: PiModelRefView | null,
   choices: readonly PiModelRefView[],
 ): PiModelRefView | null {
   if (value === "") return null;
-  const pool =
-    chosen && !firstmatePinIsOffered(chosen, choices) ? [chosen, ...choices] : [...choices];
-  return pool.find((model) => firstmateModelKey(model) === value) ?? null;
+  const pool = chosen && !gmPinIsOffered(chosen, choices) ? [chosen, ...choices] : [...choices];
+  return pool.find((model) => gmModelKey(model) === value) ?? null;
 }
 
 /** How wide a settings row's dropdown may grow; its look is design/controls.css. */
-export const FIRSTMATE_SELECT_STYLE = {
+export const GM_SELECT_STYLE = {
   maxWidth: "calc(var(--space-9) * 3)",
 } as const;
 
@@ -193,16 +192,16 @@ export type ByNameModel = PiModelRefView & { label: string };
  * one of the offered unlisted models answers to, else nothing. A name no
  * subscription serves is never set.
  */
-export function firstmateModelByName(
+export function gmModelByName(
   value: string,
   byName: readonly ByNameModel[],
 ): PiModelRefView | null {
   const key = value.trim();
-  const match = byName.find((model) => firstmateModelKey(model) === key);
+  const match = byName.find((model) => gmModelKey(model) === key);
   return match ? { provider: match.provider, id: match.id } : null;
 }
 
-export function FirstmateModelSelect({
+export function GmModelSelect({
   chosen,
   available,
   byName = [],
@@ -227,10 +226,8 @@ export function FirstmateModelSelect({
 }) {
   const [naming, setNaming] = useState(false);
   const [draft, setDraft] = useState("");
-  const newest = firstmateModelChoices(available ?? []);
-  const older = modelsByProvider(
-    byName.filter((model) => catalogServesRole(model.provider, "firstmate")),
-  );
+  const newest = gmModelChoices(available ?? []);
+  const older = modelsByProvider(byName.filter((model) => catalogServesRole(model.provider, "gm")));
   const choices: PiModelRefView[] = [
     ...newest,
     ...older.flatMap(({ models }) =>
@@ -238,19 +235,19 @@ export function FirstmateModelSelect({
     ),
   ];
   const nameable = older.flatMap(({ models }) => (models.length > OLDER_IN_LIST ? models : []));
-  // "Cannot run Firstmate" is a verdict, not a loading state: until the
+  // "Cannot run GM" is a verdict, not a loading state: until the
   // list arrives the pin renders plainly rather than flashing the label.
-  const stranded = available !== null && chosen !== null && !firstmatePinIsOffered(chosen, choices);
+  const stranded = available !== null && chosen !== null && !gmPinIsOffered(chosen, choices);
   const pending = available === null && chosen !== null;
   // A model chosen by name is kept, so the next list read carries it; until
   // then it renders as itself rather than as a stranded pin.
   const namedPin =
-    chosen !== null && !firstmatePinIsOffered(chosen, choices)
-      ? nameable.some((model) => firstmateModelKey(model) === firstmateModelKey(chosen))
+    chosen !== null && !gmPinIsOffered(chosen, choices)
+      ? nameable.some((model) => gmModelKey(model) === gmModelKey(chosen))
       : false;
   if (naming) {
     const commit = () => {
-      const model = firstmateModelByName(draft, nameable);
+      const model = gmModelByName(draft, nameable);
       if (!model) return;
       onChange(model);
       setNaming(false);
@@ -264,12 +261,12 @@ export function FirstmateModelSelect({
           aria-label={m.settingsGeneralModelByNameLabel()}
           // i18n-exempt: a code sample of a model key
           placeholder="provider/model-id"
-          list="fm-firstmate-by-name"
+          list="gm-gm-by-name"
           value={draft}
           onChange={(event) => {
             setDraft(event.target.value);
             // A pick from the list is a whole key: take it at once.
-            const picked = firstmateModelByName(event.target.value, nameable);
+            const picked = gmModelByName(event.target.value, nameable);
             if (picked) {
               onChange(picked);
               setNaming(false);
@@ -286,9 +283,9 @@ export function FirstmateModelSelect({
           }}
           style={{ fontSize: "var(--text-sm)", padding: "var(--space-2) var(--space-3)" }}
         />
-        <datalist id="fm-firstmate-by-name">
+        <datalist id="gm-gm-by-name">
           {nameable.map((model) => (
-            <option key={firstmateModelKey(model)} value={firstmateModelKey(model)}>
+            <option key={gmModelKey(model)} value={gmModelKey(model)}>
               {model.label}
             </option>
           ))}
@@ -298,38 +295,34 @@ export function FirstmateModelSelect({
   }
   return (
     <select
-      aria-label={m.settingsGeneralFirstMateModel()}
+      aria-label={m.settingsGeneralGmModel()}
       disabled={disabled}
-      value={chosen ? firstmateModelKey(chosen) : ""}
+      value={chosen ? gmModelKey(chosen) : ""}
       onChange={(event) => {
         if (event.target.value === BY_NAME_VALUE) {
           setNaming(true);
           return;
         }
-        onChange(nextFirstmateModel(event.target.value, chosen, choices));
+        onChange(nextGmModel(event.target.value, chosen, choices));
       }}
-      style={FIRSTMATE_SELECT_STYLE}
+      style={GM_SELECT_STYLE}
     >
       <option value="">{m.settingsGeneralModelAuto()}</option>
       {stranded && chosen && !namedPin ? (
-        <option value={firstmateModelKey(chosen)}>
-          {m.settingsGeneralModelStranded({ model: firstmateModelOptionLabel(chosen, names) })}
+        <option value={gmModelKey(chosen)}>
+          {m.settingsGeneralModelStranded({ model: gmModelOptionLabel(chosen, names) })}
         </option>
       ) : null}
       {namedPin && chosen ? (
-        <option value={firstmateModelKey(chosen)}>
-          {firstmateModelOptionLabel(chosen, names)}
-        </option>
+        <option value={gmModelKey(chosen)}>{gmModelOptionLabel(chosen, names)}</option>
       ) : null}
       {pending && chosen ? (
-        <option value={firstmateModelKey(chosen)}>
-          {firstmateModelOptionLabel(chosen, names)}
-        </option>
+        <option value={gmModelKey(chosen)}>{gmModelOptionLabel(chosen, names)}</option>
       ) : null}
       <ModelGroups models={choices}>
         {(model) => (
-          <option key={firstmateModelKey(model)} value={firstmateModelKey(model)}>
-            {firstmateModelOptionLabel(model, names)}
+          <option key={gmModelKey(model)} value={gmModelKey(model)}>
+            {gmModelOptionLabel(model, names)}
           </option>
         )}
       </ModelGroups>
@@ -341,35 +334,35 @@ export function FirstmateModelSelect({
 }
 
 /**
- * Firstmate's account picker, when there is a choice, which sits beside the
- * model's in the same row (the captain, FI3-215): its select, the provider
+ * GM's account picker, when there is a choice, which sits beside the
+ * model's in the same row (the person): its select, the provider
  * it chooses within, and a refusal to show.
  */
-export type FirstmateAccountSlot = {
+export type GmAccountSlot = {
   select: ReactNode;
   providerName: string;
   error: string | null;
 };
 
-export function firstmateSeatDescription(providerName?: string): string {
+export function gmSeatDescription(providerName?: string): string {
   return providerName
     ? m.settingsGeneralModelAccountDescription({ provider: providerName })
     : m.settingsGeneralModelDescription();
 }
 
 /**
- * The fixed Firstmate model (captain decision Q2): one explicit pick, with
+ * The fixed GM model (person decision Q2): one explicit pick, with
  * a subscription-derived default the agent persists on first use - never
  * dynamic routing for the orchestrator's own turns. When there is an
  * account to choose, its picker is a second dropdown beside the model.
  */
-export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot } = {}) {
+export function GmModelRow({ account }: { account?: GmAccountSlot } = {}) {
   const [available, setAvailable] = useState<PiModelRefView[] | null>(null);
   const [byName, setByName] = useState<ByNameModel[]>([]);
   const [names, setNames] = useState<ReadonlyMap<string, string>>();
   // Auto is a saved choice too, so the saved value is boxed: null is "not read yet".
   const save = useSettingSave(async () => ({
-    model: await window.heygm.settings.getFirstmateModel(),
+    model: await window.heygm.settings.getGmModel(),
   }));
   const chosen = save.value?.model ?? null;
 
@@ -379,7 +372,7 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
       setNames(
         new Map(
           [...view.byName, ...view.models].map((model) => [
-            firstmateModelKey(model),
+            gmModelKey(model),
             modelDisplayName(model),
           ]),
         ),
@@ -405,7 +398,7 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
 
   const choose = (model: PiModelRefView | null) => {
     void save
-      .save(async () => ({ model: await window.heygm.settings.setFirstmateModel(model) }))
+      .save(async () => ({ model: await window.heygm.settings.setGmModel(model) }))
       .then((saved) => {
         if (!saved) return;
         // A model chosen by name is kept now, so it joins the listed choices.
@@ -415,7 +408,7 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
   };
 
   const model = (
-    <FirstmateModelSelect
+    <GmModelSelect
       chosen={chosen}
       available={available}
       byName={byName}
@@ -427,9 +420,9 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
   const error = [save.error, account?.error].filter(Boolean).join(" ");
   return (
     <SettingRow
-      id="firstmate-model"
-      title={account ? m.settingsGeneralFirstMateModelAccount() : m.settingsGeneralFirstMateModel()}
-      description={firstmateSeatDescription(account?.providerName)}
+      id="gm-model"
+      title={account ? m.settingsGeneralGmModelAccount() : m.settingsGeneralGmModel()}
+      description={gmSeatDescription(account?.providerName)}
       error={error || null}
       below={<MissingModelNote />}
       control={
@@ -552,7 +545,7 @@ export function DictationRow() {
 /**
  * Stop, beside HeyGM started by a command (docs/run.md, "Quit and
  * Stop"): quitting closes only the window, so this row is where the person
- * ends the first mate and crew. A first press arms it, as Purge does.
+ * ends the GM and studio. A first press arms it, as Purge does.
  */
 function StopCommandRow() {
   const [armed, setArmed] = useState(false);
@@ -799,7 +792,7 @@ export function PurgeRow() {
 export function VersionPage() {
   const thisMac = useShellStore((s) => s.thisMac);
   // On a computer that controls another, the GM's computer's update leads,
-  // and this computer only follows its version (INF-14651's plan).
+  // and this computer only follows its version (a plan).
   if (isView(thisMac) && thisMac.homeUpdates)
     return (
       <div data-settings-rows="">

@@ -9,15 +9,15 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-3830 piece 3 (done when: "A panel's title-row buttons draw beside its fold and work" and "A card a panel puts up
- * shows on Home"), which INF-10380's plan carries to Android as part android-panels: the phone keeps the desktop's rules
+ * An earlier task (done when: "A panel's title-row buttons draw beside its fold and work" and "A card a panel puts up
+ * shows on Home"), which a plan carries to Android as part android-panels: the phone keeps the desktop's rules
  * for a panel's header buttons and its cards (src/renderer/src/plugins/PanelHeaderButtons.tsx,
  * src/renderer/src/app/stackActions.ts `emitPanelCard`). The iPhone's `PhonePanelCardsTests`.
  */
 class PhonePanelCardsTest {
     @Before fun words() = EnglishWords.use()
 
-    /** A panel as the computer lists it (`inf:plugins:personal:list`), with the manifest keys a desk panel declares. */
+    /** A panel as the computer lists it (`gm:plugins:personal:list`), with the manifest keys a desk panel declares. */
     private fun desk(): PhonePanel = PhonePanelList.decode(json(mapOf("extensions" to listOf(mapOf(
         "id" to "desk", "source" to "personal", "by" to null, "title" to "Desk",
         "placement" to mapOf("x" to "right", "y" to "top"), "order" to 100, "size" to "content", "present" to true, "ownPresence" to false,
@@ -58,7 +58,7 @@ class PhonePanelCardsTest {
 
     /**
      * docs/i18n.md, "The app's own panels": a copy of an app panel's folder added from elsewhere reads its manifest's words
-     * as written, so the app words only the app's own panels, never a panel of the captain's that took one's ids.
+     * as written, so the app words only the app's own panels, never a panel of the person's that took one's ids.
      */
     @Test fun aCopyOfAnAppPanelKeepsItsOwnButtonNamesAndCardTitles() {
         val panel = PhonePanelList.decode(json(mapOf("extensions" to listOf(mapOf(
@@ -76,7 +76,7 @@ class PhonePanelCardsTest {
         assertEquals(listOf("Notes"), cards.entries.map { it.title })
     }
 
-    @Test fun aCardPutUpWithoutTheCaptainsTapWaitsMarkedNew() {
+    @Test fun aCardPutUpWithoutThePersonsTapWaitsMarkedNew() {
         val cards = PhonePanelCards()
         assertEquals(PhonePanelCards.Up("card-1", true), cards.emit("desk", card("view" to "note", "title" to "Asked"), front = true))
         assertEquals(PhonePanelCards.Up("card-2", false), cards.emit("desk", card("view" to "note", "title" to "Behind"), front = false))

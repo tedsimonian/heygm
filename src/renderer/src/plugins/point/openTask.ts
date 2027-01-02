@@ -23,7 +23,7 @@ export type OpenTaskOutcome = "card" | "record";
 
 /**
  * The named card forward while the stack still holds it; otherwise the
- * task's record at the front of the stack. `since` is the captain's
+ * task's record at the front of the stack. `since` is the person's
  * presses counted when he pointed (app/presses.ts): the card takes focus
  * only if he began none since.
  */
@@ -41,7 +41,7 @@ export function openTaskOn(
 }
 
 /**
- * A required action the captain put off with Not now, or one presented and
+ * A required action the person put off with Not now, or one presented and
  * since hidden (docs/task-record.md): its row stays under Waiting on you
  * with no open card, and the one typed show-card operation puts its card
  * up again, as the record's Show the card does. One still blocked by its

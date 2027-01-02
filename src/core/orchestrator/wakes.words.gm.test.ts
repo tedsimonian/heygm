@@ -1,0 +1,175 @@
+/**
+ * The words of the GM's wakes no family file beside this one holds,
+ * byte for byte (a plan, the wakes row; `tests/helpers/wakeWords.ts`
+ * says why): the person's own turn, a settle's outcome and a job past its
+ * bound. Each wake family's GM kinds are in
+ * `wakes.words.gm.<family>.test.ts`, and the helper's wakes in
+ * `wakes.words.helper.test.ts`.
+ */
+import {
+  type GmOtherWakeKind,
+  WAKE_PICTURE as PICTURE,
+  pinWakeWords,
+  WAKE_TASK as TASK,
+  type WordsCases,
+} from "../../../tests/helpers/wakeWords";
+
+const CASES: WordsCases<GmOtherWakeKind> = {
+  "job-bound": [
+    {
+      name: "its one wording",
+      wake: {
+        facts: {
+          kind: "job-bound",
+          task: TASK,
+          jobId: "j-9",
+          command: "pnpm vitest run src/core/orchestrator",
+          runMs: 7_560_000,
+        },
+      },
+      words:
+        '[gm-op] task 479823ee "Restructure the wakes file" has had a background job running for 2.1 hours: "pnpm vitest run src/core/orchestrator". It no longer counts as the task moving, so the idle ladder now watches the task; the job itself keeps running.',
+    },
+  ],
+  "check-back-bound": [
+    {
+      name: "its time still ahead",
+      wake: {
+        facts: {
+          kind: "check-back-bound",
+          task: TASK,
+          waitingFor: "the vendor's sandbox resets at 06:00",
+          setMs: 7_560_000,
+          dueMs: 5_400_000,
+        },
+      },
+      words:
+        '[gm-op] task 479823ee "Restructure the wakes file" has waited 2.1 hours on its helper\'s own check-back, with nothing of its running: "the vendor\'s sandbox resets at 06:00", due in 1h 30m. It no longer counts as the task moving, so the idle ladder now watches the task.',
+    },
+  ],
+  settled: [
+    {
+      name: "merged",
+      wake: {
+        facts: {
+          kind: "settled",
+          issuer: "person",
+          task: TASK,
+          chose: "merge",
+          outcome: "merged pull request #1061",
+        },
+      },
+      words:
+        '[gm-op] the user chose merge for task 479823ee "Restructure the wakes file"; the host settled it and the outcome was: merged pull request #1061',
+    },
+    {
+      name: "refused",
+      wake: {
+        facts: {
+          kind: "settled",
+          issuer: "person",
+          task: TASK,
+          chose: "merge",
+          outcome: "refused",
+          refusal: {
+            refused: "children-open",
+            task: { id: TASK.id, key: "HGM-2696", title: TASK.title },
+            tasks: [{ id: "c1d2e3f4", key: "HGM-2760", title: "Continue: split wakes.ts" }],
+            ways: [
+              {
+                label: "Close with its children planned",
+                tool: "settle_task",
+                args: { task_id: TASK.id, proceed_with_open: true },
+              },
+            ],
+            text: "HGM-2696 has open children.",
+          },
+        },
+      },
+      words:
+        '[gm-op] the user chose merge for task 479823ee "Restructure the wakes file"; the host settled it and the outcome was: refused\n```json\n{\n  "refused": "children-open",\n  "task": {\n    "id": "479823ee",\n    "key": "HGM-2696",\n    "title": "Restructure the wakes file"\n  },\n  "tasks": [\n    {\n      "id": "c1d2e3f4",\n      "key": "HGM-2760",\n      "title": "Continue: split wakes.ts"\n    }\n  ],\n  "ways": [\n    {\n      "label": "Close with its children planned",\n      "tool": "settle_task",\n      "args": {\n        "task_id": "479823ee",\n        "proceed_with_open": true\n      }\n    }\n  ],\n  "text": "HGM-2696 has open children."\n}\n```',
+    },
+  ],
+  "person-turn": [
+    {
+      name: "pictures dropped",
+      wake: {
+        facts: {
+          kind: "person-turn",
+          words: "Approve and build",
+          imagesDropped: true,
+          attachments: [PICTURE],
+          askId: "ask-9",
+        },
+      },
+      words:
+        "[user]\n\u2064Approve and build\u2064\n\n[image attachments could not be kept - ask to resend]",
+    },
+    {
+      name: "plain",
+      wake: {
+        facts: {
+          kind: "person-turn",
+          words: "What is left on the wakes split?",
+          imagesDropped: false,
+        },
+      },
+      words: "[user]\n\u2064What is left on the wakes split?\u2064",
+    },
+  ],
+  // Fix C of the stuck turn's investigation: a command that outlived its turn says what it answered.
+  "command-answered": [
+    {
+      name: "answered, with pictures left out",
+      wake: {
+        facts: {
+          kind: "command-answered",
+          key: "5f1c",
+          command: "heygm-task-axi list",
+          given: '{"status":"working"}',
+          asks: ["ask-9"],
+          outcome: "answered",
+          seconds: 194,
+          answer: "tasks: []",
+          pictures: 2,
+        },
+      },
+      words:
+        '[gm-op] The answer you were told to wait for: your command heygm-task-axi list, called with {"status":"working"}, answered after 194 seconds. It ran once; do not run it again for this answer.\ntasks: []\n(2 pictures of the answer could not be carried here.)',
+    },
+    {
+      name: "refused",
+      wake: {
+        facts: {
+          kind: "command-answered",
+          key: "5f1c",
+          command: "heygm-app-axi change project-batch-control",
+          given: '{"action":"project-batch-control"}',
+          asks: [],
+          outcome: "refused",
+          seconds: 1_187,
+          answer: "The line is empty.",
+        },
+      },
+      words:
+        '[gm-op] The answer you were told to wait for: your command heygm-app-axi change project-batch-control, called with {"action":"project-batch-control"}, was refused after 1187 seconds. It ran once; do not run it again for this answer.\nThe line is empty.',
+    },
+    {
+      name: "lost when the app closed",
+      wake: {
+        facts: {
+          kind: "command-answered",
+          key: "5f1c",
+          command: "heygm-app-axi change project-batch-control",
+          given: '{"action":"project-batch-control"}',
+          asks: [],
+          outcome: "lost",
+        },
+      },
+      words:
+        '[gm-op] HeyGM closed before your command heygm-app-axi change project-batch-control, called with {"action":"project-batch-control"}, answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.',
+    },
+  ],
+};
+
+pinWakeWords("the GM's other wakes, byte for byte", CASES);

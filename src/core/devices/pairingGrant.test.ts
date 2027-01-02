@@ -11,7 +11,7 @@ import { DevicePairing } from "./pairing";
 
 /**
  * Choosing what a computer can do as it is added (docs/devices.md,
- * "Choosing what it can do"; INF-9920's spec, part 2: "the first mate's
+ * "Choosing what it can do"; an earlier task's spec, part 2: "the GM's
  * computer keeps answers with the link so a join never grants more than the
  * form allowed"), on the real pairing with its files on disk.
  */

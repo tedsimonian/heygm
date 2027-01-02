@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { withoutAwsEnvironment } from "./awsEnvironment";
 
-it("keeps inherited AWS sign-ins out of non-Bedrock launch environments (INF-3451)", () => {
+it("keeps inherited AWS sign-ins out of non-Bedrock launch environments", () => {
   const env = {
     AWS_PROFILE: "example",
     aws_region: "us-west-2",

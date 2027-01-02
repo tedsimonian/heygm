@@ -5,15 +5,15 @@ extension PhoneJourney {
     /// The approved plan's "one card per automation run" (docs/automation.md, "A run's card"): a rule's runs show one
     /// card whose rows are the questions its tasks ask, and the phone draws it and sends its picks as the Mac does.
     /// Data: the phone home's `run-card`, one rule's run card on the test home's real core with three rows, each asked by
-    /// a scripted crewmate whether to close an issue as a duplicate, keep it open or ask its reporter, the crew's pick
+    /// a scripted helper whether to close an issue as a duplicate, keep it open or ask its reporter, the studio's pick
     /// Close it; then
     /// `run-card-leave` closes the first row's task and `run-card-revise` revises the last row's own card. The phone
     /// picks a different answer on each of the last two rows, so a pick moved to another row shows. Completion: the
     /// phone draws every row's question; after each step every row shows, and the computer's draft holds, exactly that
     /// row's own pick; the second row's pick stays on it once the first row has left; the last row's pick clears once
     /// that row's own card changed; and Send my picks answers each remaining row's own card with its pick, which its
-    /// task keeps as the captain's words and its crewmate is told. It fails when the phone loses a row, shows or sends a
-    /// pick on another row, keeps a pick made on words that changed, or its send is refused or never reaches a crewmate.
+    /// task keeps as the person's words and its helper is told. It fails when the phone loses a row, shows or sends a
+    /// pick on another row, keeps a pick made on words that changed, or its send is refused or never reaches a helper.
     func testRunCard() async throws {
         try await launchJoined()
         let fixture = try await home("run-card")
@@ -29,15 +29,15 @@ extension PhoneJourney {
             XCTAssertTrue(app.webViews.staticTexts[question].firstMatch.waitForPresence(timeout: 10),
                           "The run card on the phone does not draw the row asking \"\(question)\"\n\(app.debugDescription)")
         }
-        try await picks([nil, nil, nil], drafted: "501.crew_502.crew_503.crew")
+        try await picks([nil, nil, nil], drafted: "501.studio_502.studio_503.studio")
         picture("run-card-rows")
 
-        // Keep the second issue open and ask the third's reporter; the first row keeps the crew's pick.
+        // Keep the second issue open and ask the third's reporter; the first row keeps the studio's pick.
         for (label, row) in [(keep, 1), (ask, 2)] {
             let choice = app.webViews.staticTexts.matching(NSPredicate(format: "label == %@", label)).element(boundBy: row)
             reveal(choice); tapOnPhone(choice)
         }
-        try await picks([nil, keep, ask], drafted: "501.crew_502.keep_503.ask")
+        try await picks([nil, keep, ask], drafted: "501.studio_502.keep_503.ask")
         picture("run-card-picked")
 
         _ = try await home("run-card-leave")
@@ -49,7 +49,7 @@ extension PhoneJourney {
         _ = try await home("run-card-revise")
         XCTAssertTrue(app.webViews.staticTexts[revised].firstMatch.waitForPresence(timeout: 15),
                       "The last row never drew its card's new words\n\(app.debugDescription)")
-        try await picks([keep, nil], drafted: "502.keep_503.crew")
+        try await picks([keep, nil], drafted: "502.keep_503.studio")
         picture("run-card-after-a-row-changed")
 
         let send = app.buttons["card-action-send"]
@@ -66,21 +66,21 @@ extension PhoneJourney {
         let input = { (issue: Int) in rows[issue]?["input"] as? [String] ?? [] }
         XCTAssertNil(chosen(501), "The row whose task closed was answered")
         XCTAssertEqual(heard(501), [], "The task that closed heard a choice")
-        XCTAssertEqual(input(501), [], "The crewmate whose task closed was told a choice")
+        XCTAssertEqual(input(501), [], "The helper whose task closed was told a choice")
         XCTAssertEqual(chosen(502), "keep", "The second row's pick did not stay on its row after the first row left")
         XCTAssertTrue(heard(502).count == 1 && heard(502)[0].contains("\"\(keep)\""),
                       "The second row's task did not hear Keep it open: \(heard(502))")
-        XCTAssertEqual(input(502), ["keep"], "The second row's crewmate was not told Keep it open alone")
-        XCTAssertEqual(chosen(503), "close", "The last row sent a pick made before its own card changed, not the crew's pick")
+        XCTAssertEqual(input(502), ["keep"], "The second row's helper was not told Keep it open alone")
+        XCTAssertEqual(chosen(503), "close", "The last row sent a pick made before its own card changed, not the studio's pick")
         XCTAssertTrue(heard(503).count == 1 && heard(503)[0].contains("\"Close it\""),
-                      "The last row's task did not hear the crew's pick: \(heard(503))")
-        XCTAssertEqual(input(503), ["close"], "The last row's crewmate was not told the crew's pick alone")
+                      "The last row's task did not hear the studio's pick: \(heard(503))")
+        XCTAssertEqual(input(503), ["close"], "The last row's helper was not told the studio's pick alone")
     }
 
     /// The run card's choices as the phone shows them: WebKit offers each choice as an element named by its label whose
-    /// value reads 1 once picked, and the crew's pick as the one tagged Default, which stays unpicked until the captain
+    /// value reads 1 once picked, and the studio's pick as the one tagged Default, which stays unpicked until the person
     /// picks it. Every drawn row shows its card's three choices in its card's order and nothing else, and its picked
-    /// choices are exactly the one named for it, none for the crew's. Then the computer's draft of the card holds
+    /// choices are exactly the one named for it, none for the studio's. Then the computer's draft of the card holds
     /// `drafted` (`run-card-picks-<drafted>` in tests/helpers/phoneRunCard.ts), which the phone saved from that form.
     private func picks(_ shown: [String?], drafted: String) async throws {
         let order = ["Keep it open", "Ask the reporter", "Close it Default"]

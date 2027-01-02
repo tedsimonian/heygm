@@ -23,7 +23,7 @@ const project = (name: string, cost: number) => ({
 const week = {
   total: spent(10),
   where: {
-    firstmate: spent(1),
+    gm: spent(1),
     projects: [
       project("Little Ferry", 2),
       project("Moth Post", 4),

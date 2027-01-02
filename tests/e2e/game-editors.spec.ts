@@ -10,7 +10,7 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 /**
  * A game's own systems on their editors (docs/game-editors.md): the person opens
  * an editor, changes a power and a passive tree by mouse and keyboard, and the
- * game's own files hold the change; the crewmate at work hears it.
+ * game's own files hold the change; the helper at work hears it.
  */
 const shots = process.env.HEYGM_GAME_EDITORS_SHOTS;
 const picture = async (page: Page, name: string) => {
@@ -113,7 +113,7 @@ const FILES = {
   },
 };
 
-test("a change on an editor is a change in the game, and the crewmate at work hears it", async () => {
+test("a change on an editor is a change in the game, and the helper at work hears it", async () => {
   test.setTimeout(150_000);
   const launched = await launchApp({ withMockProvider: true, scenarios: [gameEditors] });
   try {
@@ -144,7 +144,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
     git("add", ".");
     git("-c", "user.name=T", "-c", "user.email=t@example.invalid", "commit", "-qm", "game");
 
-    await test.step("a crewmate starts to work on the game", async () => {
+    await test.step("a helper starts to work on the game", async () => {
       await page.evaluate(async () => {
         const repo = (await window.heygm.repos.list()).find(({ name }) => name === "moth-post");
         await window.heygm.game.firstVersion(repo?.id ?? "");
@@ -343,7 +343,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
       expect(readFileSync(join(folder, "data/tree.json"), "utf8")).toBe(kept);
     });
 
-    await test.step("the crewmate hears it, and the game's history keeps it", async () => {
+    await test.step("the helper hears it, and the game's history keeps it", async () => {
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-editors-screen]")).toBeHidden();
       await expect

@@ -8,12 +8,12 @@ const CARD_ID = "card-find";
 type Input = { title: string; body: string; question: string };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * The first mate's decision the card-find journey finds in: a body long
- * enough to scroll, its last match in a folded section, and the captain's
- * question in its thread, before the first mate's answer comes.
+ * The GM's decision the card-find journey finds in: a body long
+ * enough to scroll, its last match in a folded section, and the person's
+ * question in its thread, before the GM's answer comes.
  */
 export default function seed(userDataDir: string, { title, body, question }: Input): void {
   const db = openDatabase(userDataDir);
@@ -21,8 +21,8 @@ export default function seed(userDataDir: string, { title, body, question }: Inp
     const cards = new CardStore(db);
     cards.upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title,
       body,
@@ -33,7 +33,7 @@ export default function seed(userDataDir: string, { title, body, question }: Inp
         { id: "go", label: "Approve", variant: "primary", default: true },
       ],
     });
-    cards.appendMessage({ cardId: CARD_ID, who: "captain", text: question });
+    cards.appendMessage({ cardId: CARD_ID, who: "person", text: question });
   } finally {
     db.close();
   }

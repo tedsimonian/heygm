@@ -1,13 +1,13 @@
-import type { CrewApproval } from "@shared/approvalMode";
-import type { FmEvent } from "@shared/events";
+import type { StudioApproval } from "@shared/approvalMode";
+import type { GmEvent } from "@shared/events";
 import { said } from "@shared/i18n/said";
 import { MODEL_WAIT, type PlacementWait, placementUseOnWait } from "@shared/placement";
 import { parseAccountKey } from "../placed/placedAccounts";
 import type { RouteResult } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewCore } from "./crewCore";
-import type { TaskRuntime } from "./crewRuntime";
+import type { StudioCore } from "./studioCore";
+import type { TaskRuntime } from "./studioRuntime";
 
 /**
  * The wait a task says when Use on (docs/subscriptions-tab.md, "Use on")
@@ -18,7 +18,7 @@ import type { TaskRuntime } from "./crewRuntime";
  * project to name.
  */
 export function limitWaitFor(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
   routed: Pick<RouteResult, "useOnOnly"> | undefined,
 ): PlacementWait | undefined {
@@ -28,7 +28,7 @@ export function limitWaitFor(
 }
 
 function projectName(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
 ): string | null {
   const name = record.repoId ? core.options.repos.projectOf(record.repoId)?.name : undefined;
@@ -37,7 +37,7 @@ function projectName(
 
 /** A task no model serves, not yet running, held by `heldForUseOn` when Use on left it none. */
 export function heldWithNoModel(
-  core: CrewCore,
+  core: StudioCore,
   before: TaskRecord,
   routed: Pick<RouteResult, "useOnOnly" | "choice"> | undefined,
   ignoreAsk: boolean,
@@ -53,7 +53,7 @@ export function heldWithNoModel(
  * attempt cleared its wait, which says whether this wait was already said.
  */
 export function heldForUseOn(
-  core: CrewCore,
+  core: StudioCore,
   before: TaskRecord,
   routed: Pick<RouteResult, "useOnOnly">,
   ignoreAsk: boolean,
@@ -64,7 +64,7 @@ export function heldForUseOn(
   if (before.shape?.placement_wait?.words === wait.words)
     core.options.tasks.placement.setPlacementWait(before.id, wait);
   else core.placement.sayAutomaticWait(before, wait);
-  core.facts.broadcastCrewCounts();
+  core.facts.broadcastStudioCounts();
   return true;
 }
 
@@ -75,7 +75,7 @@ export function heldForUseOn(
  * at its next turn and its next reopen, never only at its next start.
  */
 export function boundLeftOut(
-  core: Pick<CrewCore, "options" | "ladder" | "facts">,
+  core: Pick<StudioCore, "options" | "ladder" | "facts">,
   taskId: string,
   accountId: string | undefined,
 ): boolean {
@@ -83,7 +83,7 @@ export function boundLeftOut(
 }
 
 /**
- * Whether the crew's approval where the task runs no longer fits its open
+ * Whether the studio's approval where the task runs no longer fits its open
  * conversation (docs/managed-policy.md, "Approval modes"): a conversation
  * started under another mode or other review rules keeps them in its
  * instructions, and a Claude conversation in its client's mode too, until it
@@ -93,26 +93,26 @@ export function boundLeftOut(
  * starts under the approval as it is now.
  */
 export function approvalLeftOut(
-  core: Pick<CrewCore, "options" | "facts">,
+  core: Pick<StudioCore, "options" | "facts">,
   task: Pick<TaskRuntime, "id" | "backend" | "openedApproval">,
 ): boolean {
-  const approval = core.options.crewApproval;
+  const approval = core.options.studioApproval;
   if (!approval || !task.backend) return false;
   const now = approval(core.facts.machineOf(task.id));
   return task.openedApproval !== undefined && task.openedApproval !== JSON.stringify(now);
 }
 
 /**
- * The crew's approval a conversation opens under, for its instructions and
+ * The studio's approval a conversation opens under, for its instructions and
  * its client; it is recorded so a later change lets the conversation go
  * (`approvalLeftOut`).
  */
 export function openUnderApproval(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   task: Pick<TaskRuntime, "openedApproval">,
   machineId: string,
-): CrewApproval | undefined {
-  const opened = core.options.crewApproval?.(machineId);
+): StudioApproval | undefined {
+  const opened = core.options.studioApproval?.(machineId);
   task.openedApproval = opened ? JSON.stringify(opened) : undefined;
   return opened;
 }
@@ -126,7 +126,7 @@ export function openUnderApproval(
  * (`bindHere`).
  */
 export function accountLeftOut(
-  core: Pick<CrewCore, "options" | "facts">,
+  core: Pick<StudioCore, "options" | "facts">,
   taskId: string,
   accountId: string | undefined,
 ): boolean {
@@ -138,7 +138,7 @@ export function accountLeftOut(
 
 /** The wait a reopen says when `boundLeftOut`: the Use on wait naming its project, or the model wait. */
 export function boundLeftOutWait(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
 ): PlacementWait {
   const project = projectName(core, record);
@@ -147,12 +147,12 @@ export function boundLeftOutWait(
 
 /** The feed line a conversation that lets go for `boundLeftOut` says once, naming its wait. */
 export function boundLeftOutNote(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
-): FmEvent {
+): GmEvent {
   const wait = boundLeftOutWait(core, record);
   return {
-    type: "firstmate_note",
+    type: "gm_note",
     taskId: record.id,
     text: `"${record.title}": ${wait.words}`,
     ...(wait.said ? { said: said("placeTaskWait", { title: record.title, wait: wait.said }) } : {}),
@@ -161,7 +161,7 @@ export function boundLeftOutNote(
 
 /** Says a let-go task's Use on wait (`releaseLeftOut`) once, when its reopen finds no allowed account. */
 export function sayLeftOutOnce(
-  core: Pick<CrewCore, "options" | "sessions" | "moves">,
+  core: Pick<StudioCore, "options" | "sessions" | "moves">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
 ): void {
   if (core.sessions.leftOutUnsaid.delete(record.id) && core.moves.firstUseOnWait(record.id))
@@ -173,16 +173,16 @@ export function sayLeftOutOnce(
  * this home (`boundLeftOut`) or the computer holding it (`UseOnRefusal`) read
  * that, so no turn goes to it again: the lane's reopen binds an allowed
  * account or waits. Letting go says nothing yet: the wait is said once that
- * reopen finds no allowed account (`CrewSessions.leftOutUnsaid`).
+ * reopen finds no allowed account (`StudioSessions.leftOutUnsaid`).
  */
-export function releaseLeftOut(core: CrewCore, task: TaskRuntime): void {
+export function releaseLeftOut(core: StudioCore, task: TaskRuntime): void {
   core.sessions.releaseSession(task);
   if (core.tasks.get(task.id) === task) core.tasks.delete(task.id);
   core.sessions.leftOutUnsaid.add(task.id);
 }
 
 /** Ends the turn with its words unspent, as an unopened conversation's, then lets go (`releaseLeftOut`). */
-export function endTurnLeftOut(core: CrewCore, task: TaskRuntime): void {
+export function endTurnLeftOut(core: StudioCore, task: TaskRuntime): void {
   task.turn.hold({ unstarted: true, notOpen: true });
   releaseLeftOut(core, task);
 }

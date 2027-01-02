@@ -15,9 +15,9 @@ import { type AutomationOrigin, runSelector, type SavedOrigin, sameRun } from ".
 import type { TaskService } from "../tasks/taskService";
 
 /**
- * The capture guarantee (task-system design section 6, captain requirement
- * 1 and decision D1): every captain ask lands in a task. The row is opened
- * before the Firstmate turn runs; the agent's own tool calls select the
+ * The capture guarantee (task-system design section 6, person requirement
+ * 1 and decision D1): every person ask lands in a task. The row is opened
+ * before the GM turn runs; the agent's own tool calls select the
  * message they address per action, or no message for unrelated operational
  * work (attach first - an ask about existing work lands on that work).
  * At turn end the HOST attaches whatever is still loose: to the hinted
@@ -31,9 +31,9 @@ import type { TaskService } from "../tasks/taskService";
  * words wait for a retry stays open for the turn that serves them again. A
  * turn a quit or crash cut is closed at the next boot the same way, marked
  * failed, apart from a message whose words still wait on the lane.
- * Operational [fm-op] wakes open no ask and get no fallback - their tool
+ * Operational [gm-op] wakes open no ask and get no fallback - their tool
  * calls still write the task-side records (a decision task, an answered
- * event), they just have no captain words to attach.
+ * event), they just have no person words to attach.
  *
  * `attachedVia` is the attribution-quality signal: `tool:<name>` means the
  * agent found the task; `host:fallback` means the floor held. The share of
@@ -43,7 +43,7 @@ import type { TaskService } from "../tasks/taskService";
 export type OpenTurnAsk = {
   text: string;
   receipt?: string;
-  captainText?: string | undefined;
+  personText?: string | undefined;
   images?: AskImage[];
   /** The message's own copies of its pictures, kept when it was accepted. */
   attachments?: AttachmentRef[] | undefined;
@@ -51,11 +51,11 @@ export type OpenTurnAsk = {
   hintTaskId?: string | undefined;
   /** The message this one sends again (Ask again on the answer-delivery notice). */
   retryOf?: string | undefined;
-  /** The card the message was typed under and its line there (INF-6115 piece 3). */
+  /** The card the message was typed under and its line there. */
   typedUnder?: AskTypedUnder | undefined;
   /** The message this one replaces, taken back as this one is saved. */
   correctionOf?: string | undefined;
-  /** Spoken on a call with the first mate (docs/live-voice.md). */
+  /** Spoken on a call with the GM (docs/live-voice.md). */
   spoken?: true | undefined;
   /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). */
   callTurn?: string | undefined;
@@ -94,8 +94,8 @@ export function askTitle(text: string, images: AskImage[] = []): string {
 }
 
 /**
- * An automation run, card click or crewmate report a turn has read, as the
- * origin a task it files or starts saves (INF-2326). `refs` are the names
+ * An automation run, card click or helper report a turn has read, as the
+ * origin a task it files or starts saves. `refs` are the names
  * an action may declare it by: the automation's id, the card's id, the
  * reporting task's id and key.
  */
@@ -127,15 +127,15 @@ export class AskCapture {
     private readonly readOrigins: () => readonly TurnOrigin[] = () => [],
     /**
      * The card choices the running turn's context listed in
-     * `captain_resolutions`: nameable with `origin`, never read as a source,
+     * `person_resolutions`: nameable with `origin`, never read as a source,
      * so none is the default origin, counted beside a run or refused beside
-     * a steer (INF-14715).
+     * a steer.
      */
     private readonly toldChoices: () => readonly TurnOrigin[] = () => [],
   ) {}
 
   /**
-   * A captain turn begins: open its ask before anything runs. The new ask
+   * A person turn begins: open its ask before anything runs. The new ask
    * is the current one from this moment, so a steer mid-turn re-points the
    * turn's later tool calls at the words that caused them.
    */
@@ -145,7 +145,7 @@ export class AskCapture {
       id: randomUUID().slice(0, 8),
       text: input.text,
       ...(input.receipt !== undefined ? { receipt: input.receipt } : {}),
-      captainText: input.captainText,
+      personText: input.personText,
       messageFiles: input.messageFiles ?? [],
       images: input.images ?? [],
       ...(input.attachments?.length ? { attachments: input.attachments } : {}),
@@ -161,7 +161,7 @@ export class AskCapture {
   }
 
   /**
-   * A turn starts running (a captain prompt or an inbox drain): adopt every
+   * A turn starts running (a person prompt or an inbox drain): adopt every
    * still-open ask as its scope, the latest one current. A drain with no
    * open ask is an operational wake and attaches nothing.
    */
@@ -207,7 +207,7 @@ export class AskCapture {
    * (`./turnSources`): the messages it named with `ask_id`, the run, click
    * or report it named with `origin`, or neither, when it left the source
    * to the turn (`omitted`) or declared work that answers none of the
-   * captain's messages. Undefined outside every action's pin.
+   * person's messages. Undefined outside every action's pin.
    */
   actionSource():
     | { messages: readonly string[]; origin?: TurnOrigin; omitted: boolean }
@@ -223,8 +223,8 @@ export class AskCapture {
 
   /**
    * The messages the running action named with `ask_id`, empty when it named
-   * none: what it shows or writes is recorded for those messages alone
-   * (INF-6115), each of them when one answer answers several (INF-6769).
+   * none: what it shows or writes is recorded for those messages alone,
+   * each of them when one answer answers several.
    */
   namedAsks(): readonly string[] {
     const scope = this.actionAsk.getStore();
@@ -233,8 +233,8 @@ export class AskCapture {
 
   /**
    * The messages the running action's delivery is saved for: those it named;
-   * none when it gives `ask_id` "" (INF-8248) or names an origin and no
-   * message (INF-8162), since that work answers none of the captain's
+   * none when it gives `ask_id` "" or names an origin and no
+   * message, since that work answers none of the person's
    * messages; and every one `read` only when it left its source to the turn,
    * or runs outside every action's pin.
    */
@@ -247,7 +247,7 @@ export class AskCapture {
 
   /**
    * Run a turn outside every action's pin. Work an action starts - a
-   * crewmate's run, its report, the wake turn that report drains - goes on
+   * helper's run, its report, the wake turn that report drains - goes on
    * in that action's async context, so without this a later turn's tools
    * would read the earlier action's message as theirs and leave the
    * message they serve to the fallback.
@@ -258,7 +258,7 @@ export class AskCapture {
 
   /**
    * The automation run a read origin stands for: an automation run itself,
-   * or the run a word-less report's task keeps (INF-7712 part 1), whose
+   * or the run a word-less report's task keeps, whose
    * work answers that run though its origin stays the report.
    */
   private runOf(origin: SavedOrigin): AutomationOrigin | undefined {
@@ -272,7 +272,7 @@ export class AskCapture {
    * The read automation run, click or report an action names, else a card
    * choice the turn was told of, or undefined when it names none of them, or
    * a rule id that another read run of that rule, a report's included, also
-   * stands for: the host never picks one of them (INF-7712 part 1).
+   * stands for: the host never picks one of them.
    */
   readOrigin(ref: string): TurnOrigin | undefined {
     const read = this.readOrigins();
@@ -294,8 +294,8 @@ export class AskCapture {
    * The automation runs this turn read, word-less reports' runs included,
    * when they are more than one. A task filed or started without naming one
    * of them saves no origin, so it would lose its automation, that run's
-   * history and the notes its rule hands the crewmate; the filing tools
-   * refuse it instead (INF-6250's finding 5).
+   * history and the notes its rule hands the helper; the filing tools
+   * refuse it instead.
    */
   severalRuns(): AutomationOrigin[] {
     const runs = this.readOrigins().flatMap(({ origin }) => {
@@ -328,7 +328,7 @@ export class AskCapture {
     return [...names].map(([id, run]) => ({ id, run }));
   }
 
-  /** Whether this turn read any automation run, card choice or crewmate report. */
+  /** Whether this turn read any automation run, card choice or helper report. */
   hasReadOrigins(): boolean {
     return this.readOrigins().length > 0;
   }
@@ -372,10 +372,10 @@ export class AskCapture {
   }
 
   /**
-   * The origin a task filed or started without a message of the captain's
+   * The origin a task filed or started without a message of the person's
    * saves: the one the action named, else the one the turn read when it
-   * read exactly one; with several and none named, none (INF-2326: the
-   * first mate names which, and the host never guesses).
+   * read exactly one; with several and none named, none (the
+   * GM names which, and the host never guesses).
    */
   private actionOrigin(): SavedOrigin | undefined {
     const named = this.actionAsk.getStore()?.origin;
@@ -384,7 +384,7 @@ export class AskCapture {
     if (read.length === 1) return read[0]?.origin;
     // Several reads that all stand for one run, such as the run, a notice
     // about work it led to and a report of such work, answer that run; one
-    // report among them is kept as the origin, its run beside it (INF-7712
+    // report among them is kept as the origin, its run beside it (an earlier task
     // part 1).
     const runs = read.map(({ origin }) => this.runOf(origin));
     const first = runs[0];
@@ -396,7 +396,7 @@ export class AskCapture {
 
   /**
    * The origin a task this action starts will save (`attach`), known before
-   * the task exists: none while a message of the captain's is the action's.
+   * the task exists: none while a message of the person's is the action's.
    * Its start saves it first, so the brief minted at dispatch reads it.
    */
   startOrigin(): SavedOrigin | undefined {
@@ -485,8 +485,8 @@ export class AskCapture {
     const ask = this.current();
     if (!this.tasks.get(taskId)) return false;
     if (!ask) {
-      // Work filed or started with no message of the captain's keeps the
-      // automation run, click or report it answered (INF-2326).
+      // Work filed or started with no message of the person's keeps the
+      // automation run, click or report it answered.
       const origin = starts ? this.actionOrigin() : undefined;
       if (origin) this.tasks.capture.saveOrigin(taskId, origin);
       return false;

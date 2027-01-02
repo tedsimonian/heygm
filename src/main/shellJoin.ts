@@ -1,6 +1,6 @@
 import { thisDeviceUser } from "@core/devices/deviceUser";
 import { PairRefusedError } from "@core/devices/dial";
-import type { FirstMates } from "@core/devices/firstMates";
+import type { Gms } from "@core/devices/gms";
 import { hostPlatform, hostPlatformProfile } from "@core/platform";
 import {
   type DeviceGrant,
@@ -37,7 +37,7 @@ export type ShellJoinsHost = {
    */
   switching: Promise<void> | null;
   now: () => number;
-  firstMates: FirstMates;
+  gms: Gms;
   workGrant: WorkGrant;
   tailscale: ShellTailscale;
   dispatch: <C extends CoreInvokeChannel>(
@@ -50,14 +50,14 @@ export type ShellJoinsHost = {
 };
 
 /**
- * Joining another computer's first mate: with a pasted link, by its address,
+ * Joining another computer's GM: with a pasted link, by its address,
  * or following along once that computer added this one (docs/view.md,
  * "Joining by its address" and "A Mac that runs work"; docs/run.md, "Joining
  * another computer"). The shell keeps what this app is and every switch;
  * this reads them, and claims a switch only while a link is spent.
  */
 export class ShellJoins {
-  /** The link Join by its address asked for, held in memory until the captain's yes or Cancel. */
+  /** The link Join by its address asked for, held in memory until the person's yes or Cancel. */
   private held: { link: string; host: string | null; signal?: AbortSignal } | null = null;
   /** A Join by its address step under way, so a second waits for none. */
   private signingIn = false;
@@ -68,14 +68,14 @@ export class ShellJoins {
   ) {}
 
   /**
-   * Joins Firstmate on another Mac with a pasted link (docs/view.md): uses
+   * Joins GM on another Mac with a pasted link (docs/view.md): uses
    * the link once, keeps the grant, and starts every window over as the
    * other Mac's. Where a join keeps the others (`keepsOthers`), this Mac's
-   * own Firstmate and every kept first mate stay; otherwise its own
-   * Firstmate stops, as at a first launch. Joined as a Mac, this Mac
+   * own GM and every kept GM stay; otherwise its own
+   * GM stops, as at a first launch. Joined as a Mac, this Mac
    * also runs that Mac's work: the work folder keeps the same grant and the
    * work starts in the background. A refusal changes nothing here. Beside
-   * a command this window starts, that command's first mate is this Mac's
+   * a command this window starts, that command's GM is this Mac's
    * own: it stops, and nothing starts it again (docs/run.md, "Joining
    * another computer"). Beside a boot entry, which would start it again, it
    * is refused.
@@ -98,8 +98,8 @@ export class ShellJoins {
     signal?.throwIfAborted();
     if (this.remoteOff()) throw new Error(this.refusal());
     // Beside a command, the run this window's starter owns now: only it stops.
-    // A view stops nothing: it keeps the first mate it shows and joins one more,
-    // as does the window beside a command while it shows another first mate.
+    // A view stops nothing: it keeps the GM it shows and joins one more,
+    // as does the window beside a command while it shows another GM.
     const mode = this.host.mode;
     const view = mode?.kind === "view" || (mode?.kind === "beside" && mode.shown !== null);
     const target = view ? null : this.joinTarget();
@@ -110,7 +110,7 @@ export class ShellJoins {
     } catch {
       return { ok: false, refused: "not-a-link" };
     }
-    // A link for another user on that Mac is not for Firstmate here.
+    // A link for another user on that Mac is not for GM here.
     if (kind !== "mac" && kind !== "view") return { ok: false, refused: "kind" };
     const keeps = await this.keepsOthers();
     signal?.throwIfAborted();
@@ -130,7 +130,7 @@ export class ShellJoins {
       return { ok: false, refused: grant.refused };
     }
     const joinedAt = this.host.now();
-    this.host.firstMates.joinAsTop(grant, joinedAt);
+    this.host.gms.joinAsTop(grant, joinedAt);
     // Its work is set up as the window starts over as the other Mac's (`checkWork`).
     void this.host
       .switchToView(target.owned)
@@ -141,29 +141,29 @@ export class ShellJoins {
   }
 
   /**
-   * Whether a join keeps what this computer has (docs/view.md, "Several first
-   * mates"): a view of another first mate keeps it, and so does this
-   * computer's own first mate once anything was done with it (no turn,
+   * Whether a join keeps what this computer has (docs/view.md, "Several
+   * GMs"): a view of another GM keeps it, and so does this
+   * computer's own GM once anything was done with it (no turn,
    * sign-in, connection, ask, task, card or project: `FirstRunView.untouched`).
    * At a first launch where nothing was done yet, and beside a command while
-   * the window shows that command's first mate, a join replaces this
-   * computer's own first mate as it always has.
+   * the window shows that command's GM, a join replaces this
+   * computer's own GM as it always has.
    */
   async keepsOthers(): Promise<boolean> {
     const mode = this.host.mode;
     if (mode?.kind === "view") return true;
-    // Beside a command, a window that shows another first mate keeps them all, as at home.
+    // Beside a command, a window that shows another GM keeps them all, as at home.
     if (mode?.kind === "beside") return mode.shown !== null;
     if (mode?.kind !== "home") return false;
     if (mode.shown) return true;
-    const firstRun = await this.host.dispatch("inf:app:first-run", []).catch(() => null);
+    const firstRun = await this.host.dispatch("gm:app:first-run", []).catch(() => null);
     return firstRun?.untouched !== true;
   }
 
   /**
-   * Joins one more first mate and shows it, keeping every other kept first
-   * mate and this computer's own running (docs/view.md, "Several first
-   * mates"). This computer only controls it: it hosts its own first mate or
+   * Joins one more GM and shows it, keeping every other kept
+   * GM and this computer's own running (docs/view.md, "Several
+   * GMs"). This computer only controls it: it hosts its own GM or
    * runs work for another, and an account runs work for at most one.
    */
   private async joinKeeping(
@@ -176,20 +176,20 @@ export class ShellJoins {
     const grant = await claimed;
     this.host.switching = null;
     if ("refused" in grant) return { ok: false, refused: grant.refused };
-    const id = this.host.firstMates.add(grant, this.host.now());
+    const id = this.host.gms.add(grant, this.host.now());
     void this.host
       .showNow(id)
       .catch((error: unknown) =>
-        console.warn(`[shell] could not show the first mate joined: ${String(error)}`),
+        console.warn(`[shell] could not show the GM joined: ${String(error)}`),
       );
     return { ok: true };
   }
 
   /**
-   * Uses a pasted link once as a computer that only controls. A first mate
+   * Uses a pasted link once as a computer that only controls. A GM
    * from before that field refuses it as malformed before spending the link
    * (docs/devices.md, "A computer that only controls"): the link is used
-   * again as before, and the shell sets no work up for that first mate here.
+   * again as before, and the shell sets no work up for that GM here.
    */
   private async claimKeeping(
     text: string,
@@ -244,7 +244,7 @@ export class ShellJoins {
   /**
    * What joining would stop here, read once so the check, the stop and the
    * window's answer name the same run (docs/run.md, "Joining another
-   * computer"): this app's own first mate (no `owned`), or beside a command
+   * computer"): this app's own GM (no `owned`), or beside a command
    * this window starts, the run its own agent started, or `owned: null`
    * while none runs, which stops no run however one starts meanwhile
    * (`BesideWindow.joinState`). "starting" while a command this window
@@ -266,9 +266,9 @@ export class ShellJoins {
   }
 
   /**
-   * Whether this app's first mate answers Join by its address and following
+   * Whether this app's GM answers Join by its address and following
    * along here: as this computer's own, or beside the run its own agent
-   * started; never while no command runs, which has no first mate to ask,
+   * started; never while no command runs, which has no GM to ask,
    * nor beside one started by hand, which joining would stop.
    */
   joinable(): boolean {
@@ -278,10 +278,10 @@ export class ShellJoins {
 
   /**
    * One step of Join by its address (docs/view.md, "Joining by its
-   * address"): this computer's first mate asks the computer at `address`
+   * address"): this computer's GM asks the computer at `address`
    * for a one-use link over the person's own SSH - this app's own core, or
-   * beside a command this window starts, the command's first mate, which
-   * keeps this computer's SSH trust; on a computer with no first mate of its
+   * beside a command this window starts, the command's GM, which
+   * keeps this computer's SSH trust; on a computer with no GM of its
    * own, the shell, with the sign-in it keeps. Once it has one, the link stays here,
    * never in the window, and the window asks the paste path's question.
    */
@@ -298,7 +298,7 @@ export class ShellJoins {
         : mode.kind === "beside" && this.joinable()
           ? () => mode.beside.linkAt(address, options)
           : signIn
-            ? // With no first mate here, no link this computer made can come back.
+            ? // With no GM here, no link this computer made can come back.
               () => signIn.linkAt(address, { ...options, reach: true }, null)
             : null;
     if (!ask) return { refused: "failed" };
@@ -309,10 +309,10 @@ export class ShellJoins {
     if (signal?.aborted) return { refused: "failed" };
     if (!("link" in answer)) return answer;
     const link = parsePairingLink(answer.link);
-    // A link for another user there is not for Firstmate here.
+    // A link for another user there is not for GM here.
     if (link.kind !== "mac" && link.kind !== "view") return { refused: "no-link" };
     this.held = { ...answer, signal };
-    // A join that keeps this computer's own first mate only controls the other.
+    // A join that keeps this computer's own GM only controls the other.
     const keeps = await this.keepsOthers();
     return {
       asks: "join",
@@ -322,7 +322,7 @@ export class ShellJoins {
   }
 
   /**
-   * The captain's answer to the paste path's question after Join by its
+   * The person's answer to the paste path's question after Join by its
    * address: join with the held link exactly as a pasted one, dialing first
    * the host their SSH reached, or forget it.
    */
@@ -338,23 +338,23 @@ export class ShellJoins {
    * while this computer's first launch is still up and nothing has been
    * done here, a home that added it by its address left its grant in the
    * work folder, and the window opens it now with no relaunch, stopping the
-   * empty first mate beside it as `join` does. False when nothing changed.
+   * empty GM beside it as `join` does. False when nothing changed.
    */
   async followAdded(): Promise<boolean> {
     if (this.remoteOff()) return false;
     // Beside a command, only the run this window's starter owns stops by itself.
     const target = this.joinTarget();
-    // While no command runs there is no first mate to ask whether anything was done here.
+    // While no command runs there is no GM to ask whether anything was done here.
     if (!target || target.owned === null || this.host.switching || !this.options.work) return false;
-    // A window that shows another first mate keeps its own: something was done here.
+    // A window that shows another GM keeps its own: something was done here.
     if (this.host.showsAnother()) return false;
-    // Only a grant waiting asks the first mate anything: most polls find none.
+    // Only a grant waiting asks the GM anything: most polls find none.
     const waiting = this.host.workGrant.waiting();
     if (!waiting) return false;
-    const firstRun = await this.host.dispatch("inf:app:first-run", []).catch(() => null);
+    const firstRun = await this.host.dispatch("gm:app:first-run", []).catch(() => null);
     // Only a profile with nothing done here: no turn, sign-in, connection,
     // ask, task, card or project (`FirstRunView.untouched`). A profile with
-    // something done keeps its own first mate, after a restart too.
+    // something done keeps its own GM, after a restart too.
     if (firstRun && firstRun.untouched !== true)
       this.options.joined.keepOwn(waiting.grant.deviceId);
     if (this.remoteOff() || firstRun?.untouched !== true) return false;
@@ -379,10 +379,10 @@ export class ShellJoins {
   }
 
   /**
-   * What this window does once its first mate's computer adds it: `follows`
+   * What this window does once its GM's computer adds it: `follows`
    * when it would follow along (`followAdded`), able to join with this
    * computer's work; `joins` when Join by its address works here: as its
-   * own first mate, or beside a command its starter owns, never one started
+   * own GM, or beside a command its starter owns, never one started
    * by hand (`joinable`); `pastes` when Paste its link works, which a
    * window that starts the command also may while none runs; and `outside`
    * only beside a command this window does not own, never while one it

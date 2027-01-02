@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { tsOf } from "../../src/core/integrations/providers/mcp/slackEvents";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -9,13 +9,13 @@ import { INTEGRATIONS_MCP_WORDS, mcpOwnAppReturn } from "../../src/shared/integr
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { SLACK_ME, serveSlack } from "../helpers/slackStandIn";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, SHORT_TICK } from "./launch";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { waitForGmIdle } from "./studio";
 import {
   focusOn,
   pressKey,
@@ -26,11 +26,11 @@ import {
 } from "./windowKeys";
 
 /**
- * A task's hold ends on a Slack thread reply (INF-8274's approved plan,
+ * A task's hold ends on a Slack thread reply (an approved plan,
  * part slack-events: "one journey where a stand-in thread reply ends a
  * task's hold"; docs/automation.md, "A hold that ends on an event").
  *
- * - Promised result: the first mate holds a started task until someone
+ * - Promised result: the GM holds a started task until someone
  *   replies in a Slack thread; the person's own reply there leaves the hold
  *   standing, and the first reply someone else writes ends it, the rule
  *   completing with that reply's summary and none of its words.
@@ -91,13 +91,13 @@ test("a task held until someone replies in a Slack thread starts again on someon
     if (!mockProvider) throw new Error("The journey needs the mock provider");
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     /** The rule the task's hold waits on, or null once nothing holds it. */
     const holdRule = () =>
       readSavedData(userDataDir, (saved) => {
@@ -131,7 +131,7 @@ test("a task held until someone replies in a Slack thread starts again on someon
       await pressWindowKey(app, "Escape", []);
     });
 
-    await test.step("the first mate holds the task until someone replies in the thread", async () => {
+    await test.step("the GM holds the task until someone replies in the thread", async () => {
       const words = "Hold the launch task until someone answers in the Slack thread.";
       const calls: ScriptedCall[] = [
         {
@@ -146,9 +146,9 @@ test("a task held until someone replies in a Slack thread starts again on someon
           },
         },
       ];
-      await waitForFirstmateIdle(page);
-      const answer = mockProvider.scriptFirstmateTurn(
-        served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+      await waitForGmIdle(page);
+      const answer = mockProvider.scriptGmTurn(
+        served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
         calls,
       );
       const input = promptInput(page);

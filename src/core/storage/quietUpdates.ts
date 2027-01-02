@@ -5,7 +5,7 @@ import { prepared } from "./statements";
 type Released = { id: string; seq: number; offer_id: string | null };
 
 /**
- * Which released updates of a card are quiet (INF-11335, docs/card-threads.md
+ * Which released updates of a card are quiet (docs/card-threads.md
  * "A quiet revision"): an update whose decision asks what the update released
  * just before it on its lifecycle asked (`asksTheSame`), with nothing but the
  * app's own lines written in the thread between them. It only reads
@@ -25,7 +25,7 @@ export class QuietUpdates {
     private readonly seen: (cardId: string, lifecycleId: string, updateId: string) => boolean,
   ) {}
 
-  /** Whether the captain saw this update or any update of the quiet run it ends. */
+  /** Whether the person saw this update or any update of the quiet run it ends. */
   read(cardId: string, lifecycleId: string, updateId: string): boolean {
     return this.through(cardId, lifecycleId, updateId).some((id) =>
       this.seen(cardId, lifecycleId, id),
@@ -50,7 +50,7 @@ export class QuietUpdates {
 
   /**
    * Whether releasing `version` now would be quiet after the lifecycle's last
-   * released update: what keeps a card the captain put aside where they put it.
+   * released update: what keeps a card the person put aside where they put it.
    */
   next(cardId: string, lifecycleId: string, version: AskedVersion): boolean {
     const last = this.before(cardId, lifecycleId, Number.MAX_SAFE_INTEGER);

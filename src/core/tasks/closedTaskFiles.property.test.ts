@@ -64,9 +64,9 @@ async function runCase(
   let heldAtSomePass = 0;
   let released = 0;
 
-  const evidence = (id: string) => join(paths.crewmatesDir, id, "evidence", "after.png");
+  const evidence = (id: string) => join(paths.helpersDir, id, "evidence", "after.png");
   const plant = (id: string) => {
-    mkdirSync(join(paths.crewmatesDir, id, "evidence"), { recursive: true });
+    mkdirSync(join(paths.helpersDir, id, "evidence"), { recursive: true });
     writeFileSync(evidence(id), id);
   };
   // How work names an earlier task: its id, its key, or its key as a person typed it.
@@ -104,7 +104,7 @@ async function runCase(
       live.push(id);
     } else if (move === 2 && live.length > 0) {
       const [closing] = live.splice(pick(live.length), 1) as [string];
-      tasks.close(closing, { status: "dropped", reason: "cancelled", actor: "captain" });
+      tasks.close(closing, { status: "dropped", reason: "cancelled", actor: "person" });
     } else if (move === 3) {
       const a = recent();
       const b = recent();
@@ -165,7 +165,7 @@ describe("which closed tasks' leftover files each pass clears", () => {
       totals.held += result.held;
       totals.released += result.released;
     }
-    console.info(JSON.stringify({ intent: "INF-15578 closed-task pass", ...totals }));
+    console.info(JSON.stringify({ intent: "HGM-15578 closed-task pass", ...totals }));
     // The histories reach every side of the rule: tasks that went, aged
     // tasks kept by live work, and kept tasks that went once their holder let go.
     expect(totals.cleared).toBeGreaterThan(100);

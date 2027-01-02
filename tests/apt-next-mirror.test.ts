@@ -82,7 +82,7 @@ async function fetchWith(
     during = async (_run: Run) => {},
   }: { failAtOnce?: boolean; networkSeconds?: number; during?: (run: Run) => Promise<void> } = {},
 ) {
-  const root = scratchDir("inf-apt-next-mirror-");
+  const root = scratchDir("gm-apt-next-mirror-");
   const bin = join(root, "bin");
   const folder = join(root, "apt");
   const calls = join(root, "calls");

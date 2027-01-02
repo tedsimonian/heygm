@@ -7,8 +7,8 @@ import { VOICE_MOVES } from "./voiceMoves";
 export const voiceViewSchema = z.enum(["list", "stack", "conversation"]);
 
 /**
- * Live voice models (docs/live-voice.md): the models a call with the first
- * mate talks through, listed from the person's sign-ins and keys, picked
+ * Live voice models (docs/live-voice.md): the models a call with the
+ * GM talks through, listed from the person's sign-ins and keys, picked
  * once in Settings, Intelligence, Models, Live voice, as Decisions picks its
  * model. A pick is kept only after its approval screen and one test call.
  */
@@ -106,7 +106,7 @@ export type LiveVoiceModel = z.infer<typeof liveVoiceModelSchema>;
  * click"): `full` moves through cards, answers them and confirms a held
  * button after a spoken yes, since its provider names each turn; `answers`
  * moves and answers but leaves held buttons to the click, since its provider
- * names no turns; `talks` calls no tool, so the first mate makes every move.
+ * names no turns; `talks` calls no tool, so the GM makes every move.
  */
 export const LIVE_VOICE_MOVES = ["full", "answers", "talks"] as const;
 export const liveVoiceMovesSchema = z.enum(LIVE_VOICE_MOVES);
@@ -127,7 +127,7 @@ export function liveVoiceMoves(pick: LiveVoicePick): LiveVoiceMoves {
 }
 
 /**
- * Why a source offers no voice, read only from typed facts the first mate's
+ * Why a source offers no voice, read only from typed facts the GM's
  * computer holds about its sign-ins and keys:
  * - `no-account`: nothing signed in for it;
  * - `key-only`: a Grok API key, which Grok Voice does not take;
@@ -431,7 +431,7 @@ export const CALL_AUDIO_OUT_RATE = 24_000;
 export const callAudioSchema = z.string().max(Math.ceil((CALL_AUDIO_IN_RATE * 2 * 4) / 3) + 4);
 
 /**
- * Where a phone plays the first mate's voice on a call (`call-output`): its
+ * Where a phone plays the GM's voice on a call (`call-output`): its
  * kind alone, never a device's name, kept in the call-start trace.
  */
 export const CALL_OUTPUTS = ["loudspeaker", "earpiece", "wired", "bluetooth", "other"] as const;
@@ -460,12 +460,12 @@ export const WAKE_HUM_GAIN = 0.001;
 
 /**
  * The longest text a call turn's push carries in one field. Core cuts a
- * longer first mate's answer to it, since a push past it would fail its
+ * longer GM's answer to it, since a push past it would fail its
  * schema and never reach the device.
  */
 export const CALL_TURN_TEXT_MAX = 20_000;
 
-/** One run of the captain's words in a call's turn: a provider item, or pieces that came without one. */
+/** One run of the person's words in a call's turn: a provider item, or pieces that came without one. */
 export const callTurnWordSchema = z.strictObject({
   id: z.string().max(200),
   text: z.string().max(CALL_TURN_TEXT_MAX),
@@ -478,8 +478,8 @@ export type CallTurnWord = z.infer<typeof callTurnWordSchema>;
 
 /**
  * One exchange of a call as core holds it (docs/live-voice.md, "Turns"): the
- * captain's words, the requests that took them as the first mate received
- * them, the voice's presses, its words and the first mate's answer, under
+ * person's words, the requests that took them as the GM received
+ * them, the voice's presses, its words and the GM's answer, under
  * one key for the turn's whole life. Each change sends the whole turn again,
  * and a device replaces the turn of that key.
  */
@@ -500,7 +500,7 @@ export const callTurnSchema = z.strictObject({
     )
     .max(200),
   presses: z.array(z.strictObject({ id: z.string().max(200), move: z.string().max(200) })).max(200),
-  /** The app's own speech detector hears the captain now. */
+  /** The app's own speech detector hears the person now. */
   hearing: z.boolean(),
   /** A request of this turn has no answer yet. */
   working: z.boolean(),
@@ -509,11 +509,11 @@ export const callTurnSchema = z.strictObject({
     .strictObject({
       reply: z.string().max(200),
       text: z.string().max(CALL_TURN_TEXT_MAX),
-      /** Played out, or cut where the captain talked over it. */
+      /** Played out, or cut where the person talked over it. */
       ended: z.enum(["done", "cut"]).optional(),
     })
     .optional(),
-  /** The first mate's answer. */
+  /** The GM's answer. */
   answer: z.string().max(CALL_TURN_TEXT_MAX).optional(),
   /** Why it takes no more words; absent while it does. A closed turn still takes its answer. */
   closed: z.enum(["answered", "quiet", "typed", "ended"]).optional(),
@@ -522,7 +522,7 @@ export type CallTurn = z.infer<typeof callTurnSchema>;
 
 /**
  * A move the voice made on the card stack, which the window runs as its
- * command and answers on `inf:call:moved` (docs/live-voice.md, "Moving
+ * command and answers on `gm:call:moved` (docs/live-voice.md, "Moving
  * through the cards"). For Go to a card, `cardId` is the card to bring
  * forward, sent only to a window or phone whose connection lists
  * `call-voice-card-ids`, and `card` its exact title, which an older one
@@ -540,7 +540,7 @@ export const callMoveSchema = z.strictObject({
 });
 
 /**
- * A browser hand-off the voice pressed after the captain's yes: the window
+ * A browser hand-off the voice pressed after the person's yes: the window
  * opens the task's browser view as the button's click would. Only a window
  * whose connection lists `call-voice-held-presses` hears one.
  */
@@ -553,7 +553,7 @@ export const callBrowserSchema = z.strictObject({
 /**
  * What a call says to the one window or phone that started it, unnumbered
  * and never kept (docs/live-voice.md, "Audio"): its state, a piece of the
- * voice's speech, the cut when the captain talks over it, and the words
+ * voice's speech, the cut when the person talks over it, and the words
  * heard and said, for a caption. A listener whose connection lists
  * `call-turns` also hears each turn as it changes and the reply each piece
  * of audio belongs to.
@@ -576,7 +576,7 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("words"),
     callId: z.string(),
-    who: z.enum(["captain", "first-mate"]),
+    who: z.enum(["person", "gm"]),
     text: z.string().max(4000),
   }),
   z.strictObject({
@@ -588,7 +588,7 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
   callMoveSchema,
   /**
    * The button a call's voice got ready on the card in front, which waits for
-   * the captain's yes to its read-back (docs/live-voice.md, "Buttons held for
+   * the person's yes to its read-back (docs/live-voice.md, "Buttons held for
    * the click"): the window lights it, and `cardId` null puts the light out.
    * Only a window whose connection lists `call-voice-held-presses` hears one.
    */
@@ -630,7 +630,7 @@ export const callMovedSchema = z.discriminatedUnion("ran", [
 export type CallMoved = z.infer<typeof callMovedSchema>;
 
 /**
- * Joins a piece of the captain's heard words to those before it. Grok sends
+ * Joins a piece of the person's heard words to those before it. Grok sends
  * them a whole utterance at a time, Gemini in pieces that carry their own
  * spaces, some ending part way through a word: only after a finished
  * sentence is a space ours to add.

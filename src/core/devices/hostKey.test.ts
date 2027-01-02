@@ -89,7 +89,7 @@ function slowLookup(answer: { address: string } | { code: string }): LookupFunct
   };
 }
 
-// INF-6043's change 5: "Could not reach" names the step and port that failed. A Windows
+// An earlier task's change 5: "Could not reach" names the step and port that failed. A Windows
 // user's add stopped at the key read with something at port 22 that sent no key.
 describe("reading a computer's SSH key", () => {
   it("says the port it read at and that something answered there with no SSH key", async () => {
@@ -99,7 +99,7 @@ describe("reading a computer's SSH key", () => {
       reach: { step: "key", port, answered: true },
     });
   });
-  // INF-6336: on GitHub's macOS 15 Mac, a Mac's ssh-keyscan read a refused port and said nothing,
+  // On GitHub's macOS 15 Mac, a Mac's ssh-keyscan read a refused port and said nothing,
   // since its wait can report the refusal as a hang-up, which it ends on without a word
   // (OpenSSH 9.9's ssh-keyscan.c, conloop). The add then said the Mac could not be reached
   // instead of that Remote Login is off there.
@@ -164,7 +164,7 @@ describe("reading a computer's SSH key", () => {
   // Outside issue #735: a Windows PC joining a Mac by its address over a network said
   // "Something answered ... but sent no SSH key". Windows' ssh-keyscan.exe 9.5 sleeps its whole
   // -T 15 wait whenever the connect is not done at its first look, then stops at the key
-  // exchange an OpenSSH 8.5+ server picks, just after the read's own 15-second stop (INF-12074).
+  // exchange an OpenSSH 8.5+ server picks, just after the read's own 15-second stop.
   it.runIf(SSH_SERVER_AVAILABLE)(
     "on Windows, reads the key with the system ssh and never waits on ssh-keyscan",
     { timeout: 30_000 },

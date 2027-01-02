@@ -5,14 +5,14 @@ import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 
 /**
- * A crewmate reads the captain's notes through an MCP server he added
- * (INF-781; `integrations-mcp.spec.ts`): a brief carrying this marker runs
+ * A helper reads the person's notes through an MCP server he added
+ * (`integrations-mcp.spec.ts`): a brief carrying this marker runs
  * the integrations command in its own shell, calling the server's
  * `list_notes`, and reports what it answered after this prefix.
  */
 export const MCP_NOTES_PROMPT_MARKER = "read my notes through the Notes server";
 export const MCP_NOTES_REPORT_PREFIX = "The Notes server answered: ";
-/** The integration's name as the captain wrote it in Settings, and the action the crewmate calls. */
+/** The integration's name as the person wrote it in Settings, and the action the helper calls. */
 export const MCP_NOTES_NAME = "Notes";
 export const MCP_NOTES_ACTION = "list_notes";
 export const MCP_NOTES_REASON = "Find the reminders you asked me to summarize.";
@@ -21,9 +21,9 @@ export const MCP_NOTES_REMINDER = "Return the library books by Friday";
 
 export const mcpNotes: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
+  ({ body, isGm, wantsStream }) => {
     if (
-      isFirstmate ||
+      isGm ||
       !wantsStream ||
       !(body.includes(MCP_NOTES_PROMPT_MARKER) || body.includes(MCP_NOTES_CHANGE_MARKER))
     )
@@ -32,12 +32,12 @@ export const mcpNotes: Scenario =
     if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     if (
       current.user.includes(WRITE_ANSWERED_LEAD) ||
-      current.user.startsWith("[fm-op] the user's click on ask")
+      current.user.startsWith("[gm-op] the user's click on ask")
     )
       return {
         calls: [{ name: "report", args: { text: `${MCP_NOTES_REPORT_PREFIX}${current.user}` } }],
       };
-    // INF-1124: a shell exit is a new turn, not permission to call Notes again.
+    // A shell exit is a new turn, not permission to call Notes again.
     if (!calledTool(body, "bash")) {
       const change = body.includes(MCP_NOTES_CHANGE_MARKER);
       return {
@@ -69,7 +69,7 @@ export const mcpNotes: Scenario =
             args: {
               text: "The app is asking for this action.",
               summary: "The app is asking for this action.",
-              waiting_on_captain: {
+              waiting_on_person: {
                 reason: "Choose whether the action may run",
                 card_id: `integration-ask-${ask}`,
               },
@@ -81,27 +81,27 @@ export const mcpNotes: Scenario =
   };
 
 /**
- * The first mate calls the Notes server itself (INF-1108): a captain message
+ * The GM calls the Notes server itself: a person message
  * carrying this marker has it call `use_integration` with its reason, and the
  * app's own card holds the call. The journey passes a `seen` box, where the
- * first mate's `write-answered` wakes land for it to read.
+ * GM's `write-answered` wakes land for it to read.
  */
-// e2e-typed-words: the captain's own words that start the first mate's call; they only share a phrase with the product's
-export const MCP_NOTES_FIRSTMATE_MARKER = "keep my plant reminder in the Notes server yourself";
-export const MCP_NOTES_FIRSTMATE_REASON = "You asked me to keep this reminder in your notes.";
-export const MCP_NOTES_FIRSTMATE_REMINDER = "Water the plants on Sunday";
-export type McpNotesFirstmateSeen = { wakes: string[] };
+// e2e-typed-words: the person's own words that start the GM's call; they only share a phrase with the product's
+export const MCP_NOTES_GM_MARKER = "keep my plant reminder in the Notes server yourself";
+export const MCP_NOTES_GM_REASON = "You asked me to keep this reminder in your notes.";
+export const MCP_NOTES_GM_REMINDER = "Water the plants on Sunday";
+export type McpNotesGmSeen = { wakes: string[] };
 
-export function mcpNotesFirstmate(seen: McpNotesFirstmateSeen): Scenario {
+export function mcpNotesGm(seen: McpNotesGmSeen): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (!isFirstmate || !wantsStream) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (!isGm || !wantsStream) return undefined;
       const current = sinceLastUser(body);
       if (current.user.includes(WRITE_ANSWERED_LEAD) && current.user.includes("add_note")) {
         if (current.results.length === 0) seen.wakes.push(current.user);
         return { text: "Your reminder is in your notes." };
       }
-      if (!current.user.includes(MCP_NOTES_FIRSTMATE_MARKER)) return undefined;
+      if (!current.user.includes(MCP_NOTES_GM_MARKER)) return undefined;
       if (current.results.length > 0) return { text: "The app is asking you on its card." };
       return {
         calls: [
@@ -110,8 +110,8 @@ export function mcpNotesFirstmate(seen: McpNotesFirstmateSeen): Scenario {
             args: {
               name: MCP_NOTES_NAME,
               action: "add_note",
-              input: { text: MCP_NOTES_FIRSTMATE_REMINDER },
-              reason: MCP_NOTES_FIRSTMATE_REASON,
+              input: { text: MCP_NOTES_GM_REMINDER },
+              reason: MCP_NOTES_GM_REASON,
             },
           },
         ],
@@ -120,20 +120,20 @@ export function mcpNotesFirstmate(seen: McpNotesFirstmateSeen): Scenario {
 }
 
 /**
- * A crewmate adds two reminders through the Notes server (INF-2993): a brief
+ * A helper adds two reminders through the Notes server: a brief
  * carrying this marker calls `add_note` for the first, waits on the approval
- * card like the change above, and once it hears the captain's answer calls
+ * card like the change above, and once it hears the person's answer calls
  * `add_note` again for the second, then reports what the server answered.
- * The second call runs without a card only when the captain chose Allow for
- * the rest of this task; otherwise the crewmate reports the second card.
+ * The second call runs without a card only when the person chose Allow for
+ * the rest of this task; otherwise the helper reports the second card.
  */
 export const MCP_NOTES_TWICE_MARKER = "add both my reminders through the Notes server";
 export const MCP_NOTES_SECOND_REMINDER = "Renew the parking permit before the 15th";
 
 export const mcpNotesTwice: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(MCP_NOTES_TWICE_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(MCP_NOTES_TWICE_MARKER)) return undefined;
     const current = sinceLastUser(body);
     if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     const addNote = (text: string): ScenarioAnswer => ({
@@ -164,7 +164,7 @@ export const mcpNotesTwice: Scenario =
             args: {
               text: "The app is asking for this action.",
               summary: "The app is asking for this action.",
-              waiting_on_captain: {
+              waiting_on_person: {
                 reason: "Choose whether the action may run",
                 card_id: `integration-ask-${ask}`,
               },
@@ -176,14 +176,14 @@ export const mcpNotesTwice: Scenario =
   };
 
 /**
- * A crewmate adds three reminders through the Notes server (INF-2993 piece
+ * A helper adds three reminders through the Notes server (an earlier task piece
  * 2): a brief carrying this marker calls `add_note` three times, each in its
- * own shell once the call before it was kept for the captain, so the second
+ * own shell once the call before it was kept for the person, so the second
  * and third arrive while the card the first raised waits. It reports that it
- * waits on that card, and once it hears the captain's answer reports what it
+ * waits on that card, and once it hears the person's answer reports what it
  * heard after the usual prefix. Three calls in one shell command shared that
  * shell's time limit, so on a loaded computer a later call answered `running`
- * and the next was not run (INF-3046); each call in its own shell, with a
+ * and the next was not run; each call in its own shell, with a
  * kept answer read by the bare command, holds on any computer.
  */
 export const MCP_NOTES_THREE_MARKER = "add three reminders through the Notes server";
@@ -195,8 +195,8 @@ export const MCP_NOTES_THREE = [
 
 export const mcpNotesThree: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(MCP_NOTES_THREE_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(MCP_NOTES_THREE_MARKER)) return undefined;
     const current = sinceLastUser(body);
     if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     if (current.user.includes(WRITE_ANSWERED_LEAD))
@@ -241,7 +241,7 @@ export const mcpNotesThree: Scenario =
           args: {
             text: "The app is asking for these actions.",
             summary: "The app is asking for these actions.",
-            waiting_on_captain: {
+            waiting_on_person: {
               reason: "Choose whether the actions may run",
               card_id: `integration-ask-${asks[0]}`,
             },

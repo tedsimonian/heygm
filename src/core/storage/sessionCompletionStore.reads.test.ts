@@ -1,5 +1,5 @@
 /**
- * The completion journal reads a crewmate's transcript on its database
+ * The completion journal reads a helper's transcript on its database
  * thread, in reads of at most a set size, and splits the lines on the main
  * thread (docs/tool-repetition.md). The rule: the journal hands on the same
  * facts, once each and in order, and keeps each scan's checkpoint at the end

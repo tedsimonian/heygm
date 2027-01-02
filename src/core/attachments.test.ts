@@ -108,7 +108,7 @@ describe("a message's own picture copies", () => {
   });
 });
 
-describe("a file the captain chose", () => {
+describe("a file the person chose", () => {
   function write(dir: string, name: string, content: string | Uint8Array): string {
     const path = join(dir, name);
     writeFileSync(path, content);

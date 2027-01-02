@@ -11,7 +11,7 @@ import type { RecoveryFiles } from "./recoveryArchive";
 import { secretHistoryFiles } from "./recoveryHome";
 import { SECRET_REQUEST_LIFETIME_MS, SecretRequests } from "./requests";
 
-// Intent: INF-1109 restores values without restoring authority, losing history,
+// Intent: An earlier task restores values without restoring authority, losing history,
 // replacing an in-flight use, or replaying an unknown native write. Native custody
 // and human authentication stand in; the actual owner, journal, archive and files run.
 const TOKEN = ["ya29", "invented-restore-token"].join(".");
@@ -223,7 +223,7 @@ describe("protected recovery restore", () => {
     expect(restored.history().find((row) => row.request === later.request)?.state).toBe(
       "completed",
     );
-    // INF-14407: the backup's one use is one this journal holds, so history
+    // The backup's one use is one this journal holds, so history
     // lists it once, as this home's own, beside the two uses after the backup.
     expect(restored.history()).toHaveLength(3);
     expect(restored.history().some((row) => row.recoveredFrom === home)).toBe(false);
@@ -359,7 +359,7 @@ describe("protected recovery restore", () => {
     }
   });
 
-  // INF-3042: damaged permissions do not invalidate an independently authenticated journal.
+  // Damaged permissions do not invalidate an independently authenticated journal.
   it("re-keys local history when authority is damaged but custody is readable", async () => {
     const f = await fixture();
     const later = await f.read("after-backup-before-damage");
@@ -375,7 +375,7 @@ describe("protected recovery restore", () => {
     expect(restored.history()).toContainEqual(
       expect.objectContaining({ request: later.request, state: "completed" }),
     );
-    // INF-14407: the backup's use is one the re-keyed journal holds, so none is listed twice.
+    // The backup's use is one the re-keyed journal holds, so none is listed twice.
     expect(restored.history()).toHaveLength(2);
     expect(restored.history().some((row) => row.recoveredFrom !== undefined)).toBe(false);
     expect(restored.authority()).toMatchObject({ rules: [], devices: [] });

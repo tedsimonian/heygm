@@ -18,10 +18,10 @@ import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
 /**
  * The Advanced architecture runbook's map on a card, from the keyboard alone
  * (the approved plan's "What done looks like": a journey goes in by keys,
- * opens a state machine and turns on a comparison; the captain's 2026-10-04
+ * opens a state machine and turns on a comparison; the person's 2026-10-04
  * rule that every feature works from the keyboard). The card body is the part
  * the runbook ships, its data block naming a data file as its skill says
- * (the captain: "the actual data should live in a file, and the renderer
+ * (the person: "the actual data should live in a file, and the renderer
  * loads from the file"), the file holding this project's own map files and a
  * comparison read from its history, in the window's own card frame. A key inside a card's frame goes through Playwright's keyboard: the
  * window's own input path reaches the main process, not a hidden window's frames.
@@ -60,7 +60,7 @@ const kept = machine.states.filter((state) => was.states.includes(state));
 
 const TASK = "architecture-map";
 /**
- * The map's data, as the skill has a crewmate write it to a file and name it
+ * The map's data, as the skill has a helper write it to a file and name it
  * in the card's data block. The host keeps a copy when the card goes up, the
  * card names the kept copy, and its script reads it through the card's bridge.
  */
@@ -80,9 +80,9 @@ async function seed(userDataDir: string): Promise<void> {
     DATA,
   );
   const card: Card = {
-    id: "card-fm-architecture-map",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-architecture-map",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: TITLE,
     body,
@@ -183,7 +183,7 @@ test("the map on a card goes in by keys, opens a state machine and turns on a co
         );
     });
 
-    // The captain: "the diagram part needs the ability to full screen like picture views"; the
+    // The person: "the diagram part needs the ability to full screen like picture views"; the
     // approved plan: the live map over the whole window, at the card's place, comparison and choice,
     // handed back on close.
     await test.step("Tab reaches Full screen, and Enter opens the live map at the card's place", async () => {

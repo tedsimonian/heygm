@@ -205,7 +205,7 @@ describe("ServedModels - a failed read falls back to the shipped catalog", () =>
   });
 });
 
-// INF-13274's approved plan, part 2, step 3: under "replies", the computer
+// An approved plan, part 2, step 3: under "replies", the computer
 // keeps each account and model's last served tier, fresh for a day.
 describe("ServedModels - the speed a reply last served", () => {
   it("keeps the last served speed per account and model for 24 hours", () => {

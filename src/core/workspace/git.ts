@@ -536,7 +536,7 @@ async function startGit(
       // Where that git's own parts are: never the caller's to change.
       ...app?.env,
       // Left alone, `git status` takes index.lock to save the refreshed
-      // index, and a commit the person or a crewmate makes in that folder
+      // index, and a commit the person or a helper makes in that folder
       // meanwhile fails. What has to write the index still locks it.
       GIT_OPTIONAL_LOCKS: "0",
       GIT_CONFIG_PARAMETERS: parameters,
@@ -617,7 +617,7 @@ export async function checkoutOf(
 }
 
 /**
- * The commits `head` holds past `pushed` in a working copy (INF-7438): the
+ * The commits `head` holds past `pushed` in a working copy: the
  * newest `UNPUSHED_LIMIT` of them. Undefined when nothing is ahead, and
  * when `pushed` is not in that working copy, since then nothing says the
  * tip is ahead of it.
@@ -639,7 +639,7 @@ export async function unpushedPast(
 
 /**
  * The names a branch had before, oldest first, as its own log records each
- * `git branch -m` (INF-7081): the log moves with the branch, so a branch
+ * `git branch -m`: the log moves with the branch, so a branch
  * renamed twice names both. Empty where it was never renamed, where the
  * repository keeps no log of its branches, or where the folder cannot say.
  */
@@ -670,7 +670,7 @@ export async function isGitRepo(dir: string): Promise<boolean> {
 }
 
 /**
- * The git tree id of a commit (INF-7520): the same id for two commits means
+ * The git tree id of a commit: the same id for two commits means
  * the same files, whatever their messages or history. Null when the commit
  * is not here. Spawned through `git()`, which uses hostEnv.
  */

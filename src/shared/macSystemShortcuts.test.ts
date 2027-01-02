@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isMacOwnKey, isSystemHotKey, systemHotKeys } from "./macSystemShortcuts";
 
-// Intent: the captain's answer to the review of the card overlay's key - "Also refuse the Mac's
+// Intent: the person's answer to the review of the card overlay's key - "Also refuse the Mac's
 // own shortcuts, like the screenshot key" - since a Mac registers a key macOS itself uses
 // without complaint.
 

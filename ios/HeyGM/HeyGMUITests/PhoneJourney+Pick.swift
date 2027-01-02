@@ -2,9 +2,9 @@ import XCTest
 
 /// The pick part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2095: a quick pick on the card pager's menu was lost, with the menu left open, when the reply notice cleared
+    /// A quick pick on the card pager's menu was lost, with the menu left open, when the reply notice cleared
     /// inside the tap: the clear redrew the workspace, which re-ran the pager's menu, and UIKit rebuilt the open menu
-    /// under the finger. INF-4536: SwiftUI's menu also rebuilt the open menu, without running its content, when the
+    /// under the finger. SwiftUI's menu also rebuilt the open menu, without running its content, when the
     /// notice of the merge card that had just arrived cleared inside the first pick. A redraw that changes no card leaves
     /// the open menu alone, so every pick lands.
     /// Data: the joined home's first card and the merge card, whose reply notice the first redraw clears while it shows.
@@ -21,13 +21,13 @@ extension PhoneJourney {
         let probe = app.descendants(matching: .any).matching(identifier: "menu-tap-probe").firstMatch
         XCTAssertTrue(probe.waitForPresence(timeout: 10), app.debugDescription)
         // Two picks, each of the card not shown, so every pick that lands changes the heading: the first redraw clears the
-        // notice and the second changes nothing. INF-4241 cut the third and fourth, which repeated the second.
+        // notice and the second changes nothing. An earlier task cut the third and fourth, which repeated the second.
         for (round, title) in [merge, first].enumerated() {
             showCard(title)
             let counted = NSPredicate(format: "label BEGINSWITH %@", "\(round + 1) taps, ")
             XCTAssertEqual(waitForPhonePredicate(counted, object: probe, timeout: 10), .completed, probe.label)
             XCTAssertEqual(probe.label.components(separatedBy: ", ")[1], "0 rebuilds", "A redraw inside pick \(round + 1) rebuilt the open menu")
         }
-        print("INF-2095 menu picks across a workspace redraw: \(probe.label)")
+        print("HGM-2095 menu picks across a workspace redraw: \(probe.label)")
     }
 }

@@ -15,8 +15,8 @@ import {
 import { askSignInsAgainAt } from "./wiring";
 
 /**
- * The cards a moved first mate raises for the sign-ins its old home had
- * (docs/devices.md, "What stays"). The captain's ask: a GitLab card they no
+ * The cards a moved GM raises for the sign-ins its old home had
+ * (docs/devices.md, "What stays"). The person's ask: a GitLab card they no
  * longer needed had no way to decline it, and nothing took it down.
  */
 
@@ -60,7 +60,7 @@ function newHome(input: { projectHosts: string[]; listening?: Record<string, num
     start,
     listed,
     forgesChanged: () => {
-      for (const sink of sinks) sink("inf:forges", {} as never);
+      for (const sink of sinks) sink("gm:forges", {} as never);
     },
   };
 }
@@ -68,7 +68,7 @@ function newHome(input: { projectHosts: string[]; listening?: Record<string, num
 const up = (cards: CardService) =>
   [CLAUDE, GITLAB, CODEBERG].filter((id) => cards.get(id) !== undefined);
 
-describe("a moved first mate's sign-in cards", () => {
+describe("a moved GM's sign-in cards", () => {
   it("offer Not now, and a card closed with it is never raised again, after a restart too", () => {
     const home = newHome({ projectHosts: ["gitlab.com"] });
     const cards = home.harness.make();

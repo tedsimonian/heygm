@@ -7,7 +7,7 @@ import { SILENCE_RECORD_FILE, type SilenceEvent, SilenceRecordFile } from "./rec
 import { SILENCE_TIMES } from "./rule";
 
 /**
- * The guard around its rule (INF-17278's approved plan, builder's spec 2).
+ * The guard around its rule (an approved plan, builder's spec 2).
  * The server here is a paused program as macOS leaves one: its processor
  * time stands still, and a wake moves it only where a case says so. The
  * record is the real file in a scratch folder.

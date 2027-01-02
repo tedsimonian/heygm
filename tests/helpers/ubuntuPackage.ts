@@ -2,13 +2,13 @@ import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { BackgroundContext } from "../../src/core/helper/background";
 import { hostEnv } from "../../src/core/hostEnv";
+import type { BackgroundContext } from "../../src/core/workMode/background";
 import { scratchDir } from "./scratchDirs";
 
 /**
  * A Linux computer that runs HeyGM from its Ubuntu package, as the
- * package install order meets it there (docs/helper.md, "Installing its
+ * package install order meets it there (docs/work-mode.md, "Installing its
  * package"): a real deb, a stand-in sudo that asks the account's password and
  * runs root's step, and the user's systemd that starts the work again.
  */

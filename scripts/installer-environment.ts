@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// INF-816: only a disposable Actions guest, never the physical Mac behind its label.
+// Only a disposable Actions guest, never the physical Mac behind its label.
 // The kernel's VM bit is also the project's micPreflight.ts virtual-Mac reading.
 export function assertInstallerEnvironment({
   platform = process.platform,

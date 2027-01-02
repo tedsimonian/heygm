@@ -27,10 +27,10 @@ export function draftsFor(
   changes: readonly string[] | null | undefined,
 ): unknown {
   if (listsChange(changes, REVIEW_MODEL_MENU_CHANGE)) return value;
-  if (channel === "inf:cards:drafts" && Array.isArray(value))
+  if (channel === "gm:cards:drafts" && Array.isArray(value))
     return value.map((draft: CardDraft) => draftFor(draft, changes));
   if (
-    channel === "inf:cards:draft" &&
+    channel === "gm:cards:draft" &&
     value &&
     typeof value === "object" &&
     "draft" in value &&

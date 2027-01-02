@@ -10,11 +10,11 @@ import {
   handOverWebSignIns,
   keptProfiles,
 } from "./handOverSignIns";
-import { firstMateLivesIn, MOVED_AWAY_DIR } from "./record";
+import { gmLivesIn, MOVED_AWAY_DIR } from "./record";
 
 /**
- * The computer a first mate leaves keeps its sign-ins (docs/devices.md,
- * "The computer it leaves"): once the first mate moved away or stepped down,
+ * The computer a GM leaves keeps its sign-ins (docs/devices.md,
+ * "The computer it leaves"): once the GM moved away or stepped down,
  * its subscriptions, sign-ins to hosts where projects live, signed-in sites
  * and kept browser profile, which a move never carries (`RECORD_ROOTS`),
  * become the sign-ins of the same computer's work half, keeping account ids,
@@ -23,7 +23,7 @@ import { firstMateLivesIn, MOVED_AWAY_DIR } from "./record";
  * rule where both hold one: the receiving side's stays.
  *
  * The work run takes them at its start, under its folder's lock and before
- * any sign-in loads (`startHelper`), so a move made now and one an earlier
+ * any sign-in loads (`startWorkMode`), so a move made now and one an earlier
  * version made are taken the same way, at that computer's first start on a
  * version with this. Nothing crosses to another computer.
  */
@@ -40,12 +40,12 @@ const STORES = ["accounts", "forges", "web-sign-ins"] as const;
 const journalSchema = z.object({ steps: z.array(handOverStepSchema) });
 
 export type SignInsLeftTaken =
-  /** Nothing to take: a first mate lives here, none left, or the work runs for another home. */
+  /** Nothing to take: a GM lives here, none left, or the work runs for another home. */
   | { kind: "none" }
   | {
       kind: "taken";
       move: string;
-      /** Each account by its id in the first mate's store, and its id in the work half's. */
+      /** Each account by its id in the GM's store, and its id in the work half's. */
       accounts: Record<string, string>;
       forges: { moved: string[]; kept: string[] };
       web: { profiles: string[]; sites: string[] };
@@ -66,8 +66,8 @@ export type TakeSignInsOptions = {
 };
 
 /**
- * The move under `moved-away/` whose set-aside record is the first mate of
- * the home this work runs for: it holds that first mate's database and the
+ * The move under `moved-away/` whose set-aside record is the GM of
+ * the home this work runs for: it holds that GM's database and the
  * home's certificate, whose key is `homeKey`. The newest when several are.
  */
 export function leftRecordFor(homeData: string, homeKey: string): string | null {
@@ -81,7 +81,7 @@ export function leftRecordFor(homeData: string, homeKey: string): string | null 
   }
   for (const move of names) {
     const aside = join(dir, move);
-    if (!existsSync(join(aside, "firstmate.db"))) continue;
+    if (!existsSync(join(aside, "gm.db"))) continue;
     if (ownHomePin(aside) !== homeKey) continue;
     const at = statSync(aside).mtimeMs;
     if (!found || at > found.at) found = { move, at };
@@ -102,7 +102,7 @@ function readSteps(file: string): z.infer<typeof handOverStepSchema>[] {
 }
 
 /**
- * Takes the sign-ins a first mate left in the main folder into the work
+ * Takes the sign-ins a GM left in the main folder into the work
  * half's stores. Takes back first what an earlier hand-over cut short left,
  * and takes back this one when any step fails, so the work half starts with
  * either all of them or its own. Answers what happened; never throws for a
@@ -131,8 +131,8 @@ export function takeSignInsLeftHere(options: TakeSignInsOptions): SignInsLeftTak
     }
     rmSync(file, { force: true });
   }
-  // A first mate lives here, or is arriving: its sign-ins are its own.
-  if (firstMateLivesIn(homeData)) return { kind: "none" };
+  // A GM lives here, or is arriving: its sign-ins are its own.
+  if (gmLivesIn(homeData)) return { kind: "none" };
   if (arriveUnderWay(workDir)) return { kind: "none" };
   const move = leftRecordFor(homeData, homeKey);
   if (!move || !holdsSignIns(homeData)) return { kind: "none" };
@@ -151,7 +151,7 @@ export function takeSignInsLeftHere(options: TakeSignInsOptions): SignInsLeftTak
       journal,
     );
     // What the work half did not take goes aside, deleting nothing, so the
-    // main folder keeps no half a store: a first mate arriving here again
+    // main folder keeps no half a store: a GM arriving here again
     // starts from the work half's whole one (`handOverWork`).
     for (const name of [...STORES, ...keptProfiles(homeData)]) {
       const from = join(homeData, name);
@@ -161,12 +161,12 @@ export function takeSignInsLeftHere(options: TakeSignInsOptions): SignInsLeftTak
     const kept = Object.entries(accounts).filter(([from, to]) => from !== to).length;
     // i18n-exempt: a line of the work log, never shown
     log(
-      `took the sign-ins the first mate left: ${Object.keys(accounts).length} account(s), ${kept} already held here; ${forges.moved.length} host(s), ${forges.kept.length} already held here; ${web.profiles.length} kept profile(s)`,
+      `took the sign-ins the GM left: ${Object.keys(accounts).length} account(s), ${kept} already held here; ${forges.moved.length} host(s), ${forges.kept.length} already held here; ${web.profiles.length} kept profile(s)`,
     );
     return { kind: "taken", move, accounts, forges, web };
   } catch (error) {
     // i18n-exempt: a line of the work log, never shown
-    log(`could not take the sign-ins the first mate left; taking it back: ${String(error)}`);
+    log(`could not take the sign-ins the GM left; taking it back: ${String(error)}`);
     const left = undoHandOver(journal.steps, join(aside, "made-since"), log);
     if (left.length) {
       save(left);

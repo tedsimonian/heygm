@@ -6,7 +6,7 @@ type Held = Pick<CardNotice, "kind" | "cardId">;
 
 /**
  * The phone's notices held while someone is at a computer that shows this
- * first mate (INF-7038's plan, Part 2; docs/phone-push.md, "When the
+ * GM (a plan, Part 2; docs/phone-push.md, "When the
  * computer sends"). A moment goes at once when nobody is; otherwise it waits
  * until the last word that someone is there ends, then each goes as its own
  * push, oldest first, in its card's words at that time. A held moment whose

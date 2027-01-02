@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { AdbAnswer, AdbLink } from "../scripts/android-adb-link.ts";
 import { finishBoot, readPictures } from "../scripts/android-play-capture.ts";
 
-// The ask (INF-16913's answer, "fix six flakes nobody owns"): the Play listing capture failed twice in run 51301919616
+// The ask (an answer, "fix six flakes nobody owns"): the Play listing capture failed twice in run 51301919616
 // at a moment the hosted emulator's adb link closed. The foldable_1_1 job's Android CLI gave up its boot wait at
 // "'closed' error on device serial #emulator-5554 executing service 'shell,v2:getprop sys.boot_completed'", and the
 // medium_phone job's capture passed but its pictures arrived cut short ("tar: Unexpected EOF in archive").

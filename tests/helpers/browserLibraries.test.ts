@@ -6,8 +6,8 @@ import { browserLibraries, windowLibraries } from "./browserLibraries.ts";
 import { scratchDir } from "./scratchDirs.ts";
 
 /**
- * INF-14704: a browser-layer run never reloads its page mid-test because Vite
- * bundles a library it had not bundled before. INF-14504's first run went
+ * A browser-layer run never reloads its page mid-test because Vite
+ * bundles a library it had not bundled before. An earlier task's first run went
  * blank after a rebase brought the window's first import of
  * zustand/react/shallow into src/renderer/src/app/useCallFace.ts, and its
  * reproduction removed that one library from Vite's saved browser bundle.
@@ -25,7 +25,7 @@ const PLUGIN_INCLUDES = [
   "react/jsx-dev-runtime",
   "react/jsx-runtime",
 ];
-/** The ids in the browser project's saved bundle after INF-14504's runs (its `_metadata.json`). */
+/** The ids in the browser project's saved bundle after an earlier task's runs (its `_metadata.json`). */
 const SAVED_BUNDLE = [
   "expect-type",
   "htmlparser2",

@@ -157,7 +157,7 @@ it("drops a reply cut short exactly when Pi's next summary retries, and otherwis
       const requests: ObservedRequest[] = [];
       const delivered: ReturnType<typeof seatEventsFromPiEvent> = [];
       const deliver = holdingRecoverableAttempt((event) =>
-        delivered.push(...seatEventsFromPiEvent(event, "firstmate", "openai-codex")),
+        delivered.push(...seatEventsFromPiEvent(event, "gm", "openai-codex")),
       );
       kinds.forEach((kind, at) => {
         deliver(cutShortTurn(piEvent(kind, at + 1, requests), requests));

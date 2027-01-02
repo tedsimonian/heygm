@@ -8,7 +8,7 @@ import { answering } from "../providerRequest";
 
 /**
  * A plan card a person can have critiqued (#426's plan, part
- * critique-button). A first mate turn carrying `PLAN_CRITIQUE_MARKER`
+ * critique-button). A GM turn carrying `PLAN_CRITIQUE_MARKER`
  * spawns a read-only planning task; its mock planner puts up a ready plan
  * card of two parts and reports. The critic the Critique press starts
  * reports `PLAN_CRITIQUE_VERDICT`, and the planner, told the findings once,
@@ -69,7 +69,7 @@ export const PLAN_CRITIQUE_VERDICT: PlanCritiqueVerdict = {
       where: "part meter-page",
       sentence: "A docs page for when the meter reads is more than this fix needs.",
       instead: "Ask whether the page is wanted at all.",
-      way: "ask-captain",
+      way: "ask-person",
       evidence: "The ask names only the dash on first paint.",
     },
   ],
@@ -99,7 +99,7 @@ export const PLAN_CRITIQUE_HOLD_WORDS = "Take your time with the poll part";
 /** Press words that make the critic report blocked, a critique that did not run. */
 export const PLAN_CRITIQUE_BLOCK_WORDS = "Only read the meter's code";
 export const PLAN_CRITIQUE_BLOCKED_REASON = "the plan names no file to read";
-/** The captain's reply under the plan card while its critique runs, and the planner's answer. */
+/** The person's reply under the plan card while its critique runs, and the planner's answer. */
 export const PLAN_CRITIQUE_REPLY = "Does the docs part need the first one done?";
 export const PLAN_CRITIQUE_REPLY_ANSWER =
   "Yes: the page says when the meter reads, which part one changes.";
@@ -108,16 +108,16 @@ export const PLAN_CRITIQUE_REPLY_REVISION = "The docs page part waits for the fi
 export const PLAN_CRITIQUE_REPLY_BODY = `${PLAN_CRITIQUE_BODY}<p>${PLAN_CRITIQUE_REPLY_REVISION}</p>`;
 
 export const planCritique: Scenario = () => {
-  return ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  return ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       if (hasToolResults || !latestUserTail.includes(PLAN_CRITIQUE_MARKER)) return undefined;
       const title =
         latestUserTail.match(/plan it for critique: ([^"\\]+)/)?.[1]?.trim() ?? "Mock plan";
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: `Plan ${title} and put the plan up for approval.`,
@@ -129,7 +129,7 @@ export const planCritique: Scenario = () => {
         ],
       };
     }
-    // The critic's brief also quotes the captain's words, marker included, so it is read first.
+    // The critic's brief also quotes the person's words, marker included, so it is read first.
     if (latestUserTail.includes(PLAN_CRITIQUE_BRIEF_OPENING)) {
       if (hasToolResults) return { text: "done" };
       if (latestUserTail.includes(PLAN_CRITIQUE_HOLD_WORDS)) return { held: true };
@@ -161,7 +161,7 @@ export const planCritique: Scenario = () => {
         ],
       };
     }
-    // The captain's reply under the plan card reaches its planner, which revises the card with its
+    // The person's reply under the plan card reaches its planner, which revises the card with its
     // answer in the thread in one call, so the card waits for that turn's close-out.
     // The served text may reach the stand-in JSON-escaped, so the title's quotes may carry a backslash.
     const replied = new RegExp(

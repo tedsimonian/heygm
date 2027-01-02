@@ -108,7 +108,7 @@ const WINDOWS_PATH = /^(?:[A-Za-z]:[\\/]|\\\\)/;
 const FINGERPRINT_SHOWN = 12;
 
 /**
- * What was checked before the card, one line each (INF-1690's plan, piece 3):
+ * What was checked before the card, one line each (a plan, piece 3):
  * the program, its interpreter and each file argument by real path, how each
  * is bound and its fingerprint; the arguments, the working folder, which
  * variable gets which secret, where output goes, and what is not checked.
@@ -223,7 +223,7 @@ export function brokerCheckedFacts(
  * The rule a window adds to a use card to leave out the lines for allows it
  * does not offer: the lasting ones but Allow for this task where it signs
  * that too, every lasting one where it allows one use, every one where it
- * allows none. Each outranks the card's own `dl.inf-asks-buttons` rules
+ * allows none. Each outranks the card's own `dl.gm-asks-buttons` rules
  * (0,2,1 and 0,2,2), whatever order the window adds it in.
  *
  * With every line left out, the list no longer holds the space above the
@@ -235,13 +235,13 @@ export function brokerCheckedFacts(
 export function secretAllowLinesHidden(offers: "task" | "once" | "none"): string {
   const hidden =
     offers === "task"
-      ? '.secret-request dl.inf-asks-buttons > [data-secret-allow="lasting"]:not([data-secret-task])'
+      ? '.secret-request dl.gm-asks-buttons > [data-secret-allow="lasting"]:not([data-secret-task])'
       : offers === "once"
-        ? '.secret-request dl.inf-asks-buttons > [data-secret-allow="lasting"]'
-        : ".secret-request dl.inf-asks-buttons[aria-label]";
+        ? '.secret-request dl.gm-asks-buttons > [data-secret-allow="lasting"]'
+        : ".secret-request dl.gm-asks-buttons[aria-label]";
   const spaced =
     offers === "none"
-      ? " .secret-request details + dl.inf-asks-buttons[aria-label] + p { margin-top:var(--space-4); }"
+      ? " .secret-request details + dl.gm-asks-buttons[aria-label] + p { margin-top:var(--space-4); }"
       : "";
   return `${hidden} { display:none; }${spaced}`;
 }
@@ -279,12 +279,12 @@ export const SECRET_REQUEST_STYLE = `<style>
     .secret-request-deep dd { font-size:var(--text-sm); color:var(--fg-2); }
     .secret-request-deep code { color:var(--fg-2); }
     .secret-request-deep + p { margin:8px 0 0; font-size:var(--text-sm); color:var(--fg-2); }
-    .secret-request dl.inf-asks-buttons { display:grid; grid-template-columns:max-content minmax(0,1fr); row-gap:var(--space-1); margin:var(--space-4) 0 var(--space-2); }
-    .secret-request dl.inf-asks-buttons > div { display:contents; }
-    .secret-request details + p.inf-muted { margin:var(--space-4) 0 0; }
+    .secret-request dl.gm-asks-buttons { display:grid; grid-template-columns:max-content minmax(0,1fr); row-gap:var(--space-1); margin:var(--space-4) 0 var(--space-2); }
+    .secret-request dl.gm-asks-buttons > div { display:contents; }
+    .secret-request details + p.gm-muted { margin:var(--space-4) 0 0; }
     .secret-request-none { margin:var(--space-4) 0 var(--space-2); }
-    .secret-request dl.inf-asks-buttons dt { font-size:var(--text-sm); font-weight:500; color:var(--fg-1); }
-    .secret-request dl.inf-asks-buttons dd { font-size:var(--text-sm); color:var(--fg-2); }
+    .secret-request dl.gm-asks-buttons dt { font-size:var(--text-sm); font-weight:500; color:var(--fg-1); }
+    .secret-request dl.gm-asks-buttons dd { font-size:var(--text-sm); color:var(--fg-2); }
     @media (max-width:480px) {
       .secret-request dl > div { grid-template-columns:minmax(0,1fr); row-gap:2px; }
       .secret-request-as { display:block; margin-inline-start:0; }
@@ -292,8 +292,8 @@ export const SECRET_REQUEST_STYLE = `<style>
   </style>`;
 
 /**
- * App-authored presentation only (INF-1690's plan, piece 2; INF-4087's rows;
- * INF-7339's answer-in-footer shape): one labelled row per fact - each secret
+ * App-authored presentation only (a plan, piece 2; an earlier task's rows;
+ * an answer-in-footer shape): one labelled row per fact - each secret
  * and the variable it goes in as, what runs and where or what is sent and to
  * whom, and the reason in quotes with who wrote it - then every checked fact
  * one click deeper, then one line per allow button, just above the footer,
@@ -387,8 +387,8 @@ export function secretApprovalBody(
     ${
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm(noPassword))}</p>`
-        : `<dl class="inf-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="inf-muted">${text(`${words.keep(many)} ${offersAlways ? `${words.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+        : `<dl class="gm-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
+    <p class="gm-muted">${text(`${words.keep(many)} ${offersAlways ? `${words.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }
@@ -431,13 +431,13 @@ export function secretAskOf(
 export type SecretRow = { use: Use; ask: SecretAsk; joined: boolean };
 
 /**
- * A Secrets card listing several crew uses that wait together (docs/secrets.md,
- * "Uses that wait together"; INF-10968's plan, part 1), in the shape of an
- * integration card's rows (docs/integrations.md, INF-2993 piece 2): oldest row
+ * A Secrets card listing several studio uses that wait together (docs/secrets.md,
+ * "Uses that wait together"; a plan, part 1), in the shape of an
+ * integration card's rows (docs/integrations.md): oldest row
  * first, each with what runs and where, the secrets and the variables they go
- * in as, the crewmate's reason and its task, and an Allow box ticked as the
+ * in as, the helper's reason and its task, and an Allow box ticked as the
  * card comes; every checked fact one click deeper on its row; the tally under
- * the rows counts the ticked ones (`.inf-asks` in the frame stylesheet). One
+ * the rows counts the ticked ones (`.gm-asks` in the frame stylesheet). One
  * line beside each button's name says what it does to the rows, then one
  * muted line on the one confirmation. `buttons` names the lasting buttons the
  * card offers, each only when every row offers it.
@@ -477,15 +477,15 @@ export function secretRowsBody(
       ),
     ].join("");
     return [
-      `<li class="inf-ask" data-secret-row="${text(use.request)}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<code class="inf-ask-name inf-ask-call">${text(runWords(run))}</code>`,
-      joined ? `<span class="inf-ask-joined">${text(words.joined)}</span>` : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(secretRowField(use.request))}" value="${SECRET_ROW_VALUE}" checked> ${text(words.allow)}</label>`,
+      `<li class="gm-ask" data-secret-row="${text(use.request)}">`,
+      '<div class="gm-ask-head">',
+      `<span class="gm-ask-n">${index + 1}</span>`,
+      `<code class="gm-ask-name gm-ask-call">${text(runWords(run))}</code>`,
+      joined ? `<span class="gm-ask-joined">${text(words.joined)}</span>` : "",
+      `<label class="gm-ask-out"><input type="checkbox" name="${text(secretRowField(use.request))}" value="${SECRET_ROW_VALUE}" checked> ${text(words.allow)}</label>`,
       "</div>",
       `<ul class="secret-row-secrets" aria-label="${text(card.listSecrets)}">${secrets}</ul>`,
-      `<p class="inf-ask-why">“${text(use.reason)}”</p>`,
+      `<p class="gm-ask-why">“${text(use.reason)}”</p>`,
       `<p class="secret-row-task">${text(ask.task ? words.askedBy(ask.task) : card.askedApp)}${run.kind === "program" && run.computer ? ` · ${text(words.on(run.computer))}` : ""}</p>`,
       `<details class="secret-row-checked"><summary>${text(card.checked)}</summary><dl class="secret-request-deep" aria-label="${text(card.listChecked)}">${checked}</dl></details>`,
       "</li>",
@@ -507,7 +507,7 @@ export function secretRowsBody(
     .secret-request [role="status"] { margin:0 0 var(--space-3); color:var(--fg-1); }
     .secret-request b { font-weight:500; color:var(--fg-1); }
     .secret-request code { font-family:var(--font-mono); font-size:var(--text-sm); color:var(--fg-1); }
-    .secret-request .inf-ask-call { white-space:normal; overflow-wrap:anywhere; }
+    .secret-request .gm-ask-call { white-space:normal; overflow-wrap:anywhere; }
     .secret-row-secrets { list-style:none; margin:var(--space-1) 0 0; padding:0; display:grid; row-gap:2px; font-size:var(--text-sm); }
     .secret-request-as { margin-inline-start:6px; color:var(--fg-3); }
     .secret-row-task { margin:var(--space-1) 0 0; font-size:var(--text-sm); color:var(--fg-3); }
@@ -517,7 +517,7 @@ export function secretRowsBody(
     .secret-request-deep > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); column-gap:var(--space-4); align-items:baseline; }
     .secret-request-deep dt { font-size:var(--text-sm); color:var(--fg-3); }
     .secret-request-deep dd { margin:0; min-width:0; font-size:var(--text-sm); color:var(--fg-2); overflow-wrap:anywhere; }
-    .secret-request dl.inf-asks-buttons { margin:var(--space-3) 0 var(--space-2); }
+    .secret-request dl.gm-asks-buttons { margin:var(--space-3) 0 var(--space-2); }
     .secret-request-none { margin:var(--space-4) 0 var(--space-2); }
     @media (max-width:480px) {
       .secret-request-deep > div { grid-template-columns:minmax(0,1fr); row-gap:2px; }
@@ -527,13 +527,13 @@ export function secretRowsBody(
   <div class="secret-request secret-rows">
     ${notice ? `<p role="status">${text(notice)}</p>` : ""}
     <p>${text(words.lead)}</p>
-    <ol class="inf-asks" aria-label="${text(card.listRequest)}">${drawn.join("")}<li class="inf-asks-tally" data-of="${text(words.of)}" data-ticked="${text(words.ticked)}"></li></ol>
-    <p class="inf-muted">${text(card.never)}</p>
+    <ol class="gm-asks" aria-label="${text(card.listRequest)}">${drawn.join("")}<li class="gm-asks-tally" data-of="${text(words.of)}" data-ticked="${text(words.ticked)}"></li></ol>
+    <p class="gm-muted">${text(card.never)}</p>
     ${
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm(noPassword))}</p>`
-        : `<dl class="inf-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
-    <p class="inf-muted">${text(`${card.keep(many)} ${lasting && buttons.always ? `${card.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+        : `<dl class="gm-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
+    <p class="gm-muted">${text(`${card.keep(many)} ${lasting && buttons.always ? `${card.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

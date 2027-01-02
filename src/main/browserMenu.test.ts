@@ -4,7 +4,7 @@ import { type RightClickFacts, windowMenuRows } from "./browserMenu";
 vi.mock("electron", () => ({ BrowserWindow: {}, Menu: {} }));
 
 /**
- * Intent: INF-7969's approved plan, part pointer-copy: the window's right-click menu offers Copy
+ * Intent: An approved plan, part pointer-copy: the window's right-click menu offers Copy
  * over selected words, Cut, Copy, Paste and Select all in a text field as its edit flags allow,
  * and no menu over nothing selected. Each reading is Electron's own `context-menu` facts, read in
  * the app's window from a right click on that place.

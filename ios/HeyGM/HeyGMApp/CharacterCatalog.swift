@@ -10,7 +10,7 @@ struct CharacterCatalog: Decodable, Sendable {
     let remoteTrip: [String: Double]
     let program: [String: Double]
     let dependency: [String: Double]
-    let firstmateID: String
+    let gmID: String
     let targets: [String: CharacterTargets]
     let durations: [String: Double]
     let fidgets: [String: Double]
@@ -18,7 +18,7 @@ struct CharacterCatalog: Decodable, Sendable {
     /// The high solid's edges in the order a program's gem gains them as its parts finish.
     let gemWires: [[Int]]
     let planes: [Plane]
-    /// The growing ring's lone-crewmate radius and a remote computer's share of home's size.
+    /// The growing ring's lone-helper radius and a remote computer's share of home's size.
     let ring: [String: Double]
     let constellations: [String: Constellation]
     let galaxy: [String: Double]
@@ -26,28 +26,28 @@ struct CharacterCatalog: Decodable, Sendable {
     let flicker: [String: Double]
     /// The calm listening (calm.ts): its fade rates, slow breath and the rings' rest angles.
     let calm: [String: Double]
-    /// The cinch while the first mate shortens its conversation (INF-3011): the captain's settings and the look's constants.
+    /// The cinch while the GM shortens its conversation: the person's settings and the look's constants.
     let cinch: [String: Double]
-    /// The waiting-on-you beacon (INF-1543): ring share, breath light, swell, halo, wire strength and breath period.
-    let captain: [String: Double]
-    /// The background-wait ring (INF-676, INF-1777): banked strength, ring share, arc sweep and rate, and its dashes.
+    /// The waiting-on-you beacon: ring share, breath light, swell, halo, wire strength and breath period.
+    let person: [String: Double]
+    /// The background-wait ring: banked strength, ring share, arc sweep and rate, and its dashes.
     let wait: [String: Double]
     /// The paired arcs approved for a pending batch status, from the desktop owner.
     let batch: [String: Double]
-    /// The light a crewmate of another project keeps while one project is lit (focusLight.ts, OUT_OF_FOCUS_LIGHT).
+    /// The light a helper of another project keeps while one project is lit (focusLight.ts, OUT_OF_FOCUS_LIGHT).
     let focus: [String: Double]
     struct Saturn: Decodable, Sendable {
         let q: Double; let tilt: Double; let globe: Double; let ringA: Double; let ringB: Double
         let spinA: Double; let spinB: Double; let spinBelt: Double; let streamlines: [[Double]]
     }
     let saturn: Saturn
-    /// The warp fidgets (INF-1755): settings, schedule, travel table and stars.
+    /// The warp fidgets: settings, schedule, travel table and stars.
     let warp: CharacterWarp.Data
-    /// The supernova fidget: the captain's settings, its schedule, and every spark, ray, shard and flight.
+    /// The supernova fidget: the person's settings, its schedule, and every spark, ray, shard and flight.
     let supernova: CharacterSupernova.Data
-    /// The meteor fidgets: the captain's settings, their schedule, and every meteor, piece, star and grain of dust.
+    /// The meteor fidgets: the person's settings, their schedule, and every meteor, piece, star and grain of dust.
     let meteors: CharacterMeteors.Data
-    /// The fixed stars (INF-3634): the captain's staged look and the constellation's tables, from the desktop owner
+    /// The fixed stars: the person's staged look and the constellation's tables, from the desktop owner
     /// (fixedStars.ts); PhoneFixedStars places them.
     struct FixedStars: Decodable, Sendable {
         let clearOfOrbitPx, edgePx, rays, sideRay, rayWidth, glow, light: Double
@@ -58,7 +58,7 @@ struct CharacterCatalog: Decodable, Sendable {
         let stepDeg, narrowStepDeg, roomPx, reachDeg: Double
     }
     let fixedStars: FixedStars
-    /// The large fleet's galaxy (INF-10492's pick C), from the desktop owner (orbitalPlanes.ts, LARGE_FLEET);
+    /// The large fleet's galaxy (an earlier task's pick C), from the desktop owner (orbitalPlanes.ts, LARGE_FLEET);
     /// PhoneLargeFleet draws it.
     struct LargeFleet: Decodable, Sendable {
         struct Dust: Decodable, Sendable { let motes, seed: Int; let spreadRad, spreadPx, spreadGrowPx, innerCutPx: Double }
@@ -69,19 +69,19 @@ struct CharacterCatalog: Decodable, Sendable {
         let dust: Dust
     }
     let largeFleet: LargeFleet
-    /// The massive fleet's crew web (INF-16390's approved plan), from the desktop owner (orbitalPlanes.ts,
-    /// MASSIVE_FLEET); PhoneCrewWeb places it and PhoneCrewPainter draws it.
+    /// The massive fleet's studio web (an approved plan), from the desktop owner (orbitalPlanes.ts,
+    /// MASSIVE_FLEET); PhoneStudioWeb places it and PhoneStudioPainter draws it.
     struct MassiveFleet: Decodable, Sendable {
         struct Web: Decodable, Sendable {
-            let ringPx, spreadPx, depthPx, smallShare, fullCrew, clearPx, outerPx, tiltDeg, node, degPerSec: Double
-            let startRad, gapRad, knotShare, knotCrew, knotSpread, knotDepth, settleMs: Double
+            let ringPx, spreadPx, depthPx, smallShare, fullStudio, clearPx, outerPx, tiltDeg, node, degPerSec: Double
+            let startRad, gapRad, knotShare, knotStudio, knotSpread, knotDepth, settleMs: Double
         }
         struct Nodes: Decodable, Sendable {
-            let workingCorePx, captainCorePx, idleCorePx, workingGlowPx, captainGlowPx, idleGlowPx, glow: Double
-            let captainRingPx, waitRingPx, solidUnderPointerPx, hitPx: Double
+            let workingCorePx, personCorePx, idleCorePx, workingGlowPx, personGlowPx, idleGlowPx, glow: Double
+            let personRingPx, waitRingPx, solidUnderPointerPx, hitPx: Double
         }
         struct Links: Decodable, Sendable {
-            let reachPx: Double; let perCrewmate: Int; let betweenProjects: Bool; let bridges: Int
+            let reachPx: Double; let perHelper: Int; let betweenProjects: Bool; let bridges: Int
             let bridgeReach, fadeFrom, fadeTo: Double
         }
         struct Motion: Decodable, Sendable { let driftPx: Double; let signals: Bool; let pulseMs, programRingPx, reviewCirclePx: Double }

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { scratchDir, socketScratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/sshServer";
-import { standInFirstmate } from "../../../tests/helpers/standInFirstmate";
+import { standInGm } from "../../../tests/helpers/standInGm";
 import { startConnection } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
@@ -18,11 +18,11 @@ import { type ResetFarewellOutcome, ResetFarewells, removeThereOverSsh } from ".
 import { SshConnections } from "./sshConnections";
 
 /**
- * A reset's computer the old first mate reached over Remote Login
+ * A reset's computer the old GM reached over Remote Login
  * (docs/reset.md, "Computers out of reach"): the Mac's own ssh against a
  * throwaway SSH server on loopback (`tests/helpers/sshServer.ts`), the real
- * pairing and Remote Login adding it, and a stand-in Firstmate there that
- * writes down each start (`tests/helpers/standInFirstmate.ts`), as
+ * pairing and Remote Login adding it, and a stand-in GM there that
+ * writes down each start (`tests/helpers/standInGm.ts`), as
  * src/core/devices/sshConnections.test.ts's.
  */
 
@@ -38,22 +38,22 @@ afterEach(async () => {
   for (const stop of stops.splice(0).reverse()) await stop();
 });
 
-/** The macOS user number the stand-in there joins as; the old first mate runs as another. */
+/** The macOS user number the stand-in there joins as; the old GM runs as another. */
 const THEIR_UID = 4242;
 
 describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Login", () => {
-  it("is tried again while out of reach, and once back, what the old first mate set up there is removed with its key and the host key the captain checked", async () => {
+  it("is tried again while out of reach, and once back, what the old GM set up there is removed with its key and the host key the person checked", async () => {
     const sshd = await startSshServer();
     stops.push(() => sshd.stop());
     const theirHome = scratchDir("heygm-reset-ssh-user-");
     const them = {
       HOME: theirHome,
-      HEYGM_HELPER_DATA_DIR: join(theirHome, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(theirHome, "work"),
       HEYGM_DEVICE_NAME: "Mac mini",
     };
     const reach = sshd.ssh({ remote: them });
 
-    // The old first mate adds the Mac mini by its address over Remote Login.
+    // The old GM adds the Mac mini by its address over Remote Login.
     const port = await claimedPort();
     const pairing = new DevicePairing({
       dir: join(scratchDir("heygm-reset-ssh-home-"), "devices"),
@@ -71,7 +71,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
     const work = new WorkDevices();
     work.attach(connection);
     const record = join(scratchDir("heygm-reset-ssh-record-"), "started");
-    const controlBase = socketScratchDir("fm-r-");
+    const controlBase = socketScratchDir("gm-r-");
     const connections = new SshConnections({
       pairing,
       ssh: reach,
@@ -89,8 +89,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
       pairing,
       ssh: reach,
       flavor: "dev",
-      appBundle: () =>
-        standInFirstmate(record, THEIR_UID, { joined: "running", updated: "running" }),
+      appBundle: () => standInGm(record, THEIR_UID, { joined: "running", updated: "running" }),
       listening: () => work.settled(),
       inReach: (deviceId) => work.inReach(deviceId),
       connections,
@@ -104,7 +103,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
         : asked;
     if ("asks" in added) throw new Error(remoteLoginWords.leaveQuestion(added)[0]);
 
-    // Reset while it is out of reach: the old first mate is gone.
+    // Reset while it is out of reach: the old GM is gone.
     const dataDir = join(scratchDir("heygm-reset-ssh-"), "HeyGM");
     mkdirSync(dataDir);
     new ResetFarewells({ dataDir, said: () => {} }).add(
@@ -114,7 +113,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
     await connection.close();
     pairing.dispose();
 
-    // The fresh first mate tries it where nothing answers, then once it is back.
+    // The fresh GM tries it where nothing answers, then once it is back.
     const dead = await claimedPort();
     const tried = { ...sshd.ssh({ remote: them, port: dead }) };
     const said: { name: string; outcome: ResetFarewellOutcome }[] = [];
@@ -142,7 +141,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
     expect(readFileSync(record, "utf8")).toContain(
       `started: work remove --from-home --home ${oldPin} --device ${added.id}`,
     );
-    // Named as the old first mate's list of computers named it.
+    // Named as the old GM's list of computers named it.
     expect(said).toEqual([{ name: deviceLabel(added), outcome: "removed" }]);
     expect(existsSync(resetRemovalsPath(dataDir))).toBe(false);
   });

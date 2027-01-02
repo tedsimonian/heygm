@@ -9,10 +9,10 @@ const SESSION = "11111111-2222-4333-8444-555555555555";
 
 function setup(): { transcripts: SessionRecordStore; source: string } {
   const dir = scratchDir("heygm-session-record-");
-  const clientDir = join(dir, "client", "projects", "-firstmate-home");
+  const clientDir = join(dir, "client", "projects", "-gm-home");
   mkdirSync(clientDir, { recursive: true });
   return {
-    transcripts: new SessionRecordStore(join(dir, "firstmate", "claude")),
+    transcripts: new SessionRecordStore(join(dir, "gm", "claude")),
     source: join(clientDir, `${SESSION}.jsonl`),
   };
 }
@@ -96,7 +96,7 @@ describe("the Claude seat's transcript copy", () => {
     ]);
   });
 
-  // INF-2392: the app held every session it ever read parsed in memory for
+  // The app held every session it ever read parsed in memory for
   // as long as it ran; a session that ends lets go of its entries.
   it("lets go of a session's parsed entries, and reads them again from the copy when asked", async () => {
     const { transcripts, source } = setup();
@@ -120,7 +120,7 @@ describe("the Claude seat's transcript copy", () => {
     expect(after.byUuid.get("b")).toEqual({ type: "assistant", uuid: "b" });
   });
 
-  // INF-2392: the unfinished line was kept as a view of the whole read, so a
+  // The unfinished line was kept as a view of the whole read, so a
   // session's first read stayed alive for as long as its entries were held.
   // Node copies a short line into its shared allocation pool, whose block is
   // `Buffer.poolSize` bytes (64 KiB from Node 24.22, 8 KiB before), so the
@@ -136,7 +136,7 @@ describe("the Claude seat's transcript copy", () => {
     expect(held.partial.buffer.byteLength).toBeLessThan(Buffer.byteLength(written));
   });
 
-  // INF-2408 (the captain: "File a fix for later"): the seat reads what its
+  // An earlier task (the person: "File a fix for later"): the seat reads what its
   // copy gained during a turn without holding the main thread, so the turn's
   // close has nothing left to parse. The copy it leaves must be the one a
   // plain read builds.
@@ -239,7 +239,7 @@ describe("the Claude seat's transcript copy", () => {
       await transcripts.catchUp(SESSION);
       const held = transcripts.index(SESSION);
       expect(held.entries.map((entry) => entry.uuid)).toEqual(["u0"]);
-      // INF-2392: the unfinished line is its own copy, not a view of the whole read.
+      // The unfinished line is its own copy, not a view of the whole read.
       const { partial } = held as unknown as { partial: Buffer };
       expect(partial.toString("utf8")).toBe('{"type":"assis');
       expect(partial.buffer.byteLength).toBeLessThan(Buffer.byteLength(written));
@@ -278,7 +278,7 @@ describe("the Claude seat's transcript copy", () => {
     expect(() => transcripts.transcriptPath("../escape")).toThrow("Not a session id");
   });
 
-  // INF-14726: a pass runs on the copy thread while the client keeps
+  // A pass runs on the copy thread while the client keeps
   // writing, and the turn's close, its clock and its follower each ask for
   // one; the copy stays the client's file byte for byte.
   describe("passes asked while others run", () => {

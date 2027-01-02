@@ -236,7 +236,7 @@ async function mounted(
 ): Promise<Heard[]> {
   const data = options.data ?? MAP_DATA;
   const block = JSON.stringify(options.open ? { ...data, open: options.open } : data);
-  // The body as the crewmate writes it, then as the window serves it: the
+  // The body as the helper writes it, then as the window serves it: the
   // map's code put in place of the part's reference, before its scripts are pinned.
   const body = options.file
     ? mapPartNaming(part, DATA_SRC)
@@ -258,7 +258,7 @@ async function mounted(
     const data = event.data as Heard & { document?: unknown };
     heard.push(data);
     const post = (message: object) =>
-      frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+      frame.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
     if (data.type === "request" && data.verb === "data") {
       const answer =
         options.file === "answered" && data.src === DATA_SRC
@@ -430,7 +430,7 @@ test("a packed data block draws the same map", async () => {
   expect(fromPacked.edges).toEqual(plain.edges);
 });
 
-// The captain, on the map grown too large for a card: "the actual data should
+// The person, on the map grown too large for a card: "the actual data should
 // live in a file, and the renderer loads from the file". The part asks the
 // card's bridge for the file its block names and draws what it answers.
 test("a data block naming its file draws the same map from the bridge's answer, and lists a problem when it cannot be read", async () => {
@@ -572,7 +572,7 @@ test("switching comparisons keeps no link tags from the one before", async () =>
   expect(switched).toEqual(await mainEdges());
 });
 
-// The captain's answer to the review of the change view: a removed state machine, outside boxes and
+// The person's answer to the review of the change view: a removed state machine, outside boxes and
 // a removed outside box's links show as the plan promised, "tag boxes, links, states and moves as
 // added, removed or changed". Each comparison below is this project's own map file read against the
 // same file with one thing more or less, as a map file reads before or after that edit.
@@ -722,7 +722,7 @@ test("an outside box the map file no longer names stays, removed, with its links
     ).toBe("removed");
 });
 
-// The captain's answer to the review: "Send nothing: drop it from every card". Going through every
+// The person's answer to the review: "Send nothing: drop it from every card". Going through every
 // place and turning each comparison on gives the card no answer to show or send.
 test("the map gives its card no answer to send, wherever the reader goes", async () => {
   const heard = await mounted("dark", { form: true });
@@ -770,7 +770,7 @@ test("a double-click goes in without selecting the box's words", async () => {
   );
 });
 
-// The captain's ask for the change view's polish (INF-3874's approved plan, piece 1): the footer
+// The person's ask for the change view's polish (an approved plan, piece 1): the footer
 // under the diagram was "too tall and too much information"; it is two rows, at most 80 px tall at
 // a desktop card's width and 100 px at a phone's, with a comparison on.
 test("the footer is two rows, short at a desktop card's width and at a phone's", async () => {
@@ -796,7 +796,7 @@ test("the footer is two rows, short at a desktop card's width and at a phone's",
   }
 });
 
-// The captain: "don't let scroll zoom it because that breaks the card scroll flow. needs another way."
+// The person: "don't let scroll zoom it because that breaks the card scroll flow. needs another way."
 test("a plain scroll over the diagram is the card's, and a pinch or ⌘-scroll zooms the map", async () => {
   await mounted("dark");
   const wheel = (init: WheelEventInit) => {
@@ -839,7 +839,7 @@ test("a plain scroll over the diagram is the card's, and a pinch or ⌘-scroll z
   expect(await inFrame(viewBox, null)).toBe(fitted);
 });
 
-// The captain: "the diagram part needs the ability to full screen like picture views", on the
+// The person: "the diagram part needs the ability to full screen like picture views", on the
 // desktop and on the phone; piece 1 sends the diagram as a still picture to today's viewers.
 test("Full screen, F and a tap on a touch screen send the whole diagram to the picture viewer", async () => {
   const heard = await mounted("dark");
@@ -1139,7 +1139,7 @@ test("the map in the card goes where the full-screen map was left", async () => 
   expect((await read()).crumbs).not.toBe(left.crumbs);
   const frame = document.querySelector("iframe") as HTMLIFrameElement;
   frame.contentWindow?.postMessage(
-    { fm: FRAME_BRIDGE_VERSION, type: "expanded", index: 0, state },
+    { gm: FRAME_BRIDGE_VERSION, type: "expanded", index: 0, state },
     "*",
   );
   await expect.poll(async () => (await read()).crumbs).toBe(left.crumbs);

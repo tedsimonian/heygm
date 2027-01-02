@@ -17,7 +17,7 @@ export type TaskRow = {
   /** Null means never dispatched; absent only in databases predating that fact. */
   started_at?: number | null;
   id: string;
-  /** The task's key (`INF-12`); null on a row with none or a database older than keys. */
+  /** The task's key (`HGM-12`); null on a row with none or a database older than keys. */
   key: string | null;
   title: string;
   status: string;
@@ -56,14 +56,14 @@ export type CardRow = {
   /** How the card ended and who ended it (`cardRowEnding.ts`); null on a row or profile saved before them. */
   resolved_how?: string | null;
   resolved_by?: string | null;
-  /** The captain's confirmed duplicate label (WI-14); null on unflagged or older rows. */
+  /** The person's confirmed duplicate label (WI-14); null on unflagged or older rows. */
   duplicate_of: string | null;
   duplicate_note: string | null;
   duplicate_at: number | null;
 };
 
 /**
- * One override the captain's words declared on a task, as its `note` row
+ * One override the person's words declared on a task, as its `note` row
  * recorded it (`docs/agents-reach.md`, "The override counts").
  */
 export type RecordedOverride = {
@@ -77,9 +77,9 @@ export type RecordedOverride = {
   until: "version" | "task" | null;
   /** The version a `version` override covers. */
   head: string | null;
-  /** The words were the captain's click on a merge (INF-1966): such an override never stands. */
+  /** The words were the person's click on a merge: such an override never stands. */
   mergeClick: boolean;
-  /** The heard direction whose words it cites (INF-7021), as `d:<id>`; null when the captain's own words. */
+  /** The heard direction whose words it cites, as `d:<id>`; null when the person's own words. */
   direction: string | null;
   /**
    * The override the task's record held when this one was written, which
@@ -123,8 +123,8 @@ export type FleetTables = {
    */
   capResets: Map<string, number>;
   /**
-   * task id -> each override the captain's words declared on it, oldest
-   * first (INF-484 move 8). Empty on a database older than the override.
+   * task id -> each override the person's words declared on it, oldest
+   * first (an earlier task move 8). Empty on a database older than the override.
    */
   overrides: Map<string, RecordedOverride[]>;
 };
@@ -288,7 +288,7 @@ export function readFleetTables(dbPath: string): FleetTables {
         }
       }
     }
-    // A Firstmate decision card with no task of its own still has a record:
+    // A GM decision card with no task of its own still has a record:
     // the host files a `decision` row gated on the card id (task-system P1).
     const decisionByCard = new Map<string, TaskRow>();
     if (tables.has("tasks")) {
@@ -326,8 +326,8 @@ export function readFleetTables(dbPath: string): FleetTables {
               card?.resolved_at == null
                 ? null
                 : cardVersionAt(card, cardRevisions.get(cardId) ?? [], card.resolved_at);
-            const captainDeclaredChoice = Boolean(
-              event.actor === "captain" &&
+            const personDeclaredChoice = Boolean(
+              event.actor === "person" &&
                 version?.kind === "card" &&
                 chosen &&
                 declaredActionsOf(version.actions_json).some((entry) => entry.id === chosen),
@@ -336,7 +336,7 @@ export function readFleetTables(dbPath: string): FleetTables {
               record.closed_reason === "cancelled"
                 ? "dismissed"
                 : record.closed_reason === "superseded"
-                  ? captainDeclaredChoice
+                  ? personDeclaredChoice
                     ? (chosen ?? undefined)
                     : "withdrawn"
                   : record.closed_reason === "answered"
@@ -357,7 +357,7 @@ export function readFleetTables(dbPath: string): FleetTables {
     // and a database older than the tiers simply has neither.
     const reviewEvents: ReviewEvent[] = [];
     const capResets = new Map<string, number>();
-    // The captain's overrides (INF-484 move 8): a `note` row whose delivery
+    // The person's overrides (an earlier task move 8): a `note` row whose delivery
     // patch carries the typed override. A take-back's row carries the
     // override it took back instead, and leaves nothing standing.
     const overrides = new Map<string, RecordedOverride[]>();

@@ -5,9 +5,9 @@ import { plainQuotes } from "@shared/searchText";
  * The feedback guard (docs/feedback.md, "The guard"): before a draft is
  * kept, the host refuses any text holding an identifier it knows about the
  * person, or one of a closed set of personal patterns. It refuses rather
- * than replaces, so what the captain reviews is exactly what goes, and the
- * crewmate rewrites the sentence. It finds only what it holds and what the
- * patterns name; anything else rests on the crewmate and the captain's
+ * than replaces, so what the person reviews is exactly what goes, and the
+ * helper rewrites the sentence. It finds only what it holds and what the
+ * patterns name; anything else rests on the helper and the person's
  * review.
  */
 
@@ -66,7 +66,7 @@ const HOME_PATTERNS: readonly RegExp[] = [
   /~\/[^\s'"`)<>]+/g,
 ];
 
-// i18n-exempt: the guard's refusal is read by a crewmate, in English
+// i18n-exempt: the guard's refusal is read by a helper, in English
 const LISTED_KIND: Record<OnScreenKind, PatternKind> = {
   email: "email address",
   address: "network address",
@@ -129,10 +129,10 @@ export function guardMatches(text: string, held: readonly HeldIdentifier[]): Gua
   return found;
 }
 
-/** The refusal the crewmate reads: each match and its kind, and what to do. */
+/** The refusal the helper reads: each match and its kind, and what to do. */
 export function guardRefusal(matches: readonly GuardMatch[]): string {
   const lines = matches.map((match) => `- ${match.kind}: ${JSON.stringify(match.text)}`);
-  // i18n-exempt: the guard's refusal is read by a crewmate, in English
+  // i18n-exempt: the guard's refusal is read by a helper, in English
   return [
     `Not kept: the draft holds ${matches.length === 1 ? "a personal detail" : `${matches.length} personal details`} the app knows about the user.`,
     ...lines,

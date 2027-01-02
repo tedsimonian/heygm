@@ -17,7 +17,7 @@ import {
 } from "./antigravityFolder";
 
 /**
- * Intent: the captain's words "our antigravity integration should just use
+ * Intent: the person's words "our antigravity integration should just use
  * whatever sign-in that lives with their agy cli. we should not separately
  * manage sign-ins", with their answer for a signed-out agy, "Start agy's own
  * sign-in from HeyGM and pass Google's code". While Antigravity keeps

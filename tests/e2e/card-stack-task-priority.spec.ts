@@ -19,7 +19,7 @@ import {
 } from "./scenarios/stackTaskPriority";
 import { pagerAt, showCard, shownCard, stageAtRest } from "./stack";
 
-// The captain's ask (INF-11095): "when new cards join the stack, do we use
+// The person's ask: "when new cards join the stack, do we use
 // priority to order them?" and "within each card priority group we order by
 // task priority (important first)", and the approved plan's "A new card or a
 // priority change moves cards into place at once, and the card on screen
@@ -83,10 +83,10 @@ function seed(userDataDir: string): void {
       id: `card-${row.id}`,
       title: row.title,
       body: `<p>${row.task}: ${row.title.toLowerCase()}</p>`,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       taskId: task.id,
-      // A crewmate card with buttons is 30, a note 15 (`cardPriority`, cardEmit.ts).
+      // A helper card with buttons is 30, a note 15 (`cardPriority`, cardEmit.ts).
       priority: row.decision ? 30 : 15,
       status: "ready",
       actions: row.decision
@@ -175,7 +175,7 @@ test("each card priority group orders its cards by their task's priority, and a 
       await picture("shown-before");
     });
 
-    await test.step("the first mate makes its task urgent: the note moves up and stays shown", async () => {
+    await test.step("the GM makes its task urgent: the note moves up and stays shown", async () => {
       await ask(page, STACK_PRIORITY_ASK);
       // The window's own place first: only the task change's push moves it.
       await expect(pagerAt(page, 2, 4)).toBeVisible({ timeout: 30_000 });
@@ -189,7 +189,7 @@ test("each card priority group orders its cards by their task's priority, and a 
       await expect(shownCard(page, titleOf("settings"))).toBeVisible();
     });
 
-    await test.step("a new first mate decision about an urgent task joins ahead of the older decision about a normal task, and the shown card stays", async () => {
+    await test.step("a new GM decision about an urgent task joins ahead of the older decision about a normal task, and the shown card stays", async () => {
       await ask(page, STACK_NEW_CARD_ASK);
       await expect
         .poll(() => stackTitles(page), { timeout: 30_000 })

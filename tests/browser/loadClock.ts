@@ -2,7 +2,7 @@ import { commands } from "vitest/browser";
 import { LOAD_CLOCK_TICK_MS, type LoadClock, tickedLoadClock } from "../helpers/loadClock";
 
 /**
- * The browser project's load clock (INF-1083, the captain's choice "a
+ * The browser project's load clock (the person's choice "a
  * deadline counts only the time the test gets to run, capped at 20 times its
  * budget"; docs/test-cohorts.md, "Budgets"). Every project whose tests run in
  * Node keeps one in each worker (tests/helpers/waitWindow.ts), so a test's

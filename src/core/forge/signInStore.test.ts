@@ -1,5 +1,5 @@
 /**
- * What the sign-in store keeps between asks (INF-17272: one ask of which
+ * What the sign-in store keeps between asks (one ask of which
  * sign-in serves each project listed the folder 26 times and read 52 files
  * on the main thread). An unchanged sign-in is answered without listing or
  * reading, a change by anyone shows on the next ask, and no value that signs

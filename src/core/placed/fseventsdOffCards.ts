@@ -128,7 +128,7 @@ export class FseventsdOffCards {
           id: card.id,
           meta: "HeyGM",
           title: m.fseventsdTurnedOffTitle({ computer: card.name }),
-          body: `<p class="inf-panel">${escapeHtml(m.fseventsdTurnedOff({ computer: card.name }))}</p>`,
+          body: `<p class="gm-panel">${escapeHtml(m.fseventsdTurnedOff({ computer: card.name }))}</p>`,
           actions: [],
         },
         { note: true },

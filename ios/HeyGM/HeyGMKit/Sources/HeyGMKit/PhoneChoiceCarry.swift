@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-5608 piece 2 (`choice-attachments`, docs/card-authoring.md "The card's one field"): what a card's choice or a
+/// An earlier task (`choice-attachments`, docs/card-authoring.md "The card's one field"): what a card's choice or a
 /// note's own button does with the photos and queued notes waiting in the card's field, as the Mac's footer decides it.
 public enum PhoneChoiceCarry: Equatable, Sendable {
     /// Only words wait, or nothing: the button sends as it always has.

@@ -92,7 +92,7 @@ export function inputPlaceholder(input: {
       input.firstRun.freshCheck ? m.shellPromptCheckConnection() : m.shellPromptConnectFirst(),
     ];
   if (input.onCall) return [m.shellPromptOnCall()];
-  const typeOnly = [m.shellPromptMessageFirstMate()];
+  const typeOnly = [m.shellPromptMessageGm()];
   if (input.returnToMessageKey) {
     const key = named(typedKeys(input.returnToMessageKey));
     return [
@@ -310,7 +310,7 @@ export const HomePrompt = memo(function HomePrompt({
     if (quiet && (more || heardHere) && !useSide.getState().foot) openSide(CHAT);
   }, [quiet, inBox, heardHere]);
 
-  // The input grows upward, never over the Firstmate's frame.
+  // The input grows upward, never over the GM's frame.
   const [windowHeight, setWindowHeight] = useState(() => window.innerHeight);
   useEffect(() => {
     const measure = () => setWindowHeight(window.innerHeight);
@@ -320,7 +320,7 @@ export const HomePrompt = memo(function HomePrompt({
 
   // Its growth, and the last turn's room above it, are published as
   // `--prompt-rise` on the document, never through the store, so a new line
-  // never re-renders the stage: the Firstmate, the card and the card's
+  // never re-renders the stage: the GM, the card and the card's
   // height cap read the variable. The growth alone is `--prompt-growth`,
   // which a rail ending above the input follows (design/styles.css).
   const shellRef = useRef<HTMLDivElement>(null);
@@ -349,7 +349,7 @@ export const HomePrompt = memo(function HomePrompt({
   // (`--prompt-floor`, design/styles.css): with no card up it stands on the
   // header, and while a card is up the header steps aside. A foot the
   // headers lift takes the composer's growth down with it, so its top stays
-  // clear of the Firstmate's frame.
+  // clear of the GM's frame.
   const dockRef = useRef<HTMLDivElement>(null);
   const noticesRef = useRef<HTMLDivElement>(null);
   const footLift = usePromptFoot(dockRef, noticesRef);

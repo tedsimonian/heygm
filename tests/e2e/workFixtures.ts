@@ -9,9 +9,9 @@ import {
 } from "../../src/core/homeMove/joinHere";
 
 /**
- * INF-2394 measure 4: isolated background-manager behavior and retained-file fixtures have one owner.
- * @journey-area src/core/helper/background.ts
- * @journey-area src/core/helper/
+ * An earlier task measure 4: isolated background-manager behavior and retained-file fixtures have one owner.
+ * @journey-area src/core/workMode/background.ts
+ * @journey-area src/core/workMode/
  */
 export function writeWorkServiceManager(
   homeDir: string,
@@ -50,7 +50,7 @@ export function seedRetainedSignInSentinel(userDataDir: string): void {
 }
 
 /**
- * The note a taken-back join of the work service beside a first mate keeps
+ * The note a taken-back join of the work service beside a GM keeps
  * in its data folder, which holds later starts on that version.
  * @journey-area src/core/homeMove/joinHere.ts
  */
@@ -59,7 +59,7 @@ export function seedJoinFailed(userDataDir: string, failed: JoinFailed): void {
 }
 
 /**
- * A join of the work service beside a first mate that stopped part way, one
+ * A join of the work service beside a GM that stopped part way, one
  * step of which its undo cannot take back: the copy that step puts back
  * cannot be read, as after a lost permission. Answers the text of its step log.
  * @journey-area src/core/homeMove/joinHere.ts

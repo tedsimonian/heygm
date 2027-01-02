@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
 import { answeredHere, LOCAL_FEED_ADDRESS, resolverAnswers } from "../scripts/installer-hosts";
 
-// INF-2759: a release's update check pointed the download name at its local feed and
+// A release's update check pointed the download name at its local feed and
 // read it a second later, but macOS still answered with the real site's addresses, so
 // the read reached the real feed. The check now waits until the resolver's answers
-// equal the hosts entry's. INF-2946: a later alpha's wait ran out saying only that it
+// equal the hosts entry's. A later alpha's wait ran out saying only that it
 // had not; the reading now names what the resolver answered, which the wait's failure
 // prints. The answers are the system resolver's IPv4 readings: the download site's two
 // addresses and GitHub's, as it answers before a hosts entry applies, and an entry's.

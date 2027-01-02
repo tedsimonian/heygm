@@ -41,10 +41,10 @@ describe("the feed's rows", () => {
     expect(semanticKind("warn")).toBe("warn");
   });
 
-  // The captain's answer to INF-1091's question 3: "Hide them while focus is on."
+  // The person's answer to an earlier task's question 3: "Hide them while focus is on."
   it("under focus keeps the focused project's lines and those about no task, and hides the rest", () => {
     const feed: PanelFeedLine[] = [
-      { at: 1, kind: "info", text: "Started", taskKey: "INF-412", event: "dispatched" },
+      { at: 1, kind: "info", text: "Started", taskKey: "HGM-412", event: "dispatched" },
       { at: 2, kind: "you", text: "Give the retry its own test" },
       {
         at: 3,
@@ -53,30 +53,30 @@ describe("the feed's rows", () => {
         taskKey: "WEB-7",
         event: "report",
       },
-      // A project whose key starts another's: IN is not INF.
-      { at: 4, kind: "ok", text: "Merged", taskKey: "IN-3", event: "merged" },
+      // A project whose key starts another's: HG is not HGM.
+      { at: 4, kind: "ok", text: "Merged", taskKey: "HG-3", event: "merged" },
       { at: 5, kind: "warn", text: "Your Claude account needs signing in again" },
       {
         at: 6,
         kind: "info",
         text: "Reported: Fixed the close button",
-        taskKey: "INF-409",
+        taskKey: "HGM-409",
         event: "report",
       },
     ];
     const projects = [
-      { id: "repo-inf", key: "INF" },
-      { id: "repo-in", key: "IN" },
+      { id: "repo-hgm", key: "HGM" },
+      { id: "repo-hg", key: "HG" },
       { id: "repo-web", key: "WEB" },
     ];
-    expect(linesInFocus(feed, focusedKeyOf(projects, "repo-inf")).map((l) => l.at)).toEqual([
+    expect(linesInFocus(feed, focusedKeyOf(projects, "repo-hgm")).map((l) => l.at)).toEqual([
       1, 2, 5, 6,
     ]);
-    expect(linesInFocus(feed, focusedKeyOf(projects, "repo-in")).map((l) => l.at)).toEqual([
+    expect(linesInFocus(feed, focusedKeyOf(projects, "repo-hg")).map((l) => l.at)).toEqual([
       2, 4, 5,
     ]);
     // No focus, or a board not read yet, keeps every line.
     expect(linesInFocus(feed, focusedKeyOf(projects, null))).toBe(feed);
-    expect(linesInFocus(feed, focusedKeyOf(null, "repo-inf"))).toBe(feed);
+    expect(linesInFocus(feed, focusedKeyOf(null, "repo-hgm"))).toBe(feed);
   });
 });

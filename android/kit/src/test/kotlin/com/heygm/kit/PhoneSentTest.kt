@@ -11,9 +11,9 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-7521's approved plan, part 3: the phone shows what the captain sent as the Mac does - each picture by the record
- * that sent it, each text file by its name and size - and never the preview, pointer or hint the first mate read (the
- * captain's words on the cut-file hint: "there's no need to show the user what we told first mate behind the scenes").
+ * An approved plan, part 3: the phone shows what the person sent as the Mac does - each picture by the record
+ * that sent it, each text file by its name and size - and never the preview, pointer or hint the GM read (the
+ * person's words on the cut-file hint: "there's no need to show the user what we told GM behind the scenes").
  * Each test replays the core's own readings (`scripts/generate-phone-conversation.ts`, `sent`). The iPhone's
  * `PhoneSentTests`, on the same recording.
  */
@@ -25,7 +25,7 @@ class PhoneSentTest {
         val lastTurn = PhoneLastTurn.read(json["lastTurn"]!!)
         val strip = PhoneConversationPage.read(json["strip"]!!)
         val thread: List<JsonElement> = json["thread"].list
-        val crew = json["crew"].list.map(PhoneCrew.Line::read)
+        val studio = json["studio"].list.map(PhoneStudio.Line::read)
     }
 
     private val sent by lazy { Sent() }
@@ -47,7 +47,7 @@ class PhoneSentTest {
         assertEquals("why is the build slow?", round.cue)
     }
 
-    @Test fun aThreadLineShowsTheCaptainsWordsWithItsPicturesAndFilesApart() {
+    @Test fun aThreadLineShowsThePersonsWordsWithItsPicturesAndFilesApart() {
         val pictures = sent.thread.first()
         assertEquals("like this one", PhoneSentLine.words(pictures))
         val read = PhoneSentPictures.of(pictures["sent"])!!
@@ -65,16 +65,16 @@ class PhoneSentTest {
         assertEquals(PhoneMessages.shellLastTurnPictureOnly(), PhoneSentLine.cue(JsonObject(fields)))
     }
 
-    @Test fun aCrewmateTabLineShowsTheCaptainsWordsAndItsFileRows() {
-        val line = sent.crew.first()
+    @Test fun aHelperTabLineShowsThePersonsWordsAndItsFileRows() {
+        val line = sent.studio.first()
         assertEquals("here is the build log", line.words)
         assertEquals(listOf(PhoneMessages.sentFilePasted()), line.files?.map { it.shownName })
         // An older phone reads `text`: the words and the file's name, never the preview.
         assertEquals("here is the build log\n[attached pasted-text.txt]", line.text)
     }
 
-    @Test fun aCrewmateTabLineThatSentOnlyAFileIsNeverBlankForAnOlderPhone() {
-        val line = sent.crew.last()
+    @Test fun aHelperTabLineThatSentOnlyAFileIsNeverBlankForAnOlderPhone() {
+        val line = sent.studio.last()
         assertEquals("", line.words)
         assertEquals(1, line.files?.size)
         assertEquals("[attached pasted-text.txt]", line.text)

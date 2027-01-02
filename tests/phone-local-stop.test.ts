@@ -9,7 +9,7 @@ import {
 // The table's first part, the one each lane runs first.
 const first = PHONE_PARTS[0].name;
 
-// INF-2014's accepted choice: "A failed phone repeat gives back its place".
+// An earlier task's accepted choice: "A failed phone repeat gives back its place".
 // Use the gate's actual device/part plan and its existing abort/close interface, without Xcode.
 describe("local phone repeats", () => {
   it("defaults local gates to fail-fast, keeps CI discovery and honors explicit choices", () => {

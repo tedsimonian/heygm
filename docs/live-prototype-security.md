@@ -32,7 +32,7 @@ Nothing in the containment model moved with it - same sandbox, same CSP, same br
 ## There is no sanitizer
 
 A card body is rendered VERBATIM.
-The allowlists - tags, attributes, value shapes, CSS declarations, the two profiles - were removed by the captain's decision of 2026-09-15 (direction C).
+The allowlists - tags, attributes, value shapes, CSS declarations, the two profiles - were removed by the person's decision of 2026-09-15 (direction C).
 
 The boundary is, and always was, three things:
 
@@ -47,20 +47,20 @@ Tokens, helper classes and on-brand prose are now an authoring PREFERENCE that t
 ### What the removal added, in the same change
 
 - **Effect-bearing actions are host chrome's alone.**
-  The one live vector the sanitizer never touched: a card's own script could call `inf.action(id)` for an action carrying a merge effect and merge its own PR at mount, before the captain had read the card.
+  The one live vector the sanitizer never touched: a card's own script could call `gm.action(id)` for an action carrying a merge effect and merge its own PR at mount, before the person had read the card.
   The host now declares only the card's effect-FREE actions to the frame (`bridgeActionIds` in `src/renderer/src/cards/bridgeActions.ts`), so the bridge refuses the rest with `action_not_declared`.
   The core also checks the current card at dispatch time and refuses an effect-bearing action from a frame, so an in-place revision cannot reopen the path through a stale declaration.
-  A settle, an `open`, or a host op happens only when the captain clicks the footer button React renders (`tests/e2e/card-effect-gate.spec.ts`).
+  A settle, an `open`, or a host op happens only when the person clicks the footer button React renders (`tests/e2e/card-effect-gate.spec.ts`).
 - **`img-src data: app-frame:`.**
   A body may carry its own image inline - `<img src="data:...">`, `<svg><image href="data:...">`.
   A `data:` URI names no host and opens no network path, and the 64KB body cap bounds its size.
-  The one other source is the shell's own frame scheme, for pictures by reference (card pictures, phase 2; the fonts precedent): its `images` host serves only the host's copy of a picture it verified in a crewmate's working copy or evidence folder, by a name the core minted (`<taskId>-<32 hex>.<ext>`, parsed by `@shared/cardPictures`) - no path segments, no listing, nothing outside `crewmates/<taskId>/cards/`.
-  It opens no network path either, and a body that names another picture's URL reaches only a picture the captain already has.
+  The one other source is the shell's own frame scheme, for pictures by reference (card pictures, phase 2; the fonts precedent): its `images` host serves only the host's copy of a picture it verified in a helper's working copy or evidence folder, by a name the core minted (`<taskId>-<32 hex>.<ext>`, parsed by `@shared/cardPictures`) - no path segments, no listing, nothing outside `helpers/<taskId>/cards/`.
+  It opens no network path either, and a body that names another picture's URL reaches only a picture the person already has.
   Every other image source stays refused, and `containment.test.ts` pins both.
 
 ## Agent scripts in card bodies (WI-16)
 
-Captain ruling D3, round two (2026-09-14): "just allow scripts in the cards to maximize interactivity in there".
+Person ruling D3, round two (2026-09-14): "just allow scripts in the cards to maximize interactivity in there".
 This section is that change's security review, folded into the same PR as the plan requires; there is no separate review phase.
 What changed is where a script-bearing body is served, not what the frame may do: the sandbox tokens and every CSP directive are the ones below, and `containment.test.ts` still walks its ledger unchanged.
 
@@ -73,60 +73,60 @@ What changed is where a script-bearing body is served, not what the frame may do
 - Policy.
   The host serves the document with `frameCsp([...hashes])`, the existing seam template mounts use: `default-src 'none'`, no connect, media, frame, or worker source, `font-src app-frame:` and `img-src data: app-frame:` only, and `script-src` = the bridge hash plus that card's own script hashes, and on a shared card the vote drawing's hash.
   A script injected at run time has no hash and never executes (e2e).
-  The bridge is the only host-owned script a frame carries, besides a shared card's vote drawing ("A shared card's counts" below): the `fm.viz` figure helper was deleted with contract v2.5, which took its hash out of every scripted body's `script-src`, and a body that wants a figure hand-writes the SVG.
+  The bridge is the only host-owned script a frame carries, besides a shared card's vote drawing ("A shared card's counts" below): the `gm.viz` figure helper was deleted with contract v2.5, which took its hash out of every scripted body's `script-src`, and a body that wants a figure hand-writes the SVG.
 - Isolation.
   A card mount is served at a host of its own, `app-frame://card-<random id>/` (`FrameMountRegistry`, `CARD_MOUNT_CAP` on its own), not under `mount/`: a site is scheme plus host and the browser shares one renderer process per site, so a card under a common host would share - and could wedge - the process every plugin panel runs in.
   Measured: a `while (true)` card under the shared host froze a sibling frame, and removing it did not unfreeze the sibling; at its own host the sibling kept painting.
   The id is a random UUID, so no mount can name another's document.
-- Held until shown (FI3-871).
-  A card's page is born held, so the stage can prepare the next card while the captain reads: the bridge changes each `<script>` element's `type` before the parser runs it, pauses CSS animations with one inline rule (`style-src 'unsafe-inline'` already allows it) and pauses SVG timelines.
+- Held until shown.
+  A card's page is born held, so the stage can prepare the next card while the person reads: the bridge changes each `<script>` element's `type` before the parser runs it, pauses CSS animations with one inline rule (`style-src 'unsafe-inline'` already allows it) and pauses SVG timelines.
   The host's `activate` puts each held script back with the same text, so it runs only by the hash the host pinned, exactly as it would have; the policy has no `'strict-dynamic'`, so a script the bridge inserts gains no trust from the bridge, and on the srcdoc vehicle a released script still runs never.
   The sandbox tokens, every CSP directive and the hashes are unchanged; the bridge gained one host message, `activate`, and a `held` flag on `resize`, and `FRAME_BRIDGE_SHA256` moved with it.
   A prepared page runs none of the card's own code, so a prepared card can make no sound, run no timer and ask nothing of the host before it is shown.
 - What a script can reach.
-  The same as the bridge: `inf.action(id, value)` for the card's declared ids (undeclared ids refused, values bounded), `inf.onTheme`, `inf.subscribe` against the reads its author, the crewmate or the first mate, declared while the card is open, and an empty declaration otherwise (always `read_not_declared`; Live reads on a card, below), `inf.fetch` (refused, no grant), resize, link, picture, task-key and draft notifications - minus the card's effect-bearing actions, which are never declared to the frame.
-- Words for the message box (FI3-1164).
-  A `data-inf-draft` button's press posts the `draft` message: one line of at most 500 characters, from the document the frame shows.
-  The window takes it only from the card on screen whose frame holds its focus - the captain's own click or key, which a script cannot give - and only while the message box is not held, then puts the words at the start of the box with the caret after them.
-  It sends nothing: the worst a body can do is put words in front of the captain, who reads them in the box before anything leaves, as with text the captain pastes.
+  The same as the bridge: `gm.action(id, value)` for the card's declared ids (undeclared ids refused, values bounded), `gm.onTheme`, `gm.subscribe` against the reads its author, the helper or the GM, declared while the card is open, and an empty declaration otherwise (always `read_not_declared`; Live reads on a card, below), `gm.fetch` (refused, no grant), resize, link, picture, task-key and draft notifications - minus the card's effect-bearing actions, which are never declared to the frame.
+- Words for the message box.
+  A `data-gm-draft` button's press posts the `draft` message: one line of at most 500 characters, from the document the frame shows.
+  The window takes it only from the card on screen whose frame holds its focus - the person's own click or key, which a script cannot give - and only while the message box is not held, then puts the words at the start of the box with the caret after them.
+  It sends nothing: the worst a body can do is put words in front of the person, who reads them in the box before anything leaves, as with text the person pastes.
   No `window.heygm`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms.
 
-## Live reads on a card (INF-5531, INF-16652)
+## Live reads on a card
 
-The captain's ask: let cards read what the first mate, Settings and custom panels read, through the same interface and no new one.
+The person's ask: let cards read what the GM, Settings and custom panels read, through the same interface and no new one.
 What a card's script may reach grows by exactly what a custom panel's manifest may name: reads from `PANEL_READ_NAMES` and published views through the `sql` read.
 The sandbox tokens, every CSP directive, the bridge and `FRAME_BRIDGE_SHA256` are unchanged, and the frame's network stays closed.
-A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`inf.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its author - the crewmate or the first mate - is told what the script chose.
-INF-5531's approved plan accepted that path, as a panel's own code has it: a crewmate's card is trusted like a panel a crewmate builds, the listed reads are tasks, pull requests and knowledge a crewmate mostly reads already or low-stakes facts such as allowances and computer load, and no published view carries an account id or a path.
-The first mate reads all of them already through its own tools, so its card reading them adds no reach beyond the frame's.
+A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`gm.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its author - the helper or the GM - is told what the script chose.
+An approved plan accepted that path, as a panel's own code has it: a helper's card is trusted like a panel a helper builds, the listed reads are tasks, pull requests and knowledge a helper mostly reads already or low-stakes facts such as allowances and computer load, and no published view carries an account id or a path.
+The GM reads all of them already through its own tools, so its card reading them adds no reach beyond the frame's.
 Such an action runs no effect and authorizes nothing (script-triggered actions authorize nothing, `docs/primitives/cards-and-consent.md`).
 
 - Who may declare.
-  A crewmate's `emit_card` and the first mate's offer `reads` and `sql`; the host's own cards stay static.
+  A helper's `emit_card` and the GM's offer `reads` and `sql`; the host's own cards stay static.
   Only a card's author declares them: a write on someone else's card that names either is refused and the card keeps its author's grant, so no writer widens what another author's card reads or what its script tells that author (`docs/card-threads.md`, "Shared cards").
-  The first mate's reach came with INF-16652's approved plan, on the captain's "your cards should be able to, like, pretty much do everything the crewmate's cards can do", which reversed point 7 of INF-5531's plan (reads on crewmate cards only).
-  Its grant is the crewmate's in every step below: the same check at emit, the same saved lists, the same mount, the same open-card gate (`openCardGrant` in `src/shared/cardReads.ts`), checked by `tests/card-read-grant.test.ts` for every subset of three reads and two views, both authors, open and ended, and five asks (640 cases).
+  The GM's reach came with an approved plan, on the person's "your cards should be able to, like, pretty much do everything the helper's cards can do", which reversed point 7 of a plan (reads on helper cards only).
+  Its grant is the helper's in every step below: the same check at emit, the same saved lists, the same mount, the same open-card gate (`openCardGrant` in `src/shared/cardReads.ts`), checked by `tests/card-read-grant.test.ts` for every subset of three reads and two views, both authors, open and ended, and five asks (640 cases).
   The home checks every name against the panels' list and the published views at emit and refuses any other, so a card can never name a read a custom panel could not (account ids, paths, settings, memories and cards themselves stay unpublished, as the record's SQL section says in `docs/ui-plugins.md`).
 - Where the grant comes from.
   The window passes the card's saved lists to its frame as that mount's declared reads and `ReadGrant`, the same seam a personal panel's mount uses (`frameReads`); the script never supplies a grant, and the executor adds the views to each `sql` request as it does for a panel.
 - How long it lasts.
-  Only while the card is open, the captain's answer: an ended card and a past card mount with no reads, and a mounted frame whose card closes or whose revision drops a read loses that subscription at once, its script hearing `read_not_declared`.
+  Only while the card is open, the person's answer: an ended card and a past card mount with no reads, and a mounted frame whose card closes or whose revision drops a read loses that subscription at once, its script hearing `read_not_declared`.
 - What it costs.
-  Each subscription counts against the mount's `FRAME_MAX_SUBSCRIPTIONS` and the executor's coalescing, as a panel's does; on the desktop a card held until shown runs no script, so it subscribes to nothing before the captain sees it.
+  Each subscription counts against the mount's `FRAME_MAX_SUBSCRIPTIONS` and the executor's coalescing, as a panel's does; on the desktop a card held until shown runs no script, so it subscribes to nothing before the person sees it.
   The phone keeps the bodies beside the shown card loaded and running, so an open card there may subscribe before it is shown, within the same limits.
 - Other surfaces.
   An older desktop view reads the card with both lists removed; the phone grants them under the same rules ("Phone cards", below).
 
-## Project fonts in previews (INF-128)
+## Project fonts in previews
 
-The captain's scope of 2026-10-16: "That wording, plus a way for a card to use the project's own font files, which needs a security review."
+The person's scope of 2026-10-16: "That wording, plus a way for a card to use the project's own font files, which needs a security review."
 This section is that review, folded into the same change; its mechanism is `docs/card-authoring.md`, "Fonts by reference".
 What changed is one more thing the frame scheme serves, and one narrowing: the sandbox tokens, the mount vehicle's policy, the bridge and its hash, and the app CSP are the ones below.
 `font-src app-frame:` already admitted the whole scheme, so a mounted card needed no policy change for the new host.
 The srcdoc vehicle's own policy narrows `font-src` to that scheme's `fonts` host (`SRCDOC_FRAME_CSP`), so a body there draws the design system's typefaces and no kept font, even one whose address the vehicle test did not recognize; `containment.test.ts` pins both policies.
 
 **Threat.**
-A font file is untrusted bytes: it may come from a project cloned from a stranger, and the crewmate writes the names.
+A font file is untrusted bytes: it may come from a project cloned from a stranger, and the helper writes the names.
 A font file is also code for a parser - the font engines are large, written in memory-unsafe languages, and have been exploited through crafted fonts.
 
 **Layers, outermost first.**
@@ -135,7 +135,7 @@ A font file is also code for a parser - the font engines are large, written in m
   The bytes read for the check are the bytes loaded, counted and copied, so nothing changes between the check and the use.
 - The host's test load (`createTypefaceProbe`, `src/main/mediaProbe.ts`): all of a card's fonts load as web fonts in one hidden window of its own - sandboxed, no preload, an in-memory session that answers only those files and refuses every permission, download and network request, a policy of `default-src 'none'; font-src` that one host - each within five seconds on a clock of its own, or the card is refused by that font's name with the sanitizer's own words.
   The window is destroyed after each load, however it ends, and is never one of the app's windows.
-- The frame scheme's `typefaces` host serves only names the core minted (`<taskId>-<32 hex>.<woff2|woff|ttf|otf>`, parsed by `@shared/cardPictures`), in-process, to GET alone: no path segments, no listing, nothing outside `crewmates/<taskId>/cards/`, nothing that leaves the machine.
+- The frame scheme's `typefaces` host serves only names the core minted (`<taskId>-<32 hex>.<woff2|woff|ttf|otf>`, parsed by `@shared/cardPictures`), in-process, to GET alone: no path segments, no listing, nothing outside `helpers/<taskId>/cards/`, nothing that leaves the machine.
 - Chromium's OpenType Sanitizer re-parses every web font before the platform's font engine sees it, in the frame as in the probe.
 - A body that names a kept font rides the mount vehicle, at a card host of its own, so the font engine reads it in a renderer process of its own, under the frame watchdog.
   A body on the srcdoc vehicle cannot load one at all: its policy admits fonts from the design system's `fonts` host alone.
@@ -161,21 +161,21 @@ The test load catches a file whose structure is sound and whose data is not, suc
 - R4, a font's license.
   The copy stays beside the task's pictures until the Settings purge; it never rides the body, SQLite, the cards push or the human-supervision export, which copies pictures only.
 - R5, a copied address.
-  A body that names another card's `app-frame://typefaces/` address reaches only a font the captain already has, as with pictures.
+  A body that names another card's `app-frame://typefaces/` address reaches only a font the person already has, as with pictures.
 - R6, a font inside a picture.
   A `data:` SVG image can carry its own `@font-face` with a `data:` font, and the font engine reads that font without `font-src` being asked, in either vehicle: `img-src` admits `data:`, and an image's own fonts answer to no frame policy.
-  It predates this change - `img-src data:` came with the captain's 2026-09-15 decision - and neither the host's font check nor the srcdoc vehicle's narrower `font-src` reaches it.
+  It predates this change - `img-src data:` came with the person's 2026-09-15 decision - and neither the host's font check nor the srcdoc vehicle's narrower `font-src` reaches it.
   The boundary there is the real one everywhere: Chromium's sanitizer re-parses that font as it does any web font, and the card's sandboxed renderer process holds whatever it does.
   A mounted card's own script has a second such path: `new FontFace(name, bytes)` takes raw bytes the script holds, and nothing on it asks `font-src`, the host's check (`readFont`) or the host's test load.
   So the sanitizer and the card's own renderer process are the boundary for every font a card draws; the host's check and its test load only show that a font the body names by path is a font that works, and stop nothing a card's own script sets out to load.
 
 **Other computers.**
-A crewmate on a computer that runs work has the check and the test load run there, by that computer's own probe, and sends each kept copy home before the card (`inf:work:typeface`), which the home keeps only under that task's own id; a paired view asks the home for a font by its minted name (`inf:cards:typeface`), and its own frame scheme serves the answer, never a path.
+A helper on a computer that runs work has the check and the test load run there, by that computer's own probe, and sends each kept copy home before the card (`gm:work:typeface`), which the home keeps only under that task's own id; a paired view asks the home for a font by its minted name (`gm:cards:typeface`), and its own frame scheme serves the answer, never a path.
 The home keeps what that computer sends as it keeps its pictures, trusting the check the paired computer ran; the frame's sanitizer and its process of its own still stand between those bytes and the home's own window.
 
-## Data files for a card's script (INF-3989)
+## Data files for a card's script
 
-The captain asked for the architecture map's data to live in a file the map loads, instead of riding the card body ("the actual data should live in a file, and the renderer loads from the file").
+The person asked for the architecture map's data to live in a file the map loads, instead of riding the card body ("the actual data should live in a file, and the renderer loads from the file").
 A body names a JSON file in a `<script type="application/json" src>` block; the host checks and keeps it, and the body's script asks the bridge for its text (`docs/card-authoring.md`, "Data by reference").
 The frame's policy is unchanged: `connect-src` stays at none, no host of the frame scheme serves a data file, and a JSON block is never fetched or run.
 
@@ -183,15 +183,15 @@ The frame's policy is unchanged: `connect-src` stays at none, no host of the fra
 
 - The host's check at `emit_card`: a contained regular file of at most 8 MB, UTF-8 text that parses as JSON, its bytes the ones counted and copied, named by those bytes under that task's own id.
 - The bridge's `data` request carries an address, never a path; the window answers only a minted name (`<taskId>-<32 hex>.json`, parsed by `@shared/cardPictures`) that the card's own body carries (`FrameMountSpec.data`), counted against `FRAME_MAX_IN_FLIGHT`, and refuses anything else.
-- The `inf:cards:data` read answers a minted name from `crewmates/<taskId>/cards/` alone: no path segments, no listing.
+- The `gm:cards:data` read answers a minted name from `helpers/<taskId>/cards/` alone: no path segments, no listing.
 - The answer is text handed to the card's own script, which runs in its sandboxed frame as it would with the same data in its body; nothing in the text is run by the host.
-- A copied address reaches only data the captain already has, as with pictures.
+- A copied address reaches only data the person already has, as with pictures.
 - A computer that runs work checks the file there and sends it home before the card as a card's media; the phone asks its Mac for the text the same way, from its trusted parent page alone (`ios/HeyGM/CardRuntime/cardHost.ts`).
 - The bridge gained one request verb, `data`, and one refusal code, `data_failed`; `FRAME_BRIDGE_SHA256` moved with it.
 
-## Code and binary files on a card (INF-17696)
+## Code and binary files on a card
 
-The captain asked for a card whose own code tracks the user's face or motion, as a website's code does.
+The person asked for a card whose own code tracks the user's face or motion, as a website's code does.
 Such code is a library and a compiled engine, both far past what a body carries, so a body names them as files (`docs/card-authoring.md`, "Code and binary files by reference").
 
 **What changes.**
@@ -218,7 +218,7 @@ Such code is a library and a compiled engine, both far past what a body carries,
   the window answers only a minted name that the card's own body carries (`FrameMountSpec.binary`),
   counted against `FRAME_MAX_IN_FLIGHT`,
   and refuses anything else.
-- The `inf:cards:library` read answers a piece of a minted name from `crewmates/<taskId>/cards/` alone: no path segments, no listing.
+- The `gm:cards:library` read answers a piece of a minted name from `helpers/<taskId>/cards/` alone: no path segments, no listing.
 - The bytes go to the card's own script; the host never compiles or parses a binary file.
 - A computer that runs work checks the files there and sends them home before the card.
 - The phones fill the same body with the same reader (`guardFrameScripts`) from their trusted parent page, which asks native code for each piece.
@@ -237,39 +237,39 @@ the frame is answered only for files its own body names;
 and the code that runs is exactly the kept file's text behind the guard.
 
 **Residual.**
-A library is code the project or its crewmate chose, and runs with what a card's inline script already has: the bridge's verbs for that card and nothing of the window.
+A library is code the project or its helper chose, and runs with what a card's inline script already has: the bridge's verbs for that card and nothing of the window.
 A compiled engine can keep its frame's thread or memory busy; the watchdog stops a frame that no longer answers, and the frame's own process bounds the rest.
 
-## Files on the first mate's cards (INF-16652)
+## Files on the GM's cards
 
-The first mate has no working copy, so until INF-16652 its cards named no file at all.
+The GM has no working copy, so until an earlier task its cards named no file at all.
 Its body (a picture, a demo, a sound clip, a font, a JSON data block) and its `files` may now name a file by absolute path inside the evidence folder of a task the card names in `task_id` or `related`.
-That is the one new folder root; the frame, its policy, the bridge and `FRAME_BRIDGE_SHA256` are unchanged, and every file is checked by the same checks a crewmate's goes through.
+That is the one new folder root; the frame, its policy, the bridge and `FRAME_BRIDGE_SHA256` are unchanged, and every file is checked by the same checks a helper's goes through.
 
 **Threat.**
-The first mate's model can be steered by words it reads - a crewmate's report, a web page a task fetched, an outside issue - into naming a file it should not, such as a key in the person's home folder.
+The GM's model can be steered by words it reads - a helper's report, a web page a task fetched, an outside issue - into naming a file it should not, such as a key in the person's home folder.
 A card's copy reaches every view of the card - the person's other computers and phones, a shared link's page for a picture - so a file named there is shown well beyond the computer it came from.
 
 **Layers.**
 
-- The root is narrow by construction: only `crewmates/<taskId>/evidence/` of a task the card itself names and whose crewmate runs on this computer (`firstmateCardFolders` in `src/core/orchestrator/firstmateTools.ts`).
-  Every path goes through `realpath` and must land inside one of those folders (`firstmateEvidenceFile` in `src/core/pi/cardImages.ts`), so a symlink, a `..` or a relative path out of the folder is refused; the refusal names the folders the card may use.
-- What lies there is what that task's crewmate saved as evidence, which the crewmate could already show on its own card; nothing new becomes reachable.
-- The copy goes under the task whose folder held the file (`<taskId>-<32 hex>`), in that task's `cards` folder, as its crewmate's would; the frame scheme serves it by that minted name alone.
-- A task whose crewmate runs on another computer keeps its files there; the home never reads them, and a path in that folder is refused with the way out: that task's crewmate shows it on its own card.
-- `src/core/pi/firstmateCardFiles.test.ts` checks that a first mate card keeps a file only from a named task's evidence folder for eleven places a path can point, eight sets of named tasks and three ways to name a file (264 cases), and that a hard link there to the app's own sign-ins or keys is refused; `tests/card-read-grant.test.ts` checks the read grant within the bound above.
+- The root is narrow by construction: only `helpers/<taskId>/evidence/` of a task the card itself names and whose helper runs on this computer (`gmCardFolders` in `src/core/orchestrator/gmTools.ts`).
+  Every path goes through `realpath` and must land inside one of those folders (`gmEvidenceFile` in `src/core/pi/cardImages.ts`), so a symlink, a `..` or a relative path out of the folder is refused; the refusal names the folders the card may use.
+- What lies there is what that task's helper saved as evidence, which the helper could already show on its own card; nothing new becomes reachable.
+- The copy goes under the task whose folder held the file (`<taskId>-<32 hex>`), in that task's `cards` folder, as its helper's would; the frame scheme serves it by that minted name alone.
+- A task whose helper runs on another computer keeps its files there; the home never reads them, and a path in that folder is refused with the way out: that task's helper shows it on its own card.
+- `src/core/pi/gmCardFiles.test.ts` checks that a GM card keeps a file only from a named task's evidence folder for eleven places a path can point, eight sets of named tasks and three ways to name a file (264 cases), and that a hard link there to the app's own sign-ins or keys is refused; `tests/card-read-grant.test.ts` checks the read grant within the bound above.
 
 **Residuals.**
 
 - R1, a named task's own evidence.
-  A crewmate steered into copying a sensitive file into its evidence folder could have the first mate show it; it could already show it on its own card, so the risk is the crewmate's file rule, not this root.
+  A helper steered into copying a sensitive file into its evidence folder could have the GM show it; it could already show it on its own card, so the risk is the helper's file rule, not this root.
 - R2, a swap after the check.
-  As for a crewmate's card, the bytes read after `realpath` are the bytes checked and copied, but a folder replaced by a symlink between the two could point the read elsewhere; the window is a few milliseconds, inside a folder only that task's crewmate writes.
+  As for a helper's card, the bytes read after `realpath` are the bytes checked and copied, but a folder replaced by a symlink between the two could point the read elsewhere; the window is a few milliseconds, inside a folder only that task's helper writes.
 
 ## The app's own parts in card bodies
 
-The captain asked whether a card could import code it repeats, so it would not count toward the card's size ("does our cards not support importing repetitive boilerplates, avoiding counting them in the card size?").
-A body names one of the app's own parts with an empty `<script data-inf-part="map"></script>`, and each reader puts its own build's style and script for that part in its place (`docs/card-authoring.md`, "Parts by reference").
+The person asked whether a card could import code it repeats, so it would not count toward the card's size ("does our cards not support importing repetitive boilerplates, avoiding counting them in the card size?").
+A body names one of the app's own parts with an empty `<script data-gm-part="map"></script>`, and each reader puts its own build's style and script for that part in its place (`docs/card-authoring.md`, "Parts by reference").
 The frame's policy is unchanged: the part's script is an inline script of the served markup, pinned by its hash like any other, and nothing is fetched.
 
 **Layers.**
@@ -279,7 +279,7 @@ The frame's policy is unchanged: the part's script is an inline script of the se
 - The part goes in when the markup is built (`cardBodyMarkup`), before the window's mount or the phone's parent page hashes the body's scripts, so the policy pins exactly the code the build shipped.
 - The part's code is the same code a body could already carry inline, so a body gains no reach it did not have; the generator refuses a part whose code would close its own element or open a comment.
 
-## A shared card's counts (INF-14513)
+## A shared card's counts
 
 A card shared as a link shows in the app how many people of the link voted on each option (`docs/card-links.md`, "What came in from the link").
 A shared card's frame also runs `FRAME_VOTE_AUTHOR_SCRIPT`, the app's own drawing of those counts, pinned by `FRAME_VOTE_AUTHOR_SHA256` in the mount's policy and in the window's own policy, which srcdoc card frames inherit.
@@ -323,16 +323,16 @@ a task key and a live read's ask,
 never a caller-chosen action source;
 the only IPC channel it carries is a read's,
 inside that ask.
-A link, a draft and a picture leave only on the captain's own press in the body; a link must pass `isSafeCardHref` in the parent and a web scheme in native code, and then opens in the device's default browser, never inside the card.
-A finger held on the body is still the captain's own press (INF-1337): the bridge clicks what the finger went down on as its trusted touch ends, and a body's script cannot start that click, since it can make no trusted touch.
+A link, a draft and a picture leave only on the person's own press in the body; a link must pass `isSafeCardHref` in the parent and a web scheme in native code, and then opens in the device's default browser, never inside the card.
+A finger held on the body is still the person's own press: the bridge clicks what the finger went down on as its trusted touch ends, and a body's script cannot start that click, since it can make no trusted touch.
 A picture still opens only inside a press's user activation, so the bridge leaves a picture press whose release holds none to WebKit's own click, which brings one; the phone's frames keep a picture from being dragged or selected so that click comes.
 A phone's host tells the frame `press-moved` when its own scroller or swipe takes the finger, so that press clicks nothing; the frame hears it only from its parent, so a body's script cannot send it, and it can only keep a press from acting.
 The sandbox and the policy are unchanged, the message vocabulary gains only that host-to-frame word, and `FRAME_BRIDGE_SHA256` moved with the bridge.
-A draft only fills the message box, which sends nothing until the captain does, and a task key opens a record only when it names a task the phone was given.
+A draft only fills the message box, which sends nothing until the person does, and a task key opens a record only when it names a task the phone was given.
 A settle card's fact strip is drawn by a second host of the same kind, read-only and with no actions.
-An open card's live reads, the crewmate's or the first mate's (INF-5531 piece 2, INF-16652), cross the same boundary as a panel's on the phone: the sandboxed body still asks only its parent, through bridge v2's `subscribe` and `unsubscribe`, and the parent answers with the Mac's own subscription owner (`FrameSubscriptions`), catalog and `ReadExecutor`, held to the reads and views the card declared.
+An open card's live reads, the helper's or the GM's, cross the same boundary as a panel's on the phone: the sandboxed body still asks only its parent, through bridge v2's `subscribe` and `unsubscribe`, and the parent answers with the Mac's own subscription owner (`FrameSubscriptions`), catalog and `ReadExecutor`, held to the reads and views the card declared.
 The parent's one new native word is `ask`, which native code passes only while the card grants a read and only on a read's channel (`PhonePanelRequest.cardReads`: the panels' reads, the record's `sql` read and the card list its board read is presented against), never a change, a panel's store, files, background work or integrations.
-Native code decides the grant from the card itself (`CardWebHost.liveReads`): the declaration of the card's author, the crewmate or the first mate, while the card is neither past nor ended, and none for a fact strip or a cover; when a card ends, its body loses each subscription at once, whether it is shown or kept loaded beside the shown card (`PhoneCardBodies.declare`).
+Native code decides the grant from the card itself (`CardWebHost.liveReads`): the declaration of the card's author, the helper or the GM, while the card is neither past nor ended, and none for a fact strip or a cover; when a card ends, its body loses each subscription at once, whether it is shown or kept loaded beside the shown card (`PhoneCardBodies.declare`).
 Android's card page holds the same grant and passes `ask` on the same channels (the kit's `PhoneCardReads`, `CardBody`), admitting messages only from its own origin's main frame (`docs/android.md`, "Home").
 The body's network, sandbox tokens, CSP and bridge are unchanged, and a value it reads can leave it only as the Mac's can, through one of its declared effect-free actions.
 A part opened live in its cover, such as the map, is drawn by another host of the same kind with no actions, so it answers nothing while its own controls still work; the only thing it hands back to the card is the part's place, which the card's part reads as its own data.
@@ -347,7 +347,7 @@ Every remote byte comes through the already pinned connection, not WebKit networ
 Recordings arrive in bounded pieces with a stable size and a total cap.
 MP4 playback uses AVFoundation with an in-memory resource loader, all external asset references forbidden, and external playback and picture-in-picture disabled.
 The player receives no path or network URL; pictures and GIFs use a separate script-free, nonpersistent web view with no native message handler.
-A diagram the captain taps (INF-3107) reaches that same view as a picture: the bridge writes the drawing out with no script or event attribute, the parent admits only its own drawing form (`isDrawingSource`) and none from a playable preview, and native code replaces the bundled font addresses it names with the font files themselves before showing it in an `<img>`, which runs no script and loads nothing.
+A diagram the person taps reaches that same view as a picture: the bridge writes the drawing out with no script or event attribute, the parent admits only its own drawing form (`isDrawingSource`) and none from a playable preview, and native code replaces the bundled font addresses it names with the font files themselves before showing it in an `<img>`, which runs no script and loads nothing.
 Project fonts and pictures are parsed by WebKit and the system’s parsers in the web process; this is not a claim that WebKit has Chromium’s OpenType Sanitizer or Chromium’s per-site process model.
 A native watchdog tears down a nonresponsive web view while the SwiftUI close, pager and footer remain outside that process.
 Residuals are a browser/parser flaw, a yielding script that consumes resources while still answering, and authored pixels that lie about their own meaning, as on the desktop.
@@ -357,7 +357,7 @@ The native test home carries an ordinary interactive form beside attempted fetch
 Its journey checks the boundary result and the real home’s received calls and saved card outcomes; an answer sent on the phone is checked through the home’s past-card and thread readers.
 An out-of-reach attempt must add no action after reconnection.
 
-## WebRTC (INF-14667, INF-14701)
+## WebRTC
 
 No frame policy covers WebRTC: under the sandbox and `default-src 'none'`, a script that holds an `RTCPeerConnection` can still name a STUN or TURN server, and neither Chromium nor WebKit honours a CSP `webrtc 'block'`.
 Its packets carry the computer's address out, and a TURN server's challenge makes the next request carry a user name the script chose, so words the card shows or reads could leave with them.
@@ -388,8 +388,8 @@ The card journey also shows the window's setting alone on the app's own page, wh
 
 ## Sound
 
-A card's or a panel's script starts no sound until the captain presses something in its own frame, so the only sound that starts on its own is one the captain turned on, such as the ambient music.
-A panel the captain has pressed in once may start sound on every later load, after a reload or a restart, in the desktop app and on the phones, so a panel that plays on its own, such as a timer's alarm, is not left silent; a card waits for a press every time.
+A card's or a panel's script starts no sound until the person presses something in its own frame, so the only sound that starts on its own is one the person turned on, such as the ambient music.
+A panel the person has pressed in once may start sound on every later load, after a reload or a restart, in the desktop app and on the phones, so a panel that plays on its own, such as a timer's alarm, is not left silent; a card waits for a press every time.
 `default-src 'none'` stops a frame loading a clip, but not making sound itself: Web Audio, a media element fed by a track the script generates and speech need nothing from the network.
 Electron's default autoplay policy lets every frame start all three as it loads.
 
@@ -398,19 +398,19 @@ Electron's default autoplay policy lets every frame start all three as it loads.
   A context made before the press stays suspended until the script asks again, and a press's effect lasts for the rest of the document's life, as on any web page.
 - Every card and panel frame carries `autoplay 'none'` in `FRAME_ALLOW` (`src/shared/plugins/containment.ts`), so only a press inside the frame counts, and a frame its script makes inherits the `'none'`, so it counts only presses inside itself.
   Frames at another origin than the page get no `autoplay` by default; the `'none'` keeps the rule from resting on the frames' origins.
-- The window's own page is given a press before its first script runs (`webFrame.executeJavaScript` with a user gesture, `src/preload/index.ts`), so its own sound starts with no press: the ambient music, a call's audio and a demo the captain asked for.
-  The press is spent at once with empty share data, as `guardFrameActivation` spends the captain's own, so `windowGesture` and a demo's start at once never take it for the captain's; both app windows, the main window and the card overlay, turn on `WebShare` for it.
+- The window's own page is given a press before its first script runs (`webFrame.executeJavaScript` with a user gesture, `src/preload/index.ts`), so its own sound starts with no press: the ambient music, a call's audio and a demo the person asked for.
+  The press is spent at once with empty share data, as `guardFrameActivation` spends the person's own, so `windowGesture` and a demo's start at once never take it for the person's; both app windows, the main window and the card overlay, turn on `WebShare` for it.
   A reload gives the page its press again.
-- The file viewer's frame, which runs only the app's own code, carries `FRAME_ALLOW_WITH_SOUND`: `FRAME_ALLOW`'s focus rule, with `autoplay` handed down, since the captain presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame", below).
-- A panel the captain has pressed in carries `FRAME_ALLOW_WITH_SOUND` too, from its next page on, so its pages count the window's own press.
+- The file viewer's frame, which runs only the app's own code, carries `FRAME_ALLOW_WITH_SOUND`: `FRAME_ALLOW`'s focus rule, with `autoplay` handed down, since the person presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame", below).
+- A panel the person has pressed in carries `FRAME_ALLOW_WITH_SOUND` too, from its next page on, so its pages count the window's own press.
   A frame the panel's script makes still counts only presses inside itself: it has an origin of its own, which the policy's default allowlist does not name.
   The window counts a press in a panel's page as it counts every gesture of a frame's: the frame's bridge says a press began, by pointer or key, and the window believes it only while that frame holds the window's focus, which the panel's own script cannot take (`usePressed`, `src/renderer/src/personal/FramedPanelBody.tsx`).
-  It sends the panel's first such press to the core (`inf:plugins:pressed`), which keeps it in the home's record by the panel's key (`PanelPresses`, the `pressed-panels` settings row) and serves it as `pressed` on the panel's snapshot entry, so every window draws that panel's later pages with sound handed down.
+  It sends the panel's first such press to the core (`gm:plugins:pressed`), which keeps it in the home's record by the panel's key (`PanelPresses`, the `pressed-panels` settings row) and serves it as `pressed` on the panel's snapshot entry, so every window draws that panel's later pages with sound handed down.
   Removing the panel (`removePanel`), removing the project or the added runbook that brings it (`PluginInstaller`), or the panels' purge forgets the press, so a new panel under the same name waits for a press of its own.
-  The app's own panels, a panel's cards and a draft a crewmate is building keep the press rule on every load.
+  The app's own panels, a panel's cards and a draft a helper is building keep the press rule on every load.
 - Phones: the iPhone and iPad card and panel views hold every media type for the person's action (`mediaTypesRequiringUserActionForPlayback = .all`), and Android's views hold media playback for a gesture (`mediaPlaybackRequiresUserGesture`), so neither phone's card or panel page starts sound before a tap.
   A phone counts a tap in a panel's page from native code, which the page's script cannot reach: a finger lifted on the page without moving farther than a press may (`PressMoveWatch` on the iPhone), or lifted rather than cancelled by a scroll (`PressWebView` on Android).
-  Native code sends the panel's first such tap as `inf:plugins:pressed`, once a page and only to a computer whose welcome lists `panel-pressed-once`, and the panel's page may not ask that channel itself (`PanelWebHost.pageAsks`, `PhonePanelGate`).
+  Native code sends the panel's first such tap as `gm:plugins:pressed`, once a page and only to a computer whose welcome lists `panel-pressed-once`, and the panel's page may not ask that channel itself (`PanelWebHost.pageAsks`, `PhonePanelGate`).
   A panel served as `pressed` gets a view that holds no media for a tap (`PhonePanel.playsUntapped`), from its next page on, since each phone sets the rule only as it makes the view; the app's own panels and a panel's cards keep the rule on every load, as on the desktop.
   A key on an attached keyboard and a screen reader's activation reach the page with no finger on its view, so on a phone they do not count as the panel's press.
 
@@ -437,9 +437,9 @@ The bot check's script, a third party's, runs in its own frame (`check.html`) at
 
 ## The frame realm (one plugin vehicle, Phase A item 4)
 
-The captain's A1a, reviewed here as the plan requires: a panel the captain ADDED from elsewhere - someone else's code, the first the app runs - is drawn in a sandboxed frame that loads React, the JSX runtime, the design library and a small runtime from the shell, and reaches its data only through the host.
+The person's A1a, reviewed here as the plan requires: a panel the person ADDED from elsewhere - someone else's code, the first the app runs - is drawn in a sandboxed frame that loads React, the JSX runtime, the design library and a small runtime from the shell, and reaches its data only through the host.
 The app's own Tasks and Activity panels run the same way, as ordinary panel folders on the same API (`docs/ui-plugins.md`, "The app's own panels are ordinary folders"): the main build compiles them into the lib (`builtin/<id>/panel.mjs` and its card views), pinned like every other lib file, and the frame grants them no gesture an added panel could not be granted.
-The captain's own panels draw in the same frame too (INF-2205 piece C): no panel code runs in the app's window, and the app's own policy names no panel script source.
+The person's own panels draw in the same frame too: no panel code runs in the app's window, and the app's own policy names no panel script source.
 This is the one frame whose policy names a script SOURCE rather than a hash, so it is reviewed line by line.
 
 The containment definition (`src/shared/plugins/containment.ts`) is:
@@ -455,13 +455,13 @@ An ES module graph cannot be admitted by hash: `script-src` hashes cover inline 
 So the two sources are paths of the shell's own scheme, answered in-process, and each is pinned twice:
 
 1. Server side.
-   `app-frame://lib/` answers only a file named in the pins the main build baked in when it built the lib (`scripts/frame-lib.ts` -> `virtual:fm-frame-lib`), and only while that file's bytes still hash to the pin; any other name, a traversal, or drifted bytes is a 404.
+   `app-frame://lib/` answers only a file named in the pins the main build baked in when it built the lib (`scripts/frame-lib.ts` -> `virtual:gm-frame-lib`), and only while that file's bytes still hash to the pin; any other name, a traversal, or drifted bytes is a 404.
    In a packaged app the lib and the pins are both inside the integrity-checked archive.
-   `app-frame://panel-<id>/` answers only the `.mjs` files the registry read and hashed when it mounted that panel - bytes held in memory, so a file written to the cache afterwards reaches no frame - and the registry asks the first mate for the graph's files by source, id and version (`inf:plugins:files`), which answers only for a panel of the mount's source it serves right now at exactly that version (`PersonalExtensions.framePanelDir`): never a removed panel's, a stale version, an added panel's graph under the captain's name or the other way round, a crewmate's draft unless the mount asked for that draft and the window is on the first mate's own computer, or anything while the switch is off.
-   The answer crosses the connection to a window on another computer as bytes, never a folder's name; the registry holds them under the bounds the first mate's own read keeps (`PANEL_FILE_CAP`, `PANEL_BYTES_CAP`).
-   Files built for another version of the app than the window's import the first mate's panel library at that version (`inf:plugins:library`): the registry holds it in memory only whole - every path a lib path, every file's bytes matching the pin the answer names, the boot among them, under the same bounds - and serves `app-frame://lib-<16 hex>/` only from that copy, only while a mount draws from it.
-   Those pins come from the first mate, as the panel's own files do: the window trusts the first mate's build for that library exactly as far as it trusts it for the panel, and the pins only keep a frame from running bytes other than the ones the answer named.
-   Such a mount's policy admits the version host instead of `app-frame://lib/`, so the window's own lib and the first mate's never mix in one frame.
+   `app-frame://panel-<id>/` answers only the `.mjs` files the registry read and hashed when it mounted that panel - bytes held in memory, so a file written to the cache afterwards reaches no frame - and the registry asks the GM for the graph's files by source, id and version (`gm:plugins:files`), which answers only for a panel of the mount's source it serves right now at exactly that version (`PersonalExtensions.framePanelDir`): never a removed panel's, a stale version, an added panel's graph under the person's name or the other way round, a helper's draft unless the mount asked for that draft and the window is on the GM's own computer, or anything while the switch is off.
+   The answer crosses the connection to a window on another computer as bytes, never a folder's name; the registry holds them under the bounds the GM's own read keeps (`PANEL_FILE_CAP`, `PANEL_BYTES_CAP`).
+   Files built for another version of the app than the window's import the GM's panel library at that version (`gm:plugins:library`): the registry holds it in memory only whole - every path a lib path, every file's bytes matching the pin the answer names, the boot among them, under the same bounds - and serves `app-frame://lib-<16 hex>/` only from that copy, only while a mount draws from it.
+   Those pins come from the GM, as the panel's own files do: the window trusts the GM's build for that library exactly as far as it trusts it for the panel, and the pins only keep a frame from running bytes other than the ones the answer named.
+   Such a mount's policy admits the version host instead of `app-frame://lib/`, so the window's own lib and the GM's never mix in one frame.
 2. Client side.
    The document's inline import map (itself admitted by hash) carries `integrity` for every lib file and every one of the mount's files, and the boot script element carries its own; Chromium refuses a module whose bytes differ (verified in Electron 43 during the build).
 
@@ -470,30 +470,30 @@ Exactly the bridge: the reads and the views it was consented (the controller's `
 Its gestures are declared from what it was granted (`framePanelActions`; `docs/ui-plugins.md`, "A panel's cards"), and the host checks each value like any input from a frame:
 
 - The card actions every panel has (`cards.emit`, `cards.close`, `cards.open`) put up, take down and list that panel's own cards, each drawn by its own card view and changing nothing else; a card's own page also keeps its place (`card.keep`, at most 4,096 bytes on its stack entry, gone at Hide).
-- A panel granted `tasks.board` points (`point.openTask`, `point.openRecord`, `point.peekTask`, `point.showCard`, `point.aim`), only at a task or a waiting card that board lists, or a closed task its own granted `tasks.search` found: it opens a record, brings a card forward, rests the crew summary beside its own page or the row it names in a card's, or aims the captain's next message while its own card is shown.
+- A panel granted `tasks.board` points (`point.openTask`, `point.openRecord`, `point.peekTask`, `point.showCard`, `point.aim`), only at a task or a waiting card that board lists, or a closed task its own granted `tasks.search` found: it opens a record, brings a card forward, rests the studio summary beside its own page or the row it names in a card's, or aims the person's next message while its own card is shown.
   It reads nothing more by pointing, and letting go of an aim, which moves nothing, needs no click.
-- A panel the captain agreed may move the captain's tasks - its consent card says so in its own line, and an update that adds it asks again - runs `tasks.run`, one of the task record's six moves through `inf:task:run` and its write-time checks, named on the task's record as coming from that panel.
+- A panel the person agreed may move the person's tasks - its consent card says so in its own line, and an update that adds it asks again - runs `tasks.run`, one of the task record's six moves through `gm:task:run` and its write-time checks, named on the task's record as coming from that panel.
   Merge and discard are never moves.
 - Its own page speaks to its rail (`rail.summarize`, `rail.show`): words in its own collapsed header, and whether it shows at all when its presence is its code's.
 - A mouse click on one of its controls marked with one of its own commands names that command's key at the bottom of the window (`keys.clicked`, `docs/keyboard.md` "The key reminder"), only for its own panel's commands and only while its frame holds the window's focus; it reads and moves nothing.
 
-A card it puts up comes to the front, and opening, bringing forward, aiming and moving count, only while its frame holds the window's focus, which only the captain's click or key gives it (`frameHoldsFocus`); otherwise a card waits behind the one the captain is reading and the rest does nothing, so a script can neither take the stage from the captain, aim the captain's words, nor move the captain's work.
+A card it puts up comes to the front, and opening, bringing forward, aiming and moving count, only while its frame holds the window's focus, which only the person's click or key gives it (`frameHoldsFocus`); otherwise a card waits behind the one the person is reading and the rest does nothing, so a script can neither take the stage from the person, aim the person's words, nor move the person's work.
 Any other action id is refused (`action_not_declared`).
-Its view state is the count of presses of its own header buttons, with how the latest came, and of F6's focus asks (`asks`), the task ids of the records the captain has open and the shown entry's task when it reads the board (`view`), whether it is collapsed, and, in a card's frame, that card's data, revision and kept place.
-The bridge keeps the first of these pushes, `inf.birthState`, so the page counts presses from its birth; it reads nothing the page was not already pushed, and `FRAME_BRIDGE_SHA256` moved with it.
-`inf.fetch` is refused (`capability_not_granted`; `net` is refused at install anyway), and it has no server code (a tree holding `server.ts` is refused at install and at every scan).
+Its view state is the count of presses of its own header buttons, with how the latest came, and of F6's focus asks (`asks`), the task ids of the records the person has open and the shown entry's task when it reads the board (`view`), whether it is collapsed, and, in a card's frame, that card's data, revision and kept place.
+The bridge keeps the first of these pushes, `gm.birthState`, so the page counts presses from its birth; it reads nothing the page was not already pushed, and `FRAME_BRIDGE_SHA256` moved with it.
+`gm.fetch` is refused (`capability_not_granted`; `net` is refused at install anyway), and it has no server code (a tree holding `server.ts` is refused at install and at every scan).
 No `window.heygm`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms, no `eval`.
 
 A card view is part of the same pinned graph: `cards/<view>.mjs`, compiled and hashed with the panel at install, mounted at a host of its own exactly as a panel is, with the card's id in its config and its data pushed as view state.
 A panel's own stylesheet is part of it too: `board.css.mjs`, a module whose default export is the file's text, pinned like any other file of the graph; the page puts it in a `<style>` (the policy's `style-src 'unsafe-inline'`), and it loads nothing.
 Only the shown card has a frame, so a panel's cards waiting their turn hold no process and count against no cap.
 
-**What one of the captain's own panels adds.**
+**What one of the person's own panels adds.**
 Its frame is declared everything above that its manifest asks for, and three actions more.
-`server.invoke` hands an action's name and input to its own `server.ts` through `inf:plugins:invoke`, which runs in the panel's own process (`PanelRuntimes`); the value is checked like any input and capped at a store value's size, 256 KiB, and a draft's page reaches only its draft's server.
+`server.invoke` hands an action's name and input to its own `server.ts` through `gm:plugins:invoke`, which runs in the panel's own process (`PanelRuntimes`); the value is checked like any input and capped at a store value's size, 256 KiB, and a draft's page reaches only its draft's server.
 `panel.body` tells the window whether its body drew or stopped and why, which is only the words `place_panel` reads back.
 `files.show` opens a file its `server.ts` kept in the app's viewer, by id alone and only while its frame holds focus ("A panel's kept files" under "The file viewer's frame").
-A crewmate's draft is bound apart: its own store slice, set by the host from the mount, cards that reach no stack, and no gesture that ever counts.
+A helper's draft is bound apart: its own store slice, set by the host from the mount, cards that reach no stack, and no gesture that ever counts.
 
 **Isolation.**
 Each panel mount is its own host, so its own site and renderer process, like a scripted card; a runaway panel wedges only itself.
@@ -513,17 +513,17 @@ The pins protect the lib's integrity, not its correctness.
 
 ## The file viewer's frame
 
-Outside issue #623 asks to see a PDF or a recording a crewmate made without leaving the app.
+Outside issue #623 asks to see a PDF or a recording a helper made without leaving the app.
 A card file's row, on an open card, a past card and a task's Files tab, offers View beside Save when the file's own first bytes say a kind the viewer draws (`viewableType`, `src/shared/viewableFiles.ts`): a PDF (`%PDF-` in its first 1,024 bytes), an MP4, MOV or M4V (`ftyp` brand) or WebM (EBML document type), a PNG, JPEG, WebP or GIF, and an MP3, M4A or WAV.
 The host records that kind when it keeps the file (`card-file-kind.md`), and the window's process judges the bytes again on every press, so a file's name never decides and a copy that changed refuses.
 A PDF past 256 MB, or a file whose bytes say no such kind, keeps Save alone; the viewer says why.
 
 **The frame.**
-The file draws in a frame of its own, never in a card's or a panel's, and every word, button and key the captain reads or presses is the window's own chrome around it (the design skill's FileViewer).
+The file draws in a frame of its own, never in a card's or a panel's, and every word, button and key the person reads or presses is the window's own chrome around it (the design skill's FileViewer).
 
 - Host: each press of View mints `app-frame://view-<32 hex>/` in the window's process (`FileViews`, `src/main/frames/fileViews.ts`), so each view is its own site and its own renderer process; Close forgets it, and at most four views are kept, the oldest going first.
 - Sandbox: `FRAME_SANDBOX` (`allow-scripts` alone), as every frame: an opaque origin, no parent DOM, no storage, no navigation, no popups.
-  Its policy is `FRAME_ALLOW_WITH_SOUND`, `FRAME_ALLOW`'s focus rule with `autoplay` handed down from the window, since the captain's Play press lands in the window's chrome ("Sound", above).
+  Its policy is `FRAME_ALLOW_WITH_SOUND`, `FRAME_ALLOW`'s focus rule with `autoplay` handed down from the window, since the person's Play press lands in the window's chrome ("Sound", above).
 - Policy (`fileViewerCsp`): `default-src 'none'; style-src 'unsafe-inline'; script-src '<import map hash>' app-frame://lib/viewer/` and, for a recording or a sound, `media-src app-frame://view-<id>/file`, for a picture `img-src app-frame://view-<id>/file`, for a PDF nothing more.
   No `connect-src`, `font-src`, `worker-src`, `frame-src` or `'unsafe-eval'`.
   `FRAME_CSP`, `frameCsp`, `panelFrameCsp` and the app's own CSP are unchanged.
@@ -532,21 +532,21 @@ The file draws in a frame of its own, never in a card's or a panel's, and every 
   Its parser runs in the frame's own thread: its worker module is imported, never started as a Worker, whose source the policy refuses.
 - What the host serves: the view's document at its root, and its file at `file`, a byte range at a time, typed by what the bytes said and never sniffed, to `GET` alone; any other path, a query, a closed or unminted view, or a PDF's `file` is a 404.
   Each range is answered to its own end, an open-ended one to the file's end: Chromium's player reads no `Content-Range` outside `http` and `https`, so on this scheme it takes an answer's length as the rest of the file, and an answer cut short ends the recording there.
-  The answer streams, and each piece is read through `inf:cards:file` only as the player takes its bytes, as Save reads it, from the home or the computer that keeps the copy, and checked against the size and SHA-256 the view opened with, so a copy replaced under an open view serves nothing more.
-- A PDF has no address at all: the window reads its pieces (`inf:cards:view-piece`) and hands them to the frame over `postMessage`, one at a time.
+  The answer streams, and each piece is read through `gm:cards:file` only as the player takes its bytes, as Save reads it, from the home or the computer that keeps the copy, and checked against the size and SHA-256 the view opened with, so a copy replaced under an open view serves nothing more.
+- A PDF has no address at all: the window reads its pieces (`gm:cards:view-piece`) and hands them to the frame over `postMessage`, one at a time.
 - Bridge: the window accepts messages only from that frame's own `contentWindow` and parses each against `fileViewFromFrameSchema` (ready, pages, media state, a picture's size, failed, a key from a closed list); the frame accepts messages only from its parent and only in the shapes of `src/shared/fileViewerBridge.ts`.
-- Playback: a recording or a sound plays only on the captain's own press of Play or Space, one pass, never looping; it pauses when the window hides, stops a card's playing clip, and the ambient music steps aside while it sounds.
+- Playback: a recording or a sound plays only on the person's own press of Play or Space, one pass, never looping; it pauses when the window hides, stops a card's playing clip, and the ambient music steps aside while it sounds.
 
 **A panel's kept files.**
-A page of the captain's own panel with a `server.ts` shows a file that server kept (`docs/personal-panels.md`, "Files a panel shows") in the same viewer, through `FileViews.openKept`.
-The panel's frame asks with the `files.show` action, which the window runs only while that frame holds focus, and it sends an id alone: the viewer reads pieces through `inf:plugins:kept-file`, which the core answers only for a file in that panel's own index, so a page never names a path and never reaches another panel's files.
+A page of the person's own panel with a `server.ts` shows a file that server kept (`docs/personal-panels.md`, "Files a panel shows") in the same viewer, through `FileViews.openKept`.
+The panel's frame asks with the `files.show` action, which the window runs only while that frame holds focus, and it sends an id alone: the viewer reads pieces through `gm:plugins:kept-file`, which the core answers only for a file in that panel's own index, so a page never names a path and never reaches another panel's files.
 The panel's frame never loads the file, and `panelFrameCsp` is unchanged.
 
 **Checked.**
 `fileViews.property.test.ts` checks the rules "the viewer frame reaches only the one file it opened" and "an answer carries every byte of the range asked, to its end" across generated runs of opening, closing, replacing kept copies and asking near-miss addresses and ranges; `fileViews.test.ts` pins the refusals, the document, ranges across pieces and the cap; `containment.test.ts` the policy's shape for each kind; `tests/e2e/card-file-viewer.spec.ts` plays a recording whose pictures lie past the first piece to its end, and asks the real frame for the lib, its own file, a network address and the model scheme by `fetch`, and each is refused.
 
 **Residual.**
-PDF.js parses a document the captain did not write, inside the frame; a parser bug is contained by the frame's own process, its opaque origin and its policy, which leave it no network, no storage and nothing of the window.
+PDF.js parses a document the person did not write, inside the frame; a parser bug is contained by the frame's own process, its opaque origin and its policy, which leave it no network, no storage and nothing of the window.
 A PDF's embedded fonts load through `FontFace` from its own bytes, which the policy does not govern; they draw only in that frame.
 
 ## Containment model
@@ -554,11 +554,11 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
 - Host: `<iframe sandbox="allow-scripts">`, never `allow-same-origin`.
   The frame runs with an opaque origin: no DOM access to the parent, no `window.heygm` bridge, no storage, no cookies.
 - Focus: every frame's `allow` (`FRAME_ALLOW`) also carries `focus-without-user-activation 'none'`, which Chromium honours because the main process turns on `BlockingFocusWithoutUserActivation` (`docs/ui-plugins.md`, "Focus and the frames").
-  A script cannot take focus from the main message, so the captain's typing cannot be pulled into a frame.
-  Chromium lets a frame's script take focus for about five seconds after the captain's own click or key inside it, so the shell spends the page's user activation, which spends every frame's, each time focus comes back to the window's own page, while a frame holds focus each time the pointer moves over the page's own content, and each time it sees focus move from one frame to another (`guardFrameActivation`); `tests/e2e/frame-focus.spec.ts` proves it for the main message and for a panel's field.
-  Where the pointer never crossed the page (frames that touch, a pointer already resting on the frame clicked into, Tab from one frame straight into the next), a script may still take focus back in the task right after its frame lost it; the shell then gives focus back to the frame the captain moved to, unless a click or key of the captain's holds the page again by then.
-  Residual: on that path, a script that keeps its frame's thread busy until the captain has clicked or typed again, and only then takes focus back, keeps it.
-- Sound: `FRAME_ALLOW` also carries `autoplay 'none'`, and every app window holds the `document-user-activation-required` autoplay policy, so a frame's script starts no Web Audio, media or speech until the captain presses inside that frame, and a panel's until the captain has pressed in that panel once ("Sound", above).
+  A script cannot take focus from the main message, so the person's typing cannot be pulled into a frame.
+  Chromium lets a frame's script take focus for about five seconds after the person's own click or key inside it, so the shell spends the page's user activation, which spends every frame's, each time focus comes back to the window's own page, while a frame holds focus each time the pointer moves over the page's own content, and each time it sees focus move from one frame to another (`guardFrameActivation`); `tests/e2e/frame-focus.spec.ts` proves it for the main message and for a panel's field.
+  Where the pointer never crossed the page (frames that touch, a pointer already resting on the frame clicked into, Tab from one frame straight into the next), a script may still take focus back in the task right after its frame lost it; the shell then gives focus back to the frame the person moved to, unless a click or key of the person's holds the page again by then.
+  Residual: on that path, a script that keeps its frame's thread busy until the person has clicked or typed again, and only then takes focus back, keeps it.
+- Sound: `FRAME_ALLOW` also carries `autoplay 'none'`, and every app window holds the `document-user-activation-required` autoplay policy, so a frame's script starts no Web Audio, media or speech until the person presses inside that frame, and a panel's until the person has pressed in that panel once ("Sound", above).
 - Frame CSP:
   `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '<bridge hash>'` plus,
   for a mount that runs scripts,
@@ -587,18 +587,18 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   - WebRTC sends no UDP from a desktop frame (`disable_non_proxied_udp` on every web contents), and no card's or panel's script holds an `RTCPeerConnection` on the desktop or the phones, since every script a frame runs opens with the guard (e2e-tested on the desktop, the iPhone and Android, and property-tested over card markup; "WebRTC", above).
 - [x] Sound before a press
   - A card's or panel's script, and a frame it makes, starts no Web Audio, media element or speech before a press inside that frame, while the app's own page still starts its sound unpressed (e2e-tested for a card and an added panel; "Sound", above).
-  - A panel the captain pressed in once starts its sound on its later pages, and a press its own script claims while focus is elsewhere is not kept (e2e-tested for an added panel, across a reload and a restart; the removal unit-tested).
+  - A panel the person pressed in once starts its sound on its later pages, and a press its own script claims while focus is elsewhere is not kept (e2e-tested for an added panel, across a reload and a restart; the removal unit-tested).
 - [x] postMessage spoofing
   - Messages from other windows/frames are ignored (source identity check).
   - Malformed payloads are dropped by schema validation.
   - Undeclared action ids are dropped before reaching the orchestrator (unit + e2e tested).
-    An agent script calling `inf.action` gets the same check as a `data-inf-action` click - and an effect-bearing action is never declared to the frame at all, so neither can run one.
+    An agent script calling `gm.action` gets the same check as a `data-gm-action` click - and an effect-bearing action is never declared to the frame at all, so neither can run one.
 - [x] Resource exhaustion
   - The frame is destroyed with its card; one frame exists per visible card (the stack shows one card at a time), plus the prepared next card's held page, which runs none of its own code.
     Scripted card mounts are capped separately (`CARD_MOUNT_CAP`), so cards cannot exhaust the template mounts the app's own panels use.
   - A runaway script (`while (true)`, a hot animation loop) wedges only its own renderer process (Isolation, above).
     The frame watchdog in `FrameController`, armed for scripted card mounts, pings the bridge every `FRAME_WATCHDOG_INTERVAL_MS` while the window's page shows, its clock stopped while the page is hidden; a frame that leaves `FRAME_WATCHDOG_MISSES` pings in a row unanswered is torn down, and the card body shows "This card stopped responding." with a Retry.
-    A tick at which the main process has not answered the previous tick's question (`inf:frames:alive`) counts nothing, because the frame's answers pass through that process; a page that is stuck on its own is still torn down.
+    A tick at which the main process has not answered the previous tick's question (`gm:frames:alive`) counts nothing, because the frame's answers pass through that process; a page that is stuck on its own is still torn down.
     The clock starts when the host points the iframe at the mount, not at the bridge's `ready`: a script that loops at parse time can wedge its frame before that `ready` reaches the host (observed in the e2e), so a document not born within the same number of intervals is torn down too.
     The iframe is removed and the served document unmounted; the browser reaps the orphaned process on its own.
     A miss is counted only when a tick finds the previous ping unanswered, so a throttled host clock pings less often but never invents a miss.
@@ -631,8 +631,8 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   - Residual, self-inflicted: nested `<use>` references expand geometrically.
     Uncapped now; it can only hang the card's own frame, which the watchdog tears down.
 - [x] Content provenance
-  - Bodies come only from the task's own crewmate session or the first mate through the emit_card tool, and are never interpreted outside the sandbox (no innerHTML in the app document).
-  - A first mate card names a file only inside the evidence folder of a task it names on this computer ("Files on the first mate's cards").
+  - Bodies come only from the task's own helper session or the GM through the emit_card tool, and are never interpreted outside the sandbox (no innerHTML in the app document).
+  - A GM card names a file only inside the evidence folder of a task it names on this computer ("Files on the GM's cards").
 
 ## Desktop annotation comments
 
@@ -681,7 +681,7 @@ The messages add no frame permission, network access or host action declaration;
 The bridge's private fragment (`FRAME_PRIVATE_SCRIPT`, `docs/private-details.md`) hides emails, network addresses and keys a page draws under a CSS Custom Highlight, reading only its own document's text; it sends no words out of the page.
 It takes a trusted or authored click on a bar, Enter on a control holding one, and Esc while a shown detail is drawn, in capture listeners, and each only shows or hides the page's own bars.
 A page's own script can see the highlight and remove it, and so can draw its own words in the open; it learns nothing it did not already show.
-Because a figure's SVG text paints its own fill whatever a highlight says, the fragment also writes `data-inf-private-figure` onto the page's own `<text>` or `<tspan>` holding a hidden detail, with a style drawing that element's fill and stroke transparent with `!important`; a page's script can remove the mark or override the style as it can the highlight, and learns nothing from it.
+Because a figure's SVG text paints its own fill whatever a highlight says, the fragment also writes `data-gm-private-figure` onto the page's own `<text>` or `<tspan>` holding a hidden detail, with a style drawing that element's fill and stroke transparent with `!important`; a page's script can remove the mark or override the style as it can the highlight, and learns nothing from it.
 The window's `theme` message carries `private`: whether to hide, the label words, the count of the window's Esc hiding and whether a shown detail is drawn anywhere, never a detail's words.
 The bridge's `private-shown` says whether the page draws a shown detail and `private-hide` that Esc was pressed in it; both carry only a boolean and the document id.
 An authored script can post either: the window takes `private-shown` true and `private-hide` only while that frame holds the window's focus, as it takes `key`, so a card elsewhere cannot keep the window's Esc hiding instead of closing the topmost thing, and a page that holds focus can at most make one Esc hide details rather than close something.

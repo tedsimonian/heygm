@@ -3,7 +3,7 @@ import type { CustomFileDefinition, CustomHomeConnection } from "@shared/customA
 import type { FormModel } from "./CustomApiForm";
 
 /**
- * A line the connection file or the first mate's computer defines, as the
+ * A line the connection file or the GM's computer defines, as the
  * form opens it on a connection already approved from it: Checked, with
  * what its check found, while that check is for the line as it stands.
  */
@@ -60,7 +60,7 @@ export function homeChecks(definition: CustomHomeConnection) {
   );
 }
 
-/** The first model whose check counts on the first mate's computer, which Save checks first. */
+/** The first model whose check counts on the GM's computer, which Save checks first. */
 export function homeAnchorId(definition: CustomHomeConnection | undefined): string | undefined {
   return definition?.models.find((line) => line.homeCheck?.counts)?.id;
 }

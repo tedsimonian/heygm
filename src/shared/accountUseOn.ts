@@ -16,7 +16,7 @@ export type UseOn = z.infer<typeof useOnSchema>;
 
 /**
  * Whether an account whose Use on is `useOn` may serve work in `projectId`.
- * Work tied to no project (`null`), such as the first mate's own seat or a
+ * Work tied to no project (`null`), such as the GM's own seat or a
  * question asked outside any task, may use only an account on All projects.
  */
 export function usedOn(useOn: readonly string[] | undefined, projectId: string | null): boolean {

@@ -7,7 +7,7 @@ import { seedTask } from "../tasks/seedTask";
 import type { CardService } from "./cardService";
 import { readerSavedAnswer } from "./readerData";
 
-// INF-6523: a reviewer re-raised the captain's answered wording question
+// A reviewer re-raised the person's answered wording question
 // under a new card id, after its round's notes and its read of the first
 // card showed no answer. The question and answer below are that card's.
 const QUESTION = "placed-kept-words";
@@ -31,8 +31,8 @@ function findingCard(
     )
     .join("");
   return {
-    title: "Review of INF-6521: one question waits",
-    body: `<p>The change keeps words the user placed.</p><fieldset><legend>${legend}</legend>${options}<label><input type="radio" name="${QUESTION}" value="other" data-inf-write-in> Something else</label></fieldset>`,
+    title: "Review of HGM-6521: one question waits",
+    body: `<p>The change keeps words the user placed.</p><fieldset><legend>${legend}</legend>${options}<label><input type="radio" name="${QUESTION}" value="other" data-gm-write-in> Something else</label></fieldset>`,
     actions: [
       { id: "send", label: "Send my answer", default: true },
       { id: "not-now", label: "Not now", declines: true },
@@ -67,10 +67,10 @@ function answer(cards: CardService, id: string, action = "send", answers = ANSWE
   cards.resolve(cards.shown(id) as Card, action, action, answers);
 }
 
-describe("a question the captain already answered", () => {
+describe("a question the person already answered", () => {
   it("the card read says how a closed card ended, and an open card says nothing of it", () => {
     const { cards } = world();
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Keep the words?"), id: "a" },
       "m",
@@ -81,18 +81,18 @@ describe("a question the captain already answered", () => {
       open: false,
       ended: {
         how: "chose",
-        by: "captain",
+        by: "person",
         at: 1000,
         choice: { id: "send", label: "Send my answer" },
         answers: ['- placed-kept-words: "Fix the words now" (fix-now), changed'],
       },
     });
-    const withdrawn = cards.emitCrewmateCard(
+    const withdrawn = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Keep the words?", ["title", "body"]), id: "b" },
       "m",
     );
-    cards.close(withdrawn, { kind: "crewmate", taskId: "review-1" });
+    cards.close(withdrawn, { kind: "helper", taskId: "review-1" });
     const read = cards.cardRead(withdrawn)?.ended;
     expect(read).toMatchObject({ how: "author-withdrawal", answers: [] });
     expect(read?.choice).toBeUndefined();
@@ -100,7 +100,7 @@ describe("a question the captain already answered", () => {
 
   it("refuses the same name and options on a new card, reworded, naming the earlier answer", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Keep the words?"), id: "a" },
       "m",
@@ -108,14 +108,14 @@ describe("a question the captain already answered", () => {
     answer(cards, first);
     const again = {
       ...findingCard("Should the placed words stay as the user wrote them?"),
-      title: "Review of INF-6521: the wording question",
+      title: "Review of HGM-6521: the wording question",
       id: "b",
     };
-    expect(() => cards.emitCrewmateCard("review-1", again, "m")).toThrow(
-      /already answered this question on card "card-review-1-a" \("Review of INF-6521: one question waits"\), closed at 1970-01-01T00:00:01\.000Z by choosing "Send my answer"\.\nIts question "placed-kept-words" asked: "Keep the words\?", with the options "fix-now", "leave"\.\nTheir answers:\n- placed-kept-words: "Fix the words now" \(fix-now\), changed\n[\s\S]*asks_again \{card: "card-review-1-a", why\}/,
+    expect(() => cards.emitHelperCard("review-1", again, "m")).toThrow(
+      /already answered this question on card "card-review-1-a" \("Review of HGM-6521: one question waits"\), closed at 1970-01-01T00:00:01\.000Z by choosing "Send my answer"\.\nIts question "placed-kept-words" asked: "Keep the words\?", with the options "fix-now", "leave"\.\nTheir answers:\n- placed-kept-words: "Fix the words now" \(fix-now\), changed\n[\s\S]*asks_again \{card: "card-review-1-a", why\}/,
     );
     expect(cards.get("card-review-1-b")).toBeUndefined();
-    const asked = cards.emitCrewmateCard(
+    const asked = cards.emitHelperCard(
       "review-1",
       { ...again, asksAgain: { card: first, why: "The builder changed the words since." } },
       "m",
@@ -125,13 +125,13 @@ describe("a question the captain already answered", () => {
 
   it("lets the same name with other options through", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Keep the words?"), id: "a" },
       "m",
     );
     answer(cards, first);
-    const other = cards.emitCrewmateCard(
+    const other = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Which words?", ["title", "body"]), id: "b" },
       "m",
@@ -139,11 +139,11 @@ describe("a question the captain already answered", () => {
     expect(cards.get(other)).toBeDefined();
   });
 
-  it("lets a question through when the captain chose the author's own declining choice or a put-off", () => {
+  it("lets a question through when the person chose the author's own declining choice or a put-off", () => {
     for (const close of ["not-now", "later"] as const) {
       const { cards } = world();
       const putOff = { id: "later", label: "Not until I ask", until: { kind: "word" as const } };
-      const first = cards.emitCrewmateCard(
+      const first = cards.emitHelperCard(
         "review-1",
         {
           ...findingCard("Keep the words?"),
@@ -153,7 +153,7 @@ describe("a question the captain already answered", () => {
         "m",
       );
       answer(cards, first, close);
-      const again = cards.emitCrewmateCard(
+      const again = cards.emitHelperCard(
         "review-1",
         { ...findingCard("Keep the words?"), id: "b" },
         "m",
@@ -164,16 +164,16 @@ describe("a question the captain already answered", () => {
 
   it("refuses the repeat from another review of the same builder, never from another builder's", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Keep the words?"), id: "a" },
       "m",
     );
     answer(cards, first);
     expect(() =>
-      cards.emitCrewmateCard("review-2", { ...findingCard("Keep the words?"), id: "a" }, "m"),
+      cards.emitHelperCard("review-2", { ...findingCard("Keep the words?"), id: "a" }, "m"),
     ).toThrow(/already answered this question on card "card-review-1-a"/);
-    const other = cards.emitCrewmateCard(
+    const other = cards.emitHelperCard(
       "other-review",
       { ...findingCard("Keep the words?"), id: "a" },
       "m",
@@ -184,11 +184,11 @@ describe("a question the captain already answered", () => {
   it("counts only the newest answer, so a deliberate re-ask can be asked again", () => {
     const clock = { now: 1000 };
     const { cards } = world(clock);
-    const first = cards.emitCrewmateCard("review-1", { ...findingCard("Keep?"), id: "a" }, "m");
+    const first = cards.emitHelperCard("review-1", { ...findingCard("Keep?"), id: "a" }, "m");
     answer(cards, first);
     clock.now = 2000;
     const why = "The builder changed the words since.";
-    const second = cards.emitCrewmateCard(
+    const second = cards.emitHelperCard(
       "review-1",
       { ...findingCard("Keep?"), id: "b", asksAgain: { card: first, why } },
       "m",
@@ -200,11 +200,11 @@ describe("a question the captain already answered", () => {
     const third = { ...findingCard("Keep?"), id: "c" };
     for (const asksAgain of [undefined, { card: first, why }])
       expect(() =>
-        cards.emitCrewmateCard("review-1", { ...third, ...(asksAgain ? { asksAgain } : {}) }, "m"),
+        cards.emitHelperCard("review-1", { ...third, ...(asksAgain ? { asksAgain } : {}) }, "m"),
       ).toThrow(
         /on card "card-review-1-b" [\s\S]*- placed-kept-words: "Leave as built" \(leave\), changed/,
       );
-    const asked = cards.emitCrewmateCard(
+    const asked = cards.emitHelperCard(
       "review-1",
       { ...third, asksAgain: { card: second, why } },
       "m",
@@ -214,10 +214,10 @@ describe("a question the captain already answered", () => {
 
   it("skips the check for a computer that cannot send asks_again", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard("review-1", { ...findingCard("Keep?"), id: "a" }, "m");
+    const first = cards.emitHelperCard("review-1", { ...findingCard("Keep?"), id: "a" }, "m");
     answer(cards, first);
     const card = { ...findingCard("Keep?"), id: "b" };
-    const shown = cards.emitCrewmateCard("review-1", card, "m", undefined, undefined, false);
+    const shown = cards.emitHelperCard("review-1", card, "m", undefined, undefined, false);
     expect(cards.get(shown)).toBeDefined();
   });
   it("marks an unsafe data reader's words in the answers it serves back", () => {
@@ -228,22 +228,22 @@ describe("a question the captain already answered", () => {
       status: "idle",
       shape: { kind: "research", deliverable: "answer", unsafe_data_reader: true },
     });
-    const first = cards.emitCrewmateCard("reader", { ...findingCard("Keep?"), id: "a" }, "m");
+    const first = cards.emitHelperCard("reader", { ...findingCard("Keep?"), id: "a" }, "m");
     answer(cards, first);
     // The label's own mark, read from the fence its saved-answer marking draws.
     const fence = readerSavedAnswer(`card:${first}`, "Fix the words now").match(/fence=(\w+)/)?.[1];
     const marked = `[[reader-data fence=${fence} `;
     expect(fence).toBeDefined();
     expect(cards.cardRead(first)?.ended?.answers.join("\n")).toContain(marked);
-    expect(() =>
-      cards.emitCrewmateCard("reader", { ...findingCard("Keep?"), id: "b" }, "m"),
-    ).toThrow(marked);
+    expect(() => cards.emitHelperCard("reader", { ...findingCard("Keep?"), id: "b" }, "m")).toThrow(
+      marked,
+    );
   });
 
-  // INF-9684 part 3 (#597): captain Decline settles the question and quotes any typed words.
-  it("refuses the same name and options after captain Decline, quoting typed words, and lets asks_again through", () => {
+  // An earlier task (#597): person Decline settles the question and quotes any typed words.
+  it("refuses the same name and options after person Decline, quoting typed words, and lets asks_again through", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "builder",
       {
         ...findingCard("Keep the words?"),
@@ -255,7 +255,7 @@ describe("a question the captain already answered", () => {
       },
       "m",
     );
-    const typed = "INF-9001 already moved the launch to the full checklist";
+    const typed = "HGM-9001 already moved the launch to the full checklist";
     cards.resolve(
       cards.shown(first) as Card,
       DECLINE_ACTION_ID,
@@ -271,23 +271,23 @@ describe("a question the captain already answered", () => {
         { id: "leave", label: "Leave it" },
       ],
     };
-    expect(() => cards.emitCrewmateCard("builder", again, "m")).toThrow(
+    expect(() => cards.emitHelperCard("builder", again, "m")).toThrow(
       new RegExp(
-        `Card refused: the user declined every choice on card "card-builder-a" \\("Review of INF-6521: one question waits"\\), closed at 1970-01-01T00:00:01\\.000Z\\.\\nIts question "placed-kept-words" asked: "Keep the words\\?", with the options "fix-now", "leave"\\.\\nTheir words: "${typed}"\\n[\\s\\S]*asks_again \\{card: "card-builder-a", why\\}`,
+        `Card refused: the user declined every choice on card "card-builder-a" \\("Review of HGM-6521: one question waits"\\), closed at 1970-01-01T00:00:01\\.000Z\\.\\nIts question "placed-kept-words" asked: "Keep the words\\?", with the options "fix-now", "leave"\\.\\nTheir words: "${typed}"\\n[\\s\\S]*asks_again \\{card: "card-builder-a", why\\}`,
       ),
     );
     expect(cards.get("card-builder-b")).toBeUndefined();
-    const asked = cards.emitCrewmateCard(
+    const asked = cards.emitHelperCard(
       "builder",
-      { ...again, asksAgain: { card: first, why: "INF-9001 was reverted." } },
+      { ...again, asksAgain: { card: first, why: "HGM-9001 was reverted." } },
       "m",
     );
     expect(cards.get(asked)?.title).toBe(again.title);
   });
 
-  it("omits Their words in a declined refusal when the captain typed nothing", () => {
+  it("omits Their words in a declined refusal when the person typed nothing", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "builder",
       {
         ...findingCard("Keep the words?"),
@@ -302,7 +302,7 @@ describe("a question the captain already answered", () => {
     cards.resolve(cards.shown(first) as Card, DECLINE_ACTION_ID, DECLINE_ACTION_ID, []);
     let caught: string | undefined;
     try {
-      cards.emitCrewmateCard("builder", { ...findingCard("Keep?"), id: "b" }, "m");
+      cards.emitHelperCard("builder", { ...findingCard("Keep?"), id: "b" }, "m");
     } catch (error) {
       caught = error instanceof Error ? error.message : String(error);
     }
@@ -311,9 +311,9 @@ describe("a question the captain already answered", () => {
     expect(caught).toContain('asks_again {card: "card-builder-a", why}');
   });
 
-  it("covers the whole review chain symmetrically after captain Decline, and never another builder", () => {
+  it("covers the whole review chain symmetrically after person Decline, and never another builder", () => {
     const { cards } = world();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "review-1",
       {
         ...findingCard("Keep the words?"),
@@ -327,16 +327,16 @@ describe("a question the captain already answered", () => {
     );
     cards.resolve(cards.shown(first) as Card, DECLINE_ACTION_ID, DECLINE_ACTION_ID, []);
     expect(() =>
-      cards.emitCrewmateCard("review-2", { ...findingCard("Keep?"), id: "a" }, "m"),
+      cards.emitHelperCard("review-2", { ...findingCard("Keep?"), id: "a" }, "m"),
     ).toThrow(/declined every choice on card "card-review-1-a"/);
     expect(() =>
-      cards.emitCrewmateCard("builder", { ...findingCard("Keep?"), id: "a" }, "m"),
+      cards.emitHelperCard("builder", { ...findingCard("Keep?"), id: "a" }, "m"),
     ).toThrow(/declined every choice on card "card-review-1-a"/);
-    const other = cards.emitCrewmateCard("other-review", { ...findingCard("Keep?"), id: "a" }, "m");
+    const other = cards.emitHelperCard("other-review", { ...findingCard("Keep?"), id: "a" }, "m");
     expect(cards.get(other)).toBeDefined();
   });
 
-  it("marks an unsafe data reader's card words on a declined refusal while leaving the captain's typed words unmarked", () => {
+  it("marks an unsafe data reader's card words on a declined refusal while leaving the person's typed words unmarked", () => {
     const { cards, tasks } = world();
     seedTask(tasks, {
       id: "reader",
@@ -344,7 +344,7 @@ describe("a question the captain already answered", () => {
       status: "idle",
       shape: { kind: "research", deliverable: "answer", unsafe_data_reader: true },
     });
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "reader",
       {
         ...findingCard("Keep?"),
@@ -356,22 +356,22 @@ describe("a question the captain already answered", () => {
       },
       "m",
     );
-    const captainWords = "Settled in INF-9001";
+    const personWords = "Settled in HGM-9001";
     cards.resolve(
       cards.shown(first) as Card,
       DECLINE_ACTION_ID,
       DECLINE_ACTION_ID,
-      withAnythingElse([], captainWords),
+      withAnythingElse([], personWords),
     );
     const fence = readerSavedAnswer(`card:${first}`, "Keep?").match(/fence=(\w+)/)?.[1];
     expect(fence).toBeDefined();
     let caught: string | undefined;
     try {
-      cards.emitCrewmateCard("reader", { ...findingCard("Keep?"), id: "b" }, "m");
+      cards.emitHelperCard("reader", { ...findingCard("Keep?"), id: "b" }, "m");
     } catch (error) {
       caught = error instanceof Error ? error.message : String(error);
     }
     expect(caught).toContain(`[[reader-data fence=${fence} `);
-    expect(caught).toContain(`Their words: "${captainWords}"`);
+    expect(caught).toContain(`Their words: "${personWords}"`);
   });
 });

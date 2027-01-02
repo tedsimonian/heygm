@@ -3,13 +3,13 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-3462, the captain: "i want to make the animation never clipped. it can sit underneath other elements". Home's
-/// crew scene was drawn inside the stage between the top bar and the message area, so a short stage, as with the
-/// keyboard up or a phone on its side, cut the first mate and the crew flat. The drawing now covers the whole window,
+/// The person: "i want to make the animation never clipped. it can sit underneath other elements". Home's
+/// studio scene was drawn inside the stage between the top bar and the message area, so a short stage, as with the
+/// keyboard up or a phone on its side, cut the GM and the studio flat. The drawing now covers the whole window,
 /// under the message box, while the stage keeps its touch in the middle space.
 /// Hosts the shipped Home (the cards stage and the message box) for a joined computer that has not answered yet.
 @MainActor final class PhoneSceneBackdropTests: XCTestCase {
-    func testHomeDrawsTheCrewSceneAcrossTheWindowUnderTheMessageBox() async throws {
+    func testHomeDrawsTheStudioSceneAcrossTheWindowUnderTheMessageBox() async throws {
         let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: "backdrop", deviceID: "backdrop", name: "Mac"),
                                       phone: try PhoneIdentity.loadOrCreate())
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -33,7 +33,7 @@ import XCTest
         }
         var deadline = PhoneWaitDeadline(20)
         while !drawn().contains(where: { $0 is PhoneSceneSurfaceView && $0.bounds.height > 0 }) {
-            if deadline.expired() { XCTFail("Home never drew its crew scene"); return }
+            if deadline.expired() { XCTFail("Home never drew its studio scene"); return }
             try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
         }
         let frames = DisplaySample(ticks: 2)
@@ -43,14 +43,14 @@ import XCTest
         let order = drawn()
         let surface = try XCTUnwrap(order.firstIndex { $0 is PhoneSceneSurfaceView })
         let drawing = order[surface].convert(order[surface].bounds, to: window).integral
-        let stage = try XCTUnwrap(order.first { $0 is UIScrollView && $0.accessibilityIdentifier == "crew-scene" }
-            ?? order.first { $0 is UIScrollView }, "Home has no crew stage")
+        let stage = try XCTUnwrap(order.first { $0 is UIScrollView && $0.accessibilityIdentifier == "studio-scene" }
+            ?? order.first { $0 is UIScrollView }, "Home has no studio stage")
         let middle = stage.convert(stage.bounds, to: window).integral
         let box = try XCTUnwrap(order.firstIndex { $0 is UITextView || $0 is UITextField }, "Home has no message box")
 
         XCTAssertLessThan(middle.height, window.bounds.height, "The stage is the middle space, short of the window")
-        XCTAssertEqual(drawing, window.bounds.integral, "The crew scene is drawn across the whole window, not the stage alone")
-        XCTAssertLessThan(surface, box, "The crew scene is drawn under the message box")
+        XCTAssertEqual(drawing, window.bounds.integral, "The studio scene is drawn across the whole window, not the stage alone")
+        XCTAssertLessThan(surface, box, "The studio scene is drawn under the message box")
         XCTAssertFalse(order[surface].isUserInteractionEnabled, "The drawing takes no touch; the stage keeps it")
     }
 }

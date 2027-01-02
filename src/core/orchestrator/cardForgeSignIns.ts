@@ -2,7 +2,7 @@ import { computerForgeName } from "@shared/deviceSetup";
 import { hostOfServerIntegration } from "@shared/forgeKinds";
 import { isForgeHostName } from "@shared/forges";
 import { integrationHostArrival, integrationSignIn } from "@shared/integrations";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 type PendingCardForgeSignIn = {
   cardId: string;
@@ -11,15 +11,15 @@ type PendingCardForgeSignIn = {
 };
 
 /**
- * Tracks first-mate cards whose open-effect sign-in button the captain clicked
- * (issue #613), keyed by forge host, and wakes the first mate once when that
+ * Tracks gm cards whose open-effect sign-in button the person clicked
+ * (issue #613), keyed by forge host, and wakes the GM once when that
  * host's sign-in reaches `ok` or renews without a waiting project setup
  * already resuming.
  */
 export class CardForgeSignIns {
   private readonly pending = new Map<string, PendingCardForgeSignIn>();
 
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
   record(signIn: string, entry: PendingCardForgeSignIn): void {
     const host = forgeHostOfSignIn(signIn);

@@ -3,15 +3,15 @@ import type { Card, ChoiceCarriedRecord } from "@shared/cards";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { taskResultResponse } from "./answerTaskResponse";
-import type { AnswerTaskClosedPayload } from "./captainWakes";
+import type { AnswerTaskClosedPayload } from "./personWakes";
 import { readerWroteCard } from "./readerData";
 import type { SettleServiceHost } from "./settleHost";
 import type { TaskClosing } from "./taskClose";
 
 /**
  * The closes the host declares on a typed fact rather than a settle: an
- * answer the captain chose on its card, and the outcome a carrier held back
- * for the work it carries on. The first mate's own closes as done are one
+ * answer the person chose on its card, and the outcome a carrier held back
+ * for the work it carries on. The GM's own closes as done are one
  * close (`./doneClose.ts`).
  */
 export class DeclaredCloses {
@@ -21,26 +21,26 @@ export class DeclaredCloses {
   ) {}
 
   /**
-   * The answer task's own close (Task B, captain F2 A). The captain's choice
-   * on the card its own crewmate emitted closes it `done/answered`: the
+   * The answer task's own close (Task B, person F2 A). The person's choice
+   * on the card its own helper emitted closes it `done/answered`: the
    * deliverable was produced and he answered it, which is not the same as
-   * declining a decision the Firstmate raised. The close control never
+   * declining a decision the GM raised. The close control never
    * chooses or ends work. Only an ordinary note read or duplicate closure
    * notifies its live author; only the ordinary read acknowledges a note.
-   * After that acknowledgement, the crewmate can report `finished` and the
-   * Firstmate can settle the answer task `answered`. A marked saved answer
+   * After that acknowledgement, the helper can report `finished` and the
+   * GM can settle the answer task `answered`. A marked saved answer
    * instead waits for explicit Done (`answer-done`), which receipts it and
    * closes the answer task `done/answered` without a `card-closed` steer.
-   * Its crewmate's sign-off (INF-2845) ends it as Done does, and the close is
-   * the crewmate's: `CardThreads.signOff` resolves as `signed-off`, an
-   * ending the captain never chose, so no receipt, handoff or wake names a
-   * choice of theirs (INF-5563).
+   * Its helper's sign-off ends it as Done does, and the close is
+   * the helper's: `CardThreads.signOff` resolves as `signed-off`, an
+   * ending the person never chose, so no receipt, handoff or wake names a
+   * choice of theirs.
    * Interrupt, cancel and `update_task drop` keep their own closes.
    */
   closeAnsweredTask(
     card: Card,
     resolved: CardResolved,
-    by: "captain" | "firstmate" | "crewmate" | "host",
+    by: "person" | "gm" | "helper" | "host",
     carried?: ChoiceCarriedRecord,
   ): boolean {
     const record = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
@@ -74,7 +74,7 @@ export class DeclaredCloses {
       .closeTask(card.taskId, {
         status: "done",
         reason: "answered",
-        actor: signedOff ? "crewmate" : by === "host" ? "host" : "captain",
+        actor: signedOff ? "helper" : by === "host" ? "host" : "person",
         text,
         ...(signedOff ? { data: { signedOff: true } } : {}),
         ...(handoff ? { answerHandoff: handoff } : {}),
@@ -86,24 +86,24 @@ export class DeclaredCloses {
   }
 
   /**
-   * The captain's message that settled the card and its crewmate's line
+   * The person's message that settled the card and its helper's line
    * under it (#454), read from the card's thread: the line was written
    * before the card resolved.
    */
-  private settledWords(card: Card): { captain: string; crewmate: string } {
+  private settledWords(card: Card): { person: string; helper: string } {
     const { messages } = this.host.cards.thread(card.id);
-    const captain = messages.findLast((line) => line.who === "captain");
-    const crewmate = messages.findLast(
-      (line) => line.who === "crewmate" && line.answersMessage === captain?.id,
+    const person = messages.findLast((line) => line.who === "person");
+    const helper = messages.findLast(
+      (line) => line.who === "helper" && line.answersMessage === person?.id,
     );
-    return { captain: captain?.text ?? "", crewmate: crewmate?.text ?? "" };
+    return { person: person?.text ?? "", helper: helper?.text ?? "" };
   }
 
   private answerTaskClosedPayload(
     task: TaskRecord,
     card: Card,
     choice: Card["actions"][number],
-    by: "captain" | "firstmate" | "crewmate" | "host",
+    by: "person" | "gm" | "helper" | "host",
   ): AnswerTaskClosedPayload {
     // The app's own choice says so; only Decide automatically chooses.
     const cards = this.host.tasks.decisionCardsOf(task);
@@ -117,21 +117,21 @@ export class DeclaredCloses {
       task: { id: task.id, key: task.key, title: task.title },
       card: { id: card.id, title: card.title },
       choice: { id: choice.id, label: choice.label, effect: choice.effect ?? null },
-      close: { status: "done", reason: "answered", actor: automatic ? "host" : "captain" },
+      close: { status: "done", reason: "answered", actor: automatic ? "host" : "person" },
       ...(automatic ? { automatic } : {}),
     };
   }
 
   /**
-   * The outcome of a carrier that closed before the work it carries on
-   * (INF-1825): the old task's message held it back while that task was
+   * The outcome of a carrier that closed before the work it carries on:
+   * the old task's message held it back while that task was
    * open, and the old task's close puts up nothing of its own, so the
    * carrier's outcome is placed once, where it would have gone. The carry
    * link says which task carries it (`carrierOf`), and a message whose
-   * thread holds the old task is what held it back (INF-6115). A carrier
+   * thread holds the old task is what held it back. A carrier
    * that ends dropped is never one: a dropped task carries no work on
    * (`carrierRefusal`), so it was reached only through a link left from
-   * before its drop, and its old line is no news (INF-3418).
+   * before its drop, and its old line is no news.
    */
   placeHeldOutcome(oldId: string): void {
     const carrier = this.host.tasks.graph.carrierOf(oldId);
@@ -148,7 +148,7 @@ export class DeclaredCloses {
     if (!close) return;
     const sentence =
       typeof close.data?.closingSentence === "string" ? close.data.closingSentence : undefined;
-    const actor = close.actor === "captain" || close.actor === "firstmate" ? close.actor : "host";
+    const actor = close.actor === "person" || close.actor === "gm" ? close.actor : "host";
     this.closing.placeOutcome(carrier, carrier.closedReason, actor, sentence);
   }
 }

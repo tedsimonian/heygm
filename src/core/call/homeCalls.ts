@@ -1,6 +1,6 @@
 import { OPENROUTER_PROVIDER_ID } from "@shared/budgetProviders";
 import type { Card } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { LIVE_VOICE_GROK_PROVIDER } from "@shared/liveVoice";
 import { BEDROCK_PROVIDER_ID, CODEX_PROVIDER_ID } from "@shared/providers";
 import type { IntegrationKeys } from "../integrations/secrets";
@@ -11,7 +11,7 @@ import type { ModelRuntime } from "../pi/types";
 import type { SessionBinding } from "../session/session";
 import type { StandIns } from "../standIns";
 import type { SettingsStore } from "../storage/settingsStore";
-import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
+import { type CallGm, Calls, type CallsOptions } from "./calls";
 import { buildCallTraces, pruneCallTraces } from "./callTrace";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
@@ -40,13 +40,13 @@ export function openHomeCalls(input: {
     "list" | "connectedSync" | "openAiVoiceAccounts" | "openAiVoiceSocket" | "openAiVoiceMiss"
   >;
   bindAccount(accountId: string, providerId: string): Promise<SessionBinding>;
-  firstMate: () => CallFirstMate;
+  gm: () => CallGm;
   card(cardId: string): Card | undefined;
   /** The cards a call's voice can bring up (`callCards.ts`). */
   cards?: CallsOptions["cards"];
   /** What the voice does on the card in front (`voiceCardActs.ts`). */
   cardActs?: VoiceCardHost;
-  onEvent(listener: (event: FmEvent) => void): () => void;
+  onEvent(listener: (event: GmEvent) => void): () => void;
   recordUsage: LiveVoiceModelsOptions["recordUsage"] & CallsOptions["recordUsage"];
   /** Stand-in addresses and times, honored only in development and journeys (`standIns.ts`). */
   standIns: Pick<StandIns, "liveVoiceGrokUrl" | "bedrockUrl" | "liveVoiceQuietMs">;
@@ -120,9 +120,9 @@ export function openHomeCalls(input: {
   void pruneCallTraces(tracesDir);
   const calls = new Calls({
     voices: liveVoice,
-    firstMate: {
-      converse: (turn) => input.firstMate().converse(turn),
-      spokenOnCall: (askIds) => input.firstMate().spokenOnCall(askIds),
+    gm: {
+      converse: (turn) => input.gm().converse(turn),
+      spokenOnCall: (askIds) => input.gm().spokenOnCall(askIds),
     },
     card: input.card,
     ...(input.cards ? { cards: input.cards } : {}),

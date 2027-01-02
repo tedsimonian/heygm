@@ -49,7 +49,7 @@ describe("what Finished counts", () => {
   });
 
   it("keeps a helper's own report, though the helper still works", () => {
-    const report = card({ id: "report", status: "ready", author: "crewmate", taskId: "coin" });
+    const report = card({ id: "report", status: "ready", author: "helper", taskId: "coin" });
     expect(named(finishedFacts([report], [going], seen)).finished).toEqual(["report"]);
   });
 
@@ -62,7 +62,7 @@ describe("what Finished counts", () => {
   });
 
   it("counts work once when a card tells how it ended", () => {
-    const report = card({ id: "report", status: "ready", author: "crewmate", taskId: "coin" });
+    const report = card({ id: "report", status: "ready", author: "helper", taskId: "coin" });
     expect(named(finishedFacts([report], [coin], seen)).finished).toEqual(["report"]);
     expect(named(finishedFacts([note("done", "coin", 60)], [coin], seen)).finished).toEqual([
       "done",

@@ -10,7 +10,7 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
 
-// A computer's crew work saved before its update shows on its row
+// A computer's studio work saved before its update shows on its row
 // (`work-update-saving`). A desktop from before reads a device strictly, so it
 // is never answered or pushed the new field and keeps reading the list; a view
 // naming the change reads it.
@@ -26,7 +26,7 @@ it("leaves a device's updateWork out of the list for a view without the change",
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [mini];
+      if (channel === "gm:devices:list") return [mini];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -35,18 +35,18 @@ it("leaves a device's updateWork out of the list for a view without the change",
   const current = await connectClient(grant, { changes: ["work-update-saving"] });
   const olderList = z.array(deviceViewSchema.omit({ updateWork: true }));
   const { updateWork: _work, ...without } = mini;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([mini]);
-  at.events.emit("inf:devices", [mini]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(olderList.parse(await older.invoke("gm:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("gm:devices:list", [])).toEqual([mini]);
+  at.events.emit("gm:devices", [mini]);
+  const pushed = await older.push((push) => push.channel === "gm:devices");
   expect(olderList.parse(pushed.payload)).toEqual([without]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([mini]);
+  expect((await current.push((push) => push.channel === "gm:devices")).payload).toEqual([mini]);
   await older.close();
   await current.close();
 });
 
 // A computer's update its save's limit let go shows on its row with Update now
-// (`update-save-limit`, INF-7992). A view from before reads a device strictly,
+// (`update-save-limit`). A view from before reads a device strictly,
 // so it is never sent the new field; a view naming the change reads it.
 it("leaves a device's updateLetGo out of the list for a view without the change", async () => {
   const mini: DeviceView = {
@@ -60,7 +60,7 @@ it("leaves a device's updateLetGo out of the list for a view without the change"
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [mini];
+      if (channel === "gm:devices:list") return [mini];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -71,13 +71,13 @@ it("leaves a device's updateLetGo out of the list for a view without the change"
   });
   const olderList = z.array(deviceViewSchema.omit({ updateLetGo: true }));
   const { updateLetGo: _letGo, ...without } = mini;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([mini]);
+  expect(olderList.parse(await older.invoke("gm:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("gm:devices:list", [])).toEqual([mini]);
   await older.close();
   await current.close();
 });
 
-// Review INF-8139: a password the package route asks again past its save names
+// Review an earlier task: a password the package route asks again past its save names
 // itself (`continues`, `update-save-limit`). A desktop that takes the package
 // route but not that change reads the question strictly, so it is answered the
 // question it knows, and its answer saves as Update does; a view naming the
@@ -94,7 +94,7 @@ it("leaves a password question's continues out for a view without update-save-li
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:update") return question;
+      if (channel === "gm:devices:update") return question;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -108,18 +108,18 @@ it("leaves a password question's continues out for a view without update-save-li
   const olderQuestion = remoteLoginPasswordQuestionSchema.omit({ continues: true });
   const asked = ["box", { password: "not the password", packageFallback: true, connection: true }];
   const { continues: _continues, ...without } = question;
-  expect(olderQuestion.parse(await older.invoke("inf:devices:update", asked))).toEqual(without);
-  expect(await current.invoke("inf:devices:update", asked)).toEqual(question);
+  expect(olderQuestion.parse(await older.invoke("gm:devices:update", asked))).toEqual(without);
+  expect(await current.invoke("gm:devices:update", asked)).toEqual(question);
   await older.close();
   await current.close();
 });
 
-// Review INF-8024: an older home reads `inf:devices:update`'s options strictly,
+// Review an earlier task: an older home reads `gm:devices:update`'s options strictly,
 // as this contract does without `now`, so it refuses Update now before anything
 // runs there rather than taking it as an ordinary Update; that Update's request,
 // which carries no `now`, reads there as before.
 it("is refused Update now by an older home, which still takes an ordinary Update", () => {
-  const current = invokeContract["inf:devices:update"].request;
+  const current = invokeContract["gm:devices:update"].request;
   const olderOptions = remoteLoginUpdateOptionsSchema.omit({ now: true });
   const older = z.tuple([current.def.items[0], olderOptions.optional()]);
   const password = { password: "correct horse" };

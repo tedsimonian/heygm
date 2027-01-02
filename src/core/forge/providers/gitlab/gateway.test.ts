@@ -27,7 +27,7 @@ import { API_RESPONSE_MAX_BYTES } from "../../api";
 import { GitLabForge } from "./gitlabForge";
 
 /**
- * The crewmate's API tools on a GitLab project (`docs/forge.md`, "The
+ * The helper's API tools on a GitLab project (`docs/forge.md`, "The
  * gateway"), driven through the tool entries, the gateway service and the
  * real GitLab forge over a local HTTP stand-in: GitLab's own paths, the key
  * made there, project-scoped writes, and a job retry that arms the check
@@ -55,7 +55,7 @@ function gitlabUser(id: number, username: string) {
 
 /**
  * One merge request as GitLab lists it, with the fields of its documented
- * list answer and a description the length of a change story's (INF-733).
+ * list answer and a description the length of a change story's.
  */
 function mergeRequest(iid: number) {
   const author = gitlabUser(3233006, "kunchenguid");
@@ -74,7 +74,7 @@ function mergeRequest(iid: number) {
     closed_by: null,
     closed_at: null,
     target_branch: "main",
-    source_branch: `fm/task-${iid}`,
+    source_branch: `heygm/task-${iid}`,
     user_notes_count: 2,
     upvotes: 0,
     downvotes: 0,
@@ -84,7 +84,7 @@ function mergeRequest(iid: number) {
     reviewers: [gitlabUser(1001, "reviewer")],
     source_project_id: 42,
     target_project_id: 42,
-    labels: ["crew"],
+    labels: ["studio"],
     draft: false,
     work_in_progress: false,
     milestone: null,
@@ -230,7 +230,7 @@ async function fixture(
       token: async () => (options.signedOut ? undefined : KEY),
     },
   );
-  const dir = scratchDir("fm-gitlab-gateway-");
+  const dir = scratchDir("gm-gitlab-gateway-");
   const db = freshDatabase();
   cleanup.push(() => {
     db.close();
@@ -250,16 +250,16 @@ async function fixture(
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-1",
+    branch: "heygm/task-1",
   });
-  // A task that only answers, in its project, like the nightly checks (INF-729).
+  // A task that only answers, in its project, like the nightly checks.
   seedTask(tasks, {
     id: "task-3",
     title: "Run the nightly check",
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-3",
+    branch: "heygm/task-3",
     shape: { kind: "research", deliverable: "answer" },
   });
   const readChecks = vi.fn(async () => {
@@ -312,10 +312,10 @@ async function fixture(
   };
 }
 
-describe("the gateway on a GitLab project, through crewmate tools and the key made there", () => {
-  // INF-1965: description ownership is independent of native uploads.
+describe("the gateway on a GitLab project, through helper tools and the key made there", () => {
+  // Description ownership is independent of native uploads.
   describe.each(["gitlab.com", "gitlab.example.com"])("saved descriptions on %s", (host) => {
-    // INF-223 / accepted INF-132: on gitlab.com every planned attachment is confirmed before
+    // An earlier task / accepted in an earlier task: on gitlab.com every planned attachment is confirmed before
     // a merge request opens, and its saved description changes only through open_change.
     it.each([
       // GitLab's path policy already refuses a trailing slash before anything is sent.
@@ -332,7 +332,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         method,
         path: `${OWN}/${rest}`,
         body: JSON.stringify({
-          source_branch: "fm/task-1",
+          source_branch: "heygm/task-1",
           target_branch: "main",
           title: "fix: notes",
           description: "Raw replacement",
@@ -344,7 +344,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
       expect(f.seen).toEqual([]);
     });
 
-    // INF-290 F1: GitLab reads a field from the query string as well as the JSON body.
+    // An earlier task F1: GitLab reads a field from the query string as well as the JSON body.
     it.each([
       ["merge_requests/36?description=Raw%20replacement", "{}"],
       ["merge_requests/36?%64escription=Raw", undefined],
@@ -363,13 +363,13 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     });
   });
 
-  // INF-1007 direction A: another project's crewmate and the first mate reach each host;
-  // every integration write waits for the captain, even on the caller's own project.
+  // Another project's helper and the GM reach each host;
+  // every integration write waits for the person, even on the caller's own project.
   it.each(["gitlab.com", "gitlab.example.com"])(
     "reaches %s through its integration and keeps writes for one click",
     async (host) => {
       const { service, tasks, seen } = await fixture({ host });
-      const firstmateAsks: IntegrationAsk[] = [];
+      const gmAsks: IntegrationAsk[] = [];
       const integrations = new IntegrationsService({
         bindings: [
           forgeHostIntegration("gitlab", {
@@ -404,11 +404,11 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
             }),
           }),
         ],
-        store: new IntegrationSettingsStore(join(scratchDir("fm-host-integrations-"), "settings")),
+        store: new IntegrationSettingsStore(join(scratchDir("gm-host-integrations-"), "settings")),
         asks: {
           keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-          keepForFirstmate: (ask) => {
-            firstmateAsks.push(ask);
+          keepForGm: (ask) => {
+            gmAsks.push(ask);
             return `integration-ask-${ask.id}`;
           },
           take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
@@ -423,11 +423,11 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         name: host === "gitlab.com" ? "GitLab" : host,
       });
       allowIntegrationReads(integrations);
-      const crew = integrations.forTask("task-1");
+      const studio = integrations.forTask("task-1");
       expect(
         JSON.parse(
           (
-            await crew.call(
+            await studio.call(
               id,
               "read",
               { path: "/projects" },
@@ -447,7 +447,13 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
       };
       const before = seen.length;
       expect(
-        await crew.call(id, "write", change, undefined, "To perform the task’s requested action."),
+        await studio.call(
+          id,
+          "write",
+          change,
+          undefined,
+          "To perform the task’s requested action.",
+        ),
       ).toMatchObject({ refused: "refused" });
       expect(seen).toHaveLength(before);
       const ask = tasks.get("task-1")?.delivery?.writeAsks?.at(-1);
@@ -462,7 +468,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         JSON.parse(
           (
             await integrations.call(
-              { kind: "firstmate" },
+              { kind: "gm" },
               id,
               "read",
               { path: "/user" },
@@ -471,12 +477,12 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
           ).text,
         ),
       ).toMatchObject({ body: { username: "octo" } });
-      // INF-1108: the first mate's change waits for the captain's click,
+      // The GM's change waits for the person's click,
       // then goes as the seat's own call; a merge still keeps the merge card.
       let readCount = seen.length;
       expect(
         await integrations.call(
-          { kind: "firstmate" },
+          { kind: "gm" },
           id,
           "write",
           change,
@@ -486,9 +492,10 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         refused: "refused",
       });
       expect(seen).toHaveLength(readCount);
-      expect(
-        await integrations.sendTaken("host-row", { ask: firstmateAsks[0]! }, "once"),
-      ).toMatchObject({ ok: true, outcome: { kind: "ran" } });
+      expect(await integrations.sendTaken("host-row", { ask: gmAsks[0]! }, "once")).toMatchObject({
+        ok: true,
+        outcome: { kind: "ran" },
+      });
       expect(seen.slice(readCount)).toEqual([
         expect.objectContaining({
           method: "POST",
@@ -496,19 +503,19 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         }),
       ]);
       await integrations.call(
-        { kind: "firstmate" },
+        { kind: "gm" },
         id,
         "write",
         { method: "PUT", path: `${OWN}/merge_requests/1/merge` },
         "Merge it for the user.",
       );
       expect(
-        (await integrations.sendTaken("host-row", { ask: firstmateAsks[1]! }, "once")).outcome,
+        (await integrations.sendTaken("host-row", { ask: gmAsks[1]! }, "once")).outcome,
       ).toMatchObject({ kind: "refused", why: expect.stringContaining("merge card") });
       readCount = seen.length;
       integrations.configure(id, { actions: { read: false } });
       expect(
-        await crew.call(
+        await studio.call(
           id,
           "read",
           { path: "/user" },
@@ -517,7 +524,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         ),
       ).toMatchObject({ refused: "refused" });
       expect(seen).toHaveLength(readCount);
-      const merge = await crew.call(
+      const merge = await studio.call(
         id,
         "write",
         {
@@ -538,7 +545,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     },
   );
 
-  it("keeps other writes but requires a saved story even when a server's opening omits its description (INF-1965)", async () => {
+  it("keeps other writes but requires a saved story even when a server's opening omits its description", async () => {
     const f = await fixture();
     seedDelivery(f.tasks, "task-1", { prNumber: 36 });
     f.tasks.delivery.updateChangePresentation("task-1", () => ({ revisions: [], receipts: [] }));
@@ -562,7 +569,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
       method: "POST",
       path: `${OWN}/merge_requests`,
       body: JSON.stringify({
-        source_branch: "fm/task-1",
+        source_branch: "heygm/task-1",
         target_branch: "main",
         title: "fix: notes",
       }),
@@ -593,7 +600,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     expect(JSON.stringify(answer)).not.toContain("glpat-");
   });
 
-  it("reads other projects, the project list and search, and keeps a write there for the captain", async () => {
+  it("reads other projects, the project list and search, and keeps a write there for the person", async () => {
     const { read, write, seen } = await fixture();
     for (const path of [
       "/projects/acme%2Fsite/issues",
@@ -678,7 +685,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     expect(tasks.get("task-1")?.delivery?.ciRepair?.rerun?.startedAt).toBe(1234);
   });
 
-  // INF-729 way D: GitLab follows the same rule as GitHub.
+  // An earlier task way D: GitLab follows the same rule as GitHub.
   it("sends a task that only answers' pipeline start and retries on its own project at once, while every other write still asks", async () => {
     const watchRun = vi.fn(
       (_taskId: string, runId: number) => `The app watches pipeline ${runId}.`,
@@ -723,7 +730,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     expect(redirected).not.toContain("glpat-");
   });
 
-  // INF-733 (INF-721 friction 7): an oversized read pages on GitLab as it does on GitHub.
+  // An oversized read pages on GitLab as it does on GitHub.
   it("reads a merge request listing over 256 KiB again at the largest page that fits, and its nextPath goes on from there", async () => {
     const { read, seen } = await fixture();
     const answer = JSON.parse(
@@ -747,7 +754,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     expect(iids(next.body)).toEqual(iids(MERGE_REQUESTS.slice(served, served * 2)));
   });
 
-  // INF-8950 finding 4: the fields a read names are kept before the cap
+  // The fields a read names are kept before the cap
   // measures it, on GitLab as on GitHub, and the host's next link survives.
   it("serves a merge request listing over 256 KiB at the asked page once its kept fields fit", async () => {
     const { read, seen } = await fixture();
@@ -844,7 +851,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
     expect(strip).toContain(`POST ${OWN}/releases/v1/assets/links`);
   });
 
-  // INF-777 (reproduced in INF-773): a release GitLab says is missing refuses the file before
+  // An earlier task (reproduced in an earlier task): a release GitLab says is missing refuses the file before
   // reading it. The answer must wait until the file's stream has closed, or an open still queued
   // can fail after the working copy is gone, with no listener, and crash the process.
   it("answers a refused release file only after its stream has closed", async () => {

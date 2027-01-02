@@ -37,7 +37,7 @@ const SEEDED: Seeded[] = [
       { id: "leave-open", label: "Leave it open" },
     ],
     chosen: "close",
-    ended: { how: "chose", by: "captain" },
+    ended: { how: "chose", by: "person" },
   },
   {
     id: "card-withdrawn-yes",
@@ -46,7 +46,7 @@ const SEEDED: Seeded[] = [
       { id: "no", label: "No" },
     ],
     chosen: "yes",
-    ended: { how: "author-withdrawal", by: "crewmate" },
+    ended: { how: "author-withdrawal", by: "helper" },
   },
   {
     id: "card-flagged-duplicate",
@@ -55,7 +55,7 @@ const SEEDED: Seeded[] = [
       { id: "fix", label: "Fix it" },
     ],
     chosen: "duplicate",
-    ended: { how: "duplicate", by: "captain" },
+    ended: { how: "duplicate", by: "person" },
   },
   {
     id: "card-host-go",
@@ -77,10 +77,10 @@ function profile(): string {
     store.upsert({
       id: card.id,
       taskId: "t1",
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title: `Question ${index}`,
-      meta: "crewmate",
+      meta: "helper",
       body: `<p>Question ${index}</p>`,
       actions: card.actions,
       status: "ready",
@@ -95,8 +95,8 @@ function profile(): string {
 /** The same profile as one exported before the typed ending: no such columns. */
 function olderProfile(dir: string): string {
   const older = scratchDir("heygm-corpus-endings-older-");
-  copyFileSync(join(dir, "firstmate.db"), join(older, "firstmate.db"));
-  const db = new Database(join(older, "firstmate.db"));
+  copyFileSync(join(dir, "gm.db"), join(older, "gm.db"));
+  const db = new Database(join(older, "gm.db"));
   db.exec("ALTER TABLE cards DROP COLUMN resolved_how; ALTER TABLE cards DROP COLUMN resolved_by;");
   db.close();
   return older;
@@ -116,7 +116,7 @@ function resolutions(dbPath: string): Record<string, string> {
 describe("corpus scripts - a card row's typed ending", () => {
   it("reads each ending from the row's columns, and an older profile by its spelling", () => {
     const dir = profile();
-    expect(resolutions(join(dir, "firstmate.db"))).toEqual({
+    expect(resolutions(join(dir, "gm.db"))).toEqual({
       "card-declared-close": "acted",
       "card-withdrawn-yes": "retired",
       "card-flagged-duplicate": "retired",
@@ -124,7 +124,7 @@ describe("corpus scripts - a card row's typed ending", () => {
     });
     // Without the columns the spelling is all there is: a withdrawal or a
     // duplicate flag spelled like a declared id reads as that choice.
-    expect(resolutions(join(olderProfile(dir), "firstmate.db"))).toEqual({
+    expect(resolutions(join(olderProfile(dir), "gm.db"))).toEqual({
       "card-declared-close": "acted",
       "card-withdrawn-yes": "acted",
       "card-flagged-duplicate": "acted",
@@ -139,7 +139,7 @@ describe("corpus scripts - a card row's typed ending", () => {
         ...row,
         chosen_action: "settled-by-reply",
         resolved_how: "settled",
-        resolved_by: "crewmate",
+        resolved_by: "helper",
       }),
     ).toBe("acted");
     expect(
@@ -147,7 +147,7 @@ describe("corpus scripts - a card row's typed ending", () => {
         ...row,
         chosen_action: "close",
         resolved_how: "note-read",
-        resolved_by: "captain",
+        resolved_by: "person",
       }),
     ).toBe("dismissed");
     expect(
@@ -155,7 +155,7 @@ describe("corpus scripts - a card row's typed ending", () => {
         ...row,
         chosen_action: "answer-done",
         resolved_how: "answer-done",
-        resolved_by: "captain",
+        resolved_by: "person",
       }),
     ).toBe("dismissed");
     expect(
@@ -163,13 +163,13 @@ describe("corpus scripts - a card row's typed ending", () => {
         ...row,
         chosen_action: "signed-off",
         resolved_how: "signed-off",
-        resolved_by: "crewmate",
+        resolved_by: "helper",
       }),
     ).toBe("retired");
     // A typed ending outranks the timeline's actor label.
     expect(
       resolutionOf(
-        { ...row, chosen_action: "close", resolved_how: "note-read", resolved_by: "captain" },
+        { ...row, chosen_action: "close", resolved_how: "note-read", resolved_by: "person" },
         { actor: "host", action: "close" },
       ),
     ).toBe("dismissed");
@@ -177,13 +177,13 @@ describe("corpus scripts - a card row's typed ending", () => {
 
   it("labels a supervision record and a miss by how the card ended", () => {
     const dir = profile();
-    const tables = readFleetTables(join(dir, "firstmate.db"));
+    const tables = readFleetTables(join(dir, "gm.db"));
     const record = buildSupervisionRecord(
       {
         id: 1,
         task_id: "t1",
         wake: "a wake",
-        verdict: "captain",
+        verdict: "person",
         summary: "asked",
         at: 9,
         card_id: "card-withdrawn-yes",
@@ -192,9 +192,9 @@ describe("corpus scripts - a card row's typed ending", () => {
     );
     expect(record.card).toMatchObject({
       resolution: "retired",
-      captain_contact: "withdrawn",
+      person_contact: "withdrawn",
       resolved_how: "author-withdrawal",
-      resolved_by: "crewmate",
+      resolved_by: "helper",
     });
     expect(record.label.confidence).toBe("observed");
 
@@ -203,18 +203,18 @@ describe("corpus scripts - a card row's typed ending", () => {
       if (!row) throw new Error(`no card row ${id}`);
       return cardEvidenceKind(row);
     };
-    expect(evidence("card-declared-close")).toBe("captain_steer");
+    expect(evidence("card-declared-close")).toBe("person_steer");
     expect(evidence("card-withdrawn-yes")).toBeNull();
     expect(evidence("card-flagged-duplicate")).toBeNull();
   });
 
-  it("reconstructs only the captain's own pick in the human supervision view", () => {
+  it("reconstructs only the person's own pick in the human supervision view", () => {
     const dir = profile();
     const out = join(dir, "pack");
     const result = exportCorpus({
       gate: { isPackaged: false },
-      dbPath: join(dir, "firstmate.db"),
-      sessionsDir: join(dir, "firstmate", "sessions"),
+      dbPath: join(dir, "gm.db"),
+      sessionsDir: join(dir, "gm", "sessions"),
       outDir: out,
       humanSupervision: true,
       userDataDir: dir,
@@ -227,9 +227,9 @@ describe("corpus scripts - a card row's typed ending", () => {
       .map((line) => JSON.parse(line) as Episode);
     const of = (id: string) => episodes.find((episode) => episode.card_id === id);
     expect(of("card-declared-close")?.interactions).toMatchObject([
-      { basis: "legacy-final-row", actor: "captain", actionId: "close" },
+      { basis: "legacy-final-row", actor: "person", actionId: "close" },
     ]);
-    expect(of("card-declared-close")?.end).toMatchObject({ how: "chose", by: "captain" });
+    expect(of("card-declared-close")?.end).toMatchObject({ how: "chose", by: "person" });
     for (const id of ["card-withdrawn-yes", "card-flagged-duplicate", "card-host-go"])
       expect(of(id)?.interactions).toEqual([]);
     expect(of("card-withdrawn-yes")?.end).toEqual({
@@ -237,13 +237,13 @@ describe("corpus scripts - a card row's typed ending", () => {
       at: expect.any(Number),
       resolution: "yes",
       how: "author-withdrawal",
-      by: "crewmate",
+      by: "helper",
     });
   });
 
   it("carries the typed ending beside chosen_action on a duplicate candidate", () => {
     const dir = profile();
-    const db = new Database(join(dir, "firstmate.db"));
+    const db = new Database(join(dir, "gm.db"));
     db.prepare(
       "UPDATE cards SET title = 'Same question', body = '<p>Same question</p>' WHERE id IN ('card-declared-close', 'card-withdrawn-yes')",
     ).run();
@@ -254,20 +254,20 @@ describe("corpus scripts - a card row's typed ending", () => {
       "UPDATE cards SET title = 'Rotate the ledger signing keys', body = '<p>Rotate the ledger signing keys</p>' WHERE id = 'card-host-go'",
     ).run();
     db.close();
-    const candidates = deriveFromTables(readRecordedTables(join(dir, "firstmate.db")));
+    const candidates = deriveFromTables(readRecordedTables(join(dir, "gm.db")));
     expect(candidates).toHaveLength(1);
     const [pair] = candidates;
     expect(pair?.first).toMatchObject({
       card_id: "card-declared-close",
       chosen_action: "close",
       resolved_how: "chose",
-      resolved_by: "captain",
+      resolved_by: "person",
     });
     expect(pair?.second).toMatchObject({
       card_id: "card-withdrawn-yes",
       chosen_action: "yes",
       resolved_how: "author-withdrawal",
-      resolved_by: "crewmate",
+      resolved_by: "helper",
     });
   });
 });

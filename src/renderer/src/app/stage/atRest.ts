@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { pressNotice } from "../presses";
 
 /**
- * How long the captain may leave the window untouched before the stage lets
+ * How long the person may leave the window untouched before the stage lets
  * its prepared card go: a prepared page is a renderer process held for a
  * card nobody may open (docs/renderer.md, "Held preparation").
  */
 export const PREPARED_REST_MS = 60_000;
 
 /**
- * What counts as the captain using the window again. The page hears none of
+ * What counts as the person using the window again. The page hears none of
  * these inside a card's frame: a press there counts through the frame's own
  * `pressed` notice (../presses), and a wheel over a card's body as the scroll
  * of the card's own scroller, which a capture listener on the window hears.
@@ -81,7 +81,7 @@ export function watchRest(
   };
 }
 
-/** Whether the window has gone `ms` without the captain touching it. */
+/** Whether the window has gone `ms` without the person touching it. */
 export function useAtRest(ms = PREPARED_REST_MS): boolean {
   const [resting, setResting] = useState(false);
   useEffect(() => watchRest(window, ms, setResting), [ms]);

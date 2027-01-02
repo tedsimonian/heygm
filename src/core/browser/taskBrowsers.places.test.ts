@@ -5,10 +5,10 @@ import { KEY_HIDDEN } from "../keyFormats";
 import type { BrowserNode } from "./outline";
 
 /**
- * What the captain's Point at reads of a task's page (docs/task-browser.md,
+ * What the person's Point at reads of a task's page (docs/task-browser.md,
  * "Pointing at a page"), against the stand-in host
  * (tests/helpers/taskBrowserStandIn.ts): the outline's names with their boxes,
- * and the page's address and title as its crewmate's own reads give them.
+ * and the page's address and title as its helper's own reads give them.
  */
 
 function shownForm(page: FakePage): BrowserNode[] {
@@ -33,7 +33,7 @@ describe("what Point at reads of a task's page", () => {
     expect(await browsers.places("t1")).toEqual({
       ok: true,
       ...TASK_BROWSER_PAGE,
-      // No one signed in here: the address reads whole, as the crewmate's own reads give it.
+      // No one signed in here: the address reads whole, as the helper's own reads give it.
       url: "http://localhost:5173/sign-up?step=2#seat",
       title: "Sign up",
       places: [
@@ -54,7 +54,7 @@ describe("what Point at reads of a task's page", () => {
     expect(page.effects).not.toContain("capture");
   });
 
-  it("gives the address bare and hides a key while the captain holds the browser and once it is handed back, as the crewmate's reads do", async () => {
+  it("gives the address bare and hides a key while the person holds the browser and once it is handed back, as the helper's reads do", async () => {
     const { browsers, page, handle } = await opened("https://aurora.example/sign-in");
     // An invented key in GitHub's personal token format, built here so no file holds one whole.
     const key = ["github", "pat", "11FIXTURE0INVENTED0NOT0A0KEY0000000"].join("_");
@@ -65,7 +65,7 @@ describe("what Point at reads of a task's page", () => {
     page.nodeList = shownForm(page).map((node) =>
       node.role === "button" ? { ...node, name: `Copy ${key}` } : node,
     );
-    // A first hold may be a sign-in under way: the crewmate's next read is after the return.
+    // A first hold may be a sign-in under way: the helper's next read is after the return.
     const held = await browsers.places("t1");
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });
     const read = await browsers.places("t1");

@@ -8,12 +8,12 @@ import { type AccountDecisionInput, DecisionStore } from "../storage/decisionSto
 import { AccountSelectors, SelectionMarks, selectorsAttachment } from "./accountChoice";
 
 /**
- * The captain's ask, applied on a computer that runs work by the same
- * selector this Mac's own accounts use (INF-8661 part 3): each account there
+ * The person's ask, applied on a computer that runs work by the same
+ * selector this Mac's own accounts use: each account there
  * serves All projects or only Selected projects, by its Use on
  * (docs/subscriptions-tab.md, "Use on"); a spent account's work waits with a
  * card offering the move (claude-midtask "stay"); and the comparison a start
- * there records (INF-8747: every candidate, why each was skipped, and why
+ * there records (every candidate, why each was skipped, and why
  * the winner won).
  */
 
@@ -106,9 +106,9 @@ describe("keeping a task to the accounts its project may use on a computer", () 
     );
     expect(at.offers("seat", "task-acme")).toBe(true);
     expect(at.offers("seat", "task-home")).toBe(false);
-    expect(at.crewAccount(PROVIDER, OPUS, undefined, "task-home")).toBe("max");
+    expect(at.studioAccount(PROVIDER, OPUS, undefined, "task-home")).toBe("max");
     const only = selectorsFor(there([seat], { seat: 20 }), projects).selectors.at(DEVICE);
-    expect(only.crewAccount(PROVIDER, OPUS, undefined, "task-acme")).toBe("seat");
+    expect(only.studioAccount(PROVIDER, OPUS, undefined, "task-acme")).toBe("seat");
   });
 
   it("binds nothing there for a project only a left-out account would serve", async () => {
@@ -121,7 +121,7 @@ describe("keeping a task to the accounts its project may use on a computer", () 
     const at = selectorsFor(there([seat, max], { seat: 90, max: 30 })).selectors.at(DEVICE);
     expect(at.offers("seat", "task-none")).toBe(false);
     expect(at.offers("max", "task-none")).toBe(true);
-    expect(at.crewAccount(PROVIDER, OPUS, undefined, "task-none")).toBe("max");
+    expect(at.studioAccount(PROVIDER, OPUS, undefined, "task-none")).toBe("max");
   });
 });
 
@@ -148,8 +148,8 @@ describe("where work waiting on a spent account there could move", () => {
     expect(at.runOutTarget(PROVIDER, "max", OPUS, "acme")).toBe("seat");
   });
 
-  // INF-17071's plan (#657): a carry-on move asks the crew's account surface,
-  // by the keys the crew names a computer's accounts with.
+  // A plan (#657): a carry-on move asks the studio's account surface,
+  // by the keys the studio names a computer's accounts with.
   it("names the account a carry-on move takes there by its key, for the work's own project", () => {
     const signIns = there([spent, claude("seat", { useOn: ["acme"] }), claude("pro")], {
       max: 0,
@@ -250,7 +250,7 @@ describe("what a start on a computer records", () => {
   });
 });
 
-// INF-5438 round 6 finding 9: a wait for a model on a computer that runs work
+// An earlier task round 6 finding 9: a wait for a model on a computer that runs work
 // compares what that computer's sign-ins serve now; a cut-off for spent
 // allowance stops holding once its reset passes, with no new report.
 describe("what a computer's sign-ins serve now", () => {
@@ -272,7 +272,7 @@ describe("what a computer's sign-ins serve now", () => {
   });
 });
 
-// INF-11370 (INF-11366's plan, part 1, gap 12): equal accounts take turns
+// An earlier task (a plan, part 1, gap 12): equal accounts take turns
 // by when the home last picked each, kept in the home's one record, so the
 // turns go on across a restart on a computer that runs work as on the home.
 describe("taking turns among equal accounts across a restart", () => {

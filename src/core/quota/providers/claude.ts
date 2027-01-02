@@ -54,7 +54,7 @@ export function claudeWindowLabel(windowId: string): string {
  *
  * The response also carries unreleased vendor codenames with the same shape
  * (`nimbus_quill`, `tangelo`, ...). Accepting every record turned those into
- * meters in the captain's Settings, so the top level is an allow list and the
+ * meters in the person's Settings, so the top level is an allow list and the
  * vendor's own `limits` array is where new windows are meant to arrive from.
  */
 const TOP_LEVEL_WINDOW_IDS = [

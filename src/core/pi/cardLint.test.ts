@@ -2,18 +2,18 @@ import { COMPLETION_CARD_HEADINGS } from "@shared/cardHeadings";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { describe, expect, it } from "vitest";
-import { languageCompletionHeadings } from "../prompts/captainLanguage";
 import { ABANDON, SAVE_AND_DEFER } from "../prompts/cardContract";
+import { languageCompletionHeadings } from "../prompts/personLanguage";
 import {
   ANYTHING_ELSE_TAKEN_WORDS,
   type CardLintContext,
   COMPLETION_PICTURES_REFUSAL,
   closedTaskChoiceRefusal,
-  crewmateOwesCompletionRefusal,
   ESCAPED_BODY_REFUSAL,
+  helperOwesCompletionRefusal,
   lintCardShape,
-  lintCrewmateCard,
-  lintFirstmateCard,
+  lintGmCard,
+  lintHelperCard,
   NOTE_NAMES_TASK_REFUSAL,
   PASSWORD_FIELD_REFUSAL,
   recommendedAnswers,
@@ -26,15 +26,15 @@ import {
   WRITE_IN_GAP_WORDS,
   writeInGaps,
 } from "./cardLint";
-import { type EmittedCard, resolveFirstmateCardId } from "./cardTool";
+import { type EmittedCard, resolveGmCardId } from "./cardTool";
 
 /** The one settle effect a merge offer carries (cards/tasks/agents P1): the host resolves the posture. */
 const MERGE = { kind: "merge", after: "close" } as const;
 const MERGE_ACTION = { id: "merge", label: "Merge PR", default: true, effect: MERGE } as const;
 /**
- * A completion decision as the crewmate lint reads it: the crewmate declares
+ * A completion decision as the helper lint reads it: the helper declares
  * the merge and the host writes the merge and discard pair before the lint
- * (`CrewmateCards.withCompletionActions`).
+ * (`HelperCards.withCompletionActions`).
  */
 const COMPLETION_PAIR = [
   MERGE_ACTION,
@@ -44,15 +44,15 @@ const COMPLETION_PAIR = [
 /**
  * The v1.1 emit_card boundary lint (interaction P1 WI-11): every refusal is
  * corrective text naming the fix; a passing card returns undefined. The
- * shape rules run at both boundaries; the gates are the Firstmate's. The
+ * shape rules run at both boundaries; the gates are the GM's. The
  * fixtures follow the Sep 14 session: cards the v1 ban list refused that
- * were legitimate must pass, and since INF-484 move 5 so does the
+ * were legitimate must pass, and since an earlier task move 5 so does the
  * 3,885-character "delivered" note: how long a card runs is its author's.
  */
 
 function context(overrides: Partial<CardLintContext> = {}): CardLintContext {
   return {
-    resolveCardId: resolveFirstmateCardId,
+    resolveCardId: resolveGmCardId,
     ...overrides,
   };
 }
@@ -66,7 +66,7 @@ function note(overrides: Partial<EmittedCard> = {}): EmittedCard {
   };
 }
 
-const PICTURE = '<img src="fm-card-picture://t/a.png" alt="the view">';
+const PICTURE = '<img src="gm-card-picture://t/a.png" alt="the view">';
 
 /** A well-shaped decision: one-sentence answer, evidence, one default. */
 function decision(overrides: Partial<EmittedCard> = {}): EmittedCard {
@@ -81,7 +81,7 @@ function decision(overrides: Partial<EmittedCard> = {}): EmittedCard {
   };
 }
 
-/** The Sep 14 crewmate note that answered "what's our definition of delivered". */
+/** The Sep 14 helper note that answered "what's our definition of delivered". */
 const DELIVERED_NOTE = [
   "<p>Keep delivered. Neither idle nor waiting is a better stored status for a task whose helper stopped with work on its branch.</p>",
   ...Array.from(
@@ -89,11 +89,11 @@ const DELIVERED_NOTE = [
     (_, index) =>
       `<p>Finding ${index + 1}: closeRecord sets delivered when the helper stops, finish runs, and the worktree still holds the branch; the board then shows the row until someone lands, merges, or discards it, which is why the row lingers after the helper is gone.</p>`,
   ),
-  "<p>Want me to file that as a follow-up, or is FI3-62 the right place?</p>",
+  "<p>Want me to file that as a follow-up, or is PI3-62 the right place?</p>",
 ].join("");
 
-// #3161: the first mate's cards meet the same refusal a crewmate's do.
-it("refuses the first mate a discard marked as the way to say no", () => {
+// #3161: the GM's cards meet the same refusal a helper's do.
+it("refuses the GM a discard marked as the way to say no", () => {
   const card = decision({
     taskId: "chart",
     actions: [
@@ -106,7 +106,7 @@ it("refuses the first mate a discard marked as the way to say no", () => {
       },
     ],
   });
-  expect(lintFirstmateCard(card, context())).toContain('"no" is marked declines');
+  expect(lintGmCard(card, context())).toContain('"no" is marked declines');
 });
 
 describe("figure text at the emit boundary", () => {
@@ -116,23 +116,23 @@ describe("figure text at the emit boundary", () => {
     });
 
   it("refuses a 1000-unit 11 px figure at the usual column and names the repair", () => {
-    const refusal = lintCrewmateCard(figure(1000, 11));
+    const refusal = lintHelperCard(figure(1000, 11));
     expect(refusal).toMatch(/8\.3 px/);
     expect(refusal).toMatch(/750 units/);
     expect(refusal).toMatch(/pixel width/);
     expect(refusal).not.toMatch(/smaller viewBox/);
-    expect(lintFirstmateCard(figure(1000, 11), context())).toMatch(/8\.3 px/);
+    expect(lintGmCard(figure(1000, 11), context())).toMatch(/8\.3 px/);
   });
 
   it("accepts 11 px in a 750-unit drawing, and larger type in a wider drawing", () => {
-    expect(lintCrewmateCard(figure(750, 11))).toBeUndefined();
+    expect(lintHelperCard(figure(750, 11))).toBeUndefined();
     // 16 px in 1,000 units draws at 12 px in the usual column, so width alone is not refused.
-    expect(lintCrewmateCard(figure(1000, 16))).toBeUndefined();
+    expect(lintHelperCard(figure(1000, 16))).toBeUndefined();
   });
 
   it("accepts a smaller drawing at its pixel width, and does not refuse one stretched to the column", () => {
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 350 200" width="350"><text style="font-size:11px">Pixel width</text></svg></figure>',
         }),
@@ -140,13 +140,13 @@ describe("figure text at the emit boundary", () => {
     ).toBeUndefined();
     // The floor does not refuse a smaller drawing at 100%; the bridge
     // caps it at its own units. Authors still use a pixel width for small drawings.
-    expect(lintCrewmateCard(figure(350, 11))).toBeUndefined();
+    expect(lintHelperCard(figure(350, 11))).toBeUndefined();
   });
 
   it("refuses type that falls under 11 px in the usual column, including a percentage width", () => {
-    expect(lintCrewmateCard(figure(1000, 14))).toMatch(/10\.5 px/);
+    expect(lintHelperCard(figure(1000, 14))).toMatch(/10\.5 px/);
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 500 200" width="50%"><text style="font-size:14px">Half width</text></svg></figure>',
         }),
@@ -156,14 +156,14 @@ describe("figure text at the emit boundary", () => {
 
   it("does not blame an empty parent text element for a larger child label", () => {
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 1000 200" width="100%"><text><tspan style="font-size:24px">Large label</tspan></text></svg></figure>',
         }),
       ),
     ).toBeUndefined();
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 1000 200" width="100%"><text style="font-size:24px"><tspan style="font-size:11px">Small label</tspan></text></svg></figure>',
         }),
@@ -173,21 +173,21 @@ describe("figure text at the emit boundary", () => {
 
   it("includes inherited text and flowing foreignObject text, without rejecting picture-only figures", () => {
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 1000 200" width="100%" style="font-size:14px"><text>Inherited</text></svg></figure>',
         }),
       ),
     ).toMatch(/under 11 px/);
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 1000 200" width="100%"><foreignObject><p style="font-size:12px">Flowing</p></foreignObject></svg></figure>',
         }),
       ),
     ).toMatch(/under 11 px/);
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         note({
           body: '<figure><svg viewBox="0 0 720 200" width="100%"><path d="M0 0L5 5"/></svg></figure>',
         }),
@@ -228,9 +228,9 @@ describe("lintCardShape (both boundaries)", () => {
     ).toMatch(/exactly one default, and this one marks 2 \(wait, merge-pr\)/);
   });
 
-  it("leaves how a decision opens and where its evidence sits to its author (INF-484 move 5)", () => {
+  it("leaves how a decision opens and where its evidence sits to its author (HGM-484 move 5)", () => {
     // The Sep 15 completion cards led with two sentences and were refused
-    // for it; E16 (INF-365) counted the cards refused for no lead paragraph
+    // for it; E16 counted the cards refused for no lead paragraph
     // or no evidence after it. Each is the author's verdict, and shows.
     for (const body of [
       "<p>Merge it. CI is green and the diff is small.</p><ul><li>x</li></ul>",
@@ -243,13 +243,13 @@ describe("lintCardShape (both boundaries)", () => {
     }
   });
 
-  it("keeps the name of the app's own field's answer for that field (INF-680, INF-924)", () => {
+  it("keeps the name of the app's own field's answer for that field", () => {
     // The field's words ride the click as `anything_else`; an author's own
     // control or staged setting of that name would collide with them.
     for (const body of [
       '<p>Ship it?</p><label>Notes <textarea name="anything_else"></textarea></label>',
       '<p>Ship it?</p><input type="text" name="anything_else">',
-      '<div data-inf-preview><script>inf.stage("anything_else", "{}")</script></div>',
+      '<div data-gm-preview><script>gm.stage("anything_else", "{}")</script></div>',
     ]) {
       expect(lintCardShape(decision({ body })), body).toContain(ANYTHING_ELSE_TAKEN_WORDS);
     }
@@ -262,20 +262,20 @@ describe("lintCardShape (both boundaries)", () => {
     ).toBeUndefined();
   });
 
-  // INF-16998's approved plan: a crewmate may mark a Before and After pair for the slider, and the
+  // An approved plan: a helper may mark a Before and After pair for the slider, and the
   // check refuses a marked figure the app cannot draw as one pair.
   it("passes a marked Before and After pair and refuses a marked figure that is not one", () => {
     const pair =
-      '<p>The reply line.</p><figure data-inf-compare><img src="shots/before.png" alt="Before"><img src="shots/after.png" alt="After"><figcaption>The reply line</figcaption></figure>';
+      '<p>The reply line.</p><figure data-gm-compare><img src="shots/before.png" alt="Before"><img src="shots/after.png" alt="After"><figcaption>The reply line</figcaption></figure>';
     expect(lintCardShape(note({ body: pair }))).toBeUndefined();
     for (const [body, pictures] of [
-      ['<figure data-inf-compare><img src="shots/after.png" alt="After"></figure>', 1],
+      ['<figure data-gm-compare><img src="shots/after.png" alt="After"></figure>', 1],
       [
-        '<figure data-inf-compare><img src="a.png" alt="A"><img src="b.png" alt="B"><img src="c.png" alt="C"></figure>',
+        '<figure data-gm-compare><img src="a.png" alt="A"><img src="b.png" alt="B"><img src="c.png" alt="C"></figure>',
         3,
       ],
       [
-        '<figure data-inf-compare><img src="a.png" alt="A"><figure data-inf-demo="clip.mp4"><img src="b.png" alt="B"></figure></figure>',
+        '<figure data-gm-compare><img src="a.png" alt="A"><figure data-gm-demo="clip.mp4"><img src="b.png" alt="B"></figure></figure>',
         2,
       ],
     ] as const) {
@@ -284,8 +284,8 @@ describe("lintCardShape (both boundaries)", () => {
     expect(unpairedCompareRefusal(3)).toMatch(/holds 3 pictures.*exactly two <img>/);
   });
 
-  it("refuses an agent's own password field and points to the ask to keep a secret (INF-4239)", () => {
-    // The captain on INF-4239: refuse an agent's own card that holds a
+  it("refuses an agent's own password field and points to the ask to keep a secret", () => {
+    // The person on an earlier task: refuse an agent's own card that holds a
     // password field, and point the agent to the ask.
     for (const body of [
       '<p>Paste the key.</p><label>Key <input type="password" name="key"></label>',
@@ -308,7 +308,7 @@ describe("lintCardShape (both boundaries)", () => {
   });
 
   it("names an entity-escaped body as such, never as a shape problem (v2.0)", () => {
-    // The Sep 15 Claude crewmates sent exactly this and were told "the
+    // The Sep 15 Claude helpers sent exactly this and were told "the
     // decision's first paragraph has 3 sentences" four times running.
     const escaped =
       "&lt;p&gt;PR #140 fixes Observe's streaming transcript to auto-scroll.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;CI green.&lt;/li&gt;&lt;/ul&gt;";
@@ -358,10 +358,10 @@ describe("lintCardShape (both boundaries)", () => {
     });
 
     it("refuses one, naming the rule, the action and the fix", () => {
-      // FI3-409's motion question: a radio question and a lone "Save this answer".
+      // An earlier task's motion question: a radio question and a lone "Save this answer".
       const refusal = lintCardShape(
         decision({
-          body: '<p>Reduced motion needs one answer.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-inf-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
+          body: '<p>Reduced motion needs one answer.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-gm-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
           actions: [{ id: "save-answer", label: "Save this answer", default: true }],
         }),
       );
@@ -388,18 +388,18 @@ describe("lintCardShape (both boundaries)", () => {
     });
 
     it("holds a preview that offers a choice to it too", () => {
-      const preview = "<style>.x{}</style><button data-inf-action='choice-1'>Pick</button>";
+      const preview = "<style>.x{}</style><button data-gm-action='choice-1'>Pick</button>";
       expect(lintCardShape(decision({ body: preview, actions: actions(1) }))).toContain(
         "this one gives 1",
       );
       expect(lintCardShape(decision({ body: preview, actions: actions(2) }))).toBeUndefined();
     });
 
-    it("applies at both boundaries, and a crewmate completion decision passes with the host's pair", () => {
-      expect(lintFirstmateCard(decision({ actions: actions(1) }), context())).toContain(
+    it("applies at both boundaries, and a helper completion decision passes with the host's pair", () => {
+      expect(lintGmCard(decision({ actions: actions(1) }), context())).toContain(
         "a decision gives 2 or 3 actions",
       );
-      expect(lintCrewmateCard(decision({ actions: actions(4) }))).toContain(
+      expect(lintHelperCard(decision({ actions: actions(4) }))).toContain(
         "a decision gives 2 or 3 actions",
       );
       const outline = COMPLETION_CARD_HEADINGS.map(
@@ -407,11 +407,11 @@ describe("lintCardShape (both boundaries)", () => {
           `<h3>${heading}</h3><p>Tests pass.</p>${heading === "Before" || heading === "After" ? PICTURE : ""}`,
       ).join("");
       expect(
-        lintCrewmateCard(decision({ body: outline, actions: [...COMPLETION_PAIR] })),
+        lintHelperCard(decision({ body: outline, actions: [...COMPLETION_PAIR] })),
       ).toBeUndefined();
       const own = actions(3).map(({ default: _default, ...action }) => action);
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body: outline,
             actions: [own[0], ...COMPLETION_PAIR] as EmittedCard["actions"],
@@ -419,14 +419,14 @@ describe("lintCardShape (both boundaries)", () => {
         ),
       ).toBeUndefined();
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body: outline,
             actions: [own[0], own[1], ...COMPLETION_PAIR] as EmittedCard["actions"],
           }),
         ),
       ).toContain("this one gives 4 (choice-1, choice-2, merge, discard)");
-      // INF-562: the host's Review first beside the pair is never the
+      // The host's Review first beside the pair is never the
       // author's choice, so the author's own action still fits.
       const careful = {
         id: "review-carefully",
@@ -434,7 +434,7 @@ describe("lintCardShape (both boundaries)", () => {
         care: "reviewed" as const,
       };
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body: outline,
             actions: [own[0], ...COMPLETION_PAIR, careful] as EmittedCard["actions"],
@@ -444,7 +444,7 @@ describe("lintCardShape (both boundaries)", () => {
     });
   });
 
-  it("shows the 3,885-character delivered note without headings: its length is its author's (INF-484 move 5)", () => {
+  it("shows the 3,885-character delivered note without headings: its length is its author's (HGM-484 move 5)", () => {
     expect(
       lintCardShape(note({ title: "What delivered means", body: DELIVERED_NOTE })),
     ).toBeUndefined();
@@ -470,8 +470,8 @@ describe("lintCardShape (both boundaries)", () => {
     }
   });
 
-  it("leaves the voice and the title's wording to the author (INF-484 move 5)", () => {
-    // E16 (INF-365) counted cards refused for "!" and for an emoji; L3
+  it("leaves the voice and the title's wording to the author (HGM-484 move 5)", () => {
+    // E16 counted cards refused for "!" and for an emoji; L3
     // refused a title led by a version. Each is the author's verdict, and shows.
     for (const card of [
       note({ body: "<p>Done!</p>" }),
@@ -483,16 +483,16 @@ describe("lintCardShape (both boundaries)", () => {
     }
   });
 
-  it("holds a preview body to the question rules and the action rules (INF-8777)", () => {
+  it("holds a preview body to the question rules and the action rules", () => {
     const prototype: EmittedCard = {
       title: "Course preview",
-      body: "<button data-inf-action='hold'>Hold</button><script>document.querySelector('button').focus();</script>",
+      body: "<button data-gm-action='hold'>Hold</button><script>document.querySelector('button').focus();</script>",
       actions: [
         { id: "hold", label: "Hold", default: true },
         { id: "turn", label: "Turn back" },
       ],
     };
-    // A named control is a question on a preview too (INF-8777's approved plan).
+    // A named control is a question on a preview too (an approved plan).
     const picked =
       '<fieldset><legend>Course</legend><label><input type="radio" name="course" value="north" required checked> North</label></fieldset>';
     expect(lintCardShape({ ...prototype, body: `${prototype.body}${picked}` })).toContain(
@@ -500,7 +500,7 @@ describe("lintCardShape (both boundaries)", () => {
     );
     // Its own settings stay out of the question rules: a hidden field and a staged value.
     const settings =
-      '<input type="hidden" name="course" value="north"><script>inf.stage("speed", { knots: 12 });</script>';
+      '<input type="hidden" name="course" value="north"><script>gm.stage("speed", { knots: 12 });</script>';
     expect(lintCardShape({ ...prototype, body: `${prototype.body}${settings}` })).toBeUndefined();
     // The decision rules still do - a preview that offers a choice marks one.
     expect(
@@ -514,7 +514,7 @@ describe("lintCardShape (both boundaries)", () => {
       'the required question "course" arrives already answered',
     );
     // So is one that only brings a style sheet: it runs no controls of its
-    // own, so its questions are questions (INF-5452).
+    // own, so its questions are questions.
     expect(
       lintCardShape({
         ...prototype,
@@ -523,7 +523,7 @@ describe("lintCardShape (both boundaries)", () => {
     ).toContain('the required question "course" arrives already answered');
   });
 
-  it("holds a body whose scripts only move its figures to the question rules (FI3-796)", () => {
+  it("holds a body whose scripts only move its figures to the question rules", () => {
     const figure =
       '<figure aria-label="Ten runs after the fix, one more on each press">' +
       '<button type="button">Next run</button>' +
@@ -544,7 +544,7 @@ describe("lintCardShape (both boundaries)", () => {
       'the required question "ship" arrives already answered',
     );
     // The same script outside its figure makes the body a preview, which asks
-    // its named questions all the same (INF-8777's approved plan).
+    // its named questions all the same (an approved plan).
     expect(
       lintCardShape({
         ...moving,
@@ -566,24 +566,24 @@ describe("lintCardShape (both boundaries)", () => {
       });
     const UNPICKED = [
       '<fieldset><legend>Who can see it?</legend><label><input type="radio" name="audience" value="me" required> Only me</label>',
-      '<label><input type="radio" name="audience" value="project" data-inf-recommended> The whole project</label>',
-      '<label><input type="radio" name="audience" value="other" data-inf-write-in> Something else</label></fieldset>',
-      '<fieldset><legend>What should it include?</legend><label><input type="checkbox" name="include" value="summary" required data-inf-recommended> Summary</label></fieldset>',
-      '<label for="often">How often?</label><select id="often" name="often" required><option value="">Choose</option><option value="weekly" data-inf-recommended>Weekly</option><option value="other" data-inf-write-in>Something else</option></select>',
+      '<label><input type="radio" name="audience" value="project" data-gm-recommended> The whole project</label>',
+      '<label><input type="radio" name="audience" value="other" data-gm-write-in> Something else</label></fieldset>',
+      '<fieldset><legend>What should it include?</legend><label><input type="checkbox" name="include" value="summary" required data-gm-recommended> Summary</label></fieldset>',
+      '<label for="often">How often?</label><select id="often" name="often" required><option value="">Choose</option><option value="weekly" data-gm-recommended>Weekly</option><option value="other" data-gm-write-in>Something else</option></select>',
     ].join("");
 
     it("passes required questions left unpicked with their recommendations marked", () => {
       expect(lintCardShape(asking(UNPICKED))).toBeUndefined();
-      expect(lintCrewmateCard(asking(UNPICKED))).toBeUndefined();
+      expect(lintHelperCard(asking(UNPICKED))).toBeUndefined();
     });
 
     it("refuses a required radio or checkbox written checked, naming the question and the fix", () => {
       const radio = lintCardShape(
-        asking(UNPICKED.replace('value="project" data-inf-recommended', 'value="project" checked')),
+        asking(UNPICKED.replace('value="project" data-gm-recommended', 'value="project" checked')),
       );
       expect(radio).toContain('the required question "audience" arrives already answered');
       expect(radio).toContain('"project" is checked');
-      expect(radio).toContain("data-inf-recommended");
+      expect(radio).toContain("data-gm-recommended");
       expect(
         lintCardShape(
           asking(UNPICKED.replace('value="summary" required', 'value="summary" required checked')),
@@ -595,7 +595,7 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses a required select that opens on a value, marked or by default", () => {
       const marked = lintCardShape(
-        asking(UNPICKED.replace('value="weekly" data-inf-recommended', 'value="weekly" selected')),
+        asking(UNPICKED.replace('value="weekly" data-gm-recommended', 'value="weekly" selected')),
       );
       expect(marked).toContain(
         'the required question "often" arrives already answered ("weekly" is selected)',
@@ -621,7 +621,7 @@ describe("lintCardShape (both boundaries)", () => {
         lintCardShape(
           asking(
             UNPICKED.replace(
-              '<option value="">Choose</option><option value="weekly" data-inf-recommended>Weekly</option>',
+              '<option value="">Choose</option><option value="weekly" data-gm-recommended>Weekly</option>',
               "<option>Weekly </option>",
             ),
           ),
@@ -638,7 +638,7 @@ describe("lintCardShape (both boundaries)", () => {
         lintCardShape(asking(`${UNPICKED}${optional}${text}${disabled}${blank}`)),
       ).toBeUndefined();
       const preanswered = UNPICKED.replace(
-        'value="project" data-inf-recommended',
+        'value="project" data-gm-recommended',
         'value="project" checked',
       );
       // A note sends nothing, so nothing it shows can be sent unread.
@@ -654,15 +654,15 @@ describe("lintCardShape (both boundaries)", () => {
     });
   });
 
-  it("refuses a tradeoff chart with no row for what the code does now (INF-5510's plan, piece 2)", () => {
+  it("refuses a tradeoff chart with no row for what the code does now (HGM-5510's plan, piece 2)", () => {
     const body = [
       "<p>One choice on which pages stay signed in.</p>",
       "<fieldset><legend>Which pages should stay signed in?</legend>",
-      '<label><input type="radio" name="via" value="as-built" data-inf-current> Keep every page you open</label>',
-      '<label><input type="radio" name="via" value="redirects-only" data-inf-recommended> Keep only pages the site sent you through</label>',
-      '<label><input type="radio" name="via" value="other" data-inf-write-in> Something else</label>',
-      "<table data-inf-tradeoff><tr><th></th><th>Security</th><th>Ship fast</th></tr>",
-      '<tr data-inf-option="redirects-only"><th>Only pages the site sent you through</th><td data-inf-level="high">your mail stays yours</td><td data-inf-level="medium">a medium change</td></tr>',
+      '<label><input type="radio" name="via" value="as-built" data-gm-current> Keep every page you open</label>',
+      '<label><input type="radio" name="via" value="redirects-only" data-gm-recommended> Keep only pages the site sent you through</label>',
+      '<label><input type="radio" name="via" value="other" data-gm-write-in> Something else</label>',
+      "<table data-gm-tradeoff><tr><th></th><th>Security</th><th>Ship fast</th></tr>",
+      '<tr data-gm-option="redirects-only"><th>Only pages the site sent you through</th><td data-gm-level="high">your mail stays yours</td><td data-gm-level="medium">a medium change</td></tr>',
       "</table></fieldset>",
     ].join("");
     const card = decision({
@@ -674,13 +674,13 @@ describe("lintCardShape (both boundaries)", () => {
     });
     expect(lintCardShape(card)).toContain("has no row for what the code does now");
     const asBuilt =
-      '<tr data-inf-option="as-built"><th>Keep every page</th><td data-inf-level="low">later tasks open your mail</td><td data-inf-level="high">ready now</td></tr>';
+      '<tr data-gm-option="as-built"><th>Keep every page</th><td data-gm-level="low">later tasks open your mail</td><td data-gm-level="high">ready now</td></tr>';
     expect(
       lintCardShape({ ...card, body: body.replace("</table>", `${asBuilt}</table>`) }),
     ).toBeUndefined();
   });
 
-  describe("every question with options offers Something else (FI3-1002)", () => {
+  describe("every question with options offers Something else", () => {
     const LEAD =
       "<p>Settle who may write and what the report holds.</p><p>Each call changes what reaches the project.</p>";
     const asking = (body: string) =>
@@ -692,15 +692,15 @@ describe("lintCardShape (both boundaries)", () => {
         ],
       });
     const ROW = (type: string, name: string) =>
-      `<label><input type="${type}" name="${name}" value="other" data-inf-write-in> Something else</label>`;
-    const OPTION = '<option value="other" data-inf-write-in>Something else</option>';
+      `<label><input type="${type}" name="${name}" value="other" data-gm-write-in> Something else</label>`;
+    const OPTION = '<option value="other" data-gm-write-in>Something else</option>';
     const radio = (row: string) =>
       [
-        '<fieldset><legend>Which tasks can write?</legend><label><input type="radio" name="writes" value="shipping" data-inf-recommended> Tasks that ship a change</label>',
+        '<fieldset><legend>Which tasks can write?</legend><label><input type="radio" name="writes" value="shipping" data-gm-recommended> Tasks that ship a change</label>',
         `<label><input type="radio" name="writes" value="any"> Any task</label>${row}</fieldset>`,
       ].join("");
     const select = (option: string) =>
-      `<label for="often">How often?</label><select id="often" name="often"><option value="">Choose</option><option value="weekly" data-inf-recommended>Weekly</option>${option}</select>`;
+      `<label for="often">How often?</label><select id="often" name="often"><option value="">Choose</option><option value="weekly" data-gm-recommended>Weekly</option>${option}</select>`;
     const checkboxes = (row: string) =>
       [
         '<fieldset><legend>What should it include?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label>',
@@ -711,14 +711,14 @@ describe("lintCardShape (both boundaries)", () => {
     it("passes radio, select and checkbox questions that each end with a Something else row", () => {
       expect(writeInGaps(ASKED)).toEqual([]);
       expect(lintCardShape(asking(ASKED))).toBeUndefined();
-      expect(lintCrewmateCard(asking(ASKED))).toBeUndefined();
+      expect(lintHelperCard(asking(ASKED))).toBeUndefined();
     });
 
     it("refuses each kind of question without one, naming the question and the row to add", () => {
       const refusal = lintCardShape(asking(radio("")));
       expect(refusal).toContain('the question "writes" offers options with no Something else row');
       expect(refusal).toContain(ROW("radio", "writes"));
-      expect(refusal).toContain("data-inf-options-only");
+      expect(refusal).toContain("data-gm-options-only");
       const dropdown = lintCardShape(asking(select("")));
       expect(dropdown).toContain('the question "often" offers options with no Something else row');
       expect(dropdown).toContain(OPTION);
@@ -731,19 +731,19 @@ describe("lintCardShape (both boundaries)", () => {
     });
 
     it("passes a question its author marks as options only, on its fieldset or its select", () => {
-      const marked = radio("").replace("<fieldset>", "<fieldset data-inf-options-only>");
-      const dropdown = select("").replace("<select ", "<select data-inf-options-only ");
+      const marked = radio("").replace("<fieldset>", "<fieldset data-gm-options-only>");
+      const dropdown = select("").replace("<select ", "<select data-gm-options-only ");
       expect(lintCardShape(asking(`${marked}${dropdown}`))).toBeUndefined();
       // The mark belongs to the question: on another element it opts nothing out.
-      expect(writeInGaps(`<p data-inf-options-only>Pick one.</p>${radio("")}`)).toMatchObject([
+      expect(writeInGaps(`<p data-gm-options-only>Pick one.</p>${radio("")}`)).toMatchObject([
         { name: "writes", control: "radio" },
       ]);
     });
 
-    it("reads the marks in Firstmate 3000's spelling too, as a crewmate told them before the rename writes them", () => {
-      const older = (body: string) => body.replaceAll("data-inf-", "data-fm-");
+    it("reads the marks in GM 3000's spelling too, as a helper told them before the rename writes them", () => {
+      const older = (body: string) => body.replaceAll("data-gm-", "data-gm-");
       expect(writeInGaps(older(ASKED))).toEqual([]);
-      const marked = radio("").replace("<fieldset>", "<fieldset data-fm-options-only>");
+      const marked = radio("").replace("<fieldset>", "<fieldset data-gm-options-only>");
       expect(lintCardShape(asking(marked))).toBeUndefined();
     });
 
@@ -760,7 +760,7 @@ describe("lintCardShape (both boundaries)", () => {
     });
   });
 
-  describe("a question the captain may skip marks the option a skip sends (INF-4425)", () => {
+  describe("a question the person may skip marks the option a skip sends", () => {
     const LEAD = "<p>Settle how the weekly report goes out.</p>";
     const asking = (body: string) =>
       decision({
@@ -772,14 +772,14 @@ describe("lintCardShape (both boundaries)", () => {
       });
     const width = (mark: string, required = "") =>
       [
-        `<fieldset data-inf-options-only><legend>How wide is the table?</legend><label><input type="radio" name="width" value="wide"${mark}${required}> Wide</label>`,
+        `<fieldset data-gm-options-only><legend>How wide is the table?</legend><label><input type="radio" name="width" value="wide"${mark}${required}> Wide</label>`,
         '<label><input type="radio" name="width" value="narrow"> Narrow</label></fieldset>',
       ].join("");
     const send = (mark: string) =>
-      `<label for="send">When does it go out?</label><select id="send" name="send" data-inf-options-only><option value="">Choose</option><option value="friday"${mark}>Friday</option><option value="monday">Monday</option></select>`;
+      `<label for="send">When does it go out?</label><select id="send" name="send" data-gm-options-only><option value="">Choose</option><option value="friday"${mark}>Friday</option><option value="monday">Monday</option></select>`;
 
     it("passes skippable radio and select questions that mark an option", () => {
-      const body = `${width(" data-inf-recommended")}${send(" data-inf-recommended")}`;
+      const body = `${width(" data-gm-recommended")}${send(" data-gm-recommended")}`;
       expect(unmarkedSkippableQuestions(body)).toEqual([]);
       expect(lintCardShape(asking(body))).toBeUndefined();
     });
@@ -787,7 +787,7 @@ describe("lintCardShape (both boundaries)", () => {
     it("refuses a skippable radio or select question that marks none, naming both fixes", () => {
       const refusal = lintCardShape(asking(width("")));
       expect(refusal).toContain(`the question "width" ${UNMARKED_SKIP_WORDS}`);
-      expect(refusal).toContain("put data-inf-recommended on the option");
+      expect(refusal).toContain("put data-gm-recommended on the option");
       expect(refusal).toContain("add required to the question");
       expect(lintCardShape(asking(send("")))).toContain(
         `the question "send" ${UNMARKED_SKIP_WORDS}`,
@@ -799,17 +799,17 @@ describe("lintCardShape (both boundaries)", () => {
       const answered = width(" checked");
       const opensOnAnOption = send("").replace('<option value="">Choose</option>', "");
       const checkboxes =
-        '<fieldset data-inf-options-only><legend>What goes in?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label><label><input type="checkbox" name="include" value="charts"> Charts</label></fieldset>';
+        '<fieldset data-gm-options-only><legend>What goes in?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label><label><input type="checkbox" name="include" value="charts"> Charts</label></fieldset>';
       expect(unmarkedSkippableQuestions(`${required}${opensOnAnOption}${checkboxes}`)).toEqual([]);
       expect(unmarkedSkippableQuestions(answered)).toEqual([]);
       expect(lintCardShape(note({ body: `${LEAD}${width("")}` }))).toBeUndefined();
     });
   });
 
-  // INF-8777's approved plan: a named control is a question on every card,
+  // An approved plan: a named control is a question on every card,
   // so a body's shape never lets a question past these rules, and a
   // preview's own settings - a hidden field, a staged value - never meet them.
-  describe("the question rules read every body shape (INF-8777)", () => {
+  describe("the question rules read every body shape", () => {
     const LEAD = "<p>Settle how the plugin list shows.</p>";
     const SCRIPT = '<script>document.body.dataset.ready = "1";</script>';
     const DRAWING = '<figure aria-label="The plugin list"><button type="button">Zoom</button>';
@@ -842,14 +842,14 @@ describe("lintCardShape (both boundaries)", () => {
       [
         "<fieldset><legend>How does the list lay out?</legend>",
         `<label><input type="radio" name="layout" value="grid"${mark}> Grid</label>`,
-        '<label><input type="radio" name="layout" value="rows" data-inf-recommended> Rows</label>',
+        '<label><input type="radio" name="layout" value="rows" data-gm-recommended> Rows</label>',
         writeIn
-          ? '<label><input type="radio" name="layout" value="other" data-inf-write-in> Something else</label>'
+          ? '<label><input type="radio" name="layout" value="other" data-gm-write-in> Something else</label>'
           : "",
         "</fieldset>",
       ].join("");
     const SETTINGS =
-      '<input type="hidden" name="density" value="compact"><script>inf.stage("columns", { count: 2 });</script>';
+      '<input type="hidden" name="density" value="compact"><script>gm.stage("columns", { count: 2 });</script>';
 
     for (const { shape, around } of SHAPES) {
       it(`holds a body with ${shape} to the question rules`, () => {
@@ -861,7 +861,7 @@ describe("lintCardShape (both boundaries)", () => {
           `the question "layout" ${WRITE_IN_GAP_WORDS}`,
         );
         expect(
-          lintCardShape(asking(around(layout("").replaceAll(" data-inf-recommended", "")))),
+          lintCardShape(asking(around(layout("").replaceAll(" data-gm-recommended", "")))),
         ).toContain(`the question "layout" ${UNMARKED_SKIP_WORDS}`);
         expect(lintCardShape(asking(around(SETTINGS)))).toBeUndefined();
       });
@@ -869,10 +869,10 @@ describe("lintCardShape (both boundaries)", () => {
   });
 });
 
-describe("lintCrewmateCard", () => {
-  it("refuses the host's own effect: the agent-down cards are the app's, never a crewmate's", () => {
+describe("lintHelperCard", () => {
+  it("refuses the host's own effect: the agent-down cards are the app's, never a helper's", () => {
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         decision({
           actions: [
             {
@@ -881,7 +881,7 @@ describe("lintCrewmateCard", () => {
               default: true,
               effect: {
                 kind: "host",
-                op: "retry-firstmate",
+                op: "retry-gm",
               } as unknown as EmittedCard["actions"][number]["effect"],
             },
           ],
@@ -897,35 +897,35 @@ describe("lintCrewmateCard", () => {
     const completion = (body: string) => decision({ body, actions: [...COMPLETION_PAIR] });
 
     it("accepts four sections opening at Why, without an answer paragraph before them", () => {
-      expect(lintCrewmateCard(completion(outline))).toBeUndefined();
+      expect(lintHelperCard(completion(outline))).toBeUndefined();
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           completion(
             outline +
               '<h4>Evidence</h4><ul><li>A check</li></ul><figure><svg viewBox="0 0 510 10"></svg></figure><details><summary>Remaining work</summary>None.</details>',
           ),
         ),
       ).toBeUndefined();
-      expect(lintCrewmateCard(completion(outline.replace("Why", "<em>why</em>")))).toBeUndefined();
+      expect(lintHelperCard(completion(outline.replace("Why", "<em>why</em>")))).toBeUndefined();
     });
 
-    it("shows a saved story's conventional breaking marker (INF-470, INF-484 move 5)", () => {
+    it("shows a saved story's conventional breaking marker (HGM-470, HGM-484 move 5)", () => {
       for (const title of ["fix!: correct the story", "fix(cards)!: correct the story"]) {
-        expect(lintCrewmateCard({ ...completion(outline), title })).toBeUndefined();
+        expect(lintHelperCard({ ...completion(outline), title })).toBeUndefined();
       }
     });
 
     it.each(COMPLETION_CARD_HEADINGS)(
       "names the first missing heading, %s, and the repair",
       (heading) => {
-        const refusal = lintCrewmateCard(completion(outline.replace(section(heading), "")));
+        const refusal = lintHelperCard(completion(outline.replace(section(heading), "")));
         expect(refusal).toContain(`"${heading}"`);
         expect(refusal).toContain(COMPLETION_CARD_HEADINGS.join(", "));
       },
     );
 
-    // INF-3674's approved plan: the crew writes to the captain in the
-    // captain's language, so the check accepts the catalog's headings in the
+    // An approved plan: the studio writes to the person in the
+    // person's language, so the check accepts the catalog's headings in the
     // language the app speaks. The en-XA pseudo-language is compiled from the
     // real catalog, so its headings are the catalog's own translation.
     it("accepts the headings in the language the app speaks, and names them when one is missing", () => {
@@ -935,12 +935,12 @@ describe("lintCrewmateCard", () => {
         expect(translated).not.toEqual([...COMPLETION_CARD_HEADINGS]);
         const local = (heading: string, index: number) =>
           `<h3>${heading}</h3><p>Task-specific content.</p>${index >= 2 ? PICTURE : ""}`;
-        expect(lintCrewmateCard(completion(translated.map(local).join("")))).toBeUndefined();
-        expect(lintCrewmateCard(completion(outline))).toBeUndefined();
+        expect(lintHelperCard(completion(translated.map(local).join("")))).toBeUndefined();
+        expect(lintHelperCard(completion(outline))).toBeUndefined();
         // The picture rule reads the translated Before and After sections.
         const pictureless = translated.map((heading) => `<h3>${heading}</h3><p>Text.</p>`).join("");
-        expect(lintCrewmateCard(completion(pictureless))).toBe(COMPLETION_PICTURES_REFUSAL);
-        const refusal = lintCrewmateCard(
+        expect(lintHelperCard(completion(pictureless))).toBe(COMPLETION_PICTURES_REFUSAL);
+        const refusal = lintHelperCard(
           completion(
             translated
               .filter((_, index) => index !== 1)
@@ -957,28 +957,26 @@ describe("lintCrewmateCard", () => {
 
     it("refuses out-of-order headings and does not mistake prose or scripted headings for sections", () => {
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           completion(["Why", "Before", "What changed", "After"].map(section).join("")),
         ),
       ).toContain('"Before"');
       expect(
-        lintCrewmateCard(completion("<p>Why, What changed, Before, After.</p><p>All done.</p>")),
+        lintHelperCard(completion("<p>Why, What changed, Before, After.</p><p>All done.</p>")),
       ).toContain('"Why"');
       for (const tag of ["script", "style", "template"]) {
         expect(
-          lintCrewmateCard(
-            completion(`<${tag}>${outline}</${tag}><p>All done.</p><p>Checked.</p>`),
-          ),
+          lintHelperCard(completion(`<${tag}>${outline}</${tag}><p>All done.</p><p>Checked.</p>`)),
         ).toContain('"Why"');
       }
     });
 
-    it("scopes the check to a crewmate's declared settle merge, not an id or other card shape", () => {
+    it("scopes the check to a helper's declared settle merge, not an id or other card shape", () => {
       const body = "<p>Answer first.</p><p>Evidence next.</p>";
-      expect(lintCrewmateCard(completion(body))).toContain('"Why"');
-      expect(lintCrewmateCard(note({ body }))).toBeUndefined();
+      expect(lintHelperCard(completion(body))).toContain('"Why"');
+      expect(lintHelperCard(note({ body }))).toBeUndefined();
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body,
             actions: [
@@ -989,7 +987,7 @@ describe("lintCrewmateCard", () => {
         ),
       ).toBeUndefined();
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body,
             actions: [
@@ -1005,7 +1003,7 @@ describe("lintCrewmateCard", () => {
         ),
       ).toBeUndefined();
       expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body: "<style>button { color: red; }</style><button>Preview</button>",
             actions: [
@@ -1015,19 +1013,19 @@ describe("lintCrewmateCard", () => {
           }),
         ),
       ).toBeUndefined();
-      expect(lintFirstmateCard({ ...completion(body), taskId: "t91" }, context())).toBeUndefined();
+      expect(lintGmCard({ ...completion(body), taskId: "t91" }, context())).toBeUndefined();
       expect(
-        lintCrewmateCard(completion(`${outline}<style>p { margin: 0; }</style>`)),
+        lintHelperCard(completion(`${outline}<style>p { margin: 0; }</style>`)),
       ).toBeUndefined();
     });
 
-    it("accepts INF-467's new outline only for a host-validated saved story", () => {
+    it("accepts HGM-467's new outline only for a host-validated saved story", () => {
       const body =
         "<h3>Why</h3><p>Six cards drew the recommended button first.</p><h3>What changed</h3><ul><li>The default is at the right edge.</li></ul><h3>Before and after</h3><p>Before: the default was first. After: it is last.</p><h3>Checked</h3><ul><li>The six card pictures show the default at the right edge.</li></ul>";
-      expect(lintCrewmateCard(completion(body), { tieredStory: true })).toBeUndefined();
-      expect(lintCrewmateCard(completion(body))).toContain('"Before" heading');
+      expect(lintHelperCard(completion(body), { tieredStory: true })).toBeUndefined();
+      expect(lintHelperCard(completion(body))).toContain('"Before" heading');
       expect(
-        lintCrewmateCard(completion(body.replace("<h3>Checked</h3>", "")), { tieredStory: true }),
+        lintHelperCard(completion(body.replace("<h3>Checked</h3>", "")), { tieredStory: true }),
       ).toContain('"Checked" heading');
     });
 
@@ -1040,16 +1038,16 @@ describe("lintCrewmateCard", () => {
         heading("Before", before) +
         heading("After", after) +
         extra;
-      const MARKED = `<figure data-inf-new>${PICTURE}</figure>`;
+      const MARKED = `<figure data-gm-new>${PICTURE}</figure>`;
 
       it("passes pictures in both sections, one or several in each", () => {
-        expect(lintCrewmateCard(completion(body(PICTURE, PICTURE)))).toBeUndefined();
+        expect(lintHelperCard(completion(body(PICTURE, PICTURE)))).toBeUndefined();
         expect(
-          lintCrewmateCard(
+          lintHelperCard(
             completion(
               body(
                 PICTURE + PICTURE,
-                `<figure class="fm-pictures">${PICTURE}${PICTURE}${PICTURE}</figure>`,
+                `<figure class="gm-pictures">${PICTURE}${PICTURE}${PICTURE}</figure>`,
               ),
             ),
           ),
@@ -1057,112 +1055,108 @@ describe("lintCrewmateCard", () => {
       });
 
       it("passes new views with no Before picture, alone or mixed with changed ones", () => {
-        expect(lintCrewmateCard(completion(body("", MARKED)))).toBeUndefined();
-        expect(lintCrewmateCard(completion(body("", MARKED + MARKED)))).toBeUndefined();
-        expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + MARKED)))).toBeUndefined();
+        expect(lintHelperCard(completion(body("", MARKED)))).toBeUndefined();
+        expect(lintHelperCard(completion(body("", MARKED + MARKED)))).toBeUndefined();
+        expect(lintHelperCard(completion(body(PICTURE, PICTURE + MARKED)))).toBeUndefined();
       });
 
       it("passes the mark on any element that holds the picture and can draw the New tag", () => {
         for (const holder of ["picture", "div", "p", "a"]) {
-          const marked = `<${holder} data-inf-new>${PICTURE}</${holder}>`;
-          expect(lintCrewmateCard(completion(body("", marked))), holder).toBeUndefined();
+          const marked = `<${holder} data-gm-new>${PICTURE}</${holder}>`;
+          expect(lintHelperCard(completion(body("", marked))), holder).toBeUndefined();
         }
-        const group = `<figure class="fm-pictures" data-inf-new>${PICTURE}${PICTURE}</figure>`;
-        expect(lintCrewmateCard(completion(body("", group)))).toBeUndefined();
+        const group = `<figure class="gm-pictures" data-gm-new>${PICTURE}${PICTURE}</figure>`;
+        expect(lintHelperCard(completion(body("", group)))).toBeUndefined();
       });
 
       it("refuses the mark on the picture itself, where no New tag can be drawn, and names the figure", () => {
-        const onPicture = `<figure><img data-inf-new src="x.png" alt="new"></figure>`;
-        expect(lintCrewmateCard(completion(body("", onPicture)))).toBe(
-          untaggedNewMarkRefusal("img"),
-        );
+        const onPicture = `<figure><img data-gm-new src="x.png" alt="new"></figure>`;
+        expect(lintHelperCard(completion(body("", onPicture)))).toBe(untaggedNewMarkRefusal("img"));
         // Before pictures of other views do not let it through.
-        expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + onPicture)))).toBe(
+        expect(lintHelperCard(completion(body(PICTURE, PICTURE + onPicture)))).toBe(
           untaggedNewMarkRefusal("img"),
         );
         expect(untaggedNewMarkRefusal("img")).toContain("<figure>");
         for (const element of ["svg", "video", "canvas"]) {
-          const drawing = `<figure><${element} data-inf-new width="100" height="40"></${element}></figure>`;
-          expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + drawing))), element).toBe(
+          const drawing = `<figure><${element} data-gm-new width="100" height="40"></${element}></figure>`;
+          expect(lintHelperCard(completion(body(PICTURE, PICTURE + drawing))), element).toBe(
             untaggedNewMarkRefusal(element),
           );
         }
       });
 
-      it("refuses the mark on the picture itself on every crewmate card, at every rigor level", () => {
-        const misplaced = body("", `<img data-inf-new src="x.png" alt="new">`);
-        expect(lintCrewmateCard(completion(misplaced), { rigor: "quick" })).toBe(
+      it("refuses the mark on the picture itself on every helper card, at every rigor level", () => {
+        const misplaced = body("", `<img data-gm-new src="x.png" alt="new">`);
+        expect(lintHelperCard(completion(misplaced), { rigor: "quick" })).toBe(
           untaggedNewMarkRefusal("img"),
         );
-        expect(lintCrewmateCard(note({ body: misplaced }))).toBe(untaggedNewMarkRefusal("img"));
+        expect(lintHelperCard(note({ body: misplaced }))).toBe(untaggedNewMarkRefusal("img"));
         expect(
-          lintCrewmateCard(note({ body: body("", `<template><img data-inf-new></template>`) })),
+          lintHelperCard(note({ body: body("", `<template><img data-gm-new></template>`) })),
         ).toBeUndefined();
       });
 
       it("refuses an unmarked After picture with no Before picture", () => {
-        expect(lintCrewmateCard(completion(body("", PICTURE)))).toBe(COMPLETION_PICTURES_REFUSAL);
-        expect(lintCrewmateCard(completion(body("", PICTURE + MARKED)))).toBe(
+        expect(lintHelperCard(completion(body("", PICTURE)))).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(completion(body("", PICTURE + MARKED)))).toBe(
           COMPLETION_PICTURES_REFUSAL,
         );
       });
 
-      // INF-16998's approved plan: a hand-written merge card compares a view's
+      // An approved plan: a hand-written merge card compares a view's
       // Before and After as the host's story does, in one marked pair under After.
       it("takes a marked Before and After pair under After as that view's Before picture", () => {
-        const pair = `<figure data-inf-compare>${PICTURE}${PICTURE}</figure>`;
-        expect(lintCrewmateCard(completion(body("", pair)))).toBeUndefined();
-        expect(lintCrewmateCard(completion(body(pair, "")))).toBe(COMPLETION_PICTURES_REFUSAL);
+        const pair = `<figure data-gm-compare>${PICTURE}${PICTURE}</figure>`;
+        expect(lintHelperCard(completion(body("", pair)))).toBeUndefined();
+        expect(lintHelperCard(completion(body(pair, "")))).toBe(COMPLETION_PICTURES_REFUSAL);
       });
 
       it("refuses a card with no After picture, even with a Before picture", () => {
-        expect(lintCrewmateCard(completion(body("", "")))).toBe(COMPLETION_PICTURES_REFUSAL);
-        expect(lintCrewmateCard(completion(body(PICTURE, "")))).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(completion(body("", "")))).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(completion(body(PICTURE, "")))).toBe(COMPLETION_PICTURES_REFUSAL);
       });
 
       it("counts a picture under the heading it follows, not elsewhere on the card", () => {
-        expect(lintCrewmateCard(completion(body("", "", PICTURE)))).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
-        expect(lintCrewmateCard(completion(PICTURE + body("", "")))).toBe(
+        expect(lintHelperCard(completion(body("", "", PICTURE)))).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(completion(PICTURE + body("", "")))).toBe(
           COMPLETION_PICTURES_REFUSAL,
         );
       });
 
-      it("takes one sentence with words in an element marked data-inf-no-picture", () => {
-        const reason = "<p data-inf-no-picture>Only a macOS notification changed.</p>";
-        expect(lintCrewmateCard(completion(body("", reason)))).toBeUndefined();
-        expect(lintCrewmateCard(completion(body("", "<p data-inf-no-picture> </p>")))).toBe(
+      it("takes one sentence with words in an element marked data-gm-no-picture", () => {
+        const reason = "<p data-gm-no-picture>Only a macOS notification changed.</p>";
+        expect(lintHelperCard(completion(body("", reason)))).toBeUndefined();
+        expect(lintHelperCard(completion(body("", "<p data-gm-no-picture> </p>")))).toBe(
           COMPLETION_PICTURES_REFUSAL,
         );
       });
 
       it("names every way in the one refusal", () => {
         expect(COMPLETION_PICTURES_REFUSAL).toContain("Before");
-        expect(COMPLETION_PICTURES_REFUSAL).toContain("<figure data-inf-compare>");
-        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-inf-new");
-        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-inf-no-picture");
+        expect(COMPLETION_PICTURES_REFUSAL).toContain("<figure data-gm-compare>");
+        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-gm-new");
+        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-gm-no-picture");
       });
 
       it("does not run for a Quick task, and does run for the other tiers or an unstamped task", () => {
         const bare = completion(body("", ""));
-        expect(lintCrewmateCard(bare, { rigor: "quick" })).toBeUndefined();
-        expect(lintCrewmateCard(bare, { rigor: "standard" })).toBe(COMPLETION_PICTURES_REFUSAL);
-        expect(lintCrewmateCard(bare, { rigor: "reviewed" })).toBe(COMPLETION_PICTURES_REFUSAL);
-        expect(lintCrewmateCard(bare, {})).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(bare, { rigor: "quick" })).toBeUndefined();
+        expect(lintHelperCard(bare, { rigor: "standard" })).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(bare, { rigor: "reviewed" })).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintHelperCard(bare, {})).toBe(COMPLETION_PICTURES_REFUSAL);
       });
 
       it("leaves a note with no merge action alone", () => {
-        expect(lintCrewmateCard(note({ body: body("", "") }))).toBeUndefined();
+        expect(lintHelperCard(note({ body: body("", "") }))).toBeUndefined();
       });
     });
 
     it("still names malformed markup and decision defects before the outline", () => {
+      expect(lintHelperCard(completion(outline.replace(/</g, "&lt;").replace(/>/g, "&gt;")))).toBe(
+        ESCAPED_BODY_REFUSAL,
+      );
       expect(
-        lintCrewmateCard(completion(outline.replace(/</g, "&lt;").replace(/>/g, "&gt;"))),
-      ).toBe(ESCAPED_BODY_REFUSAL);
-      expect(
-        lintCrewmateCard(
+        lintHelperCard(
           decision({
             body: outline,
             actions: [{ ...MERGE_ACTION, default: false }, COMPLETION_PAIR[1]],
@@ -1173,56 +1167,52 @@ describe("lintCrewmateCard", () => {
   });
 });
 
-describe("lintFirstmateCard", () => {
-  it("INF-2714: a note is the first mate's own card, naming its tasks only in related, apart from a review relay", () => {
-    // The captain's direction A: an answer that names a task as its own
-    // took that task's head, origin line and question life (card-fm-12).
+describe("lintGmCard", () => {
+  it("a note is the GM's own card, naming its tasks only in related, apart from a review relay", () => {
+    // The person's direction A: an answer that names a task as its own
+    // took that task's head, origin line and question life (card-gm-12).
     const known = context({ taskExists: (id) => id === "ab12cd34", taskResolves: () => true });
-    expect(lintFirstmateCard(note(), known)).toBeUndefined();
-    expect(lintFirstmateCard(note({ relatedTaskIds: ["ab12cd34", "INF-2711"] }), known)).toBe(
-      undefined,
-    );
-    expect(lintFirstmateCard(note({ taskId: "ab12cd34" }), known)).toBe(NOTE_NAMES_TASK_REFUSAL);
+    expect(lintGmCard(note(), known)).toBeUndefined();
+    expect(lintGmCard(note({ relatedTaskIds: ["ab12cd34", "HGM-2711"] }), known)).toBe(undefined);
+    expect(lintGmCard(note({ taskId: "ab12cd34" }), known)).toBe(NOTE_NAMES_TASK_REFUSAL);
     // Revising a card already on the task, such as the app's required-action
     // card, keeps its task; adding a task to another card does not.
     const onTask = context({
       taskExists: () => true,
-      openCardOnTask: (cardId, taskId) => cardId === "card-fm-required" && taskId === "ab12cd34",
+      openCardOnTask: (cardId, taskId) => cardId === "card-gm-required" && taskId === "ab12cd34",
     });
-    expect(lintFirstmateCard(note({ id: "required", taskId: "ab12cd34" }), onTask)).toBe(undefined);
-    expect(lintFirstmateCard(note({ id: "other", taskId: "ab12cd34" }), onTask)).toBe(
+    expect(lintGmCard(note({ id: "required", taskId: "ab12cd34" }), onTask)).toBe(undefined);
+    expect(lintGmCard(note({ id: "other", taskId: "ab12cd34" }), onTask)).toBe(
       NOTE_NAMES_TASK_REFUSAL,
     );
     // A review's findings stay on the builder's task.
-    expect(lintFirstmateCard(note({ taskId: "ab12cd34", reviewTaskId: "rv01" }), known)).toBe(
-      undefined,
-    );
+    expect(lintGmCard(note({ taskId: "ab12cd34", reviewTaskId: "rv01" }), known)).toBe(undefined);
     expect(
-      lintFirstmateCard(
-        note({ relatedTaskIds: ["INF-9999"] }),
-        context({ taskResolves: (ref) => ref !== "INF-9999" }),
+      lintGmCard(
+        note({ relatedTaskIds: ["HGM-9999"] }),
+        context({ taskResolves: (ref) => ref !== "HGM-9999" }),
       ),
-    ).toBe(unknownRelatedRefusal("INF-9999"));
+    ).toBe(unknownRelatedRefusal("HGM-9999"));
     // A decision without a task_id becomes its own decision task, so only a
     // note is held to attach-first; the retired prototype kind was too.
     const prototype: EmittedCard = {
       title: "Course preview",
-      body: "<button data-inf-action='hold'>Hold</button><script>wire();</script>",
+      body: "<button data-gm-action='hold'>Hold</button><script>wire();</script>",
       actions: [
         { id: "hold", label: "Hold", default: true },
         { id: "turn", label: "Turn back" },
       ],
     };
-    expect(lintFirstmateCard(prototype, context())).toBeUndefined();
+    expect(lintGmCard(prototype, context())).toBeUndefined();
   });
 
   it("attach first: a task_id must name a record when the boundary can check", () => {
     const card = decision({ taskId: "nope" });
-    expect(lintFirstmateCard(card, context({ taskExists: () => false }))).toMatch(
+    expect(lintGmCard(card, context({ taskExists: () => false }))).toMatch(
       /unknown task_id "nope"/,
     );
     // No record to check against (a boundary without a task store) trusts the id.
-    expect(lintFirstmateCard(card, context())).toBeUndefined();
+    expect(lintGmCard(card, context())).toBeUndefined();
   });
 
   it("a closed task takes a note but no choice, because the click would refuse it", () => {
@@ -1234,21 +1224,19 @@ describe("lintFirstmateCard", () => {
         { id: "leave-it", label: "Leave it" },
       ],
     });
-    expect(lintFirstmateCard(build, closed)).toBe(closedTaskChoiceRefusal("36410f14"));
+    expect(lintGmCard(build, closed)).toBe(closedTaskChoiceRefusal("36410f14"));
     expect(closedTaskChoiceRefusal("36410f14")).toMatch(
       /create_task, with basis 36410f14.*without task_id.*basis 36410f14/,
     );
-    expect(
-      lintFirstmateCard(note({ taskId: "36410f14", reviewTaskId: "rv01" }), closed),
-    ).toBeUndefined();
+    expect(lintGmCard(note({ taskId: "36410f14", reviewTaskId: "rv01" }), closed)).toBeUndefined();
     // An open task still takes the same decision.
-    expect(lintFirstmateCard({ ...build, taskId: "ab12cd34" }, closed)).toBeUndefined();
+    expect(lintGmCard({ ...build, taskId: "ab12cd34" }, closed)).toBeUndefined();
   });
 
   it("runs the shape rules after the gates", () => {
-    expect(lintFirstmateCard(note(), context())).toBeUndefined();
+    expect(lintGmCard(note(), context())).toBeUndefined();
     expect(
-      lintFirstmateCard(
+      lintGmCard(
         decision({
           taskId: undefined,
           actions: [
@@ -1262,7 +1250,7 @@ describe("lintFirstmateCard", () => {
   });
 
   it("a settle effect passes on any posture with no CI gate and no PR-link rule (v2.0, ruling D3)", () => {
-    // The Firstmate never authors a merge card for a crewmate's task now,
+    // The GM never authors a merge card for a helper's task now,
     // and a settle card's CI state, PR link, repo, branch and posture are
     // the host's to write, so the boundary asks for none of them.
     const base = decision({
@@ -1273,10 +1261,10 @@ describe("lintFirstmateCard", () => {
       { id: "land", label: "Land locally", default: true, effect: MERGE },
       { id: "wait", label: "Wait" },
     ];
-    expect(lintFirstmateCard(base, context())).toBeUndefined();
-    expect(lintFirstmateCard({ ...base, actions: land }, context())).toBeUndefined();
+    expect(lintGmCard(base, context())).toBeUndefined();
+    expect(lintGmCard({ ...base, actions: land }, context())).toBeUndefined();
     expect(
-      lintFirstmateCard(
+      lintGmCard(
         {
           ...base,
           actions: [
@@ -1289,7 +1277,7 @@ describe("lintFirstmateCard", () => {
     ).toBeUndefined();
   });
 
-  it("refuses a merge-looking action that carries no merge effect (INF-2744)", () => {
+  it("refuses a merge-looking action that carries no merge effect", () => {
     // The live regression: every Merge PR card ever emitted used a per-PR
     // id like "merge-pr55" and no task_id, so act() fell through to the
     // steer branch and no PR was ever merged. With effects on the wire the
@@ -1298,22 +1286,19 @@ describe("lintFirstmateCard", () => {
     const base = decision({ taskId: "ab12cd34" });
     const ctx = context();
     for (const id of ["merge-pr55", "merge_pr", "mergepr55", "land-it", "land2"]) {
-      const refusal = lintFirstmateCard(
+      const refusal = lintGmCard(
         { ...base, actions: [{ id, label: "Merge PR 55", default: true }] },
         ctx,
       );
       expect(refusal, id).toMatch(/reads like a merge but carries no merge effect/);
     }
     expect(
-      lintFirstmateCard(
-        { ...base, actions: [{ id: "ship", label: "Merge it now", default: true }] },
-        ctx,
-      ),
+      lintGmCard({ ...base, actions: [{ id: "ship", label: "Merge it now", default: true }] }, ctx),
     ).toMatch(/reads like a merge but carries no merge effect/);
     // An action that declares its settle passes under any id, and an
     // unrelated reply is untouched - this is a consistency check, not a ban.
     expect(
-      lintFirstmateCard(
+      lintGmCard(
         {
           ...base,
           actions: [
@@ -1331,7 +1316,7 @@ describe("lintFirstmateCard", () => {
     // Without task_id every taskId-scoped gate below silently skips and
     // act() cannot resolve a task, so the button does nothing.
     for (const id of ["merge-pr", "land"]) {
-      const refusal = lintFirstmateCard(
+      const refusal = lintGmCard(
         decision({ actions: [{ id, label: "Merge PR", default: true, effect: MERGE }] }),
         context(),
       );
@@ -1342,7 +1327,7 @@ describe("lintFirstmateCard", () => {
   it("a plan choice on a PR task passes as before, and so does a merge offer without a link (v2.0)", () => {
     // Sep 14 #449: a plan choice on a direct-pr task was refused for lacking a link.
     expect(
-      lintFirstmateCard(
+      lintGmCard(
         decision({
           taskId: "ab12cd34",
           title: "Drop the PR 89 follow-ups so it can merge",
@@ -1356,7 +1341,7 @@ describe("lintFirstmateCard", () => {
       ),
     ).toBeUndefined();
     expect(
-      lintFirstmateCard(
+      lintGmCard(
         decision({
           taskId: "ab12cd34",
           body: "<p>The auth refactor is ready to merge.</p><p>CI is green.</p>",
@@ -1366,70 +1351,66 @@ describe("lintFirstmateCard", () => {
     ).toBeUndefined();
   });
 
-  // INF-2214's approved shared cards: the refusal names the crewmate's card
+  // An earlier task's approved shared cards: the refusal names the helper's card
   // as the place to write, by revision or by reply, instead of a second card.
-  it("WI-12: refuses a card on a task its crewmate already carded, naming the card to write on", () => {
-    const crew = { id: "card-t58-3", title: "PR 58 is merged" };
+  it("WI-12: refuses a card on a task its helper already carded, naming the card to write on", () => {
+    const studio = { id: "card-t58-3", title: "PR 58 is merged" };
     const ctx = context({
-      openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
-      isOpenFirstmateCard: (cardId) => cardId === "card-fm-7-abc123",
+      openHelperCard: (taskId) => (taskId === "t58" ? studio : undefined),
+      isOpenGmCard: (cardId) => cardId === "card-gm-7-abc123",
     });
-    // A note names the task it answers about in related (INF-2714).
+    // A note names the task it answers about in related.
     const answer = note({
       relatedTaskIds: ["t58"],
       title: "PR 58 merged",
       body: "<p>It merged.</p>",
     });
-    const refusal = lintFirstmateCard(answer, ctx);
-    expect(refusal).toBe(steerNotAnswerRefusal("t58", crew));
+    const refusal = lintGmCard(answer, ctx);
+    expect(refusal).toBe(steerNotAnswerRefusal("t58", studio));
     expect(refusal).toContain("emit_card with id card-t58-3");
     expect(refusal).toContain("expected_revision");
-    expect(lintFirstmateCard(decision({ taskId: "t58" }), ctx)).toBe(
-      steerNotAnswerRefusal("t58", crew),
-    );
+    expect(lintGmCard(decision({ taskId: "t58" }), ctx)).toBe(steerNotAnswerRefusal("t58", studio));
     // A decision naming that task is turned away too, by its related list or
-    // beside its own task (the captain on INF-2738: "The first mate's card is
+    // beside its own task (the person on an earlier task: "The GM's card is
     // turned away when it names that task").
     const choice = [
       { id: "retry", label: "Retry", default: true },
       { id: "drop", label: "Drop" },
     ];
-    expect(lintFirstmateCard(decision({ relatedTaskIds: ["t58"], actions: choice }), ctx)).toBe(
-      steerNotAnswerRefusal("t58", crew),
+    expect(lintGmCard(decision({ relatedTaskIds: ["t58"], actions: choice }), ctx)).toBe(
+      steerNotAnswerRefusal("t58", studio),
     );
     expect(
-      lintFirstmateCard(decision({ taskId: "t77", relatedTaskIds: ["t58"], actions: choice }), ctx),
-    ).toBe(steerNotAnswerRefusal("t58", crew));
-    expect(lintFirstmateCard({ ...answer, relatedTaskIds: ["t77"] }, ctx)).toBeUndefined();
-    expect(
-      lintFirstmateCard(decision({ relatedTaskIds: ["t77"], actions: choice }), ctx),
-    ).toBeUndefined();
-    // Revising the Firstmate's own open card on that task is not a second answer.
-    expect(lintFirstmateCard({ ...answer, id: "card-fm-7-abc123" }, ctx)).toBeUndefined();
+      lintGmCard(decision({ taskId: "t77", relatedTaskIds: ["t58"], actions: choice }), ctx),
+    ).toBe(steerNotAnswerRefusal("t58", studio));
+    expect(lintGmCard({ ...answer, relatedTaskIds: ["t77"] }, ctx)).toBeUndefined();
+    expect(lintGmCard(decision({ relatedTaskIds: ["t77"], actions: choice }), ctx)).toBeUndefined();
+    // Revising the GM's own open card on that task is not a second answer.
+    expect(lintGmCard({ ...answer, id: "card-gm-7-abc123" }, ctx)).toBeUndefined();
     // A revision of its own card on another task that names the carded task
-    // is read against the card's own task (review INF-2881).
+    // is read against the card's own task (review an earlier task).
     const onTask = context({
-      openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
-      isOpenFirstmateCard: (cardId, taskId) => cardId === "card-fm-8-def456" && taskId === "t77",
+      openHelperCard: (taskId) => (taskId === "t58" ? studio : undefined),
+      isOpenGmCard: (cardId, taskId) => cardId === "card-gm-8-def456" && taskId === "t77",
     });
     const revisedChoice = decision({
-      id: "card-fm-8-def456",
+      id: "card-gm-8-def456",
       taskId: "t77",
       relatedTaskIds: ["t58"],
       actions: choice,
     });
-    expect(lintFirstmateCard(revisedChoice, onTask)).toBeUndefined();
-    expect(lintFirstmateCard({ ...revisedChoice, id: "card-fm-9-aaa111" }, onTask)).toBe(
-      steerNotAnswerRefusal("t58", crew),
+    expect(lintGmCard(revisedChoice, onTask)).toBeUndefined();
+    expect(lintGmCard({ ...revisedChoice, id: "card-gm-9-aaa111" }, onTask)).toBe(
+      steerNotAnswerRefusal("t58", studio),
     );
   });
 
-  // INF-8950 finding 5: an answer to a message the captain typed to the first
-  // mate is its own card, beside the crewmate's.
+  // An answer to a message the person typed to the
+  // GM is its own card, beside the helper's.
   it("WI-12: lets a card declared answering through when the turn read a message typed in the main input", () => {
-    const crew = { id: "card-t58-3", title: "PR 58 is ready" };
+    const studio = { id: "card-t58-3", title: "PR 58 is ready" };
     const typedTurn = context({
-      openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
+      openHelperCard: (taskId) => (taskId === "t58" ? studio : undefined),
       readTypedMessage: () => true,
     });
     const answer = note({
@@ -1437,29 +1418,29 @@ describe("lintFirstmateCard", () => {
       title: "PR 58 waits",
       body: "<p>It waits.</p>",
     });
-    expect(lintFirstmateCard({ ...answer, answering: true }, typedTurn)).toBeUndefined();
-    expect(lintFirstmateCard(answer, typedTurn)).toBe(steerNotAnswerRefusal("t58", crew, true));
-    expect(steerNotAnswerRefusal("t58", crew, true)).toContain("answering true");
+    expect(lintGmCard({ ...answer, answering: true }, typedTurn)).toBeUndefined();
+    expect(lintGmCard(answer, typedTurn)).toBe(steerNotAnswerRefusal("t58", studio, true));
+    expect(steerNotAnswerRefusal("t58", studio, true)).toContain("answering true");
     const quietTurn = context({
-      openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
+      openHelperCard: (taskId) => (taskId === "t58" ? studio : undefined),
       readTypedMessage: () => false,
     });
-    expect(lintFirstmateCard({ ...answer, answering: true }, quietTurn)).toBe(
-      steerNotAnswerRefusal("t58", crew),
+    expect(lintGmCard({ ...answer, answering: true }, quietTurn)).toBe(
+      steerNotAnswerRefusal("t58", studio),
     );
-    expect(steerNotAnswerRefusal("t58", crew)).not.toContain("answering");
+    expect(steerNotAnswerRefusal("t58", studio)).not.toContain("answering");
   });
 
-  // INF-16917, from the first mate's Dec 22 session: told "write on that card"
+  // From the GM's Dec 22 session: told "write on that card"
   // first and "send it again with answering true" last, it wrote its answer
-  // on the crewmate's card with answering true, a comment that answered nothing.
+  // on the helper's card with answering true, a comment that answered nothing.
   it("WI-12: in a turn that read a message typed in the main input, the refusal leads with sending the card again with answering true", () => {
-    const crew = { id: "card-t58-3", title: "PR 58 is ready" };
+    const studio = { id: "card-t58-3", title: "PR 58 is ready" };
     const typedTurn = context({
-      openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
+      openHelperCard: (taskId) => (taskId === "t58" ? studio : undefined),
       readTypedMessage: () => true,
     });
-    const refusal = lintFirstmateCard(
+    const refusal = lintGmCard(
       note({ relatedTaskIds: ["t58"], title: "PR 58 waits", body: "<p>It waits.</p>" }),
       typedTurn,
     );
@@ -1469,24 +1450,24 @@ describe("lintFirstmateCard", () => {
     expect(refusal).toContain("emit_card with id card-t58-3");
   });
 
-  it("v3.6: refuses a merge card while the task's own crewmate still owes its merge card (INF-2744)", () => {
+  it("v3.6: refuses a merge card while the task's own helper still owes its merge card", () => {
     // The Sep 19 defect this exists for: after each of four reviews passed,
-    // the Firstmate steered the crewmate to emit its completion card AND
-    // emitted its own merge card in the same turn, so the captain got two
-    // merge cards per task. WI-12 did not catch it - the crewmate's card was
-    // not on screen yet, because the Firstmate got there first.
-    const ctx = context({ crewmateOwesCompletion: (taskId) => taskId === "t91" });
+    // the GM steered the helper to emit its completion card AND
+    // emitted its own merge card in the same turn, so the person got two
+    // merge cards per task. WI-12 did not catch it - the helper's card was
+    // not on screen yet, because the GM got there first.
+    const ctx = context({ helperOwesCompletion: (taskId) => taskId === "t91" });
     const merge = decision({ taskId: "t91", actions: [...COMPLETION_PAIR] });
-    // INF-2744: the words are the refusal's own owner's; the merge card is
-    // still the crewmate's to emit.
-    expect(lintFirstmateCard(merge, ctx)).toBe(crewmateOwesCompletionRefusal("t91"));
-    expect(crewmateOwesCompletionRefusal("t91")).toContain("steer_crewmate");
-    // Once the crewmate has emitted it, a settle refusal's ways out are a
-    // legitimate Firstmate card on the same task.
-    expect(lintFirstmateCard({ ...merge, taskId: "t92" }, ctx)).toBeUndefined();
+    // The words are the refusal's own owner's; the merge card is
+    // still the helper's to emit.
+    expect(lintGmCard(merge, ctx)).toBe(helperOwesCompletionRefusal("t91"));
+    expect(helperOwesCompletionRefusal("t91")).toContain("steer_helper");
+    // Once the helper has emitted it, a settle refusal's ways out are a
+    // legitimate GM card on the same task.
+    expect(lintGmCard({ ...merge, taskId: "t92" }, ctx)).toBeUndefined();
     // An answer that carries no settle effect is never the merge decision.
     expect(
-      lintFirstmateCard(
+      lintGmCard(
         decision({
           taskId: "t91",
           title: "Where t91 stands",
@@ -1503,10 +1484,10 @@ describe("lintFirstmateCard", () => {
 });
 
 describe("ready-plan buttons", () => {
-  it("leaves a ready plan's button labels to its author (INF-484 move 5)", () => {
-    // E16 (INF-365) counted a ready plan refused for its own start label.
+  it("leaves a ready plan's button labels to its author (HGM-484 move 5)", () => {
+    // E16 counted a ready plan refused for its own start label.
     expect(
-      lintCrewmateCard(
+      lintHelperCard(
         decision({
           actions: [
             { id: "build", label: "Build it", default: true },
@@ -1523,15 +1504,15 @@ describe("ready-plan buttons", () => {
  * The answers an automatic choice takes under the Decision cards setting
  * (docs/fleet.md, "Decision cards"): what a skip of each question would send,
  * as the frame bridge reads it, and none when a required question proposes
- * nothing, so that card waits for the captain.
+ * nothing, so that card waits for the person.
  */
 describe("recommendedAnswers", () => {
   it("takes each question's marked option over one written picked, a select's marked option and a text field's prefill", () => {
     const body = `<fieldset><legend>Store</legend>
 <label><input type="radio" name="store" value="json" checked> JSON files</label>
-<label><input type="radio" name="store" value="sqlite" data-inf-recommended> SQLite file</label></fieldset>
+<label><input type="radio" name="store" value="sqlite" data-gm-recommended> SQLite file</label></fieldset>
 <label for="when">When</label><select id="when" name="when"><option value="">Choose</option>
-<option value="now">Now</option><option value="later" data-inf-recommended>Later</option></select>
+<option value="now">Now</option><option value="later" data-gm-recommended>Later</option></select>
 <label>Branch name <input type="text" name="branch" value="heygm/store-readings"></label>`;
     expect(recommendedAnswers(body)).toEqual([
       { name: "store", values: ["sqlite"], labels: ["SQLite file"], changed: false },
@@ -1545,7 +1526,7 @@ describe("recommendedAnswers", () => {
     expect(recommendedAnswers(optional)).toEqual([]);
     const required = `<label><input type="radio" name="store" value="json" required> JSON</label>
 <label><input type="radio" name="store" value="sqlite" required> SQLite</label>
-<label><input type="radio" name="store" value="other" data-inf-write-in> Something else</label>`;
+<label><input type="radio" name="store" value="other" data-gm-write-in> Something else</label>`;
     expect(recommendedAnswers(required)).toBeUndefined();
     const emptyText = `<label>Why <textarea name="why" required></textarea></label>`;
     expect(recommendedAnswers(emptyText)).toBeUndefined();
@@ -1553,9 +1534,9 @@ describe("recommendedAnswers", () => {
 });
 
 describe("the app's old names", () => {
-  it("sends back a card from either seat that calls the user the captain", () => {
-    const said = note({ body: "<p>The captain asked for it a little quieter.</p>" });
-    expect(lintCrewmateCard(said)).toContain('write "you"');
-    expect(lintFirstmateCard(said, context())).toContain('write "you"');
+  it("sends back a card from either seat that calls the user the person", () => {
+    const said = note({ body: "<p>The person asked for it a little quieter.</p>" });
+    expect(lintHelperCard(said)).toContain('write "you"');
+    expect(lintGmCard(said, context())).toContain('write "you"');
   });
 });

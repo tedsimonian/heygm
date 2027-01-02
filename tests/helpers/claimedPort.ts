@@ -20,9 +20,8 @@ export type PortClaims = {
  * Hands out ports no other process in the run can be listening on. A port a
  * port-0 listener found and closed again can go to any other port-0 listener
  * in the run, and two workers can be handed the same one: an e2e guardrail
- * then read another listener as its home (INF-267), and an integration
- * test's join reached another worker's home and was refused as not that Mac
- * (INF-698).
+ * then read another listener as its home, and an integration
+ * test's join reached another worker's home and was refused as not that Mac.
  * Each port it hands out stays claimed by a listener on the port `count`
  * above it, so no other claimer on this computer - another worker, or
  * another run - hands it out while this one holds it.

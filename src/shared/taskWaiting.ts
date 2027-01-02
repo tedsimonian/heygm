@@ -1,7 +1,7 @@
 import { type Card, isReadyDecision, mergeHeldOn } from "./cards";
 import { currentLanguage } from "./i18n/current";
 import { wordSaid } from "./i18n/said";
-import { waitsOnCaptain } from "./nowPanel";
+import { waitsOnPerson } from "./nowPanel";
 import { cardMerges, taskMovesOf } from "./taskMoves";
 import type { ProjectView, TaskBoard, TaskView } from "./tasks";
 
@@ -40,10 +40,10 @@ export function wordedTaskPlace<T extends TaskView>(task: T): T {
 export function presentTask<T extends TaskView>(task: T, cards: readonly Card[]): T {
   task = wordedTaskPlace(task);
   const associated = (card: Card) => card.taskId === task.id || card.id === task.waitingCardId;
-  // INF-1293: putting a card aside does not give the captain the turn while
+  // Putting a card aside does not give the person the turn while
   // its author works or owes a reply. This masks only the placement shortcut:
   // openTask still restores the actual minimized cards, and ready decisions
-  // and required captain actions keep their independent waiting associations.
+  // and required person actions keep their independent waiting associations.
   const authorWorking =
     task.status === "active" &&
     (task.workPosture?.state === "active" ||
@@ -84,7 +84,7 @@ export function presentProjects(
 ): ProjectView[] {
   const counts = new Map<string, number>();
   for (const task of tasks) {
-    if (waitsOnCaptain(task)) {
+    if (waitsOnPerson(task)) {
       counts.set(task.projectId, (counts.get(task.projectId) ?? 0) + 1);
     }
   }

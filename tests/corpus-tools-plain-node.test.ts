@@ -15,7 +15,7 @@ vi.setConfig({ testTimeout: 20_000 });
  * The corpus and replay tools run as plain Node commands, which only strip
  * types: an import of a type without `type`, or syntax Node cannot strip,
  * fails there, while Vitest's transform drops it and the lint skips these
- * scripts. INF-2625's plan asks for this guardrail before the dispatch
+ * scripts. A plan asks for this guardrail before the dispatch
  * extractor is split into parts, since every command below loads it.
  */
 
@@ -29,7 +29,7 @@ const COMMANDS = [
   "export:corpus",
   "derive:misses",
   "derive:duplicates",
-  "replay:captain",
+  "replay:person",
   "export:tasks",
   "eval:accounts",
   "check:account-models",
@@ -71,7 +71,7 @@ function repeatedCards(dir: string, tasks: number): string {
 
 /**
  * A database built with the app's own migrations holding, for each of
- * `tasks` tasks, a routine verdict and a captain verdict an hour later: one
+ * `tasks` tasks, a routine verdict and a person verdict an hour later: one
  * weak miss candidate per task.
  */
 function laterEscalations(dir: string, tasks: number): string {
@@ -83,21 +83,21 @@ function laterEscalations(dir: string, tasks: number): string {
     const task = `t-${i}`;
     insert.run(
       task,
-      `[fm-op] helper 1 reported on task ${task} "Task ${i}": CI is red.`,
+      `[gm-op] helper 1 reported on task ${task} "Task ${i}": CI is red.`,
       "routine",
       "CI is still running.",
       T0 + i,
     );
     insert.run(
       task,
-      `[fm-op] helper 1 reported on task ${task} "Task ${i}": merge conflict.`,
-      "captain",
+      `[gm-op] helper 1 reported on task ${task} "Task ${i}": merge conflict.`,
+      "person",
       "The PR is stuck on a merge conflict.",
       T0 + HOUR + i,
     );
   }
   db.close();
-  return join(dir, "firstmate.db");
+  return join(dir, "gm.db");
 }
 
 /** The commands that write JSONL to stdout without --out, and what each reads. */
@@ -108,9 +108,9 @@ const PIPED: Array<[name: string, inputs: (dir: string) => string[]]> = [
       "--user-data",
       dir,
       "--sessions",
-      join(REPLAY_FIXTURES, "fleet-captain-only/firstmate/sessions"),
+      join(REPLAY_FIXTURES, "fleet-person-only/gm/sessions"),
       "--claude-sessions",
-      join(REPLAY_FIXTURES, "sep26-claude/firstmate/claude"),
+      join(REPLAY_FIXTURES, "sep26-claude/gm/claude"),
     ],
   ],
   [
@@ -151,8 +151,8 @@ describe("the corpus and replay commands under plain Node", () => {
   it("extracts recorded sessions of both seats exactly as the extractor does in process", () => {
     const userData = scratchDir("heygm-corpus-node-");
     const out = join(userData, "corpus.jsonl");
-    const sessionsDir = join(REPLAY_FIXTURES, "fleet-captain-only/firstmate/sessions");
-    const claudeSessionsDir = join(REPLAY_FIXTURES, "sep26-claude/firstmate/claude");
+    const sessionsDir = join(REPLAY_FIXTURES, "fleet-person-only/gm/sessions");
+    const claudeSessionsDir = join(REPLAY_FIXTURES, "sep26-claude/gm/claude");
     execFileSync(
       process.execPath,
       [
@@ -172,7 +172,7 @@ describe("the corpus and replay commands under plain Node", () => {
       sessionFiles: [],
       sessionsDir,
       claudeSessionsDir,
-      dbPath: join(userData, "firstmate.db"),
+      dbPath: join(userData, "gm.db"),
       includeOps: true,
     });
     expect(inProcess.sources).toHaveLength(2);

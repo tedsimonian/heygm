@@ -1,0 +1,60 @@
+/* Each helper on the table is one button laid over its cartridge, with no
+   words of its own; what Studio labels names shows over the one helper the
+   pointer or the keyboard is on (./StudioStage.tsx). The scene scales the
+   cartridge, never the letters. */
+.gm-studio-model-names {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.gm-studio-model-anchor {
+  position: absolute;
+  left: 0; /* physical: the painter writes left-based stage coordinates */
+  top: 0;
+}
+.gm-studio-model-anchor:not([data-painted]) {
+  visibility: hidden;
+}
+.gm-studio-model-name {
+  position: absolute;
+  left: 0; /* physical: translate(-50%) centres the box on its painted anchor */
+  top: 0;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--radius-s) / var(--studio-fit-scale));
+  background: transparent;
+  cursor: pointer;
+}
+.gm-studio-model-name:focus-visible {
+  outline: calc(2px / var(--studio-fit-scale)) solid #ffc83d;
+}
+.gm-studio-job {
+  position: absolute;
+  left: 0; /* physical: as above */
+  bottom: calc(var(--helper-size) * 0.62);
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 260px;
+  padding: 3px 10px;
+  border-radius: var(--radius-s);
+  background: var(--fg-1);
+  color: var(--bg-0);
+  font: 550 var(--text-sm) / 1.35 var(--font-ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, 0) scale(calc(1 / var(--studio-fit-scale)));
+}
+.gm-studio-model-names[data-studio-labels-mono] .gm-studio-job {
+  font-family: var(--font-mono);
+}

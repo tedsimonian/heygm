@@ -1,8 +1,8 @@
 import type { BatchAsk, BatchAsks } from "@shared/batches";
 
 /**
- * A saved Start now, Pause or Resume (docs/forge.md, "Batch controls"): what the captain or the
- * first mate asked of a project's batches, kept apart from its batch record until a turn at that
+ * A saved Start now, Pause or Resume (docs/forge.md, "Batch controls"): what the person or the
+ * GM asked of a project's batches, kept apart from its batch record until a turn at that
  * record carries it out, so a pass saving the record it read cannot lose it.
  */
 

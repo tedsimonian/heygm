@@ -14,8 +14,8 @@ const PLAIN_CARD = "integration-ask-cold-start-reply";
 
 /** Each card's thread, which the window reads when the card shows. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [STANDING_CARD]],
-  ["inf:cards:thread", [PLAIN_CARD]],
+  ["gm:cards:thread", [STANDING_CARD]],
+  ["gm:cards:thread", [PLAIN_CARD]],
 ];
 
 /** What the approval-card-five-actions test's story reads back. */
@@ -25,7 +25,7 @@ type Input = { task: string; reason: string; reply: string; standing: string };
  * A side-effect task's held reply on its own project's issue, as a kept
  * github_write hands it to the GitHub connection (docs/forge.md, "One tool
  * rule and one approval card"): the host's approval card for it, built by
- * the host's own builder, once with the words the crewmate offered to make
+ * the host's own builder, once with the words the helper offered to make
  * standing (five actions) and once without (four).
  */
 export default function seed(userDataDir: string, input: Input): void {

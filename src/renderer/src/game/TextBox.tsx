@@ -119,18 +119,18 @@ export function TextBox({
   const big = rows >= 3;
   return (
     <div
-      className="fm-game-box"
+      className="gm-game-box"
       data-game-box={marker}
       data-drop={drop.over ? "over" : undefined}
       {...drop.handlers}
     >
-      <div className="fm-game-box-row" data-big={big || undefined}>
+      <div className="gm-game-box-row" data-big={big || undefined}>
         {intake && picker.input}
         {!big && attach}
         <textarea
           ref={field}
           id={id}
-          className="fm-game-text"
+          className="gm-game-text"
           data-game-text={marker}
           rows={rows}
           value={value}
@@ -192,16 +192,16 @@ export function TextBox({
         onAccept={() => useShellStore.getState().acceptRecording()}
       />
       <VoiceNotice width="100%" field={dictation.field} />
-      <p className="fm-game-error" role="status">
+      <p className="gm-game-error" role="status">
         {length > max && m.gameTooLong()}
       </p>
       {problem && (
-        <p className="fm-game-error" role="alert" data-game-file-problem="">
+        <p className="gm-game-error" role="alert" data-game-file-problem="">
           {problem}
         </p>
       )}
       {limitBand(length, max) !== "none" && (
-        <p className="fm-game-small" data-game-limit={limitBand(length, max)}>
+        <p className="gm-game-small" data-game-limit={limitBand(length, max)}>
           <ComposerCount length={length} max={max} />
         </p>
       )}

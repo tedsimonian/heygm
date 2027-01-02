@@ -14,15 +14,15 @@ import {
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { type ForgeApi, type ForgeChange, forkStoryForge, parseApiRequest } from "../forge";
 import { stageChangePresentation } from "../pi/changePresentation";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import type { MergeGuard } from "./changeMerge";
 
-// Accepted contributor plan, piece A: a crewmate names a fork and the
-// captain's click merges only that source at that version. The in-memory
+// Accepted contributor plan, piece A: a helper names a fork and the
+// person's click merges only that source at that version. The in-memory
 // host readings are the remote fixture; real task storage owns the consent.
 describe("reviewed contributor changes", () => {
   // The saved-story click defect exposed by the accepted contributor plan:
-  // its ordinary merge must use the real published comment and crew title,
+  // its ordinary merge must use the real published comment and studio title,
   // even when the fork's branch collides with the task's own branch.
   // Real task/presentation owners prepare, publish and verify the story;
   // only the existing forge's remote readings and writes are stand-ins.
@@ -156,8 +156,8 @@ describe("reviewed contributor changes", () => {
       expect(writes).toEqual([`POST /repos/x/y/issues/${review.number}/comments`]);
     },
   );
-  // The captain's words: "when we reply to outside contributors, we should
-  // always disclose this is made by an heygm crewmate". A merge that
+  // The person's words: "when we reply to outside contributors, we should
+  // always disclose this is made by an heygm helper". A merge that
   // finds the pull request past its published story republishes the comment,
   // and that rebuilt comment still opens with the project's line.
   it.each(["ordinary", "numbered"] as const)(
@@ -165,7 +165,7 @@ describe("reviewed contributor changes", () => {
     async (route) => {
       const { at, review, comment, writes } = await publishedForkStory();
       expect(comment()).toContain(DEFAULT_CONTRIBUTOR_DISCLOSURE);
-      // The contributor pushes past the published story, and the crew reviews
+      // The contributor pushes past the published story, and the studio reviews
       // that version: the merge finds the story behind it.
       const MOVED = "c3f7e1d05b9a8f7e6d5c4b3a2918f7e6d5c4b3a2";
       at.host.pull = { ...at.host.pull, headSha: MOVED };
@@ -186,11 +186,11 @@ describe("reviewed contributor changes", () => {
       expect(comment()).toContain(DEFAULT_CONTRIBUTOR_DISCLOSURE);
     },
   );
-  // The captain's per-project ask: "default disclosure on, but user can
+  // The person's per-project ask: "default disclosure on, but user can
   // either turn it off or edit the disclosure line". The project's saved
   // setting decides the line open_change posts.
   it("a project's own saved line replaces the default in the posted review comment", async () => {
-    const own = "_Reviewed with help from an AI crewmate._";
+    const own = "_Reviewed with help from an AI helper._";
     const { comment } = await publishedForkStory(own);
     expect(comment()).toContain(`<!-- heygm-story:ab12cd34:start -->\n\n${own}\n\n# `);
     expect(comment()).not.toContain(DEFAULT_CONTRIBUTOR_DISCLOSURE);
@@ -394,13 +394,13 @@ describe("reviewed contributor changes", () => {
     expect(at.forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
   });
 
-  // INF-7061 builds INF-7050's approved plan (the captain: "i'd like to make
-  // it my crew's responsibility to carry an all-good-to-go PR across the
+  // An earlier task builds an approved plan (the person: "i'd like to make
+  // it my studio's responsibility to carry an all-good-to-go PR across the
   // finish line", with the pick "The author's own branch, so their pull
-  // request merges as theirs"): the crew's update on the contributor's
+  // request merges as theirs"): the studio's update on the contributor's
   // branch, once a repair declaration the host accepted carried the
-  // captain's kept approval to it, merges with no new click.
-  it("carries a contributor approval to the crew's update a repair declaration carried it to", async () => {
+  // person's kept approval to it, merges with no new click.
+  it("carries a contributor approval to the studio's update a repair declaration carried it to", async () => {
     const at = await onGitHub();
     at.host.pull = openPull({ headRepo: "contributor/y", maintainerCanModify: true });
     const review = await at.prepare();
@@ -409,7 +409,7 @@ describe("reviewed contributor changes", () => {
         version: 1,
         id: "approval-fork",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "merge-fork", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -453,15 +453,15 @@ describe("reviewed contributor changes", () => {
     expect(at.forge.calls).toContain(`putIn ${review.branch} ${MERGED}`);
   });
 
-  it("tells a review of a contributor who allows maintainer edits that the crew may push to their branch", async () => {
+  it("tells a review of a contributor who allows maintainer edits that the studio may push to their branch", async () => {
     const at = await onGitHub();
     at.host.pull = openPull({ headRepo: "contributor/y", maintainerCanModify: true });
-    const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    const answer = await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     expect(answer).toContain(
       `the helpers may push to their branch, ${at.host.pull.branch} in contributor/y.`,
     );
     at.host.pull = openPull({ headRepo: "contributor/y" });
-    expect(await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 })).not.toContain(
+    expect(await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 })).not.toContain(
       "the helpers may push to their branch",
     );
   });
@@ -480,13 +480,13 @@ describe("reviewed contributor changes", () => {
     expect(at.tasks.changeFor(at.task.id)?.receipt).toBeNull();
   });
 
-  // Intent: INF-14974, the captain's words "Autonomy merges should count the
+  // Intent: The person's words "Autonomy merges should count the
   // same as merges I clicked myself": a reviewed pull request the app merges
   // on its own counts for project files as his click's merge does, and only
   // the click names him; one already merged on the host counts as neither,
-  // and its change's receipt says so (INF-15113).
+  // and its change's receipt says so.
   it.each([
-    { who: "the user's click", guard: undefined, by: "captain", kept: true, approved: true },
+    { who: "the user's click", guard: undefined, by: "person", kept: true, approved: true },
     {
       who: "the app on its own",
       guard: { unattended: true, beforeDispatch: () => undefined },
@@ -528,7 +528,7 @@ describe("reviewed contributor changes", () => {
     expect(fork?.receipt?.approved).toBe(approved);
   });
 
-  // Intent: INF-15112, a rebase merge the app makes counts every commit it
+  // Intent: A rebase merge the app makes counts every commit it
   // landed for project files: a reviewed pull request GitHub rebase-merges
   // keeps where main stood before it, beside the last commit it wrote.
   it("keeps where main stood before a rebase merge of a reviewed pull request", async () => {
@@ -551,7 +551,7 @@ describe("reviewed contributor changes", () => {
       head: HEAD,
       sha: MERGED,
       from: before,
-      by: "captain",
+      by: "person",
       approved: true,
     });
     const fork = at.tasks
@@ -565,14 +565,14 @@ describe("reviewed contributor changes", () => {
     });
   });
 
-  // Intent: INF-15113, filed from INF-15106's review of INF-14974: "a later
+  // Intent: Filed from a review of an earlier task: "a later
   // push to an approved pull request merged on the host can change a rule
   // prompt that runs without Apply". A reviewed pull request's merge counts
-  // as the captain's for project files only when the app sent it and the
+  // as the person's for project files only when the app sent it and the
   // host put in the version it sent; one where the host put in a later push,
   // and one found already merged, at that version or a later push, wait for
   // Apply. Bounded check: both senders and every answer the host can give,
-  // through the real review merge, change record and captainMergeCommits.
+  // through the real review merge, change record and personMergeCommits.
   it("counts a review merge only when the app sent it and the host put in the version sent", async () => {
     const later = "9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3";
     const senders = [
@@ -616,7 +616,7 @@ describe("reviewed contributor changes", () => {
         const fork = at.tasks
           .changesFor(at.task.id)
           .find((change) => change.handle?.number === review.number);
-        const counted = fork ? captainMergeCommits([fork], fork.repoId) : [];
+        const counted = fork ? personMergeCommits([fork], fork.repoId) : [];
         actual.push(
           !outcome.ok || fork?.receipt?.outcome !== "merged"
             ? `${name}: not merged (${outcome.text})`

@@ -44,7 +44,7 @@ function jsonl(entries: unknown[]): string {
 
 const IMAGE = "A".repeat(4_000);
 
-function crewmateSession(): string {
+function helperSession(): string {
   return jsonl([
     { type: "session", version: 3, id: "s1", timestamp: "2026-08-01T10:00:00.000Z", cwd: "/w" },
     {
@@ -121,7 +121,7 @@ function claudeFrame(uuid: string): Record<string, unknown> {
     cwd: "/w",
     sessionId: "c1",
     version: "2.1.0",
-    gitBranch: "fm/task-1",
+    gitBranch: "heygm/task-1",
     uuid,
     timestamp: "2026-08-01T10:00:00.000Z",
   };
@@ -141,7 +141,7 @@ const IMAGE_COPY = {
 };
 const OUTPUT_COPY = { stdout: OUTPUT, stderr: "", interrupted: false, isImage: false };
 
-/** A crewmate session as the Claude client writes it, one line per content block. */
+/** A helper session as the Claude client writes it, one line per content block. */
 function claudeSessionLines(): string[] {
   const assistant = (uuid: string, content: unknown[], extra: Record<string, unknown> = {}) => ({
     ...claudeFrame(uuid),
@@ -269,7 +269,7 @@ function claudeSessionLines(): string[] {
 /** The authored Claude-format planning session, including a long tool result. */
 const RECORDED_CLAUDE_SESSION = fileURLToPath(
   new URL(
-    "./fixtures/replay/handoff-approval/crewmates/8c300001/sessions/8c300001-235a-429d-a3ec-f812f73b4e00.jsonl",
+    "./fixtures/replay/handoff-approval/helpers/8c300001/sessions/8c300001-235a-429d-a3ec-f812f73b4e00.jsonl",
     import.meta.url,
   ),
 );
@@ -280,29 +280,29 @@ function fixture(): string {
   const closedAt = NOW - 40 * DAY;
   let now = closedAt - 1_000;
   const tasks = new TaskService({ db, now: () => now, strict: true });
-  // WI-11 retired `delivered`/`finish`: a finished crewmate is closed by
+  // WI-11 retired `delivered`/`finish`: a finished helper is closed by
   // landing it, so seed idle then land at the moment that sets its closedDays.
   seedTask(tasks, { id: "old1", title: "Old and done", status: "idle" });
   now = closedAt;
-  tasks.close("old1", { status: "done", reason: "landed", actor: "captain" });
+  tasks.close("old1", { status: "done", reason: "landed", actor: "person" });
   now = NOW - 2 * DAY - 1_000;
   seedTask(tasks, { id: "new1", title: "Recently done", status: "idle" });
   now = NOW - 2 * DAY;
-  tasks.close("new1", { status: "done", reason: "landed", actor: "captain" });
+  tasks.close("new1", { status: "done", reason: "landed", actor: "person" });
   now = NOW - DAY;
   seedTask(tasks, { id: "live1", title: "Still running", status: "idle" });
   db.close();
   for (const id of ["old1", "new1", "live1", "orphan"]) {
-    const dir = join(root, "crewmates", id, "sessions");
+    const dir = join(root, "helpers", id, "sessions");
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "session.jsonl"), crewmateSession());
+    writeFileSync(join(dir, "session.jsonl"), helperSession());
   }
-  const fm = join(root, "firstmate", "sessions");
-  mkdirSync(fm, { recursive: true });
+  const gm = join(root, "gm", "sessions");
+  mkdirSync(gm, { recursive: true });
   writeFileSync(
-    join(fm, "rolling.jsonl"),
+    join(gm, "rolling.jsonl"),
     jsonl([
-      { type: "session", version: 3, id: "fm", timestamp: "2026-08-01T10:00:00.000Z" },
+      { type: "session", version: 3, id: "gm", timestamp: "2026-08-01T10:00:00.000Z" },
       {
         type: "message",
         id: "u1",
@@ -322,7 +322,7 @@ function fixture(): string {
 
 describe("measure-session-footprint (task-system P5)", () => {
   it("puts every byte of a line in exactly one class", () => {
-    const lines = crewmateSession().trim().split("\n");
+    const lines = helperSession().trim().split("\n");
     for (const line of lines) {
       const classes = classifyLine(line);
       const sum = BYTE_CLASSES.reduce((n, key) => n + classes[key], 0);
@@ -384,24 +384,24 @@ describe("measure-session-footprint (task-system P5)", () => {
 
   it("measures a userData: files by session, joined to the record, with the candidate window", () => {
     const dir = fixture();
-    const before = readFileSync(join(dir, "crewmates", "old1", "sessions", "session.jsonl"));
+    const before = readFileSync(join(dir, "helpers", "old1", "sessions", "session.jsonl"));
     const report = measureSessionFootprint({ userDataDir: dir, olderThanDays: 30, now: NOW });
 
     expect(report.database).toBe(true);
     expect(report.totals.files).toBe(5);
-    const file = measureFile(join(dir, "crewmates", "old1", "sessions", "session.jsonl"));
+    const file = measureFile(join(dir, "helpers", "old1", "sessions", "session.jsonl"));
     expect(BYTE_CLASSES.reduce((n, key) => n + file.classes[key], 0)).toBe(file.bytes);
-    expect(report.totals.bytes).toBe(4 * file.bytes + report.singletons.firstmate.bytes);
-    expect(report.singletons.firstmate.classes.compaction).toBe("earlier: meter work".length);
+    expect(report.totals.bytes).toBe(4 * file.bytes + report.singletons.gm.bytes);
+    expect(report.singletons.gm.classes.compaction).toBe("earlier: meter work".length);
     expect(report.singletons.supervision.files).toBe(0);
 
-    expect(report.crewmates.map((c) => [c.taskId, c.status, c.closedDays])).toEqual([
+    expect(report.helpers.map((c) => [c.taskId, c.status, c.closedDays])).toEqual([
       ["live1", "active", null],
       ["new1", "done", 2],
       ["old1", "done", 40],
       ["orphan", "unknown", null],
     ]);
-    expect(report.crewmates[2]?.key).toBe("SCR-1");
+    expect(report.helpers[2]?.key).toBe("SCR-1");
     expect(report.byStatus).toEqual({
       active: { tasks: 1, bytes: file.bytes },
       done: { tasks: 2, bytes: 2 * file.bytes },
@@ -427,9 +427,7 @@ describe("measure-session-footprint (task-system P5)", () => {
     });
     expect(report.candidates.droppable.images).toBe(IMAGE.length);
 
-    expect(readFileSync(join(dir, "crewmates", "old1", "sessions", "session.jsonl"))).toEqual(
-      before,
-    );
+    expect(readFileSync(join(dir, "helpers", "old1", "sessions", "session.jsonl"))).toEqual(before);
     const text = summarize(report);
     expect(text).toContain("candidates (closed >= 30 days): 1 tasks");
     expect(text).toContain("nothing was changed");
@@ -438,12 +436,12 @@ describe("measure-session-footprint (task-system P5)", () => {
 
   it("runs without a database and reports statuses unknown", () => {
     root = scratchDir("heygm-footprint-nodb-");
-    const dir = join(root, "crewmates", "x", "sessions");
+    const dir = join(root, "helpers", "x", "sessions");
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "s.jsonl"), crewmateSession());
+    writeFileSync(join(dir, "s.jsonl"), helperSession());
     const report = measureSessionFootprint({ userDataDir: root, now: NOW });
     expect(report.database).toBe(false);
-    expect(report.crewmates[0]).toMatchObject({ taskId: "x", status: "unknown", key: null });
+    expect(report.helpers[0]).toMatchObject({ taskId: "x", status: "unknown", key: null });
     expect(report.candidates.tasks).toBe(0);
     expect(summarize(report)).toContain("no database found");
   });
@@ -456,10 +454,10 @@ describe("measure-session-footprint (task-system P5)", () => {
       if (withOtherSessions) {
         const supervision = join(dir, "supervision", "sessions");
         mkdirSync(supervision, { recursive: true });
-        writeFileSync(join(supervision, "legacy.jsonl"), crewmateSession());
+        writeFileSync(join(supervision, "legacy.jsonl"), helperSession());
       }
       const baseline = measureSessionFootprint({ userDataDir: dir });
-      const claudeDir = join(dir, "firstmate", "claude");
+      const claudeDir = join(dir, "gm", "claude");
       const store = new SessionRecordStore(claudeDir);
       // The producer mirrors the client's original and writes its served sidecar.
       // The original, outside the session folders, must not be counted again.
@@ -492,27 +490,27 @@ describe("measure-session-footprint (task-system P5)", () => {
       expect(main(["--user-data", dir, "--out", out])).toBe(0);
       const report = JSON.parse(readFileSync(out, "utf8")) as FootprintReport;
 
-      expect(report.singletons.firstmate).toMatchObject({
-        files: baseline.singletons.firstmate.files + 2,
-        bytes: baseline.singletons.firstmate.bytes + addedBytes,
-        lines: baseline.singletons.firstmate.lines + 3,
+      expect(report.singletons.gm).toMatchObject({
+        files: baseline.singletons.gm.files + 2,
+        bytes: baseline.singletons.gm.bytes + addedBytes,
+        lines: baseline.singletons.gm.lines + 3,
       });
       expect(report.totals).toMatchObject({
         files: baseline.totals.files + 2,
         bytes: baseline.totals.bytes + addedBytes,
         lines: baseline.totals.lines + 3,
       });
-      for (const totals of [report.singletons.firstmate, report.totals]) {
+      for (const totals of [report.singletons.gm, report.totals]) {
         expect(BYTE_CLASSES.reduce((sum, key) => sum + totals.classes[key], 0)).toBe(totals.bytes);
       }
       expect(report.singletons.supervision).toEqual(baseline.singletons.supervision);
-      expect(report.crewmates).toEqual(baseline.crewmates);
+      expect(report.helpers).toEqual(baseline.helpers);
       expect(report.byStatus).toEqual(baseline.byStatus);
       expect(report.candidates).toEqual(baseline.candidates);
       expect(report.database).toBe(withOtherSessions);
       const printed = log.mock.calls.map(([text]) => String(text)).join("\n");
       expect(printed).toContain(`${report.totals.files} files, ${report.totals.lines} lines`);
-      expect(printed).toContain(`firstmate ${report.singletons.firstmate.bytes} B`);
+      expect(printed).toContain(`gm ${report.singletons.gm.bytes} B`);
       for (const output of [printed, JSON.stringify(report)]) {
         expect(output).not.toContain("Private café request");
         expect(output).not.toContain("Private reply");

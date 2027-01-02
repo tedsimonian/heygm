@@ -33,10 +33,10 @@ import { APP_COMMAND_TOOL_NAME } from "./names";
 import { SEAT_COMMAND_TABLE, SEAT_COMMANDS, seatCommandWords } from "./seatRegistry";
 
 /**
- * The first mate's one command tool (docs/axi-commands.md, "The first mate's
- * commands"). The first mate has no shell and gets none: this reads a line of
+ * The GM's one command tool (docs/axi-commands.md, "The GM's
+ * commands"). The GM has no shell and gets none: this reads a line of
  * the app's own commands, and each verb runs the typed tool it names through
- * the bridge the crew's commands use - the same flags, help, argument check
+ * the bridge the studio's commands use - the same flags, help, argument check
  * and dispatch - so every check and consent stays in the tool. A line is read
  * whole before any of it runs: one that is not all plain, known and well
  * formed has no effect.
@@ -87,7 +87,7 @@ type Planned =
       params: Record<string, unknown>;
     };
 
-/** "As create_task's short_title.", "As spawn_crewmate's shape.basis.": one field's rule, kept on another's. */
+/** "As create_task's short_title.", "As spawn_helper's shape.basis.": one field's rule, kept on another's. */
 const FIELD_REFERENCE =
   /^(?<label>[a-z_]+: )?As (?<tool>[a-z_]+)(?:'s |\.| )(?<path>[a-z_]+(?:\.[a-z_]+)*)(?<rest>.*)$/gm;
 
@@ -116,7 +116,7 @@ function wholeRules(
     const found = seen.includes(at) ? undefined : fieldRule(held.get(tool ?? ""), path ?? "");
     if (!found) return line;
     const rule = wholeRules(found, held, [...seen, at]);
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     return rest === "." ? `${label}${rule}` : `${line} That field: ${rule}`;
   });
 }
@@ -124,12 +124,12 @@ function wholeRules(
 type DescribedTool = Pick<BoundTool, "name" | "description" | "parameters">;
 
 /**
- * Words a tool's description carries only as a command. A first mate on
+ * Words a tool's description carries only as a command. A GM on
  * commands reads the close command's help at the moment it would close, and
  * without this sentence it closes a finished answer's task while its note is
  * still up, which one on typed tools, served the same wake, does not.
  */
-// i18n-exempt: served to the first mate in English
+// i18n-exempt: served to the GM in English
 const COMMAND_ONLY_WORDS: Readonly<Record<string, string>> = {
   settle_task: "While a task's note is still on the user's screen, leave the task open.",
 };
@@ -182,7 +182,7 @@ function unclosedQuote(line: string, opened: number, apostrophe: number | undefi
     apostrophe === undefined
       ? undefined
       : `${/[A-Za-z]+$/.exec(line.slice(0, apostrophe))?.[0] ?? ""}'${/^[A-Za-z]+/.exec(line.slice(apostrophe + 1))?.[0] ?? ""}`;
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   return [
     `This line has an unterminated quote, so nothing ran: the ${line.charAt(opened)} at character ${opened + 1} opens text that never closes, in ${around(opened)}`,
     ...(word && apostrophe !== undefined
@@ -203,13 +203,13 @@ function planLine(tools: ReadonlyMap<string, BoundTool>, line: string) {
     if (!(error instanceof NotPlainCommand)) throw error;
     if (error.opened !== undefined)
       throw new SeatCommandRefusal(unclosedQuote(line, error.opened, error.apostrophe));
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     throw new SeatCommandRefusal(
       `This line has ${error.message}, so nothing ran. It takes only your app commands, joined by ; or &&, with long text in single quotes or as "$(cat <<'EOF' ... EOF)".`,
     );
   }
   if (commands.length === 0)
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     throw new SeatCommandRefusal("The line is empty, so nothing ran.");
   return commands.map((command) => {
     try {
@@ -217,7 +217,7 @@ function planLine(tools: ReadonlyMap<string, BoundTool>, line: string) {
     } catch (error) {
       const help = error instanceof AxiError ? error.suggestions : [];
       const lines = [error instanceof Error ? error.message : String(error), ...help];
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       if (commands.length > 1) lines.push("Nothing on this line ran.");
       const [named = "", verb] = command.words;
       const unread: SeatCommandStep[] = appToolCommandSpec(named, SEAT_COMMAND_TABLE)
@@ -233,7 +233,7 @@ function planned(tools: ReadonlyMap<string, BoundTool>, { words }: PlainCommand)
   const def = appToolCommandSpec(name, SEAT_COMMAND_TABLE);
   if (!def) {
     const named = seatCommandWords(name);
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     throw new Error(
       named
         ? `${name} is now \`${named}\`.`
@@ -373,20 +373,20 @@ async function runLine(
       : [
           ...answers.map(
             ({ name, output, refusal }) =>
-              // i18n-exempt: served to the first mate in English
+              // i18n-exempt: served to the GM in English
               `[${name}${refusal === undefined ? "" : ", refused"}]\n${output.text}`,
           ),
-          // i18n-exempt: served to the first mate in English
+          // i18n-exempt: served to the GM in English
           ...(stopped
             ? [
-                // i18n-exempt: served to the first mate in English
+                // i18n-exempt: served to the GM in English
                 `Not run, since this line has taken long enough: ${plan
                   .slice(steps.length + skipped)
                   .map((step) => [step.command, step.verb].filter(Boolean).join(" "))
                   .join(", ")}. Run each again once what it needs has answered.`,
               ]
             : []),
-          // i18n-exempt: served to the first mate in English
+          // i18n-exempt: served to the GM in English
           ...(skipped > 0 ? [`${skipped} did not run: && waits on the one before.`] : []),
         ].join("\n\n");
   // A runtime marks a thrown answer as an error, as it did when the tool itself threw.
@@ -401,7 +401,7 @@ async function runLine(
 }
 
 /**
- * The command tool over the first mate's typed `tools`; `heard` hears each one
+ * The command tool over the GM's typed `tools`; `heard` hears each one
  * a line runs. It reaches only the tools a command names.
  */
 export function seatCommandTool(tools: readonly BoundTool[], heard?: SeatToolHeard): BoundTool {
@@ -410,7 +410,7 @@ export function seatCommandTool(tools: readonly BoundTool[], heard?: SeatToolHea
     name: SEAT_COMMAND_TOOL_NAME,
     // i18n-exempt: Pi's label for its own transcript, never shown in the app
     label: "App command",
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     description:
       "Run the app commands your instructions list: one, or several joined by ; or &&. It is no shell: it runs no other program and has no files, pipes or variables. Put text in single quotes, and text that holds them in \"$(cat <<'EOF' ... EOF)\".",
     parameters: Type.Object({ command: Type.String() }),
@@ -422,7 +422,7 @@ export function seatCommandTool(tools: readonly BoundTool[], heard?: SeatToolHea
   }) as unknown as BoundTool;
 }
 
-/** What the first mate is served while its tools are commands. */
+/** What the GM is served while its tools are commands. */
 export type SeatServing = {
   /** The command tool, its answers paged as the client needs, and `read_more`. */
   tools: readonly BoundTool[];
@@ -431,7 +431,7 @@ export type SeatServing = {
 };
 
 /**
- * Serves `tools`, which the first mate would otherwise be served whole and
+ * Serves `tools`, which the GM would otherwise be served whole and
  * unpaged, as the command tool.
  */
 export function seatServing(
@@ -450,15 +450,15 @@ export function seatServing(
 /**
  * The prompt's list of the commands over the held `tools`: each tool's own
  * name, which a saved direction or an older message may still use, the call
- * template of the command that runs it, from the crew's template code over the
+ * template of the command that runs it, from the studio's template code over the
  * tool's spec as its help reads it (`verbCallTemplate`, `seatToolSpec`), and
  * the tool's own description, whole and as its help gives it, and under it
  * each field rule its verb names, its flag and then its sentence (`rulesUnder`,
  * `ruleFlag`, `ruleSentence`).
- * A first mate decides whether to call from the same words a typed tool shows
+ * A GM decides whether to call from the same words a typed tool shows
  * it, so nothing here is written a second time, and only `COMMAND_ONLY_WORDS` is
  * written for commands alone; the words around the list say only how a
- * command is run, the template line in the crew's words.
+ * command is run, the template line in the studio's words.
  */
 export function seatCommandsNote(tools: readonly BoundTool[], dropped?: TemplateDrop[]): string {
   const held = new Map(tools.map((tool) => [tool.name, tool]));
@@ -492,7 +492,7 @@ export function seatCommandsNote(tools: readonly BoundTool[], dropped?: Template
       ];
     }),
   );
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   return [
     `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the call template of the command that runs it, and the tool's own description; a line under it gives a flag's rule a first call needs:`,
     ...lines,

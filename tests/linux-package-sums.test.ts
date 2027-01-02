@@ -15,7 +15,7 @@ import { type CheckEnv, check, damage, parseSums } from "../scripts/linux-packag
 import { loadYamlFile, root, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-2878: run 42292187705's Ubuntu 24.04 container job installed a copy of
+// Run 42292187705's Ubuntu 24.04 container job installed a copy of
 // the Ubuntu package that its download step had cut short while reporting
 // success, and apt failed with "Invalid archive member header". Each check
 // job now compares its copy with the build's own SHA256SUMS before
@@ -358,7 +358,7 @@ describe("the check job's fetch of the Linux packages", () => {
     const steps = checkJob?.steps ?? [];
     // The workflow's own copy of the action (tests/release-workflows-linux-actions.test.ts).
     const fetch = steps.findIndex((step) => step.uses === `./.release-tooling/${ACTION}`);
-    const install = steps.findIndex((step) => step.name === "Install, open and run a crew turn");
+    const install = steps.findIndex((step) => step.name === "Install, open and run a studio turn");
     expect(fetch).toBeGreaterThan(-1);
     expect(fetch).toBeLessThan(install);
     expect(steps.filter((step) => step.uses?.startsWith("actions/download-artifact"))).toEqual([]);

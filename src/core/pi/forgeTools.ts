@@ -18,7 +18,7 @@ import { APPROVAL_REASON_WORDS } from "../prompts/approvalReason";
 import { githubRead } from "../session/githubRead";
 import {
   callWithSignal,
-  crewmateTool,
+  helperTool,
   parseWithZodRefusal,
   stringEnum,
   zodParameter,
@@ -28,19 +28,19 @@ import { cardPictureRoot } from "./cardImages";
 import { stageChangePresentation } from "./changePresentation";
 
 /**
- * The crewmate's pair where the project lives (git integration PR 1.2,
+ * The helper's pair where the project lives (git integration PR 1.2,
  * `docs/forge.md`): `open_change` offers the task's working copy as a
  * proposed change - a pull request on GitHub, a merge request on GitLab, the
  * branch sent up on a plain Git host - and `check_change` reads its checks, which the host then
  * watches until they finish (`../orchestrator/checkWatch.ts`), waking the
- * crewmate on the first failed check and again when they finish, instead
+ * helper on the first failed check and again when they finish, instead
  * of letting it re-read. Both go through the app's
- * own sign-in and the forge seam, so the crewmate needs no program of its
+ * own sign-in and the forge seam, so the helper needs no program of its
  * own to reach the host, and the reading lands on the task's record where
  * the fact strip and the CI round counter read it. Each is one entry of the
- * crewmate tool spec (`../session/tools.ts`), so the Claude client's tool
+ * helper tool spec (`../session/tools.ts`), so the Claude client's tool
  * server serves the same names and descriptions; every rule a Claude
- * crewmate must see lives in the description, which stays under the
+ * helper must see lives in the description, which stays under the
  * client's cap.
  */
 
@@ -53,7 +53,7 @@ export const OPEN_CHANGE_TOOL_DESCRIPTION = [
   "body replaces the description and is read back. Saved-story replacement preserves surrounding text (edit with around).",
 ].join(" ");
 
-/** The around parameter's own words: no app tool describes a nested field, so from and to are explained here (INF-497). */
+/** The around parameter's own words: no app tool describes a nested field, so from and to are explained here. */
 export const OPEN_CHANGE_AROUND_DESCRIPTION = [
   "Edit one passage around this task's saved story on its open PR/MR, not the story; pass the newest presentation revision.",
   "from is the exact passage, found once above or below the story; to replaces it.",
@@ -66,7 +66,7 @@ export const CHECK_CHANGE_TOOL_DESCRIPTION = [
   "Judge readiness, flakes, settlement and when to stop from your delivery guidance, not a host count. Raw readings never settle a repair.",
   "Empty or all-skipped hosted readings stay pending. absentChecks records positive no-CI evidence from trusted default-branch policy and local gate (with pull or on your PR; time, history or missing workflows prove nothing).",
   "The app wakes you on first failure and completion of watched checks; end your turn (no watchable checks means no wake).",
-  "conflictRepair and captainGuidance grant no fresh merge consent.",
+  "conflictRepair and personGuidance grant no fresh merge consent.",
   "A merge past branch rules names its review on a card without presentation; a saved-story merge card gives presentation and omits review (pull selected it); otherwise put pull's review id in the merge effect (after closes or continues the task).",
 ].join(" ");
 
@@ -79,14 +79,14 @@ export const REBUILD_DECLARATION_DESCRIPTION = [
 /**
  * The batch parameter's own words. What each answer means, and what follows
  * it, is the batch-repair skill's, which the repair task's brief names and
- * its crewmate reads before declaring (docs/forge.md, "Batches of your own").
+ * its helper reads before declaring (docs/forge.md, "Batches of your own").
  */
 export const BATCH_DECLARATION_DESCRIPTION =
   "From the task repairing a held batch in your project, declared as the batch-repair skill says, which you read first.";
 
 /**
  * The declaration parameter's own words: the answer to the host's own merge
- * queue a Claude crewmate must see is here.
+ * queue a Claude helper must see is here.
  */
 export const REMOVAL_ANSWER_DESCRIPTION = [
   "verdict answered: the host's merge queue removed headSha, your pull request's current version, without merging it, and you judged nothing is left to change there.",
@@ -95,7 +95,7 @@ export const REMOVAL_ANSWER_DESCRIPTION = [
   "A version with something left to fix gets the fix, never an answer.",
 ].join(" ");
 
-/** The conflictRepair parameter's own words: the rule a Claude crewmate must see is here. */
+/** The conflictRepair parameter's own words: the rule a Claude helper must see is here. */
 export const CONFLICT_REPAIR_DESCRIPTION = [
   "After a refused merge click, declare the repair before another review. Kept merge approval and Careful approval history are separate; history alone lets you declare a same-change repair but never merges it.",
   "fromHead is the approved head or last accepted repair; toHead the pushed head (or committed head for local work); newBase the target branch commit (or, when built on another task's approved version, its newest approved version).",
@@ -103,15 +103,15 @@ export const CONFLICT_REPAIR_DESCRIPTION = [
   "changedPaths lists every path differing from the approved change. Few lines or only conflicted files is not proof: compare behavior.",
 ].join(" ");
 
-/** The captainGuidance parameter's own words: the rule a Claude crewmate must see is here. */
-export const CAPTAIN_GUIDANCE_DESCRIPTION = [
+/** The personGuidance parameter's own words: the rule a Claude helper must see is here. */
+export const PERSON_GUIDANCE_DESCRIPTION = [
   "New user words while merge approval is kept hold the merge until you declare their impact.",
   "mark is the newest message number you read; unread marks stay held.",
   "none keeps the approved work and merge; changed-work ends approval: do the work and show a new merge card.",
   "evidence says why.",
 ].join(" ");
 
-/** The skipRules parameter's own words: the rule a Claude crewmate must see is here (FI3-1571 piece 2). */
+/** The skipRules parameter's own words: the rule a Claude helper must see is here. */
 export const SKIP_RULES_DESCRIPTION = [
   "With pull, prepare a GitHub merge past branch rules your sign-in may skip, failed checks included: headSha is the version read; method squash.",
   "It needs your exact-version judgment; the host verifies what it would skip.",
@@ -119,21 +119,21 @@ export const SKIP_RULES_DESCRIPTION = [
 ].join(" ");
 
 /**
- * The story parameter's own words (INF-733): the relationships
+ * The story parameter's own words: the relationships
  * `evidenceRelations` and `ChangePresentations.prepare` refuse are in no
  * schema, so they are said here, beside the commit-id pattern the served
  * schema also declares and the item counts it leaves to the parse
  * (`zodParameter`).
  */
 /**
- * INF-2796: the steps the merge card draws and the merge files, said where
- * a crewmate writes them; the card draws them, so no prose repeats them.
+ * The steps the merge card draws and the merge files, said where
+ * a helper writes them; the card draws them, so no prose repeats them.
  */
 export const AFTER_MERGE_STORY_RULE =
-  "Optional afterMerge: work started once this merges, not repeated in prose; task: an unstarted task's key; doer firstmate for a change in the app itself (Automation, settings, directions): it files a task assigned to the GM, which may name blockedBy. When shipping a slice, holds names tasks waiting on yours (tasks key, blocked tasks) that still need the step's work: they wait for the step, not this merge. uses names what a step needs the user's yes to use (resource, check, possible cost or change): their merge click allows it, so the step does not ask again; a merge the app makes alone allows nothing.";
+  "Optional afterMerge: work started once this merges, not repeated in prose; task: an unstarted task's key; doer gm for a change in the app itself (Automation, settings, directions): it files a task assigned to the GM, which may name blockedBy. When shipping a slice, holds names tasks waiting on yours (tasks key, blocked tasks) that still need the step's work: they wait for the step, not this merge. uses names what a step needs the user's yes to use (resource, check, possible cost or change): their merge click allows it, so the step does not ask again; a merge the app makes alone allows nothing.";
 
 /**
- * INF-3749's free-form part, as the captain amended it: "a freeform
+ * An earlier task's free-form part, as the person amended it: "a freeform
  * expression of what changed" that replaces the structured What changed on
  * the card and "follow[s] the picture-first principle as well".
  */
@@ -141,7 +141,7 @@ export const WHAT_CHANGED_PART_RULE =
   "Optional whatChangedPart names an HTML file in your card body folder drawn under What changed on the merge card (PR keeps bullets): lead with a figure/picture per change and one sentence beside each, rest in <details>, no question or button.";
 
 /**
- * INF-7850's merge-card-files part: the story, not the card call, names the
+ * An earlier task's merge-card-files part: the story, not the card call, names the
  * files its merge card offers, so the saved story stays the card's one source.
  */
 export const STORY_FILES_RULE =
@@ -168,7 +168,7 @@ export function prepareChangeStoryDescription(mode?: AppToolWordsMode): string {
 export const PREPARE_CHANGE_STORY_DESCRIPTION = prepareChangeStoryDescription("tools");
 
 export function prepareChangeToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: "prepare_change",
     label: "Prepare change story",
     description:
@@ -202,7 +202,7 @@ export function prepareChangeToolFor(mode?: AppToolWordsMode) {
 export const PREPARE_CHANGE_TOOL = prepareChangeToolFor("tools");
 
 export function openChangeToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: OPEN_CHANGE_TOOL_NAME,
     label: "Open change",
     description: OPEN_CHANGE_TOOL_DESCRIPTION,
@@ -272,7 +272,7 @@ export const OPEN_CHANGE_TOOL = openChangeToolFor("tools");
 
 export const SHOW_MERGE_CARD_TOOL_NAME = "show_merge_card";
 
-/** show_merge_card's own words (INF-3717 piece 2): every rule a Claude crewmate needs is here. */
+/** show_merge_card's own words: every rule a Claude helper needs is here. */
 export function showMergeCardToolDescription(mode?: AppToolWordsMode): string {
   return [
     "Show your merge card in one call after committing. Pass story for new/changed words; omit to use the newest.",
@@ -284,7 +284,7 @@ export function showMergeCardToolDescription(mode?: AppToolWordsMode): string {
 }
 
 export function showMergeCardToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: SHOW_MERGE_CARD_TOOL_NAME,
     label: "Show merge card",
     description: showMergeCardToolDescription(mode),
@@ -384,7 +384,7 @@ export function showMergeCardToolFor(mode?: AppToolWordsMode) {
 
 export const SHOW_MERGE_CARD_TOOL = showMergeCardToolFor("tools");
 
-export const CHECK_CHANGE_TOOL = crewmateTool({
+export const CHECK_CHANGE_TOOL = helperTool({
   name: CHECK_CHANGE_TOOL_NAME,
   label: "Check change",
   description: CHECK_CHANGE_TOOL_DESCRIPTION,
@@ -471,14 +471,14 @@ export const CHECK_CHANGE_TOOL = crewmateTool({
         { description: CONFLICT_REPAIR_DESCRIPTION },
       ),
     ),
-    captainGuidance: Type.Optional(
+    personGuidance: Type.Optional(
       Type.Object(
         {
           mark: Type.Integer({ minimum: 1 }),
           impact: stringEnum([...MERGE_GUIDANCE_IMPACTS]),
           evidence: Type.String(),
         },
-        { description: CAPTAIN_GUIDANCE_DESCRIPTION },
+        { description: PERSON_GUIDANCE_DESCRIPTION },
       ),
     ),
     pull: Type.Optional(
@@ -534,7 +534,7 @@ export const CHECK_CHANGE_TOOL = crewmateTool({
 });
 
 export function readWorkflowToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: "read_workflow",
     label: "Read workflow evidence",
     description: [
@@ -581,7 +581,7 @@ export function readWorkflowToolFor(mode?: AppToolWordsMode) {
 export const READ_WORKFLOW_TOOL = readWorkflowToolFor("tools");
 
 export function downloadArtifactToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: "download_artifact",
     label: "Download workflow artifact",
     description: [
@@ -631,7 +631,7 @@ function githubWriteScope(mode?: AppToolWordsMode): string {
   return `Your project's paths are ${appTool("github_read", mode)}'s. A shipping task sends writes at once, including workflows, other branches, settings and permissions; an answer task sends only run starts and reruns. Merges and default-branch moves or deletion are refused: use ${appTool("check_change", mode)} pull and your merge card. Other writes (another project, account, organization, or a task without a project API) ask the user on the app's approval card with your reason, under the same yeses as an integration's write: give reason, emit no card of your own, and hear the answer once. A yes named in allowance where that parameter allows it sends it once with no card. A write the answer says was kept with an ask id waits on an ${appTool("emit_card", mode)} action with {kind: request_write, ask}, beside Not now.`;
 }
 
-export const GITHUB_READ_TOOL = crewmateTool({
+export const GITHUB_READ_TOOL = helperTool({
   name: "github_read",
   label: "Read where the project lives",
   description: `Read where your project lives with GET or HEAD - GitHub's API, or GitLab's or Bitbucket's on a project there. ${GITHUB_READ_SCOPE} ${GITLAB_READ_SCOPE} ${BITBUCKET_READ_SCOPE} ${GITHUB_GATEWAY_RULES} Oversized answers are refused, a list cut to the largest page that fits.`,
@@ -656,7 +656,7 @@ export const GITHUB_READ_TOOL = crewmateTool({
 });
 
 export function githubWriteToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: "github_write",
     label: "Write where the project lives",
     description: `Change data where your project lives (GitHub, GitLab or Bitbucket) with POST, PATCH, PUT or DELETE, and never act beyond your task. ${githubWriteScope(mode)} The ${appTool("github_read", mode)} connection's path, format and limit rules apply here. body is JSON text; file sends a release file. Send "return_run_details":true yourself in a GitHub workflow dispatch; the app adds nothing. Acceptance is not passing checks: confirm the run's head_sha. Reserve a flake rerun with ${appTool("check_change", mode)} first. An unclear write is never replayed. Shared validation effects need validationEffect and exact prior consent.`,

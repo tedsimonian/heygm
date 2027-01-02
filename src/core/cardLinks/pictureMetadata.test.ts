@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { withoutMetadata } from "./pictureMetadata";
 
 /**
- * A shared card's pictures lose their hidden metadata (INF-14427's plan, part 3: "pictures lose hidden metadata").
+ * A shared card's pictures lose their hidden metadata (a plan, part 3: "pictures lose hidden metadata").
  * The fixtures are a macOS screenshot, which carries Exif and an XMP text chunk, and the JPEG macOS's own converter
  * made from it, which carries Exif and a Photoshop segment beside JFIF and a color profile. The phone photos are the
  * screenshot written by macOS's ImageIO as an iPhone writes one - turned sideways (orientation 6), with its make, model

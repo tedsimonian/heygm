@@ -8,7 +8,7 @@ import {
 import { ContextDelivery, type ContextSection } from "./contextDelivery";
 
 /**
- * INF-16813's approved plan, part 2, the rule to check in every case: "a
+ * An approved plan, part 2, the rule to check in every case: "a
  * changes block is sent only on top of a context the same conversation has
  * read". Reopening the same conversation keeps what it read; a new
  * conversation, a fold, a rewrite of its transcript and an app restart do not.
@@ -19,7 +19,7 @@ import { ContextDelivery, type ContextSection } from "./contextDelivery";
  * context sent, reading it on top of that knowledge must give the facts as
  * they stand.
  *
- * INF-16820 adds the part on what follows a fold: only the complete context
+ * An earlier task adds the part on what follows a fold: only the complete context
  * after a fold says rows as lines, and a new conversation, a rewritten one
  * and a restart still get every row whole.
  */
@@ -27,21 +27,21 @@ import { ContextDelivery, type ContextSection } from "./contextDelivery";
 const BOUND = 6;
 
 type Fields = { v: number; w?: number };
-type Facts = { crew: Record<string, Fields>; quota?: number; quotaNamed: boolean };
+type Facts = { studio: Record<string, Fields>; quota?: number; quotaNamed: boolean };
 
 const FACTS: Facts[] = [
-  { crew: {}, quotaNamed: true },
-  { crew: { a: { v: 0, w: 0 } }, quota: 0, quotaNamed: true },
+  { studio: {}, quotaNamed: true },
+  { studio: { a: { v: 0, w: 0 } }, quota: 0, quotaNamed: true },
   // Row a keeps v and loses w, so its change carries w alone.
-  { crew: { a: { v: 0 }, b: { v: 1 } }, quota: 1, quotaNamed: true },
+  { studio: { a: { v: 0 }, b: { v: 1 } }, quota: 1, quotaNamed: true },
   // The quota section not named at all, as when a section leaves the context.
-  { crew: { b: { v: 0 } }, quotaNamed: false },
+  { studio: { b: { v: 0 } }, quotaNamed: false },
 ];
 
 const SHAPE: ContextShape = {
-  ids: { crew: "id" },
+  ids: { studio: "id" },
   rolling: [],
-  lines: { crew: "crew_lines" },
+  lines: { studio: "studio_lines" },
   turnOnly: ["delivery"],
 };
 
@@ -59,30 +59,30 @@ type Event = (typeof EVENTS)[number];
 
 type Row = { id: string } & Record<string, unknown>;
 
-function crewRows(facts: Facts): Row[] {
-  return Object.entries(facts.crew).map(([id, fields]) => ({ id, ...fields }));
+function studioRows(facts: Facts): Row[] {
+  return Object.entries(facts.studio).map(([id, fields]) => ({ id, ...fields }));
 }
 
 function sections(facts: Facts): Record<string, ContextSection> {
-  const crew: ContextSection = {
+  const studio: ContextSection = {
     kind: "rows",
-    lines: "crew_lines",
+    lines: "studio_lines",
     // A row whose v is 0 is quiet, so a compact context says it as a line.
-    rows: crewRows(facts).map((value) => ({
+    rows: studioRows(facts).map((value) => ({
       id: value.id,
       value,
       ...(value.v === 0 ? { line: value } : {}),
     })),
   };
-  return facts.quotaNamed ? { crew, quota: { kind: "whole", value: facts.quota } } : { crew };
+  return facts.quotaNamed ? { studio, quota: { kind: "whole", value: facts.quota } } : { studio };
 }
 
-/** Row and field order is no fact, and a crew section not held is an empty one. */
+/** Row and field order is no fact, and a studio section not held is an empty one. */
 function same(held: HeldContext): string {
-  const crew = [...((held.crew ?? []) as Row[]), ...((held.crew_lines ?? []) as Row[])]
+  const studio = [...((held.studio ?? []) as Row[]), ...((held.studio_lines ?? []) as Row[])]
     .map((row) => Object.entries(row).sort(([a], [b]) => a.localeCompare(b)))
     .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  return JSON.stringify({ crew, quota: held.quota ?? null });
+  return JSON.stringify({ studio, quota: held.quota ?? null });
 }
 
 type Sent = { text: string; complete: boolean; context: HeldContext };
@@ -111,15 +111,15 @@ function run(order: readonly Event[]): string | undefined {
         const context = { delivery: complete ? "complete" : "changes", ...payload };
         delivery.offer(text, offer);
         delivery.expect(text);
-        const quiet = Object.values(facts.crew).some((row) => row.v === 0);
-        const compact = "crew_lines" in payload;
+        const quiet = Object.values(facts.studio).some((row) => row.v === 0);
+        const compact = "studio_lines" in payload;
         if (compact !== (complete && folded && quiet))
           return `${at}: ${compact ? "lines went where rows go whole" : "a quiet row went whole after a fold"}`;
         const base = knowledge.get(attached);
         if (!complete && base === undefined)
           return `${at}: a changes block went to ${attached}, which has read no context to build on`;
         const after = same(readContext(base ?? {}, context, SHAPE));
-        const now = same({ crew: crewRows(facts), quota: facts.quota });
+        const now = same({ studio: studioRows(facts), quota: facts.quota });
         if (after !== now) return `${at}: reading the block gives ${after}, not ${now}`;
         inFlight.push({ text, complete, context });
         break;
@@ -184,7 +184,7 @@ function* orders(length: number): Generator<Event[]> {
   for (const head of orders(length - 1)) for (const event of EVENTS) yield [...head, event];
 }
 
-describe("context delivery across reopens (INF-16813 part 2)", () => {
+describe("context delivery across reopens", () => {
   it(`sends changes only on top of what the same conversation read, in every order of ${BOUND} events`, () => {
     let cases = 0;
     for (const order of orders(BOUND)) {

@@ -1,27 +1,27 @@
 /**
- * INF-16413: on a long record the idle pass's next-move check read each
+ * On a long record the idle pass's next-move check read each
  * open part's start go, links, live parts and stop line one task at a time:
- * 714 main-thread stalls, 58 s in all, in 33 hours on the captain's computer. The
+ * 714 main-thread stalls, 58 s in all, in 33 hours on the person's computer. The
  * pass reads them ahead, one statement per kind, but a write earlier in the
- * pass, such as an idle crewmate's nudge, cleared what it read. Each case
- * drives a real CrewSupervisor through the crew harness and counts the
+ * pass, such as an idle helper's nudge, cleared what it read. Each case
+ * drives a real StudioSupervisor through the studio harness and counts the
  * statements SQLite ran.
  */
 
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { idleLadderHarness } from "../../../tests/helpers/idleLadderHarness";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 import { STALL_WAKE_MS } from "./idleLadder";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the idle pass's reads of open parts", () => {
   const { stopped } = idleLadderHarness();
 
   /**
-   * An idle crewmate due its nudge, and begun work with `parts` parts filed
+   * An idle helper due its nudge, and begun work with `parts` parts filed
    * on request just now, so the check reads them all and none has settled.
    */
   async function world(parts: number) {
@@ -85,7 +85,7 @@ describe("the idle pass's reads of open parts", () => {
         source,
         runs: fewRuns.get(source) ?? 0,
       });
-    // Every part was one the check reads: once settled, each is news to the first mate.
+    // Every part was one the check reads: once settled, each is news to the GM.
     await many.at(many.filed - many.idleSince + STALL_WAKE_MS);
     expect(
       many.sorts

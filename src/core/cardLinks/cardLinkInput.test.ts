@@ -20,7 +20,7 @@ import { CardLinks } from "./cardLinks";
 import { ShareServiceClient } from "./shareService";
 
 /**
- * INF-14427's plan, part share-input: the author sees, in the app, the votes and notes people left on a shared card's
+ * A plan, part share-input: the author sees, in the app, the votes and notes people left on a shared card's
  * page. These run the real reader against the share service's stand-in over real HTTP and WebSockets, with a viewer
  * voting and writing as the share page does.
  */
@@ -31,10 +31,10 @@ const cardOf = (body: string): Card =>
   cardSchema.parse({
     id: "card-reading-list",
     status: "ready",
-    author: "crewmate",
+    author: "helper",
     priority: 10,
     title: "How the reading list runs",
-    meta: "crewmate",
+    meta: "helper",
     body,
     actions: [
       { id: "start", label: "Start the list" },
@@ -63,7 +63,7 @@ beforeAll(async () => {
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  keys = mkdtempSync(join(tmpdir(), "inf-share-input-"));
+  keys = mkdtempSync(join(tmpdir(), "gm-share-input-"));
 });
 
 afterEach(() => {
@@ -78,7 +78,7 @@ afterAll(async () => {
   await new Promise((done) => server.close(done));
 });
 
-/** The author's side as the first mate's computer starts it, with each counts push recorded. */
+/** The author's side as the GM's computer starts it, with each counts push recorded. */
 function author(
   cardBody: { current: string },
   fetcher: typeof fetch = fetch,
@@ -130,7 +130,7 @@ function author(
   /**
    * Resolves at the first counts push that passes, or fails after two seconds, the plan's bound for a vote to show.
    * A push made before the call counts: the reader's read can land before the page's own answer reaches the test, and
-   * a wait for only the next push then waits for one that never comes (INF-15654).
+   * a wait for only the next push then waits for one that never comes.
    */
   const until = (test: (counts: CardLinkInputCounts) => boolean) =>
     new Promise<void>((resolve, reject) => {
@@ -301,7 +301,7 @@ describe("what came in from a card's link", () => {
     expect(input.now.map((note) => [note.text, note.live])).toEqual([["Fiction first", false]]);
   });
 
-  // The review of INF-14513: a JSON ping is no message the service takes, so it woke and billed the link, came back as
+  // The review of an earlier task: a JSON ping is no message the service takes, so it woke and billed the link, came back as
   // an error and set off a read of every item each 30 s. The service's runtime answers the bare text ping itself.
   it("keeps the owner connection alive with a ping the service answers, and the answer reads nothing", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });

@@ -14,14 +14,14 @@ import type { ModelCheck } from "./modelCheck";
 import type { PersonalSnapshot } from "./personal/manifest";
 import type { PrivateSiteChange, PrivateSitesView } from "./privateSites";
 import type { SecretsView } from "./secrets";
-import { runsForAnotherFirstmate } from "./sshConnection";
+import { runsForAnotherGm } from "./sshConnection";
 import type { StandbyViews } from "./standby";
 import { type UpdateStatus, updateChannelSchema } from "./update";
 import { withOptional } from "./withOptional";
 import { type WorkHours, workHoursText } from "./workHours";
 
 /**
- * Settings' one-off acts and undos the first mate runs too
+ * Settings' one-off acts and undos the GM runs too
  * (docs/primitives/app-actions.md, "Acts"): each is the button's own request, and
  * its trail is the act it did (`trailOf`), never a value compared before and
  * after, since an act like Check for updates leaves none.
@@ -52,14 +52,14 @@ function deviceOf(current: unknown, id: unknown): DeviceView | undefined {
   return (current as DeviceView[] | null)?.find((device) => device.id === id);
 }
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
-/** A 24-hour time of day as the first mate gives it, such as 02:00 or 22:30. */
+/** A 24-hour time of day as the GM gives it, such as 02:00 or 22:30. */
 const clockSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const minuteOf = (clock: string) => Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3));
 
 /**
- * A computer's hours as the first mate gives them (`device-hours`), as the
+ * A computer's hours as the GM gives them (`device-hours`), as the
  * saved setting keeps them: weekday numbers, minutes after midnight, and
- * the captain's own zone when none is given.
+ * the person's own zone when none is given.
  */
 function hoursRequest(hours: unknown): WorkHours | null {
   if (!hours) return null;
@@ -77,10 +77,10 @@ function hoursRequest(hours: unknown): WorkHours | null {
   };
 }
 
-/** Why Restart is not offered for a computer now, for the first mate (`device-restart`). */
+/** Why Restart is not offered for a computer now, for the GM (`device-restart`). */
 function restartNotOf(device: DeviceView, route: DeviceRestartRoute | null): string {
   if (!deviceRunsWork(device.kind)) return "no-work";
-  if (runsForAnotherFirstmate(device.ssh)) return "other-firstmate";
+  if (runsForAnotherGm(device.ssh)) return "other-gm";
   return route ? "busy" : "out-of-reach";
 }
 function okText(result: unknown): Record<string, unknown> {
@@ -93,10 +93,10 @@ export const settingsActs = {
     fields: ["stable", "alpha"],
     area: "general",
     tier: "asked",
-    change: "inf:update:channel",
-    current: "inf:update:status",
+    change: "gm:update:channel",
+    current: "gm:update:status",
     value: z.strictObject({ channel: updateChannelSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Which releases this app updates to, stable or alpha, when asked: alpha brings new things sooner and less tested. Only where this app chooses its own channel (choosable true).",
     toRequest: (v) => [v.channel],
     readValue: (current) => ({
@@ -108,10 +108,10 @@ export const settingsActs = {
   "update-check": {
     area: "general",
     tier: "asked",
-    change: "inf:update:check",
-    current: "inf:update:status",
+    change: "gm:update:check",
+    current: "gm:update:status",
     value: z.strictObject({}),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Check for updates now, as Settings' Check for updates does, when asked: answers the newest version and whether it is newer than this one.",
     toRequest: () => [],
     readValue: (current) => ({
@@ -142,10 +142,10 @@ export const settingsActs = {
   "models-check": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:check",
-    current: "inf:accounts:list",
+    change: "gm:models:check",
+    current: "gm:accounts:list",
     value: z.strictObject({ accountId: idSchema, deviceId: idSchema.optional() }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check). For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id, and that computer reads the list there. A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog HeyGM runs from was published (catalogAt), cannotRun: models a Codex account offers that this catalog cannot run yet, and failsWithChatGpt: models a Codex account offers that never run with a ChatGPT account, so no newer catalog brings them. When a model is missing, name the one of these that holds it back. If none does and the answer carries catalogAt without cannotRun, the check did not compare the list with the catalog, so say it cannot tell whether the account's list or the catalog (published catalogAt) leaves the model out; otherwise say the account's list does not offer it.",
     toRequest: (v) => withOptional([v.accountId], v.deviceId),
     readValue: (current) => ({
@@ -193,10 +193,10 @@ export const settingsActs = {
   "inbox-link": {
     area: "integrations",
     tier: "asked",
-    change: "inf:integrations:inbox-link",
-    current: "inf:integrations:list",
+    change: "gm:integrations:inbox-link",
+    current: "gm:integrations:list",
     value: z.strictObject({}),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Make the HeyGM command's short name, as Settings → Games and tools' link button does, when asked: only while its link is offered.",
     toRequest: () => [],
     readValue: (current) => ({
@@ -209,10 +209,10 @@ export const settingsActs = {
   "panel-retry": {
     area: "panels",
     tier: "own-words",
-    change: "inf:plugins:retry",
-    current: "inf:plugins:personal:list",
+    change: "gm:plugins:retry",
+    current: "gm:plugins:personal:list",
     value: z.strictObject({ surface: idSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Start a panel's background work again after the app stopped it, as its Retry does, in the user's own words: name the panel by its id from this action's current value.",
     toRequest: (v) => [v.surface],
     readValue: (current) => ({
@@ -227,14 +227,14 @@ export const settingsActs = {
   "panel-ask-again": {
     area: "panels",
     tier: "asked",
-    change: "inf:plugins:ask-again",
-    current: "inf:plugins:personal:list",
+    change: "gm:plugins:ask-again",
+    current: "gm:plugins:personal:list",
     value: z.strictObject({
       surface: idSchema,
       integration: z.string().min(1).max(200),
       action: z.string().min(1).max(200),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Ask again for a panel's integration call that waits on the user or that the user turned down, as its Ask again does, when asked: the approval card shows again.",
     toRequest: (v) => [v.surface, v.integration, v.action],
     readValue: (current) => ({
@@ -256,17 +256,17 @@ export const settingsActs = {
     fields: ["id", "on"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:decisions:use:set",
-    current: "inf:settings:decisions",
+    change: "gm:decisions:use:set",
+    current: "gm:settings:decisions",
     value: z.strictObject({ use: z.string().min(1).max(200) }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Turn off one way the app asks a decision model, by its use id, when asked. Turning one on stays with the user in Settings, since it may need the user's approval.",
     toRequest: (v) => [{ id: v.use, on: false }],
     refuses: (args) => {
       const [request] = args as [Record<string, unknown> | undefined];
       return request?.on === false && request.approve === undefined && request.agreed === undefined
         ? null
-        : // i18n-exempt: served to the first mate, a model, never shown
+        : // i18n-exempt: served to the GM, a model, never shown
           "Turning a decision model use on stays with the user in Settings.";
     },
     readValue: (current) => ({
@@ -283,10 +283,10 @@ export const settingsActs = {
   "private-site-remove": {
     area: "integrations",
     tier: "own-words",
-    change: "inf:browser:private-sites:remove",
-    current: "inf:browser:private-sites",
+    change: "gm:browser:private-sites:remove",
+    current: "gm:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Take a private site off Settings → Games and tools → Private sites, in the user's own words: task browsers stop reaching it.",
     toRequest: (v) => [v.site],
     readValue: (current) => ({ privateSites: (current as PrivateSitesView).sites }),
@@ -303,20 +303,20 @@ export const settingsActs = {
     done: (v) => `removed ${String(v.site)} from private sites`,
   },
   "secret-end-read": {
-    // One variant of Settings' secret request; every other stays the captain's (`refuses`).
+    // One variant of Settings' secret request; every other stays the person's (`refuses`).
     fields: ["kind", "kind=end-read", "id"],
     area: "general",
     tier: "own-words",
-    change: "inf:secrets:action",
-    current: "inf:secrets:view",
+    change: "gm:secrets:action",
+    current: "gm:secrets:view",
     value: z.strictObject({ id: z.string().min(1).max(200) }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "End a temporary permission to read secrets before it runs out, as its End now does, in the user's own words: name it by its id from this action's current value.",
     toRequest: (v) => [{ kind: "end-read", id: v.id }],
     refuses: (args) =>
       (args[0] as { kind?: unknown } | undefined)?.kind === "end-read"
         ? null
-        : // i18n-exempt: served to the first mate, a model, never shown
+        : // i18n-exempt: served to the GM, a model, never shown
           "Every secret action but ending a read stays with the user.",
     readValue: (current) => ({
       reads: (current as SecretsView).reads.map(({ id, label, destination, expires }) => ({
@@ -326,7 +326,7 @@ export const settingsActs = {
         expires,
       })),
     }),
-    // The other secret actions are the captain's own and leave no line of this one's.
+    // The other secret actions are the person's own and leave no line of this one's.
     trailOf: (args, _result, before) => {
       const [request] = args as [{ kind: string; id?: string }];
       if (request.kind !== "end-read") return null;
@@ -341,13 +341,13 @@ export const settingsActs = {
   "device-rename": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:rename",
-    current: "inf:devices:list",
+    change: "gm:devices:rename",
+    current: "gm:devices:list",
     value: z.strictObject({
       deviceId: z.string().min(1).max(64),
       name: z.string().max(64).nullable(),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: `Rename a device, or ${HERE.this} with deviceId "this", when the user asks: every place then shows the name, and its own name still selects it. Pass deviceId from app_state; name null goes back to its own name. A name another device shows or answers to is refused.`,
     toRequest: (v) => [v.deviceId, chosenName(v.name)],
     readValue: devicesBrief,
@@ -372,12 +372,12 @@ export const settingsActs = {
     },
   },
   // The hours a computer takes work the app places on its own
-  // (docs/devices.md, "Work hours"), from the captain's words in any form.
+  // (docs/devices.md, "Work hours"), from the person's words in any form.
   "device-hours": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:set-hours",
-    current: "inf:devices:hours",
+    change: "gm:devices:set-hours",
+    current: "gm:devices:hours",
     value: z.strictObject({
       deviceId: z.string().min(1).max(64),
       hours: z
@@ -396,13 +396,13 @@ export const settingsActs = {
         })
         .nullable(),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: `Set the hours a computer takes work Automatic places, or ${HERE.this}'s with deviceId "this", whenever the user says when a computer should take work, in any words: windows of weekdays with from and to 24-hour times, a to before its from running past midnight, in the user's zone unless they name another; hours null is any time. The app itself keeps Automatic work off a computer outside its hours, whichever decision model answers; work the user names a computer for, and Start now, ignore them. For hours, save no standing direction, since nothing reads work hours in one: set those a kept direction gives here and offer it reworded without them; never pin a task with runs_on or keep one in a line.`,
     toRequest: (v) => [v.deviceId, hoursRequest(v.hours)],
     readValue: (current) => {
       const { own, devices } = current as { own?: WorkHours; devices: DeviceView[] };
       return {
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         this: own ? workHoursText(own) : "any time",
         ...devicesBrief(devices),
       };
@@ -443,10 +443,10 @@ export const settingsActs = {
   "device-keep": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:keep",
-    current: "inf:devices:list",
+    change: "gm:devices:keep",
+    current: "gm:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Keep a computer that waits to be removed once it is back (removal when-back), as its Keep it does, when asked: it stays on the list.",
     toRequest: (v) => [v.deviceId],
     readValue: devicesBrief,
@@ -457,10 +457,10 @@ export const settingsActs = {
   "home-move-cancel": {
     area: "general",
     tier: "asked",
-    change: "inf:home-move:cancel",
-    current: "inf:app:healthcheck",
+    change: "gm:home-move:cancel",
+    current: "gm:app:healthcheck",
     value: z.strictObject({}),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Cancel moving the GM to another computer while the move runs, as its Cancel does, when asked: answers whether it stopped and what stays where.",
     toRequest: () => [],
     readValue: () => ({}),
@@ -471,14 +471,14 @@ export const settingsActs = {
   "copy-stop": {
     area: "general",
     tier: "asked",
-    change: "inf:standby:name",
-    current: "inf:standby:list",
+    change: "gm:standby:name",
+    current: "gm:standby:list",
     value: z.strictObject({ deviceId: idSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Stop keeping a copy of the record on a computer, as turning off its Can run your GM does, when asked. A computer whose Can control and Can take work are both off keeps its copy: removing it is device-remove. Starting one is standby-keep's card.",
     toRequest: (v) => [v.deviceId, false],
     refuses: (args) =>
-      // i18n-exempt: served to the first mate, a model, never shown
+      // i18n-exempt: served to the GM, a model, never shown
       args[1] === false
         ? null
         : "Starting to keep a copy stays with the user: standby-keep puts up the card they press.",
@@ -501,10 +501,10 @@ export const settingsActs = {
   "device-fix-work": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:fix-work",
-    current: "inf:devices:list",
+    change: "gm:devices:fix-work",
+    current: "gm:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Ask a Mac whose work has not finished setting up (workSetup) to set it up again, as its Fix it does, when asked: only while its window is connected.",
     toRequest: (v) => [v.deviceId],
     readValue: devicesBrief,
@@ -518,10 +518,10 @@ export const settingsActs = {
   "device-try-again": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:try-again",
-    current: "inf:devices:list",
+    change: "gm:devices:try-again",
+    current: "gm:devices:list",
     value: z.strictObject({ deviceId: idSchema.optional() }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Try this computer's own SSH connection to a computer added by its address again now, as its Try again does, when asked; with no deviceId, every one it stopped trying.",
     toRequest: (v) => (v.deviceId === undefined ? [] : [v.deviceId]),
     readValue: devicesBrief,
@@ -535,11 +535,11 @@ export const settingsActs = {
   "device-restart": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:restart",
-    current: "inf:devices:list",
+    change: "gm:devices:restart",
+    current: "gm:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
-    line: "Restart HeyGM on a computer that runs work, as its Restart HeyGM does, when asked: its helpers' work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). An HeyGM too old to restart this way is refused as update-instead: updating starts it again.",
+    // i18n-exempt: served to the GM, a model, never shown
+    line: "Restart HeyGM on a computer that runs work, as its Restart HeyGM does, when asked: its helpers' work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-gm, out-of-reach, or no-work (it runs no work). An HeyGM too old to restart this way is refused as update-instead: updating starts it again.",
     toRequest: (v) => [v.deviceId],
     readValue: (current) => ({
       devices: (current as DeviceView[]).map((device) => {
@@ -568,10 +568,10 @@ export const settingsActs = {
   "kept-job-check": {
     area: "automation",
     tier: "asked",
-    change: "inf:automation:kept-check",
-    current: "inf:automation:kept",
+    change: "gm:automation:kept-check",
+    current: "gm:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Check that one job kept running past its task's close still runs, by id, when asked: its recorded check runs on the computer it runs on.",
     toRequest: (v) => [v.id],
     readValue: (current) => ({

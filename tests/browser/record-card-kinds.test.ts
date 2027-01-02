@@ -44,7 +44,7 @@ function readKinds(doc: Document, rtl: boolean) {
 
 test("every Cards kind reads on one line in every catalog language, clear of its title, titles at one edge", async () => {
   const home = await seededHome();
-  const detailOf = home["inf:tasks:detail"];
+  const detailOf = home["gm:tasks:detail"];
   if (typeof detailOf !== "function") throw new Error("the seeded home answers its task's record");
   const detail = (await detailOf("record-card-kinds")) as TaskDetail;
 

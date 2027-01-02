@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 /**
- * The settings whose card changes them on the captain's press
+ * The settings whose card changes them on the person's press
  * (docs/primitives/app-actions.md, "A card whose press changes the setting"):
- * the first mate asks for the card, the home writes it from its own facts,
- * and only the captain's press on it runs the change.
+ * the GM asks for the card, the home writes it from its own facts,
+ * and only the person's press on it runs the change.
  */
 export const SETTING_PRESS_ACTIONS = [
   "device-ability",

@@ -10,28 +10,28 @@ import { DecisionStore } from "../storage/decisionStore";
 import { type AccountPool, AccountSelector } from "./accountRouter";
 
 /**
- * The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"),
+ * The person's account Use on ask (docs/subscriptions-tab.md, "Use on"),
  * as one rule: a task never runs on an account whose Use on leaves out its
- * project, and work tied to no project - the first mate's seat when it
+ * project, and work tied to no project - the GM's seat when it
  * moves by itself included - runs only on an account on All projects.
  *
  * A bounded check on the real code: every combination of three accounts'
  * Use on (All projects, one of two projects, or both), their allowance
- * (spent, low, ample), the crew pin, the first mate's account, and work in
+ * (spent, low, ample), the studio pin, the GM's account, and work in
  * either project or in none. It reads the functions that choose an account
  * on each path - a spawn, a resume, a run-out move and the switch card's
  * offer (`AccountSelector`), the same on a computer that runs work over
- * what it said of its sign-ins (`AccountSelectors.at`), and the first
- * mate's seat (`Flagship`) - not the
+ * what it said of its sign-ins (`AccountSelectors.at`), and the
+ * GM's seat (`Flagship`) - not the
  * sessions that open with their answer, whose own checks are example tests
- * (`crewSessions.reopenUseOn.test.ts`, `signIns.test.ts`).
+ * (`studioSessions.reopenUseOn.test.ts`, `signIns.test.ts`).
  */
 
 const ACCOUNTS = ["a", "b", "c"] as const;
 const PROJECTS = ["p1", "p2"] as const;
 /**
  * Each Use on with the work it may take, typed case by case from the
- * captain's words, never worked out by a rule: All projects takes every
+ * person's words, never worked out by a rule: All projects takes every
  * project and work tied to none; Selected projects takes only the projects
  * it lists, and never work tied to none.
  */
@@ -118,7 +118,7 @@ describe("an account's Use on, across every bounded case", () => {
             projectOf: (taskId) => WORK.find((work) => work.task === taskId)?.project ?? null,
           });
           for (const { task, project } of WORK) {
-            const context = describeCase(c, `pin:${pinned} firstmate:${flagship} ${task}`);
+            const context = describeCase(c, `pin:${pinned} gm:${flagship} ${task}`);
             const spawn = (await selector.pickForSpawn(task, "openai-codex")).accountId;
             if (spawn !== undefined) {
               bound += 1;
@@ -195,7 +195,7 @@ describe("an account's Use on, across every bounded case", () => {
       }).at("mac-mini");
       for (const { task, project } of WORK) {
         const context = describeCase(c, `project:${project}`);
-        const picked = there.crewAccount(OPUS.provider, OPUS.id, undefined, task);
+        const picked = there.studioAccount(OPUS.provider, OPUS.id, undefined, task);
         if (picked !== undefined)
           expect(mayServe(c, picked, project), `pick ${picked} ${context}`).toBe(true);
         if (ACCOUNTS.some((id) => mayServe(c, id, project) && (c.percent[id] ?? 0) > 0))
@@ -217,7 +217,7 @@ describe("an account's Use on, across every bounded case", () => {
     expect(checked).toBe(64 * 27 * 3);
   }, 300_000);
 
-  it("never seats the first mate by itself on an account limited to some projects, and keeps the captain's pick", () => {
+  it("never seats the GM by itself on an account limited to some projects, and keeps the person's pick", () => {
     let checked = 0;
     for (const c of cases())
       for (const picked of [null, ...ACCOUNTS]) {
@@ -246,8 +246,8 @@ describe("an account's Use on, across every bounded case", () => {
         const seat = new Flagship({
           vault,
           settings: {
-            getFirstmateAccount: () => saved,
-            setFirstmateAccount: (accountId) => {
+            getGmAccount: () => saved,
+            setGmAccount: (accountId) => {
               saved = accountId;
             },
           },

@@ -11,7 +11,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { pressWindowKey, runFromSearch } from "./windowKeys";
 
-// Side-by-side views on wide windows (the captain's ask: "on ultra wide
+// Side-by-side views on wide windows (the person's ask: "on ultra wide
 // monitors ... all 3 views can show at the same time as columns? but
 // keyboard control needs to be thoughtful here"), through the window's own
 // keys: the list beside the card, the conversation in its place, each
@@ -39,8 +39,8 @@ function seed(userDataDir: string): void {
       id: row.id,
       title: row.title,
       body: `<p>${row.title}</p>`,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       taskId: task.id,
       priority: 20,
       status: "ready",

@@ -119,7 +119,7 @@ export function Piece({
         <NamedText text={find.text} />
       </p>
       <span data-story-state="">
-        <i className="fm-lamp" data-tone={secret ? (find.wrong ? "bad" : "done") : undefined} />
+        <i className="gm-lamp" data-tone={secret ? (find.wrong ? "bad" : "done") : undefined} />
         {!secret
           ? m.storyFindAlone()
           : find.wrong
@@ -222,7 +222,7 @@ export function Finds({ book }: { book: StoryBook }) {
             >
               <b>{draft.title}</b>
               <span data-story-state="">
-                <i className="fm-lamp" data-tone={count > 1 ? "done" : "need"} />
+                <i className="gm-lamp" data-tone={count > 1 ? "done" : "need"} />
                 {count === 0
                   ? draft.revealedIn
                     ? m.storyTruthInScene()

@@ -15,19 +15,19 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-notes` part (scripts/android-test-plan.ts), what the iPhone's `testCardNotes` checks: INF-3296, the captain:
+ * The `cards-notes` part (scripts/android-test-plan.ts), what the iPhone's `testCardNotes` checks: The person:
  * "something closer to lavish-axi where a small popover shows when i annotate something. i can then either queue it
  * as-is, or add a comment along with it. then i can queue multiple things before a final send", and "when i only
- * annotated a range of text, it should be only the range of text that gets highlighted"; INF-3746's "keeping the focused
- * text input in viewport not scrolled away"; INF-4353, Annotate on a card the pager moved to; and "after the "point at"
+ * annotated a range of text, it should be only the range of text that gets highlighted"; HGM-3746's "keeping the focused
+ * text input in viewport not scrolled away"; HGM-4353, Annotate on a card the pager moved to; and "after the "point at"
  * annotation selects an element, we should deactivate annotation".
  *
- * Data: a first mate card whose body holds two paragraphs and a list, behind a card shown ahead of it. Completion: the
+ * Data: a GM card whose body holds two paragraphs and a list, behind a card shown ahead of it. Completion: the
  * pager moves to the notes card, and words long-pressed there open the note editor from the selection's Annotate; Point
  * at, then a tap on the first paragraph, opens the note editor under it inside the card, which stays whole in view above
  * the keyboard and queues one note with a comment, and Point at is off once it picked; words long-pressed in the second
  * paragraph open it again and it queues as-is; on its side the editor's comment stays in view too; the field counts two
- * notes not sent; one send empties the field's queue, turns the card to its back and gives the computer one captain line
+ * notes not sent; one send empties the field's queue, turns the card to its back and gives the computer one person line
  * holding a paragraph note with its comment and a text note with its range; the thread on the card's back names both
  * notes, and a press on one turns the card to its face and brings its paragraph into view.
  */
@@ -43,7 +43,7 @@ class CardsNotesJourney : Journey() {
         val part = fixture.getString("part")
         val words = fixture.getString("words")
 
-        // INF-4353: the pager moves from the card shown first to the notes card, and Annotate works there before
+        // The pager moves from the card shown first to the notes card, and Annotate works there before
         // anything else on that card is touched.
         requireVisible(By.res("card-title").text(lead), "$lead, the card shown first", REACH_MS)
         showCard(title)
@@ -146,7 +146,7 @@ class CardsNotesJourney : Journey() {
         if (!CardNodes.waitUntil(REACH_MS) { sentNotes(part) != null }) fail("The sent line never named both notes\n${dump()}")
         picture("4-notes-in-the-thread")
         val lines = home("note-thread", method = "GET").getJSONArray("messages")
-        val line = (0 until lines.length()).map { lines.getJSONObject(it) }.lastOrNull { it.optString("who") == "captain" }
+        val line = (0 until lines.length()).map { lines.getJSONObject(it) }.lastOrNull { it.optString("who") == "person" }
         val notes = line?.optJSONArray("notes")
         assertNotNull("The reply carried no notes: $line", notes)
         assertEquals("The reply did not carry both notes: $notes", 2, notes!!.length())
@@ -253,8 +253,8 @@ class CardsNotesJourney : Journey() {
     }
 
     private companion object {
-        /** The notes card's page alone: the lead card's page, `card-card-fm-phone-notes-lead`, peeks in at the screen's edge. */
-        const val CARD_PAGE = "card-card-fm-phone-notes"
+        /** The notes card's page alone: the lead card's page, `card-card-gm-phone-notes-lead`, peeks in at the screen's edge. */
+        const val CARD_PAGE = "card-card-gm-phone-notes"
         /** About five milliseconds a step: a press held for a second and a half. */
         const val LONG_PRESS_STEPS = 300
         const val MORE_MENUS = 4

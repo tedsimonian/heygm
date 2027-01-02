@@ -27,9 +27,9 @@ import { shownCard } from "./stack";
 import { starterFor } from "./starters";
 
 /**
- * Which model reviews (INF-5021; docs/delivery-rigor.md, "Which model
+ * Which model reviews (docs/delivery-rigor.md, "Which model
  * reviews"): a standing direction names the model that reviews a project's
- * work, and a careful review the captain asks for from a Default merge card
+ * work, and a careful review the person asks for from a Default merge card
  * runs on that model, not on the usual pick.
  *
  * Two models: the usual one placed at low, medium and high, which the
@@ -196,14 +196,14 @@ test.beforeEach(async () => {
       id: "d:review-model",
       scope: REPO_ID,
       text: DIRECTION,
-      origin: "captain-turn",
+      origin: "person-turn",
       revision: 1,
       retired: false,
       createdAt: now,
       updatedAt: now,
     },
     "publish",
-    "The captain's words.",
+    "The person's words.",
   );
   knowledge.close();
   jev = await startStubJev();

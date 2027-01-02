@@ -7,7 +7,7 @@ import NIOSSH
 import Testing
 @testable import HeyGMKit
 
-/// INF-1183, the captain's approved plan "join a home from the iOS app by SSH address": the phone
+/// The person's approved plan "join a home from the iOS app by SSH address": the phone
 /// asks once about a home's key, signs in with its own key first, lets that key in with a password
 /// typed once, and says each refusal in plain words. The home here is an SSH server in this test
 /// that answers the fixed commands as the home's door does (src/core/devices/phoneDoor.test.ts

@@ -13,21 +13,21 @@ import { type IntegrationAskTaken, withRan } from "../integrations";
 import { TaskService } from "../tasks/taskService";
 import { rowOffer } from "./buildRows";
 import type { CardService } from "./cardService";
-import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
 import type { WriteAnswered } from "./deliveryWakes";
 import { askKey, offeredAsks, readerApprovalCard, readerAskCall } from "./forgeApprovalCard";
 import type { WriteAskSent } from "./githubGateway";
 import { integrationAheadCard } from "./integrationAheadCard";
 import { integrationApprovalCard } from "./integrationApprovalCard";
+import type { GmHooks, StudioSupervisorOptions } from "./studioSupervisorOptions";
 import type { TypedWake } from "./wakes";
 
 /** What the integration asks reach of the supervisor beyond its options. */
 export type IntegrationAsksHost = {
   /** The card stack, where each held call's approval card goes up. */
   readonly cards: CardService;
-  /** Queue an operational message for the first mate (`FirstmateHooks.notifyOp`). */
-  notifyOp: FirstmateHooks["notifyOp"];
-  /** Steer a task's crewmate with the host's own notice (`SUPERVISOR_STEER`). */
+  /** Queue an operational message for the GM (`GmHooks.notifyOp`). */
+  notifyOp: GmHooks["notifyOp"];
+  /** Steer a task's helper with the host's own notice (`SUPERVISOR_STEER`). */
   steer: (taskId: string, wake: TypedWake) => Promise<unknown>;
   /**
    * The name of the turned-on rule whose run started a reader, whose Build
@@ -37,22 +37,22 @@ export type IntegrationAsksHost = {
 };
 
 /**
- * Integration calls held for the captain (docs/integrations.md): the
- * approval card of a task's call, the first mate's and a panel's, and what
- * came of the first mate's or a panel's call once the captain chose. The
- * crew supervisor composes it and its callers reach it as
- * `CrewSupervisor.integrationAsks`.
+ * Integration calls held for the person (docs/integrations.md): the
+ * approval card of a task's call, the GM's and a panel's, and what
+ * came of the GM's or a panel's call once the person chose. The
+ * studio supervisor composes it and its callers reach it as
+ * `StudioSupervisor.integrationAsks`.
  */
 export class IntegrationAsks {
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: IntegrationAsksHost,
   ) {}
 
   /**
    * The held integration call is presented immediately by its owner, not
-   * the agent. A crewmate's ask joins the cards of its task already waiting
-   * for the same connection (INF-2993 piece 2) and answers whether it
+   * the agent. A helper's ask joins the cards of its task already waiting
+   * for the same connection and answers whether it
    * joined them (`joinPage`). A place's question (`IntegrationAsk.confirm`)
    * always raises its own card, which no later ask joins, a reader's too.
    */
@@ -108,7 +108,7 @@ export class IntegrationAsks {
 
   /**
    * Whether a reader's waiting ask can still be reworded: it waits on a card
-   * that is up or has yet to come up, never one its crewmate withdrew.
+   * that is up or has yet to come up, never one its helper withdrew.
    */
   waitsOnCard(taskId: string, askId: string): boolean {
     const asks = this.options.tasks.get(taskId)?.delivery?.writeAsks;
@@ -119,7 +119,7 @@ export class IntegrationAsks {
    * Put a new ask on one of the cards its waiting `chain` names, of which
    * only one is up and the rest wait their turn: on the newest card while it
    * has fewer than `WRITE_ASK_CAP` rows, else on a card of its own (`fresh`).
-   * No row moves when an ask arrives, so a card the captain sees keeps its
+   * No row moves when an ask arrives, so a card the person sees keeps its
    * rows and their picks. Answers whether the ask joined cards already
    * waiting.
    */
@@ -165,7 +165,7 @@ export class IntegrationAsks {
   }
 
   /**
-   * Draw a crewmate's approval card from the asks of its task still waiting
+   * Draw a helper's approval card from the asks of its task still waiting
    * on it, with a fold counting the asks on the cards waiting their turn
    * after it: revised in place while one is left, taken down once none is,
    * when the next card comes up (`showWaiting`). `joined` names the asks
@@ -219,7 +219,7 @@ export class IntegrationAsks {
       ...(rule !== undefined ? { rule } : {}),
     };
     // A reader's one card lists every kind of call it makes; any other
-    // crewmate's card lists asks of one kind, each joining only its own.
+    // helper's card lists asks of one kind, each joining only its own.
     const integration = listed.filter((ask): ask is IntegrationAsk => ask.kind === "integration");
     const confirm = integration.length === 1 && integration[0]?.confirm !== undefined;
     const ahead = integration.length > 0 && integration.every((ask) => ask.ahead !== undefined);
@@ -309,7 +309,7 @@ export class IntegrationAsks {
   }
 
   /**
-   * A card closed with none of its choices made, by its crewmate's
+   * A card closed with none of its choices made, by its helper's
    * withdrawal or as a duplicate: `close` runs what it is handed in the
    * close's own write, where the card's own asks are retired, never to run,
    * so they leave the waiting asks a task keeps (`withWriteAsk`); then the
@@ -319,7 +319,7 @@ export class IntegrationAsks {
   closeUnchosen<T>(
     taskId: string | undefined,
     cardId: string,
-    by: "crewmate" | "duplicate",
+    by: "helper" | "duplicate",
     close: (within: () => void) => T,
   ): T {
     const result = close(() => {
@@ -338,7 +338,7 @@ export class IntegrationAsks {
    * An unsafe data reader's report declared its work finished, so no page it
    * waited to open is still wanted (docs/agents-reach.md, "Web pages"): each
    * retires, never opened, and leaves its card. Its writes, integration calls
-   * and offer rows stay where they are, since each still asks the captain; a
+   * and offer rows stay where they are, since each still asks the person; a
    * card left with none comes down, and the next card of its chain comes up.
    * Answers the pages retired.
    */
@@ -355,14 +355,14 @@ export class IntegrationAsks {
     return refused.flatMap(({ ask }) => (ask.kind === "web" ? [ask] : []));
   }
 
-  /** The captain's rule now for the action a place's question is about, when its connection is still the one asked. */
+  /** The person's rule now for the action a place's question is about, when its connection is still the one asked. */
   private actionRule(ask: IntegrationAsk): IntegrationRule | undefined {
     return this.options.integrations?.actionRule?.(ask.integration, ask.connection, ask.action);
   }
 
   /**
-   * Draw each place's question that is up again after the captain changed an
-   * action's rule, since a send's question reads that rule (INF-9048,
+   * Draw each place's question that is up again after the person changed an
+   * action's rule, since a send's question reads that rule (an earlier task,
    * `integrationConfirmCard`); a card whose words and buttons come out the
    * same is left as it is.
    */
@@ -398,7 +398,7 @@ export class IntegrationAsks {
 
   /**
    * The asks of a chain on a card that is up or never went up: a card its
-   * crewmate withdrew keeps its asks untaken but out of every chain.
+   * helper withdrew keeps its asks untaken but out of every chain.
    */
   private live<T extends WriteAsk>(chain: readonly T[]): T[] {
     return chain.filter(
@@ -407,12 +407,12 @@ export class IntegrationAsks {
   }
 
   /**
-   * The first mate's held integration call (INF-1108): it has no task, so
+   * The GM's held integration call: it has no task, so
    * its card is a host card with no task, whose own row the host files
    * (`TaskService.capture.fileHostCardTask`, through the card's placement) and keeps
-   * the exact call on, the way a crewmate's task keeps its own.
+   * the exact call on, the way a helper's task keeps its own.
    */
-  askIntegrationForFirstmate(ask: IntegrationAsk): string {
+  askIntegrationForGm(ask: IntegrationAsk): string {
     const actionRule = ask.confirm && this.actionRule(ask);
     const card = integrationApprovalCard(ask, undefined, actionRule ? { actionRule } : {});
     this.host.cards.put(card);
@@ -427,20 +427,20 @@ export class IntegrationAsks {
 
   /**
    * A panel's held integration call (docs/integrations.md, "Panels"): like
-   * the first mate's, a host card with no task whose own row keeps the call.
+   * the GM's, a host card with no task whose own row keeps the call.
    * Its card names the panel, and its answer goes back to the panel.
    */
   askIntegrationForPanel(ask: IntegrationAsk): string {
-    return this.askIntegrationForFirstmate(ask);
+    return this.askIntegrationForGm(ask);
   }
 
   /**
-   * What came of the first mate's held call reaches the first mate once
-   * (INF-1108): the row keeps the outcome and a line, and the wake names the
+   * What came of the GM's held call reaches the GM once:
+   * the row keeps the outcome and a line, and the wake names the
    * ask, so an explicit button choice and a restart still notify it once. A
    * run that threw after the click took the ask is unknown, never retried.
    */
-  answerFirstmateAsk(
+  answerGmAsk(
     rowId: string,
     askId: string,
     taken: IntegrationAskTaken,
@@ -451,7 +451,7 @@ export class IntegrationAsks {
     const send = this.options.sendTakenIntegrationAsk;
     if (!send) return;
     const kept = "ask" in taken ? taken.ask : undefined;
-    // A panel's call: the panel hears the choice, the first mate nothing.
+    // A panel's call: the panel hears the choice, the GM nothing.
     const panel = kept?.kind === "integration" && kept.by === "panel";
     if (panel) this.options.panelAskAnswered?.(askId, declined);
     const tell = (sent: WriteAskSent) => {
@@ -466,7 +466,7 @@ export class IntegrationAsks {
         {
           facts: {
             kind: "write-answered",
-            to: "firstmate",
+            to: "gm",
             ask: askId,
             call: sent.call,
             place: sent.place,
@@ -500,12 +500,12 @@ export class IntegrationAsks {
         });
       })
       .catch((caught: unknown) => {
-        console.warn("[crew] first mate's integration outcome not delivered:", caught);
+        console.warn("[studio] GM's integration outcome not delivered:", caught);
       });
   }
 }
 
-/** The task's timeline line for a kept write the captain's click took, in English (`writeSentSaid`). */
+/** The task's timeline line for a kept write the person's click took, in English (`writeSentSaid`). */
 export function writeSentLine(sent: WriteAskSent): string {
   return englishOf(writeSentSaid(sent));
 }
@@ -540,7 +540,7 @@ export function writeSentSaid(sent: WriteAskSent): Said {
   }
 }
 
-/** A crewmate's integration asks of a task the captain has not answered, oldest first. */
+/** A helper's integration asks of a task the person has not answered, oldest first. */
 export function waitingIntegrationAsks(asks: readonly WriteAsk[] | undefined): IntegrationAsk[] {
   return (asks ?? [])
     .filter(
@@ -552,10 +552,10 @@ export function waitingIntegrationAsks(asks: readonly WriteAsk[] | undefined): I
 
 /** A card's body without the marks on rows that joined its last revision. */
 function withoutJoined(body: string): string {
-  return body.replace(/<span class="inf-ask-joined">[^<]*<\/span>/g, "");
+  return body.replace(/<span class="gm-ask-joined">[^<]*<\/span>/g, "");
 }
 
-/** The waiting asks a crewmate's approval card lists as rows, and its click answers, in arrival order. */
+/** The waiting asks a helper's approval card lists as rows, and its click answers, in arrival order. */
 export function listedOn(asks: readonly WriteAsk[] | undefined, cardId: string): WriteAsk[] {
   return waitingOn(asks, cardId);
 }
@@ -568,7 +568,7 @@ export function waitingPages(asks: readonly WriteAsk[] | undefined): WebReadAsk[
 }
 
 /**
- * Whether a reader's approval card asks the captain only to open pages: a
+ * Whether a reader's approval card asks the person only to open pages: a
  * close of its task retires them, never opened, so the card holds no close
  * (`DoneClose`), while a write, a call or an offer row on it still does.
  */
@@ -577,15 +577,15 @@ export function asksOnlyPages(asks: readonly WriteAsk[] | undefined, cardId: str
   return listed.length > 0 && listed.every((ask) => ask.kind === "web");
 }
 
-function closedCardWhy(by: "crewmate" | "duplicate"): string {
-  // i18n-exempt: the why the crewmate's model hears
-  return by === "crewmate"
+function closedCardWhy(by: "helper" | "duplicate"): string {
+  // i18n-exempt: the why the helper's model hears
+  return by === "helper"
     ? "You withdrew the approval card this write waited on, so the app never sent it."
     : "The GM closed the approval card this write waited on as a duplicate, so the app never sent it.";
 }
 
 /**
- * Every ask still waiting on a crewmate's approval card: those naming it,
+ * Every ask still waiting on a helper's approval card: those naming it,
  * or, on a card raised before cards listed several, its one ask.
  */
 function waitingOn(asks: readonly WriteAsk[] | undefined, cardId: string): WriteAsk[] {
@@ -621,7 +621,7 @@ function readerChain(asks: readonly WriteAsk[] | undefined): WriteAsk[] {
 }
 
 /**
- * A crewmate's waiting asks for the connection of `like` that cards join, in
+ * A helper's waiting asks for the connection of `like` that cards join, in
  * arrival order. Rows asked ahead keep a yes and run nothing, so they and
  * calls make two chains and never share a card.
  */
@@ -685,10 +685,10 @@ function shownPage(
   return [...pages.keys()].find(up);
 }
 
-/** How a kept ask's call is named on the task's timeline and to its crewmate. */
+/** How a kept ask's call is named on the task's timeline and to its helper. */
 export function askCall(ask: WriteAsk): string {
   if (ask.kind === "integration") return ask.action;
-  // i18n-exempt: the call the crewmate's model hears; the feed names an offer row by its catalog line
+  // i18n-exempt: the call the helper's model hears; the feed names an offer row by its catalog line
   if (ask.kind === "build") return `Offer row "${ask.title}" for issue #${ask.issue}`;
   return readerAskCall(ask);
 }

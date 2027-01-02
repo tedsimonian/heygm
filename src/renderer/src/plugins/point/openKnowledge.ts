@@ -18,7 +18,7 @@ import type { ContributionRegistry } from "../registry";
  *
  * These surfaces live only while the Knowledge panel does: it is registered
  * only in a build that keeps knowledge and has some to show (its gate,
- * `startGatedPanels`), so a stable build, a view of an older first mate and an
+ * `startGatedPanels`), so a stable build, a view of an older GM and an
  * alpha with nothing recorded link nothing and list nothing.
  */
 
@@ -77,7 +77,7 @@ export function openKnowledgeEntry(
 /**
  * Puts the Knowledge browser up on its Directions tab filtered to one
  * project, or Everywhere, from the home screen: Settings -> Integrations'
- * lines of directions that can let a write go (INF-8232 part 3). Answers
+ * lines of directions that can let a write go. Answers
  * whether the browser was there to put up.
  */
 export function openKnowledgeDirections(scope: string, focus: (entryId: string) => void): boolean {

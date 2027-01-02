@@ -15,16 +15,16 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-drafts` part (scripts/android-test-plan.ts), what the iPhone's `testCardDrafts` checks: INF-5445 piece 2,
+ * The `cards-drafts` part (scripts/android-test-plan.ts), what the iPhone's `testCardDrafts` checks: An earlier task,
  * the phone reads and writes the same card drafts as every other screen (docs/ios.md, "Unsent picks on the phone"), and
- * the captain: "make sure the words are not literally resending on every keystroke".
+ * the person: "make sure the words are not literally resending on every keystroke".
  *
  * Data: the home's `draft-card`, a decision with two required questions on the home's real core, whose
  * `draft-elsewhere` changes the card's draft as a window on a Mac would. Completion: a pick on the phone reaches the
  * computer's draft; words typed key by key reach it in at most two changes; a note queued on the phone reaches it;
  * another screen's pick shows in the body, its words in the card's field and its comment on the note, and all three show
  * again after the app starts again; a pick made out of reach reaches the draft once the computer is back; and the
- * captain's choice takes the draft away.
+ * person's choice takes the draft away.
  */
 @RunWith(AndroidJUnit4::class)
 class CardsDraftsJourney : Journey() {
@@ -46,7 +46,7 @@ class CardsDraftsJourney : Journey() {
         }
         facts.check("After a pick the card counts one question to answer") { draftCount("1 to answer") }
 
-        // Words typed key by key go once the captain pauses, never one change a key: the shell's text input sends one
+        // Words typed key by key go once the person pauses, never one change a key: the shell's text input sends one
         // key event a character, as a keyboard does.
         facts.check("Words typed key by key reach the computer's draft in at most two changes") {
             val typed = "Book the launch for Tuesday"
@@ -131,7 +131,7 @@ class CardsDraftsJourney : Journey() {
         }
         facts.check("A pick made out of reach counts both questions answered") { draftCount("2 of 2") }
 
-        facts.check("The captain's choice takes the draft away") {
+        facts.check("The person's choice takes the draft away") {
             CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-action-book") }
             tap(By.res("card-action-book").enabled(true), timeout = OUT_OF_REACH_MS)
             assertTrue("The choice left the draft card up\n${dump()}", waitForGone(By.res("card-title").text(title)))

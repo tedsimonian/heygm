@@ -128,7 +128,7 @@ function sourceLine(source: SourceView): string {
 
 function revisionLine(row: RevisionRow): string {
   return `revision ${row.revision} (${row.op}) by ${row.actor}${
-    row.origin && row.origin !== "crewmate" ? ` (${row.origin})` : ""
+    row.origin && row.origin !== "helper" ? ` (${row.origin})` : ""
   } on ${day(row.at)}${row.reason ? `: ${clip(row.reason, 200)}` : ""}`;
 }
 

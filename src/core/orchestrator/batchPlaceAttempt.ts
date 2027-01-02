@@ -55,7 +55,7 @@ export function batchPlaceAttempt(
     const note = loopNotePlain(place.loop);
     return {
       ok: false,
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       text: `Cannot merge yet: ${note}. The change stays in line until that loop breaks, then goes in this project's next batch.`,
       plain: note,
       plainSaid: loopSaid(place.loop),
@@ -66,7 +66,7 @@ export function batchPlaceAttempt(
     const note = behindNotePlain(place.behind);
     return {
       ok: false,
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       text: `Cannot merge yet: ${note}. The change stays in line until that task's change is back in line or that task closes, then goes in this project's next batch.`,
       plain: note,
       plainSaid: behindSaid(place.behind),
@@ -83,7 +83,7 @@ export function batchPlaceAttempt(
       ...reasonOf(saidPart("settleHoldBatchWaiting")),
       stop: "queue",
     };
-  // Its crewmate was told to rebuild it on the open batch's version now: the
+  // Its helper was told to rebuild it on the open batch's version now: the
   // rebuilt version goes in line behind that batch once declared, so nothing
   // else is asked (docs/forge.md, "A change rebuilt on an open batch").
   if (place?.state === "left-out" && place.rebuild)
@@ -144,7 +144,7 @@ export function heldInLine(
   then: string,
 ): MergeAttempt | undefined {
   if (place?.state !== "waiting") return undefined;
-  // i18n-exempt: served to the crewmate in the merge answer, stays English
+  // i18n-exempt: served to the helper in the merge answer, stays English
   const held = place.loop
     ? { note: loopNotePlain(place.loop), said: loopSaid(place.loop), until: "that loop breaks" }
     : place.behind
@@ -157,7 +157,7 @@ export function heldInLine(
   if (!held) return undefined;
   return {
     ok: false,
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
+    // i18n-exempt: served to the helper in the merge answer, stays English
     text: `Approved and in line: ${held.note}. ${subject} stays in line until ${held.until}, then ${then}`,
     plain: held.note,
     plainSaid: held.said,

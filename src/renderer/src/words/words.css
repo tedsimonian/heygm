@@ -1,5 +1,5 @@
 /* HeyGM's own words and what they mean (docs/words.md). Story's names draw the same line (story.css). */
-::highlight(inf-word) {
+::highlight(gm-word) {
   text-decoration: underline dotted 2px var(--accent);
   text-underline-offset: 3px;
 }

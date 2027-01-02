@@ -1,6 +1,6 @@
 import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
-import { clearPhoneCards } from "./phoneCrewCards";
+import { clearPhoneCards } from "./phoneStudioCards";
 
 const TASK_TITLE = "Find why the tide gauge missed the spring tides";
 const TITLE =
@@ -11,7 +11,7 @@ const FIRST_WORDS = "The tide gauge skipped the north and south pier readings";
 /** One version of the card's body: which sections are folded and which new lines it adds. */
 export type RevisedCardVersion = "first" | "marked" | "folded-marked";
 
-/** A figure as a crewmate draws one: a row per reading, a state mark and a line. */
+/** A figure as a helper draws one: a row per reading, a state mark and a line. */
 function figure(label: string, rows: readonly [string, string, boolean][]): string {
   const height = 60 + rows.length * 38;
   const drawn = rows
@@ -37,7 +37,7 @@ const items = (lines: readonly string[]) =>
 
 /**
  * The long sections of the card, each with its summary and the lines it adds in a revision. The shape is the one the
- * captain's card had when its choices could not be reached (INF-6866): figures, a comparison, lists and a builder's
+ * person's card had when its choices could not be reached: figures, a comparison, lists and a builder's
  * spec, several screens long when every section is open.
  */
 function sections(version: RevisedCardVersion): { summary: string; body: string }[] {
@@ -164,12 +164,12 @@ export function revisedCardBody(version: RevisedCardVersion): string {
   <legend>Which fix should make the gauge catch held readings?</legend>
   <label><input type="radio" name="fix" value="held-rows" required> List held readings on the gauge's list</label>
   <label><input type="radio" name="fix" value="link-waits" required> Link held readings to the reading that ends their wait</label>
-  <label><input type="radio" name="fix" value="both" required data-inf-recommended> Both: link them, and list them as the backup</label>
-  <label><input type="radio" name="fix" value="other" required data-inf-write-in> Something else</label>
+  <label><input type="radio" name="fix" value="both" required data-gm-recommended> Both: link them, and list them as the backup</label>
+  <label><input type="radio" name="fix" value="other" required data-gm-write-in> Something else</label>
 </fieldset>
 <fieldset>
   <legend>Also fix the second cause, the north pier reading the wrong copy of the tide table?</legend>
-  <label><input type="checkbox" name="table-docs" value="yes" data-inf-recommended> Say in the manual which copy lists the spring tides</label>
+  <label><input type="checkbox" name="table-docs" value="yes" data-gm-recommended> Say in the manual which copy lists the spring tides</label>
 </fieldset>`;
   const folded = version === "folded-marked";
   const drawn = sections(version)
@@ -205,15 +205,15 @@ const story = (version: RevisedCardVersion) => ({
 });
 
 /**
- * The phone cards-revised-scroll part's cards (INF-6865): a short first mate card, the crewmate's long decision as card
- * 2 of 3 with every section open, and a short third card. The captain has seen the decision, so each revision draws
+ * The phone cards-revised-scroll part's cards: a short GM card, the helper's long decision as card
+ * 2 of 3 with every section open, and a short third card. The person has seen the decision, so each revision draws
  * its new parts marked.
  */
 export async function raiseRevisedCard(core: Core) {
   await clearPhoneCards(core);
   const supervisor = core.services.supervisor;
   const cards = supervisor.cards;
-  supervisor.addFirstmateCard({
+  supervisor.addGmCard({
     id: "revised-scroll-first",
     title: "The tide table is up to date",
     body: "<p>The harbour office posted this week's tide table.</p>",
@@ -222,27 +222,27 @@ export async function raiseRevisedCard(core: Core) {
       { id: "read", label: "Read it", default: true },
     ],
   });
-  cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.closeOut({ kind: "gm" }, "turn-end");
   const gauge = seedTask(core.services.tasks, {
     id: "revised-scroll-gauge",
     title: TASK_TITLE,
     status: "idle",
   });
-  const cardId = cards.emitCrewmateCard(
+  const cardId = cards.emitHelperCard(
     gauge.id,
     story("first"),
     TASK_TITLE,
     "Opus 5.5",
     "on Mac mini",
   );
-  cards.closeOut({ kind: "crewmate", taskId: gauge.id }, "idle");
+  cards.closeOut({ kind: "helper", taskId: gauge.id }, "idle");
   cards.seen(cardId, cards.shown(cardId)?.offerId ?? "");
   const notes = seedTask(core.services.tasks, {
     id: "revised-scroll-notices",
     title: "Check the harbour notices",
     status: "idle",
   });
-  cards.emitCrewmateCard(
+  cards.emitHelperCard(
     notes.id,
     {
       id: "harbour-notices",
@@ -254,7 +254,7 @@ export async function raiseRevisedCard(core: Core) {
     "Opus 5.5",
     "on Mac mini",
   );
-  cards.closeOut({ kind: "crewmate", taskId: notes.id }, "idle");
+  cards.closeOut({ kind: "helper", taskId: notes.id }, "idle");
   cards.flushBroadcast();
   raised = { taskId: gauge.id, cardId };
   return {
@@ -265,7 +265,7 @@ export async function raiseRevisedCard(core: Core) {
 }
 
 /**
- * The crewmate revises the decision in place, after the captain saw its last version, to the version the control
+ * The helper revises the decision in place, after the person saw its last version, to the version the control
  * request names as `{"version": ...}`.
  */
 export function reviseRevisedCard(core: Core, said: string) {
@@ -273,7 +273,7 @@ export function reviseRevisedCard(core: Core, said: string) {
   if (!raised) throw new Error("A revision of the revised-scroll card before the card");
   const cards = core.services.supervisor.cards;
   cards.seen(raised.cardId, cards.shown(raised.cardId)?.offerId ?? "");
-  cards.emitCrewmateCard(
+  cards.emitHelperCard(
     raised.taskId,
     {
       ...story(version),
@@ -284,7 +284,7 @@ export function reviseRevisedCard(core: Core, said: string) {
     "Opus 5.5",
     "on Mac mini",
   );
-  cards.closeOut({ kind: "crewmate", taskId: raised.taskId }, "idle");
+  cards.closeOut({ kind: "helper", taskId: raised.taskId }, "idle");
   cards.flushBroadcast();
   return { version };
 }

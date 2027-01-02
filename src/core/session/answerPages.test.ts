@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { pageToolAnswers, parseAnswerPage, READ_MORE_TOOL_NAME } from "./answerPages";
 import { type BoundTool, boundTool } from "./tools";
 
-// INF-8950 finding 1: on Antigravity the first mate read only the two ends of
+// On Antigravity the GM read only the two ends of
 // a long tool answer. Each client states what it takes whole, and a longer
-// first mate answer arrives in pages that give back the whole answer.
+// GM answer arrives in pages that give back the whole answer.
 
 /** Mulberry32: a fixed seed gives the same cases on every run. */
 function random(seed: number): () => number {
@@ -22,11 +22,11 @@ function random(seed: number): () => number {
 /** A client that takes 9,000 bytes of a tool answer whole, as the program once did. */
 const WHOLE_UP_TO = 9_000;
 
-// The shapes a first mate's answers take: task rows as JSON, the captain's
+// The shapes a GM's answers take: task rows as JSON, the person's
 // words in the app's languages, emoji and pictographs (two UTF-16 units and
 // four bytes each), long lines with no break, and empty lines.
 const WORDS = [
-  "Move INF-8826 to another account",
+  "Move HGM-8826 to another account",
   "Démarrer une tâche maintenant",
   "タスクを今すぐ開始",
   "现在开始一个任务",
@@ -44,7 +44,7 @@ function answerOf(next: () => number): string {
   const shape = Math.floor(next() * 3);
   if (shape === 0) {
     const rows = Array.from({ length: 1 + Math.floor(next() * 120) }, (_, index) => ({
-      key: `INF-${8000 + index}`,
+      key: `HGM-${8000 + index}`,
       title: pick(WORDS),
       status: pick(["open", "active", "done", "dropped"]),
       goal: Array.from({ length: Math.floor(next() * 12) }, () => pick(WORDS)).join(" "),
@@ -60,8 +60,8 @@ function answerOf(next: () => number): string {
 function echoTool(answers: { text: string }) {
   let runs = 0;
   const tool = boundTool({
-    name: "crew_status",
-    label: "Crew status",
+    name: "studio_status",
+    label: "Studio status",
     description: "Answers what it holds.",
     parameters: Type.Object({}),
     run: () => {
@@ -78,7 +78,7 @@ function readMoreOf(tools: readonly BoundTool[]): BoundTool {
   return tool;
 }
 
-/** Every page from the first, following nextOffset, as the first mate reads them. */
+/** Every page from the first, following nextOffset, as the GM reads them. */
 async function readAll(tools: readonly BoundTool[]): Promise<string[]> {
   const [tool] = tools;
   if (!tool) throw new Error("no tool is served");
@@ -94,7 +94,7 @@ async function readAll(tools: readonly BoundTool[]): Promise<string[]> {
   return pages;
 }
 
-describe("first mate answers paged inside the client's whole answer", () => {
+describe("GM answers paged inside the client's whole answer", () => {
   it("gives back the whole answer, page by page, each page within the client's size", async () => {
     const next = random(8950);
     const answers = { text: "" };
@@ -132,7 +132,7 @@ describe("first mate answers paged inside the client's whole answer", () => {
     expect(first?.nextOffset).toBeGreaterThan(1);
   });
 
-  // The captain's pick on the review (INF-9087): the first page lists every
+  // The person's pick on the review: the first page lists every
   // page, so one round of read_more calls reads the rest, since Antigravity
   // counts each round against the turn's 40 model requests.
   it("lists every later page on the first, so one round of calls reads a 200,000-character answer", async () => {
@@ -149,7 +149,7 @@ describe("first mate answers paged inside the client's whole answer", () => {
   });
 
   it("reads further pages from the kept answer without running the tool again", async () => {
-    const answers = { text: "a line of crew status\n".repeat(500) };
+    const answers = { text: "a line of studio status\n".repeat(500) };
     const echo = echoTool(answers);
     const tools = pageToolAnswers([echo.tool], 1_000);
     const pages = await readAll(tools);
@@ -160,7 +160,7 @@ describe("first mate answers paged inside the client's whole answer", () => {
   it("leaves every answer whole on a client that takes any answer whole", async () => {
     const answers = { text: "z".repeat(300_000) };
     const tools = pageToolAnswers([echoTool(answers).tool], undefined);
-    expect(tools.map((tool) => tool.name)).toEqual(["crew_status", READ_MORE_TOOL_NAME]);
+    expect(tools.map((tool) => tool.name)).toEqual(["studio_status", READ_MORE_TOOL_NAME]);
     expect((await tools[0].run({})).text).toBe(answers.text);
   });
 

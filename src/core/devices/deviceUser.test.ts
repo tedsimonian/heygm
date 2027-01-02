@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readWhoamiSid, thisDeviceUser } from "./deviceUser";
 
 /**
- * Who a computer joins a home as (docs/devices.md, "Joining"; INF-4260 piece
+ * Who a computer joins a home as (docs/devices.md, "Joining"; an earlier task piece
  * 9): a Windows PC once sent Node's user number, -1, which no home took.
  */
 

@@ -25,20 +25,20 @@ import {
 /**
  * A frame's own script cannot take focus (docs/ui-plugins.md, "Focus and
  * the frames"): a card body's or an added panel's script that calls
- * `focus()` while the captain types in the main message leaves focus, the
- * caret and the next keys there. Only the captain's own key or click moves
+ * `focus()` while the person types in the main message leaves focus, the
+ * caret and the next keys there. Only the person's own key or click moves
  * focus into the frame.
  *
  * The script starts trying when the theme changes, so its tries come after
- * the captain is typing, or as soon as focus leaves its frame, so they come
- * right after the captain's own click or key in it, and each try makes its
+ * the person is typing, or as soon as focus leaves its frame, so they come
+ * right after the person's own click or key in it, and each try makes its
  * frame taller, so the window counts them without reading inside the
  * frame. A script that tries each time focus leaves its frame stops when
  * focus comes back, whoever brought it, and its frame returns to its
  * resting height, so the count is always of the tries since focus last
  * left. Nothing here reads inside a frame while its script still tries:
  * Playwright's reads run there as a user gesture, and would let it move
- * focus as the captain's own click or key in it would.
+ * focus as the person's own click or key in it would.
  */
 
 const DRAFT = "ship the fix";
@@ -57,9 +57,9 @@ const GRABBER = "A card that tries to take the caret";
  */
 function grabbingCard(): Card {
   return {
-    id: "card-fm-grabber",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-grabber",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: GRABBER,
     body:
@@ -69,9 +69,9 @@ function grabbingCard(): Card {
       "<script>(function () {" +
       'var field = document.querySelector("input[name=scratch]");' +
       'var grow = document.querySelector("[data-focus-tries]");' +
-      "var start = inf.theme;" +
+      "var start = gm.theme;" +
       "var timer = null;" +
-      "inf.onTheme(function (theme) {" +
+      "gm.onTheme(function (theme) {" +
       "  if (timer !== null || theme === start) return;" +
       "  var count = 0;" +
       "  timer = setInterval(function () {" +
@@ -103,9 +103,9 @@ const RETAKER = "A card that tries to take the caret back";
  */
 function retakingCard({ soon = false }: { soon?: boolean } = {}): Card {
   return {
-    id: "card-fm-retaker",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-retaker",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: RETAKER,
     body:
@@ -146,9 +146,9 @@ const ASKING = "A card that asks which day";
 /** A card whose default choice waits for its one required question. */
 function askingCard(): Card {
   return {
-    id: "card-fm-asking",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-asking",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: ASKING,
     body:
@@ -167,9 +167,9 @@ const SENDING = "A card with nothing left to answer";
 /** A card whose default choice waits for nothing: its body asks no question. */
 function sendingCard(): Card {
   return {
-    id: "card-fm-sending",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-sending",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: SENDING,
     body: "<p>The release notes are ready.</p><p>They cover one change.</p>",
@@ -195,10 +195,10 @@ const heightOf = (frame: Locator) =>
 /**
  * Returns once the card's frame holds focus and its script is not trying:
  * the frame is back at its `resting` height. Focus can leave a frame the
- * captain just clicked into and come back without him, when the window's
+ * person just clicked into and come back without him, when the window's
  * own page takes it and the shell gives it back (`guardFrameFocus`): the
  * round of tries that starts then ends when focus is back, so the tries a
- * journey counts next are the ones after the captain's next move.
+ * journey counts next are the ones after the person's next move.
  */
 const untilResting = (frame: Locator, resting: number) =>
   expect
@@ -222,7 +222,7 @@ const placeCaret = (prompt: Locator, { caret }: Draft) =>
   prompt.evaluate((field: HTMLTextAreaElement, at) => field.setSelectionRange(at, at), caret);
 
 /**
- * The captain types in the main message, which holds `from`, while the
+ * The person types in the main message, which holds `from`, while the
  * frame's script tries to take focus, from a frame `before` pixels tall:
  * the words, the caret and the keys typed between its tries stay in the
  * main message. Returns the draft the keys leave.
@@ -278,13 +278,13 @@ test("a card's script that calls focus() leaves the caret and the next keys in t
     await expect(frame).toBeVisible();
     const scratch = shownCardFrame(page).getByRole("textbox", { name: "Scratch" });
 
-    await test.step("thirty tries while the captain types take nothing from the main message", async () => {
+    await test.step("thirty tries while the person types take nothing from the main message", async () => {
       await typeThroughThemeTries(page, frame);
       await expect(scratch).toHaveValue("");
       await expect(scratch).not.toBeFocused();
     });
 
-    await test.step("the captain's own key takes focus into the card", async () => {
+    await test.step("the person's own key takes focus into the card", async () => {
       let at = await focusedRegion(page);
       for (let presses = 0; at !== "card" && presses < 10; presses++) {
         at = await regionAfter(app, page, at, "F6");
@@ -299,7 +299,7 @@ test("a card's script that calls focus() leaves the caret and the next keys in t
       await expect(scratch).toHaveValue("by key");
     });
 
-    await test.step("and so does the captain's own click", async () => {
+    await test.step("and so does the person's own click", async () => {
       const prompt = promptInput(page);
       await prompt.click();
       await expect(prompt).toBeFocused();
@@ -341,7 +341,7 @@ test("an added panel's script that calls focus() leaves the caret and the next k
   }
 });
 
-test("a card's script cannot take focus back from the main message right after the captain's own click or key in it", async () => {
+test("a card's script cannot take focus back from the main message right after the person's own click or key in it", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("heygm-frame-focus-retake-");
   seed(userDataDir, retakingCard());
@@ -365,7 +365,7 @@ test("a card's script cannot take focus back from the main message right after t
     let draft = STARTING;
 
     await test.step("a click in the card, then a click on the main message", async () => {
-      // e2e-frame-actions: native -- The captain's own click in the frame is what lets its script take focus.
+      // e2e-frame-actions: native -- The person's own click in the frame is what lets its script take focus.
       await scratch.click();
       await expect(scratch).toBeFocused();
       await untilResting(frame, resting);
@@ -376,11 +376,11 @@ test("a card's script cannot take focus back from the main message right after t
     });
 
     await test.step("a key in the card, then Go to the main message", async () => {
-      // e2e-frame-actions: native -- The captain's own click and key in the frame are what let its script take focus.
+      // e2e-frame-actions: native -- The person's own click and key in the frame are what let its script take focus.
       await scratch.click();
       await typeInto(scratch, "x");
       await untilResting(frame, resting);
-      // The main message keeps its caret where the captain left it.
+      // The main message keeps its caret where the person left it.
       await pressWindowKey(app, "l", ["meta"]);
       draft = await typeThroughTries(page, frame, resting, draft);
     });
@@ -391,7 +391,7 @@ test("a card's script cannot take focus back from the main message right after t
   }
 });
 
-test("a card's script cannot take focus back from a panel's field right after the captain's own click in the card", async () => {
+test("a card's script cannot take focus back from a panel's field right after the person's own click in the card", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("heygm-frame-focus-frames-");
   seed(userDataDir, retakingCard({ soon: true }));
@@ -426,15 +426,15 @@ test("a card's script cannot take focus back from a panel's field right after th
     if (target === null) throw new Error("the panel's field has no box");
     // Focus has not been in the card yet, so its script has not tried.
     const resting = await heightOf(frame);
-    // The consent card has just dropped away: the captain clicks once the stage is at rest.
+    // The consent card has just dropped away: the person clicks once the stage is at rest.
     await stageAtRest(page);
-    // e2e-frame-actions: native -- The captain's own click in the card is what lets its script take focus.
+    // e2e-frame-actions: native -- The person's own click in the card is what lets its script take focus.
     await scratch.click();
     await expect(scratch).toBeFocused();
     await untilResting(frame, resting);
-    // The captain's pointer crosses the window on its way to the panel.
+    // The person's pointer crosses the window on its way to the panel.
     await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 20 });
-    // e2e-frame-actions: native -- The captain's own click moves focus from the card's frame straight to the panel's.
+    // e2e-frame-actions: native -- The person's own click moves focus from the card's frame straight to the panel's.
     await field.click();
     await expect.poll(() => heightOf(frame)).toBeGreaterThanOrEqual(resting + 3 * STEP_PX);
     expect(await focusedRegion(page)).toBe("panel:focus-taker");
@@ -448,7 +448,7 @@ test("a card's script cannot take focus back from a panel's field right after th
   }
 });
 
-test("the waiting default choice still takes the captain to the card's unanswered question", async () => {
+test("the waiting default choice still takes the person to the card's unanswered question", async () => {
   const userDataDir = scratchDir("heygm-frame-focus-asking-");
   seed(userDataDir, askingCard());
   const launched = await launchApp({
@@ -461,10 +461,10 @@ test("the waiting default choice still takes the captain to the card's unanswere
     await showCard(page, ASKING);
     await expect(drawnFrameIn(shownEntry(page))).toBeVisible();
     // Read from the window alone until the press: the frame has had no
-    // gesture of the captain's, so only the shell can give it focus.
+    // gesture of the person's, so only the shell can give it focus.
     const ship = page.getByRole("button", { name: "Ship it", exact: true });
     await expect(ship).toHaveAttribute("aria-disabled", "true");
-    // Playwright waits for an aria-disabled button to enable; the captain's click does not.
+    // Playwright waits for an aria-disabled button to enable; the person's click does not.
     await ship.click({ force: true });
     await expect(
       shownCardFrame(page).getByRole("radio", { name: "Friday", exact: true }),
@@ -475,7 +475,7 @@ test("the waiting default choice still takes the captain to the card's unanswere
   }
 });
 
-// INF-2927: a default pressed with nothing left to answer put focus in the
+// A default pressed with nothing left to answer put focus in the
 // card's body as it sent, and the send then replaced that body, so the
 // key's release went into a frame that was gone and was never answered.
 test("a default with nothing left to answer sends without putting focus in the card's body", async () => {
@@ -496,7 +496,7 @@ test("a default with nothing left to answer sends without putting focus in the c
   }
 });
 
-// INF-1348, accepted “All three”: spending activation must be renderer-local,
+// Accepted “All three”: spending activation must be renderer-local,
 // not a synchronous window-open request to a busy main process. The existing
 // journeys above own that hostile cards/panels cannot reclaim the caret.
 test("the focus guard spends activation locally without asking main to open anything", async () => {

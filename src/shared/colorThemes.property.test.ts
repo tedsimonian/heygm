@@ -66,7 +66,7 @@ describe("words on a hovered accent fill, in any theme", () => {
         accent: color(next),
         hot: color(next),
         danger: color(next),
-        captain: color(next),
+        person: color(next),
       };
       const t = workOutTheme(seed).tokens;
       const words = t["--on-accent"] as string;

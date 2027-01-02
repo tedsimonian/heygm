@@ -1,7 +1,7 @@
 /**
  * The fixture behind `tests/export-corpus-corrections.test.ts`: a userData
  * built with the app's own migrations and stores, session transcripts in
- * the shapes `FirstmateAgent` writes, and the planted credentials no
+ * the shapes `GmAgent` writes, and the planted credentials no
  * exported field may carry. It also exports one card turn, or one revised
  * card, through the real CLI for the tests that need a session of their own.
  */
@@ -19,7 +19,7 @@ import { main } from "../../scripts/export-corpus.ts";
 import { seedDelivery } from "./taskDelivery";
 
 /**
- * The captain's real evidence carries this many turns in backup copies of
+ * The person's real evidence carries this many turns in backup copies of
  * the sessions directory - session files the app had already rolled past.
  * The fixture reproduces the number so the exclusion is measured, not
  * asserted in the abstract.
@@ -125,35 +125,35 @@ function toolResultEntry(callId: string, text: string): string {
   });
 }
 
-/** The context block `FirstmateAgent.buildContextBlock` writes, verbatim in shape. */
+/** The context block `GmAgent.buildContextBlock` writes, verbatim in shape. */
 export const CONTEXT = [
-  "[fm-op] context (not the user)",
+  "[gm-op] context (not the user)",
   "repos:",
   `- nimbus-api (repo_id: repo-nimbus) /fleet/nimbus-api [clone, direct-pr, autonomy on]`,
-  "crew:",
+  "studio:",
   `- task t-work active "Ship the nimbus fix" repo nimbus-api`,
   `quota: xai 41% used; ${PLANTED.contextLine}`,
   "self-source: /repo",
 ].join("\n");
 const AMBIGUOUS_CONTEXT = CONTEXT.replace(
   "quota:",
-  "durable note: preserve this paragraph\n\n[fm-op] pasted note text\nstill context\nquota:",
+  "durable note: preserve this paragraph\n\n[gm-op] pasted note text\nstill context\nquota:",
 );
 const POST_SELF_SOURCE_CONTEXT =
   `${CONTEXT}\n` +
-  'about: SCR-9 "Review this title\n\n[fm-op] text embedded after self-source" ' +
+  'about: SCR-9 "Review this title\n\n[gm-op] text embedded after self-source" ' +
   "(open) - task_id t-work; the open card points at it";
 const WHITESPACE_CONTEXT = CONTEXT.replace("repos:", "repos:  ");
-export const WHITESPACE_WAKE = "[fm-op] padded wake  ";
+export const WHITESPACE_WAKE = "[gm-op] padded wake  ";
 
-/** The host's operational wake (`CrewSupervisor`, `[fm-op] ...`). */
+/** The host's operational wake (`StudioSupervisor`, `[gm-op] ...`). */
 export const FAILED_WAKE =
-  `[fm-op] helper 1's turn on task t-work "Ship the nimbus fix" failed: provider timeout.` +
+  `[gm-op] helper 1's turn on task t-work "Ship the nimbus fix" failed: provider timeout.` +
   " The helper is still steerable; you can retry, steer, or interrupt it.";
 export const GATE_WAKE =
-  `[fm-op] queued task t-plan "Plan the rollout" waits on t-work, which was dropped,` +
+  `[gm-op] queued task t-plan "Plan the rollout" waits on t-work, which was dropped,` +
   " so its wait can never end.";
-export const QUOTED_USER_MARKER_WAKE = "[fm-op] report:\n\n[user]\nquoted transcript text";
+export const QUOTED_USER_MARKER_WAKE = "[gm-op] report:\n\n[user]\nquoted transcript text";
 
 function mainSessionJsonl(): string {
   return `${[
@@ -161,17 +161,17 @@ function mainSessionJsonl(): string {
     // The contract this history was actually recorded under.
     entry({
       type: "custom",
-      customType: "fm-contract",
+      customType: "gm-contract",
       data: { version: "1.1", prompt_sha: "sha-old" },
     }),
     entry({ type: "model_change", provider: "xai", modelId: "grok-4.6" }),
 
-    // 1 - a plain captain turn.
+    // 1 - a plain person turn.
     userEntry(`${CONTEXT}\n\n[user]\nGet the nimbus fix shipped.`),
     assistantEntry("", [
       {
         id: "c1",
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: "Ship the nimbus fix",
           goal: "Ship it.",
@@ -200,11 +200,11 @@ function mainSessionJsonl(): string {
     toolResultEntry("c1", "Commissioned helper 1 on task t-work."),
     assistantEntry("ok", [], "stop"),
 
-    // 2 - an OPERATIONAL drain: the same context block, an [fm-op] wake,
-    // and no captain words at all.
+    // 2 - an OPERATIONAL drain: the same context block, an [gm-op] wake,
+    // and no person words at all.
     userEntry(`${CONTEXT}\n\n${FAILED_WAKE}`),
     assistantEntry("", [
-      { id: "c2", name: "steer_crewmate", args: { task_id: "t-work", text: "retry the build" } },
+      { id: "c2", name: "steer_helper", args: { task_id: "t-work", text: "retry the build" } },
     ]),
     assistantEntry(
       `retried using ${PLANTED.assistant}; ` +
@@ -217,7 +217,7 @@ function mainSessionJsonl(): string {
     userEntry(`${CONTEXT}\n\n${QUOTED_USER_MARKER_WAKE}`),
     assistantEntry("recorded", [], "stop"),
 
-    // 3 - a MIXED turn: the captain spoke and the turn carried a pending wake.
+    // 3 - a MIXED turn: the person spoke and the turn carried a pending wake.
     userEntry(`${CONTEXT}\n\n${GATE_WAKE}\n\n[user]\nWhat is going on with the rollout?`),
     assistantEntry("", [{ id: "c3", name: "emote", args: { emote: "ponder" } }]),
     toolResultEntry("c3", "Emote requested: ponder"),
@@ -268,7 +268,7 @@ function mainSessionJsonl(): string {
     toolResultEntry("c6", "Card shown: Nothing outstanding (card-t-work-2)"),
     assistantEntry("noted", [], "stop"),
 
-    userEntry(`${CONTEXT}\n\n[user]\nAnalyze this:\n\n[fm-op] sample log from the user.`),
+    userEntry(`${CONTEXT}\n\n[user]\nAnalyze this:\n\n[gm-op] sample log from the user.`),
     assistantEntry("read", [], "stop"),
 
     userEntry(`${AMBIGUOUS_CONTEXT}\n\n[user]\nWhat did the note say?`),
@@ -284,8 +284,8 @@ function mainSessionJsonl(): string {
     // steer to each, so both join and carry the review facts.
     userEntry(`${CONTEXT}\n\n[user]\nWhere does the meter review stand?`),
     assistantEntry("", [
-      { id: "c7", name: "steer_crewmate", args: { task_id: "t-build", text: "hold" } },
-      { id: "c8", name: "steer_crewmate", args: { task_id: "t-review", text: "wait" } },
+      { id: "c7", name: "steer_helper", args: { task_id: "t-build", text: "hold" } },
+      { id: "c8", name: "steer_helper", args: { task_id: "t-review", text: "wait" } },
     ]),
     toolResultEntry("c7", "Steered task t-build."),
     toolResultEntry("c8", "Steered task t-review."),
@@ -368,7 +368,7 @@ const merge = (id: string, label: string): CardAction => ({
 type FixtureCard = {
   id: string;
   taskId?: string;
-  author: "firstmate" | "crewmate";
+  author: "gm" | "helper";
   priority?: number;
   title: string;
   body: string;
@@ -378,13 +378,13 @@ type FixtureCard = {
   storedAsDecision?: true;
   /** The `card_raised` event; its title is the card's unless named. */
   raised?: { kind: "decision" | "note"; title?: string };
-  /** The version the card was revised to before the captain chose. */
+  /** The version the card was revised to before the person chose. */
   revised?: { body: string; actions: CardAction[] };
-  /** The captain's duplicate label. */
+  /** The person's duplicate label. */
   duplicateOf?: { cardId: string; note: string; at: number };
   chosen: string;
   /** The `card_resolved` event on its task; its title and action are the card's unless named. */
-  resolved?: { title?: string; action?: string; actor: "captain" | "firstmate" };
+  resolved?: { title?: string; action?: string; actor: "person" | "gm" };
   decision?: { id: string; close: Parameters<TaskService["close"]>[1] };
   /** Times written after the fact: the revision's window and the resolution's moment. */
   later?: { revisions: { createdAt: number; replacedAt: number }; resolvedAt: number };
@@ -424,7 +424,7 @@ function seedCard(
         id: card.decision.id,
         title: card.title,
         cardId: card.id,
-        actor: "firstmate",
+        actor: "gm",
       })
     : null;
   if (card.revised) cards.revise({ ...stored, ...card.revised });
@@ -460,11 +460,11 @@ function seedCard(
 const CARDS: FixtureCard[] = [
   // The decision card, exactly as the host stores one today: one shape, the
   // actions carrying the effects, attached to the work it is about. The
-  // captain clicked the merge button: the host settles, nobody steers.
+  // person clicked the merge button: the host settles, nobody steers.
   {
     id: "card-t-work-1",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     priority: 3,
     title: `Merge the nimbus PR? ${PLANTED.cardTitle}`,
     body: "<p>CI is green on the head commit.</p>",
@@ -480,159 +480,159 @@ const CARDS: FixtureCard[] = [
     createdAt: 20,
     raised: { kind: "decision", title: "Merge the nimbus PR?" },
     chosen: "merge-pr",
-    resolved: { title: "Merge the nimbus PR?", actor: "captain" },
+    resolved: { title: "Merge the nimbus PR?", actor: "person" },
   },
-  // A note the EMITTER withdrew: not a captain dismissal.
+  // A note the EMITTER withdrew: not a person dismissal.
   {
     id: "card-t-work-2",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Nothing outstanding",
     body: "<p>All quiet.</p>",
     actions: [],
     createdAt: 21,
     raised: { kind: "note" },
     chosen: "no longer relevant",
-    resolved: { action: "closed", actor: "firstmate" },
+    resolved: { action: "closed", actor: "gm" },
   },
   {
     id: "card-t-work-3",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Current free-form action",
     body: "<p>Choose.</p>",
     actions: [reply("open-settings", "Send this guidance")],
     createdAt: 22,
     chosen: "open-settings",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-4",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Historical reserved action",
     body: "<p>Choose.</p>",
     actions: [reply("open-settings", "Open settings")],
     createdAt: 23,
     storedAsDecision: true,
     chosen: "open-settings",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-5",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Repeated note",
     body: "<p>This repeats an earlier card.</p>",
     actions: [],
     createdAt: 24,
     duplicateOf: { cardId: "card-t-work-2", note: "same information", at: 25 },
     chosen: "duplicate",
-    resolved: { action: "closed", actor: "captain" },
+    resolved: { action: "closed", actor: "person" },
   },
   {
     id: "card-t-work-6",
     taskId: "t-work",
-    author: "crewmate",
+    author: "helper",
     title: "Helper free-form action",
     body: "<p>Choose.</p>",
     actions: [reply("use-postgres", "Use Postgres")],
     createdAt: 26,
     chosen: "use-postgres",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-close",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Current close action",
     body: "<p>Open settings.</p>",
     actions: [open("close", "Open settings", "settings")],
     createdAt: 27,
     chosen: "close",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-close-dismissed",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Dismissed close action",
     body: "<p>Open settings.</p>",
     actions: [open("close", "Open settings", "settings")],
     createdAt: 28,
     chosen: "close",
-    resolved: { action: "dismissed", actor: "captain" },
+    resolved: { action: "dismissed", actor: "person" },
   },
   {
     id: "card-t-work-dismissed-action",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Declared dismissed action",
     body: "<p>Open subscriptions.</p>",
     actions: [open("dismissed", "Open subscriptions", "subscriptions")],
     createdAt: 29,
     chosen: "dismissed",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-dismissed-chrome",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Chrome-dismissed declared action",
     body: "<p>Open subscriptions.</p>",
     actions: [open("dismissed", "Open subscriptions", "subscriptions")],
     createdAt: 30,
     chosen: "close",
-    resolved: { action: "dismissed", actor: "captain" },
+    resolved: { action: "dismissed", actor: "person" },
   },
   {
     id: "card-t-work-landed-action",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Current landed action",
     body: "<p>Land this work.</p>",
     actions: [merge("landed", "Land")],
     createdAt: 29,
     chosen: "landed",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-closed-action",
     taskId: "t-work",
-    author: "crewmate",
+    author: "helper",
     title: "Current closed action",
     body: "<p>Send guidance.</p>",
     actions: [reply("closed", "Send guidance")],
     createdAt: 30,
     chosen: "closed",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-bare-landed",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Bare landed withdrawal",
     body: "<p>Withdrawn.</p>",
     actions: [],
     createdAt: 31,
     chosen: "landed",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-legacy-keep",
     taskId: "t-work",
-    author: "crewmate",
+    author: "helper",
     title: "Historical keep control",
     body: "<p>Old decision.</p>",
     actions: [reply("keep", "Keep")],
     createdAt: 31,
     storedAsDecision: true,
     chosen: "keep",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
-    id: "card-fm-close-acted",
-    author: "firstmate",
+    id: "card-gm-close-acted",
+    author: "gm",
     title: "Taskless close action",
     body: "<p>Open settings.</p>",
     actions: [open("close", "Open settings", "settings")],
@@ -643,14 +643,14 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "done",
         reason: "answered",
-        actor: "captain",
+        actor: "person",
         text: 'chose "Open settings"',
       },
     },
   },
   {
-    id: "card-fm-close-dismissed",
-    author: "firstmate",
+    id: "card-gm-close-dismissed",
+    author: "gm",
     title: "Taskless dismissed close",
     body: "<p>Open settings.</p>",
     actions: [open("close", "Open settings", "settings")],
@@ -661,14 +661,14 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "dropped",
         reason: "cancelled",
-        actor: "captain",
+        actor: "person",
         text: "dismissed without a choice",
       },
     },
   },
   {
-    id: "card-fm-withdrawn-acted",
-    author: "firstmate",
+    id: "card-gm-withdrawn-acted",
+    author: "gm",
     title: "Declared withdrawn action",
     body: "<p>Open settings.</p>",
     actions: [open("withdrawn", "Open settings", "settings")],
@@ -679,14 +679,14 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "done",
         reason: "answered",
-        actor: "captain",
+        actor: "person",
         text: 'chose "Open settings"',
       },
     },
   },
   {
-    id: "card-fm-withdrawn-retired",
-    author: "firstmate",
+    id: "card-gm-withdrawn-retired",
+    author: "gm",
     title: "Retired withdrawn action",
     body: "<p>Open settings.</p>",
     actions: [open("withdrawn", "Open settings", "settings")],
@@ -697,14 +697,14 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "dropped",
         reason: "superseded",
-        actor: "firstmate",
+        actor: "gm",
         text: "withdrawn as obsolete",
       },
     },
   },
   {
-    id: "card-fm-closed-acted",
-    author: "firstmate",
+    id: "card-gm-closed-acted",
+    author: "gm",
     title: "Declared closed action",
     body: "<p>Open subscriptions.</p>",
     actions: [open("closed", "Open subscriptions", "subscriptions")],
@@ -715,14 +715,14 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "dropped",
         reason: "superseded",
-        actor: "captain",
+        actor: "person",
         text: 'chose "Open subscriptions"',
       },
     },
   },
   {
-    id: "card-fm-closed-retired",
-    author: "firstmate",
+    id: "card-gm-closed-retired",
+    author: "gm",
     title: "Retired closed action",
     body: "<p>Open subscriptions.</p>",
     actions: [open("closed", "Open subscriptions", "subscriptions")],
@@ -733,14 +733,14 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "dropped",
         reason: "superseded",
-        actor: "firstmate",
+        actor: "gm",
         text: "withdrawn as obsolete",
       },
     },
   },
   {
-    id: "card-fm-withdrawn",
-    author: "firstmate",
+    id: "card-gm-withdrawn",
+    author: "gm",
     title: "Withdrawn proposal",
     body: "<p>Obsolete.</p>",
     actions: [reply("proceed", "Proceed")],
@@ -751,7 +751,7 @@ const CARDS: FixtureCard[] = [
       close: {
         status: "dropped",
         reason: "superseded",
-        actor: "firstmate",
+        actor: "gm",
         text: "withdrawn as obsolete",
       },
     },
@@ -759,19 +759,19 @@ const CARDS: FixtureCard[] = [
   {
     id: "card-t-work-title",
     taskId: "t-work",
-    author: "crewmate",
+    author: "helper",
     title: "Title-only historical result",
     body: "<p>Choose.</p>",
     actions: [reply("accept", "Accept")],
     createdAt: 35,
     raised: { kind: "decision" },
     chosen: "accept",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
   {
     id: "card-t-work-credential-title",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: `Credential API_KEY=${PLANTED.lineageTitle}`,
     body: "<p>Original credential-bearing evidence.</p>",
     actions: [reply("review-credential", "Review")],
@@ -782,20 +782,20 @@ const CARDS: FixtureCard[] = [
       actions: [merge("merge-credential", "Merge")],
     },
     chosen: "merge-credential",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
     later: { revisions: { createdAt: 38, replacedAt: 40 }, resolvedAt: 50 },
   },
   {
-    id: "card-fm-result-credential",
+    id: "card-gm-result-credential",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     title: "Credential result card",
     body: "<p>Result carried a credential.</p>",
     actions: [open("open-result", "Open settings", "settings")],
     createdAt: 39,
     raised: { kind: "decision" },
     chosen: "open-result",
-    resolved: { actor: "captain" },
+    resolved: { actor: "person" },
   },
 ];
 
@@ -820,7 +820,7 @@ export function buildFixture(dir: string): void {
     repoId: "repo-nimbus",
     repoDir: "/fleet/nimbus-api",
     worktreeDir: "/worktrees/t-work",
-    branch: "fm/t-work",
+    branch: "heygm/t-work",
     sessionFile: null,
     accountId: null,
     status: "running",
@@ -836,7 +836,7 @@ export function buildFixture(dir: string): void {
     repoId: "repo-nimbus",
     repoDir: "/fleet/nimbus-api",
     worktreeDir: "/worktrees/t-build",
-    branch: "fm/t-build",
+    branch: "heygm/t-build",
     sessionFile: null,
     accountId: null,
     status: "idle",
@@ -862,8 +862,8 @@ export function buildFixture(dir: string): void {
       data: { reviewTaskId: "t-review" },
     },
   );
-  // The captain's words passed two soft holds, he took them back, then his
-  // words passed one: the rows `update_task override` writes (INF-484 move
+  // The person's words passed two soft holds, he took them back, then his
+  // words passed one: the rows `update_task override` writes (an earlier task move
   // 8 counts them per hold kind; the take-back is not an override).
   const override = (holds: OverridableHold[], at: number): HoldOverride => ({
     words: "Ship it as it is.",
@@ -877,7 +877,7 @@ export function buildFixture(dir: string): void {
     { override: override(["checks", "waits"], 20) },
     {
       kind: "note",
-      actor: "firstmate",
+      actor: "gm",
       feed: true,
       text: "Your words pass the repairs.",
       data: { news: true },
@@ -889,7 +889,7 @@ export function buildFixture(dir: string): void {
     { override: undefined },
     {
       kind: "note",
-      actor: "firstmate",
+      actor: "gm",
       feed: true,
       text: "You took back your words.",
       data: { news: true, overrideWithdrawn: override(["checks", "waits"], 20) },
@@ -901,7 +901,7 @@ export function buildFixture(dir: string): void {
     { override: override(["checks"], 30) },
     {
       kind: "note",
-      actor: "firstmate",
+      actor: "gm",
       feed: true,
       text: "Your words pass the repairs.",
       data: { news: true },
@@ -914,7 +914,7 @@ export function buildFixture(dir: string): void {
     repoId: "repo-nimbus",
     repoDir: "/fleet/nimbus-api",
     worktreeDir: "/worktrees/t-review",
-    branch: "fm/t-review",
+    branch: "heygm/t-review",
     sessionFile: null,
     accountId: null,
     status: "idle",
@@ -940,7 +940,7 @@ export function buildFixture(dir: string): void {
   const preCreationOutcome = supervision.recordSort({
     taskId: "t-work",
     wake: `helper reported: build green, key ${PLANTED.wake}`,
-    verdict: "captain",
+    verdict: "person",
     summary: "Merge needs a call.",
     cardId: "card-t-work-1",
     model: "ollama/gemma4:12b",
@@ -952,7 +952,7 @@ export function buildFixture(dir: string): void {
   supervision.recordSort({
     taskId: "t-work",
     wake: "helper reported: all quiet",
-    verdict: "captain",
+    verdict: "person",
     summary: "Nothing to decide.",
     cardId: "card-t-work-2",
     model: "ollama/gemma4:12b",
@@ -965,7 +965,7 @@ export function buildFixture(dir: string): void {
   cards.upsert({
     id: "card-t-work-supervision-revised",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     priority: 3,
     title: "Original escalation",
     meta: "",
@@ -982,7 +982,7 @@ export function buildFixture(dir: string): void {
   const revisedOutcome = supervision.recordSort({
     taskId: "t-work",
     wake: "helper reported: choose the response",
-    verdict: "captain",
+    verdict: "person",
     summary: "The original evidence needs a choice.",
     cardId: "card-t-work-supervision-revised",
     model: "ollama/gemma4:12b",
@@ -993,7 +993,7 @@ export function buildFixture(dir: string): void {
   cards.revise({
     id: "card-t-work-supervision-revised",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     priority: 3,
     title: "Revised escalation",
     meta: "",
@@ -1014,7 +1014,7 @@ export function buildFixture(dir: string): void {
     cardId: "card-t-work-supervision-revised",
     title: "Revised escalation",
     action: "merge-revised",
-    actor: "captain",
+    actor: "person",
   });
   db.prepare("UPDATE card_revisions SET created_at = 40, replaced_at = 60 WHERE card_id = ?").run(
     "card-t-work-supervision-revised",
@@ -1027,7 +1027,7 @@ export function buildFixture(dir: string): void {
   cards.upsert({
     id: "card-t-work-supervision-open",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     priority: 3,
     title: "Open escalation",
     meta: "",
@@ -1039,7 +1039,7 @@ export function buildFixture(dir: string): void {
   const openOutcome = supervision.recordSort({
     taskId: "t-work",
     wake: "helper reported: waiting for the user",
-    verdict: "captain",
+    verdict: "person",
     summary: "This choice remains open.",
     cardId: "card-t-work-supervision-open",
     model: "ollama/gemma4:12b",
@@ -1049,7 +1049,7 @@ export function buildFixture(dir: string): void {
   });
   db.prepare("UPDATE decisions SET at = 90 WHERE id = ?").run(openOutcome);
 
-  const sessionsDir = join(dir, "firstmate", "sessions");
+  const sessionsDir = join(dir, "gm", "sessions");
   mkdirSync(sessionsDir, { recursive: true });
   const mainPath = join(sessionsDir, "2026-09-10T09-00-00-000Z_sess-main.jsonl");
   const mainRaw = mainSessionJsonl();
@@ -1106,7 +1106,7 @@ export type DispatchRow = {
       chosen_action?: string | null;
       chosen_effect?: { kind?: string; mode?: string; target?: string } | null;
       effect_source?: string | null;
-      captain_contact?: string;
+      person_contact?: string;
       resolution?: string;
       resolved_by?: string | null;
     }[];
@@ -1131,7 +1131,7 @@ function exportedRows(exitCode: number, caseOut: string): DispatchRow[] {
 /**
  * One emit_card turn in a session of its own, exported through the real
  * CLI over the fixture copy in `dir`: the CLI's exit code and the record of
- * the captain's words, which the calling test checks.
+ * the person's words, which the calling test checks.
  */
 export function exportCardCaseIn(
   dir: string,
@@ -1152,7 +1152,7 @@ export function exportCardCaseIn(
     ),
     assistantEntry("asked", [], "stop"),
   ].join("\n")}\n`;
-  writeFileSync(join(dir, "firstmate", "sessions", `case-${cardId}.jsonl`), session);
+  writeFileSync(join(dir, "gm", "sessions", `case-${cardId}.jsonl`), session);
   const caseOut = join(dir, `corpus-${cardId}`);
   const exitCode = main(
     [
@@ -1161,7 +1161,7 @@ export function exportCardCaseIn(
       "--user-data",
       dir,
       "--session-file",
-      join(dir, "firstmate", "sessions", `case-${cardId}.jsonl`),
+      join(dir, "gm", "sessions", `case-${cardId}.jsonl`),
     ],
     { isPackaged: false },
   );
@@ -1239,7 +1239,7 @@ export function exportRevisionCaseIn(dir: string): RevisionCase {
   store.upsert({
     id: cardId,
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     priority: 2,
     title: currentArgs.title,
     meta: "",
@@ -1266,7 +1266,7 @@ export function exportRevisionCaseIn(dir: string): RevisionCase {
   store.upsert({
     id: "card-t-work-future-same-title",
     taskId: "t-work",
-    author: "firstmate",
+    author: "gm",
     priority: 2,
     title: earlyArgs.title,
     meta: "",
@@ -1278,7 +1278,7 @@ export function exportRevisionCaseIn(dir: string): RevisionCase {
   store.resolve(cardId, "merge-current");
   db.close();
 
-  writeFileSync(join(dir, "firstmate", "sessions", "case-revisions.jsonl"), session);
+  writeFileSync(join(dir, "gm", "sessions", "case-revisions.jsonl"), session);
   const caseOut = join(dir, "corpus-revisions");
   const exitCode = main(
     [
@@ -1287,7 +1287,7 @@ export function exportRevisionCaseIn(dir: string): RevisionCase {
       "--user-data",
       dir,
       "--session-file",
-      join(dir, "firstmate", "sessions", "case-revisions.jsonl"),
+      join(dir, "gm", "sessions", "case-revisions.jsonl"),
     ],
     { isPackaged: false },
   );

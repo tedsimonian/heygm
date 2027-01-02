@@ -8,32 +8,27 @@ import { OWN_KEY_COMMENT } from "@core/devices/ownKey";
 import { expect, type Locator, test } from "@playwright/test";
 import { deviceJoinedLine } from "@shared/deviceJoined";
 import { deviceLabel, PAIRING_LINK_PREFIX } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { nearbyMacsWords } from "@shared/nearbyMacs";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { COMPUTER } from "../../src/shared/deviceNames";
 import { standInDnsSd } from "../helpers/dnsSdStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../helpers/sshServer";
-import {
-  addStandInPayload,
-  STAND_IN_RECORD,
-  standInFirstmate,
-  standInRecord,
-} from "../helpers/standInFirstmate";
-import { waitForFirstmateIdle } from "./crew";
+import { addStandInPayload, STAND_IN_RECORD, standInGm, standInRecord } from "../helpers/standInGm";
 import { addByAddress, addDevice, ask, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { launchApp } from "./launch";
 import { feedLine, feedLineOf } from "./rails";
 import { savedText } from "./savedText";
 import { settingsTab } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
  * + A Mac by its address over Remote Login (docs/devices.md, "Adding a
- * computer by its address"): from the first mate's card and from Devices,
+ * computer by its address"): from the GM's card and from Devices,
  * its check line, its count, Macs nearby, the password asked once, and a Mac
- * another first mate uses.
+ * another GM uses.
  */
 
 /**
@@ -50,12 +45,12 @@ async function expectOnlyCheckWords(check: Locator, address: string): Promise<vo
   expect(await check.textContent()).toBe([...words, ...(await buttons.allTextContents())].join(""));
 }
 
-test("the captain asks Firstmate to add a Mac at its address: Devices reaches it over SSH and sets it up, and a refusal says what to do", async () => {
+test("the person asks GM to add a Mac at its address: Devices reaches it over SSH and sets it up, and a refusal says what to do", async () => {
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   // Two refusals of a name the runner's resolver may be slow to find no address for.
   test.setTimeout(120_000);
   // The other Mac: a throwaway SSH server on loopback, a user there with a
-  // home of its own, and the Firstmate this Mac sends, a stand-in that joins
+  // home of its own, and the GM this Mac sends, a stand-in that joins
   // at the wire as another user.
   const sshd = await startSshServer();
   const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
@@ -63,7 +58,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
-      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(them, "work"),
       HEYGM_DEVICE_NAME: "Mac mini",
     },
   });
@@ -71,7 +66,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     withMockProvider: true,
     env: {
       HEYGM_SSH: ssh.program,
-      HEYGM_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
+      HEYGM_APP_BUNDLE: standInGm(record, BUILDER.uid),
     },
   });
   try {
@@ -80,7 +75,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     await ask(page, "device-invite", { how: "address", address: sshd.address });
     const add = page.getByRole("button", { name: "Add it", exact: true });
     await expect(add).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await add.click();
     await expect(settingsTab(page, "devices")).toHaveAttribute("aria-selected", "true");
     const check = page.locator("[data-device-confirm-question]");
@@ -125,14 +120,14 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     const again = question.getByRole("button", { name: "Try again", exact: true });
     const cancel = question.getByRole("button", { name: "Cancel", exact: true });
     await focusOn(field);
-    // The port comes next (INF-1827), then Try again and Cancel.
+    // The port comes next, then Try again and Cancel.
     await page.keyboard.press("Tab");
     await expect(question.getByLabel("Port", { exact: true })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(again).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(cancel).toBeFocused();
-    // Try again is the captain's own key. An address that never answers is said
+    // Try again is the person's own key. An address that never answers is said
     // again, and nothing is signed in to, so the feed does not say a key was used.
     await page.evaluate((said) => {
       const seen = window as Window & { __addressRefusals?: number };
@@ -171,7 +166,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     ])
       await expect(feedLine(page, line)).toBeVisible();
 
-    // Nothing the captain can read back, and nothing saved, holds the link.
+    // Nothing the person can read back, and nothing saved, holds the link.
     const { code, curl } = standInRecord(record);
     expect(code).toHaveLength(43);
     expect(curl).not.toEqual([]);
@@ -193,9 +188,9 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
   }
 });
 
-test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel changes nothing, and Leave it and add, from the keyboard, adds it", async () => {
+test("a Mac whose user runs another GM's work: Add it asks once, Cancel changes nothing, and Leave it and add, from the keyboard, adds it", async () => {
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
-  // That user there runs work for another Firstmate already: its grant names that one's key.
+  // That user there runs work for another GM already: its grant names that one's key.
   const sshd = await startSshServer();
   const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
   const them = scratchDir("heygm-e2e-remote-user-");
@@ -206,13 +201,13 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
     `${JSON.stringify({ version: 1, grant: { homeKey: "O".repeat(43), deviceId: "old-mini" } })}\n`,
   );
   const ssh = sshd.ssh({
-    remote: { HOME: them, HEYGM_HELPER_DATA_DIR: work, HEYGM_DEVICE_NAME: "Mac mini" },
+    remote: { HOME: them, HEYGM_WORK_MODE_DATA_DIR: work, HEYGM_DEVICE_NAME: "Mac mini" },
   });
   const app = await launchApp({
     withMockProvider: true,
     env: {
       HEYGM_SSH: ssh.program,
-      HEYGM_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
+      HEYGM_APP_BUNDLE: standInGm(record, BUILDER.uid),
     },
   });
   const started = () => (existsSync(record) ? readFileSync(record, "utf8") : "");
@@ -287,13 +282,13 @@ test("the first reach shows the check line and sends nothing until this is the M
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(them, "work"),
       HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
   });
-  const bundle = standInFirstmate(record, BUILDER.uid, {
+  const bundle = standInGm(record, BUILDER.uid, {
     joined: "running",
     updated: "running",
   });
@@ -352,11 +347,11 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
-      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(them, "work"),
       HEYGM_DEVICE_NAME: "Mac mini",
     },
   });
-  const bundle = standInFirstmate(record, BUILDER.uid);
+  const bundle = standInGm(record, BUILDER.uid);
   // Bytes that do not compress, so the copy takes many pieces.
   const payload = 8_000_000;
   addStandInPayload(bundle, randomBytes(payload));
@@ -377,7 +372,7 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
     await addByAddress(page, sshd.address);
     const said = (await page.evaluate(
       () => (window as Window & { __setup?: unknown[] }).__setup ?? [],
-    )) as Extract<FmEvent, { type: "device_setup" }>[];
+    )) as Extract<GmEvent, { type: "device_setup" }>[];
 
     const states = said.map((event) => event.copy?.state);
     const sending = said.filter((event) => event.copy?.state === "sending");
@@ -402,8 +397,8 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
     const last = sending.at(-1);
     if (!last) throw new Error("The copy's count was never said.");
     await expect(feedLineOf(page, last)).toBeVisible();
-    await expect(feedLineOf(page, said[states.indexOf("starting")] as FmEvent)).toBeVisible();
-    await expect(feedLineOf(page, sending[0] as FmEvent)).toHaveCount(0);
+    await expect(feedLineOf(page, said[states.indexOf("starting")] as GmEvent)).toBeVisible();
+    await expect(feedLineOf(page, sending[0] as GmEvent)).toHaveCount(0);
     expect(readFileSync(record, "utf8")).toContain(STAND_IN_RECORD.link);
   } finally {
     await app.close();
@@ -423,13 +418,13 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(them, "work"),
       HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
   });
-  const bundle = standInFirstmate(record, BUILDER.uid, { joined: "running", updated: "running" });
+  const bundle = standInGm(record, BUILDER.uid, { joined: "running", updated: "running" });
   // Two Macs announce Remote Login: the throwaway SSH server on loopback, as
   // the Mac mini, and this Mac by its own name on the network.
   const [own = "this-mac.local"] = await ownNetworkNames();
@@ -532,7 +527,7 @@ test("+ A computer’s address form says when macOS has not allowed the local ne
   }
 });
 
-test("a Mac that did not let your SSH key in asks for that user's password once, says a wrong one, and adds it with Firstmate's own key, from the keyboard", async () => {
+test("a Mac that did not let your SSH key in asks for that user's password once, says a wrong one, and adds it with GM's own key, from the keyboard", async () => {
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   test.setTimeout(120_000);
   // Invented for this test: no person's password, and never kept anywhere.
@@ -547,7 +542,7 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
     password: PASSWORD,
     remote: {
       HOME: them,
-      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(them, "work"),
       HEYGM_DEVICE_NAME: "Mac mini",
     },
   });
@@ -555,7 +550,7 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
     withMockProvider: true,
     env: {
       HEYGM_SSH: ssh.program,
-      HEYGM_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
+      HEYGM_APP_BUNDLE: standInGm(record, BUILDER.uid),
     },
   });
   try {

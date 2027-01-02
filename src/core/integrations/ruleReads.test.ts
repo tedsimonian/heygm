@@ -90,20 +90,20 @@ describe("a Settings view of a connection with many actions", () => {
 });
 
 /**
- * INF-14977: a crewmate's integration list and show, and signing a
+ * A helper's integration list and show, and signing a
  * connection in again, did the same per action: each read the rule files
  * once per action, and signing in again wrote both rule files and pushed a
  * whole view once per allowed action.
  */
-describe("the crew's reach and signing in again on a connection with many actions", () => {
+describe("the studio's reach and signing in again on a connection with many actions", () => {
   it("lists and shows the actions' rules reading the approvals a fixed number of times", async () => {
     const { store, service } = tracker();
     service.setRule("mcp-tracker", "create_issue", true);
-    const crew = service.forTask("task-1");
+    const studio = service.forTask("task-1");
     const approvals = vi.spyOn(store, "approvals");
     const groups = vi.spyOn(store, "groupRules");
 
-    const listed = (await crew.list()).find((entry) => entry.name === "Tracker") as {
+    const listed = (await studio.list()).find((entry) => entry.name === "Tracker") as {
       actions: { name: string; rule: string }[];
     };
     // Once to tidy against the connections listed now, and once to draw every rule.
@@ -111,7 +111,7 @@ describe("the crew's reach and signing in again on a connection with many action
     expect(groups).toHaveBeenCalledTimes(2);
     approvals.mockClear();
     groups.mockClear();
-    const shown = (await crew.show("Tracker")) as { actions: { name: string; rule: string }[] };
+    const shown = (await studio.show("Tracker")) as { actions: { name: string; rule: string }[] };
 
     expect(approvals).toHaveBeenCalledTimes(2);
     expect(groups).toHaveBeenCalledTimes(2);
@@ -139,7 +139,7 @@ describe("the crew's reach and signing in again on a connection with many action
     expect(view.integrations[0]?.actions).toHaveLength(40);
     expect(view.integrations[0]?.actions.every((a) => a.rule === "ask")).toBe(true);
     expect(service.view().integrations[0]?.actions.every((a) => a.rule === "ask")).toBe(true);
-    // Each action's mark is new, so an Allow for the rest of a task ends on every one (INF-2993).
+    // Each action's mark is new, so an Allow for the rest of a task ends on every one.
     const marksAfter = Object.values(store.ruleMarks())[0] ?? {};
     expect(actions.filter((spec) => marksAfter[spec.name] === marksBefore[spec.name])).toEqual([]);
   });

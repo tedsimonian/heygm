@@ -1,7 +1,7 @@
 import { parseServedInput } from "@shared/servedFrame";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
-import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/gmHarness";
 import { publishedStory, repaired, storyFixture } from "../../../tests/helpers/savedStory";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
@@ -17,7 +17,7 @@ import { renderWake } from "./wakes";
 
 fakeClockEachTest();
 
-// A stopped app approval or a saved wake with no issuer never records a captain click.
+// A stopped app approval or a saved wake with no issuer never records a person click.
 it.each([
   ["autonomy", "The app's kept merge of your approved change stopped"],
   [undefined, "The kept merge of your approved change stopped"],
@@ -47,28 +47,28 @@ function awake(f: ReturnType<typeof setup>) {
     .map((segment) => segment.body);
 }
 
-// INF-12216 part 2: do not tell the crew that autonomy was the captain's click.
-it.each(["autonomy", "captain"] as const)(
+// Do not tell the studio that autonomy was the person's click.
+it.each(["autonomy", "person"] as const)(
   "names %s on both sides of a red checks hold",
   (issuer) => {
     const approval = standingApproval({ issuer });
-    const crew = keptApprovalLine(approval);
+    const studio = keptApprovalLine(approval);
     const next = coveredNextStep(approval, "checks");
-    const mate = keptNote(issuer, "checks", approval.approvedHead, "GitHub", "red");
-    for (const words of [crew, mate]) {
+    const gm = keptNote(issuer, "checks", approval.approvedHead, "GitHub", "red");
+    for (const words of [studio, gm]) {
       expect(words).toContain(
-        issuer === "captain"
+        issuer === "person"
           ? "The user's merge approval"
           : "Autonomy approved the merge, not the user",
       );
       if (issuer === "autonomy") expect(words).toContain("story note held off the stack");
     }
-    for (const words of [next, mate]) {
+    for (const words of [next, gm]) {
       if (issuer === "autonomy") {
-        expect(words).toContain("needs_firstmate");
+        expect(words).toContain("needs_gm");
         expect(words).toContain("to ask first");
         expect(words).not.toContain("records the user's override");
-      } else expect(words).not.toContain("needs_firstmate");
+      } else expect(words).not.toContain("needs_gm");
     }
     expect(coveredNextStep(approval, "batch")).toContain("no checks override passes a batch");
   },
@@ -125,7 +125,7 @@ function failedStory(f: ReturnType<typeof setup>, taskId: string) {
     publication: published,
     published,
   }));
-  const card = f.supervisor.cards.emitCrewmateCard(
+  const card = f.supervisor.cards.emitHelperCard(
     taskId,
     {
       id: "merge-meter",
@@ -134,7 +134,7 @@ function failedStory(f: ReturnType<typeof setup>, taskId: string) {
       actions: [],
       risk: { declared: story.risk },
     },
-    "crew",
+    "studio",
   );
   const head = story.head;
   const check = "Meter integration";
@@ -162,7 +162,7 @@ function failedStory(f: ReturnType<typeof setup>, taskId: string) {
   return { card, head, approval };
 }
 
-// INF-12216 part 2: the held note is the same fact on a stall, without a report asking for help.
+// The held note is the same fact on a stall, without a report asking for help.
 it("puts the held note and the approved head's red reading on a real idle-stall wake", async () => {
   const f = project();
   const task = seedTask(f.tasks, {
@@ -174,7 +174,7 @@ it("puts the held note and the approved head's red reading on a real idle-stall 
     shape,
   });
   const { card, approval } = failedStory(f, task.id);
-  f.supervisor.cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+  f.supervisor.cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
   const now = Date.now();
   f.tasks.turns.recordRecovery(task.id, {
     rung: 1,
@@ -190,7 +190,7 @@ it("puts the held note and the approved head's red reading on a real idle-stall 
   expect(stall).toContain("update_task autonomy off");
   seedDelivery(f.tasks, task.id, { headSha: repaired });
   expect(heldFact(f, task.id)?.checks).toBeUndefined();
-  seedDelivery(f.tasks, task.id, { mergeAuthorization: { ...approval, issuer: "captain" } });
+  seedDelivery(f.tasks, task.id, { mergeAuthorization: { ...approval, issuer: "person" } });
   expect(heldFact(f, task.id)).toBeUndefined();
 });
 
@@ -206,10 +206,10 @@ it("keeps the held merge facts on an unanswered request reminder", async () => {
     shape,
   });
   const { card, head } = failedStory(f, task.id);
-  f.supervisor.cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+  f.supervisor.cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
   const asked = Date.now() + 1;
   seedDelivery(f.tasks, task.id, {
-    needsFirstmate: { at: asked, request: "Set this task to ask first." },
+    needsGm: { at: asked, request: "Set this task to ask first." },
   });
   f.tasks.turns.recordRecovery(task.id, { rung: 2, count: 1, at: asked, idleSince: asked });
   f.supervisor.watch.reconcileIdle(asked + IDLE_IGNORED_MS);
@@ -222,7 +222,7 @@ it("keeps the held merge facts on an unanswered request reminder", async () => {
 });
 
 // Replays the two agents' tool calls from the approved recovery, not a live model's judgment.
-it("replays the crewmate's report and the first mate setting the held self-merge to ask first", async () => {
+it("replays the helper's report and the GM setting the held self-merge to ask first", async () => {
   const f = project();
   const { taskId } = await f.supervisor.intake.commission({
     title: "Fix the meter reading",
@@ -232,12 +232,11 @@ it("replays the crewmate's report and the first mate setting the held self-merge
   });
   await tick();
   const { card, head } = failedStory(f, taskId);
-  const report = f.crewSpecs[0]?.tools.find((tool) => tool.name === "report");
+  const report = f.studioSpecs[0]?.tools.find((tool) => tool.name === "report");
   if (!report) throw new Error("Missing helper report tool");
   await report.run({
     text: evidence,
-    needs_firstmate:
-      "Only the user can decide whether to proceed with the failed integration check.",
+    needs_gm: "Only the user can decide whether to proceed with the failed integration check.",
   });
   await tick();
   expect(f.supervisor.cards.place(card)).toEqual({ place: "waiting", wait: { for: "merge" } });
@@ -263,20 +262,20 @@ it("replays the crewmate's report and the first mate setting the held self-merge
   expect(f.tasks.get(taskId)?.delivery?.ci).toBe("red");
   const enable = await toolsOf(f.specs)
     .get("update_task")
-    ?.execute("enable-without-captain-words", { task: taskId, autonomy: "on" });
+    ?.execute("enable-without-person-words", { task: taskId, autonomy: "on" });
   expect(enable?.content[0]?.text).toContain("Enable autonomy only on the user's explicit words");
   expect(f.supervisor.facts.taskAutonomy(taskId)).toBe(false);
   const steer = `Revise your held story note ${card} as the usual Merge card. Keep its id.`;
   await toolsOf(f.specs)
-    .get("steer_crewmate")
+    .get("steer_helper")
     ?.execute("revise-note", { task_id: taskId, message: steer });
   await tick();
   expect(
-    f.crewSessions
+    f.studioSessions
       .flatMap((session) => [...session.prompts, ...session.steers])
       .some((message) => message.text.includes(steer)),
   ).toBe(true);
-  const emit = f.crewSpecs[0]?.tools.find((tool) => tool.name === "emit_card");
+  const emit = f.studioSpecs[0]?.tools.find((tool) => tool.name === "emit_card");
   if (!emit) throw new Error("Missing helper card tool");
   const answer = await emit.run({
     id: "merge-meter",
@@ -284,7 +283,7 @@ it("replays the crewmate's report and the first mate setting the held self-merge
     presentation: 1,
     actions: [{ id: "merge", default: true, effect: { kind: "merge", after: "close" } }],
   });
-  f.supervisor.cards.closeOut({ kind: "crewmate", taskId }, "idle");
+  f.supervisor.cards.closeOut({ kind: "helper", taskId }, "idle");
   f.supervisor.cards.flushBroadcast();
   const shown = f.cards().filter((entry) => entry.id === card);
   expect(shown, JSON.stringify(answer)).toHaveLength(1);

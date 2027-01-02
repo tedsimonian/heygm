@@ -97,8 +97,8 @@ describe("a paid action under the person's limit", () => {
     expect((await unserved.speak()).refused).toBe("refused");
   });
 
-  it("asks for the first mate, which has no task to add its jobs up in", async () => {
+  it("asks for the GM, which has no task to add its jobs up in", async () => {
     const home = await speechHome(LIMIT);
-    expect((await home.speak({ kind: "firstmate" })).refused).toBe("refused");
+    expect((await home.speak({ kind: "gm" })).refused).toBe("refused");
   });
 });

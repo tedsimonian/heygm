@@ -1,5 +1,5 @@
 import { escapeHtml } from "@shared/cardBodyMarkup";
-import { type Card, type CardAction, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, type CardAction, GM_CARD_META } from "@shared/cards";
 import {
   CLAUDE_ACCESS_PAUSE_TITLE,
   CLAUDE_ACCESS_SIGN_IN_TITLE,
@@ -25,8 +25,8 @@ import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import type { SeatPauseClass } from "./seat";
 
 /**
- * The cards the host itself puts up (docs/card-authoring.md): the first
- * mate's pause, move-back, quiet and failure cards, the sign-in cards for a
+ * The cards the host itself puts up (docs/card-authoring.md): the
+ * GM's pause, move-back, quiet and failure cards, the sign-in cards for a
  * provider, a project's host and a computer that runs work, and an app
  * note. Each is built here from the host's own words; the card stack
  * (`CardService`) decides when one goes up, keeps its place and takes it
@@ -38,36 +38,32 @@ export const HOST_CARD_PRIORITY = 40;
 const HOST_NOTE_PRIORITY = 25;
 
 /** The paused seat's cards (W1 S9): the move offer, the refusal, and the rest. */
-export const FIRSTMATE_MOVE_CARD_ID = "card-fm-flagship-move";
-const FIRSTMATE_REFUSED_CARD_ID = "card-fm-refused";
-export const FIRSTMATE_BENCH_CARD_ID = "card-fm-no-headroom";
-export const FIRSTMATE_MOVE_BACK_CARD_ID = "card-fm-move-back";
-export const FIRSTMATE_PAUSE_CARD_IDS = [
-  FIRSTMATE_MOVE_CARD_ID,
-  FIRSTMATE_REFUSED_CARD_ID,
-  FIRSTMATE_BENCH_CARD_ID,
-] as const;
-export const FIRSTMATE_QUIET_CARD_ID = "card-fm-quiet";
-/** The Firstmate failure card (the agent-down set): Retry, until a turn ends clean. */
-export const FIRSTMATE_FAILURE_CARD_ID = "card-fm-turn-failure";
-/** The first mate's own sign-in card, raised when its turn fails for want of a sign-in. */
-export const FIRSTMATE_SIGN_IN_CARD_ID = "card-fm-auth";
+export const GM_MOVE_CARD_ID = "card-gm-flagship-move";
+const GM_REFUSED_CARD_ID = "card-gm-refused";
+export const GM_BENCH_CARD_ID = "card-gm-no-headroom";
+export const GM_MOVE_BACK_CARD_ID = "card-gm-move-back";
+export const GM_PAUSE_CARD_IDS = [GM_MOVE_CARD_ID, GM_REFUSED_CARD_ID, GM_BENCH_CARD_ID] as const;
+export const GM_QUIET_CARD_ID = "card-gm-quiet";
+/** The GM failure card (the agent-down set): Retry, until a turn ends clean. */
+export const GM_FAILURE_CARD_ID = "card-gm-turn-failure";
+/** The GM's own sign-in card, raised when its turn fails for want of a sign-in. */
+export const GM_SIGN_IN_CARD_ID = "card-gm-auth";
 /**
- * The cards shown while the first mate is down: a reply under one waits on
- * the paused seat's inbox, so the host keeps the card up until the first
- * mate answers in its thread (`HostCardStack`, docs/card-threads.md "A
- * reply while the first mate is down").
+ * The cards shown while the GM is down: a reply under one waits on
+ * the paused seat's inbox, so the host keeps the card up until the
+ * GM answers in its thread (`HostCardStack`, docs/card-threads.md "A
+ * reply while the GM is down").
  */
-export const FIRSTMATE_DOWN_CARD_IDS: readonly string[] = [
-  ...FIRSTMATE_PAUSE_CARD_IDS,
-  FIRSTMATE_FAILURE_CARD_ID,
-  FIRSTMATE_SIGN_IN_CARD_ID,
+export const GM_DOWN_CARD_IDS: readonly string[] = [
+  ...GM_PAUSE_CARD_IDS,
+  GM_FAILURE_CARD_ID,
+  GM_SIGN_IN_CARD_ID,
 ];
-export const FIRSTMATE_FAILURE_TITLE = "Your GM hit a problem";
-/** A message with pictures waits because the first mate's model reads words only. */
-export const FIRSTMATE_PICTURES_CARD_ID = "card-fm-pictures-unread";
+export const GM_FAILURE_TITLE = "Your GM hit a problem";
+/** A message with pictures waits because the GM's model reads words only. */
+export const GM_PICTURES_CARD_ID = "card-gm-pictures-unread";
 
-export type FirstmatePauseCard = {
+export type GmPauseCard = {
   pause: SeatPauseClass;
   /** What stopped the seat and what happens now, in the user's words. */
   body: string;
@@ -81,7 +77,7 @@ export type FirstmatePauseCard = {
   /** A spent allowance is being read again: no second recheck is offered. */
   checking?: boolean;
   /**
-   * The captain's recheck read the spent allowance unchanged: the card
+   * The person's recheck read the spent allowance unchanged: the card
    * offers one attempt beside another recheck (`spentAttemptArg`), for a
    * login the reading does not see, such as a token the client's launcher
    * passes.
@@ -186,19 +182,19 @@ export function autoResetsAction(accountKey: string): CardAction {
   };
 }
 
-/** A crewmate's sign-in card's title, and the Firstmate's own on a 401. */
+/** A helper's sign-in card's title, and the GM's own on a 401. */
 export const PROVIDER_SIGN_IN_TITLE = "A provider needs sign in";
 
-export const FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS =
+export const GM_NO_PROVIDER_SIGN_IN_WORDS =
   "Your GM needs a signed-in subscription to answer - Codex, Grok, Claude, Kimi Code, Copilot or OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.";
 
-/** A move's button: a paused seat's names a provider, a crewmate's sign-in card the model. */
+/** A move's button: a paused seat's names a provider, a helper's sign-in card the model. */
 export function moveLabel(to: string): string {
   return `Move to ${to}`;
 }
 
 /** A paused seat's card title: what stopped it, never how. */
-export function firstmatePauseTitle(pause: SeatPauseClass, providerName: string): string {
+export function gmPauseTitle(pause: SeatPauseClass, providerName: string): string {
   switch (pause) {
     case "no_headroom":
       return "Your GM has used up its allowance";
@@ -235,46 +231,46 @@ export function hostCard(card: HostCardInput, options: { note?: boolean } = {}):
 /**
  * A host card as it goes up and as it is restored (`CardService.put`, its
  * restart): every host card takes a reply, and one that names no answerer
- * is answered by the first mate, which can pass words on to a crewmate. So
+ * is answered by the GM, which can pass words on to a helper. So
  * a builder that forgets to name one still draws the reply field, and a card
- * saved before an update - with no answerer, or turned off as the first
- * mate's down cards once were - takes a reply after it (docs/card-threads.md,
+ * saved before an update - with no answerer, or turned off as the
+ * GM's down cards once were - takes a reply after it (docs/card-threads.md,
  * "Who answers a card"). Every other card is returned as it is: the welcome,
- * the first mate's own note, keeps the reply it turned off.
+ * the GM's own note, keeps the reply it turned off.
  */
 export function withHostAnswerer(card: Card): Card {
   if (card.author !== "host") return card;
   if (card.answeredBy !== undefined && card.replies !== false) return card;
   const { replies: _off, ...rest } = card;
-  return { ...rest, answeredBy: card.answeredBy ?? "firstmate" };
+  return { ...rest, answeredBy: card.answeredBy ?? "gm" };
 }
 
 /**
  * Which pause card a pause asks on: with a place to move (rung 2) it asks
- * to move under `card-fm-flagship-move`; without one (rung 3) it says the
- * seat waits, under `card-fm-refused` for a refusal and
- * `card-fm-no-headroom` for the rest.
+ * to move under `card-gm-flagship-move`; without one (rung 3) it says the
+ * seat waits, under `card-gm-refused` for a refusal and
+ * `card-gm-no-headroom` for the rest.
  */
-export function firstmatePauseCardId(input: FirstmatePauseCard): string {
+export function gmPauseCardId(input: GmPauseCard): string {
   return input.move
-    ? FIRSTMATE_MOVE_CARD_ID
+    ? GM_MOVE_CARD_ID
     : input.pause === "refused"
-      ? FIRSTMATE_REFUSED_CARD_ID
-      : FIRSTMATE_BENCH_CARD_ID;
+      ? GM_REFUSED_CARD_ID
+      : GM_BENCH_CARD_ID;
 }
 
 /**
- * The Firstmate's pause card (W1 S9; docs/architecture.md §16 "A paused
+ * The GM's pause card (W1 S9; docs/architecture.md §16 "A paused
  * seat"): one card for one pause, titled for what stopped the seat. With
  * a place to move it asks to move - a cross-provider move is a model
  * change, so it always asks. Either way it carries the class's own way
- * back: "Sign in" for a lost sign-in (a captain click only; nothing signs
+ * back: "Sign in" for a lost sign-in (a person click only; nothing signs
  * in on its own) and "Try again" for a refusal (`try-again`, the only way a
- * refusal clears on the captain's word). Nothing moves or retries until a
+ * refusal clears on the person's word). Nothing moves or retries until a
  * click. Its one primary is its default, so the footer draws it at the
  * right edge.
  */
-export function firstmatePauseCard(id: string, input: FirstmatePauseCard): HostCard {
+export function gmPauseCard(id: string, input: GmPauseCard): HostCard {
   return hostCard({
     id,
     title:
@@ -282,15 +278,15 @@ export function firstmatePauseCard(id: string, input: FirstmatePauseCard): HostC
         ? CLAUDE_ACCESS_PAUSE_TITLE
         : input.modelHeld
           ? m.cardModelCreditsTitle()
-          : firstmatePauseTitle(input.pause, input.providerName),
-    meta: FIRSTMATE_CARD_META,
+          : gmPauseTitle(input.pause, input.providerName),
+    meta: GM_CARD_META,
     body: input.body,
-    actions: firstmatePauseActions(input),
+    actions: gmPauseActions(input),
   });
 }
 
-function firstmatePauseActions(input: FirstmatePauseCard): CardAction[] {
-  // A spent allowance is read again on the captain's word - after a switch
+function gmPauseActions(input: GmPauseCard): CardAction[] {
+  // A spent allowance is read again on the person's word - after a switch
   // to another login elsewhere, say - and that is the card's default; a
   // move or Settings stays beside it.
   if (input.pause === "no_headroom" && input.accountId && !input.checking) {
@@ -410,7 +406,7 @@ function firstmatePauseActions(input: FirstmatePauseCard): CardAction[] {
 }
 
 /**
- * The crew's run-out card for one account (docs/quota.md "Keep going on
+ * The studio's run-out card for one account (docs/quota.md "Keep going on
  * credits"); `deviceId` names the computer that runs work it is on.
  */
 export function creditsOfferCardId(accountId: string, deviceId?: string): string {
@@ -422,7 +418,7 @@ export function creditsOfferCardId(accountId: string, deviceId?: string): string
 /**
  * A spent account's saved resets on its run-out card (docs/quota.md, "Saved
  * resets"): how many would refill its allowance now, and a link to the
- * provider's usage page, where the captain can use one without HeyGM;
+ * provider's usage page, where the person can use one without HeyGM;
  * the card's Use a saved reset uses one through Codex (docs/codex-client.md),
  * and these words carry its label's fact, with any other button's in `labels`
  * (one mark holds a card's labels). Empty for a provider with no such page.
@@ -457,7 +453,7 @@ export function creditsOfferChoices(input: {
 }
 
 /**
- * The crew's run-out card (INF-4104 piece 2; INF-9313 part 2): crew work
+ * The studio's run-out card: studio work
  * would drop to a weaker model or wait because an account's allowance is
  * spent, while its provider says the account has credits or a saved reset
  * and its Keep going on credits switch is off. Keep waiting records a no for
@@ -504,8 +500,8 @@ export function creditsOfferCard(input: {
     offerAutoResets: input.offerAutoResets,
   });
   const waits = computer
-    ? saidMark(said("cardSavedResetCrewWaitsThere", { where: computer.said.where }))
-    : saidMark(said("cardSavedResetCrewWaits"));
+    ? saidMark(said("cardSavedResetStudioWaitsThere", { where: computer.said.where }))
+    : saidMark(said("cardSavedResetStudioWaits"));
   return {
     id: creditsOfferCardId(input.accountId, computer?.deviceId),
     title: computer
@@ -537,21 +533,21 @@ export function creditsOfferCard(input: {
 }
 
 /**
- * The way back for a seat the captain moved (W1 S9): the account it left
+ * The way back for a seat the person moved (W1 S9): the account it left
  * serves again, so ask - never move on its own. Move back reuses the move,
  * pointed back at the provider the seat left; Stay clears the pending way
- * back as a Settings pick does (INF-9313).
+ * back as a Settings pick does.
  */
-export function firstmateMoveBackCard(input: {
+export function gmMoveBackCard(input: {
   providerId: string;
   providerName: string;
   currentProviderName?: string;
   body: string;
 }): HostCard {
   return hostCard({
-    id: FIRSTMATE_MOVE_BACK_CARD_ID,
+    id: GM_MOVE_BACK_CARD_ID,
     title: m.cardMoveBackTitle({ provider: input.providerName }),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: input.body,
     actions: [
       {
@@ -575,11 +571,11 @@ export function firstmateMoveBackCard(input: {
 }
 
 /**
- * An app-raised auth decision card (also used by the Firstmate agent). A
- * crewmate's own sign-in card carries its task, so it holds that task's
+ * An app-raised auth decision card (also used by the GM agent). A
+ * helper's own sign-in card carries its task, so it holds that task's
  * turn through the gate like any card; an account's files its own row.
  * With `move`, its default moves the task to the model the app picked,
- * by that model's name (INF-849), `arg` being the task, the provider it
+ * by that model's name, `arg` being the task, the provider it
  * moves off and the model offered.
  *
  * `restoreAccountId` is the account whose sign-in ended (its sentence is
@@ -733,15 +729,15 @@ export function forgeSignInCard(
 }
 
 /**
- * The Firstmate's own quiet card (P4 extension): informational only - the
+ * The GM's own quiet card (P4 extension): informational only - the
  * orchestrator is steer-only, so there is no interrupt to offer.
  */
-export function firstmateQuietCard(body: string): HostCard {
+export function gmQuietCard(body: string): HostCard {
   return hostCard(
     {
-      id: FIRSTMATE_QUIET_CARD_ID,
+      id: GM_QUIET_CARD_ID,
       title: "Your GM has gone quiet",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body,
       actions: [],
     },
@@ -750,38 +746,38 @@ export function firstmateQuietCard(body: string): HostCard {
 }
 
 /**
- * The Firstmate failure card (the agent-down set, ruling D6): the turn
+ * The GM failure card (the agent-down set, ruling D6): the turn
  * failed, so the host offers the one way out - Retry, a host effect. A
- * reply under it waits as a message on the first mate's inbox and is
+ * reply under it waits as a message on the GM's inbox and is
  * answered in the thread once a turn runs.
  */
-export function firstmateFailureCard(body: string): HostCard {
+export function gmFailureCard(body: string): HostCard {
   return hostCard({
-    id: FIRSTMATE_FAILURE_CARD_ID,
-    title: FIRSTMATE_FAILURE_TITLE,
-    meta: FIRSTMATE_CARD_META,
+    id: GM_FAILURE_CARD_ID,
+    title: GM_FAILURE_TITLE,
+    meta: GM_CARD_META,
     body,
     actions: [
       {
-        id: "retry-firstmate",
+        id: "retry-gm",
         label: "Retry",
         variant: "primary",
         default: true,
-        effect: { kind: "host", op: "retry-firstmate" },
+        effect: { kind: "host", op: "retry-gm" },
       },
     ],
   });
 }
 
 /**
- * The card for a message with pictures the first mate's model reads words
+ * The card for a message with pictures the GM's model reads words
  * only for (docs/inbox.md, "Pictures ride the row by reference"): the
  * message waits on the lane with its pictures, and the card offers the move
- * to `reader`, a model that reads them and can answer the first mate, or
+ * to `reader`, a model that reads them and can answer the GM, or
  * Settings when there is none. A move is a model change, so it always asks.
  */
-export function firstmatePicturesCard(input: {
-  /** The first mate's model, by the name a person reads. */
+export function gmPicturesCard(input: {
+  /** The GM's model, by the name a person reads. */
   model: string;
   reader?: { provider: string; id: string; name: string };
 }): HostCard {
@@ -793,16 +789,16 @@ export function firstmatePicturesCard(input: {
     ? said("cardPicturesUnreadReader", { model: reader.name })
     : said("cardPicturesUnreadNoReader");
   return hostCard({
-    id: FIRSTMATE_PICTURES_CARD_ID,
+    id: GM_PICTURES_CARD_ID,
     title: englishOf(title),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${saidMark(said("cardPicturesUnreadWaits", { model: input.model }))}</p>`,
       `<p>${saidMark(way)}</p>`,
       cardWordsMark([title, ...(move ? [move] : []), settings]),
     ].join(""),
-    // The first mate still reads words, so it answers a reply here.
-    answeredBy: "firstmate",
+    // The GM still reads words, so it answers a reply here.
+    answeredBy: "gm",
     actions: [
       ...(reader && move
         ? [
@@ -835,11 +831,11 @@ export function firstmatePicturesCard(input: {
 const SIGN_IN_AGAIN_NOT_NOW = said("cardSignInAgainNotNow");
 
 /**
- * The card a moved first mate raises for one sign-in the old home had
+ * The card a moved GM raises for one sign-in the old home had
  * (docs/devices.md, "What stays"): the move copied none, so it asks for each
  * here, landing on Subscriptions with that provider's new account's sign-in
  * started under its Add account chips, or on Projects with that host's
- * sign-in started. Not now is the captain's no: it only closes the card,
+ * sign-in started. Not now is the person's no: it only closes the card,
  * which is never raised again, since the card is asked once.
  */
 export function signInAgainCard(
@@ -892,16 +888,16 @@ export function claudeBypassWithheldCard(): HostCard {
   const marker = "\u0000rule\u0000";
   const ways = escapeHtml(m.cardClaudeBypassWays({ rule: marker })).replace(
     marker,
-    `<span class="inf-mono">${CLAUDE_BYPASS_RULE}</span>`,
+    `<span class="gm-mono">${CLAUDE_BYPASS_RULE}</span>`,
   );
   return hostCard(
     {
       id: CLAUDE_BYPASS_CARD_ID,
       title: m.cardClaudeBypassTitle(),
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: [
         `<p>${escapeHtml(m.cardClaudeBypassBody())}</p>`,
-        `<p>${escapeHtml(m.cardClaudeBypassCrew())}</p>`,
+        `<p>${escapeHtml(m.cardClaudeBypassStudio())}</p>`,
         `<p>${ways}</p>`,
       ].join(""),
       actions: [],
@@ -916,9 +912,9 @@ export function claudeBypassThereCardId(computerId: string): string {
 }
 
 /**
- * The same notice when a crewmate's turn on a computer that runs work met
+ * The same notice when a helper's turn on a computer that runs work met
  * the policy: it names that computer, since the policy is there and the
- * first mate, at the home, is not under it.
+ * GM, at the home, is not under it.
  */
 export function claudeBypassThereCard(computerId: string, name: string | undefined): HostCard {
   const computer = name ?? m.cardClaudeBypassSomeComputer();
@@ -926,10 +922,10 @@ export function claudeBypassThereCard(computerId: string, name: string | undefin
     {
       id: claudeBypassThereCardId(computerId),
       title: m.cardClaudeBypassTitle(),
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: [
         `<p>${escapeHtml(m.cardClaudeBypassBodyThere({ computer }))}</p>`,
-        `<p>${escapeHtml(m.cardClaudeBypassCrew())}</p>`,
+        `<p>${escapeHtml(m.cardClaudeBypassStudio())}</p>`,
         `<p>${escapeHtml(m.cardClaudeBypassWaysThere({ computer }))}</p>`,
       ].join(""),
       actions: [],
@@ -939,7 +935,7 @@ export function claudeBypassThereCard(computerId: string, name: string | undefin
 }
 
 export function systemNoteCard(id: string, title: string, body: string): HostCard {
-  return hostCard({ id, title, meta: FIRSTMATE_CARD_META, body, actions: [] }, { note: true });
+  return hostCard({ id, title, meta: GM_CARD_META, body, actions: [] }, { note: true });
 }
 
 /** The card asking an account connected before per-account folders to sign in once (`claudeOwnFolderCard`). */
@@ -973,7 +969,7 @@ export function claudeOwnFolderCard(input: {
       where !== undefined
         ? m.cardClaudeOwnFolderTitleThere({ account, where })
         : m.cardClaudeOwnFolderTitle({ account }),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${escapeHtml(where !== undefined ? m.cardClaudeOwnFolderBodyThere({ account, where }) : m.cardClaudeOwnFolderBody({ account }))}</p>`,
       `<p>${escapeHtml(where !== undefined ? m.cardClaudeOwnFolderKeepsThere({ account }) : m.cardClaudeOwnFolderKeeps({ account }))}</p>`,
@@ -1016,7 +1012,7 @@ export function antigravityOwnFolderCard(input: {
       where !== undefined
         ? m.cardClaudeOwnFolderTitleThere({ account, where })
         : m.cardClaudeOwnFolderTitle({ account }),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${escapeHtml(where !== undefined ? m.cardAntigravityOwnFolderBodyThere({ account, where }) : m.cardAntigravityOwnFolderBody({ account }))}</p>`,
       `<p>${escapeHtml(where !== undefined ? m.cardAntigravityOwnFolderKeepsThere({ account }) : m.cardAntigravityOwnFolderKeeps({ account }))}</p>`,
@@ -1058,7 +1054,7 @@ export function antigravityAgySignInCard(input: {
   return hostCard({
     id: antigravityAgySignInCardId(there?.computer ?? null),
     title: m.cardAntigravityAgySignInTitle(),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${escapeHtml(there ? m.cardAntigravityAgySignInBodyThere({ account, where: there.where }) : m.cardAntigravityAgySignInBody({ account }))}</p>`,
       ...(input.removedAny
@@ -1080,28 +1076,28 @@ export function antigravityAgySignInCard(input: {
   });
 }
 
-/** The card naming where a first mate moved from a provider that runs crewmates only (`firstmateCrewOnlyCard`). */
-export const FIRSTMATE_CREW_ONLY_CARD_ID = "card-fm-crew-only";
+/** The card naming where a GM moved from a provider that runs helpers only (`gmStudioOnlyCard`). */
+export const GM_STUDIO_ONLY_CARD_ID = "card-gm-studio-only";
 
 /**
- * The one card a first mate saved on a provider that now runs crewmates
- * only gets when it moves (docs/architecture.md, "A first mate saved on a
- * crew-only provider"): it names the model it moved to, the Auto pick, and
+ * The one card a GM saved on a provider that now runs helpers
+ * only gets when it moves (docs/architecture.md, "A GM saved on a
+ * studio-only provider"): it names the model it moved to, the Auto pick, and
  * where to choose another.
  */
-export function firstmateCrewOnlyCard(input: { provider: string; model: string }): HostCard {
+export function gmStudioOnlyCard(input: { provider: string; model: string }): HostCard {
   return hostCard({
-    id: FIRSTMATE_CREW_ONLY_CARD_ID,
-    title: m.cardFirstmateCrewOnlyTitle({ model: input.model }),
-    meta: FIRSTMATE_CARD_META,
+    id: GM_STUDIO_ONLY_CARD_ID,
+    title: m.cardGmStudioOnlyTitle({ model: input.model }),
+    meta: GM_CARD_META,
     body: [
-      `<p>${escapeHtml(m.cardFirstmateCrewOnlyBody({ provider: input.provider, model: input.model }))}</p>`,
-      `<p>${escapeHtml(m.cardFirstmateCrewOnlyChoose())}</p>`,
+      `<p>${escapeHtml(m.cardGmStudioOnlyBody({ provider: input.provider, model: input.model }))}</p>`,
+      `<p>${escapeHtml(m.cardGmStudioOnlyChoose())}</p>`,
     ].join(""),
     actions: [
       {
         id: "open-settings",
-        label: m.cardFirstmateCrewOnlyOpen(),
+        label: m.cardGmStudioOnlyOpen(),
         variant: "primary",
         default: true,
         effect: { kind: "open", target: "settings" },
@@ -1118,7 +1114,7 @@ export function comingSoonCardId(providerId: string): string {
 /**
  * The one card a saved sign-in of a provider turned off for now gets
  * (docs/architecture.md, "Provider set"): the provider no longer runs
- * the first mate or crew, so it asks for another subscription and lands on
+ * the GM or studio, so it asks for another subscription and lands on
  * the Intelligence tab, where the provider's chip reads coming soon.
  */
 export function comingSoonCard(input: { providerId: string; provider: string }): HostCard {
@@ -1126,7 +1122,7 @@ export function comingSoonCard(input: { providerId: string; provider: string }):
   return hostCard({
     id: comingSoonCardId(input.providerId),
     title: m.cardComingSoonTitle({ provider }),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${escapeHtml(m.cardComingSoonBody({ provider }))}</p>`,
       `<p>${escapeHtml(m.cardComingSoonMove({ provider }))}</p>`,
@@ -1188,7 +1184,7 @@ export function claudeSwitchChoices(to: string, tasks: readonly string[]): strin
  * The offer to move work waiting on a spent Claude account to another one
  * with allowance (docs/claude-client.md, "Moving work between Claude
  * accounts"): `tasks` names only work whose project `to`'s Use on allows,
- * and the captain's click is the move.
+ * and the person's click is the move.
  */
 export function claudeSwitchCard(input: {
   from: { id: string; label: string };
@@ -1235,7 +1231,7 @@ export function claudeSwitchCard(input: {
     title: oneActive
       ? m.cardAccountSwitchActiveTitle({ to, provider: oneActive.providerName })
       : m.cardClaudeSwitchTitle({ to }),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${escapeHtml(intro)}</p>`,
       ...switchGroups(input.tasks),

@@ -58,7 +58,7 @@ const REPORTS: Record<string, DeviceTailscale> = {
 };
 
 describe("readTailnets", () => {
-  it("classifies each device against the first mate's computer's tailnet", () => {
+  it("classifies each device against the GM's computer's tailnet", () => {
     const tailnets = readTailnets(RUNNING, false, REPORTS);
     expect(tailnets.home).toEqual({ state: "on" });
     expect(tailnets.of(STUDIO)).toEqual({ state: "on" });
@@ -73,7 +73,7 @@ describe("readTailnets", () => {
     );
   });
 
-  it("never reads a gap for a device on the first mate's own computer", () => {
+  it("never reads a gap for a device on the GM's own computer", () => {
     // Another account's work helper there reaches it over loopback.
     const helper = { ...device("helper", "work"), onThisMac: true } as DeviceView;
     const tailnets = readTailnets(RUNNING, false, { helper: { deviceId: "helper", status: OFF } });
@@ -81,7 +81,7 @@ describe("readTailnets", () => {
     expect(linkWithoutTailscale(tailnets, helper)).toBe(false);
   });
 
-  it("reads the first mate's computer on the Tailscale app as on", () => {
+  it("reads the GM's computer on the Tailscale app as on", () => {
     expect(readTailnets(OFF, true, REPORTS).home).toEqual({ state: "app" });
     expect(readTailnets(OFF, false, REPORTS).home).toEqual({ state: "off" });
     expect(readTailnets(null, false, REPORTS).home).toEqual({ state: "unknown" });
@@ -89,7 +89,7 @@ describe("readTailnets", () => {
 });
 
 describe("linkWithoutTailscale", () => {
-  it("turns every line when the first mate's computer is off, and a device's own line for its gap", () => {
+  it("turns every line when the GM's computer is off, and a device's own line for its gap", () => {
     const homeOn = readTailnets(RUNNING, false, REPORTS);
     expect(linkWithoutTailscale(homeOn, STUDIO)).toBe(false);
     expect(linkWithoutTailscale(homeOn, LAPTOP)).toBe(true);
@@ -102,7 +102,7 @@ describe("linkWithoutTailscale", () => {
 });
 
 describe("tailnetStanding", () => {
-  it("warns of a gap naming who cannot reach the first mate's computer", () => {
+  it("warns of a gap naming who cannot reach the GM's computer", () => {
     expect(tailnetStanding({ state: "off" }, "this computer", "Box")).toEqual({
       text: "Not on Tailscale. On another network, Box cannot reach this computer.",
       warn: true,

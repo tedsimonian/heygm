@@ -27,7 +27,7 @@ enum PhoneSwipeThrowTarget {
 }
 
 /// Slot in Home's deck: carries the same `id:offer:isPast` identity as `PhoneCardRowSlot` so a card revision
-/// rebuilds its pane with a fresh body host (INF-2565). INF-11143: the depth is not part of it, so the card drawn
+/// rebuilds its pane with a fresh body host. The depth is not part of it, so the card drawn
 /// underneath as a real pane is the same view once it comes up.
 struct PhoneCardDeckSlot: Identifiable {
     let card: PhoneCard
@@ -52,7 +52,7 @@ struct PhoneCardDeckSlot: Identifiable {
     var tapSettled: ((String) -> Void)?
 }
 
-/// INF-11143: one flight's frame-driven move, which finishes once the card gets where it flies, or when the flight is
+/// One flight's frame-driven move, which finishes once the card gets where it flies, or when the flight is
 /// cancelled, so whatever waits on it never waits on a move another one replaced.
 @MainActor final class PhoneDeckLanding {
     private(set) var done = false
@@ -86,7 +86,7 @@ struct PhoneCardDeckSlot: Identifiable {
     var stampOpacity: Double = 0
     var armed = false
     var resisted = false
-    /// INF-11143: the throw, tapped fly-off or returning card in flight, by token; a second drag waits for it.
+    /// The throw, tapped fly-off or returning card in flight, by token; a second drag waits for it.
     var flights = PhoneSwipeFlights()
     var landing: PhoneDeckLanding?
     var inFlight: Bool { flights.flying }
@@ -201,7 +201,7 @@ struct PhoneCardDeckBehind: ViewModifier {
 }
 
 /// A peeking card behind the shown card in the deck (`peekPt = 8`, `peekScale = 0.97`).
-/// Drawn as a plain raised surface while the deck is still, with the next card's body loading behind it (INF-3460).
+/// Drawn as a plain raised surface while the deck is still, with the next card's body loading behind it.
 struct PhoneCardDeckEdge: View {
     let row: PhoneCardRow
     let deck: PhoneCardDeckState
@@ -215,7 +215,7 @@ struct PhoneCardDeckEdge: View {
     }
 }
 
-/// A built card in the deck, shown on top or as the card underneath. INF-11143: one modifier with no branch for both, so
+/// A built card in the deck, shown on top or as the card underneath. One modifier with no branch for both, so
 /// the card drawn underneath keeps its view, its body and anything open from it when it comes up. On top it takes the
 /// deck's throw offset, tap fly-off, bottom-anchored lean, Reduce Motion darkening, and the bookmark behind the card. The
 /// bookmark sits in the card's background, so it moves and leans with the card, draws under its face, and draws above
@@ -291,9 +291,9 @@ struct PhoneCardDeckPlace: ViewModifier {
     }
 }
 
-/// INF-10660's bookmark: the choice's label on a tab behind the card's trailing edge, the edge the card moves away
+/// An earlier task's bookmark: the choice's label on a tab behind the card's trailing edge, the edge the card moves away
 /// from, sliding out as the card travels so the label stays on screen. One shape, its notched ribbon tail included,
-/// takes one fill and one border (the captain: "make it all solid"): outlined while dragging, filled at the decide line.
+/// takes one fill and one border (the person: "make it all solid"): outlined while dragging, filled at the decide line.
 struct PhoneCardSwipeBookmark: View {
     let words: String
     let isMain: Bool
@@ -632,7 +632,7 @@ extension PhoneCards {
     var isRightToLeft: Bool { layoutDirection == .rightToLeft }
 
     /// Cards currently on the stage. When Swipe to decide is on, a card waiting in the 4-second Undo hold leaves the deck
-    /// at once and returns if Undo is pressed or the hold is dropped; INF-11143: a card whose choice went to be sent stays
+    /// at once and returns if Undo is pressed or the hold is dropped; an earlier task: a card whose choice went to be sent stays
     /// out until the stack drops it or its send settles.
     var visibleStack: [PhoneCard] {
         let hidden = deck.hold.hidden
@@ -701,7 +701,7 @@ extension PhoneCards {
         case .resist(let reason):
             let clampedOffset = moved * CGFloat(PhoneSwipeDecideMotion.heldMovesPercent)
             let p = min(1, Double(abs(moved) / line))
-            // INF-11143: a card that cannot take a press right now says why: still loading, sending or out of reach.
+            // A card that cannot take a press right now says why: still loading, sending or out of reach.
             let words = reason.stampWords(computer: session.mac.name) ?? (reason == .unavailable ? PhoneSwipeWait.of(card, state, inReach: session.contact == "in-reach")?.words : nil)
             deck.resisted = true
             deck.armed = false
@@ -785,7 +785,7 @@ extension PhoneCards {
     /// How far a flying card travels: past the screen's edge on its side, however wide the card.
     private var flyDistance: CGFloat { max(row.width, 320) * 1.5 }
 
-    /// INF-11143: moves the shown card from where it stands to `x` on the row's frame driver, starting in the next frame at
+    /// Moves the shown card from where it stands to `x` on the row's frame driver, starting in the next frame at
     /// `speed` (the finger's, in points a second) on the row's release spring, as its lean and the card underneath rise
     /// to `lean` and `progress`; `landing` finishes once it gets there, or when another move takes the driver.
     private func flyDeck(to x: CGFloat, lean: Double, progress: Double, speed: CGFloat?, landing: PhoneDeckLanding) {
@@ -821,7 +821,7 @@ extension PhoneCards {
     }
 
     /// Flies the shown card off the deck before a tapped footer button removes it from the stack:
-    /// main choice toward the main side, no toward the other side, any other choice downward. INF-11143: false when Undo,
+    /// main choice toward the main side, no toward the other side, any other choice downward. False when Undo,
     /// a chevron, the count's menu, the switch or a close took the deck meanwhile, and the press must not go; otherwise
     /// the card drawn underneath comes up and the tapped card stays out until its press settles. A card flying back in
     /// lands at once and flies off; a tapped card that is no longer the shown one, as when another card came up while
@@ -946,7 +946,7 @@ extension PhoneCards {
         keepDeckBodies()
     }
 
-    /// INF-11143: Undo, a chevron, the count's menu, turning the switch off or the shown card closing takes the deck from a
+    /// Undo, a chevron, the count's menu, turning the switch off or the shown card closing takes the deck from a
     /// throw or tapped fly-off in flight, whose landing then does nothing, and from a parked menu; the deck rests at once.
     func releaseDeck() {
         deck.endFlight()
@@ -1071,7 +1071,7 @@ extension PhoneCards {
     }
 
     /// Flies the card off the deck from the first frame at the finger's speed while its answers are read, then holds the
-    /// choice for 4 seconds with Undo and shows the card that was drawn underneath (INF-11143). A reading that fails
+    /// choice for 4 seconds with Undo and shows the card that was drawn underneath. A reading that fails
     /// glides the card back, its pane saying why; a flight that Undo, a chevron, the count's menu, the switch or a close
     /// took over does nothing when it lands.
     func commitDeckThrow(card: PhoneCard, side: PhoneSwipeSide, target: PhoneSwipeThrowTarget, label: String, speed: CGFloat?) {

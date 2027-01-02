@@ -16,7 +16,7 @@ import java.time.ZoneId
 import java.util.Locale
 
 /**
- * INF-14427, the captain's ask to share a card as a link from the phones too (docs/card-links.md, "Sharing from the
+ * The person's ask to share a card as a link from the phones too (docs/card-links.md, "Sharing from the
  * app"): the phone writes the count, viewer names, quotes, allowance and link lengths as the Mac's SharePanel.tsx and
  * LinkInputPanel.tsx write them, and asks its computer for card links only when the computer lists the change.
  */
@@ -52,7 +52,7 @@ class PhoneCardLinksTest {
         assertEquals("Monthly works.\n\n$quote", PhoneCardLinks.putInReply("Monthly works.\n\n\n", quote))
     }
 
-    // INF-17452: the quote goes into the person's own reply, so the marks that set a name apart on an Arabic screen stay out of it.
+    // The quote goes into the person's own reply, so the marks that set a name apart on an Arabic screen stay out of it.
     @Test fun aQuoteFromAnArabicPhoneCarriesNoMarksAroundTheName() {
         PhoneWords.source = object : PhoneWords.Source by EnglishWords { override val rightToLeft = true }
         assertEquals("A viewer of the link, Ana (name not checked), wrote:\n> Every week", PhoneCardLinks.noteQuote(note("Every week")))
@@ -73,7 +73,7 @@ class PhoneCardLinksTest {
     }
 
     /**
-     * INF-15953, the captain's ask "there's only 7 days max for expiry? there should be a 30 days option", and their
+     * The person's ask "there's only 7 days max for expiry? there should be a 30 days option", and their
      * answer on the card that followed: keep 7 days in a sharer's first week, and list 14 and 30 days unavailable with
      * the date they open.
      */
@@ -111,7 +111,7 @@ class PhoneCardLinksTest {
     }
 
     /**
-     * INF-17263, the captain's ask "can we grandfather my own first mate instance in, to have unlimited card shares?":
+     * The person's ask "can we grandfather my own GM instance in, to have unlimited card shares?":
      * the sheet says no number where the computer says the service counts none, as `cardLinksViewSchema` sends it.
      */
     @Test fun theAllowanceSaysNoLimitWhereTheComputerSaysNone() {
@@ -175,8 +175,8 @@ class PhoneCardLinksTest {
         assertEquals(PhoneCardLinks.View(false, emptyList(), PhoneCardLinks.Allowance(0, 10, 30, null)), session.cardLinks.value)
         assertEquals(mapOf("c-1" to PhoneCardLinks.Counts(1, 0, 1797616361012)), session.cardLinkCounts.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 1797616361013))))
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:card-links", "payload" to mapOf("disabled" to true, "links" to emptyList<Any>(), "allowance" to mapOf("inUse" to 0, "links" to 10, "days" to 30)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 1797616361013))))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "gm:card-links", "payload" to mapOf("disabled" to true, "links" to emptyList<Any>(), "allowance" to mapOf("inUse" to 0, "links" to 10, "days" to 30)))
         runCurrent()
         assertEquals(mapOf("c-1" to PhoneCardLinks.Counts(1, 1, 1797616361013)), session.cardLinkCounts.value)
         assertTrue(session.cardLinks.value!!.disabled)
@@ -193,7 +193,7 @@ class PhoneCardLinksTest {
         session.start(); runCurrent()
         computer.welcome(seq = 0, catchUp = "reload"); runCurrent()
         repeat(3) { computer.answer(); runCurrent() }
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 1797616361013))))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 1797616361013))))
         runCurrent()
 
         assertNull(session.cardLinks.value)

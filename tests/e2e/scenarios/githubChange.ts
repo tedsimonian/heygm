@@ -19,10 +19,9 @@ export const MOCK_GITHUB_CHANGE_CARD_TITLE = MOCK_GITHUB_CHANGE.title;
 
 export const githubChange: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(GITHUB_CHANGE_PROMPT_MARKER))
-      return undefined;
-    // INF-470: this publication journey must also work when git completes
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(GITHUB_CHANGE_PROMPT_MARKER)) return undefined;
+    // This publication journey must also work when git completes
     // as a background job. Read its actual completion, never the job-start
     // receipt as if it were the git output, and never repeat the command.
     const messages = (JSON.parse(body) as ChatRequest).messages ?? [];
@@ -35,7 +34,7 @@ export const githubChange: Scenario =
     ].find((reading) =>
       /https:\/\/(?:github|gitlab|bitbucket)[^\s]*\n[0-9a-f]{40}\n[0-9a-f]{40}/.test(reading),
     );
-    // INF-1965: every description host takes the saved story.
+    // Every description host takes the saved story.
     if (!calledTool(body, "bash"))
       return {
         calls: [

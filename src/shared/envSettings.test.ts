@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { settingFrom } from "./envSettings";
 
 describe("a setting an environment variable names", () => {
-  it("reads the Firstmate 3000 name alone, as it always has", () => {
+  it("reads the GM 3000 name alone, as it always has", () => {
     expect(settingFrom({ FM3000_TELEMETRY: "0" }, "TELEMETRY")).toBe("0");
     expect(settingFrom({}, "TELEMETRY")).toBeUndefined();
   });

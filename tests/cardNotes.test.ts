@@ -41,7 +41,7 @@ function rangeNote(): CardNote {
     line: 1,
   };
 }
-describe("card annotations (captain-approved desktop plan)", () => {
+describe("card annotations (person-approved desktop plan)", () => {
   it("maps repeated merge-card parts through the same fact-strip removal as normal reveals (review f2)", () => {
     const facts = `${SETTLE_FACTS_OPEN}<span data-fact="checks">The checks passed</span></div>`;
     const source = `${ANNOTATION_BODY}${facts}${ANNOTATION_BODY}`;
@@ -80,7 +80,7 @@ describe("card annotations (captain-approved desktop plan)", () => {
   it("keeps range offsets through the bridge and refuses reversed or unbounded picks", () => {
     const { start, kind, excerpt, span } = rangeNote();
     const message = {
-      fm: FRAME_BRIDGE_VERSION,
+      gm: FRAME_BRIDGE_VERSION,
       type: "annotate",
       focus: false,
       document: "shown-card",

@@ -5,18 +5,12 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { FM_THREAD_CARD_TITLE } from "./crewCards";
-import { THREAD_PROSE_REPLY } from "./crewScripts";
 import { cardBody, cardBodyElement, frameIn, warmBody, warmElement } from "./frames";
 import { launchApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { expandDock, hideRecord, nowFrame, pressRow, recordCard } from "./rails";
-import {
-  FM_THREAD_PROMPT_MARKER,
-  FM_THREAD_PROSE_ANSWER,
-  firstmateThread,
-} from "./scenarios/firstmateThread";
+import { GM_THREAD_PROMPT_MARKER, GM_THREAD_PROSE_ANSWER, gmThread } from "./scenarios/gmThread";
 import {
   REPLYING_NOTE,
   REPLYING_NOTE_BODY,
@@ -37,6 +31,8 @@ import {
   shownCardFrame,
   shownEntry,
 } from "./stack";
+import { GM_THREAD_CARD_TITLE } from "./studioCards";
+import { THREAD_PROSE_REPLY } from "./studioScripts";
 
 function seededCard(
   id: string,
@@ -47,10 +43,10 @@ function seededCard(
 ) {
   return {
     id,
-    author: "firstmate" as const,
+    author: "gm" as const,
     priority: 25,
     title,
-    meta: "firstmate",
+    meta: "gm",
     body,
     actions,
     status: "ready" as const,
@@ -65,13 +61,13 @@ async function launchWithCards(cards: ReturnType<typeof seededCard>[]) {
   for (const card of cards) store.upsert(card);
   db.close();
   return launchApp({
-    scenarios: [firstmateThread, replyingNote],
+    scenarios: [gmThread, replyingNote],
     userDataDir,
     withMockProvider: true,
   });
 }
 
-/** A new card behind the shown one: Firstmate's answer, unread until shown. */
+/** A new card behind the shown one: GM's answer, unread until shown. */
 async function receiveUnreadCard(page: Page): Promise<void> {
   const input = promptInput(page);
   await input.fill(ANSWER_PROMPT_MARKER);
@@ -97,18 +93,18 @@ const NEXT_PLAN = "The next harbour plan";
 const BERTH_CARD = "Choose a berth";
 
 test("under reduced motion a new reply arrives without moving, and stays after a reload", async () => {
-  const app = await launchApp({ scenarios: [firstmateThread], withMockProvider: true });
+  const app = await launchApp({ scenarios: [gmThread], withMockProvider: true });
   try {
     const { page } = app;
     await page.emulateMedia({ reducedMotion: "reduce" });
-    // Each Firstmate message's transform the moment it is inserted: a reveal
+    // Each GM message's transform the moment it is inserted: a reveal
     // that moves would show its first, displaced frame here.
     await page.evaluate(() => {
       const seen = new WeakSet<Element>();
       const moved: string[] = [];
       (window as unknown as { moved: string[] }).moved = moved;
       new MutationObserver(() => {
-        for (const el of document.querySelectorAll('[data-thread-message="firstmate"]')) {
+        for (const el of document.querySelectorAll('[data-thread-message="gm"]')) {
           if (seen.has(el)) continue;
           seen.add(el);
           moved.push(getComputedStyle(el).transform);
@@ -116,14 +112,14 @@ test("under reduced motion a new reply arrives without moving, and stays after a
       }).observe(document.body, { childList: true, subtree: true });
     });
     const input = promptInput(page);
-    await input.fill(FM_THREAD_PROMPT_MARKER);
+    await input.fill(GM_THREAD_PROMPT_MARKER);
     await input.press("Enter");
-    await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible();
+    await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible();
     await cardReply(page).field.fill(THREAD_PROSE_REPLY);
     await cardReply(page).send.click();
     const answer = page
-      .locator('[data-thread-message="firstmate"]')
-      .filter({ hasText: FM_THREAD_PROSE_ANSWER });
+      .locator('[data-thread-message="gm"]')
+      .filter({ hasText: GM_THREAD_PROSE_ANSWER });
     await expect(answer).toBeVisible();
     await expect(answer).toHaveCSS("opacity", "1");
     const moved = await page.evaluate(() => (window as unknown as { moved: string[] }).moved);
@@ -138,7 +134,7 @@ test("under reduced motion a new reply arrives without moving, and stays after a
 });
 
 // This case owns its entire stack; no earlier journey supplies a card or record.
-// INF-3155, the captain: "when all the cards are already read, dismissing the
+// The person: "when all the cards are already read, dismissing the
 // current card should reveal the next one, not going back to the first".
 test("with every card read, a close reveals the next card or at the last the one before it, and hiding a record the oldest card", async () => {
   const userDataDir = scratchDir("heygm-reveal-first-");
@@ -153,10 +149,10 @@ test("with every card read, a close reveals the next card or at the last the one
     const title = HARBOUR_NOTES[index];
     cards.upsert({
       id: `harbour-note-${index}`,
-      author: "firstmate",
+      author: "gm",
       priority: 25,
       title,
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>The oldest harbour note should show after a dismissal.</p>",
       actions: [],
       status: "ready",
@@ -165,14 +161,14 @@ test("with every card read, a close reveals the next card or at the last the one
   }
   db.close();
   const app = await launchApp({
-    scenarios: [firstmateThread],
+    scenarios: [gmThread],
     userDataDir,
     withMockProvider: true,
   });
   try {
     const { page } = app;
     await expect(shownCard(page, HARBOUR_NOTES[0])).toBeVisible();
-    // INF-1404: startup cards are unread until visited. This test owns the
+    // Startup cards are unread until visited. This test owns the
     // no-unread fallback, so read the seeded stack before closing its middle.
     for (const [index, title] of HARBOUR_NOTES.entries()) {
       await showCard(page, title);
@@ -222,10 +218,10 @@ test("with every card read, a close reveals the next card or at the last the one
   }
 });
 
-// The captain's FI3-711 answers: the first unread card comes up next after a
-// close; with none unread, INF-3155's next card does, or at the last card the
-// one before it. INF-770 direction A: a reply
-// never moves a card, so the unread one waits until the captain moves on.
+// The person's an earlier task answers: the first unread card comes up next after a
+// close; with none unread, an earlier task's next card does, or at the last card the
+// one before it. A reply
+// never moves a card, so the unread one waits until the person moves on.
 test("closing a card brings up the first unread card, not the first card, and a reply keeps its card shown", async () => {
   const app = await launchWithCards([
     seededCard("seen-first", READ_NOTE, "<p>Read before.</p>", 0),
@@ -264,7 +260,7 @@ test("closing a card brings up the first unread card, not the first card, and a 
       await cardReply(page).send.click();
       await expect(cardReply(page).row).toHaveAttribute("data-card-reply", "replying");
       await expect(shownCard(page, REPLYING_NOTE)).toBeVisible();
-      // INF-2022: the final answer releases a new update even without a new body.
+      // The final answer releases a new update even without a new body.
       // Count after that exact update was read, not a glimpse before the author answered.
       await expect
         .poll(
@@ -277,7 +273,7 @@ test("closing a card brings up the first unread card, not the first card, and a 
         .toBe("answered");
       await expectUpdateSeen(page, "replying");
       await expect(page.getByRole("status").filter({ hasText: "1 new" })).toBeVisible();
-      // The reply field keeps the focus for the next reply (FI3-722).
+      // The reply field keeps the focus for the next reply.
       await expect(cardReply(page).field).toBeFocused();
     });
     await test.step("once its author answered, a close brings up the unread card", async () => {
@@ -294,8 +290,8 @@ test("closing a card brings up the first unread card, not the first card, and a 
   }
 });
 
-// FI3-596: the card a reply is typed under keeps its body when its thread
-// opens beside it - what the captain did in the body is still there.
+// The card a reply is typed under keeps its body when its thread
+// opens beside it - what the person did in the body is still there.
 test("after the last card closes, the stage empties and the next card arrives with its body showing", async () => {
   const app = await launchWithCards([
     seededCard("last", LAST_CARD, "<p>Nothing else is waiting.</p>", 0),
@@ -322,7 +318,7 @@ test("after the last card closes, the stage empties and the next card arrives wi
   }
 });
 
-test("a reply under a lone card keeps its body as the captain left it", async () => {
+test("a reply under a lone card keeps its body as the person left it", async () => {
   const body =
     '<p>Count the soundings.</p><button id="advance" type="button">Advance</button> <output id="count">0</output>' +
     "<details><summary>Reading details</summary><p>Keep this open while replying.</p></details>" +
@@ -341,7 +337,7 @@ test("a reply under a lone card keeps its body as the captain left it", async ()
     await expect(shownEntry(page).locator("[data-card-thread]")).toBeVisible();
     await expect(
       shownEntry(page)
-        .locator('[data-thread-message="captain"]')
+        .locator('[data-thread-message="person"]')
         .filter({ hasText: THREAD_PROSE_REPLY }),
     ).toBeVisible();
     await expect(frame.locator("#count")).toHaveText("3");
@@ -369,14 +365,14 @@ for (const held of ["record", "past"] as const) {
     cards.resolve("past", "close");
     db.close();
     const app = await launchApp({
-      scenarios: [firstmateThread],
+      scenarios: [gmThread],
       userDataDir,
       withMockProvider: true,
     });
     try {
       const { page } = app;
       await expect(shownCard(page, READ_NOTE)).toBeVisible();
-      // INF-2306: only the later arrival is unread. Visibility alone can precede
+      // Only the later arrival is unread. Visibility alone can precede
       // the first card's foreground reading, so establish it before leaving.
       await shownCard(page, READ_NOTE).locator("[data-card-title]").click();
       await expectUpdateSeen(page, "first");
@@ -401,10 +397,10 @@ for (const held of ["record", "past"] as const) {
           html.dataset.hidePrepared = "same-document";
         });
       await expect(shownEntry(page)).toHaveCSS("opacity", "1");
-      if (process.env.FM_HIDE_EVIDENCE)
+      if (process.env.GM_HIDE_EVIDENCE)
         await page
           .locator("[data-card-layer]")
-          .screenshot({ path: `${process.env.FM_HIDE_EVIDENCE}/${held}-held.png` });
+          .screenshot({ path: `${process.env.GM_HIDE_EVIDENCE}/${held}-held.png` });
       const preparedTitle = await warm.getAttribute("title");
       await shownEntry(page).getByRole("button", { name: "Hide", exact: true }).click();
       await expect(shownCard(page, READ_NOTE)).toBeVisible();
@@ -414,13 +410,13 @@ for (const held of ["record", "past"] as const) {
         "same-document",
       );
       await expect(shownEntry(page)).toHaveCSS("opacity", "1");
-      if (process.env.FM_HIDE_EVIDENCE)
+      if (process.env.GM_HIDE_EVIDENCE)
         await page
           .locator("[data-card-layer]")
-          .screenshot({ path: `${process.env.FM_HIDE_EVIDENCE}/${held}-destination.png` });
-      if (process.env.FM_HIDE_EVIDENCE) {
+          .screenshot({ path: `${process.env.GM_HIDE_EVIDENCE}/${held}-destination.png` });
+      if (process.env.GM_HIDE_EVIDENCE) {
         writeFileSync(
-          `${process.env.FM_HIDE_EVIDENCE}/${held}.json`,
+          `${process.env.GM_HIDE_EVIDENCE}/${held}.json`,
           JSON.stringify(
             {
               held,
@@ -445,8 +441,8 @@ for (const held of ["record", "past"] as const) {
   });
 }
 
-// FI3-871: the next card is prepared even when its body has a script. Its
-// page loads while the captain reads, and nothing of its own runs until it
+// The next card is prepared even when its body has a script. Its
+// page loads while the person reads, and nothing of its own runs until it
 // is shown - no timer, animation, timeline or sound - then it all starts on
 // the same page.
 /** The held probe's clock: it ticks this often, this many times, once its script runs. */
@@ -541,8 +537,8 @@ test("a scripted next card is prepared while you read and starts only once shown
   }
 });
 
-// FI3-871's first pitfall: a value a prepared body's own script fills in is
-// what the body shows, never a change the captain made, so closing it does
+// An earlier task's first pitfall: a value a prepared body's own script fills in is
+// what the body shows, never a change the person made, so closing it does
 // not ask about discarding one.
 test("a prepared scripted card keeps its initialized settings when put away without asking", async () => {
   const preview = `<p>Choose the berth for the night.</p>

@@ -35,27 +35,27 @@ import {
 } from "./seat";
 
 /**
- * The Firstmate flagship binding (broker phase 6): the orchestrator pins
+ * The GM flagship binding (broker phase 6): the orchestrator pins
  * one account - a persisted setting exactly parallel to the fixed
- * Firstmate model: broker-derived once, user-visible, never silently
+ * GM model: broker-derived once, user-visible, never silently
  * changed. The binding is a property of a session ATTACHMENT, not of the
  * transcript: it is re-resolved only at attachment points (app start,
  * explicit rebind at an idle boundary), never mid-turn.
  *
  * Which accounts are eligible is asserted three ways, so no single edit can
- * quietly widen it: the provider's catalog entry must list the firstmate
+ * quietly widen it: the provider's catalog entry must list the gm
  * role, its backend must have a seat (`SEAT_BINDINGS`), and the vault
  * binding it produces must be one that seat stands on - `pi-runtime`
  * for Pi, an account's `own-folder` or the terminal's `default-login` for
  * Claude (W1, 2026-09-26; docs/claude-client.md). Antigravity has no seat:
- * it runs crewmates only (docs/antigravity-client.md). A
+ * it runs helpers only (docs/antigravity-client.md). A
  * single vendor cutting the seat off is a designed path, not a reason to
  * refuse it: a typed cut-off pauses the seat and asks (`pause`, and the
  * agent's ladder).
  */
 
 /**
- * The backends that seat the Firstmate, each with the vault binding its
+ * The backends that seat the GM, each with the vault binding its
  * seat stands on. A backend absent here has no seat factory, so none of its
  * accounts is eligible whatever the catalog says.
  */
@@ -90,9 +90,9 @@ export type FlagshipVaultView = {
   cutOff(accountId: string): { class: CutOffClass; resetsAt?: number } | undefined;
   /** A spent allowance held on one model of the account (`AccountVault.modelHolds`). */
   modelHolds?: { held(accountId: string, model: string): { resetsAt: number } | undefined };
-  /** The captain's "Try again" on a refusal; answers whether one stood. */
+  /** The person's "Try again" on a refusal; answers whether one stood. */
   tryAgain(accountId: string): boolean;
-  /** The captain's "Try again" on a spent allowance a recheck saw unchanged (`AccountVault`). */
+  /** The person's "Try again" on a spent allowance a recheck saw unchanged (`AccountVault`). */
   tryPastSpent?(accountId: string): void;
   /** Whether the account goes by its provider's answers past its reading (`AccountVault`). */
   goesByAnswers?(accountId: string): boolean;
@@ -106,7 +106,7 @@ export type FlagshipVaultView = {
 
 /**
  * What the seat's binding decided, as the one ledger's `account` row names
- * it (`taskId: "firstmate"`): the host's own record of every attachment,
+ * it (`taskId: "gm"`): the host's own record of every attachment,
  * move, pause and way back, with its typed reasons.
  */
 export type SeatDecision =
@@ -126,9 +126,9 @@ export type SeatDecision =
 export type FlagshipOptions = {
   vault: FlagshipVaultView;
   settings: {
-    getFirstmateAccount(): string | null;
-    setFirstmateAccount(accountId: string | null): void;
-    getFirstmateModel?(): { provider: string; id: string } | null;
+    getGmAccount(): string | null;
+    setGmAccount(accountId: string | null): void;
+    getGmModel?(): { provider: string; id: string } | null;
   };
   quota: { latest(): QuotaSnapshotView | undefined };
   /** The base runtime, serving custom providers and account-less setups. */
@@ -137,8 +137,8 @@ export type FlagshipOptions = {
   decisions?: { recordAccount(input: AccountDecisionInput): number };
 };
 
-/** The ledger reason for the captain's Try again, on a refused account or past a spent reading. */
-const CAPTAIN_TRIED_AGAIN = "the user chose to try again";
+/** The ledger reason for the person's Try again, on a refused account or past a spent reading. */
+const PERSON_TRIED_AGAIN = "the user chose to try again";
 
 export class Flagship {
   private readonly binder: SessionBinder;
@@ -180,7 +180,7 @@ export class Flagship {
   }
 
   resolveAccountId(modelProvider: string | undefined): string | undefined {
-    const persisted = this.options.settings.getFirstmateAccount();
+    const persisted = this.options.settings.getGmAccount();
     if (persisted && this.isEligible(persisted) && this.providerOf(persisted) === modelProvider) {
       return persisted;
     }
@@ -192,7 +192,7 @@ export class Flagship {
     }
     const derived = this.deriveForProvider(modelProvider);
     if (derived) {
-      this.options.settings.setFirstmateAccount(derived);
+      this.options.settings.setGmAccount(derived);
       this.record("derived", derived, [
         persisted && persisted !== derived
           ? `the pinned ${this.labelOf(persisted) ?? persisted} cannot serve ${modelProvider}`
@@ -207,7 +207,7 @@ export class Flagship {
       if (this.providerOf(persisted) === modelProvider && this.heldByFact(persisted)) {
         return persisted;
       }
-      this.options.settings.setFirstmateAccount(null);
+      this.options.settings.setGmAccount(null);
     }
     // Nothing pinned can serve, but an account of the model's provider on
     // All projects is paused by a fact: the seat stands on it the same way,
@@ -228,7 +228,7 @@ export class Flagship {
 
   /**
    * The seat takes an account by itself only when its Use on is All
-   * projects; a limited account serves the seat only as the captain's own
+   * projects; a limited account serves the seat only as the person's own
    * pick (docs/subscriptions-tab.md, "Use on").
    */
   private onAllProjects(accountId: string): boolean {
@@ -277,7 +277,7 @@ export class Flagship {
     if (!account?.enabled) return false;
     if (!isOfferedProvider(account.providerId) && !isCustomApiProvider(account.providerId))
       return false;
-    if (!providerServesRole(account.providerId, "firstmate")) return false;
+    if (!providerServesRole(account.providerId, "gm")) return false;
     const seat = SEAT_BINDINGS[backendForProvider(account.providerId)];
     if (!seat) return false;
     try {
@@ -288,17 +288,17 @@ export class Flagship {
   }
 
   /**
-   * Whether a provider's models can answer a Firstmate turn now: its
+   * Whether a provider's models can answer a GM turn now: its
    * catalog role, and - where it has accounts - one the seat can stand on.
    * A provider with no accounts is a custom one the base runtime serves,
    * which only a Pi provider can be. What an automatic model pick and the
    * first-run gate count (`resolveModel`, `FirstRunService`).
    */
-  servesFirstmate(providerId: string): boolean {
-    if (!providerServesRole(providerId, "firstmate")) return false;
+  servesGm(providerId: string): boolean {
+    if (!providerServesRole(providerId, "gm")) return false;
     if (isCustomApiProvider(providerId)) {
-      const selected = this.options.settings.getFirstmateModel?.();
-      const accountId = this.options.settings.getFirstmateAccount();
+      const selected = this.options.settings.getGmModel?.();
+      const accountId = this.options.settings.getGmAccount();
       return selected?.provider === providerId && Boolean(accountId && this.isEligible(accountId));
     }
     const accounts = this.options.vault.list(providerId);
@@ -327,14 +327,14 @@ export class Flagship {
   }
 
   /**
-   * Why an account cannot be the Firstmate, in the user's terms: the
+   * Why an account cannot be the GM, in the user's terms: the
    * binding explains itself rather than silently refusing. An account a
    * fact withholds says which fact, in its class's own words.
    */
   ineligibilityReason(accountId: string): string | undefined {
     const account = this.options.vault.get(accountId);
     if (!account) return "That account no longer exists.";
-    if (!providerServesRole(account.providerId, "firstmate")) {
+    if (!providerServesRole(account.providerId, "gm")) {
       return `${this.providerNameOf(account.providerId)} accounts cannot run your GM.`;
     }
     if (!account.enabled) return `${account.label} is paused.`;
@@ -390,14 +390,14 @@ export class Flagship {
     }
     // A credits-only model refused on its own: the account serves its
     // other models, so only a seat on that one waits.
-    const model = this.options.settings.getFirstmateModel?.();
+    const model = this.options.settings.getGmModel?.();
     const held =
       model && model.provider === account.providerId
         ? vault.modelHolds?.held(accountId, model.id)
         : undefined;
     if (model && held) return { class: "no_headroom", resetsAt: held.resetsAt, model: model.id };
     // An account that keeps going on credits answers past a spent
-    // allowance, and so does one the captain tried past its reading; only
+    // allowance, and so does one the person tried past its reading; only
     // the provider's own refusal (the cut-off above) stops either.
     if (vault.goesByAnswers?.(accountId)) return undefined;
     const effective = effectiveFromProvider(this.snapshotRow(accountId), Date.now());
@@ -410,7 +410,7 @@ export class Flagship {
   }
 
   /**
-   * The spent-allowance card's offer to keep going (INF-4104 piece 2): the
+   * The spent-allowance card's offer to keep going: the
    * account's provider says its credits are available and its switch is
    * off. Undefined when there is nothing to offer.
    */
@@ -471,27 +471,27 @@ export class Flagship {
   }
 
   /**
-   * The captain's "Try again" on a refused account: the refusal clears on
+   * The person's "Try again" on a refused account: the refusal clears on
    * their word (S7's `tryAgain`), and the next turn is the attempt.
    */
   tryAgain(accountId: string): boolean {
     const cleared = this.options.vault.tryAgain(accountId);
-    if (cleared) this.record("try-again", accountId, [CAPTAIN_TRIED_AGAIN]);
+    if (cleared) this.record("try-again", accountId, [PERSON_TRIED_AGAIN]);
     return cleared;
   }
 
   /**
-   * The captain's "Try again" on a spent allowance a recheck saw unchanged:
+   * The person's "Try again" on a spent allowance a recheck saw unchanged:
    * the hold ends on their word, the account goes by its provider's
    * answers until it refuses again, and the next turn is the attempt.
    */
   tryPastSpent(accountId: string): void {
     this.options.vault.tryPastSpent?.(accountId);
-    this.record("try-again", accountId, [CAPTAIN_TRIED_AGAIN]);
+    this.record("try-again", accountId, [PERSON_TRIED_AGAIN]);
   }
 
   /**
-   * One seat-binding decision on the ledger (`account`, task "firstmate"):
+   * One seat-binding decision on the ledger (`account`, task "gm"):
    * what was decided about which account, and why.
    */
   record(decision: SeatDecision, accountId: string | null, reasons: readonly string[]): void {
@@ -502,7 +502,7 @@ export class Flagship {
       ? effectiveFromProvider(this.snapshotRow(accountId), now).heldReadingAt
       : undefined;
     this.options.decisions?.recordAccount({
-      taskId: "firstmate",
+      taskId: "gm",
       provider: providerId ?? "none",
       accountId,
       reasons: [
@@ -637,7 +637,7 @@ export class Flagship {
 
   /**
    * Ladder rung 2: another provider with measured headroom. A cross-provider
-   * move is also a model change - captain territory - so this only feeds a
+   * move is also a model change - person territory - so this only feeds a
    * decision card, never an automatic move.
    */
   otherProviderOption(
@@ -645,8 +645,8 @@ export class Flagship {
   ): { providerId: string; providerName: string } | undefined {
     for (const entry of PROVIDER_CATALOG) {
       if (entry.id === excludeProviderId) continue;
-      // A rung the Firstmate cannot actually stand on is not a rung.
-      if (!providerServesRole(entry.id, "firstmate")) continue;
+      // A rung the GM cannot actually stand on is not a rung.
+      if (!providerServesRole(entry.id, "gm")) continue;
       const hasHeadroom = this.options.vault.list(entry.id).some((account) => {
         if (!this.isEligible(account.id) || !this.onAllProjects(account.id)) return false;
         const headroom = this.headroom(account.id);

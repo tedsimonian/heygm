@@ -53,11 +53,10 @@ import { taskTabFactsOf } from "./taskTabs";
 /** The wire-less kind the built-in manifest dresses the record with. */
 export const RECORD_CARD_KIND = "task-record";
 /**
- * The record body's declared actions: a Cards row link (FI3-579 piece 1),
+ * The record body's declared actions: a Cards row link,
  * and where the window has knowledge a Knowledge used row (docs/knowledge.md,
- * "Knowledge used on a task"). Its buttons are the host's bar (FI3-565 piece
- * 4), never the body's; the task keys it writes are links the bridge draws
- * (FI3-1271).
+ * "Knowledge used on a task"). Its buttons are the host's bar (an earlier task piece
+ * 4), never the body's; the task keys it writes are links the bridge draws.
  */
 const BODY_ACTIONS: readonly string[] = ["open-card", "record-sections"];
 const KNOWLEDGE_BODY_ACTIONS: readonly string[] = [...BODY_ACTIONS, "open-knowledge"];
@@ -68,10 +67,10 @@ const MIN_BODY_HEIGHT = 1;
 /** How far a row's hover tint reaches past the card's left edge; record.html pads it back. */
 const RECORD_ROW_BLEED_PX = 6;
 /**
- * Every word the record's body may write, for the task keys in it
- * (FI3-1271): what the task waits on and holds up and its parent's key
+ * Every word the record's body may write, for the task keys in it:
+ * what the task waits on and holds up and its parent's key
  * first, then every string of its record - Activity, reports, its goal and
- * the captain's words among them.
+ * the person's words among them.
  */
 function recordWords(detail: TaskDetail | null, parentKey: string | undefined): string {
   if (!detail) return "";
@@ -148,7 +147,7 @@ export function RecordCard({
   /** Whether Advanced information stands beside it. */
   advancedOpen: boolean;
   taskId: string;
-  /** Which of the record's own tabs is shown: Info, Timeline, Cards, Files or Activity (INF-2261). */
+  /** Which of the record's own tabs is shown: Info, Timeline, Cards, Files or Activity. */
   view?: RecordView;
   theme: FrameTheme;
   onDrawn: () => void;
@@ -187,7 +186,7 @@ export function RecordCard({
     void window.heygm.tasks.opened(taskId).catch(() => {});
   }, [active, taskId, detail?.filing, detail?.filingNew]);
 
-  // The task keys its body writes link to their tasks, its own key aside (FI3-1271).
+  // The task keys its body writes link to their tasks, its own key aside.
   const parentKey = useParentKey(detail?.parentId ?? null);
   const words = useMemo(() => recordWords(detail, parentKey), [detail, parentKey]);
   const links = useTaskLinks(words, taskId);
@@ -196,14 +195,14 @@ export function RecordCard({
   // drawn, or it could not be read. The card stays unseen until then, so it
   // appears at the height it keeps: revealing it on the facts alone drew an
   // empty card that grew and re-centred twice as the facts and then the
-  // frame arrived (INF-510). The frame draws while the card is unseen; a
+  // frame arrived. The frame draws while the card is unseen; a
   // frame that never reports ends on the stage's hold limit, and the card
-  // then appears as it is (FI3-948).
+  // then appears as it is.
   // Info's facts can push the frame below the card's scroller, where
   // Chromium gives it no drawing frames until it is scrolled into view, so
-  // it would report only after the hold (INF-8653). The facts then already
+  // it would report only after the hold. The facts then already
   // fill the card to the height it keeps, and the frame below grows nothing
-  // the captain sees, so the record is ready once they are drawn.
+  // the person sees, so the record is ready once they are drawn.
   const recordBody = useRef<HTMLDivElement>(null);
   const factsDrawn = view === "info" && detail !== null;
   const bodyBelow = useBodyOutOfSight(recordBody, factsDrawn && !frameDrawn, taskId);
@@ -227,7 +226,7 @@ export function RecordCard({
   detailRef.current = detail;
   // Show the card brings the task's decision card forward (`focusCard`), which
   // writes nothing; a plan card away for its critique comes forward through
-  // inf:cards:show, which releases its hold and ends the send-away in the record.
+  // gm:cards:show, which releases its hold and ends the send-away in the record.
   const showCard = async () => {
     const current = detailRef.current;
     if (!current) return;
@@ -242,7 +241,7 @@ export function RecordCard({
   // brought forward through the shared show-card door as the read-only past
   // card. Only a card the task's own record lists, so a frame cannot ask for
   // any other. Only the task's plan card away for its critique writes: it
-  // comes forward through inf:cards:show, which releases its hold and ends the
+  // comes forward through gm:cards:show, which releases its hold and ends the
   // send-away in the record.
   const openCard = async (id: string, value: unknown) => {
     if (id === "open-knowledge") {
@@ -292,7 +291,7 @@ export function RecordCard({
     // that fails after that says why in the feed and on this record when it
     // is opened again. A dropped task stays on its record, which the Tasks
     // panel opens again. A refusal stays here as the bar's inline line.
-    // Closing a record the captain has paged away keeps the card they are on.
+    // Closing a record the person has paged away keeps the card they are on.
     if (op === "start-task" || op === "start-again" || op === "drop-task" || op === "stop-task")
       useShellStore.getState().closeTaskRecord(taskId);
   };
@@ -319,7 +318,7 @@ export function RecordCard({
     return () => clearInterval(timer);
   }, [shown?.startAttempt?.phase, shown?.activity, shown?.answerNoteId]);
   const start = useMemo(() => (shown ? recordStartOf(shown, clock) : null), [shown, clock]);
-  // The crew summary's projection of the same read, so both say the same.
+  // The studio summary's projection of the same read, so both say the same.
   const facts = useMemo(() => {
     if (!shown) return null;
     const read = taskFactsOf(shown, modelName);
@@ -361,7 +360,7 @@ export function RecordCard({
     recordOpenSections.set(taskId, open ? rest : [PARTS_FOLDED, ...rest]);
   };
   // A parent that never runs leaves out the facts of a run: Now, Delivery,
-  // Runs on and Use; Spend stays (INF-6805's plan, run_facts: hidden).
+  // Runs on and Use; Spend stays (a plan, run_facts: hidden).
   const quiet = shown ? partsDoTheWork(shown) : false;
   // Info's one frame row, the job's own papers, is for someone who looks closer.
   const bodyUnseen = ownView || unread || (view === "info" && !advancedOpen);
@@ -405,7 +404,7 @@ export function RecordCard({
                 shown={view}
                 browser={shown.browser}
                 facts={taskTabFactsOf(shown)}
-                captain={browserDriverOf(shown, shown.browser) === "captain"}
+                person={browserDriverOf(shown, shown.browser) === "person"}
               />
             )
           }
@@ -415,7 +414,7 @@ export function RecordCard({
         shown && (
           <>
             {(view !== "info" || quiet) && (
-              <div className="fm-record-advanced">
+              <div className="gm-record-advanced">
                 <AdvancedButton place="job" open={advancedOpen} />
               </div>
             )}
@@ -468,17 +467,17 @@ export function RecordCard({
         data-record-card={taskId}
         data-model-switchable={shown?.modelSwitchable === true || undefined}
       >
-        {/* Info (INF-2261), shaped like the hover preview: the attention
-            sentence, the relations and the goal with the captain's words
+        {/* Info, shaped like the hover preview: the attention
+            sentence, the relations and the goal with the person's words
             folded under it, the project, Now, Progress and the browser, then
             the row of facts under a hairline, Why this model, and the frame's
             one More row. Cards and Activity are the frame's alone. */}
         {view === "info" && facts && shown && (
-          <div className="fm-record-facts" style={{ marginBottom: "var(--space-3)" }}>
+          <div className="gm-record-facts" style={{ marginBottom: "var(--space-3)" }}>
             <MacPrompt key={taskId} task={shown} />
             <RecordAttention detail={shown} onOpenChange={openLink} />
             <NotJoined task={shown} />
-            <div className="fm-task-facts">
+            <div className="gm-task-facts">
               <RecordDelivered detail={shown} />
               <RecordRelations
                 detail={shown}
@@ -504,7 +503,7 @@ export function RecordCard({
         {/* The body frame reaches past the card's edges by the room its rows'
             hover tint takes, and pads it back (record.html), so the rows'
             labels start on the card's one left edge with Now and Progress
-            (FI3-1159). */}
+           . */}
         <div
           ref={recordBody}
           data-record-body=""
@@ -573,7 +572,7 @@ export function RecordCard({
                     links,
                     admitted: true,
                   });
-                // Opening a task takes the stage: only the captain's own click or Enter.
+                // Opening a task takes the stage: only the person's own click or Enter.
                 if (point.gesture === "open") whenFrameHeld(() => frame ?? null, run);
                 else run();
               },

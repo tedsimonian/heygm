@@ -10,7 +10,7 @@ import { inShown, stageAtRest } from "./stack";
 import { APP_WINDOW, openWindow } from "./window";
 
 /**
- * A narrow card's head keeps its parts whole and apart (the captain's
+ * A narrow card's head keeps its parts whole and apart (the person's
  * report: in a small window a review card's chip broke its name letter by
  * letter and was drawn over the task's key). At the window's usual size the
  * head stays one row. The AI's name stands in Advanced information and never
@@ -68,8 +68,8 @@ function overlaps(): string[] {
 
 test("a narrow card keeps its head's chip whole and clear of the task's name and buttons", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, card: CARD, model: MODEL }));
-  // The core records that the captain saw the card, as it does.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  // The core records that the person saw the card, as it does.
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: CARD, exact: true })).toBeVisible();

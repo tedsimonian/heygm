@@ -1,12 +1,12 @@
 import { GATE_STEPS, type GateAction, type GateStep, type GateVerdict } from "@shared/actionGate";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import { describe, expect, it } from "vitest";
 import { gateAction } from "./actionKinds";
 import { actionKey } from "./actionOrder";
 import { gateCall } from "./gateCall";
 
 /**
- * A runtime's entry point (INF-10838's brief: "A failure or timeout
+ * A runtime's entry point (an earlier task's brief: "A failure or timeout
  * blocks"): a call it cannot pass on its own runs only on the home's
  * verdict for that same call.
  */
@@ -61,7 +61,7 @@ describe("gateCall", () => {
   });
 
   it("hands the home the approval the call is held under here", async () => {
-    const seen: (CrewApproval | undefined)[] = [];
+    const seen: (StudioApproval | undefined)[] = [];
     await gateCall(
       { mode: "ask" },
       async (a, _signal, approval) => {
@@ -78,12 +78,12 @@ describe("gateCall", () => {
  * The rule (docs/managed-policy.md, "A session's own computer"): a call runs
  * on a computer only by a step its own mode allows, whatever the home
  * answered. Every local mode against every step the home may answer, run
- * or not: under Ask first only the first-step pass and the captain's yes
+ * or not: under Ask first only the first-step pass and the person's yes
  * run; under Automatic review also the reviewer and the model's own review;
  * under Full access also Full access itself.
  */
 describe("gateCall over every local mode and home answer", () => {
-  const RUNS: Record<CrewApproval["mode"], readonly GateStep[]> = {
+  const RUNS: Record<StudioApproval["mode"], readonly GateStep[]> = {
     ask: ["pass", "consent"],
     auto: ["pass", "consent", "reviewer", "runtime-review"],
     full: ["pass", "consent", "full"],
@@ -112,7 +112,7 @@ describe("gateCall over every local mode and home answer", () => {
 });
 
 /**
- * INF-11292's approved plan, part personal-hooks: a hook's stop "holds in
+ * An approved plan, part personal-hooks: a hook's stop "holds in
  * every mode, Full access included", and the computer that ran the hook
  * holds it whatever the home answers.
  */

@@ -36,8 +36,8 @@ export type BatchSample = {
   /** The changes waiting in line, the size the counts are read against. */
   line: number;
   work: Record<"arrivals behind a running pass" | "a pass with nothing new", BatchWork>;
-  /** Passes that started between a crewmate's write being asked and it being saved. */
-  passesAheadOfCrewWrite: number;
+  /** Passes that started between a helper's write being asked and it being saved. */
+  passesAheadOfStudioWrite: number;
 };
 
 /** The host reads a forge answers; its writes are not reads. */
@@ -147,7 +147,7 @@ class ScaleHost extends BatchHostForge {
 /**
  * The real batch code over real git, with `HELD` approved changes in a held batch and `line`
  * more approved while a pass runs: the work those arrivals and the passes after them take, the
- * work of one more pass with nothing new, and how many passes started ahead of a crewmate's
+ * work of one more pass with nothing new, and how many passes started ahead of a helper's
  * write. `gitStarts` counts the git processes the app has started, from the caller's mock of
  * `workspace/gitProcess`.
  */
@@ -232,7 +232,7 @@ export async function measureBatches(line: number, gitStarts: () => number): Pro
     const held = batches.pass(REPO);
     await running;
     // The line arrives while that pass runs, each change with the pass its arrival asks for,
-    // and then a crewmate's write is asked behind all of them.
+    // and then a helper's write is asked behind all of them.
     const asked: Promise<unknown>[] = [held];
     for (const change of changes.slice(HELD)) asked.push(approve(change), batches.pass(REPO));
     const startedAtAsk = passes.mock.calls.length;
@@ -259,7 +259,7 @@ export async function measureBatches(line: number, gitStarts: () => number): Pro
     return {
       line,
       work: { "arrivals behind a running pass": arrivals, "a pass with nothing new": since(still) },
-      passesAheadOfCrewWrite: ahead,
+      passesAheadOfStudioWrite: ahead,
     };
   } finally {
     passes.mockRestore();

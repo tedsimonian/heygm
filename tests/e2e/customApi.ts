@@ -119,7 +119,7 @@ export async function addCustomHeader(page: Page, name: string, value: string): 
 
 /**
  * Presses Save and waits for what it came to: `saved` when the dialog closed
- * or first setup asks which model Firstmate uses, `failed` when the form
+ * or first setup asks which model GM uses, `failed` when the form
  * stayed open with its failure beside the field at fault.
  */
 export async function saveCustomApi(page: Page): Promise<"saved" | "failed"> {
@@ -146,7 +146,7 @@ export function customApiBlock(page: Page, accountId: string) {
     resume: block.getByRole("button", { name: "Resume", exact: true }),
     unencrypted: block.getByText("Unencrypted", { exact: true }),
     exception: block.getByText(CUSTOM_EXCEPTION_WORDS.tag, { exact: true }),
-    firstmate: (model: string) =>
+    gm: (model: string) =>
       block.getByRole("radio", { name: `Use ${model} for your GM`, exact: true }),
     /** Its month's words (`SpendLine`), on a connection with no allowance reader. */
     spend: block.locator(`[data-account-spend="${accountId}"]`),

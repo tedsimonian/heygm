@@ -3,10 +3,10 @@ import Testing
 @testable import HeyGMKit
 
 struct CardValuesTests {
-    /// INF-14374's approved plan, its phone part: a computer from before it named itself on the phone sends the cards it
+    /// An approved plan, its phone part: a computer from before it named itself on the phone sends the cards it
     /// wrote itself saying this computer, and the phone names that computer there, as the Mac's window on another
-    /// computer does (src/main/view/namedHere.test.ts). The cards are that test's (tests/helpers/firstMatesOwnWords.ts):
-    /// the device update card with its second paragraph marked new, and the first mate's pause card.
+    /// computer does (src/main/view/namedHere.test.ts). The cards are that test's (tests/helpers/gmsOwnWords.ts):
+    /// the device update card with its second paragraph marked new, and the GM's pause card.
     @Test func namesTheComputerInTheCardsItWroteItself() throws {
         let body = "<p>Mac Studio has alpha 0.7.0-alpha.503. This computer has alpha 0.7.1-alpha.557. It takes no new work until it is updated. Tasks for projects set to run there wait, and Automatic skips it. Work already running there goes on.</p>\n<p>Update it sends this computer's HeyGM to it over your network, and it starts again. Its running work stops for a moment and goes on after.</p>"
         func card(_ id: String, author: String, title: String, body: String, marks: [Double] = []) -> PhoneJSON {
@@ -23,19 +23,19 @@ struct CardValuesTests {
         // The new paragraph's mark moves by the name's length less "This computer"'s: 16 - 13.
         #expect(update.value["changes"]["marks"] == .array([.number(233)]))
         #expect(String(decoding: Array(update.body.utf16)[233...], as: UTF16.self).hasPrefix("<p>Update it sends R&amp;D Mac mini"))
-        let pause = try PhoneCard(card("card-fm-no-headroom", author: "host", title: "Your first mate cannot run on this computer right now",
+        let pause = try PhoneCard(card("card-gm-no-headroom", author: "host", title: "Your GM cannot run on this computer right now",
                                        body: "<p>Claude Code stopped answering.</p>"), home: "R&D Mac mini")
-        #expect(pause.title == "Your first mate cannot run on R&D Mac mini right now")
-        // A crewmate's words stay as written, and a card read with no computer's name stays as sent.
-        let soundings = card("card-soundings", author: "crewmate", title: "Soundings", body: "<p>Checked the soundings on this computer.</p>")
+        #expect(pause.title == "Your GM cannot run on R&D Mac mini right now")
+        // A helper's words stay as written, and a card read with no computer's name stays as sent.
+        let soundings = card("card-soundings", author: "helper", title: "Soundings", body: "<p>Checked the soundings on this computer.</p>")
         #expect(try PhoneCard(soundings, home: "R&D Mac mini").value == soundings)
         #expect(try PhoneCard(card("card-device-update-old-studio", author: "host", title: "Update HeyGM on Mac Studio", body: body)).body == body)
     }
 
-    /// INF-2022: the native reader is extensible JSON, so optional update fields do not alter legacy body/actions.
+    /// The native reader is extensible JSON, so optional update fields do not alter legacy body/actions.
     @Test func optionalUpdateFieldsKeepLegacyCardReading() throws {
         let value: PhoneJSON = .object([
-            "id": .string("card-findings"), "title": .string("Latency findings"), "author": .string("firstmate"),
+            "id": .string("card-findings"), "title": .string("Latency findings"), "author": .string("gm"),
             "body": .string("<p>The sampler has finished.</p>"),
             "actions": .array([.object(["id": .string("keep"), "label": .string("Keep the findings")])]),
             "offerId": .string("findings-offer"), "lifecycleId": .string("findings-life"),
@@ -46,7 +46,7 @@ struct CardValuesTests {
         let legacy = try JSONDecoder().decode(PhoneJSON.self, from: bytes)
         #expect(legacy["id"].text == "card-findings")
         #expect(legacy["title"].text == "Latency findings")
-        #expect(legacy["author"].text == "firstmate")
+        #expect(legacy["author"].text == "gm")
         #expect(legacy["body"] == value["body"])
         #expect(legacy["actions"] == value["actions"])
         let current = try JSONDecoder().decode(PhoneCard.self, from: bytes)
@@ -56,22 +56,22 @@ struct CardValuesTests {
         #expect(current.actions == legacy["actions"].list)
     }
 
-    /// INF-2714 review: the first mate's own answer names no task, while a card the app writes about a task - a
-    /// required action, a closing note - keeps the task it heads with, as the Mac's `firstmateOwnCard` reads them.
-    @Test func onlyTheFirstMatesOwnAnswerDropsItsTask() throws {
+    /// An earlier task review: the GM's own answer names no task, while a card the app writes about a task - a
+    /// required action, a closing note - keeps the task it heads with, as the Mac's `gmOwnCard` reads them.
+    @Test func onlyTheGmsOwnAnswerDropsItsTask() throws {
         func card(_ meta: String) throws -> PhoneCard {
             try PhoneCard(.object([
-                "id": .string("card-fm-required-action-op1"), "title": .string("Renew the signing certificate"),
-                "author": .string("firstmate"), "meta": .string(meta), "taskId": .string("t-sign"),
+                "id": .string("card-gm-required-action-op1"), "title": .string("Renew the signing certificate"),
+                "author": .string("gm"), "meta": .string(meta), "taskId": .string("t-sign"),
                 "body": .string("<p>It expires on Friday.</p>"), "actions": .array([])
             ]))
         }
-        #expect(try card("firstmate").isFirstmateOwn)
-        #expect(try !card("Waiting on you").isFirstmateOwn)
-        #expect(try !card("Release the alpha").isFirstmateOwn)
+        #expect(try card("gm").isGmOwn)
+        #expect(try !card("Waiting on you").isGmOwn)
+        #expect(try !card("Release the alpha").isGmOwn)
     }
 
-    /// INF-499 #4: a reply admitted on the phone must fit the computer's UTF-16 budget.
+    /// An earlier task #4: a reply admitted on the phone must fit the computer's UTF-16 budget.
     @Test func replyBudgetMatchesThePublishedWire() {
         let emoji = "😀"
         let fitting = String(repeating: emoji, count: PhoneLimits.reply / emoji.utf16.count)
@@ -81,12 +81,12 @@ struct CardValuesTests {
         #expect(!PhoneCard.canSendReply(" \n "))
     }
 
-    /// INF-1670: the stuck alert takes a reply on the phone as on the Mac, answered by the first mate;
+    /// The stuck alert takes a reply on the phone as on the Mac, answered by the GM;
     /// the host's other cards still take none.
     @Test func stuckAlertTakesAReply() throws {
         let alert = try PhoneCard(.object([
             "id": .string("card-stall-a99caa29"), "title": .string("Move integration secrets has been stuck for 1h 21m"),
-            "author": .string("host"), "taskId": .string("a99caa29"), "answeredBy": .string("firstmate"),
+            "author": .string("host"), "taskId": .string("a99caa29"), "answeredBy": .string("gm"),
             "body": .string("<p>It stopped with nothing running and no question for you.</p>"), "actions": .array([])
         ]))
         #expect(alert.takesReplies)
@@ -97,26 +97,26 @@ struct CardValuesTests {
         #expect(!signIn.takesReplies)
     }
 
-    /// INF-7111, the captain: "this card thread was not showing the "working" state, while i think first mate was the
-    /// one working on it". The Mac's own card the first mate answers shows the first mate's turn, not its task's.
-    @Test func appCardTheFirstMateAnswersWorksWithTheFirstMate() throws {
+    /// The person: "this card thread was not showing the "working" state, while i think GM was the
+    /// one working on it". The Mac's own card the GM answers shows the GM's turn, not its task's.
+    @Test func appCardTheGmAnswersWorksWithTheGm() throws {
         let approval = try PhoneCard(.object([
             "id": .string("write-ask-a99caa29"), "title": .string("Allow writes on GitHub?"),
-            "author": .string("host"), "taskId": .string("a99caa29"), "answeredBy": .string("firstmate"),
+            "author": .string("host"), "taskId": .string("a99caa29"), "answeredBy": .string("gm"),
             "body": .string("<p>Each row is one call and the request it sends.</p>"), "actions": .array([])
         ]))
-        #expect(approval.working(firstmateBusy: true, taskActivity: "idle"))
-        #expect(!approval.working(firstmateBusy: false, taskActivity: "running"))
+        #expect(approval.working(gmBusy: true, taskActivity: "idle"))
+        #expect(!approval.working(gmBusy: false, taskActivity: "running"))
     }
 
-    /// INF-16612, the captain: "the card shows nothing, uh, that tells me the crewmate is working. Um, because I haven't
-    /// replied to the card, so there's no thread where we show that spinner." A crewmate's card with no message under it
-    /// shows its working row while its crewmate's turn starts or runs, and never once a line is written, on a first mate
-    /// card or an app card the first mate answers, or on a past card.
-    @Test func crewmateCardWithNoThreadShowsItsRunningTurn() throws {
+    /// The person: "the card shows nothing, uh, that tells me the helper is working. Um, because I haven't
+    /// replied to the card, so there's no thread where we show that spinner." A helper's card with no message under it
+    /// shows its working row while its helper's turn starts or runs, and never once a line is written, on a GM
+    /// card or an app card the GM answers, or on a past card.
+    @Test func helperCardWithNoThreadShowsItsRunningTurn() throws {
         func card(_ extra: [String: PhoneJSON]) throws -> PhoneCard {
             try PhoneCard(.object([
-                "id": .string("card-62ff5265-plan"), "title": .string("Plan: a bigger preview"), "author": .string("crewmate"),
+                "id": .string("card-62ff5265-plan"), "title": .string("Plan: a bigger preview"), "author": .string("helper"),
                 "taskId": .string("62ff5265"), "body": .string("<p>Draw the preview at 1280 px.</p>"), "actions": .array([])
             ].merging(extra) { $1 }))
         }
@@ -126,22 +126,22 @@ struct CardValuesTests {
         #expect(!plan.workingBeforeThread(taskActivity: "idle", messages: 0))
         #expect(!plan.workingBeforeThread(taskActivity: nil, messages: 0))
         #expect(!plan.workingBeforeThread(taskActivity: "running", messages: 1))
-        #expect(!(try card(["author": .string("firstmate")])).workingBeforeThread(taskActivity: "running", messages: 0))
-        #expect(!(try card(["author": .string("host"), "answeredBy": .string("firstmate")]))
+        #expect(!(try card(["author": .string("gm")])).workingBeforeThread(taskActivity: "running", messages: 0))
+        #expect(!(try card(["author": .string("host"), "answeredBy": .string("gm")]))
             .workingBeforeThread(taskActivity: "running", messages: 0))
-        #expect(try card(["author": .string("host"), "answeredBy": .string("crewmate")])
+        #expect(try card(["author": .string("host"), "answeredBy": .string("helper")])
             .workingBeforeThread(taskActivity: "running", messages: 0))
         #expect(!(try card(["replies": .bool(false)])).workingBeforeThread(taskActivity: "running", messages: 0))
         #expect(!(try card(["ending": .object(["how": .string("closed")])])).workingBeforeThread(taskActivity: "running", messages: 0))
     }
 
-    /// INF-6265 piece 1: the Mac's own card for a crewmate's ask takes a reply on the phone as on the Mac, answered by
-    /// the crewmate that asked; without its task nobody can answer it.
-    @Test func appAskTakesAReplyForItsCrewmate() throws {
+    /// The Mac's own card for a helper's ask takes a reply on the phone as on the Mac, answered by
+    /// the helper that asked; without its task nobody can answer it.
+    @Test func appAskTakesAReplyForItsHelper() throws {
         let ask: [String: PhoneJSON] = [
             "id": .string("card-secrets-ask-a99caa29-key"), "title": .string("Add Analytics API key to Secrets?"),
-            "author": .string("host"), "taskId": .string("a99caa29"), "answeredBy": .string("crewmate"),
-            "body": .string("<p>Asked by the crewmate on the task.</p>"), "actions": .array([])
+            "author": .string("host"), "taskId": .string("a99caa29"), "answeredBy": .string("helper"),
+            "body": .string("<p>Asked by the helper on the task.</p>"), "actions": .array([])
         ]
         #expect(try PhoneCard(.object(ask)).takesReplies)
         var taskless = ask
@@ -149,15 +149,15 @@ struct CardValuesTests {
         #expect(try !PhoneCard(.object(taskless)).takesReplies)
     }
 
-    /// INF-1610: the "You asked" line reads the message the Mac sent, folds a long one onto one run of words,
+    /// The "You asked" line reads the message the Mac sent, folds a long one onto one run of words,
     /// keeps its paragraphs when opened, and names a message of pictures alone.
-    /// INF-1958: the bubble adds no quotation marks.
+    /// The bubble adds no quotation marks.
     @Test func askedLineReadsTheSavedMessage() throws {
         let message = "did something change about how we order the cards in the stack?\n\nkeep minimize as it is."
         let at = Date(timeIntervalSince1970: 1_793_200_200)
         let card = try PhoneCard(.object([
             "id": .string("card-1404-merge"), "title": .string("Keep a replied card in its place"),
-            "author": .string("crewmate"), "body": .string("<p>Merged.</p>"), "actions": .array([]),
+            "author": .string("helper"), "body": .string("<p>Merged.</p>"), "actions": .array([]),
             "asked": .object(["at": .number(at.timeIntervalSince1970 * 1000), "text": .string(message)])
         ]))
         let asked = try #require(card.asked)
@@ -168,13 +168,13 @@ struct CardValuesTests {
         #expect(asked.label(now: at.addingTimeInterval(3 * 86_400)).contains(","))
         #expect(PhoneAsked(at: at, text: " ").words(open: false) == "A picture")
         let plain = try PhoneCard(.object([
-            "id": .string("card-fm-1"), "title": .string("A note"), "author": .string("firstmate"),
+            "id": .string("card-gm-1"), "title": .string("A note"), "author": .string("gm"),
             "body": .string("<p>Nothing asked.</p>"), "actions": .array([])
         ]))
         #expect(plain.asked == nil)
     }
 
-    /// INF-2326, the captain: "when it comes from an automation, it should just say it's ran by an automation and name
+    /// The person: "when it comes from an automation, it should just say it's ran by an automation and name
     /// which one". The phone draws the same five kinds of line as the Mac: an automation and a task by name without a
     /// bubble, a click with its button's words and what was written, and how many tasks away the source sits.
     @Test func originLineNamesAutomationsClicksAndTasks() throws {
@@ -183,7 +183,7 @@ struct CardValuesTests {
         func line(_ asked: [String: PhoneJSON]) throws -> PhoneAsked {
             try #require(try PhoneCard(.object([
                 "id": .string("card-origin"), "title": .string("Three packages have newer versions"),
-                "author": .string("firstmate"), "body": .string("<p>None is urgent.</p>"), "actions": .array([]),
+                "author": .string("gm"), "body": .string("<p>None is urgent.</p>"), "actions": .array([]),
                 "asked": .object(asked)
             ])).asked)
         }
@@ -198,7 +198,7 @@ struct CardValuesTests {
         #expect(click.label(now: at).hasPrefix("You chose · "))
         #expect(click.label(now: at).hasSuffix(" · through 2 tasks"))
         #expect(click.words(open: false) == "File the picked improvements · start them later")
-        // INF-2744: a click names the card it was on, as the Mac writes it, and keeps cardId to open it.
+        // A click names the card it was on, as the Mac writes it, and keeps cardId to open it.
         let onCard = try line([
             "at": millis, "text": .string(""), "kind": .string("chose"),
             "choice": .string("Merge the pull request"), "card": .string("Merge the meter fix"),
@@ -217,32 +217,32 @@ struct CardValuesTests {
         let repliedPlain = try line(["at": millis, "text": .string("update this"), "kind": .string("replied")])
         #expect(repliedPlain.label(now: at).hasPrefix("You replied · "))
         let from = try line([
-            "at": millis, "text": .string("Cut tonight's alpha"), "kind": .string("from"), "key": .string("INF-2081")
+            "at": millis, "text": .string("Cut tonight's alpha"), "kind": .string("from"), "key": .string("HGM-2081")
         ])
-        #expect(from.label(now: at) == "From INF-2081")
+        #expect(from.label(now: at) == "From HGM-2081")
         #expect(!from.inBubble)
         let said = try line(["at": millis, "text": .string("keep the timeout"), "kind": .string("said"), "through": .number(1)])
         #expect(said.label(now: at).hasPrefix("You said · "))
         #expect(said.label(now: at).hasSuffix(" · through 1 task"))
     }
 
-    /// INF-499 #2: the actual body-choice receipt has a frame evidence actor, not a captain.
+    /// An earlier task #2: the actual body-choice receipt has a frame evidence actor, not a person.
     @Test func frameChoiceNamesItsAuthorWithoutRewritingTheReceipt() throws {
         let card = try PhoneCard(.object([
-            "id": .string("card-fm-phone-conversation"), "title": .string("Read the harbour chart"),
-            "author": .string("firstmate"), "body": .string("<p>The survey is ready for your reply.</p>"),
+            "id": .string("card-gm-phone-conversation"), "title": .string("Read the harbour chart"),
+            "author": .string("gm"), "body": .string("<p>The survey is ready for your reply.</p>"),
             "actions": .array([]), "ending": .object([
                 "how": .string("chose"), "actionId": .string("body"), "label": .string("Keep this chart"), "by": .string("frame")
             ])
         ]))
-        #expect(card.endingForWords["by"] == .string("firstmate"))
+        #expect(card.endingForWords["by"] == .string("gm"))
         #expect(card.value["ending"]["by"] == .string("frame"))
     }
 
-    /// INF-15161: a decision its crewmate or its first mate marked settled by the captain's reply reads "Settled by your
+    /// A decision its helper or its GM marked settled by the person's reply reads "Settled by your
     /// reply", as the Mac's pastEndingWords says it, never as its author's choice. The ending is as `CardThreads.settle`
     /// saves it: a choice under the settled action, credited to the author, with the settled words as its label.
-    @Test func aCardSettledByTheCaptainsReplyReadsAsSettled() throws {
+    @Test func aCardSettledByThePersonsReplyReadsAsSettled() throws {
         func settled(by author: String) throws -> String {
             let card = try PhoneCard(.object([
                 "id": .string("card-meter-units"), "title": .string("Should the meter read kWh or MWh?"),
@@ -254,15 +254,15 @@ struct CardValuesTests {
             ]))
             return PhonePastEnding.words(card.endingForWords)
         }
-        #expect(try settled(by: "crewmate") == "Settled by your reply")
-        #expect(try settled(by: "firstmate") == "Settled by your reply")
+        #expect(try settled(by: "helper") == "Settled by your reply")
+        #expect(try settled(by: "gm") == "Settled by your reply")
     }
 
-    /// INF-499 #6: a saved reading is not presented as fresh question evidence.
+    /// An earlier task #6: a saved reading is not presented as fresh question evidence.
     @Test func savedDraftCarriesItsProvenance() throws {
         let card = try PhoneCard(.object([
-            "id": .string("card-fm-phone-last-reading"), "title": .string("Keep the harbour note"),
-            "author": .string("firstmate"), "body": .string("<p>Keep the harbour note.</p>"),
+            "id": .string("card-gm-phone-last-reading"), "title": .string("Keep the harbour note"),
+            "author": .string("gm"), "body": .string("<p>Keep the harbour note.</p>"),
             "actions": .array([]), "offerId": .string("last-reading-offer")
         ]))
         let reading: PhoneJSON = .object([
@@ -278,7 +278,7 @@ struct CardValuesTests {
         #expect(saved["offerId"] == card.value["offerId"])
     }
 
-    /// INF-5005 review: a card the Mac saved with the facts its title and buttons were worded from (`cardWordsMark`)
+    /// An earlier task review: a card the Mac saved with the facts its title and buttons were worded from (`cardWordsMark`)
     /// reads them in the phone's words, as the Mac's `wordedCardText`. The card here was saved before its English was
     /// reworded, so the words shown can only come from the fact; a label with no fact, and a mark the phone cannot
     /// read, keep the words as saved.
@@ -292,7 +292,7 @@ struct CardValuesTests {
         func card(_ mark: String) throws -> PhoneCard {
             try PhoneCard(.object([
                 "id": .string("card-project-change-project-move-p1"), "title": .string("Move shop-kit to shop-web?"),
-                "author": .string("firstmate"),
+                "author": .string("gm"),
                 "body": .string("<template \(PhoneContract.cardWordsMark)=\"\(mark)\"></template><p>shop-kit moves.</p>"),
                 "actions": .array([
                     .object(["id": .string("apply"), "label": .string("Apply")]),
@@ -315,7 +315,7 @@ struct CardValuesTests {
         #expect(unreadable.actions.map { unreadable.label(of: $0) } == ["Apply", "Keep it"])
     }
 
-    /// INF-7986's plan, the captain's pick "Move it down beside the list, after your questions": a plan card whose body
+    /// A plan, the person's pick "Move it down beside the list, after your questions": a plan card whose body
     /// the host drew its steps in, beside when each part starts, leaves them out of the lead above the body; a plan card
     /// shown before that, and a merge card, keep them there.
     @Test func planStepsDrawnInTheBodyLeaveTheLead() throws {
@@ -326,14 +326,14 @@ struct CardValuesTests {
         ])
         func card(_ body: String) throws -> PhoneCard {
             try PhoneCard(.object([
-                "id": .string("plan"), "title": .string("Plan: add the Gemini sign-in"), "author": .string("crewmate"),
+                "id": .string("plan"), "title": .string("Plan: add the Gemini sign-in"), "author": .string("helper"),
                 "body": .string(body), "actions": .array([]), "requiredActions": .array([step]),
             ]))
         }
-        let moved = try card(#"<p>Three parts.</p><section class="inf-plan-steps" data-inf-plan-steps><p>Steps only you can do</p></section><details><summary>Spec</summary></details>"#)
-        #expect(moved.captainSteps(merges: false).isEmpty)
-        #expect(moved.captainSteps(merges: true) == [step])
-        let earlier = try card(#"<section class="inf-plan-parts" data-inf-plan-parts><ol></ol></section><p>Three parts.</p>"#)
-        #expect(earlier.captainSteps(merges: false) == [step])
+        let moved = try card(#"<p>Three parts.</p><section class="gm-plan-steps" data-gm-plan-steps><p>Steps only you can do</p></section><details><summary>Spec</summary></details>"#)
+        #expect(moved.personSteps(merges: false).isEmpty)
+        #expect(moved.personSteps(merges: true) == [step])
+        let earlier = try card(#"<section class="gm-plan-parts" data-gm-plan-parts><ol></ol></section><p>Three parts.</p>"#)
+        #expect(earlier.personSteps(merges: false) == [step])
     }
 }

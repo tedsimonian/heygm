@@ -11,7 +11,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { carryTakenOverReview } from "./takeoverCarry";
 
-// INF-6536 finding 3: a takeover whose committed version is the very commit
+// A takeover whose committed version is the very commit
 // an earlier task's review passed carries that pass and its accepted proof,
 // naming the task that earned them. Any other commit carries nothing.
 const reviewed = "4f1c2b9e8d7a6c5b4a39281706f5e4d3c2b1a098";
@@ -60,7 +60,7 @@ function earnedAndTakeover(options: { proof?: boolean } = {}) {
     title: "Take over: sort the Now panel",
     status: "running",
   });
-  tasks.graph.link(earned.id, takeover.id, "replaced-by", "firstmate");
+  tasks.graph.link(earned.id, takeover.id, "replaced-by", "gm");
   seedDelivery(tasks, earned.id, {
     headSha: reviewed,
     reviewVerdict: "pass",

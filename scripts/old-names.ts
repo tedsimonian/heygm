@@ -1,20 +1,20 @@
 /**
- * The old-name ledger of the HeyGM rename (step 8 of FI3-1780's plan;
+ * The old-name ledger of the HeyGM rename (step 8 of a plan;
  * docs/heygm-rename.md). Every name the rename leaves behind in the
- * files git sees - a name with 3000 in it, Firstmate 3000 spelled with a
- * space, a hyphen or neither, and Firstmate 3000's code names the captain had
- * renamed (`fm:` channels, `data-fm-*` hooks, `window.firstmate`,
- * `@firstmate/*`, `fm-<tool>-axi` and the rest) - is classified here as one
+ * files git sees - a name with 3000 in it, GM 3000 spelled with a
+ * space, a hyphen or neither, and GM 3000's code names the person had
+ * renamed (`fm:` channels, `data-fm-*` hooks, `window.gm`,
+ * `@gm/*`, `fm-<tool>-axi` and the rest) - is classified here as one
  * of four things, so a new one cannot slip in unclassified:
  *
  *   reader    code that reads an old name, so what an older version wrote,
  *             saved or sent still works (and the tests that hold it);
- *   identity  a name a system outside the code holds - Firstmate 3000's
+ *   identity  a name a system outside the code holds - GM 3000's
  *             bundle id, data folders, packages, casks, tags and signer, which
  *             step 10 renamed and the move, the old-cask switch and the Linux
- *             packages still name; Firstmate 3000 itself, the app still
+ *             packages still name; GM 3000 itself, the app still
  *             installed on a computer that the move takes over from;
- *             Firstmate 3000's repository, which step 11 moved to the
+ *             GM 3000's repository, which step 11 moved to the
  *             archive; and
  *             names other programs keep (an Ollama alias, a Diagnostics series);
  *   words     the product's old name kept on purpose in words: the
@@ -38,18 +38,18 @@ export type OldNameClass = "reader" | "identity" | "words" | "history";
 type Family = { id: string; pattern: RegExp };
 
 export const FAMILIES: readonly Family[] = [
-  { id: "3000", pattern: /[A-Za-z0-9_]*(?:fm-?3000|firstmate[- ]?3000)[A-Za-z0-9_]*/gi },
+  { id: "3000", pattern: /[A-Za-z0-9_]*(?:fm-?3000|gm[- ]?3000)[A-Za-z0-9_]*/gi },
   { id: "channel", pattern: /(?<![A-Za-z0-9_.-])fm:[a-z][a-z0-9-]*(?::[a-z0-9-]+)*/g },
   {
     id: "card-hook",
     pattern:
       /data-fm-[a-z-]+|(?<![A-Za-z0-9_-])fm-(?:mono|muted|row|grid|panel|pictures|facts?|fact-[a-z]+|followups?|followup-[a-z]+|call(?:-[a-z]+)?)(?![A-Za-z0-9_-])|(?<![A-Za-z0-9_.])fm\.(?:action|stage|subscribe|fetch|store|state|theme|onTheme|onState|onStore|birthState)\b|\bwindow\.fm\b|\bfmAction\b/g,
   },
-  { id: "preload-api", pattern: /\bwindow\.firstmate\b|__firstmateHost/g },
-  { id: "panel-module", pattern: /@firstmate\/(?:ui|contracts)|firstmate-env\.d\.ts/g },
+  { id: "preload-api", pattern: /\bwindow\.gm\b|__gmHost/g },
+  { id: "panel-module", pattern: /@gm\/(?:ui|contracts)|gm-env\.d\.ts/g },
   { id: "task-command", pattern: /\bfm-(?:[a-z]+|<tool>)-axi\b/g },
-  { id: "tool-server", pattern: /mcp__firstmate__/g },
-  { id: "artifacts", pattern: /\.firstmate-artifacts/g },
+  { id: "tool-server", pattern: /mcp__gm__/g },
+  { id: "artifacts", pattern: /\.gm-artifacts/g },
 ];
 
 /** A rule: the first that matches an old name classifies it. */
@@ -92,7 +92,7 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "history",
-    why: "the Firstmate contract's revisions, each kept as it was written",
+    why: "the GM contract's revisions, each kept as it was written",
     path: /^src\/core\/prompts\/contract-revisions\//,
   },
   {
@@ -103,17 +103,17 @@ export const RULES: readonly Rule[] = [
   {
     class: "history",
     why: "a past design record, scout or plan, cited by its name",
-    line: /(?:fm|firstmate)-?3000-[a-z0-9-]*-(s|r|m|p|rev-s)\d+|fm3000-firstmate-empty-turn-instruction|fm3000-ui-plugin-system-reconcile-state|`fm3000d` daemon/i,
+    line: /(?:fm|gm)-?3000-[a-z0-9-]*-(s|r|m|p|rev-s)\d+|fm3000-gm-empty-turn-instruction|fm3000-ui-plugin-system-reconcile-state|`fm3000d` daemon/i,
     families: ["3000"],
   },
   {
     class: "history",
     why: "a past design record, cited by its folder",
-    line: /(data|fm-homes\/[a-z-]+\/data)\/fm3000-|firstmate\/data\/fm3000-/,
+    line: /(data|fm-homes\/[a-z-]+\/data)\/fm3000-|gm\/data\/fm3000-/,
   },
   {
     class: "history",
-    why: "the captain's own words, quoted",
+    why: "the person's own words, quoted",
     line: /i need fm3000 to 'just work'|to fm3000's instructions|for fm3000's plan cards/,
   },
   {
@@ -130,12 +130,12 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "reader",
-    why: "the update, restart and download orders (FROZEN_CHANNELS) and the /firstmate route keep one name in every spelling",
-    name: /^fm:firstmate:(update(-download|-progress)?|restart)$/,
+    why: "the update, restart and download orders (FROZEN_CHANNELS) and the /gm route keep one name in every spelling",
+    name: /^fm:gm:(update(-download|-progress)?|restart)$/,
   },
   {
     class: "reader",
-    why: "a setting under its Firstmate 3000 name still reads (src/shared/envSettings.ts)",
+    why: "a setting under its GM 3000 name still reads (src/shared/envSettings.ts)",
     families: ["3000"],
     name: /^FM3000_/,
     path: /^(src\/shared\/envSettings\.ts|src\/core\/devices\/farSystems\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|resources\/|\.github\/upstream-workflows\/)|(\.test\.tsx?|\.spec\.ts)$/,
@@ -143,7 +143,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "reader",
     why: "a sentence that says how an old name still reads",
-    line: /Firstmate 3000's|before the (HeyGM )?rename|older name|older `|the older|still read|either (spelling|scheme|name)|under either|in either|its name before/,
+    line: /Gm 3000's|before the (HeyGM )?rename|older name|older `|the older|still read|either (spelling|scheme|name)|under either|in either|its name before/,
     families: ["channel", "card-hook", "preload-api", "panel-module", "task-command", "tool-server", "artifacts", "3000"],
   },
   {
@@ -167,73 +167,73 @@ export const RULES: readonly Rule[] = [
   // --- words: the old name kept on purpose (step 9 renamed the rest) --------
   {
     class: "words",
-    why: "the vocabulary's never-say column, which names Firstmate 3000's names so nobody says them",
+    why: "the vocabulary's never-say column, which names GM 3000's names so nobody says them",
     path: /^\.claude\/skills\/heygm-design\/copy\/Vocabulary\.prompt\.md$/,
-    line: /^\| Firstmate 3000, FM3000/,
+    line: /^\| GM 3000, FM3000/,
   },
   // --- identity: names systems outside the code hold ------------------------
   {
     class: "identity",
-    why: "Firstmate 3000's bundle id and background label, which the background move and a Homebrew upgrade still name",
-    line: /com\.kunchenguid\.firstmate3000/i,
+    why: "GM 3000's bundle id and background label, which the background move and a Homebrew upgrade still name",
+    line: /com\.kunchenguid\.gm3000/i,
   },
   {
     class: "identity",
-    why: "Firstmate 3000's repository, which step 11 moved to tedsimonian/firstmate-3000-archive and GitHub forwards there",
-    line: /kunchenguid\/firstmate-3000|kunchenguid%2Ffirstmate-3000|work\/firstmate-3000\/firstmate-3000|FI3 \(firstmate-3000\)/,
+    why: "GM 3000's repository, which step 11 moved to tedsimonian/gm-3000-archive and GitHub forwards there",
+    line: /kunchenguid\/gm-3000|kunchenguid%2Fgm-3000|work\/gm-3000\/gm-3000|PI3 \(gm-3000\)/,
   },
   {
     class: "identity",
-    why: "Firstmate 3000's tap, tags, casks, update files and download, which the old-cask switch writes and an installation through the old cask reads",
-    line: /firstmate-3000-(alpha-)?v|firstmate-3000-(updates|builds)\.json|Casks\/firstmate-3000|tap\/firstmate-3000|firstmate-3000@alpha|Firstmate-3000-(\$|\{|<|[0-9])|Firstmate-3000\.zip|CASK_TOKEN|TAP_TAG_PREFIX|[Cc]ask|firstmate-3000 casks|publish firstmate-3000/,
+    why: "GM 3000's tap, tags, casks, update files and download, which the old-cask switch writes and an installation through the old cask reads",
+    line: /gm-3000-(alpha-)?v|gm-3000-(updates|builds)\.json|Casks\/gm-3000|tap\/gm-3000|gm-3000@alpha|Gm-3000-(\$|\{|<|[0-9])|Gm-3000\.zip|CASK_TOKEN|TAP_TAG_PREFIX|[Cc]ask|gm-3000 casks|publish gm-3000/,
   },
   {
     class: "identity",
-    why: "Firstmate 3000's data folders and work folder, which the one-time move reads",
-    line: /firstmate-3000-dev|Application Support\/firstmate-3000|appData[^\n]*firstmate-3000|<appData>\/firstmate-3000|firstmate-3000\/(work|fleet|devices|crewmates|update-channel)|USER_DATA_FOLDER|userDataFolder|another folder's sessions|starts with `firstmate-3000-`|\.config\/firstmate-3000|Support\/firstmate-3000|"firstmate-3000"\)?,?$|firstmate-3000[`'"]? (folder|data folder)/,
+    why: "GM 3000's data folders and work folder, which the one-time move reads",
+    line: /gm-3000-dev|Application Support\/gm-3000|appData[^\n]*gm-3000|<appData>\/gm-3000|gm-3000\/(work|fleet|devices|helpers|update-channel)|USER_DATA_FOLDER|userDataFolder|another folder's sessions|starts with `gm-3000-`|\.config\/gm-3000|Support\/gm-3000|"gm-3000"\)?,?$|gm-3000[`'"]? (folder|data folder)/,
   },
   {
     class: "identity",
-    why: "Firstmate 3000's Linux package, command and paths, which HeyGM's packages replace, conflict with, provide and link",
-    line: /\/opt\/firstmate-3000|\/usr\/bin\/firstmate-3000|firstmate-3000(-alpha)?-bin|firstmate-3000\.(deb|rpm|AppImage|desktop)|firstmate-3000-\$\{version\}|LINUX_|apparmor|executableName|productName|desktopName|StartupWMClass|mainProgram|provides=|dpkg-query|lib\/firstmate-3000|PACKAGE_NAMES|linux|Linux|nix|pacman|out\/(bin|lib|share)/,
+    why: "GM 3000's Linux package, command and paths, which HeyGM's packages replace, conflict with, provide and link",
+    line: /\/opt\/gm-3000|\/usr\/bin\/gm-3000|gm-3000(-alpha)?-bin|gm-3000\.(deb|rpm|AppImage|desktop)|gm-3000-\$\{version\}|LINUX_|apparmor|executableName|productName|desktopName|StartupWMClass|mainProgram|provides=|dpkg-query|lib\/gm-3000|PACKAGE_NAMES|linux|Linux|nix|pacman|out\/(bin|lib|share)/,
   },
   {
     class: "identity",
-    why: "Firstmate 3000's development signer, which stays for a rollback and which crewmates keep off",
-    line: /\.firstmate-3000\/local-codesign|firstmate-3000-local\.keychain-db|Firstmate 3000 Local Dev|Firstmate 3000 Unlock/,
+    why: "GM 3000's development signer, which stays for a rollback and which helpers keep off",
+    line: /\.gm-3000\/local-codesign|gm-3000-local\.keychain-db|GM 3000 Local Dev|GM 3000 Unlock/,
   },
   {
     class: "identity",
-    why: "Firstmate 3000's casks, tap and Linux packages, as the release tooling, the old-cask switch and the update reader name them",
+    why: "GM 3000's casks, tap and Linux packages, as the release tooling, the old-cask switch and the update reader name them",
     path: /^(scripts\/(resolve-release\.sh|publish-tap\.sh|publish-release-asset\.sh|generate-cask\.sh|tap-publication\.ts|linux-recipes\.ts|check-linux-package\.sh|check-user-data-dir\.sh|verify-app\.sh|fetch-back-copies\.sh)|src\/core\/devices\/(ubuntuPackage|publishedBuilds|farSystems|remoteLogin)\.ts|src\/core\/update\/(linuxInstall|updateChannels|tapPublication)\.ts|packaging\/|electron-builder\.linux\.yml|\.github\/upstream-workflows\/(release|republish-casks|linux-packages)\.yml)/,
     families: ["3000"],
   },
   {
     class: "identity",
-    why: "Firstmate 3000's Mac app, its bundle and its executable, which the background move and a Homebrew upgrade name",
-    line: /Firstmate 3000( Dev)?\.app|MacOS\/Firstmate|Firstmate 3000 Dev|APP_NAME|EXPECTED_EXECUTABLE|app: \{ release: "Firstmate 3000"/,
+    why: "GM 3000's Mac app, its bundle and its executable, which the background move and a Homebrew upgrade name",
+    line: /Gm 3000( Dev)?\.app|MacOS\/Gm|GM 3000 Dev|APP_NAME|EXPECTED_EXECUTABLE|app: \{ release: "GM 3000"/,
   },
   {
     class: "identity",
-    why: "what Diagnostics reports the app as, a series the captain's dashboard keeps (docs/sharing.md)",
-    line: /app:\/\/firstmate-3000|DEFAULT_APP|DEFAULT_TITLE|"?title"?: "Firstmate 3000"|firstmate-3000\/<version> telemetry|firstmate-3000\/\$\{/,
+    why: "what Diagnostics reports the app as, a series the person's dashboard keeps (docs/sharing.md)",
+    line: /app:\/\/gm-3000|DEFAULT_APP|DEFAULT_TITLE|"?title"?: "GM 3000"|gm-3000\/<version> telemetry|gm-3000\/\$\{/,
   },
   {
     class: "identity",
-    why: "Firstmate 3000 itself, the app still installed on a computer, which the one-time move, its hand-over and the old-cask switch take over from",
-    line: /installed Firstmate 3000|Firstmate 3000 (run|version)\b|`from` Firstmate 3000|Firstmate 3000 never opens|after Firstmate 3000 -/,
+    why: "GM 3000 itself, the app still installed on a computer, which the one-time move, its hand-over and the old-cask switch take over from",
+    line: /installed GM 3000|GM 3000 (run|version)\b|`from` GM 3000|GM 3000 never opens|after GM 3000 -/,
     families: ["3000"],
   },
   {
     class: "reader",
     why: "the persona's opening before the rename, which Observe still redacts from a session recorded then",
     path: /^src\/core\/observe\/redact\.ts$/,
-    line: /"You are (Firstmate 3000|a crewmate: a background worker aboard Firstmate 3000)/,
+    line: /"You are (GM 3000|a helper: a background worker aboard GM 3000)/,
   },
   {
     class: "reader",
-    why: "a pairing link in Firstmate 3000's scheme, which a computer from before the rename built and this build still reads",
-    line: /firstmate3000:\/\/(join\?|\*)?|`firstmate3000:` scheme/,
+    why: "a pairing link in GM 3000's scheme, which a computer from before the rename built and this build still reads",
+    line: /gm3000:\/\/(join\?|\*)?|`gm3000:` scheme/,
   },
   {
     class: "identity",
@@ -259,27 +259,27 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "reader",
-    why: "every task command, Firstmate 3000's among them, is a copy of the same launcher",
+    why: "every task command, GM 3000's among them, is a copy of the same launcher",
     path: /^resources\/axi-bin\/(fm|heygm)-[a-z]+-axi$/,
   },
   {
     class: "reader",
     why: "a test that holds an old name's reader: an older peer, link, panel, card, record or task command name",
-    path: /^(src\/shared\/(envSettings|devices|cardPictures|cards)\.test\.ts|src\/core\/(observe\/gate|orchestrator\/localOrchestrator|forge\/providers\/github\/(githubForge|oauth)|forge\/providers\/gitlab\/projects|devices\/(computerName|farSystems|homeLink|ownKey)|connection\/connection|telemetry|pi\/(cardImages|cardLint)|storage\/sessionReader|tasks\/(taskTemp|taskExport)|helper\/workingCopies|personal\/(compiler|personalExtensions|workspace|heygmEnv|appPanels)|plugins\/(pluginLint|pluginInstaller)|core\.boot|placed\/placedInstructions|personal\/skillText|axi\/(crewCommandTool\.integration|sandboxedCrewSpec\.bounded)|policy\/actionKinds)\.test\.ts|src\/main\/userDataDir\.test\.ts|src\/renderer\/src\/personal\/hostModules\.test\.ts|src\/shared\/plugins\/bridge\.test\.ts|tests\/e2e\/(card-action-feedback|phase0-guardrails)\.spec\.ts|tests\/browser\/past-card-frame\.test\.ts|tests\/(install-clones|release-contract|panel-contracts-aliases)\.test\.ts|tests\/helpers\/pluginInstallerHarness\.ts|tests\/fixtures\/(personal|personal-skills|personal-lint|panel-cards|frame-realm)\/)/,
+    path: /^(src\/shared\/(envSettings|devices|cardPictures|cards)\.test\.ts|src\/core\/(observe\/gate|orchestrator\/localOrchestrator|forge\/providers\/github\/(githubForge|oauth)|forge\/providers\/gitlab\/projects|devices\/(computerName|farSystems|homeLink|ownKey)|connection\/connection|telemetry|pi\/(cardImages|cardLint)|storage\/sessionReader|tasks\/(taskTemp|taskExport)|helper\/workingCopies|personal\/(compiler|personalExtensions|workspace|heygmEnv|appPanels)|plugins\/(pluginLint|pluginInstaller)|core\.boot|placed\/placedInstructions|personal\/skillText|axi\/(studioCommandTool\.integration|sandboxedStudioSpec\.bounded)|policy\/actionKinds)\.test\.ts|src\/main\/userDataDir\.test\.ts|src\/renderer\/src\/personal\/hostModules\.test\.ts|src\/shared\/plugins\/bridge\.test\.ts|tests\/e2e\/(card-action-feedback|phase0-guardrails)\.spec\.ts|tests\/browser\/past-card-frame\.test\.ts|tests\/(install-clones|release-contract|panel-contracts-aliases)\.test\.ts|tests\/helpers\/pluginInstallerHarness\.ts|tests\/fixtures\/(personal|personal-skills|personal-lint|panel-cards|frame-realm)\/)/,
     families: ["3000", "card-hook", "preload-api", "panel-module", "channel", "tool-server", "task-command"],
   },
   {
     class: "identity",
-    why: "a test's stand-in named as Firstmate 3000's: an older install, folder, project or record",
+    why: "a test's stand-in named as GM 3000's: an older install, folder, project or record",
     path: ANY_TEST,
-    line: /firstmate-3000|Firstmate 3000|firstmate3000/i,
+    line: /gm-3000|GM 3000|gm3000/i,
     families: ["3000"],
   },
   {
     class: "reader",
     why: "the design skill's folder before the rename, which a workspace seed takes away",
     path: /^(src\/core\/personal\/workspaceSkills(\.test)?\.ts|resources\/personal-workspace\/retired-skills\.json)$/,
-    line: /firstmate-3000-design/,
+    line: /gm-3000-design/,
   },
 ];
 
@@ -335,7 +335,7 @@ export type LedgerRow = {
  * any family could match. The families' own patterns decide.
  */
 const GREP =
-  "fm-?3000|firstmate[- ]?3000|fm:[a-z]|data-fm-|fm-[a-z<]|fm\\.|fmAction|window\\.firstmate|__firstmateHost|@firstmate/|firstmate-env|mcp__firstmate__|firstmate-artifacts";
+  "fm-?3000|gm[- ]?3000|fm:[a-z]|data-fm-|fm-[a-z<]|fm\\.|fmAction|window\\.gm|__gmHost|@gm/|gm-env|mcp__gm__|gm-artifacts";
 
 /**
  * Every old name at `root`, classified: in its tracked files and in new ones

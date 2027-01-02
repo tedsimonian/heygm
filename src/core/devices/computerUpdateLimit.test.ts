@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { HOME_APP, stops, world } from "../../../tests/helpers/computerUpdateWorld";
 
 /**
- * The limit on saving a computer's crew's work before its update
+ * The limit on saving a computer's studio's work before its update
  * (docs/devices.md, "Saving work before an update"), end to end from the
  * home's side over the real pairing and connection, as `computerUpdate.test.ts`.
  */
@@ -34,8 +34,8 @@ function heldLimit() {
   return { limits, schedule };
 }
 
-describe("a computer that runs work on another version of Firstmate", () => {
-  // The captain's pick for every update: a computer's save is bounded at 2
+describe("a computer that runs work on another version of GM", () => {
+  // The person's pick for every update: a computer's save is bounded at 2
   // minutes from here, and what still runs there is cut then.
   it("over the connection, cuts what still runs there once its save passes 2 minutes, and updates", async () => {
     const { limits, schedule } = heldLimit();
@@ -77,7 +77,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
 });
 
 describe("a computer that connects on an older version than the home's", () => {
-  // The captain's pick covers an update the app starts by itself too: at
+  // The person's pick covers an update the app starts by itself too: at
   // its limit it cuts what still runs there, with no click, and updates.
   it("whose update by itself passes its save's limit cuts what still runs there and updates", async () => {
     const { limits, schedule } = heldLimit();

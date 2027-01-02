@@ -130,8 +130,8 @@ describe("a merge on GitHub", () => {
   });
 
   it("refuses with GitHub's own words when the background merge failed, and types a moved main branch", async () => {
-    // The captain's ask: retry on its own right away when GitHub says main
-    // moved, and need a crewmate only for a conflict.
+    // The person's ask: retry on its own right away when GitHub says main
+    // moved, and need a helper only for a conflict.
     let said = "Head branch was modified. Review and try the merge again.";
     const { forge } = await stub(
       background(() => ({ status: "failed", details: { message: said } })),
@@ -328,7 +328,7 @@ describe("a merge on GitHub", () => {
   });
 });
 
-// Intent: INF-15112, a rebase merge the app makes counts every commit it
+// Intent: A rebase merge the app makes counts every commit it
 // landed for project files (docs/project-files.md, "Which text runs"). GitHub
 // answers a rebase merge with its last commit alone, so the answer names
 // where the branch stood before it, from GitHub's own record of that merge in

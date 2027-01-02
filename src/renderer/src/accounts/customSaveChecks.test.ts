@@ -2,7 +2,7 @@ import type { CustomApiView } from "@shared/customApi";
 import { expect, it } from "vitest";
 import { checkForSave } from "./customSaveChecks";
 
-// INF-8364's plan, parts 2 and 4 together: on Use from the first mate's
+// A plan, parts 2 and 4 together: on Use from the GM's
 // computer, Save "then fully checks the first model the home checked" before
 // the other models take the home's checks, while the models that still need
 // a check there run several at once.

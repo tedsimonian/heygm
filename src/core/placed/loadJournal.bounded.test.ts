@@ -6,7 +6,7 @@ import { appendJournal, JOURNAL_FILE, JOURNAL_MAX_BYTES, journalWritten } from "
 import { LoadLine } from "./loadLine";
 import { processesFromPs } from "./processResources";
 
-// INF-17611's ask: "Writing the heavy-run line's journal never holds the app's main thread while
+// An earlier task's ask: "Writing the heavy-run line's journal never holds the app's main thread while
 // the disk is busy; entries stay whole and in order." Rule, from those words and
 // docs/heavy-runs.md, "The journal":
 //
@@ -68,7 +68,7 @@ const PORTIONS: Portion[] = [
 ];
 const entryOf = (index: number) => ({
   event: "wait",
-  taskId: `INF-${index}`,
+  taskId: `HGM-${index}`,
   hold: `new-${index}`,
 });
 const lineOf = (index: number) => `${JSON.stringify(entryOf(index))}\n`;
@@ -213,7 +213,7 @@ it.each(STARTS)(
 );
 
 it("answers a claim while the disk holds the journal's first write, then writes its entries in order", async () => {
-  // Recorded Mac ps rows: a crewmate's shell runs the wrapper (4301), which started the leader (4302).
+  // Recorded Mac ps rows: a helper's shell runs the wrapper (4301), which started the leader (4302).
   const rows =
     processesFromPs(`  4301  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
   4302  4301  4302 0:00.03  3100 Tue Nov  3 21:25:10 2026
@@ -236,7 +236,7 @@ it("answers a claim while the disk holds the journal's first write, then writes 
   });
   try {
     const run = await line
-      .forTask("INF-17611")
+      .forTask("HGM-17611")
       .claim({ pid: 4302, demand: { cpu: 4, memoryBytes: 2 * 1024 ** 3 } });
     expect(run.state).toBe("running");
     expect(existsSync(file)).toBe(false);

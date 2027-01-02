@@ -12,7 +12,6 @@ import { type ElectronApplication, expect, type Page, test } from "@playwright/t
 import type { OpenDialogOptions } from "electron";
 import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { startGitHubStub } from "./githubStub";
 import { gitCloneHome } from "./homeFixtures";
@@ -34,10 +33,11 @@ import {
 } from "./scenarios/projectSetup";
 import { assertReadableSettingsFeedback, assertSettingsFits, settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 
 /**
  * Where new projects go (Settings -> Projects, docs/fleet.md): the person
- * picks a folder with the system's folder picker, Firstmate clones and
+ * picks a folder with the system's folder picker, GM clones and
  * starts new projects there - each still indexed in the fleet root by a
  * link - and the choice survives a restart. Projects already set up never
  * move, and a folder the app cannot use is refused beside the row.
@@ -134,7 +134,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     await ask(page, `${INIT_REPO_PROMPT_MARKER}nebula`);
     await addFromSetupCard(page, "nebula");
     await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(1);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const origin = initGitRepo();
     await ask(page, `${CLONE_REPO_PROMPT_MARKER}${origin}`);
     await addFromSetupCard(page, basename(origin));
@@ -156,7 +156,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     }
     row = await openProjectsSettings(page);
     // In the projects folder, nebula's line names no folder; its page shows
-    // where it is (INF-1495).
+    // where it is.
     const nebulaRow = projectLine(page, nebula?.id as string);
     await expect(projectRowWords(page, nebula?.id as string)).toHaveText([
       PROJECT_ROW_WORDS.localMerge,
@@ -181,7 +181,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     await expect(row.locator("[data-projects-folder-path]")).toHaveText(fleet);
     await expect(row.getByText("default", { exact: true })).toBeVisible();
     // nebula stays in the chosen folder, now outside the projects folder, so
-    // its line calls it linked and shows where it is (INF-1495).
+    // its line calls it linked and shows where it is.
     await expect(projectRowWords(launched.page, nebula?.id as string)).toHaveText([
       PROJECT_ROW_WORDS.linked,
       PROJECT_ROW_WORDS.localMerge,
@@ -243,7 +243,7 @@ test("a cancelled pick changes nothing, and a folder the app cannot use is refus
   }
 });
 
-test("a refused clone offers Firstmate's sign-in way and opens Projects with a code", async () => {
+test("a refused clone offers GM's sign-in way and opens Projects with a code", async () => {
   const github = await startGitHubStub();
   const mockProvider = await startMockProvider({ scenarios: [projectSetup] });
   const origin = "https://github.com/octo/private.git";
@@ -283,7 +283,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
     ).toBe(true);
     // Wait for the card body to paint before capturing visual evidence.
     await cardBody(page, "Sign in before cloning your project").locator("p").first().waitFor();
-    await page.screenshot({ path: test.info().outputPath("clone-firstmate-sign-in.png") });
+    await page.screenshot({ path: test.info().outputPath("clone-gm-sign-in.png") });
     await signIn.click();
     await expect(page.locator("[data-code-step-code]")).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("clone-sign-in-code.png") });

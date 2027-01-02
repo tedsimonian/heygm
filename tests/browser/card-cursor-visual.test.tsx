@@ -14,7 +14,7 @@ import {
 import { inCardBody, inShown } from "./stack";
 
 /**
- * INF-9440 (leave-visual=cursor): from cursor, v and Shift+Arrow select, V points at,
+ * An earlier task (leave-visual=cursor): from cursor, v and Shift+Arrow select, V points at,
  * n/N jump cursor to match start, / ends cursor, and Esc/v/y from visual land on cursor.
  */
 test("cursor transitions to visual via v and Shift+Arrow, returns on Esc/v/y, and integrates with V and Find", async () => {
@@ -91,7 +91,7 @@ test("cursor transitions to visual via v and Shift+Arrow, returns on Esc/v/y, an
   expect(
     await inCardBody(
       ANNOTATION_TITLE,
-      () => document.querySelector("[data-inf-point-lit]")?.textContent ?? "",
+      () => document.querySelector("[data-gm-point-lit]")?.textContent ?? "",
     ),
   ).toContain("The card now names the batch");
   // Prevent unused warning on frame

@@ -1,6 +1,6 @@
 /**
  * Guardrails for the settle service before it splits along its owners
- * (INF-2625's plan, the settle piece): the last look a merge takes right
+ * (a plan, the settle piece): the last look a merge takes right
  * before its request goes out, and the refusals of a merge, a land and a
  * discard. Each case changes one live fact while the merge is out and
  * reads what the settle answered and what the task record kept.
@@ -22,7 +22,7 @@ import { heldLine } from "./settleCardFacts";
 
 type World = ReturnType<typeof settleWorld>;
 
-async function firstmateMergeAfter(world: World, change: () => void) {
+async function gmMergeAfter(world: World, change: () => void) {
   world.live.autonomy = true;
   let looked: string | undefined;
   let sentWhileOut = false;
@@ -55,7 +55,7 @@ function lastLook(world: World, change: () => void) {
 describe("the last look before a merge goes out", () => {
   it("lets the merge go out when nothing changed, and marks it sent only while it is out", async () => {
     const world = settleWorld();
-    const { answer, looked, sentWhileOut } = await firstmateMergeAfter(world, () => {});
+    const { answer, looked, sentWhileOut } = await gmMergeAfter(world, () => {});
     expect(looked).toBeUndefined();
     expect(sentWhileOut).toBe(true);
     expect(world.locks.mergeWasSent(TASK)).toBe(false);
@@ -67,7 +67,7 @@ describe("the last look before a merge goes out", () => {
     [
       "the task closed",
       (world) =>
-        world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "captain" }),
+        world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "person" }),
       "the task closed",
     ],
     [
@@ -102,7 +102,7 @@ describe("the last look before a merge goes out", () => {
         world.cards.put({
           id: "card-question",
           taskId: TASK,
-          author: "crewmate",
+          author: "helper",
           priority: 1,
           title: "Which meter reads first?",
           meta: TASK,
@@ -129,7 +129,7 @@ describe("the last look before a merge goes out", () => {
     ],
   ])("refuses the merge when %s while it was out", async (_case, change, words) => {
     const world = settleWorld();
-    const { answer, looked, sentWhileOut } = await firstmateMergeAfter(world, () => change(world));
+    const { answer, looked, sentWhileOut } = await gmMergeAfter(world, () => change(world));
     expect(looked).toContain(words);
     expect(answer.text).toContain(words);
     expect(sentWhileOut).toBe(false);
@@ -227,7 +227,7 @@ describe("an app-approved merge with a reported check-back", () => {
       "user gate",
       (world) =>
         world.tasks.placement.setGate(TASK, {
-          kind: "captain",
+          kind: "person",
           ref: "card-plan",
         }),
       "parked on the user",
@@ -238,7 +238,7 @@ describe("an app-approved merge with a reported check-back", () => {
         world.cards.put({
           id: "card-question",
           taskId: TASK,
-          author: "crewmate",
+          author: "helper",
           priority: 1,
           title: "Which meter reads first?",
           meta: TASK,
@@ -314,7 +314,7 @@ describe("a kept merge the close rules stop at the last look (#2082)", () => {
     seedTask(world.tasks, { id: "settings-copy", title: "Tidy the settings copy", status: "idle" });
     const key = world.tasks.get("settings-copy")?.key ?? "";
     const sent = lastLook(world, () =>
-      world.tasks.graph.linkWaits(TASK, ["settings-copy"], "crewmate"),
+      world.tasks.graph.linkWaits(TASK, ["settings-copy"], "helper"),
     );
 
     await world.kept.runMergeAuthorization(TASK);
@@ -351,12 +351,12 @@ describe("a settle's refusals before anything goes out", () => {
     ).toHaveLength(0);
   });
 
-  it("refuses a first mate merge under the autonomy hold, naming the merge card's button", async () => {
+  it("refuses a GM merge under the autonomy hold, naming the merge card's button", async () => {
     const world = settleWorld();
     world.cards.put({
       id: "card-done",
       taskId: TASK,
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "The meter reads on time",
       meta: TASK,
@@ -379,9 +379,9 @@ describe("a settle's refusals before anything goes out", () => {
     expect(world.tasks.timeline(TASK).at(-1)?.data).toMatchObject({ refused: "merge-pr" });
   });
 
-  // INF-4042's review of INF-4031: a card whose Merge the app holds after a
+  // A review of an earlier task: a card whose Merge the app holds after a
   // push shows no such button, so the refusal points at no click.
-  it("names a held merge card as waiting for its crewmate, offering no click on it", async () => {
+  it("names a held merge card as waiting for its helper, offering no click on it", async () => {
     const world = settleWorld();
     const merge = {
       id: "merge",
@@ -392,7 +392,7 @@ describe("a settle's refusals before anything goes out", () => {
     world.cards.put({
       id: "card-done",
       taskId: TASK,
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "The meter reads on time",
       meta: TASK,
@@ -410,7 +410,7 @@ describe("a settle's refusals before anything goes out", () => {
     expect(world.log.filter((line) => line.startsWith("merge"))).toEqual([]);
   });
 
-  it("refuses to discard a task whose crewmate is working unless the captain confirmed", async () => {
+  it("refuses to discard a task whose helper is working unless the person confirmed", async () => {
     const world = settleWorld();
     world.live.runtime = "streaming";
     const answer = await world.settle.settleTaskDetailed(TASK, "discard");
@@ -437,7 +437,7 @@ describe("a settle's refusals before anything goes out", () => {
     expect(world.tasks.get(TASK)?.status).toBe("active");
   });
 
-  it("refuses to discard work on a computer out of reach until the captain confirms", async () => {
+  it("refuses to discard work on a computer out of reach until the person confirms", async () => {
     // No computer that runs work answers in this world: its working copy cannot be read.
     const placed = settleWorld();
     seedTask(placed.tasks, {
@@ -446,7 +446,7 @@ describe("a settle's refusals before anything goes out", () => {
       status: "idle",
       repoId: "project",
       worktreeDir: "/not-mounted/away",
-      branch: "fm/task-away",
+      branch: "heygm/task-away",
       deviceId: "mac-mini",
     });
     const answer = await placed.settle.settleTaskDetailed("away", "discard");

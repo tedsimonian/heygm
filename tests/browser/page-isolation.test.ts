@@ -26,7 +26,7 @@ const databases = async () => (await indexedDB.databases()).map(({ name }) => na
 test("a file starts with no storage, cookies or bridge an earlier file left", async () => {
   expect(kept()).toEqual(NOTHING_KEPT);
   expect(await databases()).toEqual([]);
-  expect(["heygm", "firstmate", "require", "process"].filter((name) => name in window)).toEqual([]);
+  expect(["heygm", "gm", "require", "process"].filter((name) => name in window)).toEqual([]);
 });
 
 test("a fresh page clears what a file kept", async () => {

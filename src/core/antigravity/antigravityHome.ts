@@ -26,7 +26,7 @@ import { groupOf, type UsageGroup } from "./usageReport";
 
 /**
  * How long an account's offers stay fresh enough that opening Subscriptions
- * checks them no sooner (INF-8664's approved plan, part 1).
+ * checks them no sooner (an approved plan, part 1).
  */
 export const OFFERS_FRESH_MS = 10 * 60_000;
 
@@ -187,7 +187,7 @@ export class AntigravityHome {
   }
 
   /**
-   * The crewmates' session factory: a changed offer re-reads that account's
+   * The helpers' session factory: a changed offer re-reads that account's
    * list, and each turn's start and end pace the allowance's working reads.
    */
   sessions(clientVersion: string, served: Pick<ServedModels, "refresh">): SessionFactory {
@@ -216,7 +216,7 @@ export class AntigravityHome {
 
   /**
    * A model group's limit is spent: every other model the account offers
-   * in that group is held with it until the same reset, so a crewmate on a
+   * in that group is held with it until the same reset, so a helper on a
    * model of the group does not spend a turn to find the same limit. The
    * turn's own model is held by its cut-off (`recordCutOff`).
    */

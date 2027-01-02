@@ -38,7 +38,7 @@ async function reads(view: LiveVoiceView, changes: string[]): Promise<unknown> {
   const at = await home({ dispatch: (async () => view) as CoreDispatch });
   const client = await connectClient(await at.join(), { changes });
   try {
-    return await client.invoke("inf:settings:live-voice", []);
+    return await client.invoke("gm:settings:live-voice", []);
   } finally {
     await client.close();
   }

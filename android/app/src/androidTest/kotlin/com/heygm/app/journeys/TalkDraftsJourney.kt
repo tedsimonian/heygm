@@ -12,7 +12,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `talk-drafts` part (scripts/android-test-plan.ts), what the iPhone's `testDraftsAcrossHomes` checks (INF-2125
+ * The `talk-drafts` part (scripts/android-test-plan.ts), what the iPhone's `testDraftsAcrossHomes` checks (an earlier task
  * direction C, the third talk test): a draft kept out of reach, a lost reply, homes of other versions, paging keys after
  * a relaunch and Ctrl-Enter.
  *
@@ -49,11 +49,11 @@ class TalkDraftsJourney : Journey() {
         val sending = By.res("last-turn-sending")
         val draft = "Keep this unsent draft"
 
-        // The talk part's writes before its draft: every write is the captain's, as the steered task's were.
+        // The talk part's writes before its draft: every write is the person's, as the steered task's were.
         val allWrites = writes()
         for (index in 0 until allWrites.length()) {
             val actor = allWrites.getJSONObject(index).optJSONObject("actor")?.optString("kind")
-            expect(actor == "captain", "Write $index is the captain's, not $actor: ${allWrites.getJSONObject(index)}")
+            expect(actor == "person", "Write $index is the person's, not $actor: ${allWrites.getJSONObject(index)}")
         }
         type(draft)
         home("offline")
@@ -64,7 +64,7 @@ class TalkDraftsJourney : Journey() {
         expect(writes().length() == allWrites.length(), "Reconnecting never sends the retained draft")
         expect(textOf(input) == draft, "The draft stays in the box")
 
-        // INF-2553 (the captain: "the box clears and the message shows as the last turn marked sending", and a lost
+        // An earlier task (the person: "the box clears and the message shows as the last turn marked sending", and a lost
         // answer stays shown "until the next snapshot after reconnecting says otherwise"): the connection drops before
         // the computer takes this message, so it stays marked sending while out of reach, and the first last turn read
         // after reconnecting takes it back with the unconfirmed words and the draft.
@@ -101,42 +101,42 @@ class TalkDraftsJourney : Journey() {
         // The draft the next sections carry across homes, typed again.
         type(draft)
         switchHome("read-only")
-        // INF-4012 piece 2: the home still hears plain words, so the box stays on and photos stay off; INF-1649: the
+        // The home still hears plain words, so the box stays on and photos stay off; an earlier task: the
         // line names the side to update, and a home past the phone's floor means this phone.
-        lineSays(PhoneMessages.`phoneSessionHearsThisPhone`(), "The line says the first mate still hears this phone")
-        requireVisible(sendOn(), "A version-mismatched view still messages its first mate", 20_000)
+        lineSays(PhoneMessages.`phoneSessionHearsThisPhone`(), "The line says the GM still hears this phone")
+        requireVisible(sendOn(), "A version-mismatched view still messages its GM", 20_000)
         expect(photosOff(), "Reading only, a message carries words alone")
         picture("read-only-draft")
 
-        // INF-1649, the captain's direction A: a newer home whose major kept views answers this phone in full.
+        // The person's direction A: a newer home whose major kept views answers this phone in full.
         switchHome("within-floor")
         requireGone(By.res("message-line"), "Within the floor nothing refuses a change", 20_000)
         requireVisible(sendOn(), "A view within the home's floor can act", 20_000)
         expect(textOf(input) == draft, "The draft stays in the box across homes")
         picture("within-floor-draft")
-        // INF-1649 review R8: a change across majors reaches the newer home: the kept draft sends once.
+        // An earlier task review R8: a change across majors reaches the newer home: the kept draft sends once.
         tap(send)
         expect(CardNodes.waitUntil(20_000) { textOf(input, 1_000) != draft }, "The box clears at the tap")
         val withinWrites = writes()
         expect(withinWrites.length() == once.length() + 1, "A view within the floor changes things on a newer home")
         val within = withinWrites.optJSONObject(withinWrites.length() - 1)
-        expect(within?.optString("channel") == "inf:converse", "The message goes as a converse: $within")
+        expect(within?.optString("channel") == "gm:converse", "The message goes as a converse: $within")
         expect(within?.optJSONArray("args")?.optJSONObject(0)?.optString("text") == draft, "The kept draft is sent whole: $within")
 
         // A home older than this phone's floor: the line names the computer, and the words still go, as one plain string.
         val older = "Sent to an older computer"
         type(older)
         switchHome("older-home")
-        lineSays(PhoneMessages.`phoneSessionHearsComputer`(`computer` = "Test Mac mini"), "The line says the first mate still hears this phone, naming the computer")
+        lineSays(PhoneMessages.`phoneSessionHearsComputer`(`computer` = "Test Mac mini"), "The line says the GM still hears this phone, naming the computer")
         expect(photosOff(), "Reading only, a message carries words alone")
         picture("older-home-draft")
-        requireVisible(sendOn(), "A view newer than the home's reach still messages its first mate", 20_000)
+        requireVisible(sendOn(), "A view newer than the home's reach still messages its GM", 20_000)
         tap(send)
         expect(CardNodes.waitUntil(20_000) { textOf(input, 1_000) != older }, "The box clears at the tap")
         val readingWrites = writes()
         expect(readingWrites.length() == withinWrites.length() + 1, "The older home takes the plain message")
         val reading = readingWrites.optJSONObject(readingWrites.length() - 1)
-        expect(reading?.optString("channel") == "inf:converse", "The message goes as a converse: $reading")
+        expect(reading?.optString("channel") == "gm:converse", "The message goes as a converse: $reading")
         expect(reading?.optJSONArray("args")?.opt(0) == older, "The older home takes one plain string: $reading")
         expect(!exists(By.res("change-notice")), "The home took the message, so nothing is taken back")
 
@@ -153,7 +153,7 @@ class TalkDraftsJourney : Journey() {
         expect(newerWrites.optJSONObject(newerWrites.length() - 1)?.optJSONArray("args")?.optJSONObject(0)?.optString("text") == older,
             "The older home within the floor takes the words whole")
 
-        // INF-355: the first chord after a relaunch pages the stage. The relaunch comes last, since an earlier one would
+        // The first chord after a relaunch pages the stage. The relaunch comes last, since an earlier one would
         // undo the steps above.
         home("offline")
         switchHome("online")
@@ -178,7 +178,7 @@ class TalkDraftsJourney : Journey() {
             expect(false, "The first Ctrl-Shift-] after a relaunch pages from $choice to $chart")
         }
 
-        // INF-82: Ctrl-Enter sends the complete multiline ask once, not merely hides a keyboard.
+        // Ctrl-Enter sends the complete multiline ask once, not merely hides a keyboard.
         val keyboardWords = words + "\nUse the photo from my earlier message."
         type(keyboardWords)
         expect(CardNodes.waitUntil(WAIT_MS) { textOf(input, 1_000) == keyboardWords }, "The box holds the multiline words")
@@ -190,8 +190,8 @@ class TalkDraftsJourney : Journey() {
         val keyWrites = writes()
         expect(keyWrites.length() == newerWrites.length() + 1, "Ctrl-Enter sends once: ${keyWrites.length()} writes")
         val keyMessage = keyWrites.getJSONObject(keyWrites.length() - 1)
-        expect(keyMessage.optString("channel") == "inf:converse", "The keys send a converse: $keyMessage")
-        expect(keyMessage.optJSONObject("actor")?.optString("kind") == "captain", "The keys send as the captain: $keyMessage")
+        expect(keyMessage.optString("channel") == "gm:converse", "The keys send a converse: $keyMessage")
+        expect(keyMessage.optJSONObject("actor")?.optString("kind") == "person", "The keys send as the person: $keyMessage")
         val payload = keyMessage.optJSONArray("args")?.optJSONObject(0)
         expect(payload?.optString("text") == keyboardWords, "The keys send the multiline words whole: $payload")
         expect(payload?.optJSONArray("images")?.length() == 0, "The keys send no photos: $payload")

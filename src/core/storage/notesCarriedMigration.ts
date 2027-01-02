@@ -1,7 +1,7 @@
 import type { AppDatabase } from "./db";
 
 /**
- * Lines a crewmate added to a rule's notes after another task saved a newer
+ * Lines a helper added to a rule's notes after another task saved a newer
  * page (docs/automation.md, "A rule's notes"), kept for the next task serving
  * the rule to fold in. Empty on every existing install. `ScheduleStore` is
  * the only writer, for `Scheduler`; no published view reads it. Dropping the table reverses it

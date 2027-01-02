@@ -7,11 +7,11 @@ import {
   deviceLabelSaid,
   deviceRunsWork,
 } from "@shared/devices";
-import { lastSwitch } from "@shared/firstMateRoles";
+import { lastSwitch } from "@shared/gmRoles";
 import { type Said, said } from "@shared/i18n/said";
 import type { KeptJobView } from "@shared/keptJobs";
 import type { SettingPressAction } from "@shared/settingPress";
-import { runsForAnotherFirstmate } from "@shared/sshConnection";
+import { runsForAnotherGm } from "@shared/sshConnection";
 
 /**
  * What the home reads to write a setting's card and to check its press. Every
@@ -198,8 +198,8 @@ function copyOffer(facts: SettingFacts, value: Record<string, unknown>): Setting
   const device = listed(facts, value.deviceId);
   const label = deviceLabelSaid(device);
   if (!facts.copiesOpen()) refuse(said("devicesPressNoCopies"));
-  // A computer that left for another first mate keeps its other switches in Settings, so only this card refuses it.
-  if (!deviceRunsWork(device.kind) || runsForAnotherFirstmate(device.ssh))
+  // A computer that left for another GM keeps its other switches in Settings, so only this card refuses it.
+  if (!deviceRunsWork(device.kind) || runsForAnotherGm(device.ssh))
     refuse(said("devicesPressFixed", { device: label }));
   if (facts.keepsCopy(device.id)) refuse(said("devicesPressAlready"));
   if (!offersStandby(device, false)) refuse(said("settingsDevicesAbilityFixedRemoving"));

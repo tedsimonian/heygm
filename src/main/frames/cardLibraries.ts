@@ -7,7 +7,7 @@ import type { PictureSource } from "./frameProtocol";
 
 /**
  * A kept library's bytes by its minted name (docs/card-authoring.md, "Code
- * and binary files by reference"): the first mate's own copy on its
+ * and binary files by reference"): the GM's own copy on its
  * computer, or that computer's answer, a piece at a time, in a window on
  * another (docs/view.md).
  */

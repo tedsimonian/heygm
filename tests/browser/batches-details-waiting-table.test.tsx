@@ -12,8 +12,8 @@ import { panelStylesheet } from "../../src/renderer/src/plugins/frames/frameStyl
 vi.mock("../../resources/runbooks/batches/panel/panel.css", () => ({ default: "" }));
 
 /**
- * The captain's ask "this list in the batches panel is super hard to read. can we properly design
- * this view?" (INF-16061), about the details card's changes waiting: each row said its state and
+ * The person's ask "this list in the batches panel is super hard to read. can we properly design
+ * this view?", about the details card's changes waiting: each row said its state and
  * when it joins in one long sentence, repeated down the list. Each change's state, with its dot,
  * and when it joins a batch now stand in their own columns, under their headings, and a long title
  * wraps inside the card instead of pushing those columns out of it, down to the narrowest a card
@@ -47,35 +47,35 @@ const repo: PanelBatchRepo = {
   nextBatchAt: at.getTime(),
   paused: null,
   line: [
-    change(1, "INF-15566", "feat(cards): put aside and bring forward from every surface", {
+    change(1, "HGM-15566", "feat(cards): put aside and bring forward from every surface", {
       practice: "fits",
-      afterKey: "INF-15565",
+      afterKey: "HGM-15565",
     }),
     change(
       2,
-      "INF-15971",
+      "HGM-15971",
       "Files command refuses the sign-ins and keys in a kept copy of the record",
       {
         practice: "waiting-repair",
-        practiceAheadKey: "INF-15896",
+        practiceAheadKey: "HGM-15896",
       },
     ),
-    change(3, "INF-15896", "fix(files): refuse the kept browser profiles in the app data folder", {
+    change(3, "HGM-15896", "fix(files): refuse the kept browser profiles in the app data folder", {
       practice: "rebuilding",
     }),
     change(
       4,
-      "INF-16005",
+      "HGM-16005",
       "fix(settings): keep the live voice check line after Settings opens again",
       {},
     ),
-    change(5, "INF-15548", "test(call): score spoken card asks in the call replay", {
-      practiceWaitsKey: "INF-15546",
-      afterKey: "INF-15546",
+    change(5, "HGM-15548", "test(call): score spoken card asks in the call replay", {
+      practiceWaitsKey: "HGM-15546",
+      afterKey: "HGM-15546",
     }),
     change(
       6,
-      "INF-15617",
+      "HGM-15617",
       "feat(forge): seal code-host sign-ins for the computer a GM moves away from",
       {
         practice: "fits",
@@ -86,7 +86,7 @@ const repo: PanelBatchRepo = {
   leftOut: [
     {
       taskId: "t-left",
-      key: "INF-15902",
+      key: "HGM-15902",
       title: "fix(voice): keep the call's words when the microphone changes",
       reason: "its checks failed in batch #1795",
       aheadKey: null,
@@ -156,12 +156,12 @@ test("each waiting change's state and when it joins stand under their own headin
       words(row.cells[3]),
     ]),
   ).toEqual([
-    ["INF-15566", "ok", "Fits", "Right behind INF-15565"],
-    ["INF-15971", "idle", "Waits for INF-15896’s repair", "1:03 AM"],
-    ["INF-15896", "busy", "Rebuilding", "1:03 AM"],
-    ["INF-16005", "ring", "Not checked yet", "1:03 AM"],
-    ["INF-15548", "idle", "Waits for INF-15546", "Once checked"],
-    ["INF-15617", "ok", "Fits", "1:03 AM"],
+    ["HGM-15566", "ok", "Fits", "Right behind HGM-15565"],
+    ["HGM-15971", "idle", "Waits for HGM-15896’s repair", "1:03 AM"],
+    ["HGM-15896", "busy", "Rebuilding", "1:03 AM"],
+    ["HGM-16005", "ring", "Not checked yet", "1:03 AM"],
+    ["HGM-15548", "idle", "Waits for HGM-15546", "Once checked"],
+    ["HGM-15617", "ok", "Fits", "1:03 AM"],
   ]);
   const [, state, joins] = heads;
   for (const row of rows) {
@@ -221,7 +221,7 @@ const phoneRepo: PanelBatchRepo = {
   line: [change(1, "METE-1", "fix(parser): read dates with a time zone", {})],
 };
 
-// INF-16984: on a phone set to Japanese the card's State column read one character per line
+// On a phone set to Japanese the card's State column read one character per line
 // (状/態, 未/確/認), as Chinese or Japanese text may break between any two characters once the
 // narrow card lets the headings, states and join times wrap.
 for (const language of ["ja", "zh-Hans"]) {

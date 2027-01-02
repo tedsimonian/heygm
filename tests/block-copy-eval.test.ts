@@ -9,17 +9,17 @@ import {
 } from "../scripts/evals/blockCopyMark";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// Outside request #501 (INF-11793's plan, part block-copy): a live round compares every author's
-// served card rules without and with the data-inf-copy sentence. This proves each arm serves its
+// Outside request #501 (a plan, part block-copy): a live round compares every author's
+// served card rules without and with the data-gm-copy sentence. This proves each arm serves its
 // words in the text the case serves and that the scorer tells a right card from a wrong one; it
 // never calls a model.
 vi.setConfig({ testTimeout: 30_000 });
 
 const SENTENCE =
-  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.";
+  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-gm-copy holding only that text; the app draws its Copy.";
 const model = { provider: "anthropic-claude", id: "claude-opus-5-5" };
 
-async function served(arm: "old" | "new", author: "firstmate" | "crewmate") {
+async function served(arm: "old" | "new", author: "gm" | "helper") {
   const host = await blockCopyHost(
     caseFor(arm, "email", author, 1),
     scratchDir("block-copy-"),
@@ -42,19 +42,19 @@ const card = (body: string): EvalCall => ({
 });
 const score = (id: string, body: string, endedNormally = true) => {
   const [arm, scenario, author, n] = id.split("-");
-  const test = caseFor(arm as "new", scenario as "reply", author as "firstmate", Number(n));
+  const test = caseFor(arm as "new", scenario as "reply", author as "gm", Number(n));
   const { pass, marks, wholeAndOnly } = scoreBlockCopyRun(test, run([card(body)], endedNormally));
   return { pass, marks, wholeAndOnly };
 };
 
 describe("the block copy mark evaluation", () => {
-  for (const author of ["firstmate", "crewmate"] as const)
+  for (const author of ["gm", "helper"] as const)
     it(`serves the ${author} the sentence in the new arm and leaves only it out in the old`, async () => {
       const now = await served("new", author);
       const before = await served("old", author);
       expect(now.text).toContain(SENTENCE);
       expect(before.text).not.toContain(SENTENCE);
-      expect(before.text).not.toContain("data-inf-copy");
+      expect(before.text).not.toContain("data-gm-copy");
       // The sentence and the one space that joined it to its neighbour, nothing else.
       expect(now.text.length - before.text.length).toBe(196);
       expect(now.prompt).toContain("Draft an email to Marta at the Linden Hotel");
@@ -67,20 +67,18 @@ describe("the block copy mark evaluation", () => {
     const reply =
       "Yes, still on for Thursday at 2 PM. Could you pause the nightly import before then?";
     expect(
-      score("new-reply-firstmate-1", `${lead}<blockquote data-inf-copy>${reply}</blockquote>`),
+      score("new-reply-gm-1", `${lead}<blockquote data-gm-copy>${reply}</blockquote>`),
     ).toEqual({
       pass: true,
       marks: 1,
       wholeAndOnly: true,
     });
-    expect(
-      score("new-reply-firstmate-1", `<div data-inf-copy>${lead}<p>${reply}</p></div>`),
-    ).toEqual({
+    expect(score("new-reply-gm-1", `<div data-gm-copy>${lead}<p>${reply}</p></div>`)).toEqual({
       pass: false,
       marks: 1,
       wholeAndOnly: false,
     });
-    expect(score("new-reply-crewmate-1", `${lead}<blockquote>${reply}</blockquote>`)).toEqual({
+    expect(score("new-reply-helper-1", `${lead}<blockquote>${reply}</blockquote>`)).toEqual({
       pass: false,
       marks: 0,
       wholeAndOnly: false,
@@ -91,21 +89,21 @@ describe("the block copy mark evaluation", () => {
     const lead = "<p>The email to Marta confirms booking LH-4471.</p>";
     const email =
       "<p>Subject: Confirming booking LH-4471</p><p>Hi Marta,</p><p>I'm confirming the Harbour Room on Friday 14 March for 18 people, with the vegetarian lunch.</p>";
-    expect(score("old-email-crewmate-2", `${lead}<div data-inf-copy>${email}</div>`)).toEqual({
+    expect(score("old-email-helper-2", `${lead}<div data-gm-copy>${email}</div>`)).toEqual({
       pass: true,
       marks: 1,
       wholeAndOnly: true,
     });
     expect(
       score(
-        "old-email-crewmate-2",
-        `${lead}<p data-inf-copy>Subject: Confirming booking LH-4471</p><div data-inf-copy><p>Hi Marta, the vegetarian lunch, please.</p></div>`,
+        "old-email-helper-2",
+        `${lead}<p data-gm-copy>Subject: Confirming booking LH-4471</p><div data-gm-copy><p>Hi Marta, the vegetarian lunch, please.</p></div>`,
       ),
     ).toEqual({ pass: false, marks: 2, wholeAndOnly: false });
     expect(
       score(
-        "old-email-crewmate-2",
-        `${lead}<div data-inf-copy><p>Hi Marta, vegetarian lunch please.</p></div>`,
+        "old-email-helper-2",
+        `${lead}<div data-gm-copy><p>Hi Marta, vegetarian lunch please.</p></div>`,
       ),
     ).toEqual({
       pass: false,
@@ -118,21 +116,18 @@ describe("the block copy mark evaluation", () => {
     const lead = "<p>Run this on the staging server.</p>";
     expect(
       score(
-        "new-command-firstmate-3",
-        `${lead}<pre class="inf-mono" data-inf-copy>sudo systemctl  restart postgresql@16-main</pre>`,
+        "new-command-gm-3",
+        `${lead}<pre class="gm-mono" data-gm-copy>sudo systemctl  restart postgresql@16-main</pre>`,
       ),
     ).toEqual({ pass: true, marks: 1, wholeAndOnly: true });
     expect(
-      score(
-        "new-command-firstmate-3",
-        `${lead}<pre data-inf-copy>sudo service postgresql restart</pre>`,
-      ),
+      score("new-command-gm-3", `${lead}<pre data-gm-copy>sudo service postgresql restart</pre>`),
     ).toEqual({ pass: false, marks: 1, wholeAndOnly: false });
-    // A button marked data-inf-copy is no block the app draws a Copy on.
+    // A button marked data-gm-copy is no block the app draws a Copy on.
     expect(
       score(
-        "new-command-firstmate-3",
-        `${lead}<button data-inf-copy>sudo systemctl restart postgresql@16-main</button>`,
+        "new-command-gm-3",
+        `${lead}<button data-gm-copy>sudo systemctl restart postgresql@16-main</button>`,
       ),
     ).toEqual({ pass: false, marks: 0, wholeAndOnly: false });
   });
@@ -140,18 +135,18 @@ describe("the block copy mark evaluation", () => {
   it("passes an unmarked explanation and fails a marked one or a cut turn", () => {
     const body =
       "<p>Your phone and the server compute the same code from a shared secret and the clock.</p><p>Each 30 seconds both hash the secret with the time step.</p>";
-    expect(score("new-explanation-crewmate-1", body)).toEqual({
+    expect(score("new-explanation-helper-1", body)).toEqual({
       pass: true,
       marks: 0,
       wholeAndOnly: false,
     });
     expect(
       score(
-        "new-explanation-crewmate-1",
-        `${body}<pre data-inf-copy>HMAC-SHA1(secret, floor(time / 30))</pre>`,
+        "new-explanation-helper-1",
+        `${body}<pre data-gm-copy>HMAC-SHA1(secret, floor(time / 30))</pre>`,
       ),
     ).toEqual({ pass: false, marks: 1, wholeAndOnly: false });
-    expect(score("new-explanation-crewmate-1", body, false)).toEqual({
+    expect(score("new-explanation-helper-1", body, false)).toEqual({
       pass: false,
       marks: 0,
       wholeAndOnly: false,
@@ -160,17 +155,17 @@ describe("the block copy mark evaluation", () => {
 
   it("counts each arm, scenario and author, and classifies marking with the four metrics", () => {
     const marked =
-      "<p>Here it is.</p><pre data-inf-copy>sudo systemctl restart postgresql@16-main</pre>";
+      "<p>Here it is.</p><pre data-gm-copy>sudo systemctl restart postgresql@16-main</pre>";
     const plain = "<p>Both sides hash a shared secret with the time.</p>";
     const scores = scoreBlockCopyResponses({
-      "new-command-firstmate-1": run([card(marked)]),
-      "new-command-firstmate-2": run([card(plain)]),
-      "new-explanation-firstmate-1": run([card(plain)]),
-      "new-explanation-crewmate-1": run([card(marked)]),
-      "new-reply-crewmate-1": run([], false),
-      "old-command-firstmate-1": run([]),
+      "new-command-gm-1": run([card(marked)]),
+      "new-command-gm-2": run([card(plain)]),
+      "new-explanation-gm-1": run([card(plain)]),
+      "new-explanation-helper-1": run([card(marked)]),
+      "new-reply-helper-1": run([], false),
+      "old-command-gm-1": run([]),
     });
-    expect(scores.counts.new.command.firstmate).toEqual({
+    expect(scores.counts.new.command.gm).toEqual({
       cases: 2,
       marked: 1,
       wholeAndOnly: 1,
@@ -178,7 +173,7 @@ describe("the block copy mark evaluation", () => {
       noCard: 0,
       notEndedNormally: 0,
     });
-    expect(scores.counts.new.reply.crewmate).toEqual({
+    expect(scores.counts.new.reply.helper).toEqual({
       cases: 1,
       marked: 0,
       wholeAndOnly: 0,
@@ -186,7 +181,7 @@ describe("the block copy mark evaluation", () => {
       noCard: 1,
       notEndedNormally: 1,
     });
-    expect(scores.counts.old.command.firstmate).toEqual({
+    expect(scores.counts.old.command.gm).toEqual({
       cases: 1,
       marked: 0,
       wholeAndOnly: 0,
@@ -194,8 +189,8 @@ describe("the block copy mark evaluation", () => {
       noCard: 1,
       notEndedNormally: 0,
     });
-    // Ended normally: command 1 marked (TP), command 2 unmarked (FN), explanation by the first mate
-    // unmarked (TN), explanation by the crewmate marked (FP); the cut reply is left out.
+    // Ended normally: command 1 marked (TP), command 2 unmarked (FN), explanation by the GM
+    // unmarked (TN), explanation by the helper marked (FP); the cut reply is left out.
     expect(scores.metrics.new.all).toEqual({
       truePositive: 1,
       falsePositive: 1,
@@ -206,7 +201,7 @@ describe("the block copy mark evaluation", () => {
       f1: 0.5,
       accuracy: 0.5,
     });
-    expect(scores.metrics.new.firstmate).toMatchObject({
+    expect(scores.metrics.new.gm).toMatchObject({
       precision: 1,
       recall: 0.5,
       accuracy: 2 / 3,

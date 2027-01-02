@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "Recorded by the app",
-  "timelineActorCaptain": "Recorded by you",
   "timelineActorCardScript": "Recorded by the card's script",
-  "timelineActorCrewmate": "Recorded by the helper",
-  "timelineActorFirstmate": "Recorded by the GM",
+  "timelineActorGm": "Recorded by the GM",
+  "timelineActorHelper": "Recorded by the helper",
+  "timelineActorPerson": "Recorded by you",
   "timelineActorUnknown": "Author unknown",
   "timelineBriefRevised": "The brief was revised.",
   "timelineCardChoiceRecommended": "{label} (recommended)",

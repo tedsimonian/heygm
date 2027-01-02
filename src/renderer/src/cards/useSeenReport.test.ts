@@ -3,7 +3,7 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { reportDrawnUpdate, reportWhileHere, sendUntilTaken, type Touches } from "./useSeenReport";
 
-// INF-2022: an updated desktop against an older home must send no unsupported request.
+// An updated desktop against an older home must send no unsupported request.
 const drawn = {
   id: "card-findings",
   offerId: "findings-offer",
@@ -88,7 +88,7 @@ function computer(lastTouch: number) {
 
 const here = { away: false, watched: true };
 
-// INF-7038's approved plan, Part 1: a window marks a card seen only while someone is there.
+// An approved plan, Part 1: a window marks a card seen only while someone is there.
 describe("a drawn update is reported only while someone is at the computer", () => {
   beforeEach(() => {
     vi.useFakeTimers({ now: new Date("2026-11-26T12:00:00Z") });
@@ -163,7 +163,7 @@ describe("a drawn update is reported only while someone is at the computer", () 
   });
 });
 
-// INF-13019, piece 2: a sighting the owner did not take was never sent again.
+// A sighting the owner did not take was never sent again.
 describe("a sighting the owner did not take goes again", () => {
   beforeEach(() => {
     vi.useFakeTimers();

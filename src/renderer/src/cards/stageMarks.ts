@@ -1,5 +1,5 @@
 /**
- * The stage's timing marks (FI3-871; docs/renderer.md, "Timing marks"):
+ * The stage's timing marks (docs/renderer.md, "Timing marks"):
  * User Timing entries in the window's own performance timeline, read only
  * on this Mac - nothing sends them anywhere. Each selection that replaces a
  * shown card leaves one `stage:select` mark naming its outcome - `hit`, or

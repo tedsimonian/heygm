@@ -1,4 +1,4 @@
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
 import type { Reasoning } from "@shared/reasoning";
@@ -25,7 +25,7 @@ export function contentText(content: unknown): string {
  * one of them: the program may name an MCP tool with its server before it
  * (`heygm/report`, `mcp_heygm_report`). Any other call is named
  * by its kind, in the Pi dialect's words where one matches (`bash`,
- * `read`, `edit`), so a crewmate's Activity reads it as it reads Pi's.
+ * `read`, `edit`), so a helper's Activity reads it as it reads Pi's.
  */
 export function toolNameOf(update: Record<string, unknown>, own: ReadonlySet<string>): string {
   const title = typeof update.title === "string" ? update.title.trim() : "";
@@ -126,7 +126,7 @@ export function modelChoiceOf(response: unknown): ModelChoice {
 /**
  * Orchestrator models pair a planner and an executor that Antigravity's own
  * settings choose, with a thinking level of its own, none of which
- * HeyGM can choose or show (INF-9508, kept on the #982 plan).
+ * HeyGM can choose or show (kept on the #982 plan).
  */
 export function isOrchestratorModel(model: OfferedModel): boolean {
   return /orchestrator/i.test(model.id) || /orchestrator/i.test(model.name);
@@ -136,7 +136,7 @@ export function isOrchestratorModel(model: OfferedModel): boolean {
  * HeyGM runs every model the program offers a sign-in, Claude's on a
  * paid Google AI plan included, since agy 1.5.1 offers every model on the
  * account to every ACP client (#982). It leaves out Antigravity's
- * Orchestrator pairings (INF-9508).
+ * Orchestrator pairings.
  */
 export function isOfferedAntigravityModel(model: OfferedModel): boolean {
   return !isOrchestratorModel(model);
@@ -229,7 +229,7 @@ export function thinkingCapabilitiesOf(choice: ThinkingChoice | undefined): Reas
 }
 
 /**
- * The level a coding session opens at (FI3-439): the one asked for, or the
+ * The level a coding session opens at: the one asked for, or the
  * nearest below it the session offers, one rung lower for Quick care; the
  * model's own when the session offers none or the spec asks for none.
  */
@@ -246,14 +246,14 @@ export function openingThinking(
 }
 
 /** A turn's usage, from a prompt answer's `usage` when the program reports one. */
-export function usageOf(response: unknown): FmUsage | undefined {
+export function usageOf(response: unknown): GmUsage | undefined {
   if (!isRecord(response) || !isRecord(response.usage)) return undefined;
   const usage = response.usage;
   const count = (key: string) =>
     typeof usage[key] === "number" && Number.isFinite(usage[key])
       ? (usage[key] as number)
       : undefined;
-  const read: FmUsage = {};
+  const read: GmUsage = {};
   const input = count("inputTokens");
   const output = count("outputTokens");
   const cacheRead = count("cachedReadTokens");

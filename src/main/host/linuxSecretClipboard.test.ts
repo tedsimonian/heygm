@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createLinuxSecretClipboard, type TextClipboard } from "./linuxSecretClipboard";
 
-// Intent: INF-6315's approved plan - Copy value clears the clipboard after
+// Intent: An approved plan - Copy value clears the clipboard after
 // its time only while it still holds the value, and writes nothing for a
 // value it cannot carry whole (docs/secrets.md, "Copying a value"). The
 // stand-in plays Electron's clipboard, which a unit test must never touch.

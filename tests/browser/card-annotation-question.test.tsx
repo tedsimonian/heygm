@@ -9,7 +9,7 @@ import { bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * The captain's report: words selected in a card's question offer no Annotate. An option's
+ * The person's report: words selected in a card's question offer no Annotate. An option's
  * words sit in its label, and the frame refused every selection inside a label.
  */
 test("words dragged across in an option offer Annotate and leave the option unticked", async () => {

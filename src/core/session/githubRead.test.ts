@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GITHUB_READ_TOOL, GITHUB_WRITE_TOOL } from "../pi/forgeTools";
 import { GITHUB_READ_ATTEMPT_MS } from "./githubRead";
-import { bindTool, type CrewmateToolDelegate } from "./tools";
+import { bindTool, type HelperToolDelegate } from "./tools";
 
-// Finding D, approved by the captain: 30 seconds per attempt and one retry.
+// Finding D, approved by the person: 30 seconds per attempt and one retry.
 // Exercise the common bound tool used locally and by SessionHost, not a provider twin.
 const INPUT = { path: "/repos/octocat/Hello-World" };
 // GitHub's documented repository response, keeping only fields relevant to this read.
@@ -14,13 +14,13 @@ const ANSWER = JSON.stringify({
 
 afterEach(() => vi.useRealTimers());
 
-function readTool(delegate: CrewmateToolDelegate) {
+function readTool(delegate: HelperToolDelegate) {
   const tool = bindTool(GITHUB_READ_TOOL, delegate);
   if (!tool) throw new Error("The read callback was not bound.");
   return tool;
 }
 
-describe("the crewmate's bounded GitHub read", () => {
+describe("the helper's bounded GitHub read", () => {
   it("answers a lost callback after two deadlines even when it ignores cancellation", async () => {
     vi.useFakeTimers();
     const signals: AbortSignal[] = [];

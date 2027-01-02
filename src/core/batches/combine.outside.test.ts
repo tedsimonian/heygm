@@ -22,7 +22,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as combine.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: the captain's question "is there a way to make outside prs join my batches, but we
+// Intent: the person's question "is there a way to make outside prs join my batches, but we
 // don't end up losing attribution and crediting the contributor", answered by the approved
 // plan: the batch carries an approved outside pull request unchanged, as the second parent of
 // one merge commit, so every contributor commit keeps its id and author and the host reads

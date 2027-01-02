@@ -12,7 +12,7 @@ import {
   keepsConversation,
 } from "./viewColumns";
 
-// Side-by-side views on wide windows (the captain's ask: "on ultra wide
+// Side-by-side views on wide windows (the person's ask: "on ultra wide
 // monitors ... all 3 views can show at the same time as columns? but
 // keyboard control needs to be thoughtful here"), and the approved plan's
 // rules: columns stand only where the stage would otherwise sit empty
@@ -42,7 +42,7 @@ describe("how many views stand side by side", () => {
     }
   });
 
-  it("shows the first mate alone on an empty stack, and the conversation in three columns always", () => {
+  it("shows the GM alone on an empty stack, and the conversation in three columns always", () => {
     for (const facts of everyFacts()) {
       const on = columnsOnScreen(facts);
       if (facts.band === 1 || facts.count === 0) {

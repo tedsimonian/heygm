@@ -3,9 +3,9 @@ import type { TaskQueryResolution } from "../tasks/taskQuery";
 
 /**
  * A closing resolution as the by-key overview shows it: each body it holds of
- * its own as its words, with the captain's choice, answers and all else as
+ * its own as its words, with the person's choice, answers and all else as
  * saved. Markup was most of what a closed task's overview cost, while a body
- * named one read away went unread (INF-8711), so the words stay and `role`,
+ * named one read away went unread, so the words stay and `role`,
  * said beside the field's own size, names the read that gives the markup.
  * Undefined when no body changes: none is held, or its words are the body.
  */
@@ -27,7 +27,7 @@ export function closingWords(
         : { ...card, ...(cardOwnWords !== undefined ? { body: cardOwnWords } : {}) },
       ...(offer && offerWords !== undefined ? { offer: { ...offer, body: offerWords } } : {}),
     },
-    // i18n-exempt: served to the first mate and crew in English
+    // i18n-exempt: served to the GM and studio in English
     role: repeated
       ? "with the closing offer's body as markup; below, that body is its words, and the card's is the same"
       : "with the closing body as markup; below, that body is its words",

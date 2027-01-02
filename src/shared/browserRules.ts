@@ -2,8 +2,8 @@ import { z } from "zod";
 import { entriesMeet, listMatches, parseUrlFilter } from "./urlFilters";
 
 /**
- * The organization's rules for the crew's browser (docs/managed-policy.md,
- * "The crew's browser"; docs/task-browser.md, "An organization's rules"),
+ * The organization's rules for the studio's browser (docs/managed-policy.md,
+ * "The studio's browser"; docs/task-browser.md, "An organization's rules"),
  * as the effective policy of the computer the browser runs on gives them,
  * held the same in every engine:
  * - `blocked`: addresses no page or frame opens at;
@@ -11,7 +11,7 @@ import { entriesMeet, listMatches, parseUrlFilter } from "./urlFilters";
  *   opens at, a blocked one still refused;
  * - `headers`: a header added to every request to an address its rule names;
  * - `downloadsOff`: no download is saved;
- * - `httpLocked`: the captain's Open over http is never offered.
+ * - `httpLocked`: the person's Open over http is never offered.
  */
 export type BrowserRules = {
   blocked: readonly string[];
@@ -109,7 +109,7 @@ export function headerRuleUnread(text: string): { item?: string; parts: string[]
   return { ...(urls.length > 0 ? { item: headerRuleText({ ...rule, urls }) } : {}), parts };
 }
 
-/** The rules an effective policy gives the crew's browser. */
+/** The rules an effective policy gives the studio's browser. */
 export function browserRulesOf(policy: {
   browserBlockedUrls: readonly string[];
   browserAllowedUrls: readonly string[] | null;

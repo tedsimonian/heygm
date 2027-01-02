@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { NOTHING_SPAWNED } from "../../src/core/pi/crewTools";
+import { NOTHING_SPAWNED } from "../../src/core/pi/studioTools";
 import { levelWord } from "../../src/shared/levelWords";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -15,11 +15,11 @@ import {
 
 /**
  * Escalation on the regular spawn (intelligence-bucket routing S4,
- * captain-approved 2026-09-18, report section 4). The captain rejecting a
- * result in words is the ONLY trigger: it produces a fresh crewmate one
+ * person-approved 2026-09-18, report section 4). The person rejecting a
+ * result in words is the ONLY trigger: it produces a fresh helper one
  * tier up, briefed with the failed attempt's report, linked
  * discovered-from it, with the rejected row closed superseded and one feed
- * line. A crewmate's own "I am blocked" arriving as an [fm-op] is refused
+ * line. A helper's own "I am blocked" arriving as an [gm-op] is refused
  * at the tool boundary, and nothing is created by that refusal.
  */
 
@@ -86,7 +86,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("the captain's rejection escalates a task one tier up as a fresh crewmate", async () => {
+test("the person's rejection escalates a task one tier up as a fresh helper", async () => {
   const { page, userDataDir } = launched;
   const input = promptInput(page);
   await input.click();
@@ -102,8 +102,8 @@ test("the captain's rejection escalates a task one tier up as a fresh crewmate",
   // so the rung above this attempt is premium.
   expect(attempt.difficulty).toBe("high");
 
-  // The captain rejects the result in his own words. No new tool: the same
-  // spawn_crewmate, carrying escalate_from.
+  // The person rejects the result in his own words. No new tool: the same
+  // spawn_helper, carrying escalate_from.
   await input.click();
   await input.fill(`${ESCALATE_PROMPT_MARKER}Meter fix`);
   await input.press("Enter");
@@ -115,13 +115,13 @@ test("the captain's rejection escalates a task one tier up as a fresh crewmate",
   expect(JSON.parse(fresh.shape_json ?? "{}")).toMatchObject({
     escalation: { from: rejected.key, attempt: 1, floor: "premium" },
   });
-  // The attempt it retries is its relationship (INF-1296 piece 2), beside the stamp.
+  // The attempt it retries is its relationship, beside the stamp.
   expect(readRetries(userDataDir)).toEqual([
     { task_id: fresh.id, ref: rejected.key, target_id: rejected.id },
   ]);
 
-  // A FRESH crewmate (Q4 B), briefed with the failed attempt's report and
-  // the captain's words - never a resume of the rejected session.
+  // A FRESH helper (Q4 B), briefed with the failed attempt's report and
+  // the person's words - never a resume of the rejected session.
   expect(fresh.prompt).toContain(rejected.key);
   expect(fresh.prompt).toContain(`${ESCALATE_PROMPT_MARKER}Meter fix`);
 
@@ -145,7 +145,7 @@ test("the captain's rejection escalates a task one tier up as a fresh crewmate",
     from_id: fresh.id,
     to_id: rejected.id,
     type: "discovered-from",
-    actor: "captain",
+    actor: "person",
   });
 
   const rejectedEscalated = readEvents(userDataDir, rejected.id).filter(
@@ -175,7 +175,7 @@ test("the captain's rejection escalates a task one tier up as a fresh crewmate",
   await expect(escalated).toContainText(levelWord("premium"));
 });
 
-test("an escalate_from on an [fm-op] wake is refused and creates nothing", async () => {
+test("an escalate_from on an [gm-op] wake is refused and creates nothing", async () => {
   const { page, userDataDir, mockProvider } = launched;
   const before = new Set(readTasks(userDataDir).map((task) => task.id));
   const input = promptInput(page);
@@ -183,7 +183,7 @@ test("an escalate_from on an [fm-op] wake is refused and creates nothing", async
   await input.fill(`${SPAWN_PROMPT_MARKER} ${BLOCKED_REPORT_PROMPT_MARKER}`);
   await input.press("Enter");
 
-  // The crewmate says it is blocked; supervision hands that to the Firstmate,
+  // The helper says it is blocked; supervision hands that to the GM,
   // which tries to escalate from the report alone.
   await expect(feedLine(page, new RegExp(MOCK_BLOCKED_REPORT.slice(0, 40)))).toBeVisible({
     timeout: 30_000,
@@ -199,7 +199,7 @@ test("an escalate_from on an [fm-op] wake is refused and creates nothing", async
   const created = tasks.filter((task) => !before.has(task.id));
   const blocked = created.find((task) => task.title.includes(BLOCKED_REPORT_PROMPT_MARKER));
   expect(blocked).toBeDefined();
-  // A decision row settling the preceding captain turn may land here after
+  // A decision row settling the preceding person turn may land here after
   // this test starts. It is not an escalation; only another routed work row
   // would violate this boundary.
   expect(created.filter((task) => task.difficulty !== null)).toEqual([blocked]);

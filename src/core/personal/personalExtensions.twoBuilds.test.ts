@@ -26,7 +26,7 @@ afterEach(disposeRuntimes);
 // on stand-in data until a later commit; the reporter expected "each turn
 // commit to hold only its own task's files". Two live tasks, both turns
 // running, each writing a new panel with its own write tool, as
-// INF-12575's lab reproduced it.
+// an earlier task's lab reproduced it.
 describe("two panel builds at once", () => {
   const manifest = (title: string) => `${JSON.stringify({ api: 2, title }, null, 2)}\n`;
   const STAND_IN = `${PANEL}\n// stand-in rows until the real feed is wired\n`;
@@ -55,7 +55,7 @@ describe("two panel builds at once", () => {
     commitAll(h.workspaceDir, "chore: seed");
     service.beginLiveTask("t-a");
     service.beginLiveTask("t-b");
-    // Each crewmate's own write tool, told to the workspace before it writes.
+    // Each helper's own write tool, told to the workspace before it writes.
     const write = (taskId: string, path: string, content: string) => {
       service.wrote(taskId, path);
       h.write(path, content);

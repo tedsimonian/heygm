@@ -18,15 +18,15 @@ import { AgentSql } from "./agentSql";
 import { SqlEngine } from "./sqlEngine";
 
 /**
- * INF-16650's plan, part 1 (`agent-sql`): an agent's query reads every
+ * A plan, part 1 (`agent-sql`): an agent's query reads every
  * published view but `v_feed_v1`, by its plain name and nothing else, and
  * in the agents' form every value drawn from an unsafe data reader's words,
  * or from a title written in one, reads `(reader words: read <KEY> by key)`
  * while its row still counts (docs/agents-reach.md, "An unsafe data
- * reader"). Part 2 (`card-views`) adds the captain's cards, answers,
+ * reader"). Part 2 (`card-views`) adds the person's cards, answers,
  * threads and attached messages, and the same rule covers a reader's card
  * titles, action and option labels and thread replies, on a run card that
- * draws a reader's card too, and the captain's lines and messages that
+ * draws a reader's card too, and the person's lines and messages that
  * carry those words. The agents' list is typed here from that plan.
  */
 const AGENT_VIEWS = [
@@ -45,7 +45,7 @@ const AGENT_VIEWS = [
   "v_cards_v1",
   "v_card_answers_v1",
   "v_card_threads_v1",
-  "v_captain_messages_v1",
+  "v_person_messages_v1",
 ];
 
 let dir: string;
@@ -62,8 +62,8 @@ beforeEach(() => {
   tasks = new TaskService({ db: core, strict: true });
   cards = new CardStore(core);
   thread = new CardThreadStore(core, { messageById: () => undefined });
-  agents = new SqlEngine(join(dir, "firstmate.db"), { form: "agents" });
-  panels = new SqlEngine(join(dir, "firstmate.db"));
+  agents = new SqlEngine(join(dir, "gm.db"), { form: "agents" });
+  panels = new SqlEngine(join(dir, "gm.db"));
 });
 
 afterEach(() => {
@@ -223,34 +223,34 @@ function buildRecord(seed: number): Built {
       built.followUps.push(task.id);
     }
   }
-  // The captain's reply under a reader's card, which the first mate took to another task: its
+  // The person's reply under a reader's card, which the GM took to another task: its
   // saved text carries the card's option labels, the reader's words, as CardReplies saves it.
   for (const readerId of built.readers) {
     const cardId = id("card");
     cards.upsert({
       id: cardId,
       taskId: readerId,
-      author: "crewmate",
+      author: "helper",
       priority: 0,
       title: "Which ask to answer first",
-      meta: "crewmate",
+      meta: "helper",
       body: `<p>The page asks for ${reader()}.</p>`,
       actions: [],
       status: "ready",
       createdAt: 1_000,
     });
     const typed = "file the first one as its own task";
-    const line = cards.appendMessage({ cardId, who: "captain", text: typed, at: 1_001 });
+    const line = cards.appendMessage({ cardId, who: "person", text: typed, at: 1_001 });
     const askId = id("ask");
     tasks.capture.openAsk({
       id: askId,
       text: replyWithSettings(typed, [
         { name: "first", values: ["a"], labels: [reader()], changed: true },
       ]),
-      captainText: typed,
+      personText: typed,
       typedUnder: { cardId, line: line.id },
     });
-    tasks.capture.attachAsk(askId, pickFrom(next, built.plain), "tool:steer_crewmate");
+    tasks.capture.attachAsk(askId, pickFrom(next, built.plain), "tool:steer_helper");
   }
   // The same under an automation's run card drawing a reader's card in a row, which leaves the
   // body once answered while the reply typed under it keeps that row's option labels.
@@ -262,20 +262,20 @@ function buildRecord(seed: number): Built {
       priority: 0,
       title: "Outside intake at 9:00 AM",
       meta: "automation",
-      answeredBy: "firstmate",
+      answeredBy: "gm",
       body,
       actions: [],
       status: "ready",
       createdAt,
     });
   runCardAt(
-    `<ol class="inf-asks inf-run-rows"><li><p class="inf-muted" ${RUN_READER_ROW}>Read from outside</p><div class="inf-build-facts"><p>The page asks for ${reader()}.</p></div></li></ol>`,
+    `<ol class="gm-asks gm-run-rows"><li><p class="gm-muted" ${RUN_READER_ROW}>Read from outside</p><div class="gm-build-facts"><p>The page asks for ${reader()}.</p></div></li></ol>`,
     1_002,
   );
   const runTyped = "answer the first row";
   const runLine = cards.appendMessage({
     cardId: runCard,
-    who: "captain",
+    who: "person",
     text: runTyped,
     at: 1_003,
   });
@@ -285,15 +285,15 @@ function buildRecord(seed: number): Built {
     text: replyWithSettings(runTyped, [
       { name: "row-1", values: ["build"], labels: [reader()], changed: true },
     ]),
-    captainText: runTyped,
+    personText: runTyped,
     typedUnder: { cardId: runCard, line: runLine.id },
   });
-  tasks.capture.attachAsk(runAsk, pickFrom(next, built.plain), "tool:steer_crewmate");
-  runCardAt('<ol class="inf-asks inf-run-rows"></ol>', 1_004);
-  // Cards as their authors emit them and the captain answers them: a
+  tasks.capture.attachAsk(runAsk, pickFrom(next, built.plain), "tool:steer_helper");
+  runCardAt('<ol class="gm-asks gm-run-rows"></ol>', 1_004);
+  // Cards as their authors emit them and the person answers them: a
   // reader's card in its own words, a follow-up's card naming the title a
   // reader wrote, a plain task's card, and a run card that draws a reader's
-  // card among its rows. The captain's typed words are ASCII; what the app
+  // card among its rows. The person's typed words are ASCII; what the app
   // stores with them carries the card's words: a thread line and a message
   // typed under the card both end with its settings (`replyWithSettings`),
   // and the app's own choice closes on the author's action id (`host:<id>`).
@@ -301,7 +301,7 @@ function buildRecord(seed: number): Built {
     taskId: string | undefined,
     title: string,
     words: () => string,
-    author: "crewmate" | "host" = "crewmate",
+    author: "helper" | "host" = "helper",
   ) => {
     const cardId = author === "host" ? runCardIdOf(id("rule")) : id("card");
     const [first, second] = [words(), words()];
@@ -325,11 +325,11 @@ function buildRecord(seed: number): Built {
     const settings = [{ name: words(), values: [words()], labels: [words()], changed: true }];
     const line = thread.appendMessage({
       cardId,
-      who: "captain",
+      who: "person",
       text: replyWithSettings("Why this one?", settings),
-      captainText: "Why this one?",
+      personText: "Why this one?",
     });
-    thread.appendMessage({ cardId, who: "crewmate", text: `Because ${words()}` });
+    thread.appendMessage({ cardId, who: "helper", text: `Because ${words()}` });
     thread.appendMessage({ cardId, who: "host", text: `The card now reads ${title}` });
     const closing = next();
     if (closing < 0.8)
@@ -348,10 +348,10 @@ function buildRecord(seed: number): Built {
     tasks.capture.openAsk({
       id: ask,
       text: replyWithSettings("What did the issue ask?", settings),
-      captainText: "What did the issue ask?",
+      personText: "What did the issue ask?",
       ...(next() < 0.5 ? { typedUnder: { cardId, line: line.id } } : {}),
     });
-    tasks.capture.attachAsk(ask, taskId, "tool:steer_crewmate");
+    tasks.capture.attachAsk(ask, taskId, "tool:steer_helper");
   };
   for (const readerId of built.readers) card(readerId, `Read ${reader()}`, reader);
   for (const followUp of built.followUps) {
@@ -362,14 +362,14 @@ function buildRecord(seed: number): Built {
   card(undefined, "Runs that need you", reader, "host");
   // A task moved under a reader's follow-up: its move line names the parent's title.
   const moved = pickFrom(next, built.plain);
-  tasks.setParent(moved, pickFrom(next, built.followUps), "firstmate");
+  tasks.setParent(moved, pickFrom(next, built.followUps), "gm");
   for (let move = 0; move < 12; move++) {
     const kind = pick(6);
     const a = pickFrom(next, [...built.followUps, ...built.plain, ...built.again]);
     const b = pickFrom(next, [...built.followUps, ...built.plain, ...built.again]);
     if (kind === 0 && a !== b) {
       try {
-        tasks.graph.link(a, b, "blocks", "firstmate");
+        tasks.graph.link(a, b, "blocks", "gm");
       } catch {
         // A wait that would close a cycle is refused, as the app refuses it.
       }
@@ -377,21 +377,21 @@ function buildRecord(seed: number): Built {
       const links = tasks.graph.linksTouching([a]);
       const link = links[pick(Math.max(links.length, 1))];
       if (link && link.type === "blocks")
-        tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+        tasks.graph.unlink(link.fromId, link.toId, link.type, "gm");
     } else if (kind === 5 && a !== b && built.followUps.includes(b)) {
       try {
-        tasks.setParent(a, b, "firstmate");
+        tasks.setParent(a, b, "gm");
       } catch {
         // A move the graph refuses, such as one under its own child, is refused as the app refuses it.
       }
     } else if (kind === 2 && built.followUps.includes(a) && tasks.get(a)?.status !== "dropped") {
       // Start again copies the reader's title onto a fresh task.
-      tasks.close(a, { status: "dropped", reason: "discarded", actor: "captain" });
+      tasks.close(a, { status: "dropped", reason: "discarded", actor: "person" });
       try {
         const fresh = tasks.starts.startAgain(a, {
           id: id("again"),
           shape: { kind: "unclear" },
-          actor: "captain",
+          actor: "person",
           via: "task-card",
         });
         built.again.push(fresh.id);
@@ -420,7 +420,7 @@ const TEXT_COLUMNS = [
   { view: "v_card_answers_v1", column: "label" },
   { view: "v_card_answers_v1", column: "written" },
   { view: "v_card_threads_v1", column: "text" },
-  { view: "v_captain_messages_v1", column: "text" },
+  { view: "v_person_messages_v1", column: "text" },
 ] as const;
 
 type Probe = { sql: string; leaks: (value: SqlValue) => boolean };
@@ -510,7 +510,7 @@ describe("the agents' reader fence", () => {
         "v_cards_v1",
         "v_card_answers_v1",
         "v_card_threads_v1",
-        "v_captain_messages_v1",
+        "v_person_messages_v1",
       ] as const) {
         const count = `SELECT COUNT(*) AS n FROM ${view}`;
         expect(rowsOf(await sql.query({ query: count }), count).rows, view).toEqual(
@@ -557,10 +557,10 @@ describe("the agents' reader fence", () => {
     cards.upsert({
       id: "card-reader",
       taskId: readerTask.id,
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title: "Which reply?",
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>Pick one.</p>",
       actions: [{ id: "send", label: "Send it", variant: "primary" }],
       status: "ready",
@@ -569,20 +569,20 @@ describe("the agents' reader fence", () => {
     const settings = [{ name: "tone", values: ["warm"], labels: ["Ζεστό"], changed: true }];
     const line = thread.appendMessage({
       cardId: "card-reader",
-      who: "captain",
+      who: "person",
       text: replyWithSettings("Also fix the checks line", settings),
-      captainText: "Also fix the checks line",
+      personText: "Also fix the checks line",
     });
     tasks.capture.openAsk({
       id: "ask-typed",
       text: replyWithSettings("Also fix the checks line", settings),
-      captainText: "Also fix the checks line",
+      personText: "Also fix the checks line",
       typedUnder: { cardId: "card-reader", line: line.id },
     });
-    tasks.capture.attachAsk("ask-typed", plain.id, "tool:steer_crewmate");
+    tasks.capture.attachAsk("ask-typed", plain.id, "tool:steer_helper");
     tasks.capture.openAsk({ id: "ask-plain", text: "How is the checks line?" });
-    tasks.capture.attachAsk("ask-plain", plain.id, "tool:steer_crewmate");
-    const query = "SELECT message_id, key, text FROM v_captain_messages_v1 ORDER BY message_id";
+    tasks.capture.attachAsk("ask-plain", plain.id, "tool:steer_helper");
+    const query = "SELECT message_id, key, text FROM v_person_messages_v1 ORDER BY message_id";
     const plainKey = tasks.get(plain.id)?.key;
     expect(rowsOf(await agentSql().query({ query }), query).rows).toEqual([
       { message_id: "ask-plain", key: plainKey, text: "How is the checks line?" },

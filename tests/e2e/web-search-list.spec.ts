@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -17,20 +17,20 @@ import { promptInput } from "./prompt";
 import { isTaskRequest, requestToolNames, sinceLastUser } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import {
-  WEB_SEARCH_CREW_MARKER,
   WEB_SEARCH_NO_TOOL_REPORT,
   WEB_SEARCH_QUERIES,
-  webSearchCrew,
-} from "./scenarios/webSearchCrew";
+  WEB_SEARCH_STUDIO_MARKER,
+  webSearchStudio,
+} from "./scenarios/webSearchStudio";
 import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * INF-10079's approved plan, part 3: the Web search list in Settings >
+ * An approved plan, part 3: the Web search list in Settings >
  * Intelligence (docs/web-search.md). Codex and Claude show while their plans
  * are connected, Exa Free always shows last, every row starts allowed, and a
  * switch turns a row off by keyboard and stays off after a restart. A
- * crewmate on another provider searches with the first allowed row, Exa Free
+ * helper on another provider searches with the first allowed row, Exa Free
  * gets only the query, and once Exa Free is off no query reaches it.
  */
 
@@ -180,21 +180,21 @@ async function commission(page: Page, title: string): Promise<void> {
   await input.press("Enter");
 }
 
-/** The crewmate requests of the task with this title. */
-const crewRequests = (app: LaunchedApp, title: string) =>
+/** The helper requests of the task with this title. */
+const studioRequests = (app: LaunchedApp, title: string) =>
   (app.mockProvider?.requestBodies() ?? []).filter(
-    (body) => !body.includes(FIRSTMATE_PERSONA) && isTaskRequest(body, title),
+    (body) => !body.includes(GM_PERSONA) && isTaskRequest(body, title),
   );
 
-test("a crewmate searches with Exa Free while it is allowed, and no query reaches it once it is off", async () => {
+test("a helper searches with Exa Free while it is allowed, and no query reaches it once it is off", async () => {
   const exa = await exaStandIn();
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [webSearchCrew],
+    scenarios: [webSearchStudio],
     env: { HEYGM_EXA_URL: exa.url },
   });
   const app = launched;
-  const first = `Electron ${WEB_SEARCH_CREW_MARKER}`;
+  const first = `Electron ${WEB_SEARCH_STUDIO_MARKER}`;
   await commission(app.page, first);
   // The first search reaches the stand-in; the person turns Exa Free off before it answers.
   await expect.poll(() => exa.bodies.length, { timeout: 45_000 }).toBe(1);
@@ -216,7 +216,7 @@ test("a crewmate searches with Exa Free while it is allowed, and no query reache
   exa.release();
 
   const answered = async () => {
-    const last = crewRequests(app, first).at(-1);
+    const last = studioRequests(app, first).at(-1);
     return last ? sinceLastUser(last).results : [];
   };
   await expect.poll(async () => (await answered()).length, { timeout: 45_000 }).toBeGreaterThan(1);
@@ -228,13 +228,15 @@ test("a crewmate searches with Exa Free while it is allowed, and no query reache
   // The second search was refused at the app: only the first reached the stand-in.
   expect(exa.bodies).toHaveLength(1);
 
-  // A crewmate that opens with nothing allowed has no web_search tool and reads the no-search words.
-  const second = `Electron docs again ${WEB_SEARCH_CREW_MARKER}`;
+  // A helper that opens with nothing allowed has no web_search tool and reads the no-search words.
+  const second = `Electron docs again ${WEB_SEARCH_STUDIO_MARKER}`;
   await commission(app.page, second);
-  await expect.poll(() => crewRequests(app, second).length, { timeout: 45_000 }).toBeGreaterThan(1);
-  const opening = crewRequests(app, second)[0] ?? "";
+  await expect
+    .poll(() => studioRequests(app, second).length, { timeout: 45_000 })
+    .toBeGreaterThan(1);
+  const opening = studioRequests(app, second)[0] ?? "";
   expect(requestToolNames(opening)).not.toContain("web_search");
   expect(opening).toContain("You have no web search tool");
-  expect(crewRequests(app, second).at(-1)).toContain(WEB_SEARCH_NO_TOOL_REPORT);
+  expect(studioRequests(app, second).at(-1)).toContain(WEB_SEARCH_NO_TOOL_REPORT);
   expect(exa.bodies).toHaveLength(1);
 });

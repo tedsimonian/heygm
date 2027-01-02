@@ -8,18 +8,18 @@ export const PERSONALIZE_SHOW_PROMPT_MARKER = "show tasks again";
 
 export const PERSONALIZE_INSTRUCTION_PROMPT_MARKER = "always use compact rows in my panels";
 
-/** The work the hide-tasks test starts so a crewmate row is on the board; it builds in the personal workspace. */
+/** The work the hide-tasks test starts so a helper row is on the board; it builds in the personal workspace. */
 export const PERSONALIZE_TIDY_TITLE = "tidy the personalize fixture";
 
 export const MOCK_STANDING_INSTRUCTION = "Always use compact rows in my panels.";
 
-/** The first mate hides and shows the tasks panel, and writes a standing instruction, each with one call and no card. */
+/** The GM hides and shows the tasks panel, and writes a standing instruction, each with one call and no card. */
 export const personalize: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
-    // That crewmate's report ends the ordinary way (INF-1677): the first
-    // mate closes the personal workspace's finished work.
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
+    // That helper's report ends the ordinary way: the
+    // GM closes the personal workspace's finished work.
     // The request carries the wake JSON-escaped, so the title's quotes come escaped.
     const reported = latestUserTail.match(/reported on task ([\w-]+) \\?"([^"\\]*)/);
     if (!hasToolResults && reported?.[1] && reported[2] === PERSONALIZE_TIDY_TITLE) {
@@ -67,7 +67,7 @@ export const personalize: Scenario =
       };
     }
     if (!hasToolResults && latestUserTail.includes(PERSONALIZE_INSTRUCTION_PROMPT_MARKER)) {
-      // A panel instruction is a direction scoped to the personal workspace (INF-1054).
+      // A panel instruction is a direction scoped to the personal workspace.
       return {
         calls: [
           {

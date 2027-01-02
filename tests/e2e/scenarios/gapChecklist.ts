@@ -4,9 +4,9 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * INF-1824: a version's gaps reach the captain on one checklist card. FIRS-3
+ * A version's gaps reach the person on one checklist card. FIRS-3
  * recorded four gaps at one version and the app showed four cards, which
- * the captain accepted within 13 seconds. The crewmate here records that
+ * the person accepted within 13 seconds. The helper here records that
  * task's four checks, a run where none could run, a gap request for each,
  * and one card that names them all. It first reads the commit its working
  * copy holds, which every record names.
@@ -104,8 +104,8 @@ function steps(head: string): ScriptedCall[] {
 
 export const gapChecklist: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, body }) => {
-    if (!wantsStream || isFirstmate) return undefined;
+  ({ isGm, wantsStream, body }) => {
+    if (!wantsStream || isGm) return undefined;
     const turn = sinceLastUser(body);
     if (!turn.user.includes(GAP_CHECKLIST_MARKER)) return undefined;
     if (!turn.results.length)

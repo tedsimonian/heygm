@@ -7,7 +7,7 @@ import { TaskService } from "./taskService";
 /**
  * The edits `update_task` makes to a task's shape, pinned before the task
  * service splits into its owners and its shape-replace pattern folds into
- * one (INF-2625's plan, the task service row). Each edit replaces one key of
+ * one (a plan, the task service row). Each edit replaces one key of
  * the shape and must leave every other key standing, and work that started
  * refuses the edits only unstarted work takes (`UpdateTaskPatch`'s own
  * documentation).
@@ -42,7 +42,7 @@ describe("editing an unstarted task's shape", () => {
         model: "claude-opus-5-5",
         runsOn: { ask: "this-mac", words: "This Mac" },
       },
-      "firstmate",
+      "gm",
     );
 
     expect(changes).toEqual([
@@ -64,7 +64,7 @@ describe("editing an unstarted task's shape", () => {
       runs_on_ask: "this-mac",
     });
     expect(tasks.timeline("build").at(-1)).toMatchObject({
-      actor: "firstmate",
+      actor: "gm",
       kind: "note",
       text: `updated: ${changes.join(", ")}`,
     });
@@ -84,7 +84,7 @@ describe("editing an unstarted task's shape", () => {
         model: "claude-opus-5-5",
         runsOn: { ask: "this-mac", words: "This Mac" },
       },
-      "firstmate",
+      "gm",
     );
     const cleared = [
       [{ placementRequirements: null }, "placement_requirements", "computer requirements updated"],
@@ -102,7 +102,7 @@ describe("editing an unstarted task's shape", () => {
     const gone: string[] = [];
 
     for (const [patch, key, words] of cleared) {
-      expect(tasks.updateFields("build", patch, "firstmate")).toEqual([words]);
+      expect(tasks.updateFields("build", patch, "gm")).toEqual([words]);
       gone.push(key);
       const shape = (tasks.get("build")?.shape ?? {}) as Record<string, unknown>;
       for (const [, other] of cleared) {
@@ -117,21 +117,21 @@ describe("editing an unstarted task's shape", () => {
     unstarted(tasks);
 
     expect(
-      tasks.updateFields("build", { speed: "ultrafast", direction: "d:d-fast" }, "firstmate"),
+      tasks.updateFields("build", { speed: "ultrafast", direction: "d:d-fast" }, "gm"),
     ).toEqual(["helper speed ultrafast, from d:d-fast"]);
   });
 
   it("writes nothing when an edit matches what is there", () => {
     const { tasks } = setup();
     unstarted(tasks);
-    tasks.updateFields("build", { internalStep: true, reasoning: "low" }, "firstmate");
+    tasks.updateFields("build", { internalStep: true, reasoning: "low" }, "gm");
     const events = tasks.timeline("build").length;
 
     expect(
       tasks.updateFields(
         "build",
         { internalStep: true, reasoning: "low", branchFrom: "", title: "Build the export" },
-        "firstmate",
+        "gm",
       ),
     ).toEqual([]);
     expect(tasks.timeline("build")).toHaveLength(events);
@@ -144,12 +144,12 @@ describe("editing an unstarted task's shape", () => {
     const base = tasks.get("base");
     const ref = base?.key || "base";
 
-    expect(tasks.updateFields("build", { branchFrom: ref }, "firstmate")).toEqual([
+    expect(tasks.updateFields("build", { branchFrom: ref }, "gm")).toEqual([
       `branches from ${ref}`,
     ]);
     expect(tasks.get("build")?.shape?.branch_from).toBe(ref);
 
-    expect(tasks.updateFields("build", { branchFrom: "  " }, "firstmate")).toEqual([
+    expect(tasks.updateFields("build", { branchFrom: "  " }, "gm")).toEqual([
       "branch_from cleared",
     ]);
     expect(tasks.get("build")?.shape?.branch_from).toBeUndefined();
@@ -161,11 +161,9 @@ describe("the branch unstarted work goes into", () => {
   it("records it and clears it", () => {
     const { tasks } = setup();
     unstarted(tasks);
-    expect(tasks.updateFields("build", { into: "hotfix" }, "firstmate")).toEqual([
-      "goes into hotfix",
-    ]);
+    expect(tasks.updateFields("build", { into: "hotfix" }, "gm")).toEqual(["goes into hotfix"]);
     expect(tasks.get("build")?.shape?.into).toBe("hotfix");
-    expect(tasks.updateFields("build", { into: "" }, "firstmate")).toEqual(["into cleared"]);
+    expect(tasks.updateFields("build", { into: "" }, "gm")).toEqual(["into cleared"]);
     expect(tasks.get("build")?.shape?.into).toBeUndefined();
   });
 });
@@ -217,17 +215,15 @@ describe("editing a started task's shape", () => {
     started(tasks);
     const before = tasks.get("build");
 
-    expect(() => tasks.updateFields("build", patch, "firstmate")).toThrow(refusal);
+    expect(() => tasks.updateFields("build", patch, "gm")).toThrow(refusal);
     expect(tasks.get("build")).toEqual(before);
   });
 
-  it("still changes crew speed on started work", () => {
+  it("still changes studio speed on started work", () => {
     const { tasks } = setup();
     started(tasks);
 
-    expect(tasks.updateFields("build", { speed: "fast" }, "captain")).toEqual([
-      "helper speed fast",
-    ]);
+    expect(tasks.updateFields("build", { speed: "fast" }, "person")).toEqual(["helper speed fast"]);
     expect(tasks.get("build")?.shape?.override_speed).toBe("fast");
   });
 
@@ -236,23 +232,21 @@ describe("editing a started task's shape", () => {
     const { tasks } = setup();
     started(tasks);
 
-    expect(tasks.updateFields("build", { reasoning: "high" }, "firstmate")).toEqual([
-      "reasoning high",
-    ]);
+    expect(tasks.updateFields("build", { reasoning: "high" }, "gm")).toEqual(["reasoning high"]);
     expect(tasks.get("build")?.shape?.override_reasoning).toBe("high");
-    expect(tasks.updateFields("build", { reasoning: null }, "firstmate")).toEqual([
+    expect(tasks.updateFields("build", { reasoning: null }, "gm")).toEqual([
       "reasoning follows Models",
     ]);
     expect(tasks.get("build")?.shape?.override_reasoning).toBeUndefined();
   });
 
-  // INF-16713's approved plan, part persistent-level, items 2-3: update_task reasoning takes
+  // An approved plan, part persistent-level, items 2-3: update_task reasoning takes
   // Persistent, saved as Max with its mark so an older version runs Max.
   it("names Persistent on started work as Max with its mark, and any other effort clears the mark and its time budget", () => {
     const { tasks } = setup();
     started(tasks);
 
-    expect(tasks.updateFields("build", { reasoning: "persistent" }, "firstmate")).toEqual([
+    expect(tasks.updateFields("build", { reasoning: "persistent" }, "gm")).toEqual([
       "reasoning persistent",
     ]);
     expect(tasks.get("build")?.shape).toMatchObject({
@@ -262,11 +256,9 @@ describe("editing a started task's shape", () => {
     const since = tasks.placement.persistentSince("build", 5_000);
     expect(since).toBe(5_000);
     expect(tasks.placement.persistentSince("build", 9_000)).toBe(5_000);
-    expect(tasks.updateFields("build", { reasoning: "persistent" }, "firstmate")).toEqual([]);
+    expect(tasks.updateFields("build", { reasoning: "persistent" }, "gm")).toEqual([]);
     expect(tasks.get("build")?.shape?.persistent_since).toBe(5_000);
-    expect(tasks.updateFields("build", { reasoning: "max" }, "firstmate")).toEqual([
-      "reasoning max",
-    ]);
+    expect(tasks.updateFields("build", { reasoning: "max" }, "gm")).toEqual(["reasoning max"]);
     expect(tasks.get("build")?.shape?.override_reasoning).toBe("max");
     expect(tasks.get("build")?.shape?.override_persistent).toBeUndefined();
     expect(tasks.get("build")?.shape?.persistent_since).toBeUndefined();
@@ -302,18 +294,18 @@ describe("editing a started task's shape", () => {
     seed(tasks);
     const before = tasks.get("build");
 
-    expect(() => tasks.updateFields("build", { reasoning: "high" }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields("build", { reasoning: "high" }, "gm")).toThrow(
       "A reasoning effort can only be named on work that is open or started, never on finished or dropped work or on a question, decision or operation.",
     );
     expect(tasks.get("build")).toEqual(before);
   });
 
-  it("refuses crew speed on finished work", () => {
+  it("refuses studio speed on finished work", () => {
     const { tasks } = setup();
     unstarted(tasks);
     tasks.close("build", { status: "done", reason: "settled", actor: "host" });
 
-    expect(() => tasks.updateFields("build", { speed: "fast" }, "captain")).toThrow(
+    expect(() => tasks.updateFields("build", { speed: "fast" }, "person")).toThrow(
       "Helper speed can only change on unfinished work.",
     );
   });
@@ -324,7 +316,7 @@ describe("moving a task by update", () => {
     const { tasks } = setup();
     unstarted(tasks);
 
-    expect(() => tasks.updateFields("build", { project: "NOPE" }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields("build", { project: "NOPE" }, "gm")).toThrow(
       'Unknown project "NOPE".',
     );
   });
@@ -333,13 +325,13 @@ describe("moving a task by update", () => {
     const { tasks } = setup();
     unstarted(tasks);
 
-    expect(() => tasks.updateFields("build", { parent: "missing" }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields("build", { parent: "missing" }, "gm")).toThrow(
       'Unknown parent "missing".',
     );
   });
 });
 
-// A task's own branch was checked only in its first repository (review INF-10247, F3).
+// A task's own branch was checked only in its first repository (review an earlier task, F3).
 describe("moving work that names its own branch", () => {
   it("refuses another repository until into is cleared", () => {
     const { db, tasks } = setup();
@@ -358,22 +350,20 @@ describe("moving work that names its own branch", () => {
       addedAt: 3,
     });
     tasks.create({ id: "hotfix", title: "HOTFIX", prompt: "p", repoId: "r-app" });
-    tasks.updateFields("hotfix", { into: "release-2" }, "firstmate");
+    tasks.updateFields("hotfix", { into: "release-2" }, "gm");
     const before = tasks.get("hotfix");
 
-    expect(() =>
-      tasks.updateFields("hotfix", { repository: "harbor-ledger-api" }, "firstmate"),
-    ).toThrow(
+    expect(() => tasks.updateFields("hotfix", { repository: "harbor-ledger-api" }, "gm")).toThrow(
       "Refused: HBL-1 goes into the branch release-2 of the harbor-ledger repository, so it cannot move to another repository; clear its into first.",
     );
     expect(tasks.get("hotfix")).toEqual(before);
 
-    tasks.updateFields("hotfix", { into: "" }, "firstmate");
-    tasks.updateFields("hotfix", { repository: "harbor-ledger-api" }, "firstmate");
+    tasks.updateFields("hotfix", { into: "" }, "gm");
+    tasks.updateFields("hotfix", { repository: "harbor-ledger-api" }, "gm");
     expect(tasks.get("hotfix")?.repoId).toBe("r-api");
   });
 
-  // Review INF-10247, G1: a move to another project, and into named with a move, are refused too.
+  // Review an earlier task, G1: a move to another project, and into named with a move, are refused too.
   it("refuses another project until into is cleared, and into set in the same update as a move", () => {
     const { db, tasks } = setup();
     seedProject(db, {
@@ -398,20 +388,18 @@ describe("moving work that names its own branch", () => {
       addedAt: 4,
     });
     tasks.create({ id: "hotfix", title: "HOTFIX", prompt: "p", repoId: "r-app" });
-    tasks.updateFields("hotfix", { into: "release-2" }, "firstmate");
+    tasks.updateFields("hotfix", { into: "release-2" }, "gm");
     const named = tasks.get("hotfix");
 
-    expect(() => tasks.updateFields("hotfix", { project: "WEB" }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields("hotfix", { project: "WEB" }, "gm")).toThrow(
       "Refused: HBL-1 goes into the branch release-2 of its own repository, so it cannot move to the harbor-web project; clear its into first.",
     );
     expect(tasks.get("hotfix")).toEqual(named);
 
-    tasks.updateFields("hotfix", { into: "" }, "firstmate");
+    tasks.updateFields("hotfix", { into: "" }, "gm");
     const cleared = tasks.get("hotfix");
     for (const move of [{ repository: "harbor-ledger-api" }, { project: "WEB" }])
-      expect(() =>
-        tasks.updateFields("hotfix", { ...move, into: "release-2" }, "firstmate"),
-      ).toThrow(
+      expect(() => tasks.updateFields("hotfix", { ...move, into: "release-2" }, "gm")).toThrow(
         "into is checked in the repository the task is in, so it cannot be set in the same update as a move; move the task first, then set into.",
       );
     expect(tasks.get("hotfix")).toEqual(cleared);

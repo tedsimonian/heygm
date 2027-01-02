@@ -4,8 +4,8 @@ import * as m from "@shared/i18n/messages.generated";
 import type { CoreEventSink } from "../events";
 import type { IntegrationsService } from "../integrations/service";
 import { localTimeZone } from "../orchestrator/calendar";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { Scheduler } from "../orchestrator/scheduler";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { AppPaths } from "../paths";
 import { jsonIn } from "../story/storyWriter";
 import type { RepoRegistry } from "../workspace/repoRegistry";
@@ -23,7 +23,7 @@ const PURPOSE = "player-messages";
 
 /** Starts the work on one of a game's notes, from its page or from the GM's card. */
 export function fixPlayerNote(
-  { gamePaths, supervisor }: { gamePaths: GamePaths; supervisor: Pick<CrewSupervisor, "intake"> },
+  { gamePaths, supervisor }: { gamePaths: GamePaths; supervisor: Pick<StudioSupervisor, "intake"> },
   repoId: string,
   noteId: string,
 ): Promise<GameView> {
@@ -38,7 +38,7 @@ export function fixPlayerNote(
 
 /** The person's answer to the card about their last round: a check for its one thing to fix, or none. */
 export function answerRound(
-  { gamePaths, supervisor }: { gamePaths: GamePaths; supervisor: Pick<CrewSupervisor, "intake"> },
+  { gamePaths, supervisor }: { gamePaths: GamePaths; supervisor: Pick<StudioSupervisor, "intake"> },
   repoId: string,
   round: number,
   addCheck: boolean,
@@ -60,7 +60,7 @@ export function startHomePlayerMail(options: {
   paths: Pick<AppPaths, "playerMailFile">;
   gamePaths: GamePaths;
   integrations: IntegrationsService;
-  supervisor: Pick<CrewSupervisor, "cards" | "hostOps" | "intake">;
+  supervisor: Pick<StudioSupervisor, "cards" | "hostOps" | "intake">;
   gameTurns: GameTurns;
   /** Late-bound: Automation is built after this. */
   scheduler: () => Scheduler | undefined;
@@ -108,7 +108,7 @@ export function startHomePlayerMail(options: {
     rules: options.scheduler,
     projectOf: (repoId) => options.repos.projectOf(repoId)?.id,
     cards: supervisor.cards.hostCards,
-    changed: (view: PlayerMailView) => options.emit("inf:game:mail-changed", view),
+    changed: (view: PlayerMailView) => options.emit("gm:game:mail-changed", view),
     now: options.now,
     timeZone: localTimeZone,
   });

@@ -4,7 +4,7 @@ import { movingBoxBytes } from "../../../../../tests/helpers/mp4Fixture";
 import { type AttachmentDestination, AttachmentUploadError } from "../../attachments";
 import { GitHubAttachments, githubAttachmentUrl } from "./attachments";
 
-// INF-92 / accepted INF-132: native, scoped uploads; no fallback or blind replay.
+// An earlier task / accepted in an earlier task: native, scoped uploads; no fallback or blind replay.
 const receipt = "https://github.com/user-attachments/assets/846dced7-16ad-44c0-b6f5-f0e5581165b2";
 const repository = {
   id: 1422452335,
@@ -51,7 +51,7 @@ function arrange(
 }
 
 describe("GitHub native evidence", () => {
-  // INF-155: GitHub displays the upload name as the recording's visible header.
+  // GitHub displays the upload name as the recording's visible header.
   it("sends verified recording bytes with numeric project identity and a short readable name", async () => {
     const { client, fetcher } = arrange();
     const file = attachment();
@@ -142,7 +142,7 @@ describe("GitHub native evidence", () => {
     },
   );
 
-  // INF-290 F5: an upload's 401 is a sign-in only when GitHub refuses the key itself.
+  // An earlier task F5: an upload's 401 is a sign-in only when GitHub refuses the key itself.
   it("reads a 401 as a permission while GitHub still answers for the key", async () => {
     const { client, unauthorized } = arrange({
       response: async () => new Response("private response", { status: 401 }),
@@ -191,7 +191,7 @@ describe("GitHub native evidence", () => {
   });
 });
 
-// INF-169 F10: Enterprise Cloud internal media stays signed-in, not public.
+// An earlier task F10: Enterprise Cloud internal media stays signed-in, not public.
 it.each([true, false])(
   "accepts internal visibility with the app sign-in (private flag %s)",
   async (privateFlag) => {

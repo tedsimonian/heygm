@@ -1,10 +1,10 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
 import { OPENROUTER_PROVIDER_ID } from "@shared/budgetProviders";
-import { type CrewSpeed, SPEED_FRESH_MS } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { type QuotaProviderView, type QuotaWindowView, servedModelKey } from "@shared/quota";
 import { type ComputerSignIns, type DeviceSignIns, signInPlace } from "@shared/signIns";
+import { SPEED_FRESH_MS, type StudioSpeed } from "@shared/studioSpeed";
 import { withheldModelsOf } from "../computers/accountChoice";
 import { readingNow } from "../computers/accountFacts";
 import type { QuotaCatalogModel } from "../quota/auth";
@@ -13,7 +13,7 @@ import type { RoutingPool } from "./router";
 
 /**
  * What a computer that runs work can serve a task, from what it last said
- * of its own sign-ins (docs/helper.md, "Its own sign-ins"): the routing pool
+ * of its own sign-ins (docs/work-mode.md, "Its own sign-ins"): the routing pool
  * a task that runs there is routed among, and the account there that serves
  * each provider and each model. Nothing of this Mac's sign-ins enters it.
  * This file only shapes the pool; which account serves is the one rule
@@ -46,7 +46,7 @@ export type ComputerPool = RoutingPool & {
 };
 
 /**
- * A computer's pool as the crew reads it (`CrewMachines.served`): it can
+ * A computer's pool as the studio reads it (`StudioMachines.served`): it can
  * always choose again past a failed open and say whether an account serves
  * now, so a reroute there is never judged against a pool that cannot.
  */
@@ -93,8 +93,8 @@ export function computerBoardModels(
     id: string;
     name?: string;
     reasoningCapabilities?: ReasoningCapabilities;
-    speeds?: readonly CrewSpeed[];
-    servedSpeed?: { speed: CrewSpeed; at: number };
+    speeds?: readonly StudioSpeed[];
+    servedSpeed?: { speed: StudioSpeed; at: number };
     persistent?: true;
   }[];
 }[] {
@@ -108,8 +108,8 @@ export function computerBoardModels(
       id: string;
       name?: string;
       reasoningCapabilities?: ReasoningCapabilities;
-      speeds?: readonly CrewSpeed[];
-      servedSpeed?: { speed: CrewSpeed; at: number };
+      speeds?: readonly StudioSpeed[];
+      servedSpeed?: { speed: StudioSpeed; at: number };
       persistent?: true;
     }[];
   }[] = [];
@@ -179,9 +179,9 @@ export function computerBoardModels(
 
 // The work computer sends only a fresh one; the home holds it to the same day.
 function freshServedSpeed(model: {
-  servedSpeed?: CrewSpeed;
+  servedSpeed?: StudioSpeed;
   servedSpeedAt?: number;
-}): { speed: CrewSpeed; at: number } | undefined {
+}): { speed: StudioSpeed; at: number } | undefined {
   const { servedSpeed, servedSpeedAt } = model;
   return servedSpeed && servedSpeedAt !== undefined && Date.now() - servedSpeedAt < SPEED_FRESH_MS
     ? { speed: servedSpeed, at: servedSpeedAt }
@@ -189,7 +189,7 @@ function freshServedSpeed(model: {
 }
 
 /**
- * The newest fresh speed a reply to a faster crew request served for this
+ * The newest fresh speed a reply to a faster studio request served for this
  * model on any computer that runs work. `computerBoardModels` leaves out a
  * model this Mac also offers, so the board reads that model's served speed
  * there through this.
@@ -197,8 +197,8 @@ function freshServedSpeed(model: {
 export function computerServedSpeed(
   devices: readonly DeviceSignIns[],
   ref: { provider: string; id: string },
-): { speed: CrewSpeed; at: number } | undefined {
-  let newest: { speed: CrewSpeed; at: number } | undefined;
+): { speed: StudioSpeed; at: number } | undefined {
+  let newest: { speed: StudioSpeed; at: number } | undefined;
   for (const device of devices)
     for (const served of device.signIns?.served ?? [])
       for (const model of served.models) {

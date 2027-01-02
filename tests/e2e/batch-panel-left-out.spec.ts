@@ -32,7 +32,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *
  * - Promised result: each left-out row ends with its next step and leads with its
  *   task's mark; rest or focus on it, and Show your batches, say why it was left
- *   out; Enter on one that needs the captain brings its card forward, and on
+ *   out; Enter on one that needs the person brings its card forward, and on
  *   another opens its task.
  * - Data: a batched project whose saved record leaves out five changes with no
  *   batch open, each change's task seeded with the fact that names its next step.
@@ -73,9 +73,9 @@ const LEFT_OUT_HEAD = (n: number) => String(n).repeat(40);
 /**
  * A batched project whose saved record leaves out five changes and holds no
  * open batch, each change's task seeded with the fact that names its next
- * step: a merge card up, an open review of it, the captain's approval kept
+ * step: a merge card up, an open review of it, the person's approval kept
  * at a newer version whose checks run, the app watching the runs its idle
- * crewmate asked for, and an idle crewmate with nothing watched.
+ * helper asked for, and an idle helper with nothing watched.
  */
 async function launchLeftOut() {
   const userDataDir = scratchDir("heygm-batch-left-out-");
@@ -113,17 +113,17 @@ async function launchLeftOut() {
       branch: `heygm/${id}`,
       status: "idle",
       startPolicy: "on-request",
-      // A crewmate that still has its change keeps its working copy; without one the app puts
+      // A helper that still has its change keeps its working copy; without one the app puts
       // the task back to open at launch, and an open task's board row carries no watched runs.
       ...(id === "checks" || id === "idle" ? { worktreeDir: workingCopy(id) } : {}),
     }).key;
-  // Its crewmate brought it up to date and put up a new merge card.
+  // Its helper brought it up to date and put up a new merge card.
   cards.upsert({
     id: "card-merge",
     taskId: "t-merge",
-    author: "crewmate",
+    author: "helper",
     title: "Read dates with a time zone",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>The parser reads dates with a time zone.</p>",
     priority: 0,
     actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
@@ -141,13 +141,13 @@ async function launchLeftOut() {
     status: "idle",
     startPolicy: "on-request",
   }).key;
-  // The captain's approval carries to its rebuilt version, whose checks run.
+  // The person's approval carries to its rebuilt version, whose checks run.
   seedDelivery(tasks, "t-rejoins", {
     mergeAuthorization: {
       version: 1,
       id: "approval-rejoins",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: now - 60 * 60_000,
       card: { id: "card-rejoins", offerId: "offer-rejoins", actionId: "merge" },
       target: {
@@ -180,7 +180,7 @@ async function launchLeftOut() {
     },
   });
   // Its approval ended with its rebuild, and the app watches the journey and phone runs its
-  // crewmate asked for on the new version; the next read is past the journey's end.
+  // helper asked for on the new version; the next read is past the journey's end.
   seedDelivery(tasks, "t-checks", {
     headSha: LEFT_OUT_HEAD(8),
     runWatches: [
@@ -214,9 +214,9 @@ async function launchLeftOut() {
   return { launched, github, keys };
 }
 
-// The captain's ask that the labels on the right say "what are we doing about each of these
+// The person's ask that the labels on the right say "what are we doing about each of these
 // rows", and the approved plan's answers: the reason on rest or focus and in Show your batches,
-// and a row that needs the captain brings its card forward.
+// and a row that needs the person brings its card forward.
 test("each left-out row says its next step and who has it, and one that needs you brings its card forward", async () => {
   test.setTimeout(3 * 60_000);
   const evidence =
@@ -239,7 +239,7 @@ test("each left-out row says its next step and who has it, and one that needs yo
     }
 
     await test.step("each row ends with its next step, bright where it needs you", async () => {
-      // A crewmate that still has its change is named with what it does: waiting on the runs
+      // A helper that still has its change is named with what it does: waiting on the runs
       // the app watches for it, or idle with its task open; no one only once its task closed.
       const said: Record<LeftOutChange, [string, string]> = {
         merge: [words.batchesPanelNextMerge(), "merge"],
@@ -272,7 +272,7 @@ test("each left-out row says its next step and who has it, and one that needs yo
       ).toBeVisible();
     });
 
-    // The captain's ask that each left-out row's dot be drawn as the Tasks panel draws its task.
+    // The person's ask that each left-out row's dot be drawn as the Tasks panel draws its task.
     await test.step("each row leads with its task's mark, as the Tasks panel draws it", async () => {
       const markOf = (mark: Locator) =>
         mark.evaluate(
@@ -290,7 +290,7 @@ test("each left-out row says its next step and who has it, and one that needs yo
           .poll(async () => `${await markOf(mark)} = ${await markOf(drawn)}`)
           .toMatch(/^(\S+) = \1$/);
       }
-      // The crewmate waiting on the runs the app watches, and the idle one.
+      // The helper waiting on the runs the app watches, and the idle one.
       await expect(row("checks").locator("[data-task-mark]")).toHaveAttribute(
         "data-task-wait",
         "checks",

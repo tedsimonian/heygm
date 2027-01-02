@@ -39,7 +39,7 @@ function approve(state: LiveValidation, request: string) {
 }
 
 describe("a gap beside a failed check", () => {
-  // INF-16241: a voice replay where three voices failed and both Nova voices
+  // A voice replay where three voices failed and both Nova voices
   // could not run (no Bedrock account). The hold asked a gap for the Nova
   // check, and the gap request was refused because the run was no-go.
   it("a no-go run takes a gap for the scenario it left untested and stays no-go", () => {

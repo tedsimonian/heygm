@@ -13,13 +13,13 @@ export const budgetLines = {
   "account-budget": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:budget",
-    current: "inf:accounts:list",
+    change: "gm:accounts:budget",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       budget: accountBudgetSchema.nullable(),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Set an account's spending budget when asked: {usd, period} in estimated US dollars per day, week or month (calendar periods in the home computer's time, weeks from Monday), or null to remove it. Only the home computer's own custom connections without an allowance reader, OpenRouter and Amazon Bedrock take one, and a custom connection needs a price or Free on each model first. Routing then weighs the account against an even pace to its budget, and holds it once the budget is spent until the period resets.",
     toRequest: (v) => [v.accountId, v.budget],
     readValue: (c) => ({
@@ -31,7 +31,7 @@ export const budgetLines = {
     }),
     done: (v) => {
       const budget = v.budget as AccountBudget | null;
-      // i18n-exempt: served to the first mate, a model, never shown
+      // i18n-exempt: served to the GM, a model, never shown
       return budget
         ? `account ${v.accountId} budget ${formatUsd(budget.usd)} per ${budget.period}`
         : `account ${v.accountId} budget removed`;

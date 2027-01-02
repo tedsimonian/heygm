@@ -1,7 +1,7 @@
 import { readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { hostname, totalmem } from "node:os";
 import { join } from "node:path";
-import { holderAlive } from "../helper/lock";
+import { holderAlive } from "../workMode/lock";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import {
   BY_EACH_PACKS_INDEX,
@@ -29,7 +29,7 @@ const LONGEST_WAIT_MS = 24 * HOUR_MS;
  * child and waits for that program's first part, a pass that locks every ref
  * in turn. Stopping that fetch at its time limit stops the pass with it
  * (`gitProcess.ts`), at times between making a lock and noting it for removal,
- * and the empty lock left behind fails every later cleanup (INF-14069). Git
+ * and the empty lock left behind fails every later cleanup. Git
  * also starts a failed cleanup over at each fetch. So a fetch the app makes
  * starts none (`git.ts`), and each one that ends well asks here instead.
  *

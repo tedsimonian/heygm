@@ -10,7 +10,7 @@ import {
 } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
 import { handoverCard, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { feedLine } from "./rails";
@@ -20,18 +20,18 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-7970's approved plan, part 1 (docs/secrets.md, "From a window on another
- * computer"): Settings -> Secrets opens in a window that controls the first
- * mate, at the same bar as on the first mate's own computer (the captain's
- * pick), and Open Secrets in command search opens it there too (INF-15616).
- * From there the captain adds a secret and forgets one, the Forget question
+ * An approved plan, part 1 (docs/secrets.md, "From a window on another
+ * computer"): Settings -> Secrets opens in a window that controls the
+ * GM, at the same bar as on the GM's own computer (the person's
+ * pick), and Open Secrets in command search opens it there too.
+ * From there the person adds a secret and forgets one, the Forget question
  * opening only in that window with Keep focused; each change adds a feed line
  * naming that computer. Copy value stays off there with a
- * line naming the first mate's computer, and a copy sent anyway is refused and
- * writes no clipboard. The first mate's card for a secret's row opens it in the
- * window it was pressed in. INF-15602's plan: the window's Secrets ends with
- * the first mate's computer's Signed-in sites, and its General lists none.
- * Data: the first mate on `launchSecrets`' disposable custody, one invented
+ * line naming the GM's computer, and a copy sent anyway is refused and
+ * writes no clipboard. The GM's card for a secret's row opens it in the
+ * window it was pressed in. A plan: the window's Secrets ends with
+ * the GM's computer's Signed-in sites, and its General lists none.
+ * Data: the GM on `launchSecrets`' disposable custody, one invented
  * secret and one invented signed-in site it keeps, and a second app joined to
  * it as a window, both on this computer with their own data.
  * Completion signal: the window's rows and status line, the home's feed lines
@@ -45,10 +45,10 @@ const KEPT = "Staging deploy token";
 const ADDED = "Sentry DSN";
 const SITE = "docs.example";
 
-test("Secrets opens in a window on another computer: add, forget and the row card work there, Copy value stays on the first mate's computer", async () => {
+test("Secrets opens in a window on another computer: add, forget and the row card work there, Copy value stays on the GM's computer", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("secrets-window-home-");
-  // The captain signed in to a site in a task's browser on the first mate's computer once.
+  // The person signed in to a site in a task's browser on the GM's computer once.
   new WebSignIns(join(userDataDir, "web-sign-ins")).record(SITE, { automatic: false });
   const pro = await launchSecrets({
     userDataDir,
@@ -87,13 +87,13 @@ test("Secrets opens in a window on another computer: add, forget and the row car
           ).secretsJourney.core.services.secrets.view() as Promise<SecretsView>,
       );
 
-    await test.step("Settings on the window opens Secrets with the first mate's secrets", async () => {
+    await test.step("Settings on the window opens Secrets with the GM's secrets", async () => {
       await openSecrets(page);
       await expect(rowOf(KEPT)).toBeVisible();
       await expect(section).toContainText(m.settingsSecretsCustodyThere({ mac: "MacBook Pro" }));
     });
 
-    await test.step("the window's Secrets ends with the first mate's signed-in sites, and General lists none", async () => {
+    await test.step("the window's Secrets ends with the GM's signed-in sites, and General lists none", async () => {
       const sites = section.locator("[data-website-sign-ins]");
       await expect(sites.locator(`[data-website-sign-in="${SITE}"]`)).toBeVisible();
       await expect(sites).toContainText(SECRETS_WORDS.signedInSites);
@@ -104,7 +104,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       await expect(rowOf(KEPT)).toBeVisible();
     });
 
-    // INF-15616: the command opens the tab Settings offers here, as on the first mate's computer.
+    // The command opens the tab Settings offers here, as on the GM's computer.
     await test.step("Open Secrets in command search opens the same Secrets on the window", async () => {
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-settings-column]")).toHaveCount(0);
@@ -200,7 +200,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       await expect(row).toContainText(SECRET_QUESTION_WORDS.forgetTitle(KEPT));
       const keep = row.getByRole("button", { name: SECRET_QUESTION_WORDS.keepSecret, exact: true });
       await expect(keep).toBeFocused();
-      // The question is this window's: the first mate's own window has none open.
+      // The question is this window's: the GM's own window has none open.
       expect((await homeView()).question).toBeNull();
       const confirm = row.getByRole("button", { name: SECRET_QUESTION_WORDS.forget, exact: true });
       await focusOn(confirm);
@@ -215,10 +215,10 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       ).toBeVisible();
     });
 
-    await test.step("the first mate's card for a secret opens its row in the window it was pressed in", async () => {
+    await test.step("the GM's card for a secret opens its row in the window it was pressed in", async () => {
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-settings-column]")).toHaveCount(0);
-      await askFirstmate(
+      await askGm(
         pro.page,
         APP_CATALOG_PROMPT_MARKER +
           JSON.stringify({ action: "secrets-page", value: { secret: ADDED } }),

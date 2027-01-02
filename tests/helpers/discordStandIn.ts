@@ -30,7 +30,7 @@ export const DISCORD_STAND_IN = {
   application: "1312154487365537812",
   owner: { id: "283751284713783296", username: "sam.rivera", global_name: "Sam Rivera" },
   teammate: { id: "412288114006171659", username: "jo.park", global_name: "Jo Park" },
-  server: { id: "1290431622385471548", name: "Harbor Crew" },
+  server: { id: "1290431622385471548", name: "Harbor Studio" },
   /** The server's @everyone role has the server's id; the bot's own role is added when it joins. */
   botRole: "1312158874124681237",
   general: "1290431623417270345",

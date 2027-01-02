@@ -31,17 +31,17 @@ export function QuestionPagesHead({ cardId, pages }: { cardId: string; pages: nu
   const { at } = usePage(cardId);
   if (at === "all")
     return (
-      <div className="fm-pages-head" data-card-page="all">
+      <div className="gm-pages-head" data-card-page="all">
         <strong>{m.cardPagesAll()}</strong>
         <span>{m.cardPagesAllWhy()}</span>
       </div>
     );
   return (
-    <div className="fm-pages-head" data-card-page={at + 1}>
+    <div className="gm-pages-head" data-card-page={at + 1}>
       <span role="status">
         {m.gameQuestionOf({ number: formatNumber(at + 1), total: formatNumber(pages) })}
       </span>
-      <span className="fm-pages-blocks" aria-hidden="true">
+      <span className="gm-pages-blocks" aria-hidden="true">
         {Array.from({ length: pages }, (_, n) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: a block is its place in the row.
           <i key={n} data-on={n === at ? "now" : n < at ? "" : undefined} />
@@ -79,7 +79,7 @@ export function QuestionPagesFoot({
   const place = useRef<HTMLDivElement>(null);
   if (at === "all")
     return (
-      <div className="fm-pages-row">
+      <div className="gm-pages-row">
         <Button
           variant="ghost"
           data-card-page-back=""
@@ -96,7 +96,7 @@ export function QuestionPagesFoot({
     );
   if (!page) return null;
   return (
-    <div ref={place} className="fm-pages-foot">
+    <div ref={place} className="gm-pages-foot">
       <PageAnswer
         key={page.words?.name ?? page.pick?.name ?? at}
         cardId={cardId}
@@ -200,7 +200,7 @@ function PageAnswer({
     <>
       {words && (
         <>
-          <label htmlFor={id} className="fm-pages-hidden">
+          <label htmlFor={id} className="gm-pages-hidden">
             {m.gameOwnLabel()}
           </label>
           <TextBox
@@ -216,7 +216,7 @@ function PageAnswer({
           />
         </>
       )}
-      <div className="fm-pages-row">
+      <div className="gm-pages-row">
         <Button disabled={!ready} data-card-page-use="" onClick={use}>
           {useWords()}
         </Button>
@@ -240,7 +240,7 @@ function PageAnswer({
             {m.gameBack()}
           </Button>
         )}
-        <span className="fm-pages-grow" />
+        <span className="gm-pages-grow" />
         <Button
           variant="ghost"
           data-card-page-rest=""
@@ -251,7 +251,7 @@ function PageAnswer({
         </Button>
       </div>
       {canAsk && (pick || asked.length > 0) && (
-        <div className="fm-pages-row">
+        <div className="gm-pages-row">
           {pick && (
             <Button
               variant="ghost"
@@ -264,7 +264,7 @@ function PageAnswer({
               {m.gameOwnNew()}
             </Button>
           )}
-          <span role="status" className="fm-pages-said">
+          <span role="status" className="gm-pages-said">
             {asked.length > 0 &&
               (asked.at(-1) === "new" ? m.cardPagesNewSent() : m.cardPagesHelpSent())}
           </span>

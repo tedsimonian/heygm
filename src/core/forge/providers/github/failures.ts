@@ -147,7 +147,7 @@ function statusFailure(status: number, what: string): ForgeError {
   if (status === 403) return new ForgeError("permission", what);
   if (status === 404) return new ForgeError("not-found", what);
   // Any 5xx is the host's own failure, not a verdict on what was asked: a
-  // read retries it quietly, and a write's outcome stays unknown (INF-2675
+  // read retries it quietly, and a write's outcome stays unknown (an earlier task
   // finding 7: a 500 on a commit's statuses ended two check watches).
   if (status >= 500) return new ForgeError("transient", what);
   return new ForgeError("refused", what);

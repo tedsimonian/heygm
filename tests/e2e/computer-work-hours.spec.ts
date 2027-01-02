@@ -18,16 +18,16 @@ import { setThemeViaSettings } from "./theme";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-16603's plan, part 1 (the captain's words: "I should be able to tell
+ * A plan, part 1 (the person's words: "I should be able to tell
  * you which hours I want a machine to take work ... this machine's automatic
- * routing only takes work during those hours"): the captain sets this
+ * routing only takes work during those hours"): the person sets this
  * computer's hours on its Settings -> Devices row, the row says them, and a
  * new task the app places on its own waits, outside them, naming when they
  * open; once the project names this computer, the task starts there anyway.
  * No standing direction and no decision model take part.
  *
  * Real: the row, its editor, the saved setting, placement and the wait.
- * Stand-in: the crew's model (`mockProvider`), which only spawns the task.
+ * Stand-in: the studio's model (`mockProvider`), which only spawns the task.
  */
 
 const PROJECT = "ledger";

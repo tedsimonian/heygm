@@ -31,7 +31,7 @@ describe("a same-project GitLab merge request, through the real GitLab forge and
   });
 
   it("stores a head-bound absence declaration by number and for the task's own, and the merge card's gate passes", async () => {
-    const branch = "fm/task-ab12cd34";
+    const branch = "heygm/task-ab12cd34";
     const host = "gitlab.example.com";
     gitlab = await startGitLabStub(host);
     gitlab.headOf((name) => {
@@ -69,9 +69,9 @@ describe("a same-project GitLab merge request, through the real GitLab forge and
     };
 
     expect(
-      await service.checkTool.checkForCrew(task.id, { pull: opened.number, absentChecks }),
+      await service.checkTool.checkForStudio(task.id, { pull: opened.number, absentChecks }),
     ).toContain("Absence evidence stored for this version.");
-    expect(await service.checkTool.checkForCrew(task.id, { absentChecks })).toContain(
+    expect(await service.checkTool.checkForStudio(task.id, { absentChecks })).toContain(
       "Absence evidence stored for this version.",
     );
     const reviews = tasks.get(task.id)?.delivery?.mergeReviews ?? [];
@@ -82,12 +82,12 @@ describe("a same-project GitLab merge request, through the real GitLab forge and
 });
 
 /**
- * INF-4557: GitLab counts a failed or cancelled job its project allows to
+ * GitLab counts a failed or cancelled job its project allows to
  * fail as passed with warnings, so its pipeline succeeds and GitLab merges.
  * The app's reading of that pipeline holds nothing either, says which job
  * was allowed to fail, and the merge goes through.
  */
-describe("a GitLab job its project allows to fail (INF-4557)", () => {
+describe("a GitLab job its project allows to fail", () => {
   let gitlab: GitLabStub | undefined;
   afterEach(async () => {
     await gitlab?.close();
@@ -95,7 +95,7 @@ describe("a GitLab job its project allows to fail (INF-4557)", () => {
   });
 
   it("reads passed, names the job as allowed to fail, and merges", async () => {
-    const branch = "fm/task-ab12cd34";
+    const branch = "heygm/task-ab12cd34";
     gitlab = await startGitLabStub("gitlab.com");
     gitlab.headOf((name) => {
       if (name !== branch) throw new Error(`no branch ${name}`);
@@ -131,7 +131,7 @@ describe("a GitLab job its project allows to fail (INF-4557)", () => {
     repos.configure(task.repoId, { origin: `https://gitlab.com/${GITLAB_STUB_PROJECT}.git` });
     await forge.openChange({ branch, title: "fix: the meter reads on time", body: "Why" });
 
-    const said = await service.checkTool.checkForCrew(task.id);
+    const said = await service.checkTool.checkForStudio(task.id);
     expect(said).toContain("- lint: completed / failed, allowed to fail, so it holds nothing");
     const delivery = tasks.get(task.id)?.delivery;
     expect(delivery?.ciWatch).toBeUndefined();

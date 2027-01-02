@@ -9,18 +9,18 @@ import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { liveGate } from "../tasks/taskHolds";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
-import type { CrewCore } from "./crewCore";
 import { lostStepWords, type StartStep } from "./lostStarts";
 import { namedModelOf, namedModelWords } from "./namedModel";
 import { startRoomOf } from "./spentStarts";
 import type { StartFacts } from "./startWakes";
+import type { StudioCore } from "./studioCore";
 import { placedCutOffStartRefusal } from "./taskPlacement";
 import type { TypedWake } from "./wakes";
 
 type StartFailedFacts = Extract<StartFacts, { kind: "queued-start-failed" }>;
 
 /**
- * A crewmate start that failed. Its message reads as it always has for a
+ * A helper start that failed. Its message reads as it always has for a
  * tool that waited on the start; `reason` is the cause alone, for a wake
  * about a task that is still there.
  */
@@ -36,9 +36,9 @@ export class StartFailure extends Error {
 /**
  * What a failed start says went wrong where you read it - the record's
  * Could not start, its Activity line and the reply - and in the wake about
- * a start the first mate asked for: the cause alone, in one line (the
- * captain's "Show only the cause"); the queue's own wake keeps the whole
- * message for the first mate to read. A command's failure keeps only the
+ * a start the GM asked for: the cause alone, in one line (the
+ * person's "Show only the cause"); the queue's own wake keeps the whole
+ * message for the GM to read. A command's failure keeps only the
  * program's own last error line, such as git's fatal line, never the
  * command, and names each folder it gives by its name alone; with no words
  * of its own it says only that the command failed. A sentence
@@ -84,7 +84,7 @@ function readStartNotice(raw: string | null | undefined): string | undefined {
 
 /**
  * How a requested start ends (docs/task-graph.md): the settle of a start
- * that began no crewmate, the settle of an attempt the asker watched, and
+ * that began no helper, the settle of an attempt the asker watched, and
  * what the start came to in words for whoever asked. `lostAt` is the start
  * owner's record of starts that lost a computer, which it reads and never
  * writes.
@@ -94,15 +94,15 @@ export class StartSettle {
   private readonly attempts = new Map<string, string>();
 
   constructor(
-    private readonly core: CrewCore,
+    private readonly core: StudioCore,
     private readonly lostAt: ReadonlyMap<string, { step?: StartStep; device?: string }>,
   ) {}
 
   /**
-   * The one settle of a start that began no crewmate (INF-3307's audit,
+   * The one settle of a start that began no helper (an earlier task's audit,
    * row 4). A refusal for want of a sign-in waits behind that sign-in, here
    * or on the computer it runs on; any other failure is Could not start,
-   * back in the backlog for the captain's Start or the first mate's
+   * back in the backlog for the person's Start or the GM's
    * start_now. Either way the task is open and never started, so its record
    * offers Drop task.
    */
@@ -119,7 +119,7 @@ export class StartSettle {
       ...(room ? { room } : {}),
     });
     this.core.cards.scheduleBroadcast();
-    this.core.facts.broadcastCrewCounts();
+    this.core.facts.broadcastStudioCounts();
   }
 
   /**
@@ -127,7 +127,7 @@ export class StartSettle {
    * and the card asking for it goes up: on this computer the app's own
    * sign-in for `host`, on another that computer's own. Both a start
    * refused for it and an Automatic start no computer took for want of it
-   * (INF-9012) wait here, until the sign-in resumes them.
+   * wait here, until the sign-in resumes them.
    */
   holdForSignIn(taskId: string, machine: string, host: string, place: string): void {
     if (machine !== LOCAL_MACHINE_ID) {
@@ -151,7 +151,7 @@ export class StartSettle {
       this.core.options.tasks.starts.returnStart(taskId, {
         kind: "held",
         gate: {
-          kind: "captain",
+          kind: "person",
           ref: `forge-sign-in:${target}`,
           reason: `waiting for ${name} sign-in`,
         },
@@ -166,12 +166,12 @@ export class StartSettle {
       );
     }
     this.core.cards.scheduleBroadcast();
-    this.core.facts.broadcastCrewCounts();
+    this.core.facts.broadcastStudioCounts();
   }
 
   /**
    * A start that failed outside `startTask`'s own settle: after its claim
-   * and before its working copy began or, for one the first mate asked for,
+   * and before its working copy began or, for one the GM asked for,
    * before its claim. A `StartFailure` was settled where it ran.
    */
   settleOutsideStart(taskId: string, caught: unknown, asked: boolean, swept: boolean): void {
@@ -192,7 +192,7 @@ export class StartSettle {
   /**
    * The one wake a failed start sends, read once the failure is settled. It
    * names the attempt, so a retry that fails as the last start did still
-   * reaches the first mate. A failure that leaves the task in line is tried
+   * reaches the GM. A failure that leaves the task in line is tried
    * again on every sweep, each minute, or whenever its computer's sign-ins
    * change: those tries are one attempt, which the inbox keeps to one wake
    * as any repeat, until someone starts it or a failure ends its line.
@@ -231,7 +231,7 @@ export class StartSettle {
    * row, a known hold, a lost-contact check, or a confirmed failure.
    * Holds keep their existing route. An unknown outcome is not a failure.
    */
-  async settleStartAttempt(record: TaskRecord, audience: "tool" | "captain"): Promise<void> {
+  async settleStartAttempt(record: TaskRecord, audience: "tool" | "person"): Promise<void> {
     if (!this.core.options.tasks.starts.startAttemptOf(record.id)) return;
     const now = this.core.options.tasks.get(record.id);
     if (!now || this.core.options.tasks.isClosed(now)) {
@@ -270,7 +270,7 @@ export class StartSettle {
       this.core.options.tasks.starts.clearStartAttempt(now.id);
       return;
     }
-    if (audience === "captain" && record.startPolicy === "on-request" && !now.startNotice) {
+    if (audience === "person" && record.startPolicy === "on-request" && !now.startNotice) {
       this.core.options.tasks.starts.returnStart(now.id, {
         kind: "failed",
         reason: "it did not start",
@@ -284,12 +284,12 @@ export class StartSettle {
    * What a requested start came to, in words for whoever asked: started,
    * still being checked, or the wait it holds on. `shown` says the task's
    * tile already tells it - a start, a check, or a placement wait in its own
-   * words - so a start behind the first mate's answer tells it the rest.
+   * words - so a start behind the GM's answer tells it the rest.
    */
   async startOutcome(
     taskId: string,
     handle: string,
-    audience: "tool" | "captain",
+    audience: "tool" | "person",
   ): Promise<{ text: string; shown: boolean }> {
     const told = (text: string) => ({ text, shown: false });
     const now = this.core.options.tasks.get(taskId);
@@ -299,7 +299,7 @@ export class StartSettle {
       return { text: `${handle} is still starting. Checking whether it started.`, shown: true };
     }
     // A start that lost its computer is back in line and starts by itself:
-    // its record says so, and nobody needs to act (INF-5142 part 4).
+    // its record says so, and nobody needs to act.
     const lost = this.lostAt.get(taskId);
     if (now?.status === "open" && lost?.device && lost.step) {
       const who = this.core.options.machines?.nameOf(lost.device) ?? `its ${COMPUTER.one}`;
@@ -363,8 +363,8 @@ export class StartSettle {
       // of its own - a level's reset, a failed start - already sent it.
       return liveGate(now) ? { text, shown: true } : told(text);
     }
-    // A model the captain named routes only when it can serve; the tool's
-    // answer says which model took the task, so the Firstmate never reports
+    // A model the person named routes only when it can serve; the tool's
+    // answer says which model took the task, so the GM never reports
     // the named one when routing fell back.
     const named = namedModelOf(now, this.core.options.router?.servedChoice(now.id));
     return {

@@ -14,8 +14,8 @@ import { type ServiceManagerStandIn, serviceManagerStandIn } from "./serviceMana
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
- * Joining by its address at first launch (INF-1827; docs/view.md, "Joining
- * by its address"): a fresh app signs in to the computer its first mate is
+ * Joining by its address at first launch (docs/view.md, "Joining
+ * by its address"): a fresh app signs in to the computer its GM is
  * on with the person's own SSH, asks the HeyGM open there for a link,
  * and joins as a pasted link does, every step from the keyboard. Both apps
  * run on this computer; a throwaway SSH server on loopback stands in for
@@ -84,7 +84,7 @@ async function listsJoined(pro: LaunchedApp, name: string): Promise<void> {
 }
 
 /**
- * A throwaway SSH server standing in for the first mate's computer, whose
+ * A throwaway SSH server standing in for the GM's computer, whose
  * sessions read that app's data folder, and the ssh this computer starts.
  */
 async function sshToward(pro: LaunchedApp): Promise<{ sshd: SshServer; program: string }> {
@@ -99,10 +99,10 @@ async function sshToward(pro: LaunchedApp): Promise<{ sshd: SshServer; program: 
   return { sshd, program: ssh.program };
 }
 
-test("a fresh app joins another computer's first mate by its address and port, from the keyboard", async () => {
+test("a fresh app joins another computer's GM by its address and port, from the keyboard", async () => {
   test.skip(!SSH_SERVER_AVAILABLE, "needs the system's own SSH server and client");
   test.setTimeout(120_000);
-  // The computer where the first mate lives takes every app that joins it
+  // The computer where the GM lives takes every app that joins it
   // for another computer, as two computers would be.
   const pro = await launchApp({
     env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
@@ -133,14 +133,14 @@ test.afterEach(() => {
 });
 
 /**
- * An installed app's first launch (INF-4935; docs/run.md, "The window starts
- * it" and "Joining another computer"): its window starts the first mate in
- * a command of its own and opens beside it, so the command's first mate,
+ * An installed app's first launch (docs/run.md, "The window starts
+ * it" and "Joining another computer"): its window starts the GM in
+ * a command of its own and opens beside it, so the command's GM,
  * which keeps this computer's SSH trust, asks the other computer for the
  * link. Data: two throwaway data folders, the SSH server above, and a
  * stand-in for this account's service manager that really runs the command
  * (tests/e2e/serviceManagerStandIn.ts). Completion: the window controls the
- * first mate there, that computer lists it, and the service manager no
+ * GM there, that computer lists it, and the service manager no
  * longer runs the command, which nothing starts again.
  */
 test("a first launch beside the command its window started joins another computer by its address", async () => {
@@ -177,7 +177,7 @@ test("a first launch beside the command its window started joins another compute
 
     await joinByItsAddress(page, sshd);
     await listsJoined(pro, "MacBook Air");
-    // Joining stopped this computer's own first mate and let its agent go, so nothing starts it again.
+    // Joining stopped this computer's own GM and let its agent go, so nothing starts it again.
     await expect.poll(() => manager.running(label)).toBe(false);
     expect(manager.runs(label)).toHaveLength(1);
   } finally {

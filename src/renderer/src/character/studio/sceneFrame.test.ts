@@ -1,0 +1,135 @@
+import type { DeviceView } from "@shared/devices";
+import { describe, expect, it } from "vitest";
+import { CartridgeTable } from "../cartridge/table";
+import { StudioRoster } from "./roster";
+import { frameScene, MIN_FIT, sceneHeightFit } from "./sceneFrame";
+
+/**
+ * An approved plan, part 1 (the person chose "Fit to the open
+ * panels" and "Slide the scene into the room"): the desktop's studio scene
+ * fits the room the expanded side panels leave, and the GM slides
+ * the least distance that keeps it there.
+ */
+describe("framing the studio scene to the open panels", () => {
+  // Measured at 960 by 640 on the unchanged app: 12 studio here and
+  // 8 on a second computer, the GM at 480 px, the scene from 325 to
+  // 812 px at the 74% height fit; a rail holding a panel is 300 px.
+  const height = (640 - 224) / 560;
+  const reach = { left: (480 - 325) / height, right: (812 - 480) / height };
+  const at960 = (rails: { left: number; right: number }, gm: "slide" | "keep") =>
+    frameScene({ width: 960, rails, reach, heightFit: height, gm });
+
+  it("slides the GM 65 px left at 55% with both panels open", () => {
+    const frame = at960({ left: 300, right: 300 }, "slide");
+    expect(frame.scale).toBeCloseTo(0.55, 2);
+    expect(frame.offset).toBeCloseTo(-65, 0);
+  });
+
+  it("keeps the height fit and slides 152 px left with only the Tasks panel open", () => {
+    const frame = at960({ left: 0, right: 300 }, "slide");
+    expect(frame.scale).toBeCloseTo(0.74, 2);
+    expect(frame.offset).toBeCloseTo(-152, 0);
+  });
+
+  it("shrinks to 40% with the GM kept at the window's center", () => {
+    for (const rails of [
+      { left: 300, right: 300 },
+      { left: 0, right: 300 },
+    ]) {
+      const frame = at960(rails, "keep");
+      expect(frame.scale).toBeCloseTo(0.4, 2);
+      expect(frame.offset).toBe(0);
+    }
+  });
+
+  it("leaves the GM at the window's center when no panel is open", () => {
+    expect(at960({ left: 0, right: 0 }, "slide")).toEqual({ scale: height, offset: 0 });
+  });
+});
+
+/** A seeded generator (mulberry32), so every run tries the same cases. */
+function seeded(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const device = (id: string, pairedAt: number): DeviceView => ({
+  id,
+  kind: "work",
+  name: `Computer ${id}`,
+  pairedAt,
+  inReach: true,
+});
+
+/**
+ * The rule, checked across seeded cases: at rest, every helper lies inside
+ * the room the expanded panels leave, unless the scale sits at its 30% floor.
+ * Each case varies the window (960 to 2560 px wide, 640 to 1440 tall), each
+ * rail open (max(300 px, 20% of the window), as the stylesheet's
+ * --rail-width) or folded, 1 to 6 computers on the page, and 0 to 48 studio on
+ * each, working or idle, on a still table and a moving one.
+ */
+describe("the framed scene's rule", () => {
+  const CASES = Number(process.env.SCENE_FRAME_CASES ?? 60);
+  const SEED = 8775;
+
+  it(`keeps every helper inside the room at rest over ${CASES} seeded cases`, () => {
+    const random = seeded(SEED);
+    const int = (lo: number, hi: number) => lo + Math.floor(random() * (hi - lo + 1));
+    const misses: string[] = [];
+    let checked = 0;
+    for (let n = 0; n < CASES; n++) {
+      const width = int(960, 2560);
+      const windowHeight = int(640, 1440);
+      const rail = Math.max(300, 0.2 * width);
+      const rails = { left: random() < 0.5 ? rail : 0, right: random() < 0.5 ? rail : 0 };
+      const computers = int(1, 6);
+      const counts = Array.from({ length: computers }, () => int(0, 48));
+      const model = new StudioRoster(seeded(SEED + n));
+      model.configure(Array.from({ length: computers - 1 }, (_, i) => device(`c${i}`, i + 1)));
+      counts.forEach((count, computer) => {
+        for (let i = 0; i < count; i++) {
+          const id = `t${computer}-${i}`;
+          model.setPlacement(id, computer === 0 ? null : `c${computer - 1}`);
+          model.spawn(id, random() < 0.5 ? "working" : "idle", 0, true, "high");
+        }
+      });
+      const table = new CartridgeTable({
+        placeOf: () => "code",
+        stepsOf: () => 0,
+        checks: () => false,
+        runsOn: () => ({ model: "Opus 5.6", think: 3 }),
+      });
+      for (const still of [true, false]) {
+        const frame = table.arrange(model.update(0, still), model.clusters(), 0, still);
+        const { scale, offset } = frameScene({
+          width,
+          rails,
+          reach: table.reach(),
+          heightFit: sceneHeightFit(frame.scene, windowHeight),
+        });
+        if (scale <= MIN_FIT + 1e-9) continue;
+        const center = width / 2 + offset;
+        for (const c of frame.studio) {
+          if (c.phase === "leaving") continue;
+          checked++;
+          const half = (c.size / 2) * scale;
+          const left = center + c.x * scale - half;
+          const right = center + c.x * scale + half;
+          if (left < rails.left - 0.5 || right > width - rails.right + 0.5)
+            misses.push(
+              `case ${n}: ${width}px, rails ${rails.left}/${rails.right}, studio ${counts.join(",")}: ${c.id} spans ${left.toFixed(1)}..${right.toFixed(1)}`,
+            );
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+    expect(misses.slice(0, 5)).toEqual([]);
+  });
+});

@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 
 /**
  * The yes at this computer as its window reads it (docs/managed-policy.md,
- * "A yes on this computer"): its own first mate's, and the work's it runs
- * for another. A window that shows another first mate is refused its yes,
+ * "A yes on this computer"): its own GM's, and the work's it runs
+ * for another. A window that shows another GM is refused its yes,
  * so `home` stays null there.
  */
 export function useLocalYes(): {

@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 
-// INF-2949. The published-alpha update check stops the copy of the app ShipIt restarts
+// The published-alpha update check stops the copy of the app ShipIt restarts
 // after the update and launches it again with its inspector. In one release the check
 // stopped that copy 1.7 s into its start; the next launch's core ran, but no page reached
 // the inspector in 30 s, and nothing the check kept could say why. It had waited only for

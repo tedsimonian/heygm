@@ -5,7 +5,7 @@ import { fencedListReminder, fencedSpans } from "./outsideData";
 import { projectFileFaultSchema } from "./projectFiles";
 
 /**
- * Automation (docs/automation.md): the schedules Firstmate runs, as rules a
+ * Automation (docs/automation.md): the schedules GM runs, as rules a
  * person can read, edit, pause and delete. The shapes the core answers and
  * Settings → Automation sends; the saved record is `ScheduleRecord`.
  */
@@ -17,7 +17,7 @@ const timeZoneSchema = z.string().min(1).max(64);
 
 /**
  * A calendar rule's times after its first, each another run on its days, so
- * one rule with one page of notes runs a job several times a day (INF-7712
+ * one rule with one page of notes runs a job several times a day (an earlier task
  * part 4). Absent on a rule that runs once a day, as every rule saved before
  * them. The core keeps each time 15 minutes from the next, the floor a
  * repeating rule has (`MIN_INTERVAL_MINUTES`).
@@ -65,7 +65,7 @@ export const automationSpecSchema = z.discriminatedUnion("kind", [
     /**
      * What the rule waits for, in words (docs/automation.md, "The event
      * screen"): with the event screen on, an event the decision model reads
-     * as plainly not this skips the first mate. Absent, nothing is screened.
+     * as plainly not this skips the GM. Absent, nothing is screened.
      */
     waitsFor: z.string().min(1).optional(),
   }),
@@ -80,7 +80,7 @@ export function automationTimes(
 }
 
 /**
- * `draft` is saved but never runs until the captain turns it on after a
+ * `draft` is saved but never runs until the person turns it on after a
  * review; `completed` is a one-time rule that ran, listed until its
  * delivery settles.
  */
@@ -89,7 +89,7 @@ export type AutomationState = z.infer<typeof automationStateSchema>;
 
 /**
  * The most a rule's notes may hold, in characters (docs/automation.md, "A
- * rule's notes"): about 1,200 words, the captain's choice. A longer page is
+ * rule's notes"): about 1,200 words, the person's choice. A longer page is
  * refused, never cut.
  */
 export const RULE_NOTES_MAX_CHARS = 8000;
@@ -100,7 +100,7 @@ export function ruleNotesTooLong(length: number): string {
 
 /**
  * One version of a rule's notes: what its runs learned, written by a
- * crewmate a run started (`task` names its task) or by the captain. An
+ * helper a run started (`task` names its task) or by the person. An
  * empty text is a cleared page. `revision` is the rule's revision it was
  * saved under.
  */
@@ -109,7 +109,7 @@ export const automationNotesSchema = z.strictObject({
   text: z.string(),
   at: z.number(),
   revision: z.number().int(),
-  by: z.enum(["crewmate", "captain"]),
+  by: z.enum(["helper", "person"]),
   task: z.strictObject({ id: z.string(), key: z.string(), title: z.string() }).optional(),
 });
 export type AutomationNotes = z.infer<typeof automationNotesSchema>;
@@ -119,14 +119,14 @@ export type AutomationNotes = z.infer<typeof automationNotesSchema>;
  * "Standing answers to offers to start work"): by the id of a runbook's
  * reader offer, the id of one of its choices that may stand, which files
  * the offer's task with no row; an offer left out keeps the row for the
- * captain's pick. The built-in offers' ids, reproduce and plan, are the
+ * person's pick. The built-in offers' ids, reproduce and plan, are the
  * kinds answers were kept under before offers had ids, so saved answers
  * keep their meaning (docs/saved-data-compatibility.md, "Reader offers").
  */
 const standingId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 export const automationStandingStartsSchema = z.record(standingId, standingId).refine(
   (answers) => Object.keys(answers).length <= 16,
-  // i18n-exempt: a refusal served to the first mate's model
+  // i18n-exempt: a refusal served to the GM's model
   "A rule keeps at most 16 standing answers.",
 );
 export type AutomationStandingStarts = z.infer<typeof automationStandingStartsSchema>;
@@ -156,8 +156,8 @@ export const automationRuleSchema = z.strictObject({
   nextFire: z.number().nullable(),
   /** When it last ran, or null if it never has. */
   lastFired: z.number().nullable(),
-  /** Whether a captain request or edit stands behind the rule (its saved authority). */
-  captainRequested: z.boolean(),
+  /** Whether a person request or edit stands behind the rule (its saved authority). */
+  personRequested: z.boolean(),
   /**
    * What an event rule listens for, in its integration's own words ("An
    * item arrives in Stand-in"); absent on a schedule, or while its
@@ -196,7 +196,7 @@ export const automationRuleSchema = z.strictObject({
    * brings"), by the id it serves under and its name: it goes when that
    * runbook stops serving. `brought`: the runbook's folder brings it, so
    * nobody edits or deletes it; Pause and Resume still work. Otherwise the
-   * first mate tied a rule it made to the runbook. `builtin`: the runbook is
+   * GM tied a rule it made to the runbook. `builtin`: the runbook is
    * the built-in itself, not a copy, so a side shows its name in the app's
    * words as Settings, Runbooks does; `name` stays its manifest's English.
    */
@@ -224,8 +224,8 @@ export const automationRuleSchema = z.strictObject({
     })
     .optional(),
   /**
-   * A change to that file the captain did not merge, which runs only after
-   * their Apply (`inf:automation:apply` with its commit): the file's new
+   * A change to that file the person did not merge, which runs only after
+   * their Apply (`gm:automation:apply` with its commit): the file's new
    * name, schedule and prompt, or `removed` when the change removed the files.
    */
   pending: z
@@ -278,7 +278,7 @@ export const automationListSchema = z.discriminatedUnion("state", [
 export type AutomationList = z.infer<typeof automationListSchema>;
 
 /**
- * The reason an unreadable list carries, in English, since the first mate
+ * The reason an unreadable list carries, in English, since the GM
  * reads it too (`app_state`'s `automation.rule`). Settings words its own line
  * in the person's language (`settingsAutomationUnreadable`).
  */
@@ -286,9 +286,9 @@ export const AUTOMATION_UNREADABLE = "Your automations cannot be read right now.
 
 /**
  * Where one delivery stands (docs/automation.md, "Deliveries"): `waiting`
- * until Firstmate's turn handles it, `retrying` while its delivery is being
+ * until GM's turn handles it, `retrying` while its delivery is being
  * tried again, `handled` once a turn handled it, `cancelled` when it was
- * recalled before Firstmate read it. `sent` is a run recorded before
+ * recalled before GM read it. `sent` is a run recorded before
  * deliveries were followed.
  */
 export const automationDeliverySchema = z.enum([
@@ -314,7 +314,7 @@ export const automationRunSchema = z.strictObject({
   /** How many events an event rule's run carries; absent on a scheduled run. */
   events: z.number().int().optional(),
   /**
-   * How many of those events the event screen kept from the first mate, as
+   * How many of those events the event screen kept from the GM, as
    * plainly not what the rule waits for; the run is then `cancelled` with
    * no reason (docs/automation.md, "The event screen").
    */
@@ -329,7 +329,7 @@ export const automationRunSchema = z.strictObject({
   /** The cards that turn showed; `open` while the card is still up. */
   cards: z.array(z.strictObject({ id: z.string(), title: z.string(), open: z.boolean() })),
   /**
-   * What the run found: the closing words of the first mate's turn that
+   * What the run found: the closing words of the GM's turn that
    * handled it. Absent while it waits, when it was cancelled, when that turn
    * ended without words, and on a run handled before runs kept them.
    */
@@ -339,7 +339,7 @@ export const automationRunSchema = z.strictObject({
 });
 export type AutomationRun = z.infer<typeof automationRunSchema>;
 
-/** The captain's save: a new rule without `id`, an edit with it. */
+/** The person's save: a new rule without `id`, an edit with it. */
 export const automationSaveSchema = z.strictObject({
   id: z.string().min(1).optional(),
   name: z.string().max(80),
@@ -394,7 +394,7 @@ export type AutomationWatchPreview = z.infer<typeof automationWatchPreviewSchema
  * schedule detail in Settings → Automation): each is a fixed placeholder
  * replaced by a plain value, never an expression. Its label is worded in the
  * person's language each time it is read; its token stays English, since the
- * first mate reads it in the prompt.
+ * GM reads it in the prompt.
  */
 export const SCHEDULE_DETAILS = [
   {
@@ -437,7 +437,7 @@ export function scheduleDetailsFor(
 }
 
 /**
- * The placeholders a saved prompt may hold, in the words the first mate's
+ * The placeholders a saved prompt may hold, in the words the GM's
  * automation-edit line says them: from the list above, so it never names
  * one the app does not fill.
  */
@@ -456,7 +456,7 @@ export type AutomationEventItem = {
   id: string;
   summary: string;
   /**
-   * The event screen kept it from the first mate, as plainly not what the
+   * The event screen kept it from the GM, as plainly not what the
    * rule waits for (docs/automation.md, "The event screen"). It stays on the
    * run so it is never looked at again, and the history can show it.
    */
@@ -467,7 +467,7 @@ export type AutomationEventItem = {
  * The events as `{{events}}` fills them: one line each, its summary and its
  * id. A summary of words anyone can write arrives fenced as data from
  * outside (`@shared/outsideData`), and the list ends with one line saying
- * so for each label its lines hold (INF-951).
+ * so for each label its lines hold.
  */
 export function eventsWords(items: readonly AutomationEventItem[]): string {
   const labels = new Set(
@@ -496,7 +496,7 @@ export function scheduledTimeWords(at: number, timeZone: string): string {
 /**
  * The saved prompt with its schedule details filled in for one run. An
  * event rule's run carries its events: where the prompt has no `{{events}}`
- * they follow it, so the first mate always reads what arrived.
+ * they follow it, so the GM always reads what arrived.
  */
 export function fillScheduleDetails(
   prompt: string,

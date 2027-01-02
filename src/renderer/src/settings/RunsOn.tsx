@@ -6,19 +6,19 @@ import "./devices.css";
 import { awayWord, type DeviceView, deviceTakesWork } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { SelectGroup } from "../design/core/SelectGroup";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 
 /**
  * A project's Runs on (design skill `components/devices/RunsOn`;
- * docs/helper.md, "Runs on"): where its next task starts, this Mac or a
+ * docs/work-mode.md, "Runs on"): where its next task starts, this Mac or a
  * computer that runs work. Settings -> Projects draws it only on the Mac
- * where Firstmate lives, once such a computer is on the list; with none, a
+ * where GM lives, once such a computer is on the list; with none, a
  * project's row is as it was.
  */
 
 /**
  * The computers that run work, as the home last heard each, or null where
- * the first mate offers no Devices. Follows every change the home pushes.
+ * the GM offers no Devices. Follows every change the home pushes.
  */
 export function useWorkComputers(): DeviceSignIns[] | null {
   const [computers, setComputers] = useState<DeviceSignIns[] | null>(null);
@@ -79,7 +79,7 @@ export function RunsOnControl({
   computers: readonly DeviceSignIns[];
   onChoose: (deviceId: string | null) => void;
 }) {
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   if (runsHereOnly(repo))
     return <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>{place.This}</span>;
   const macs = computers.filter((computer) => !computer.onThisMac);
@@ -97,7 +97,7 @@ export function RunsOnControl({
   return (
     <select
       aria-label={m.settingsRunsOnLabel()}
-      className="fm-runs-on"
+      className="gm-runs-on"
       value={repo.runsOn ?? ""}
       onChange={(event) => onChoose(event.target.value || null)}
     >

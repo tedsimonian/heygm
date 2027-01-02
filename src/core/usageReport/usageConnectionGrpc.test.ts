@@ -18,7 +18,7 @@ import type { CompanyHosts } from "./companyDestination";
 import { USAGE_CONNECTION_FILE, usageConnection } from "./usageConnection";
 
 /**
- * INF-10595's approved plan, part 2 (docs/usage-report.md, "The person's
+ * An approved plan, part 2 (docs/usage-report.md, "The person's
  * reporting connection"): the reporting connection a person adds may send
  * over OTLP/gRPC as well as OTLP/HTTP, its kept headers applied inside
  * Secrets, its network class held on every send, its secure origin checked
@@ -73,7 +73,7 @@ function setup(
   return { secrets, file, connection, usage };
 }
 
-/** A Codex crewmate call as Pi reports it. */
+/** A Codex helper call as Pi reports it. */
 const CODEX_CALL = {
   taskId: "task-1",
   accountId: "acct-codex",
@@ -81,7 +81,7 @@ const CODEX_CALL = {
   usage: { input: 1200, output: 340, cost: 0.0123, costSource: "listed-prices" as const },
 };
 
-/** A Claude crewmate result as the normalizer reports it. */
+/** A Claude helper result as the normalizer reports it. */
 const CLAUDE_CALL = {
   taskId: "task-1",
   accountId: "acct-claude",

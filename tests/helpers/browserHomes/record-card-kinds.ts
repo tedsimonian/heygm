@@ -8,10 +8,10 @@ import type { HomeRead } from "../browserFreshHome";
 const TASK_ID = "record-card-kinds";
 
 /** The reads with arguments the record sends. */
-export const asked: HomeRead[] = [["inf:tasks:detail", [TASK_ID]]];
+export const asked: HomeRead[] = [["gm:tasks:detail", [TASK_ID]]];
 
 /**
- * A task that showed two cards, both now closed: a decision the captain
+ * A task that showed two cards, both now closed: a decision the person
  * answered, then a note they read.
  */
 export default function seed(userDataDir: string): void {
@@ -32,7 +32,7 @@ export default function seed(userDataDir: string): void {
         id,
         taskId: TASK_ID,
         title,
-        author: "firstmate",
+        author: "gm",
         priority: 50,
         meta: "harbour",
         body: `<p>${title}.</p>`,

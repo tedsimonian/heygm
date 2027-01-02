@@ -60,7 +60,7 @@ function hermetic(home: string): NodeJS.ProcessEnv {
 
 describe("resolveClaudeExecutable", () => {
   /**
-   * The packaged-build regression (captain dogfood, 2026-09-01). In a
+   * The packaged-build regression (person dogfood, 2026-09-01). In a
    * packaged app the vendored client resolves to a path INSIDE app.asar,
    * and Electron's asar shim answers `existsSync` for it - so the path
    * looked fine and every `spawn` of it failed ENOTDIR, because only
@@ -89,7 +89,7 @@ describe("resolveClaudeExecutable", () => {
 
 describe("resolveClaudeExecutable: the installed client (F14)", () => {
   /**
-   * The captain's lock: the app ships no Claude client and downloads none.
+   * The person's lock: the app ships no Claude client and downloads none.
    * The SDK's own copy sits in node_modules on every dev machine and CI
    * runner, which is exactly what this pin is about: with nothing
    * installed, the product resolves nothing - it never falls back to it.
@@ -139,7 +139,7 @@ describe("resolveClaudeExecutable: the installed client (F14)", () => {
   });
 
   /**
-   * The Windows report behind INF-7031: `npm install -g @anthropic-ai/claude-code`
+   * The Windows report behind an earlier task: `npm install -g @anthropic-ai/claude-code`
    * leaves only the launchers `claude`, `claude.cmd` and `claude.ps1` in npm's
    * folder (%APPDATA%\npm), which a spawn without a shell cannot start, and the
    * client itself under that folder's node_modules. The layout is the one the
@@ -243,7 +243,7 @@ describe("resolveClaudeExecutable: Claude Code installed with WinGet while the a
 
 /**
  * A run whose settings file named the folders asks no login shell (docs/run.md,
- * "A settings file"; INF-1228's approved plan, piece 4: "With it, the app finds
+ * "A settings file"; an approved plan, piece 4: "With it, the app finds
  * programs where the file says and asks no login shell").
  */
 describe("primeClaudeExecutable: the login shell, its last rung", () => {
@@ -371,7 +371,7 @@ describe("checkClaudeClient", () => {
     // The client's own updater installs the new build beside the old one and
     // repoints the launcher; the next check reads again. Rewriting the old
     // file in place is not what it does, and at the same size Linux's coarse
-    // file clock can leave that file's identity unchanged (INF-482).
+    // file clock can leave that file's identity unchanged.
     unlinkSync(executable);
     symlinkSync(client(join(versions, "2.1.300"), "2.1.300"), executable);
     await checkClaudeClient(hermetic(home), options);
@@ -380,7 +380,7 @@ describe("checkClaudeClient", () => {
 });
 
 describe("claudeEnvFor", () => {
-  // INF-1627's accepted workaround for anthropics/claude-code#97074:
+  // An earlier task's accepted workaround for anthropics/claude-code#97074:
   // an inherited SDK or first-party identity must never win over our own.
   it.each([undefined, "", "sdk-ts", "sdk-cli", "cli", "claude-vscode", "other-app", "heygm"])(
     "identifies HeyGM over inherited entrypoint %j without changing the source environment",
@@ -445,7 +445,7 @@ describe("pasteCodeLink", () => {
     "https://claude.com/cai/oauth/authorize?code=true&redirect_uri=https%3A%2F%2Fplatform.claude.com%2Foauth%2Fcode%2Fcallback&state=s";
 
   it("takes the link whose page shows a code, never the one back to this Mac's loopback", () => {
-    // What Claude Code 2.1.288 prints with no terminal (FI3-688's measurement).
+    // What Claude Code 2.1.288 prints with no terminal (an earlier task's measurement).
     expect(
       pasteCodeLink(
         `Opening browser to sign in…\nIf the browser didn't open, visit: ${CODE_PAGE}\nPaste code here if prompted > `,
@@ -462,7 +462,7 @@ describe("pasteCodeLink", () => {
   });
 });
 
-// INF-1627: direct auth/status and version processes share the same identity.
+// Direct auth/status and version processes share the same identity.
 describe("Claude direct launch identity", () => {
   afterEach(() => vi.unstubAllEnvs());
 

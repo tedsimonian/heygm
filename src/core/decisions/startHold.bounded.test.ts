@@ -1,5 +1,5 @@
 /**
- * The merge offer's hold decision for a task the first mate set at its start
+ * The merge offer's hold decision for a task the GM set at its start
  * to merge by itself under one direction. It merges only when that direction
  * still stands as cited, its kept risk reading is clear, the change's declared
  * ratings pass its rule, and the merge question chose that this direction
@@ -67,7 +67,7 @@ const STANDS: MergeDirection = {
   ...CITED,
   text: WORDS,
   scope: "meter",
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
 };
 const DIRECTIONS: [string, MergeDirection | undefined][] = [

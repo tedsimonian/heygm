@@ -67,7 +67,7 @@ export function wordsSha(direction: Pick<MergeDirection, "text">): string {
 
 /**
  * Each direction's risk radar reading, asked once for its words and kept
- * (INF-14691: the captain chose "Read each direction once, when its words are
+ * (the person chose "Read each direction once, when its words are
  * added or change, and keep the reading"). A reading reads only its own
  * direction's words, so the same words always need the same answer: a merge
  * offer reads kept readings with no call, and only a direction added or
@@ -163,7 +163,7 @@ export class MergeReadings {
       .then((answers) => {
         // Only an answer is a vote. An abstention is a model that could not
         // tell, and kept as unsure it would stop every merge under the
-        // direction until its words change (INF-15759: Jev's abstentions were
+        // direction until its words change (Jev's abstentions were
         // kept as unsure for every direction). A reasoning model's own unsure
         // is an answer, since the reading question offers it as an option.
         const given = answers.filter(

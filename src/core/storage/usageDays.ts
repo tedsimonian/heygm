@@ -3,7 +3,7 @@ import type { AppDatabase } from "./db";
 /**
  * The usage ledger's daily totals (docs/usage.md, "Daily totals"), kept so
  * Settings → Usage and Observe add up a few rows per task and day instead
- * of every `usage_events` row on each read (INF-4393 measured 100-380 ms of
+ * of every `usage_events` row on each read (an earlier task measured 100-380 ms of
  * main-thread time per read over 226,027 events).
  *
  * One `usage_days` row holds every ledger row of one local day, task,
@@ -109,8 +109,8 @@ const KEY = ["day", "task_id", "provider", "model", "model_source", "cost_source
 // i18n-exempt: SQL, never shown.
 export const PRICED_RECORD = "(cost > 0 OR (cost = 0 AND cost_source = 'listed-prices'))";
 
-/** The Firstmate's own conversation keeps its usage under this task id (orchestrator/homeFirstmate.ts). */
-export const FIRSTMATE_USAGE_TASK_ID = "firstmate";
+/** The GM's own conversation keeps its usage under this task id (orchestrator/homeGm.ts). */
+export const GM_USAGE_TASK_ID = "gm";
 
 /** The ledger rows after one id, summed by day and key: what a fold adds. */
 const LEDGER_DAYS = `SELECT date(at / 1000, 'unixepoch', 'localtime') AS day,

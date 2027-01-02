@@ -3,7 +3,7 @@ import { SAME_TURN_MS } from "./heardTurns";
 
 /**
  * A call's words as open turns (docs/live-voice.md, "Turns"): one turn per
- * exchange, holding the captain's words in order, the requests that took
+ * exchange, holding the person's words in order, the requests that took
  * them, the voice's words and one answer, under one key for its whole life.
  * The rule reads typed call events, each timed on the call's own clock, and
  * never the words' meaning: where a turn ends comes from the speech
@@ -13,7 +13,7 @@ import { SAME_TURN_MS } from "./heardTurns";
  */
 
 /**
- * How long the captain stays quiet before their turn takes no more words:
+ * How long the person stays quiet before their turn takes no more words:
  * long enough for a pause mid-request, short enough that the next request
  * after an answer opens a new bubble.
  */
@@ -27,7 +27,7 @@ export const QUIET_TURN_MS = 5_000;
 export const REPLY_GAP_MS = 500;
 
 /**
- * How long the captain stays quiet before a reply they spoke over may answer
+ * How long the person stays quiet before a reply they spoke over may answer
  * after all: longer than a provider takes to cut its voice (OpenRouter's
  * relay about 1.9 s), since the speech detector turns off at every pause
  * between words. A reply no cut followed by then was most likely heard
@@ -38,7 +38,7 @@ export const CUT_WAIT_MS = 2_500;
 /**
  * A quiet gap longer than the pauses between words (at most 0.64 s in the
  * Dec 19 traces): speech that starts again after it, past a held reply's
- * first second, is the captain's next exchange, so the reply answers the
+ * first second, is the person's next exchange, so the reply answers the
  * turn before it.
  */
 export const RESUME_GAP_MS = 800;
@@ -46,7 +46,7 @@ export const RESUME_GAP_MS = 800;
 /** The voice's speech is 24 kHz 16-bit mono: bytes a millisecond of playback. */
 export const VOICE_BYTES_MS = 48;
 
-/** `speech`: the app's own speech detector heard the captain start (`on`) or stop. */
+/** `speech`: the app's own speech detector heard the person start (`on`) or stop. */
 export type CallTurnEvent = {
   at: number;
 } & (
@@ -57,13 +57,13 @@ export type CallTurnEvent = {
    * the last one. `interim` words may still change.
    */
   | { kind: "heard"; text: string; item?: string; interim?: true }
-  /** The provider took the captain's turn as `item`, whose words may come later. */
+  /** The provider took the person's turn as `item`, whose words may come later. */
   | { kind: "taken"; item: string }
   /** The voice began a reply, with its first audio or words. */
   | { kind: "reply-start"; reply: string }
   /** Words of the voice's current reply. */
   | { kind: "said"; text: string }
-  /** The captain talked over the voice: the reply stops where it was. */
+  /** The person talked over the voice: the reply stops where it was. */
   | { kind: "reply-cut"; reply: string }
   /** The reply's audio finished playing. */
   | { kind: "reply-end"; reply: string }
@@ -74,17 +74,17 @@ export type CallTurnEvent = {
   | { kind: "request"; id: string; text: string; replaces?: string }
   /** The request opened message `ask`. */
   | { kind: "asked"; id: string; ask: string }
-  /** The request reached no first mate, so nothing took its words. */
+  /** The request reached no GM, so nothing took its words. */
   | { kind: "unsent"; id: string }
   /**
-   * The first mate answered message `ask` and, with it, every message in
+   * The GM answered message `ask` and, with it, every message in
    * `also`; `text` absent when its turn failed. `spoken` says the voice was
    * handed it to say, so its next reply says it.
    */
   | { kind: "answer"; ask: string; text?: string; also: readonly string[]; spoken: boolean }
   /** The voice pressed a move or an answer on the cards. */
   | { kind: "press"; id: string; move: string }
-  /** The captain sent a typed message. */
+  /** The person sent a typed message. */
   | { kind: "typed" }
   /** The call ended. */
   | { kind: "end" }
@@ -96,9 +96,9 @@ type Request = CallTurn["requests"][number] & { took: string[] };
 
 type Turn = Omit<CallTurn, "requests"> & {
   requests: Request[];
-  /** When the captain last spoke or was heard in it. */
-  lastCaptainAt: number;
-  /** Closed by the voice's own answer rather than the first mate's. */
+  /** When the person last spoke or was heard in it. */
+  lastPersonAt: number;
+  /** Closed by the voice's own answer rather than the GM's. */
   byVoice?: true;
 };
 
@@ -110,8 +110,8 @@ type Reply = {
   /** Its audio played out; kept until its first second has passed and, if held, until its hold ends. */
   ended?: true;
   /**
-   * The captain spoke inside its first second, or as it started. Held until a
-   * cut withdraws it, `CUT_WAIT_MS` of quiet lets it answer, or the captain
+   * The person spoke inside its first second, or as it started. Held until a
+   * cut withdraws it, `CUT_WAIT_MS` of quiet lets it answer, or the person
    * starts again after more than `RESUME_GAP_MS` of quiet.
    */
   held?: true;
@@ -131,12 +131,12 @@ export class CallTurns {
    * handed to say (`answer`), or the one it pressed a move or an answer in,
    * whose result it is told and may speak in a reply of its own after the
    * turn closed.
-   * Kept until that reply starts or the captain speaks in another turn
+   * Kept until that reply starts or the person speaks in another turn
    * first: the voice then answers them, and its reply stands in their turn.
    */
   private next: { turn: string; answer: boolean } | undefined;
   private hearing = false;
-  /** When the detector last stopped hearing the captain. */
+  /** When the detector last stopped hearing the person. */
   private quietAt = 0;
 
   /** `prefix` makes every key unique past the call, as the record keeps them. */
@@ -156,7 +156,7 @@ export class CallTurns {
   get deadline(): number | undefined {
     const times: number[] = [];
     const open = this.open();
-    if (open && !open.hearing) times.push(open.lastCaptainAt + QUIET_TURN_MS);
+    if (open && !open.hearing) times.push(open.lastPersonAt + QUIET_TURN_MS);
     const reply = this.reply;
     if (reply?.held && !this.hearing) times.push(this.quietAt + CUT_WAIT_MS);
     if (reply && !reply.held && (reply.ended || this.voiceMayAnswer()))
@@ -179,7 +179,7 @@ export class CallTurns {
         this.hearing = event.on;
         const reply = this.reply;
         if (!event.on) this.quietAt = at;
-        // The captain went on inside the voice's first second: its reply
+        // The person went on inside the voice's first second: its reply
         // answers nothing until the provider's cut withdraws it, however
         // late and even once played out, or they have been quiet
         // `CUT_WAIT_MS` with no cut. Speech starting again past that second
@@ -191,14 +191,14 @@ export class CallTurns {
           this.pass(at);
         }
         if (event.on) {
-          const turn = this.captainIn(this.openOrNew(at));
+          const turn = this.personIn(this.openOrNew(at));
           turn.hearing = true;
-          turn.lastCaptainAt = at;
+          turn.lastPersonAt = at;
         } else {
           const turn = this.open();
           if (turn) {
             turn.hearing = false;
-            turn.lastCaptainAt = at;
+            turn.lastPersonAt = at;
           }
         }
         return;
@@ -208,7 +208,7 @@ export class CallTurns {
         return;
       case "taken": {
         if (this.items.has(event.item)) return;
-        const turn = this.captainIn(this.openOrNew(at));
+        const turn = this.personIn(this.openOrNew(at));
         turn.words.push({ id: event.item, text: "", settled: false, sent: false });
         this.items.set(event.item, turn.key);
         return;
@@ -224,7 +224,7 @@ export class CallTurns {
           turn: turn.key,
           at,
           speaksAnswer: Boolean(following && next?.answer),
-          // A reply begun while the captain is still speaking is held as one
+          // A reply begun while the person is still speaking is held as one
           // they spoke over inside its first second.
           ...(this.hearing ? { held: true as const } : {}),
         };
@@ -306,7 +306,7 @@ export class CallTurns {
     }
   }
 
-  /** What time alone did up to `at`: the voice's answer of a second uncut, and the captain's quiet. */
+  /** What time alone did up to `at`: the voice's answer of a second uncut, and the person's quiet. */
   private pass(at: number): void {
     const reply = this.reply;
     if (reply?.held && !this.hearing && at - this.quietAt >= CUT_WAIT_MS) delete reply.held;
@@ -316,14 +316,14 @@ export class CallTurns {
       if (reply.ended) delete this.reply;
     }
     const open = this.open();
-    if (open && !open.hearing && at - open.lastCaptainAt >= QUIET_TURN_MS)
+    if (open && !open.hearing && at - open.lastPersonAt >= QUIET_TURN_MS)
       this.close(open, "quiet", at);
   }
 
   /**
-   * An answer the captain cut or went on inside its first second answered
+   * An answer the person cut or went on inside its first second answered
    * nothing: its words go and the turn goes on taking words. The voice
-   * speaking a first mate's answer, or into a closed turn, keeps its words.
+   * speaking a GM's answer, or into a closed turn, keeps its words.
    */
   private withdraw(reply: Reply): void {
     delete this.reply;
@@ -344,7 +344,7 @@ export class CallTurns {
     return !reply.speaksAnswer && !turn.closed && !working(turn);
   }
 
-  private captainIn(turn: Turn): Turn {
+  private personIn(turn: Turn): Turn {
     if (this.next?.turn !== turn.key) delete this.next;
     return turn;
   }
@@ -359,18 +359,18 @@ export class CallTurns {
         // item, even after that turn moved on: never a second copy.
         word.text = text.trim();
         word.settled = !interim;
-        if (!turn.closed) turn.lastCaptainAt = at;
+        if (!turn.closed) turn.lastPersonAt = at;
         return;
       }
-      const open = this.captainIn(this.openOrNew(at));
+      const open = this.personIn(this.openOrNew(at));
       open.words.push({ id: item, text: text.trim(), settled: !interim, sent: false });
       this.items.set(item, open.key);
-      open.lastCaptainAt = at;
+      open.lastPersonAt = at;
       return;
     }
     const open = this.openOrNew(at);
     const last = open.words.at(-1);
-    if (text.trim()) this.captainIn(open);
+    if (text.trim()) this.personIn(open);
     if (last?.id.startsWith(PIECE) && !last.sent) last.text = joinHeard(last.text, text);
     else if (!text.trim()) return;
     else
@@ -380,7 +380,7 @@ export class CallTurns {
         settled: true,
         sent: false,
       });
-    open.lastCaptainAt = at;
+    open.lastPersonAt = at;
   }
 
   /**
@@ -435,7 +435,7 @@ export class CallTurns {
       if (!turn.working && !turn.closed) this.close(turn, "answered", at);
       saying ??= turn;
     }
-    // The captain already speaks in a newer turn: the voice's next reply
+    // The person already speaks in a newer turn: the voice's next reply
     // answers them, so it stands in theirs.
     const open = this.open();
     const newer = open && open !== saying && (open.hearing || open.words.length > 0);
@@ -444,7 +444,7 @@ export class CallTurns {
 
   /**
    * The turn a request or press belongs to: the one whose words the voice is
-   * answering, else the open one; words left in a turn the first mate
+   * answering, else the open one; words left in a turn the GM
    * already answered, or one a typed message or the call's end closed, go
    * on into a turn of their own.
    */
@@ -501,7 +501,7 @@ export class CallTurns {
     turn.closed = why;
     turn.hearing = false;
     if (byVoice) turn.byVoice = true;
-    // The captain is still speaking: what they say goes on in a turn of its
+    // The person is still speaking: what they say goes on in a turn of its
     // own from now, not once the provider writes it out.
     if (this.hearing && why !== "ended") this.newTurn(at);
   }
@@ -522,9 +522,9 @@ export class CallTurns {
       presses: [],
       hearing: false,
       working: false,
-      lastCaptainAt: at,
+      lastPersonAt: at,
     };
-    // A turn opened while the detector still hears the captain hears them.
+    // A turn opened while the detector still hears the person hears them.
     if (this.hearing) turn.hearing = true;
     this.turns.push(turn);
     return turn;

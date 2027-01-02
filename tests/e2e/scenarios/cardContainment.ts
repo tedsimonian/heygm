@@ -2,14 +2,14 @@ import { TYPEFACE_UNREAD_WORDS } from "../../../src/core/pi/cardImages";
 import { damagedFontBytes, projectFontBytes } from "../../helpers/fontFixture";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { shellJobsRunning } from "../browserScript";
-import { INLINE_PNG, writeFilesCalls } from "../crewCards";
 import { CARD_FETCH_PROBE_PATH, type Scenario } from "../mockProvider";
 import { calledTool, providerMessages, toolCallCount } from "../providerRequest";
+import { INLINE_PNG, writeFilesCalls } from "../studioCards";
 
 /**
- * Marker prompt: the mock crewmate emits the containment corpus - every
+ * Marker prompt: the mock helper emits the containment corpus - every
  * attack vector the retired sanitizer used to strip, in one body per
- * vehicle. There is no sanitizer any more (captain decision, 2026-09-15):
+ * vehicle. There is no sanitizer any more (person decision, 2026-09-15):
  * the frame's sandbox, its CSP and the host's bridge validation are the
  * boundary, and `tests/e2e/card-containment.spec.ts` measures them.
  */
@@ -20,14 +20,14 @@ export const ATTACK_CARD_TITLES = {
   srcdoc: "Containment corpus",
   /** Carries scripts, so the host serves it as a card mount. */
   mount: "Containment corpus with scripts",
-  /** A `data:` image, the one thing a frame may now load (captain decision). */
+  /** A `data:` image, the one thing a frame may now load (person decision). */
   image: "Inline image",
   /** Navigation of the frame away from its own document: a self-inflicted nuisance. */
   selfNav: "Navigating away",
 } as const;
 
 /** Any vector that executes sets this on the frame's window; none may. */
-export const ATTACK_MARKER = "fmAttackRan";
+export const ATTACK_MARKER = "gmAttackRan";
 
 /**
  * Every vector that needs no `<script>` element of its own: event handler
@@ -118,7 +118,7 @@ function attackCardToolCalls(port: number): ScriptedCall[] {
 
 /**
  * Marker prompt (project fonts, `tests/e2e/card-containment.spec.ts`): the
- * mock crewmate writes its project's own font file into its working copy,
+ * mock helper writes its project's own font file into its working copy,
  * beside a copy damaged inside its compressed data, and names one in a
  * preview's `@font-face`. It offers the preview with the damaged copy first
  * - which the host's test load refuses - then, reading the refusal, with
@@ -170,18 +170,18 @@ function projectFontCardCall(font: string, port: number): ScriptedCall {
 
 /**
  * The containment corpus: cards that try to escape their frame, and a
- * crewmate whose preview loads the project's own font, first from a damaged
+ * helper whose preview loads the project's own font, first from a damaged
  * copy the host refuses.
  */
 export const cardContainment: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults, port }) => {
-    // The first mate commissions the crewmate through the shared stand-in.
-    if (isFirstmate) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults, port }) => {
+    // The GM commissions the helper through the shared stand-in.
+    if (isGm) return undefined;
     if (latestUserTail.includes(ATTACK_CARDS_PROMPT_MARKER) && !hasToolResults && wantsStream) {
       return { calls: attackCardToolCalls(port) };
     }
-    // The project-font crewmate: write the files, offer the preview with
+    // The project-font helper: write the files, offer the preview with
     // the damaged copy, then with the real file once the host refused it.
     // It reads the whole conversation, not only its latest turn, because a
     // write can resume it from a wake.
@@ -189,10 +189,10 @@ export const cardContainment: Scenario =
       if (!calledTool(body, "bash")) {
         return { calls: writeProjectFontCalls() };
       }
-      // INF-2029: a write that outlasts the shell's limit answers with its
+      // A write that outlasts the shell's limit answers with its
       // job's receipt while the file is still being written, and a card
       // naming it would be refused as missing. End the turn until every
-      // write's job has exited (as INF-1128 did for pictures).
+      // write's job has exited (as an earlier task did for pictures).
       if (shellJobsRunning(body)) return { text: PROJECT_FONTS_STILL_WRITING };
       if (!calledTool(body, "emit_card")) {
         return { calls: [projectFontCardCall(DAMAGED_FONT, port)] };

@@ -1,8 +1,8 @@
 /**
- * The app's own pushes through the endpoint (`docs/forge.md`, "Crew git
+ * The app's own pushes through the endpoint (`docs/forge.md`, "Studio git
  * through the app"): each gets a key for that one operation, which opens
  * nothing once the command ends and moves only the refs that push names.
- * Crew processes can write the hooks and settings of the repositories the
+ * Studio processes can write the hooks and settings of the repositories the
  * app's git runs in, so the app's git holds no sign-in either; every other
  * command fetches with the key every child carries (`gitRouteEnv`).
  */

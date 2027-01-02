@@ -9,7 +9,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-/** The first mate's real states, which its conversation and the phone's own call supply. */
+/** The GM's real states, which its conversation and the phone's own call supply. */
 enum class CharacterState {
     IDLE, LISTENING, WORKING,
 
@@ -24,7 +24,7 @@ enum class CharacterState {
     }
 }
 
-/** The desktop's per-state targets (FM_STATES), which the drawing eases toward. */
+/** The desktop's per-state targets (GM_STATES), which the drawing eases toward. */
 data class CharacterTargets(
     val sa: Double, val sb: Double, val pulse: Double, val glow: Double, val shimmer: Double, val breath: Double,
     val flat: Double, val scale: Double, val lidBase: Double, val eyeScale: Double, val jitter: Double,

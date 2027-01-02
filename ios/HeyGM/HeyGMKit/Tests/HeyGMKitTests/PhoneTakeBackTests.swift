@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-6763's plan, part 3: the phone takes back the captain's newest message within its minute, as the Mac does
+/// A plan, part 3: the phone takes back the person's newest message within its minute, as the Mac does
 /// (docs/composer.md, "Taking back"; docs/ios.md, "Talk and tasks"). Each test replays the core's own readings
 /// (`scripts/generate-phone-conversation.ts`): a conversation at rest, and one where a message was replaced before any
 /// turn read it and the replacement was then taken back.

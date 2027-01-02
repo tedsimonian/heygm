@@ -7,7 +7,7 @@ import {
 } from "./windowsGit";
 
 /**
- * INF-4243 piece 1: an installed Windows app reuses a suitable Git for
+ * An installed Windows app reuses a suitable Git for
  * Windows wherever it lives, and runs the Git for Windows installer it
  * offers only when the download is the pinned release, signed by its
  * publisher (docs/windows.md, "Git for Windows").

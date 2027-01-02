@@ -1723,7 +1723,7 @@
       <string>Изменение %2$@ затронет ещё %1$ld вещи.</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
+  <key>studioAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1743,7 +1743,7 @@
       <string>%2$@, %1$ld помощника</string>
     </dict>
   </dict>
-  <key>crewShowAll</key>
+  <key>studioShowAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1763,7 +1763,7 @@
       <string>Показать все %1$ld</string>
     </dict>
   </dict>
-  <key>crewmateCut</key>
+  <key>helperCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1783,7 +1783,7 @@
       <string>Ещё %1$ld символа не показаны.</string>
     </dict>
   </dict>
-  <key>crewmateEarlier</key>
+  <key>helperEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1803,7 +1803,7 @@
       <string>%1$ld более ранние строки не показаны.</string>
     </dict>
   </dict>
-  <key>crewmateMoreLines</key>
+  <key>helperMoreLines</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1823,7 +1823,7 @@
       <string>+%1$ld строки</string>
     </dict>
   </dict>
-  <key>crewmatePicturesMissing</key>
+  <key>helperPicturesMissing</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3163,7 +3163,7 @@
       <string>%2$@ из %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
+  <key>phoneRecordStudioEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -4323,7 +4323,7 @@
       <string>%1$ld минуты назад</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
+  <key>recordNoteStudioAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -4343,7 +4343,7 @@
       <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
     </dict>
   </dict>
-  <key>recordNoteCrewLintAtCommit</key>
+  <key>recordNoteStudioLintAtCommit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -4363,7 +4363,7 @@
       <string>линтер при коммите: %1$ld замечания — %2$@</string>
     </dict>
   </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
+  <key>recordNoteStudioQuietSteersUnread</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>

@@ -6,7 +6,7 @@ import { PhoneHold } from "./phoneHold";
 import { withdrawable } from "./phonePush";
 
 /**
- * INF-7038's approved plan, Part 2: once the last word that someone is at a
+ * An approved plan, Part 2: once the last word that someone is at a
  * computer ends, the phone hears each held moment as its own push, oldest
  * first, in its card's words at that time.
  */

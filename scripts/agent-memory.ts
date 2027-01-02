@@ -1,7 +1,7 @@
 /**
  * The size check on `AGENTS.md`, the file every agent session in this
  * project reads first (docs/testing.md, "The size check on AGENTS.md").
- * It has two lines, the captain's picks, built as the prompt budget's two
+ * It has two lines, the person's picks, built as the prompt budget's two
  * are: past `AGENTS_WORD_CEILING` words `pnpm check` refuses the change, and
  * past `AGENTS_WARNING_WORD_LIMIT` words a run on main fails and starts one
  * trim task, holding nothing.

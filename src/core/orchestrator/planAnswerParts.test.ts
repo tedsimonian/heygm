@@ -1,5 +1,5 @@
 /**
- * A plan part that finds something out ships nothing (#401; INF-10746's
+ * A plan part that finds something out ships nothing (#401; an earlier task's
  * reproduction on stable 0.8.13: approving a plan for read-only answers
  * across three projects started tasks told to open pull requests). A part
  * declares its kind; every answer kind files with the read-only constraint
@@ -9,15 +9,15 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, type setup, tick } from "../../../tests/helpers/crewHarness";
 import { GUARD, lines, plannerWithPlanCard } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, type setup, tick } from "../../../tests/helpers/studioHarness";
 import { seedProject } from "../workspace/seedProject";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Harness = Awaited<ReturnType<typeof plannerWithPlanCard>>;
 
-/** INF-10746's three checks, one in each of three services. */
+/** An earlier task's three checks, one in each of three services. */
 const CHECKS = [
   { repo: "api", title: "Check API request validation" },
   { repo: "web", title: "Check web session expiry" },
@@ -47,9 +47,9 @@ function project(
   return h.repos.configure(repo.id, { origin: `https://github.com/o/${name}.git`, delivery });
 }
 
-/** The brief a filed part's crewmate was started with. */
+/** The brief a filed part's helper was started with. */
 const briefOf = (h: Harness, goal: string) =>
-  h.crewmate.promptCalls.find((call) => call.includes(goal)) ?? "";
+  h.helper.promptCalls.find((call) => call.includes(goal)) ?? "";
 
 const shownBody = (h: Harness) =>
   h.cardStore.listOpen().find((card) => card.taskId === h.taskId)?.body ?? "";
@@ -67,7 +67,7 @@ async function approveAndFile(
 }
 
 describe("plan parts that answer", () => {
-  // #401, INF-10746: three research parts in three direct-pr projects.
+  // #401, an earlier task: three research parts in three direct-pr projects.
   it("files three research parts in three pull-request projects as three answers with no Delivery line", async () => {
     const h = await plannerWithPlanCard({ parts: CHECKS, required_actions: [] }, (home) => {
       for (const check of CHECKS) project(home, check.repo, "direct-pr");
@@ -134,7 +134,7 @@ describe("plan parts that answer", () => {
           });
   });
 
-  // The captain's answer on INF-10751's plan card: "Refuse the card until the planner names a kind".
+  // The person's answer on a plan card: "Refuse the card until the planner names a kind".
   it("refuses a new plan card whose part names no kind, naming the kinds", async () => {
     const h = await plannerWithPlanCard({ parts: CHECKS, required_actions: [] }, (home) => {
       for (const check of CHECKS) project(home, check.repo, "direct-pr");
@@ -169,7 +169,7 @@ describe("plan parts that answer", () => {
     ).rejects.toThrow("part guard needs check merged, but check is an answer, which never merges");
   });
 
-  // INF-7994's rule holds on a plan of answers only, which draws no ticks: a careful question in
+  // An earlier task's rule holds on a plan of answers only, which draws no ticks: a careful question in
   // the body would ask something nothing reads.
   it("refuses a careful question written in the body of a plan of answers only", async () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
@@ -182,7 +182,7 @@ describe("plan parts that answer", () => {
     };
     await expect(
       h.planCard({
-        body: `<p>The plan.</p><fieldset data-inf-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="check"> ${check.title}</label></fieldset>`,
+        body: `<p>The plan.</p><fieldset data-gm-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="check"> ${check.title}</label></fieldset>`,
         parts: [check],
         required_actions: [],
       }),
@@ -223,7 +223,7 @@ describe("plan parts that answer", () => {
     expect(startsNow(idOf(GUARD.id))).toBe(true);
   });
 
-  // INF-10751's plan: words sent with the approval may change what a part delivers.
+  // A plan: words sent with the approval may change what a part delivers.
   it("files the kind the approval's words give a part", async () => {
     const check = {
       id: "check",
@@ -263,7 +263,7 @@ describe("plan parts that answer", () => {
     expect(task?.shape?.deliverable).toBe("change");
   });
 
-  // INF-10751's plan: an answer part's row says it changes nothing and takes no careful tick.
+  // A plan: an answer part's row says it changes nothing and takes no careful tick.
   it("draws an answer part's row with its answer line and no careful tick, and ticks only on change rows", async () => {
     const check = {
       id: "check",
@@ -274,7 +274,7 @@ describe("plan parts that answer", () => {
     };
     const h = await plannerWithPlanCard({ parts: [GUARD, check], required_actions: [] });
     const rows = new Map(
-      [...shownBody(h).matchAll(/<li data-inf-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)].map(
+      [...shownBody(h).matchAll(/<li data-gm-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)].map(
         (row) => [row[1], row[2] ?? ""],
       ),
     );
@@ -286,6 +286,6 @@ describe("plan parts that answer", () => {
     expect(rows.get("guard")).toContain('<input type="checkbox" name="careful" value="guard">');
     const answersOnly = await plannerWithPlanCard({ parts: [check], required_actions: [] });
     expect(shownBody(answersOnly)).not.toContain('name="careful"');
-    expect(shownBody(answersOnly)).not.toContain("inf-plan-careful-prompt");
+    expect(shownBody(answersOnly)).not.toContain("gm-plan-careful-prompt");
   });
 });

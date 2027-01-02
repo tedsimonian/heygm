@@ -5,13 +5,13 @@ import { join } from "node:path";
 import { fencedSpans } from "@shared/outsideData";
 import { afterEach, describe, expect, it } from "vitest";
 import { WebSocketServer } from "ws";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
 import { READER_DATA_LABEL } from "../orchestrator/readerData";
-import { appPathsFor, crewmateEvidenceDir } from "../paths";
+import { helperSessionSpec } from "../orchestrator/studioSession";
+import { appPathsFor, helperEvidenceDir } from "../paths";
 import { LOCAL_MACHINE_ID, type SessionEvent } from "../session/session";
-import { actionText } from "../tasks/crewActions";
+import { actionText } from "../tasks/studioActions";
 import {
   runCodexSearch,
   servesCodexSearch,
@@ -23,13 +23,13 @@ import { createPiSessionFactory } from "./session";
 import type { ModelRuntime } from "./types";
 
 /**
- * INF-10079's approved plan, part 2: a Codex crewmate's `web_search` runs a
- * search-only one-shot session on the crewmate's own Codex account, and
+ * An approved plan, part 2: a Codex helper's `web_search` runs a
+ * search-only one-shot session on the helper's own Codex account, and
  * only the query goes into it. Each test talks to a local stand-in for the
  * Codex backend's Responses socket, answering in the event shapes the
- * Responses API streams: a crewmate's request with a `web_search` call,
+ * Responses API streams: a helper's request with a `web_search` call,
  * the search session's request with a hosted `web_search_call` and an
- * answer citing pages, and the crewmate's next request with "Done.".
+ * answer citing pages, and the helper's next request with "Done.".
  */
 
 type Request = Record<string, unknown>;
@@ -244,20 +244,20 @@ async function codexBackend(reply: (request: Request, index: number) => Reply) {
   return { requests, runtime };
 }
 
-/** A crewmate's real Pi session, as the crew opens one, on the given model. */
-async function crewmate(runtime: ModelRuntime, model: { provider: string; id: string }) {
-  const root = scratchDir("codex-search-crewmate-");
+/** A helper's real Pi session, as the studio opens one, on the given model. */
+async function helper(runtime: ModelRuntime, model: { provider: string; id: string }) {
+  const root = scratchDir("codex-search-helper-");
   const paths = appPathsFor(root);
   const cwd = join(root, "worktrees", "task-1");
   mkdirSync(cwd, { recursive: true });
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     paths,
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       taskId: "task-1",
       cwd,
-      evidenceDir: crewmateEvidenceDir(paths, "task-1"),
+      evidenceDir: helperEvidenceDir(paths, "task-1"),
       model,
     },
     { backend: "pi", accountId: "acct-codex", runtime },
@@ -278,19 +278,19 @@ function textOf(input: unknown): string {
   return JSON.stringify(input);
 }
 
-describe("a Codex crewmate's web_search", () => {
+describe("a Codex helper's web_search", () => {
   it("searches in a session of its own and answers the cited pages between reader-data marks", async () => {
     const { requests, runtime } = await codexBackend((request, n) =>
       isSearch(request) ? { kind: "search" } : n === 1 ? { kind: "call" } : { kind: "done" },
     );
-    const { spec, session, events, cwd } = await crewmate(runtime, CODEX);
+    const { spec, session, events, cwd } = await helper(runtime, CODEX);
     expect(spec.instructions.base).toContain("search with your `web_search` tool");
 
     await session.prompt("Find the Electron docs page for showInactive.");
 
     expect(requests.map(isSearch)).toEqual([false, true, false]);
     const [first, search, last] = requests as [Request, Request, Request];
-    // The crewmate's own requests are Pi's as before: no hosted tool, the model's choice of tool.
+    // The helper's own requests are Pi's as before: no hosted tool, the model's choice of tool.
     for (const own of [first, last]) {
       expect(own.tool_choice).toBe("auto");
       expect(textOf(own.tools ?? own.input)).not.toContain('"type":"web_search"');
@@ -312,7 +312,7 @@ describe("a Codex crewmate's web_search", () => {
     expect(textOf(search)).not.toContain(cwd);
     expect(textOf(search)).not.toContain("Find the Electron docs page");
 
-    // What the crewmate read back: the cited pages first, then the one only listed.
+    // What the helper read back: the cited pages first, then the one only listed.
     const output = (last.input as { type: string; output?: unknown }[]).find(
       (item) => item.type === "function_call_output",
     );
@@ -359,12 +359,12 @@ describe("a Codex crewmate's web_search", () => {
     expect(actionText(call, "/work/task-1")).toBe(`Searched the web for "${QUERY}"`);
   });
 
-  /** The crewmate's turn around one search, and what its next request read back. */
+  /** The helper's turn around one search, and what its next request read back. */
   async function searchedTurn(search: Reply) {
     const { requests, runtime } = await codexBackend((request, n) =>
       isSearch(request) ? search : n === 1 ? { kind: "call" } : { kind: "done" },
     );
-    const { session, events } = await crewmate(runtime, CODEX);
+    const { session, events } = await helper(runtime, CODEX);
     await session.prompt("Find the Electron docs page for showInactive.");
     const last = requests.at(-1) as Request;
     const output = (last.input as { type: string; output?: unknown }[]).find(
@@ -396,10 +396,10 @@ describe("a Codex crewmate's web_search", () => {
     expect(ended).toMatchObject({ isError: true });
   });
 
-  it("is not given to a crewmate on another Pi provider", async () => {
+  it("is not given to a helper on another Pi provider", async () => {
     const { requests, runtime } = await codexBackend(() => ({ kind: "done" }));
     const grok = runtime.getModels("xai")[0];
-    const { session } = await crewmate(runtime, { provider: "xai", id: String(grok?.id) });
+    const { session } = await helper(runtime, { provider: "xai", id: String(grok?.id) });
     await session.prompt("Find the Electron docs page for showInactive.").catch(() => {});
     expect(requests.length).toBeGreaterThan(0);
     const sent = textOf(requests[0]);
@@ -420,8 +420,8 @@ describe("a Codex crewmate's web_search", () => {
 
 /**
  * Formal verification (property test, a seeded loop): every search request
- * carries the crewmate's query as its only user words, under the fixed
- * search instruction, and none of the crewmate's working-copy path.
+ * carries the helper's query as its only user words, under the fixed
+ * search instruction, and none of the helper's working-copy path.
  */
 describe("what a search request carries", () => {
   function seeded(seed: number) {

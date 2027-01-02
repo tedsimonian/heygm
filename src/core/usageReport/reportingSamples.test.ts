@@ -62,7 +62,7 @@ describe("the managed Claude Code settings samples", () => {
   });
 });
 
-/** One realistic event of each audit kind, as the crew's browser, integrations and shells hear them. */
+/** One realistic event of each audit kind, as the studio's browser, integrations and shells hear them. */
 const AUDIT_BODIES: { [Name in AuditBody["name"]]: Extract<AuditBody, { name: Name }> } = {
   "browser.page": {
     name: "browser.page",
@@ -85,7 +85,7 @@ const AUDIT_BODIES: { [Name in AuditBody["name"]]: Extract<AuditBody, { name: Na
     action: "create_issue",
     effect: "sends",
     caller: "task",
-    approval: "captain-once",
+    approval: "person-once",
     outcome: "ran",
     input: { title: "Broken link on the pricing page" },
   },
@@ -135,7 +135,7 @@ describe("the collector sample", () => {
       id: `audit-${index}`,
       at: Date.UTC(2026, 11, 10, 17, 0),
       task: { id: "t1", key: "ACME-12" },
-      role: "crewmate",
+      role: "helper",
       harness: "pi",
     }));
     const sent = bodyNames(
@@ -153,7 +153,7 @@ describe("the collector sample", () => {
   it("keeps errors out of the SIEM's pipeline", () => {
     const errors = bodyNames(
       orgErrorBodies(
-        [{ source: "turn", kind: "rate_limit", message: "Too many requests", role: "crewmate" }],
+        [{ source: "turn", kind: "rate_limit", message: "Too many requests", role: "helper" }],
         {
           resource: {},
           person: {},

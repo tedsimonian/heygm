@@ -15,7 +15,7 @@ export type DrawnCase = {
   /** Whether a picture of the page shows that text, or may. */
   drawn: boolean;
   html: string;
-  /** What the crewmate types itself into the page's Name field before it asks for the picture. */
+  /** What the helper types itself into the page's Name field before it asks for the picture. */
   types?: string;
 };
 
@@ -129,7 +129,7 @@ const NOT_DRAWN: Record<string, (field: Field) => string> = {
 /** A frame's own document does not say that the frame is out of sight, so these refuse as if drawn. */
 const TAKEN_AS_DRAWN = new Set(["invisible", "transparent"]);
 
-/** Drawn, hidden from readers and never typed: a picture of these is the crewmate's to take. */
+/** Drawn, hidden from readers and never typed: a picture of these is the helper's to take. */
 const UNTYPED: Record<string, string> = {
   "an empty field with a hint": '<input placeholder="Card number"><textarea></textarea>',
   "a key among a list's other options": `<select><option selected>One<option>${SHAPED_KEY}</select>`,
@@ -187,7 +187,7 @@ export function drawnCases(): DrawnCase[] {
     drawn: true,
     html: `<p>API key</p>${framed("", elsewhere(HIDDEN, `<p>${LABELLED_KEY}</p>`))}<p>Keep it</p><p>safe</p>`,
   });
-  // Text the crewmate typed itself is no reason to refuse, but it may be the label that tells a key.
+  // Text the helper typed itself is no reason to refuse, but it may be the label that tells a key.
   const hiddenKey = `<p>${LABELLED_KEY}</p>`;
   const named = '<input aria-label="Name">';
   for (const [field, html, types] of [

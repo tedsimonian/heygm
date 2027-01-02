@@ -5,7 +5,7 @@ import { type CardsListEntry, cardsListText } from "../prompts/liveVoiceCall";
 /**
  * The cards a call's voice can bring up (docs/live-voice/cards-list.md):
  * every open card and every row of an automation card, as the home's one
- * place reader (`inf:cards:places`) places them, with each card's task.
+ * place reader (`gm:cards:places`) places them, with each card's task.
  * A closed or ended card is not one of them.
  */
 export type CallCard = {
@@ -13,7 +13,7 @@ export type CallCard = {
   title: string;
   /** Its task's title. */
   task?: string;
-  /** Its task's key, such as INF-16330. */
+  /** Its task's key, such as an earlier task. */
   key?: string;
   place: CardPlace;
 };

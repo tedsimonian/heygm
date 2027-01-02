@@ -3,7 +3,7 @@ import { STARTER_SLOTS } from "../../../src/shared/modelSlots.ts";
 
 /**
  * The Gemini models one Antigravity sign-in serves after `AntigravityOffers`
- * leaves out Orchestrator pairings (INF-9508).
+ * leaves out Orchestrator pairings (HGM-9508).
  */
 export const ANTIGRAVITY_OFFERED: AccountModels = {
   accountId: "acct-antigravity",

@@ -71,14 +71,14 @@ function answerIntelligence(bridge: ReturnType<typeof fakeBridge>) {
     byName: [],
     usingDefaults: true,
   };
-  bridge.answer("inf:accounts:list", accounts);
-  bridge.answer("inf:quota:snapshot", snapshot);
+  bridge.answer("gm:accounts:list", accounts);
+  bridge.answer("gm:quota:snapshot", snapshot);
   // Opening Subscriptions asks the home for any allowance read only on a press; it has none new.
-  bridge.answer("inf:quota:opened", snapshot);
-  bridge.answer("inf:models:available", pool);
-  bridge.answer("inf:models:slots", slots);
-  bridge.answer("inf:models:slots:reset", slots);
-  bridge.answer("inf:settings:firstmate-model:get", null);
+  bridge.answer("gm:quota:opened", snapshot);
+  bridge.answer("gm:models:available", pool);
+  bridge.answer("gm:models:slots", slots);
+  bridge.answer("gm:models:slots:reset", slots);
+  bridge.answer("gm:settings:gm-model:get", null);
 }
 
 test("Cancel backs out of Reset to starting levels without resetting, by pointer and by keys", async () => {
@@ -111,7 +111,7 @@ test("Cancel backs out of Reset to starting levels without resetting, by pointer
   expect(cancel.query()).toBeNull();
   expect(note.query()).toBeNull();
   expect(document.activeElement).toBe(resetElement);
-  expect(bridge.requests("inf:models:slots:reset")).toEqual([]);
+  expect(bridge.requests("gm:models:slots:reset")).toEqual([]);
 
   // Section: the keyboard arms it, reaches Cancel with Tab, and gets focus back on the reset.
   resetElement.focus();
@@ -124,12 +124,12 @@ test("Cancel backs out of Reset to starting levels without resetting, by pointer
   expect(cancel.query()).toBeNull();
   expect(document.activeElement).toBe(resetElement);
   expect(resetElement.matches(":focus-visible")).toBe(true);
-  expect(bridge.requests("inf:models:slots:reset")).toEqual([]);
+  expect(bridge.requests("gm:models:slots:reset")).toEqual([]);
 
   // Section: Confirm reset still resets, once.
   await userEvent.click(reset);
   await userEvent.click(confirm);
-  await expect.poll(() => bridge.requests("inf:models:slots:reset")).toEqual([[]]);
+  await expect.poll(() => bridge.requests("gm:models:slots:reset")).toEqual([[]]);
   await expect.element(reset).toBeVisible();
   expect(cancel.query()).toBeNull();
 

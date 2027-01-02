@@ -13,7 +13,7 @@ vi.mock("../../src/panels/now/panel.css", () => ({ default: "" }));
 
 /**
  * A task's parts count, and its chevron where its parts list under it, never
- * covers the words before it on its Tasks row (the captain's report: the
+ * covers the words before it on its Tasks row (the person's report: the
  * count drew over the row's words). The row keeps room for the control, and
  * keeps it when the control changes: a count that gains its chevron, a row
  * first drawn while the panel was not shown, and a count that grows.
@@ -21,7 +21,7 @@ vi.mock("../../src/panels/now/panel.css", () => ({ default: "" }));
 
 const project: PanelProject = {
   id: "p1",
-  key: "INF",
+  key: "HGM",
   name: "heygm",
   repo: { name: "heygm" },
   archived: false,
@@ -31,7 +31,7 @@ const project: PanelProject = {
 function task(overrides: Partial<PanelTaskRow>): PanelTaskRow {
   return {
     id: "parent",
-    key: "INF-2271",
+    key: "HGM-2271",
     projectId: "p1",
     parentId: null,
     kind: "work",
@@ -62,7 +62,7 @@ function task(overrides: Partial<PanelTaskRow>): PanelTaskRow {
 
 const part = task({
   id: "part",
-  key: "INF-5646",
+  key: "HGM-5646",
   parentId: "parent",
   title: "pnpm dev 3: hand the folder back",
   children: { total: 0, closed: 0 },

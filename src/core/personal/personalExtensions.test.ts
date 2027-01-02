@@ -47,7 +47,7 @@ describe("PersonalExtensions", () => {
     h.write("tokens/panel.tsx", PANEL);
     h.write(
       "tokens/server.ts",
-      'import type { ServerContext } from "@firstmate/contracts";\nexport const actions = { count: (input: unknown, context: ServerContext) => context.sql("SELECT COUNT(*) AS n FROM v_usage_v1", [input as number]) };',
+      'import type { ServerContext } from "@gm/contracts";\nexport const actions = { count: (input: unknown, context: ServerContext) => context.sql("SELECT COUNT(*) AS n FROM v_usage_v1", [input as number]) };',
     );
     h.write("newer/manifest.json", JSON.stringify({ title: "Newer", sql: ["v_usage_v2"] }));
     h.write("newer/panel.tsx", PANEL);
@@ -125,7 +125,7 @@ describe("PersonalExtensions", () => {
     }
   });
 
-  // INF-14551's review: the panels saved before several accounts keep their
+  // A review: the panels saved before several accounts keep their
   // connection, so the start hands each loaded panel's grants to be tied once.
   it("hands the panels loaded at its start, with their integration grants, to be tied as saved ones", async () => {
     const h = await harness();
@@ -177,7 +177,7 @@ describe("PersonalExtensions", () => {
         server: null,
         error: null,
       });
-      // Drawn in a frame (INF-2205 piece C): the view names a version only.
+      // Drawn in a frame: the view names a version only.
       expect(prs?.panel).toBeNull();
       expect(prs?.frame?.version).toMatch(/^[0-9a-f]{16}$/);
       expect(snapshot.extensions[0]).toMatchObject({
@@ -191,13 +191,13 @@ describe("PersonalExtensions", () => {
 
       h.pushes.length = 0;
       h.store.set("prs", "items", [1]);
-      expect(h.pushes.map((p) => p.channel)).toEqual(["inf:plugins:db", "inf:plugins:personal"]);
+      expect(h.pushes.map((p) => p.channel)).toEqual(["gm:plugins:db", "gm:plugins:personal"]);
       expect(h.pushes[0]?.payload).toEqual({ extensionId: "prs", key: "items" });
       expect(service.snapshot().extensions[1]?.present).toBe(true);
       h.pushes.length = 0;
       h.store.set("prs", "other", "x");
       // A key the presence rule does not read changes nothing on the snapshot.
-      expect(h.pushes.map((p) => p.channel)).toEqual(["inf:plugins:db"]);
+      expect(h.pushes.map((p) => p.channel)).toEqual(["gm:plugins:db"]);
       h.store.set("prs", "items", []);
       expect(service.snapshot().extensions[1]?.present).toBe(false);
     } finally {
@@ -233,7 +233,7 @@ describe("PersonalExtensions", () => {
   });
 
   it("finds a panel whose manifest.json is not JSON, and names the manifest's error on it", async () => {
-    // INF-1055: the entry file makes the panel, whatever its manifest holds.
+    // The entry file makes the panel, whatever its manifest holds.
     const h = await harness();
     h.write("clock/panel.tsx", PANEL);
     h.write("clock/manifest.json", "{ not json");
@@ -254,7 +254,7 @@ describe("PersonalExtensions", () => {
     h.write(
       "meter/server.ts",
       [
-        'import type { ServerModule } from "@firstmate/contracts";',
+        'import type { ServerModule } from "@gm/contracts";',
         "export const actions: ServerModule['actions'] = {",
         "  fill: async (input, context) => { await context.db.set('items', input as never); return 'filled'; },",
         "  boom: () => { throw new Error('no'); },",
@@ -322,7 +322,7 @@ describe("PersonalExtensions", () => {
       h.pushes.length = 0;
       h.tasks.close("t-1", { status: "done", reason: "finished", actor: "host" });
       expect(service.snapshot().extensions[0]?.running).toBe(false);
-      expect(h.pushes.some((p) => p.channel === "inf:plugins:personal")).toBe(true);
+      expect(h.pushes.some((p) => p.channel === "gm:plugins:personal")).toBe(true);
 
       h.write("clock/panel.tsx", `${PANEL}\n// edited`);
       await service.refresh();
@@ -339,7 +339,7 @@ describe("PersonalExtensions", () => {
       service.dispose();
     }
   });
-  // INF-2205 piece B, the captain's "Update affected panel code, leaving saved
+  // The person's "Update affected panel code, leaving saved
   // data unchanged": a module written for the store that answered at once is
   // refused before it runs, never run with answers it would misread.
   it("refuses a server.ts written for the earlier panel API before any of it runs", async () => {
@@ -364,10 +364,10 @@ describe("PersonalExtensions", () => {
     }
   });
 
-  // INF-2470, the captain's "Approve and build" on direction A with "Start the
+  // The person's "Approve and build" on direction A with "Start the
   // update at once": a refused panel carries the typed fact the window and
-  // the first mate read, the log says so once per code version, Update panel
-  // tells the first mate once, and fixed files clear it with no Retry.
+  // the GM read, the log says so once per code version, Update panel
+  // tells the GM once, and fixed files clear it with no Retry.
   it("pauses a panel written for the earlier panel API, asks its update once, and runs it once fixed", async () => {
     const h = await harness();
     const logs: string[] = [];
@@ -439,10 +439,10 @@ describe("PersonalExtensions", () => {
     }
   });
 
-  // INF-3307 audit: an update that never lands - its build ends with the
+  // An earlier task audit: an update that never lands - its build ends with the
   // panel still on the earlier API - must not leave Update panel pressed for
-  // the rest of the run; the captain can ask again.
-  it("INF-3307 audit: lets the captain ask again once the update's build ends with the panel still paused", async () => {
+  // the rest of the run; the person can ask again.
+  it("HGM-3307 audit: lets the person ask again once the update's build ends with the panel still paused", async () => {
     const h = await harness();
     const asks: unknown[] = [];
     const older =
@@ -481,9 +481,9 @@ describe("PersonalExtensions", () => {
     }
   });
 
-  // INF-2205 piece B, the captain's "Stop only the identified panel; keep the
+  // The person's "Stop only the identified panel; keep the
   // broad fallback": the stop holds across a restart and a new version until
-  // the captain's Retry, and the panel's data stays.
+  // the person's Retry, and the panel's data stays.
   it("stops a server that holds its loop, keeps it stopped across a restart and an edit, and Retry starts it", async () => {
     const h = await harness({ silenceMs: 1_500 });
     h.write("spin/manifest.json", JSON.stringify({ api: 2, title: "Spin" }));
@@ -533,7 +533,7 @@ describe("PersonalExtensions", () => {
     // measured run is 3 s (docs/test-cohorts.md, "Budgets").
   }, 15_000);
 
-  // #1519, reproduced in INF-13555: a Linux scope stop ended both panels'
+  // #1519, reproduced in an earlier task: a Linux scope stop ended both panels'
   // processes before the app's quit reached them, and after the relaunch
   // their background work waited for Retry. An exit holds for its launch only.
   it("starts a panel whose process ended again on the next launch, with its background work", async () => {
@@ -625,10 +625,10 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
   });
 
   it("commits lesson turns that end together one after another, none failing on git's lock", async () => {
-    // INF-539: a choice the captain made while a lesson turn was finishing
+    // A choice the person made while a lesson turn was finishing
     // started the next turn as the last one's commit ran. The two commits
     // raced for git's index lock, one failed on `index.lock: File exists`,
-    // and the first mate was woken about a lesson with nothing wrong.
+    // and the GM was woken about a lesson with nothing wrong.
     const h = await harness();
     const service = await PersonalExtensions.start({ ...h, watch: false });
     const progress = (round: number) =>
@@ -652,7 +652,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
   });
 
   it("leaves lesson files alone in a live build: no manifest written, nothing touched, no committed copy", async () => {
-    // INF-1055: only a folder holding panel.tsx or server.ts is a panel.
+    // Only a folder holding panel.tsx or server.ts is a panel.
     const h = await harness();
     seedTask(h.tasks, { id: "t-lesson", title: "Chess", status: "running" });
     const service = await PersonalExtensions.start({ ...h, watch: false });
@@ -741,7 +741,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
   });
 
   it("credits a panel only to the live task whose turn changed it, with a second task live", async () => {
-    // INF-7603's reported steps: a committed panel, two live tasks, task A
+    // A reported steps: a committed panel, two live tasks, task A
     // revising the panel while task B works elsewhere, their turns ending in
     // turn. Neither a reconcile nor B's turn commit may credit B with A's edits.
     const h = await harness();
@@ -803,7 +803,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
   });
 
   it("credits a second live task that revises a panel an open, idle task built", async () => {
-    // The INF-7603 fix's review: task A's committed stamp stays in the
+    // The earlier task fix's review: task A's committed stamp stays in the
     // manifest while A waits open, and B's revision must still be B's.
     const h = await harness();
     seedTask(h.tasks, { id: "t-a", title: "Task A built the clock", status: "idle" });
@@ -903,8 +903,8 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
     }
   });
 
-  // Outside issue #318: a panel whose crewmate finished its work and waits
-  // on the captain (the task still active, its session over) was refused as
+  // Outside issue #318: a panel whose helper finished its work and waits
+  // on the person (the task still active, its session over) was refused as
   // "still being built". Only a live session building it refuses.
   it("removes a panel whose building task finished its work and waits, with no live session", async () => {
     const h = await harness();
@@ -947,9 +947,9 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
     }
   });
 
-  // Formal verification, rule 1 (the captain's report that a panel could
+  // Formal verification, rule 1 (the person's report that a panel could
   // not be removed, and outside issue #318): a removal is refused exactly
-  // while a live crewmate session is building that panel, and otherwise
+  // while a live helper session is building that panel, and otherwise
   // removes. Bounded over the panel's own task's states, whether its
   // session is live, another task's session, and whether the panel has
   // changes no turn has committed yet.
@@ -1026,7 +1026,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
 
 /**
  * A build runs apart from the rails (docs/personal-panels.md, "Built
- * apart"): while a crewmate is building an extension, the rails keep its
+ * apart"): while a helper is building an extension, the rails keep its
  * last commit - the same version, the same server module, the same store -
  * and the working files run as a draft with a store and server of their
  * own; the report's commit swaps the new version in and the draft goes.
@@ -1034,7 +1034,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
 describe("PersonalExtensions builds apart from the rails", () => {
   const SERVER = (word: string) =>
     [
-      'import type { ServerModule } from "@firstmate/contracts";',
+      'import type { ServerModule } from "@gm/contracts";',
       `export const actions: ServerModule["actions"] = { word: () => "${word}" };`,
       "",
     ].join("\n");
@@ -1086,7 +1086,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         draft: true,
       });
       expect(h.pushes).toContainEqual({
-        channel: "inf:plugins:db",
+        channel: "gm:plugins:db",
         payload: { extensionId: "clock", key: "note", draft: true },
       });
       expect(h.store.get("clock", "note")).toBe("the user's");
@@ -1102,7 +1102,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
       const draftVersion = service.snapshot().drafts?.[0]?.frame?.version;
       // Every push while the build went on drew the rails' panel as it was.
       const railVersions = h.pushes
-        .filter((push) => push.channel === "inf:plugins:personal")
+        .filter((push) => push.channel === "gm:plugins:personal")
         .map((push) => (push.payload as PersonalSnapshot).extensions[0]?.frame?.version);
       expect(new Set(railVersions)).toEqual(new Set([before?.frame?.version]));
 
@@ -1117,7 +1117,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         ok: false,
         error: '"clock" is not being built right now',
       });
-      // The build's store went with it; the panel's own is as the captain left it.
+      // The build's store went with it; the panel's own is as the person left it.
       expect(h.store.get("clock", "note")).toBe("the user's");
       expect(h.store.slices()).toEqual(["clock"]);
       expect(() =>
@@ -1130,7 +1130,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         }),
       ).toThrow(/not being built/);
       const lastRail = h.pushes
-        .filter((push) => push.channel === "inf:plugins:personal")
+        .filter((push) => push.channel === "gm:plugins:personal")
         .map((push) => (push.payload as PersonalSnapshot).extensions[0]?.frame?.version);
       expect(lastRail.at(-1)).toBe(draftVersion);
     } finally {
@@ -1220,13 +1220,13 @@ describe("PersonalExtensions builds apart from the rails", () => {
 });
 
 /**
- * A build placed on the captain's own rail (INF-607, docs/personal-panels.md
- * "Placed on the rail"): the crewmate's `place_panel` puts its working
+ * A build placed on the person's own rail (docs/personal-panels.md
+ * "Placed on the rail"): the helper's `place_panel` puts its working
  * files where its last commit was, the answer is the window's own word,
  * and the capture photographs the docked panel. The window here is a stand-in
  * that answers every snapshot it is pushed the way the real one does
  * (src/renderer/src/plugins/panelMounts.ts): the app's own Activity drawn,
- * and each panel of the captain's with the state the test gives.
+ * and each panel of the person's with the state the test gives.
  */
 describe("PersonalExtensions places a build on the rail", () => {
   type WindowWord = { state: PanelMountState; why: string | null; away?: RailsAway };
@@ -1277,7 +1277,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "gm:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       capture: {
         capturePanel: async (input) => {
@@ -1345,10 +1345,9 @@ describe("PersonalExtensions places a build on the rail", () => {
   it("answers the window's refusal, never photographs the app's panel holding its id, and takes the placed version back at the task's end", async () => {
     const h = await harness();
     seedTask(h.tasks, { id: "t-live", title: "Change my activity panel", status: "running" });
-    // The captain's own panel named after the app's Activity: the one
+    // The person's own panel named after the app's Activity: the one
     // refusal a rail still makes (PR #187), in the window's words.
-    const why =
-      'side-panel: "activity" from "personal-activity" is already registered by "firstmate"';
+    const why = 'side-panel: "activity" from "personal-activity" is already registered by "gm"';
     const window = windowFor(() => ({ state: "refused", why }));
     const captureCalls: string[] = [];
     const service = await PersonalExtensions.start({
@@ -1357,7 +1356,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "gm:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       // The rail holds the app's Activity under that id, which the window
       // would photograph if it were asked.
@@ -1401,8 +1400,8 @@ describe("PersonalExtensions places a build on the rail", () => {
   });
 
   it("says where a short rail put a placed panel: folded for room, or gathered into More with no picture to take", async () => {
-    // INF-711: a panel the rail folded or gathered is built and on the
-    // captain's rail; the crewmate hears where it sits, never "drawn".
+    // A panel the rail folded or gathered is built and on the
+    // person's rail; the helper hears where it sits, never "drawn".
     const h = await harness();
     seedTask(h.tasks, { id: "t-short", title: "Build a clock", status: "running" });
     let word: WindowWord = { state: "folded", why: null };
@@ -1413,7 +1412,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "gm:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       // The window has no box for a panel gathered into More, as for any
       // panel it does not show.
@@ -1457,7 +1456,7 @@ describe("PersonalExtensions places a build on the rail", () => {
   }, 10_000);
 
   it("says when the rails are folded away or Settings is open, beside a drawn panel's photo", async () => {
-    // INF-6925's finding 2: a placed panel's photos were refused in words
+    // A placed panel's photos were refused in words
     // that also said it was drawn. Folded away for a card or behind
     // Settings (outside request #2080), the panel keeps its box and is
     // photographed.
@@ -1471,7 +1470,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "gm:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       capture: {
         capturePanel: async () => ({
@@ -1572,7 +1571,7 @@ describe("PersonalExtensions and the host-owned switch (Step 5)", () => {
 
       h.pushes.length = 0;
       await service.setEnabled(false);
-      expect(h.pushes).toEqual([{ channel: "inf:plugins:personal", payload: { extensions: [] } }]);
+      expect(h.pushes).toEqual([{ channel: "gm:plugins:personal", payload: { extensions: [] } }]);
       expect(service.isEnabled).toBe(false);
       expect(service.snapshot()).toEqual({ extensions: [] });
       // The server module is gone, not merely hidden: its action is
@@ -1605,7 +1604,7 @@ describe("PersonalExtensions and the host-owned switch (Step 5)", () => {
     try {
       h.pushes.length = 0;
       await service.refresh();
-      expect(h.pushes.filter((p) => p.channel === "inf:plugins:personal")).toEqual([]);
+      expect(h.pushes.filter((p) => p.channel === "gm:plugins:personal")).toEqual([]);
     } finally {
       service.dispose();
       rmSync(join(h.workspaceDir, ".."), { recursive: true, force: true });
@@ -1660,7 +1659,7 @@ describe("PersonalExtensions and the host-owned switch (Step 5)", () => {
       expect(service.snapshot()).toEqual({ extensions: [] });
       expect(existsSync(join(h.workspaceDir, "AGENTS.md"))).toBe(false);
       expect(existsSync(h.cacheRoot)).toBe(false);
-      // The two crewmate-facing checks say why rather than answering blankly.
+      // The two helper-facing checks say why rather than answering blankly.
       expect(await service.lint("prs")).toContain("turned off right now");
       expect(await service.capture("prs", "task-1")).toMatchObject({
         ok: false,
@@ -1679,7 +1678,7 @@ describe("PersonalExtensions and the host-owned switch (Step 5)", () => {
 });
 
 describe("PersonalExtensions shows a runbook's panels", () => {
-  // The captain's ask that runbooks can include panels (docs/runbooks.md,
+  // The person's ask that runbooks can include panels (docs/runbooks.md,
   // "Panels"): a runbook that is on shows the panels its manifest lists, with
   // the grants its source allows, and they go when it is turned off.
   it("mounts an on runbook's panels under its name, lets your own panel keep its id, and mounts nothing unagreed or with code", async () => {

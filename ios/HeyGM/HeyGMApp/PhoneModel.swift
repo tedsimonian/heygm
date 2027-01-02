@@ -4,7 +4,7 @@ import Network
 import Observation
 import UIKit
 
-/// INF-1183: joining a home by its address, one step at a time on its sheet.
+/// Joining a home by its address, one step at a time on its sheet.
 struct AddressJoin: Equatable {
     enum Step: Equatable {
         /// Signing in and asking the home for a link.
@@ -19,7 +19,7 @@ struct AddressJoin: Equatable {
     let address: SSHAddress
     var step: Step
     var problem: String?
-    /// INF-3307 row 13: this attempt, apart from a later one at the same or another address. A sign-in's answer
+    /// This attempt, apart from a later one at the same or another address. A sign-in's answer
     /// lands only on the attempt that asked, so a cancelled one can never put its key on the next sheet.
     let attempt = UUID()
 }
@@ -33,17 +33,17 @@ struct AddressJoin: Equatable {
     var shown: ReadOnlySession? { connection ?? sample }
     /// This phone's Secrets approvals with the joined computer.
     var secrets: PhoneSecrets?
-    /// INF-3454's phone part: Google's row in Settings → Integrations, for the computer this phone controls.
+    /// An earlier task's phone part: Google's row in Settings → Integrations, for the computer this phone controls.
     var google: PhoneGoogle?
-    /// INF-3563: the computer's own Settings pages, for the computer this phone controls.
+    /// The computer's own Settings pages, for the computer this phone controls.
     var settings: PhoneSettings?
-    /// INF-4794: card pushes, or nil in an isolated phone check that did not ask for them (`PhonePushes.live`).
+    /// Card pushes, or nil in an isolated phone check that did not ask for them (`PhonePushes.live`).
     var pushes: PhonePushes? { didSet { keptPushes() } }
-    /// INF-7417: the app's slot of the Home Screen widget's record.
+    /// The app's slot of the Home Screen widget's record.
     let glance = PhoneGlanceWriter()
-    /// INF-9620 part 2: embedded Tailscale device for reaching the computer when direct saved addresses do not answer.
+    /// Embedded Tailscale device for reaching the computer when direct saved addresses do not answer.
     let tailscale = PhoneTailscaleRuntime.makeController()
-    /// INF-9678 f2: last join link with a Tailscale address that failed before preflight answered while Tailscale was off.
+    /// An earlier task f2: last join link with a Tailscale address that failed before preflight answered while Tailscale was off.
     private var failedTailscaleJoinLink: JoinLink?
     /// In-app Tailscale sign-in URL presented from the first-join failure banner when turning on Tailscale.
     var tailscaleJoinSignInURL: URL?
@@ -60,11 +60,11 @@ struct AddressJoin: Equatable {
     var removed = false
     let nearby = NearbyMacs()
     var addressJoin: AddressJoin?
-    /// INF-5265, the captain's approved plan on INF-5264 (docs/ios.md, "Several computers"): every computer this phone
+    /// The person's approved plan on an earlier task (docs/ios.md, "Several computers"): every computer this phone
     /// joined, the shown one first. One shows at a time.
     private(set) var kept = PhoneKeptMacs()
     /// Whether each other kept computer answered the phone's last look, by pin; none while a look is under way. The
-    /// captain's pick, Stay: the list marks a computer that answers, and the phone never switches by itself.
+    /// person's pick, Stay: the list marks a computer that answers, and the phone never switches by itself.
     private(set) var answering: [String: Bool] = [:]
     @ObservationIgnored private var looking: Task<Void, Never>?
     @ObservationIgnored private weak var leavingSession: ReadOnlySession?
@@ -82,14 +82,14 @@ struct AddressJoin: Equatable {
     private var joining: Task<Void, Never>?
     private var foreground = false
     private var backgroundTime = UIBackgroundTaskIdentifier.invalid
-    /// INF-2157: a change of network looks again, as a reopen does, rather than waiting on a quiet connection.
+    /// A change of network looks again, as a reopen does, rather than waiting on a quiet connection.
     @ObservationIgnored private let network = NWPathMonitor()
     @ObservationIgnored private var networkSeen: String?
-    /// INF-2668: a path changes several times as Wi-Fi and cellular trade places, so it looks again once the path
+    /// A path changes several times as Wi-Fi and cellular trade places, so it looks again once the path
     /// has kept still for `networkSettle`.
     @ObservationIgnored private var networkSettling: Task<Void, Never>?
     static let networkSettle: Duration = .seconds(1)
-    /// INF-2631: the app's start is noted once a run, on the first time it comes to the front.
+    /// The app's start is noted once a run, on the first time it comes to the front.
     @ObservationIgnored private var launched = false
     /// What this phone's usage events say of it: its kind and its own version (docs/sharing.md, "A phone's events").
     private static var usage: PhoneUsage? {
@@ -130,7 +130,7 @@ struct AddressJoin: Equatable {
         standInNetwork()
     }
 
-    /// INF-5265's homes part: a test cannot change the simulator's own network, so in an isolated phone check the
+    /// An earlier task's homes part: a test cannot change the simulator's own network, so in an isolated phone check the
     /// part's simulator posts a system notification for the phone's path going and coming back
     /// (`HEYGM_TEST_NETWORK`, `phone-path`), which reaches `networkChanged` as the path monitor's would. A build
     /// for a device has none.
@@ -249,7 +249,7 @@ struct AddressJoin: Equatable {
         }
     }
 
-    /// INF-5265: a link proposes another computer while one is shown too; joining it keeps the one shown.
+    /// A link proposes another computer while one is shown too; joining it keeps the one shown.
     func propose(_ text: String) {
         guard !busy else { return }
         // A pasted download address says where the joining link is; any other text keeps JoinLink's own words.
@@ -456,7 +456,7 @@ struct AddressJoin: Equatable {
         try JSONEncoder().encode(homes).write(to: trustedURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 
-    /// Leaves the computer the sheet named. INF-5265: when another computer shows by the time the leave is answered,
+    /// Leaves the computer the sheet named. When another computer shows by the time the leave is answered,
     /// such as after a notification's tap, the one left is still forgotten, and the one shown stays.
     func leave(_ session: ReadOnlySession) async {
         guard connection === session else { return }
@@ -469,7 +469,7 @@ struct AddressJoin: Equatable {
         } catch { problem = error.localizedDescription }
     }
 
-    /// A local choice: no request to a Mac that may no longer exist, and no key rotation. INF-5265: it forgets the
+    /// A local choice: no request to a Mac that may no longer exist, and no key rotation. It forgets the
     /// computer named, the shown one when none is named; forgetting the shown one shows the kept computer shown most
     /// recently next.
     func forgetMac(_ pin: String? = nil) {
@@ -500,7 +500,7 @@ struct AddressJoin: Equatable {
         }
     }
 
-    /// INF-5265: shows another kept computer, as a tap on Your computer's page asks. The one shown before stays kept. True
+    /// Shows another kept computer, as a tap on Your computer's page asks. The one shown before stays kept. True
     /// once that computer shows.
     @discardableResult func show(_ pin: String) -> Bool {
         if kept.shown?.pin == pin { return true }
@@ -536,7 +536,7 @@ struct AddressJoin: Equatable {
         }
     }
 
-    /// INF-5265: looks at each other kept computer with the pinned check a join sends first, which opens no session,
+    /// Looks at each other kept computer with the pinned check a join sends first, which opens no session,
     /// and marks the ones that answer. The phone looks when it opens, when the network settles, and when the computer
     /// sheet opens.
     func lookAtOthers() {
@@ -574,7 +574,7 @@ struct AddressJoin: Equatable {
         if active {
             // The list is handed to the push record on each open, connected or not, so a refused write is tried again.
             endBackgroundTime(); _ = restore(); keptPushes(); tailscale.activate(); nearby.start(); connection?.start(); lookAtOthers()
-            // INF-2631: the app's start and each time it comes to the front, handed to the computer.
+            // The app's start and each time it comes to the front, handed to the computer.
             if !launched { launched = true; connection?.noteUsage(.launch) }
             connection?.noteUsage(.opened)
             if let pushes { Task { await pushes.opened() } }
@@ -583,7 +583,7 @@ struct AddressJoin: Equatable {
         else { nearby.stop(); connection?.call.left(); keepThroughBackgroundTime() }
     }
 
-    /// INF-1528: a short trip away keeps the connection, so the app comes back in reach. It stays open for the
+    /// A short trip away keeps the connection, so the app comes back in reach. It stays open for the
     /// background time iOS gives the app and closes when iOS ends that time, before the app is suspended.
     private func keepThroughBackgroundTime() {
         guard connection != nil, backgroundTime == .invalid else { return }
@@ -650,7 +650,7 @@ struct AddressJoin: Equatable {
                 // Not forgotten: the removed screen stays on this computer, and its Forget tries again.
                 problem = PhoneMessages.phoneModelForgetTryLeave(computer: session.mac.name); removed = true; return
             }
-            // INF-5265: while another computer is kept, it shows, and a line says this one removed the phone. The last
+            // While another computer is kept, it shows, and a line says this one removed the phone. The last
             // one lets go of its pushes now too, not only once the Removed screen's Forget is pressed.
             guard kept.shown != nil else { removed = true; forgotPushes(pin); return }
             Task { @MainActor in
@@ -662,7 +662,7 @@ struct AddressJoin: Equatable {
         }
         session.onEmote = { emote in CharacterCues.reacted(emote) }
         session.onSceneSignal = { signal in CharacterCues.signal(signal) }
-        // INF-4794: each welcome hands the computer this phone's push registration, or null while notifications are off.
+        // Each welcome hands the computer this phone's push registration, or null while notifications are off.
         session.onReached = { [weak self, weak session] in
             guard let self, let session, self.connection === session else { return }
             self.tailscaleReport.reached(
@@ -681,7 +681,7 @@ struct AddressJoin: Equatable {
             // The list again first, so a key a failed write left unkept is made before it is handed.
             self.keptPushes()
             Task {
-                // INF-5265: a switch while this waited hands nothing to, and clears nothing for, the computer left.
+                // A switch while this waited hands nothing to, and clears nothing for, the computer left.
                 guard self.connection === session else { return }
                 await pushes.reached(computer: session.mac.pin, takesPushes: session.homeTakesPushes,
                                      takesWithdrawals: session.homeTakesWithdrawals) { registration in
@@ -701,7 +701,7 @@ struct AddressJoin: Equatable {
 
     func dismissRemoved() { forgetMac() }
 
-    /// A notification's tap: the card opens on Home once the joined computer's cards are read. INF-5265: a card from
+    /// A notification's tap: the card opens on Home once the joined computer's cards are read. A card from
     /// another kept computer shows that computer first, and opens only on that computer's own connection: a tap waits
     /// while a join is under way, the list is not read yet or the connection is still the one before, and a card from
     /// a computer no longer kept, or from no known computer, opens nowhere.
@@ -719,7 +719,7 @@ struct AddressJoin: Equatable {
         session.openCard(card)
     }
 
-    /// INF-5265: the kept computer a notification came from, read from the push record the list was handed to: the one
+    /// The kept computer a notification came from, read from the push record the list was handed to: the one
     /// it names, or the one kept before the phone kept a key per computer; nil when that computer is not kept, the list
     /// is not read yet or no computer is known. A tap and a notification shown in front both go by it.
     func keptOwner(_ named: String?) -> String? {
@@ -728,10 +728,10 @@ struct AddressJoin: Equatable {
         return computer
     }
 
-    /// INF-7417: a place a widget tap opens, until the workspace of its computer takes it.
+    /// A place a widget tap opens, until the workspace of its computer takes it.
     var glanceOpening: PhoneGlanceOpening?
 
-    /// INF-7417: a widget tap (docs/ios.md, "The Home Screen widget"). A waiting card opens as a notification's tap opens
+    /// A widget tap (docs/ios.md, "The Home Screen widget"). A waiting card opens as a notification's tap opens
     /// it; a working task shows its computer first, as a card does, and opens its record in Tasks; a task of a computer
     /// no longer kept, the message box and anywhere else open Home.
     func open(_ link: PhoneGlanceLink) {
@@ -753,7 +753,7 @@ struct AddressJoin: Equatable {
         glanceOpening = opening
     }
 
-    /// INF-7418: the session a Shortcuts action uses, the computer the app shows; nil when the phone shows none. An action
+    /// The session a Shortcuts action uses, the computer the app shows; nil when the phone shows none. An action
     /// can run while the app is in the background or not running, so its session starts then and stays for the
     /// background time iOS gives, as a short trip away keeps it (`keepThroughBackgroundTime`).
     func shortcutSession() -> ReadOnlySession? {
@@ -763,7 +763,7 @@ struct AddressJoin: Equatable {
         return session
     }
 
-    /// INF-7418: Check what's waiting's fresh facts, the record written from them as Home's own change writes it; nil
+    /// Check what's waiting's fresh facts, the record written from them as Home's own change writes it; nil
     /// when the computer shown does not answer within `PhoneShortcut.checkLimit`, and the action answers from the record.
     func shortcutGlance() async -> PhoneGlance? {
         guard let session = shortcutSession() else { return nil }

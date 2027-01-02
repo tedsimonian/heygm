@@ -15,7 +15,7 @@ import {
   validationCodeClearance,
 } from "./liveValidation";
 
-// INF-8125's goal: "Allow a narrowly reviewed diagnostic to gather evidence for an open review
+// An earlier task's goal: "Allow a narrowly reviewed diagnostic to gather evidence for an open review
 // finding without clearing that finding, weakening consent or allowing a merge." Its case was a
 // repaired phone test whose review kept a finding asking for a run against a misplaced fold.
 const head = "a".repeat(40);
@@ -145,7 +145,7 @@ const requested = (
 const start = (id: string) =>
   ({ kind: "effect-state", request: id, state: "started", evidence: "Begin." }) as const;
 
-describe("INF-8125: a diagnostic for an open finding", () => {
+describe("a diagnostic for an open finding", () => {
   it("starts under its kept yes while the finding and the code stay uncleared", () => {
     const open = reviewed(ran(planned()));
     const asked = requested(open, { ...breakPush, allowance: yes.card });
@@ -154,7 +154,7 @@ describe("INF-8125: a diagnostic for an open finding", () => {
     expect(started.permissions[0]).toMatchObject({ state: "started", yes: yes.card });
     expect(started.reviews.at(-1)).toMatchObject({ code: "findings", findings: [foldFinding] });
     expect(validationCodeClearance(started, head)).toBeUndefined();
-    expect(acceptedValidation(started, head)).toMatchObject({ ready: false, by: "crewmate" });
+    expect(acceptedValidation(started, head)).toMatchObject({ ready: false, by: "helper" });
   });
 
   it("clears no other effect under code findings, and no diagnostic past its finding", () => {
@@ -189,7 +189,7 @@ describe("INF-8125: a diagnostic for an open finding", () => {
     );
   });
 
-  it("asks the captain on a card, and a click after the finding left the review is stale", () => {
+  it("asks the person on a card, and a click after the finding left the review is stale", () => {
     const open = reviewed(planned());
     const cleared = reviewed(requested(open, breakPush, ctx));
     const bound = recordValidation(
@@ -209,18 +209,18 @@ describe("INF-8125: a diagnostic for an open finding", () => {
 });
 
 /**
- * The rules this property checks, from INF-8125's goal and docs/delivery-rigor.md, "Visible
+ * The rules this property checks, from an earlier task's goal and docs/delivery-rigor.md, "Visible
  * validation effects", in any order of runs, reviews, requests, card answers, starts and a yes
  * taken back:
  * 1. An effect starts only when the latest review of this version and its current evidence names
  *    it and either clears the code, or keeps as a finding that blocks the finding the effect is the
  *    diagnostic for.
- * 2. An effect starts only with the captain's yes click on its own card, or under a named yes that
+ * 2. An effect starts only with the person's yes click on its own card, or under a named yes that
  *    still stands when no card asked about it.
  * 3. While that latest review does not clear the code, code clearance, publication and accepted
  *    proof all stay closed.
  */
-describe("INF-8125: diagnostic clearance in any order of record operations", () => {
+describe("diagnostic clearance in any order of record operations", () => {
   // A seeded generator (mulberry32) keeps the committed run deterministic.
   function random(seed: number) {
     let a = seed >>> 0;
@@ -243,7 +243,7 @@ describe("INF-8125: diagnostic clearance in any order of record operations", () 
     ...["review", "request", "start"].flatMap((op) => [op, op, op]),
     ...["bind", "click"].flatMap((op) => [op, op]),
   ];
-  // The documented rule: a finding blocks when it is an error, a warning or asks the captain.
+  // The documented rule: a finding blocks when it is an error, a warning or asks the person.
   const blocks = (finding: ReviewFinding) =>
     finding.severity === "error" || finding.severity === "warning" || finding.action === "ask-user";
   type Seen = { code: string; findings: ReviewFinding[]; effects: string[]; revision: number };
@@ -251,7 +251,7 @@ describe("INF-8125: diagnostic clearance in any order of record operations", () 
   it("holds the three rules on every step", () => {
     const next = random(SEED);
     const pick = <T>(items: readonly T[]): T => items[Math.floor(next() * items.length)] as T;
-    const counts = { diagnosticStarts: 0, clearStarts: 0, captainStarts: 0, yesStarts: 0 };
+    const counts = { diagnosticStarts: 0, clearStarts: 0, personStarts: 0, yesStarts: 0 };
     for (let run = 0; run < CASES; run++) {
       let state = planned();
       let runs = 0;
@@ -338,11 +338,11 @@ describe("INF-8125: diagnostic clearance in any order of record operations", () 
               latest?.code === "clear" || diagnostic,
               "rule 1: code clear, or its finding kept",
             ).toBe(true);
-            const captain = clicked.get(id) === true;
+            const person = clicked.get(id) === true;
             const named = !bound.has(id) && request?.allowance === yes.card && keptYes;
-            expect(captain || named, "rule 2: a user's click or a standing yes").toBe(true);
+            expect(person || named, "rule 2: a user's click or a standing yes").toBe(true);
             counts[diagnostic ? "diagnosticStarts" : "clearStarts"]++;
-            counts[captain ? "captainStarts" : "yesStarts"]++;
+            counts[person ? "personStarts" : "yesStarts"]++;
           } else keptYes = !keptYes;
         } catch (caught) {
           if (!(caught instanceof Error) || !/refused|changed|ask again/.test(caught.message))

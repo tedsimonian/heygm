@@ -60,7 +60,7 @@ function kindCopy(kind: AccountView["kind"]): string {
 }
 
 /**
- * What a row with no window says. The three situations the captain has to be
+ * What a row with no window says. The three situations the person has to be
  * able to tell apart stay apart: we could not find out just now, the sign-in
  * itself needs redoing, and we simply have not read one yet. None of them is
  * ever rendered as a meter.
@@ -495,7 +495,7 @@ export function clockOf(at: number): string {
 
 export const DEVICE_SIGN_INS_WORDS = {
   own: (where: string) => m.settingsDevicesSignInsOwn({ where }),
-  /** It was asked and did not answer; `home` is the first mate's computer as the reader names it. */
+  /** It was asked and did not answer; `home` is the GM's computer as the reader names it. */
   unanswered: (who: string, home: string) => m.settingsDevicesSignInsUnanswered({ who, home }),
   get none() {
     return m.settingsDevicesSignInsNone();

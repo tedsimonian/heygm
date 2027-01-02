@@ -4,9 +4,9 @@ import { ForgeError } from "../../forge";
 /**
  * GitLab's gateway policy (`docs/forge.md`, "The gateway"): the GitHub
  * policy's rules in GitLab's paths. A read reaches whatever the key may
- * read (FI3-1571 piece 3: no read list). A write under the task's own
+ * read (no read list). A write under the task's own
  * project, named by its URL-encoded path, goes at once; any other waits on
- * the captain's click (piece 4). No write deletes a project itself: the
+ * the person's click (piece 4). No write deletes a project itself: the
  * app's GitHub sign-in cannot delete a repository, so neither does its
  * GitLab key.
  */

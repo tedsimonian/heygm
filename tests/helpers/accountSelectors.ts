@@ -9,7 +9,7 @@ import {
 } from "../../src/core/computers/accountChoice";
 import type { AccountFacts } from "../../src/core/computers/accountFacts";
 import { signInsNowOf } from "../../src/core/computers/deviceComputer";
-import type { AccountAttachment } from "../../src/core/orchestrator/crewSupervisorOptions";
+import type { AccountAttachment } from "../../src/core/orchestrator/studioSupervisorOptions";
 import type { AccountSelectorOptions } from "../../src/core/routing/accountRouter";
 import type { PoolChoice } from "../../src/core/routing/computerPool";
 
@@ -65,8 +65,8 @@ export function choiceOver(
 }
 
 /**
- * The account surface the crew consumes (`AccountAttachment`), as the home
- * wires it (`startHomeCrew`): a start or resume on a computer that runs work
+ * The account surface the studio consumes (`AccountAttachment`), as the home
+ * wires it (`startHomeStudio`): a start or resume on a computer that runs work
  * asks that computer's selector, one here asks this Mac's.
  */
 export function homeAttachment(selectors: AccountSelectors): AccountAttachment {

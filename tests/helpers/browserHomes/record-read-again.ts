@@ -10,7 +10,7 @@ const TASKS = [
 ] as const;
 
 /** The reads with arguments a record sends. */
-export const asked: HomeRead[] = TASKS.map(({ id }) => ["inf:tasks:detail", [id]]);
+export const asked: HomeRead[] = TASKS.map(({ id }) => ["gm:tasks:detail", [id]]);
 
 export default function seed(userDataDir: string): void {
   const db = openDatabase(userDataDir);

@@ -2,16 +2,16 @@ import type { BatchHold, OpenBatch } from "./batches.ts";
 
 /**
  * Who has a held batch's next step (docs/forge.md, "A held batch"), by the
- * facts the app holds: the crew while something moves the batch - its
- * recorded repair, or a batch of one's own crewmate, works or waits on
+ * facts the app holds: the studio while something moves the batch - its
+ * recorded repair, or a batch of one's own helper, works or waits on
  * something that ends by itself, a check of it still runs, or a declared fix
  * joins at the next pass - or a rerun declaration names every check the hold
- * names now; the captain while that repair's task waits on a card of theirs,
+ * names now; the person while that repair's task waits on a card of theirs,
  * or a setting where the project lives refuses the merge; a rule there; no
  * one while no repair is recorded or it closed; and `stalled` while a repair
  * is recorded but nothing moves the batch, which draws as no one. Each state
  * draws its own words in the Batches panel and Settings, and only the
- * captain's, no one's and stalled offer the by-hand answers first. The
+ * person's, no one's and stalled offer the by-hand answers first. The
  * Batches panel keeps a copy (`holdState` in its `words.ts`), since a panel
  * imports only its own files; a test holds the two equal.
  */
@@ -55,10 +55,10 @@ export type BatchHoldFacts = {
   reviewing: boolean;
   /**
    * The repair's task as the board lists it, or null before the board was
-   * read, when the app cannot say it stopped: its status, its crewmate's
+   * read, when the app cannot say it stopped: its status, its helper's
    * activity, whether it waits on something that ends by itself (`waiting`:
    * a watched run or checks, background work, another task, a scheduled
-   * continuation or an allowance reset, never the captain's decision or
+   * continuation or an allowance reset, never the person's decision or
    * Start), the card it waits on and whether that card merges, which for a
    * repair is its fix waiting for approval. The board lists every open
    * task, so a repair it no longer lists reads as closed.
@@ -92,7 +92,7 @@ export function batchHoldState(facts: BatchHoldFacts): BatchHoldState {
   return repair.own ? "own" : "repairing";
 }
 
-/** The standing waits on a task's board row that end by themselves, so its crewmate is waiting, not stopped. */
+/** The standing waits on a task's board row that end by themselves, so its helper is waiting, not stopped. */
 export function waitsByItself(waits: readonly { kind: string }[] | undefined): boolean {
   return (waits ?? []).some((wait) => wait.kind !== "decision" && wait.kind !== "backlog");
 }
@@ -169,8 +169,8 @@ export function batchHoldFactsOf(
   };
 }
 
-/** Whether the crew has a held batch's next step: nothing is asked of the captain. */
-export function crewHolds(state: BatchHoldState): boolean {
+/** Whether the studio has a held batch's next step: nothing is asked of the person. */
+export function studioHolds(state: BatchHoldState): boolean {
   return (
     state === "repairing" ||
     state === "own" ||
@@ -183,15 +183,15 @@ export function crewHolds(state: BatchHoldState): boolean {
 /**
  * What happens next to a change left out of its batch, and who has it
  * (docs/forge.md, "The Batches panel"). The first that holds wins: the
- * captain while its task waits on a merge card (`merge`) or another card of
+ * person while its task waits on a merge card (`merge`) or another card of
  * theirs (`answer`); nothing needed while its kept approval carries to a
- * newer version whose checks run (`rejoins`); the crew while its crewmate
+ * newer version whose checks run (`rejoins`); the studio while its helper
  * works (`rebuilding`), a review of it is open (`review`) or the app watches
- * its checks or a run for its crewmate (`checks`); nothing needed while it
- * waits on a change ahead (`after`) or merges alone (`alone`); its crewmate
+ * its checks or a run for its helper (`checks`); nothing needed while it
+ * waits on a change ahead (`after`) or merges alone (`alone`); its helper
  * while its task is still open with none of these (`idle`); and no one once
  * its task closed or the board does not list it. A carried approval comes
- * before the crew because an open review never holds its merge. The Batches
+ * before the studio because an open review never holds its merge. The Batches
  * panel keeps a copy (`leftOutNext` in its `words.ts`), since a panel
  * imports only its own files; a test holds the two equal.
  */
@@ -243,7 +243,7 @@ export function leftOutNext(facts: LeftOutFacts): LeftOutNext {
 /**
  * The task repairing an open batch's hold: the one recorded as its repair
  * (`OpenBatch.repair`), or, for a batch of one held on its checks, that
- * change's own crewmate (`own`); `fixing` when it declared its change the
+ * change's own helper (`own`); `fixing` when it declared its change the
  * hold's fix. Undefined with neither, or while the batch is not held.
  */
 export function batchRepairOf(

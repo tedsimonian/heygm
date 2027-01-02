@@ -9,7 +9,7 @@ import { keptRefFor } from "../workspace/workspaceService";
 /**
  * A task of a project with no origin, kept on the home alone, that runs on
  * a computer that runs work (`tests/helpers/placedWorld.ts`;
- * docs/helper.md, "Its working copies"): its history crosses there from the
+ * docs/work-mode.md, "Its working copies"): its history crosses there from the
  * home, and its branch and kept work come back to the project's folder here.
  */
 
@@ -28,7 +28,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
 describe("a task of a project with no origin on a computer that runs work", () => {
-  // INF-15297's approved plan, part B (an outside request): a project with no
+  // An approved plan, part B (an outside request): a project with no
   // origin runs its tasks on a computer that runs work. Its history crosses
   // as a bundle of only the commits that computer lacks, into a repository
   // there kept by project; the branch comes home and merges here, and a
@@ -43,7 +43,7 @@ describe("a task of a project with no origin on a computer that runs work", () =
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(((deviceId, channel, args, options) => {
       const answer = ask(deviceId, channel, args, options);
-      if (channel !== "inf:working-copy:seed") return answer;
+      if (channel !== "gm:working-copy:seed") return answer;
       const piece = (args as [{ piece?: { data: string } }])[0].piece;
       if (piece) pieces.push(piece.data);
       else
@@ -80,7 +80,7 @@ describe("a task of a project with no origin on a computer that runs work", () =
       "land",
       undefined,
       undefined,
-      "captain",
+      "person",
     );
     expect(settled.text).toBe('Merged "website" into main.');
     expect(await git(repo.path, ["rev-parse", "main"])).toBe(tip);
@@ -106,7 +106,7 @@ describe("a task of a project with no origin on a computer that runs work", () =
     ]);
 
     writeFileSync(join(second, "todo.md"), "- call\n- write\n");
-    await home.supervisor.sessions.interruptCrewmate("t-todo", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-todo", "cancel");
     await expect.poll(() => home.tasks.get("t-todo")?.workspaceState).toBe("removed");
     expect(existsSync(second)).toBe(false);
     const kept = await git(repo.path, ["rev-parse", keptRefFor("t-todo")]);
@@ -126,7 +126,7 @@ describe("a task of a project with no origin on a computer that runs work", () =
     expect(refused.message).toBe(
       "Mac mini must be updated before it can run tasks of notes, which is kept on this computer only.",
     );
-    expect(at.ordered.filter((channel) => channel.startsWith("inf:working-copy:"))).toEqual([]);
+    expect(at.ordered.filter((channel) => channel.startsWith("gm:working-copy:"))).toEqual([]);
     expect(at.holds()).toEqual({ tasks: [], workingCopies: [] });
   });
 });

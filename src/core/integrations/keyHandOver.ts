@@ -20,7 +20,7 @@ export type KeyTarget = {
   program: string;
   /** The saved connection, its reference and its command as they were read; `runs` instead for one being added. */
   at: { id: string; ref: string; revision: string } | { runs: string };
-  /** What the captain allowed for good on it, which the give keeps: action names, and groups by effect. */
+  /** What the person allowed for good on it, which the give keeps: action names, and groups by effect. */
   keeps: { actions: string[]; groups: string[] };
   /** The variables that get a kept key now. */
   keyed: string[];

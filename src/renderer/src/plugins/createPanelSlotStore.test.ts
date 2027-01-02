@@ -83,7 +83,7 @@ describe("the create-your-own-panel slot's facts and Hide", () => {
     vi.unstubAllGlobals();
   });
 
-  it("counts a panel of the captain's own, never one somebody else made", () => {
+  it("counts a panel of the person's own, never one somebody else made", () => {
     expect(createPanelSlot.facts().ownPanel).toBeNull();
     createPanelSlot.noteSnapshot({ extensions: [] });
     expect(createPanelSlot.facts().ownPanel).toBe(false);
@@ -95,7 +95,7 @@ describe("the create-your-own-panel slot's facts and Hide", () => {
     expect(createPanelSlot.facts()).toEqual({ panelsOn: false, ownPanel: true });
   });
 
-  it("hides the slot in the record the core keeps, as hide it to the Firstmate does", () => {
+  it("hides the slot in the record the core keeps, as hide it to the GM does", () => {
     createPanelSlot.hide();
     expect(railStore.isHidden(CREATE_PANEL_SLOT_ID)).toBe(true);
     expect(written.at(-1)?.hiddenPanels).toEqual({ [CREATE_PANEL_SLOT_ID]: true });

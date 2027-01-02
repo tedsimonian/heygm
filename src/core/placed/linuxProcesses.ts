@@ -2,7 +2,7 @@ import { Worker } from "node:worker_threads";
 
 /**
  * Linux's process table, read in one synchronous pass over /proc on a thread
- * of its own (docs/helper.md, "Running tasks’ resource use"). A read on the
+ * of its own (docs/work-mode.md, "Running tasks’ resource use"). A read on the
  * app's main thread would wait for a turn of that thread at every file, which
  * on a busy helper stretches a table of 800 programs to tens of seconds; here
  * the pass takes as long as the files do, whatever the main thread is doing.

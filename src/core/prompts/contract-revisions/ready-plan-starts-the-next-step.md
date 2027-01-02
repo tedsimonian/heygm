@@ -1,6 +1,6 @@
 # A ready plan starts the next safe step
 
-FI3-1371, the captain's Approve and build.
+The person's Approve and build.
 The recovery plan saved itself because `HANDOFF` required a start button only for requested product work, a named model skipped classification so the task was not marked a plan, and the card check did not read the button words.
 
 `HANDOFF` now says a product plan defaults to Approve and build and an operation to Start the next step, beside Save and defer and Abandon.

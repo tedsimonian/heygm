@@ -43,12 +43,12 @@ export function renderHeyGMEnv(
 }
 
 /**
- * The same types under Firstmate 3000's name for them (src/shared/codeNames.ts),
+ * The same types under GM 3000's name for them (src/shared/codeNames.ts),
  * which the compiler admits as the same module, so a panel written before
  * the rename type-checks here too.
  */
 const OLDER_CONTRACTS_MODULE = `
-declare module "@firstmate/contracts" {
+declare module "@gm/contracts" {
   export * from "@heygm/contracts";
 }
 `;

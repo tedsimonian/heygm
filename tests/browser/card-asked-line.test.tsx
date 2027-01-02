@@ -13,15 +13,15 @@ import { answerStack, cardLeave, inShown, shownEntry, stageAtRest } from "./stac
 import { openSize, openWindow } from "./window";
 
 /**
- * The "You asked" line (INF-1610, docs/card-authoring.md "The You asked
- * line"): a card about one of the captain's messages shows that message
- * under its title, from the saved message. The captain's words: "the UI
- * showing the captain's ask should be thoughtful about long messages. we
+ * The "You asked" line (docs/card-authoring.md "The You asked
+ * line"): a card about one of the person's messages shows that message
+ * under its title, from the saved message. The person's words: "the UI
+ * showing the person's ask should be thoughtful about long messages. we
  * obviously don't want to display a whole wall of text there" - so a long
  * message shows two lines and opens with its paragraphs, then folds again.
- * INF-1963, the captain: "remove the 'show all' link and instead make the bubble expand on click".
+ * The person: "remove the 'show all' link and instead make the bubble expand on click".
  * The bubble itself takes clicks, Enter and Space; a short one is inert.
- * INF-2326, the captain: "when it comes from an automation, it should just
+ * The person: "when it comes from an automation, it should just
  * say it's ran by an automation and name which one" - so work an automation
  * filed names it without a bubble, work filed from a click shows the button
  * and what they wrote, and work from a task nobody asked for in words names
@@ -173,7 +173,7 @@ test("a card shows the message it answers, folding a long one to two lines", asy
   await close();
 
   // Work filed from a click shows the button's words and what was written with
-  // it, and names the card the click was on (INF-2744); activating the label
+  // it, and names the card the click was on; activating the label
   // opens that source card (issue #618).
   await shownCard(CLICK.title);
   const clickLabel = inShown("[data-card-asked-label]");

@@ -55,8 +55,8 @@ export const SECRET_APPROVER_NAMES: Readonly<Record<BuildFlavor, string>> = {
 };
 
 /**
- * The name this computer's own lock is kept under when it keeps the first
- * mate's secrets with its copy (docs/devices.md, "Secrets on a computer that
+ * The name this computer's own lock is kept under when it keeps the
+ * GM's secrets with its copy (docs/devices.md, "Secrets on a computer that
  * keeps a copy"): one per flavor, apart from that flavor's own Secrets and
  * approvals, so neither ever reads the other.
  */
@@ -69,7 +69,7 @@ export const SECRET_STANDBY_NAMES: Readonly<Record<BuildFlavor, string>> = {
  * This computer's lock for the secrets kept with its copy: on macOS, Linux
  * and Windows, only on the person's own data folder, as Secrets are, and only
  * where the computer can confirm the person. The work mode keeps it; the
- * first mate reads it when it starts here from the copy.
+ * GM reads it when it starts here from the copy.
  */
 export function nativeStandbyLock(input: {
   platform: NodeJS.Platform;

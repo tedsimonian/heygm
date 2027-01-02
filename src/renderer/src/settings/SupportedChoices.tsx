@@ -127,15 +127,15 @@ export function ChoiceProvider({
   // Nothing here can be picked yet: its one choice says the provider and the step itself.
   if (tone === "muted")
     return (
-      <section aria-label={`${name}, ${state}`} className="fm-choices-locked" {...data}>
-        <span className="fm-choices-provider">{name}</span>
+      <section aria-label={`${name}, ${state}`} className="gm-choices-locked" {...data}>
+        <span className="gm-choices-provider">{name}</span>
         {children}
       </section>
     );
   return (
     <section
       aria-label={name}
-      className="fm-choices-wide"
+      className="gm-choices-wide"
       {...data}
       style={{
         display: "flex",
@@ -183,7 +183,7 @@ export function LockedChoice({
   data: Record<string, string>;
 }) {
   return (
-    <div {...data} className="fm-choices-locked-row">
+    <div {...data} className="gm-choices-locked-row">
       <span style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
         <span style={CHOICE_NOTE_STYLE}>{names}</span>
         {/* With no button to rest on, what it needs has no other place to show. */}
@@ -252,7 +252,7 @@ export function ChoiceSection({
           </p>
         </>
       )}
-      <div className="fm-choices-box">{children}</div>
+      <div className="gm-choices-box">{children}</div>
     </section>
   );
 }

@@ -21,7 +21,7 @@ import {
 import { scratchDir } from "../helpers/scratchDirs";
 import { serveX } from "../helpers/xStandIn";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { X_SEARCH_MARKER, xSearch } from "./scenarios/xSearch";
@@ -49,14 +49,14 @@ test.afterEach(async () => {
  * X plan: an X chip beside Slack's opens a setup that works from the
  * keyboard, the row names the @handle and offers only the plan's tools,
  * spent credits show on the row, removal says to remove the app's access in
- * X, and the first mate's offer opens the setup with nothing started).
+ * X, and the GM's offer opens the setup with nothing started).
  *
  * - Promised result: the X chip opens the setup; its button opens X's
  *   developer console; the Client ID typed by keys and Connect sign in with
  *   that app and only the row's scopes; the row keeps X's address, shows the
- *   @handle and offers only the plan's tools; a search the first mate makes
- *   while X's credits are spent puts the credits line on the row; the first
- *   mate's card for a second account opens the setup by that name with the
+ *   @handle and offers only the plan's tools; a search the GM makes
+ *   while X's credits are spent puts the credits line on the row; the
+ *   GM's card for a second account opens the setup by that name with the
  *   kept app offered and nothing started; Settings → Integrations' Data
  *   section shows a delete row for X content beside Google's, and X's row
  *   deletes the X content the search saved while Google's row deletes
@@ -88,13 +88,13 @@ test("X connects through the person's own app from its setup by keys, and its ro
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     const tab = settingsSection(page, "integrations");
     const setup = tab.locator("[data-integration-x-setup]");
     const row = tab.locator('[data-integration-row="mcp-x"]');
@@ -176,7 +176,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
       await page.evaluate(() => window.heygm.integrations.rule("mcp-x", "search_posts_all", true));
       x.notes.creditsGone = "tool";
       await leaveSettings(page);
-      await askFirstmate(page, X_SEARCH_MARKER);
+      await askGm(page, X_SEARCH_MARKER);
       await expect
         .poll(
           async () =>
@@ -195,10 +195,10 @@ test("X connects through the person's own app from its setup by keys, and its ro
       x.notes.creditsGone = false;
     });
 
-    // The captain's ruling on this change: Google's delete and X's are separate.
+    // The person's ruling on this change: Google's delete and X's are separate.
     await test.step("Privacy deletes X content on its own row, and Google's row leaves it", async () => {
       await leaveSettings(page);
-      await askFirstmate(page, X_SEARCH_MARKER);
+      await askGm(page, X_SEARCH_MARKER);
       await pressWindowKey(app, ",", ["meta"]);
       const privacy = await openSettingsPlace(page, "privacy", { keys: true });
       const rows = privacy.locator('[data-setting="delete-outside-data"]');
@@ -217,7 +217,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
           "Enter",
         );
       };
-      // The first mate's conversation holds X's search answer and nothing from Google.
+      // The GM's conversation holds X's search answer and nothing from Google.
       await remove(google);
       await expect(google).toContainText(
         SAVED_OUTSIDE_DATA_WORDS.done({ conversations: 0, waiting: 0 }),
@@ -228,12 +228,12 @@ test("X connects through the person's own app from its setup by keys, and its ro
       );
     });
 
-    await test.step("the first mate's card for a second account opens the setup by its name, the kept app offered and nothing started", async () => {
+    await test.step("the GM's card for a second account opens the setup by its name, the kept app offered and nothing started", async () => {
       const value = { kind: "mcp", name: "X work", runs: X_MCP_ADDRESS };
       const current = await page.evaluate(() => window.heygm.integrations.list());
       const offer = offeredCard("integration-add", value, current);
       await leaveSettings(page);
-      await askFirstmate(
+      await askGm(
         page,
         APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "integration-add", value }),
       );

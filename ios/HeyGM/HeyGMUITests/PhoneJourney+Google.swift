@@ -2,24 +2,24 @@ import XCTest
 
 /// The google part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-3454's phone part, the captain's choices where=settings ("A Google row in the phone's Settings, showing who
+    /// An earlier task's phone part, the person's choices where=settings ("A Google row in the phone's Settings, showing who
     /// is signed in, with Sign in and Sign out") and how=catch ("Catch it in the app, with pasting the address as the
     /// fallback, like the computers"). Data: the test home signs in to a stand-in Google, whose page the test approves as
     /// the person's browser would. The simulator shares the test home's loopback address, where the sign-in itself
     /// listens, so the phone cannot catch the return there and asks for the address: this is the pasted way, end to
     /// end; the caught way is PhoneSignInReturnTests on the real listener. Completion: the home keeps the sign-in, the
-    /// row names its account, and Sign out removes it there. INF-6342, the captain's choice setup-on-phone ("Bring the
+    /// row names its account, and Sign out removes it there. The person's choice setup-on-phone ("Bring the
     /// client file setup to the phone itself"): the test home names no client of its own, as a released build, so Set up
     /// comes first; a file Google does not give is refused and nothing is kept, and the pasted client file is kept on the
-    /// computer, which then asks Google as that client. INF-7009: a sign-in that left Drive unticked keeps Gmail and
+    /// computer, which then asks Google as that client. A sign-in that left Drive unticked keeps Gmail and
     /// Calendar, its row says so quietly with Sign in again, and signing in again with every box ticked adds Drive to the
-    /// computer's sign-in, where the row's line goes back to the date the stand-in's client in Testing stops. INF-7536:
+    /// computer's sign-in, where the row's line goes back to the date the stand-in's client in Testing stops. An earlier task:
     /// back from Google Cloud, the phone checks again itself and the row says Google takes the client.
     func testGoogleSignInAndOut() async throws {
         try await launchFresh()
         try await join()
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
-        // The captain's reply on the merge card: Google sits under Integrations, as in the computer's Settings.
+        // The person's reply on the merge card: Google sits under Integrations, as in the computer's Settings.
         let integrations = app.buttons["phone-settings-integrations"]
         XCTAssertTrue(integrations.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(app.staticTexts["Google: Not signed in"].exists)
@@ -64,7 +64,7 @@ extension PhoneJourney {
         XCTAssertEqual(unasked["pages"] as? Int, 0)
         XCTAssertEqual(unasked["kept"] as? Bool, true)
         picture("google-notice")
-        // INF-7009, the captain's answer 2a ("Keep Gmail and Calendar; Drive waits for a new sign-in"): this first
+        // The person's answer 2a ("Keep Gmail and Calendar; Drive waits for a new sign-in"): this first
         // sign-in leaves Drive unticked on Google's page.
         _ = try await home("google-without-drive")
         waitForSteadyTarget(accept)
@@ -132,7 +132,7 @@ extension PhoneJourney {
         XCTAssertEqual(withDrive["withoutDrive"] as? Bool, false)
         picture("google-signed-in")
 
-        // INF-7012's approved plan, piece 1: "a row line with a link appears when Google refuses an unmarked client",
+        // An approved plan, piece 1: "a row line with a link appears when Google refuses an unmarked client",
         // on the phone as on the computer, and the row keeps its sign-in. The phone reads its computer's rows as
         // Settings opens, so it opens Settings again after each answer from Google.
         func openIntegrationsAgain() {
@@ -157,7 +157,7 @@ extension PhoneJourney {
         XCTAssertTrue(account.label.contains(who), "The row keeps its sign-in")
         waitForSteadyTarget(next)
         picture("google-agent-refused")
-        // INF-7536's plan, A4 and A6: the row's button opens Google Cloud outside the app; once the person marks the
+        // A plan, A4 and A6: the row's button opens Google Cloud outside the app; once the person marks the
         // client there and comes back, the phone asks its computer to check again, and the row says Google takes the
         // client, with no Check now on the computer.
         tapOnPhone(next, repeatDiscarded: false)
@@ -173,7 +173,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "Set up again"), object: next, timeout: 20),
                        .completed, "The client's own line comes back: \(app.debugDescription)")
 
-        // The careful review of INF-7536's plan, A5 and A6: Google often applies Enable a while after the person comes
+        // The careful review of a plan, A5 and A6: Google often applies Enable a while after the person comes
         // back, so the return check still finds Calendar off and the row waits; the computer's own follow-up check then
         // sees it on, and the phone's row says so with no Check now.
         let off = try await home("google-calendar-off")
@@ -197,7 +197,7 @@ extension PhoneJourney {
         XCTAssertEqual(cleared.label, "Calendar is on.")
         picture("google-service-cleared")
 
-        // INF-14501's approved plan, part 2: another Google account is its own row, set up with the client its own
+        // An approved plan, part 2: another Google account is its own row, set up with the client its own
         // person made; signing it out asks first, saying the other accounts' saved content goes too, and leaves the
         // first row signed in.
         let second = try await home("google-second-account")
@@ -234,7 +234,7 @@ extension PhoneJourney {
         let secondConfirm = app.buttons["google-sign-out-confirm"].firstMatch
         XCTAssertTrue(secondConfirm.waitForPresence(timeout: 10), app.debugDescription)
         // XCTest refuses an identifier this long, so the line is matched by its label.
-        let othersLine = "Removing \(secondWho) also deletes the Google content your first mate and crew read through your other Google accounts."
+        let othersLine = "Removing \(secondWho) also deletes the Google content your GM and studio read through your other Google accounts."
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", othersLine)).firstMatch.exists,
                       app.debugDescription)
         picture("google-remove-others")

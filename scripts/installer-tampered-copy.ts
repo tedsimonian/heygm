@@ -8,7 +8,7 @@ export const TAMPERED_COPY = "invalid-signature.zip";
 
 /**
  * The installed check's byte-tampered signed copy, made on the checking Mac
- * from the alphaAfter copy instead of uploaded with the others (INF-5571's
+ * from the alphaAfter copy instead of uploaded with the others (an earlier task's
  * plan, part 3). Its source zip must match the digest the build recorded
  * before anything is made from it. One byte added to app.asar breaks the
  * app's seal while the new zip's own digest is honest, so the updater's

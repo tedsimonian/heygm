@@ -15,7 +15,7 @@ function ownBoard(name: string) {
   return clipboard;
 }
 
-// Intent: INF-6315's approved plan, the captain's answers "this computer only"
+// Intent: An approved plan, the person's answers "this computer only"
 // and "clear after 90 seconds": Copy value writes the text with the concealed
 // and transient markers in one write, and its clear takes it off only while the
 // pasteboard still holds that write (docs/secrets.md, "Copying a value").

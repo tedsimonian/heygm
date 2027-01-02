@@ -56,14 +56,14 @@ export function RiskBand({ risk, canReview }: { risk: RiskAssessment; canReview:
   if (!reading) return null;
   const { level, reasons } = reading;
   return (
-    <div className="fm-risk-band" data-risk-band={level}>
+    <div className="gm-risk-band" data-risk-band={level}>
       <div className="sign">
         <svg viewBox="0 0 22 20" aria-hidden="true">
           <path d="M9 0h4v2h2v4h2v4h2v4h2v6H1v-6h2v-4h2V6h2V2h2z" />
           <path className="mark" d="M9.500 6h3v6h-3zM9.500 14h3v3h-3z" />
         </svg>
         <strong>{level === "high" ? m.cardRiskHigh() : m.cardRiskMedium()}</strong>
-        <span className="fm-risk-steps" aria-hidden="true">
+        <span className="gm-risk-steps" aria-hidden="true">
           {[1, 2, 3].map((step) => (
             <i key={step} data-on={step <= riskStep(level) ? "" : undefined} />
           ))}

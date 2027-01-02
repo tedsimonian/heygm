@@ -2,17 +2,17 @@
  * Code-stamped origin for durable notes. The model never writes this
  * column: the host classifies the turn's wake and the tool plumbing stamps
  * the closed set. Unknown defaults to `agent` (least trusted), never
- * `captain-turn`.
+ * `person-turn`.
  */
 
 import type { ServedOrigin } from "@shared/servedFrame";
 
-export type KnowledgeOrigin = "captain-turn" | "agent" | `crewmate-report:${string}`;
+export type KnowledgeOrigin = "person-turn" | "agent" | `helper-report:${string}`;
 
 /**
  * The kind of wake a turn served: exactly the served frame's origin
- * (`ServedOrigin`, `src/shared/servedFrame.ts`), where `captain` is the
- * captain's own words.
+ * (`ServedOrigin`, `src/shared/servedFrame.ts`), where `person` is the
+ * person's own words.
  */
 export type WakeKind = ServedOrigin;
 
@@ -25,41 +25,41 @@ export type ClassifiedWake = {
 /** What classification reads off a served message: its stamped origin and ref. */
 export type WakeSource = { origin: ServedOrigin | null; ref: string | null };
 
-const CREWMATE_REPORT_ORIGIN = /^crewmate-report:([a-z0-9-]+)$/;
+const HELPER_REPORT_ORIGIN = /^helper-report:([a-z0-9-]+)$/;
 
-/** Closed-set stamp: unknown values become `agent`, never `captain-turn`. */
+/** Closed-set stamp: unknown values become `agent`, never `person-turn`. */
 export function stampOrigin(value: string): KnowledgeOrigin {
-  if (value === "captain-turn" || value === "agent") return value;
-  if (CREWMATE_REPORT_ORIGIN.test(value)) return value as KnowledgeOrigin;
+  if (value === "person-turn" || value === "agent") return value;
+  if (HELPER_REPORT_ORIGIN.test(value)) return value as KnowledgeOrigin;
   return "agent";
 }
 
 /** Trust rank, lower = less trusted. Mixed batches keep the least trusted. */
 function originRank(origin: KnowledgeOrigin): number {
-  if (origin === "captain-turn") return 2;
-  if (origin.startsWith("crewmate-report:")) return 1;
+  if (origin === "person-turn") return 2;
+  if (origin.startsWith("helper-report:")) return 1;
   return 0;
 }
 
 /**
  * Classify one served message (an inbox row, or the supervision session's
  * wake) from the origin its emitter stamped - never from the wording of the
- * payload, which may quote `[user]` or `[fm-op]` from anywhere. A missing
- * origin is `agent`, the least trusted; a crewmate report's note origin
+ * payload, which may quote `[user]` or `[gm-op]` from anywhere. A missing
+ * origin is `agent`, the least trusted; a helper report's note origin
  * names the task in the row's ref, and a report without a well-formed task
  * ref is plain `agent`.
  */
 export function classifyWake(source: WakeSource): ClassifiedWake {
   switch (source.origin) {
-    case "captain":
-      return { origin: "captain-turn", canCreate: true, kind: "captain" };
+    case "person":
+      return { origin: "person-turn", canCreate: true, kind: "person" };
     case "scheduled":
       return { origin: "agent", canCreate: false, kind: "scheduled" };
     case "supervision":
       return { origin: "agent", canCreate: false, kind: "supervision" };
-    case "crewmate-report": {
-      const origin = stampOrigin(`crewmate-report:${source.ref ?? ""}`);
-      if (origin !== "agent") return { origin, canCreate: true, kind: "crewmate-report" };
+    case "helper-report": {
+      const origin = stampOrigin(`helper-report:${source.ref ?? ""}`);
+      if (origin !== "agent") return { origin, canCreate: true, kind: "helper-report" };
       return { origin: "agent", canCreate: true, kind: "agent" };
     }
     default:

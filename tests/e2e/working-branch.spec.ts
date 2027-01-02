@@ -12,7 +12,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
- * The captain's working-branch setting: Settings → Projects shows Working
+ * The person's working-branch setting: Settings → Projects shows Working
  * branch, Enter saves a name, and a name with a space is refused with the
  * record unchanged. The completion signal is the saved `working_branch`.
  * Requires desktop Electron and local git; no sign-in or shared project.

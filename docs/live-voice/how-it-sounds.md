@@ -53,13 +53,13 @@ a pace or wait for every voice and a speaker for its own,
 so the next session tries again;
 picking the value already chosen sends nothing.
 
-The request is `inf:settings:live-voice:style` (`liveVoiceStyleSetSchema`), and the view's `style` carries the shared settings and the picked voice's speakers, what it takes and any refusal.
+The request is `gm:settings:live-voice:style` (`liveVoiceStyleSetSchema`), and the view's `style` carries the shared settings and the picked voice's speakers, what it takes and any refusal.
 A view from before `style` gets the view without it (`liveVoiceStyleFor`, `src/core/connection/liveVoiceStyleCompatibility.ts`), and a window from before it shows no How it sounds.
-The first mate changes the same settings through its asked catalog line `live-voice-style` (`src/shared/liveVoiceStyleActions.ts`),
+The GM changes the same settings through its asked catalog line `live-voice-style` (`src/shared/liveVoiceStyleActions.ts`),
 so "talk slower on calls from now on",
 said on a call or typed,
 sets Pace.
-Gemini 4 Live sometimes only says it will and sends nothing to `work`, so nothing changes, a miss the captain accepted; Settings or a typed request sets it there.
+Gemini 4 Live sometimes only says it will and sends nothing to `work`, so nothing changes, a miss the person accepted; Settings or a typed request sets it there.
 `src/core/call/liveVoiceStyle.test.ts` opens every listed voice,
 at every pace,
 wait and speaker its list offers,

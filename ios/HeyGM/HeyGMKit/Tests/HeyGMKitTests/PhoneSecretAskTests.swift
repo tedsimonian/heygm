@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-4239 piece 4: the phone reads an ask to keep a secret off HeyGM's own card, as the Mac's
+/// The phone reads an ask to keep a secret off HeyGM's own card, as the Mac's
 /// `secretKeepFields` does, and its Keep sends what was typed with the button's pass in its own request. The card is
 /// shaped as SecretAsks.raiseAsk raises it (src/core/secrets/askToKeep.ts); the home stand-in answers as its keep does.
 @MainActor struct PhoneSecretAskTests {
@@ -40,7 +40,7 @@ import Testing
         #expect(ask.fields.map(\.details) == [[PhoneMessages.phoneSecretsAskPlace(place: "Test")], []])
     }
 
-    /// INF-5516's plan: a replacement's label names the version it replaces, read from the Save button's offer, once
+    /// A plan: a replacement's label names the version it replaces, read from the Save button's offer, once
     /// beside the name rather than inside the field.
     @Test func aReplacementNamesTheVersionItReplaces() throws {
         let offer = #"{"fields":[{"id":"s1","name":"Planning calendar","place":"staging","replaces":{"ref":"planning-calendar","version":2}}]}"#
@@ -53,7 +53,7 @@ import Testing
 
     /// An agent's own card cannot make the phone draw a secret field.
     @Test func anAgentsCardAsksForNothing() throws {
-        #expect(PhoneSecretAsk.of(try Self.card(author: "crewmate")) == nil)
+        #expect(PhoneSecretAsk.of(try Self.card(author: "helper")) == nil)
     }
 
     @Test func keepSendsEachValueWithThePassInItsOwnRequest() async throws {

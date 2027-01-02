@@ -5,7 +5,7 @@ import { type AUTHORING_SKILL_IDS, WORKSPACE_SKILLS_DIR } from "./workspaceSkill
 
 /**
  * Reading an authoring skill's text, from wherever it is: the source tree
- * (the app's copy) or a seeded workspace (the crewmate's). It exists so the
+ * (the app's copy) or a seeded workspace (the helper's). It exists so the
  * ONE-HOME rule can be tested: the authoring rules live in the skills, and no
  * persona prompt restates a sentence of them - the same structural pin the
  * card contract has (`piResources.test.ts`), for the same reason. A rule

@@ -12,8 +12,8 @@ import { batchStatus, carried, enqueue, merged, standing } from "./line";
 import { lineBehind } from "./lineBehind";
 
 // Intent: part 2 of the approved plan for the Dec 11 stall, "say what an approved change in
-// line waits behind". INF-11625's kept merge was refused on its checks, so it had no change in
-// the line; INF-11628 (built on it) and INF-11632 (built on INF-11628) waited in line through
+// line waits behind". An earlier task's kept merge was refused on its checks, so it had no change in
+// the line; an earlier task (built on it) and an earlier task (built on an earlier task) waited in line through
 // batches #1229 and #1235 under "Waiting for the batch check". The line now names the task out
 // of the line they wait behind, with that task's own merge wait, and drops it once that task's
 // change is back in line, carried in the open batch, or its task closed.
@@ -25,10 +25,10 @@ const STACKED_HEAD = "9d32fba526065ae89db7a4c0af2f768d93f68e73";
 
 // Task ids unlike their keys, so words that name ids instead of keys fail.
 const KEYS: Record<string, string> = {
-  "task-11625": "INF-11625",
-  "task-11628": "INF-11628",
-  "task-11632": "INF-11632",
-  "task-12302": "INF-12302",
+  "task-11625": "HGM-11625",
+  "task-11628": "HGM-11628",
+  "task-11632": "HGM-11632",
+  "task-12302": "HGM-12302",
 };
 
 const BASE: BatchChange = {
@@ -100,7 +100,7 @@ describe("a change in line names the task out of the line it waits behind", () =
     expect(wordsOf(record, OTHER)).toBe("Waiting for the batch check");
   });
 
-  // INF-15989: the line holds a pull request stacked on a waiting change's branch behind that
+  // The line holds a pull request stacked on a waiting change's branch behind that
   // change, as it holds a part, so its place walks through that change the same way.
   it("walks a pull request stacked on a waiting change's branch to the task out of the line", () => {
     // Approved before the change it is stacked on.
@@ -163,10 +163,10 @@ describe("a change in line names the task out of the line it waits behind", () =
     home.approve(STACKED);
     await home.pass();
     expect(home.batches.status(REPO, BUILT.taskId, BUILT.head)?.words).toBe(
-      "Waiting for INF-11625, which is not in line: its checks have not all passed",
+      "Waiting for HGM-11625, which is not in line: its checks have not all passed",
     );
     expect(home.batches.status(REPO, STACKED.taskId, STACKED.head)?.words).toBe(
-      "Waiting for INF-11628, which waits for INF-11625, which is not in line: its checks have not all passed",
+      "Waiting for HGM-11628, which waits for HGM-11625, which is not in line: its checks have not all passed",
     );
     expect(
       batchPlaceAttempt(home.forge, home.batches.standing(REPO, BUILT.taskId, BUILT.head), {
@@ -174,7 +174,7 @@ describe("a change in line names the task out of the line it waits behind", () =
       }),
     ).toMatchObject({
       ok: false,
-      plain: "it waits for INF-11625, which is not in line: its checks have not all passed",
+      plain: "it waits for HGM-11625, which is not in line: its checks have not all passed",
       stop: "queue",
     });
   });
@@ -189,7 +189,7 @@ describe("a change in line names the task out of the line it waits behind", () =
         .filter((note) => note.taskId === BUILT.taskId)
         .map((note) => (typeof note.text === "string" ? note.text : englishOf(note.text)));
     const formedWithout =
-      "A new batch formed without this change. Waiting for INF-11625, which is not in line: its checks have not all passed. No batch carries this change until that task's change is back in line or that task closes.";
+      "A new batch formed without this change. Waiting for HGM-11625, which is not in line: its checks have not all passed. No batch carries this change until that task's change is back in line or that task closes.";
     const third: BatchChange = {
       ...OTHER,
       taskId: "task-12316",
@@ -220,7 +220,7 @@ describe("a change in line names the task out of the line it waits behind", () =
     expect(notes()).toEqual([formedWithout, formedWithout]);
   });
 
-  // Intent: INF-14929, filed from INF-14826. On Dec 17 batch #1876 merged INF-14677 and its task
+  // Intent: Filed from an earlier task. On Dec 17 batch #1876 merged an earlier task and its task
   // closed about six minutes later, when its kept merge read the receipt. A change in line built
   // on such a task waits for that close, but the task is merged, not out of the line.
   it("names no task a batch merged while that task has not closed, and still holds the change until it does", () => {
@@ -256,10 +256,10 @@ describe("a change in line names the task out of the line it waits behind", () =
     ]);
   });
 
-  // The rule, from INF-14929's goal and docs/forge.md, "Batches of your own": walking a change's
+  // The rule, from an earlier task's goal and docs/forge.md, "Batches of your own": walking a change's
   // built-on tasks through the line, its place names a task exactly when the walk reaches a task
   // that has not closed, has no change in the line or the open batch, and no batch merged.
-  it("bounded check (INF-14929): names the task it waits behind by the documented rule in every case", () => {
+  it("bounded check: names the task it waits behind by the documented rule in every case", () => {
     const places = ["line", "open", "out"] as const;
     const receipts = ["none", "own", "other"] as const;
     let cases = 0;

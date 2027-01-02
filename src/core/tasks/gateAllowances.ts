@@ -2,8 +2,8 @@ import { TaskService } from "./taskService";
 import type { TaskWriter } from "./taskWriter";
 
 /**
- * The captain's yes that lets one call the action gate stopped run once
- * (docs/action-gate.md, "The captain's yes"): a kept allowance whose `gate`
+ * The person's yes that lets one call the action gate stopped run once
+ * (docs/action-gate.md, "The person's yes"): a kept allowance whose `gate`
  * names that call's action key, used up by the call it lets through.
  */
 export class GateAllowances {
@@ -13,7 +13,7 @@ export class GateAllowances {
   find(id: string, key: string): string | undefined {
     const record = this.writer.store.get(id);
     if (!record || TaskService.isClosed(record)) return undefined;
-    return record.delivery?.captainAllowances?.find(
+    return record.delivery?.personAllowances?.find(
       (entry) => entry.gate === key && entry.gateUsed === undefined,
     )?.card;
   }
@@ -27,12 +27,12 @@ export class GateAllowances {
     this.writer.write(() => {
       const record = this.writer.store.get(id);
       if (!record || TaskService.isClosed(record)) return;
-      const kept = record.delivery?.captainAllowances ?? [];
+      const kept = record.delivery?.personAllowances ?? [];
       const entry = kept.find((each) => each.card === card);
       if (!entry || entry.gate !== key || entry.gateUsed !== undefined) return;
       used = true;
       this.writer.writeDeliveryRecords(id, {
-        captainAllowances: kept.map((each) =>
+        personAllowances: kept.map((each) =>
           each === entry ? { ...each, gateUsed: this.writer.now() } : each,
         ),
       });

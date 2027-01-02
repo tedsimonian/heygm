@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { commentOnly } from "../scripts/source-comments.ts";
 
-// INF-17036 (the captain's "we have way too many phone checks queued for our own mac runners"): an edit that changes only
+// An earlier task (the person's "we have way too many phone checks queued for our own mac runners"): an edit that changes only
 // comments in a Swift or Kotlin app file builds the same app and tests, so the phone and Android choosers count it as
 // reaching no part. Every excerpt is the project's own code; the comment-only pairs are main's commit e51047cff78, which
 // requested six phone Mac jobs and 22 Android jobs before this fix.
@@ -12,7 +12,7 @@ const KOTLIN = "android/kit/src/main/kotlin/com/heygm/kit/PhoneCardReads.kt";
 const liveReadsBefore = String.raw`        granted = Self.liveReads(card, part: part)
     }
 
-    /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
+    /// The live reads and views the body's own script may subscribe to now, as the Mac grants them
     /// (docs/ui-plugins.md, "A card's reads"): the ones the card's helper declared, only while the card is open, and none
     /// to a past card, a fact strip or a cover, as on the Mac. An empty object grants nothing.
     static func liveReads(_ card: PhoneCard, part: Part) -> PhoneJSON {
@@ -21,7 +21,7 @@ const liveReadsBefore = String.raw`        granted = Self.liveReads(card, part: 
 const liveReadsAfter = String.raw`        granted = Self.liveReads(card, part: part)
     }
 
-    /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
+    /// The live reads and views the body's own script may subscribe to now, as the Mac grants them
     /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the helper or the GM, declared, only
     /// while the card is open, and none to a past card, a fact strip or a cover, as on the Mac. An empty object grants
     /// nothing.

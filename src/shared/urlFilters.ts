@@ -2,7 +2,7 @@
  * Addresses in Chrome's URLBlocklist filter format
  * (https://support.google.com/chrome/a/answer/9942583), which an
  * administrator's browser lists and header rules use
- * (docs/managed-policy.md, "The crew's browser"), so a list already kept for
+ * (docs/managed-policy.md, "The studio's browser"), so a list already kept for
  * Chrome is pasted as it is:
  *
  *   [scheme://][.]host[:port][/path]

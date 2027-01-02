@@ -193,7 +193,7 @@ html:not([data-card-maximized]) [data-card-overlay-hide] {
   box-shadow: var(--shadow-2);
 }
 
-/* The first mate's message box (docs/card-overlay.md, "The message box"):
+/* The GM's message box (docs/card-overlay.md, "The message box"):
    12 px under the pager, or under the card when no pager shows, centred
    under the card and never wider than it or the window's 560 px message.
    The field stands on the overlay's own surface so it reads over any scene.

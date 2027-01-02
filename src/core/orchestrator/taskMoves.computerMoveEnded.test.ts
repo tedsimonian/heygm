@@ -3,10 +3,10 @@ import { HERE } from "@shared/deviceNames";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
 import { computerMoveHome, MINI, REAL_GIT_WAIT } from "../../../tests/helpers/computerMoveHome";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import type { TaskService } from "../tasks/taskService";
-import { CONTEXT_CONTINUE_TEXT } from "./crewRenewals";
+import { CONTEXT_CONTINUE_TEXT } from "./studioRenewals";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -14,15 +14,15 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-15034, the captain: "moving a task should not break continuity of
+// The person: "moving a task should not break continuity of
 // anything. it should be almost not perceivable by the user". Every end of a
-// move tells its crewmate once where the task runs now and which heavy run
+// move tells its helper once where the task runs now and which heavy run
 // kept its place, and sends that place to the line there. Each end below is the
 // real move's own path; movedPlaces.bounded.test.ts checks the places and the
 // once across lost orders and restarts.
-describe("a move's end wakes its crewmate once with the places its runs kept (INF-15034, real git)", {
+describe("a move's end wakes its helper once with the places its runs kept (HGM-15034, real git)", {
   timeout: 10_000,
 }, () => {
   const { startedHere, relaunched } = computerMoveHome();
@@ -59,22 +59,21 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
   ) => h.inbox.allFor(taskId).filter((row) => row.facts?.kind === "computer-move-ended");
   const kept =
     "A heavy run that waited in line when the move began kept its place: 2 processors and 1024 MiB.";
-  /** How many turns the crewmate was sent the move's end in, in each conversation it had. */
-  const told = (...crewmates: { promptCalls: readonly string[] }[]) =>
-    crewmates.flatMap((crewmate) => crewmate.promptCalls).filter((words) => words.includes(kept))
-      .length;
+  /** How many turns the helper was sent the move's end in, in each conversation it had. */
+  const told = (...helpers: { promptCalls: readonly string[] }[]) =>
+    helpers.flatMap((helper) => helper.promptCalls).filter((words) => words.includes(kept)).length;
 
-  it("tells the crewmate there once that the task moved, and sends its run's place to that line", async () => {
+  it("tells the helper there once that the task moved, and sends its run's place to that line", async () => {
     const moveChangedLine = vi.fn((_computerId: string) => ({
       confirmed: Promise.resolve(true),
       applied: Promise.resolve(),
     }));
     const h = await startedHere({ moveChangedLine });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     const id = leftForMove(h.tasks, h.taskId);
     expect(h.tasks.get(h.taskId)?.shape?.line_places).toMatchObject([{ id }]);
     expect(h.tasks.get(h.taskId)?.shape?.line_places?.[0]).not.toHaveProperty("due");
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
     expect(h.boot.promptCalls[0]).toContain(
       `Your task moved to Kun's Mac mini and runs there now. ${kept}`,
@@ -82,46 +81,46 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
     expect(h.tasks.get(h.taskId)?.shape?.line_places).toMatchObject([{ id, due: MINI }]);
     expect(moveChangedLine).toHaveBeenLastCalledWith(MINI);
     await h.supervisor.watch.sweepGates(Date.now());
-    expect(told(h.crewmate, ...h.boots)).toBe(1);
+    expect(told(h.helper, ...h.boots)).toBe(1);
     await h.supervisor.disposeAll();
   });
 
-  it("tells the crewmate here once when the move fails before its work crossed, and its place stays here", async () => {
+  it("tells the helper here once when the move fails before its work crossed, and its place stays here", async () => {
     const h = await startedHere({ moveIn: "fail" });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     leftForMove(h.tasks, h.taskId);
-    h.crewmate.finishPrompt();
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect(h.crewmate.promptCalls[1]).toContain(
+    h.helper.finishPrompt();
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    expect(h.helper.promptCalls[1]).toContain(
       `Your task's move to Kun's Mac mini did not finish: the Mac mini's disk is full. It stays on ${HERE.this}, with its work and conversation. ${kept}`,
     );
     // Its conversation was let go before packing; the wake reopens it and it goes on.
-    expect(h.crewmate.promptCalls[1]).toContain(CONTEXT_CONTINUE_TEXT);
+    expect(h.helper.promptCalls[1]).toContain(CONTEXT_CONTINUE_TEXT);
     expect(h.tasks.get(h.taskId)?.shape?.line_places).toMatchObject([{ due: RUNS_ON_THIS_MAC }]);
     await h.supervisor.watch.sweepGates(Date.now());
-    expect(told(h.crewmate, ...h.boots)).toBe(1);
+    expect(told(h.helper, ...h.boots)).toBe(1);
     await h.supervisor.disposeAll();
   });
 
-  it("tells the crewmate here once when the move fails after its work crossed", async () => {
+  it("tells the helper here once when the move fails after its work crossed", async () => {
     const h = await startedHere({ moveIn: "fail-after-copy" });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     leftForMove(h.tasks, h.taskId);
-    h.crewmate.finishPrompt();
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect(h.crewmate.promptCalls[1]).toContain(
+    h.helper.finishPrompt();
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    expect(h.helper.promptCalls[1]).toContain(
       "did not finish: the answer from Kun's Mac mini was lost on the way.",
     );
     await h.supervisor.watch.sweepGates(Date.now());
-    expect(told(h.crewmate, ...h.boots)).toBe(1);
+    expect(told(h.helper, ...h.boots)).toBe(1);
     await h.supervisor.disposeAll();
   });
 
-  it("tells the crewmate there only once its conversation opened, when the first opening failed", async () => {
+  it("tells the helper there only once its conversation opened, when the first opening failed", async () => {
     const h = await startedHere({ bootFails: true });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     const id = leftForMove(h.tasks, h.taskId);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () =>
         expect(h.tasks.get(h.taskId)?.shape?.computer_move?.problem).toContain("could not reopen"),
@@ -132,7 +131,7 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    // Its place is not sent before its crewmate can claim it there.
+    // Its place is not sent before its helper can claim it there.
     expect(wakes(h, h.taskId)).toHaveLength(0);
     expect(h.tasks.get(h.taskId)?.shape?.line_places?.[0]).not.toHaveProperty("due");
     await h.supervisor.watch.sweepGates(Date.now());
@@ -143,11 +142,11 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
     expect(h.boot.promptCalls[0]).toContain(CONTEXT_CONTINUE_TEXT);
     expect(h.tasks.get(h.taskId)?.shape?.line_places).toMatchObject([{ id, due: MINI }]);
     await h.supervisor.watch.sweepGates(Date.now());
-    expect(told(h.crewmate, ...h.boots)).toBe(1);
+    expect(told(h.helper, ...h.boots)).toBe(1);
     await h.supervisor.disposeAll();
   });
 
-  it("tells the crewmate before the failed move's copy there is removed, so a quit during the removal cannot lose it", async () => {
+  it("tells the helper before the failed move's copy there is removed, so a quit during the removal cannot lose it", async () => {
     let removed: () => void = () => {};
     const h = await startedHere({
       moveIn: "fail-after-copy",
@@ -156,25 +155,25 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
           removed = resolve;
         }),
     });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     leftForMove(h.tasks, h.taskId);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => expect(h.retireMoved).toHaveBeenCalled(), REAL_GIT_WAIT);
     expect(h.tasks.get(h.taskId)?.shape?.computer_move?.phase).toBe("undoing");
     expect(wakes(h, h.taskId)).toHaveLength(1);
     expect(h.tasks.get(h.taskId)?.shape?.line_places).toMatchObject([{ due: RUNS_ON_THIS_MAC }]);
     removed();
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
     await h.supervisor.watch.sweepGates(Date.now());
-    expect(told(h.crewmate, ...h.boots)).toBe(1);
+    expect(told(h.helper, ...h.boots)).toBe(1);
     await h.supervisor.disposeAll();
   });
 
-  it("tells the crewmate once at the next launch when a quit cut the crossing off", async () => {
+  it("tells the helper once at the next launch when a quit cut the crossing off", async () => {
     const h = await startedHere({ moveIn: "wait" });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     leftForMove(h.tasks, h.taskId);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await h.copied.promise;
     await h.supervisor.disposeAll();
     const { fresh, reopened } = relaunched(h);
@@ -184,19 +183,19 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
       "Your task's move to Kun's Mac mini did not finish: HeyGM stopped while its work moved.",
     );
     await fresh.watch.sweepGates(Date.now());
-    expect(told(h.crewmate, ...h.boots, reopened)).toBe(1);
+    expect(told(h.helper, ...h.boots, reopened)).toBe(1);
     await fresh.disposeAll();
   });
 
-  it("tells the crewmate once when the move is called off, after the line it stays on confirmed it", async () => {
+  it("tells the helper once when the move is called off, after the line it stays on confirmed it", async () => {
     const moveChangedLine = vi.fn((_computerId: string) => ({
       confirmed: Promise.resolve(true),
       applied: Promise.resolve(),
     }));
     const h = await startedHere({ moveChangedLine });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
     leftForMove(h.tasks, h.taskId);
-    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).ok).toBe(true);
     const [wake] = wakes(h, h.taskId);
     expect(wake?.facts).toMatchObject({
       kind: "computer-move-ended",
@@ -207,7 +206,7 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
     expect(wake?.facts).not.toHaveProperty("stayed.reason");
     expect(h.tasks.get(h.taskId)?.shape?.line_places).toMatchObject([{ due: RUNS_ON_THIS_MAC }]);
     expect(wakes(h, h.taskId)).toHaveLength(1);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await h.supervisor.disposeAll();
   });
 });

@@ -27,9 +27,9 @@ import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { diagnosticsLines } from "../feedback/diagnostics";
 import { startHomeFeedback } from "../feedback/feedbackHost";
 import { guardMatches } from "../feedback/guard";
-import { foldProof } from "../helper/fromWindow";
 import { seedTask } from "../tasks/seedTask";
 import type { TaskService } from "../tasks/taskService";
+import { foldProof } from "../workMode/fromWindow";
 import { seedProject } from "../workspace/seedProject";
 import type { Computers } from "./computers";
 import { DeviceUpdateNudge } from "./deviceUpdateNudge";
@@ -51,8 +51,8 @@ afterEach(() => {
  * address moves is src/core/connection/connection.test.ts.
  */
 
-describe("a Mac that both controls this Firstmate and runs work", () => {
-  it("reads its work, and whether Firstmate is open on it, on one row", () => {
+describe("a Mac that both controls this GM and runs work", () => {
+  it("reads its work, and whether GM is open on it, on one row", () => {
     const { pairing, connection, computers, deviceId: miniId } = homeAt("192.168.65.2");
     const joined = pairing.claim(
       {
@@ -68,12 +68,12 @@ describe("a Mac that both controls this Firstmate and runs work", () => {
     const deviceId = joined.grant.deviceId;
     const imac = () => computers.list().find((device) => device.id === deviceId);
     expect(imac()).toMatchObject({ kind: "mac", inReach: false, controlling: false, tasks: 0 });
-    // INF-1066: a native view receives only public identity/reach from these real pairing readings.
+    // A native view receives only public identity/reach from these real pairing readings.
     expect(computerPresenceOf(computers.list())).toEqual([
       { id: miniId, name: "Mac mini", inReach: false },
       { id: deviceId, name: "iMac", inReach: false },
     ]);
-    // Its work in reach, then Firstmate opened there.
+    // Its work in reach, then GM opened there.
     connection.tell({ deviceId, contact: "in-reach" });
     expect(imac()).toMatchObject({ inReach: true, controlling: false });
     expect(computerPresenceOf(computers.list())).toEqual([
@@ -89,11 +89,11 @@ describe("a Mac that both controls this Firstmate and runs work", () => {
 });
 
 /**
- * INF-13043: the work service beside this first mate whose join into it was
+ * The work service beside this GM whose join into it was
  * taken back keeps its own row, which says so (`joinFailedId`, read from the
  * join's failure note); every other row says nothing.
  */
-describe("a work service whose join into this first mate was taken back", () => {
+describe("a work service whose join into this GM was taken back", () => {
   it("marks only that service's row", () => {
     let failed: string | null = null;
     const { computers, deviceId } = homeAt("192.168.65.2", undefined, {
@@ -113,7 +113,7 @@ describe("a work service whose join into this first mate was taken back", () => 
 });
 
 /**
- * Each copy's version (docs/devices.md, "Each copy's version"; INF-5372's plan,
+ * Each copy's version (docs/devices.md, "Each copy's version"; a plan,
  * piece 1): the version each app open on a device said in its hello, measured
  * against this computer's, beside its work's. The user's three copies: a Mac
  * that runs work, a Mac user that only controls, still on 0.8.3, and a phone.
@@ -172,15 +172,15 @@ describe("each copy's version", () => {
     expect(row(imac)?.appVersion).toEqual({});
   });
 
-  // INF-5372's plan, piece 2: the home's row follows an app catching up by itself, and the
-  // captain's "i think we should still provide a manual update flow in the devices view".
+  // A plan, piece 2: the home's row follows an app catching up by itself, and the
+  // person's "i think we should still provide a manual update flow in the devices view".
   it("says an app's step of catching up while it is behind, sends Update app to it, and forgets the step when it goes", async () => {
     const { pairing, connection, computers } = homeAt("192.168.65.2", HOME);
     const second = joinAs(pairing, "view", "MacBook Pro", "macos");
     const row = () => computers.list().find((device) => device.id === second);
     connection.running.push({ deviceId: second, role: "view", version: "0.8.3" });
     connection.tellView({ deviceId: second, contact: "in-reach" });
-    const view = { kind: "captain" as const, view: second };
+    const view = { kind: "person" as const, view: second };
 
     await computers.appFollowAsked([{ version: "0.8.4", step: "getting", percent: 40 }], view);
     expect(row()?.appVersion).toEqual({
@@ -193,7 +193,7 @@ describe("each copy's version", () => {
     expect(row()?.appVersion?.follow).toBeUndefined();
     // Only that app's own connection tells it.
     await expect(
-      computers.appFollowAsked([{ version: "0.8.4", step: "waiting" }], { kind: "captain" }),
+      computers.appFollowAsked([{ version: "0.8.4", step: "waiting" }], { kind: "person" }),
     ).rejects.toThrow();
 
     expect(computers.updateApp(second)).toBe(true);
@@ -216,7 +216,7 @@ describe("each copy's version", () => {
 
 /**
  * A home run from source on the person's own data (`HostAppInfo.sourceOnOwnData`,
- * INF-5635's plan, piece 1): its package.json version names no release, so it
+ * a plan, piece 1): its package.json version names no release, so it
  * names none to compare (src/core/devices/homeDevices.ts), and an installed
  * computer on its contract reads as current, never as newer with an
  * Install older version to offer.
@@ -250,8 +250,8 @@ describe("a home run from source", () => {
 });
 
 /**
- * A computer on this Mac's major whose hello lacks a change a crewmate turn
- * there needs (INF-5442 behavior 3): a task started there would only wait
+ * A computer on this Mac's major whose hello lacks a change a helper turn
+ * there needs (an earlier task behavior 3): a task started there would only wait
  * for its update, so it takes no new work, and its row says so.
  */
 describe("a computer behind a change a turn needs", () => {
@@ -305,8 +305,8 @@ describe("a computer behind a change a turn needs", () => {
 });
 
 /**
- * One computer, one row (docs/devices.md, "One computer, one entry"; INF-4835's
- * piece 3, captain: "Fold them into one row by itself, keeping the one that
+ * One computer, one row (docs/devices.md, "One computer, one entry"; an earlier task's
+ * piece 3, person: "Fold them into one row by itself, keeping the one that
  * runs work"): a Mac on the list twice, once for its window and once for
  * its work, asks with its window to fold the window's entry into the work's,
  * signed with the work's key, as `foldProof` writes it on that Mac.
@@ -365,7 +365,7 @@ describe("a Mac on your list twice", () => {
     if (!fold) throw new Error("no fold");
 
     const kept = await home.computers.foldAsked([fold], {
-      kind: "captain",
+      kind: "person",
       view: window.grant.deviceId,
     });
 
@@ -388,7 +388,7 @@ describe("a Mac on your list twice", () => {
     const window = claimMac(home, "sam");
     const work = claimMac(home, "sam");
     const other = claimMac(home, "alex");
-    const asWindow = { kind: "captain" as const, view: window.grant.deviceId };
+    const asWindow = { kind: "person" as const, view: window.grant.deviceId };
     const listed = () => home.computers.list().map((device) => device.id);
     const before = listed();
 
@@ -399,7 +399,7 @@ describe("a Mac on your list twice", () => {
       /same user|one user/,
     );
     await expect(
-      home.computers.foldAsked([foldProof(window, work)], { kind: "captain" }),
+      home.computers.foldAsked([foldProof(window, work)], { kind: "person" }),
     ).rejects.toThrow(/own window/);
     // The row that would go keeps a working copy there.
     seedTask(home.tasks, {
@@ -440,7 +440,7 @@ describe("a Mac on your list twice", () => {
   });
 });
 
-// The captain's ask (INF-4835): "Set it up again by itself, and say why when it still cannot".
+// The person's ask: "Set it up again by itself, and say why when it still cannot".
 describe("a Mac whose window is connected and whose work is not in reach", () => {
   function joinedMac(more: Parameters<typeof homeAt>[2] = {}) {
     const home = homeAt("192.168.65.2", undefined, more);
@@ -508,7 +508,7 @@ describe("a Mac whose window is connected and whose work is not in reach", () =>
     expect(imac()?.workSetup).toEqual({ state: "blocked", reason: "not-reached" });
   });
 
-  // The captain's report on INF-13093: a new Mac's window plainly reached this
+  // The person's report on an earlier task: a new Mac's window plainly reached this
   // Mac while this Mac updated its work, and its notice said the work had not.
   it("reads nothing of its work's reach while this Mac follows a restart of that work, and reads it again once the restart is over", async () => {
     const save = deferred<"saved">();
@@ -533,14 +533,14 @@ describe("a Mac whose window is connected and whose work is not in reach", () =>
     expect(imac()).toMatchObject({ inReach: false, updating: true });
     expect(imac()).not.toHaveProperty("workSetup");
 
-    // Its crew's work is saved; the restart order finds its work out of reach and ends.
+    // Its studio's work is saved; the restart order finds its work out of reach and ends.
     save.resolve("saved");
     expect(await restarting).toMatchObject({ refused: "out-of-reach" });
     expect(listed()).not.toHaveProperty("updating");
     expect(listed()?.workSetup).toEqual({ state: "blocked", reason: "not-reached" });
   });
 
-  // INF-5468's plan, piece 2: a background whose recorded copy was deleted
+  // A plan, piece 2: a background whose recorded copy was deleted
   // starts the app there instead, and the home says so once.
   it("says once in the feed that its work starts from the app there now, its recorded copy gone", () => {
     const { connection, computers, deviceId, lines, listed } = joinedMac();
@@ -631,7 +631,7 @@ describe("your devices while this Mac's network moves", () => {
 const turnEnds = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 describe("your devices after a task changes", () => {
-  // INF-2240: every task write refreshes this list. Each computer's count
+  // Every task write refreshes this list. Each computer's count
   // comes from where its running tasks run, never from composing their records.
   it("counts each computer's running tasks from where they run, without composing a task record", async () => {
     const { computers, pushed, db, tasks, deviceId } = homeAt("192.168.65.2");
@@ -672,7 +672,7 @@ describe("your devices after a task changes", () => {
       seed(`closed-${index}`, "cancelled", deviceId);
     }
     const after = measured();
-    console.info(JSON.stringify({ intent: "INF-2240 device task counts", before, after }));
+    console.info(JSON.stringify({ intent: "HGM-2240 device task counts", before, after }));
     expect(after.tasks).toBe(22);
     // One row for each task running there, and no record composed for any of them.
     expect(after.rows - before.rows).toBe(20);
@@ -690,7 +690,7 @@ describe("your devices after a task changes", () => {
     expect(computers.list().find((device) => device.id === deviceId)?.tasks).toBe(21);
   });
 
-  // INF-17219: "a task write that changes nothing the computers list shows no
+  // "a task write that changes nothing the computers list shows no
   // longer reads every project". What no task write tells of is told by its owner.
   it("says a project renamed or removed on its computer, with no task written after", () => {
     const { pushed, db, repos, deviceId } = homeAt("192.168.65.2");
@@ -720,7 +720,7 @@ describe("your devices after a task changes", () => {
 
 /**
  * A computer that joined again under a new key (docs/devices.md, "Joined
- * again"; INF-5468's piece 1): its data folder gone, Mac mini joins as a
+ * again"): its data folder gone, Mac mini joins as a
  * new entry while its earlier one is out of reach with a task started
  * there. The real pairing, task record and `Computers`; the move of each
  * task stands in for `TaskMoves.requestComputerMove`, whose own tests own
@@ -902,7 +902,7 @@ describe("a computer that joins again under a new key", () => {
   });
 });
 
-// INF-5635's plan, piece 3: "Match brings a Mac to the home's commit; a failing build leaves it
+// A plan, piece 3: "Match brings a Mac to the home's commit; a failing build leaves it
 // on its old copy and says why".
 describe("matching a computer to this Mac's source", () => {
   const HOME = "a".repeat(40);
@@ -977,7 +977,7 @@ describe("matching a computer to this Mac's source", () => {
     ]);
   });
 
-  // The captain's pick covers an update the home starts by itself: a match
+  // The person's pick covers an update the home starts by itself: a match
   // whose save still waits at its limit cuts what still runs there, with no
   // click, and goes on to build this Mac's commit there.
   it("cuts what still runs at its save's limit in a match it started by itself, and builds", async () => {
@@ -1037,7 +1037,7 @@ describe("matching a computer to this Mac's source", () => {
       broadcastEvent: () => undefined,
     });
     connection.tellVersion(deviceId, hello({ commit: OTHER, source: true }));
-    // The captain's earlier Match let it run this Mac's source: it is matched by itself.
+    // The person's earlier Match let it run this Mac's source: it is matched by itself.
     computers.allowSource(deviceId);
     nudge.refresh(deviceId);
 
@@ -1100,7 +1100,7 @@ describe("matching a computer to this Mac's source", () => {
     expect(overRemoteLogin).toEqual([]);
   });
 
-  // The captain's choice on this change's review: other accounts on this Mac are left out of matching.
+  // The person's choice on this change's review: other accounts on this Mac are left out of matching.
   it("leaves another account on this Mac out of matching by build, comparing it by version alone", () => {
     const { connection, computers, deviceId, pairing } = sourceHome();
     const list = pairing.list.bind(pairing);
@@ -1132,7 +1132,7 @@ describe("matching a computer to this Mac's source", () => {
     expect(computers.sourceAllowed(deviceId)).toBe(false);
   });
 
-  it("keeps the captain's Match as that computer's yes to running source, and only then", () => {
+  it("keeps the person's Match as that computer's yes to running source, and only then", () => {
     const { connection, computers, deviceId } = sourceHome();
     connection.tellVersion(deviceId, hello({ commit: HOME, source: true }));
     computers.allowSource(deviceId);
@@ -1144,7 +1144,7 @@ describe("matching a computer to this Mac's source", () => {
 });
 
 // Intent: docs/feedback.md, "What a report holds": a report names the other computers by system
-// and app version. INF-7190 reproduced every one printing "unknown": the report read the saved
+// and app version. An earlier task reproduced every one printing "unknown": the report read the saved
 // list, which keeps no version, and missed a computer on another version than this one's.
 describe("a feedback report's other computers", () => {
   const HOME = { app: "0.8.8", contract: PROTOCOL_VERSION };
@@ -1239,7 +1239,7 @@ describe("a feedback report's other computers", () => {
     );
   });
 
-  // INF-9428's captain pick: computers.ts list() reads resumingTasks() only when the inbox
+  // An earlier task's person pick: computers.ts list() reads resumingTasks() only when the inbox
   // changed, not on every task write.
   it("skips re-reading resumingTasks on task writes while the inbox version is unchanged", () => {
     let inboxVersion = 0;

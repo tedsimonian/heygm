@@ -319,7 +319,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
                       data-share-hidden-word=""
                       style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}
                     >
-                      <span className="inf-mono" style={{ ...QUIET, color: "var(--fg-2)" }}>
+                      <span className="gm-mono" style={{ ...QUIET, color: "var(--fg-2)" }}>
                         {hidden}
                       </span>
                       <Button
@@ -359,7 +359,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
                       {m.cardShareDetailCount({ count: detail.count })}
                     </span>
                     <span
-                      className="inf-mono"
+                      className="gm-mono"
                       style={{ ...QUIET, overflowWrap: "anywhere", color: "var(--fg-1)" }}
                     >
                       {detail.kind === "key" ? m.cardShareKeyNeverShown() : detail.text}
@@ -495,7 +495,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
             style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}
           >
             <p
-              className="inf-mono"
+              className="gm-mono"
               data-share-link-url=""
               style={{ ...QUIET, color: "var(--fg-1)", overflowWrap: "anywhere" }}
             >
@@ -613,7 +613,7 @@ function PreviewFrame({
   useEffect(() => {
     let documentId: string | undefined;
     const send = (message: Record<string, unknown>) =>
-      frame.current?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+      frame.current?.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
     const heard = (event: MessageEvent) => {
       if (event.source === null || event.source !== frame.current?.contentWindow) return;
       const parsed = frameMessageSchema.safeParse(event.data);
@@ -629,7 +629,7 @@ function PreviewFrame({
       }
       if (!documentId || ("document" in message && message.document !== documentId)) return;
       if (message.type === "resize") {
-        // A width of 0 is a layout before the frame's width reached it, as frameController skips (INF-4619).
+        // A width of 0 is a layout before the frame's width reached it, as frameController skips.
         if (message.width === 0) return;
         const border = 2;
         setHeight(Math.ceil(message.height) + border);

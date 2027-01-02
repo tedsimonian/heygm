@@ -12,7 +12,7 @@ import androidx.lifecycle.LifecycleEventObserver
 
 /** The last steady level, kept in the app's own preferences so a relaunch starts there. */
 class PreferencesLevelStore(context: Context) : SceneRenderer.LevelStore {
-    private val prefs = context.applicationContext.getSharedPreferences("crew-scene", Context.MODE_PRIVATE)
+    private val prefs = context.applicationContext.getSharedPreferences("studio-scene", Context.MODE_PRIVATE)
     override fun load(): SceneLevel? = SceneLevel.steady(prefs.getString(KEY, null))
     override fun save(level: SceneLevel) { prefs.edit().putString(KEY, level.wire).apply() }
 

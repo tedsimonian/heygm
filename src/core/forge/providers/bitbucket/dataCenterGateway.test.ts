@@ -29,9 +29,9 @@ import { seedProject } from "../../../workspace/seedProject";
 import { DataCenterForge } from "./dataCenterForge";
 
 /**
- * The crewmate's API tools on a Bitbucket Data Center repository
+ * The helper's API tools on a Bitbucket Data Center repository
  * (`docs/forge.md`, "The gateway", "On Bitbucket Data Center"), the task's
- * intent being the captain's "adding bitbucket as another forge integration
+ * intent being the person's "adding bitbucket as another forge integration
  * just like github and gitlab, reaching parity as much as possible". Driven
  * through the tool entries, the gateway service and the real Data Center
  * forge over a local HTTP stand-in answering in the server's published REST
@@ -117,7 +117,7 @@ async function fixture() {
   const forge = dataCenter("scm/prj", "app");
   // Every main-branch read names `main`.
   vi.spyOn(forge, "defaultBranch").mockResolvedValue("main");
-  const dir = scratchDir("fm-dc-gateway-");
+  const dir = scratchDir("gm-dc-gateway-");
   const db = freshDatabase();
   cleanup.push(() => {
     db.close();
@@ -164,7 +164,7 @@ async function fixture() {
   return { read, write, readWorkflow, downloadArtifact, seen, tasks, dir, service };
 }
 
-describe("the gateway on a Bitbucket Data Center repository, through crewmate tools", () => {
+describe("the gateway on a Bitbucket Data Center repository, through helper tools", () => {
   it("reads with the token, and its nextPath goes on from the server's next page start", async () => {
     const { read, seen } = await fixture();
     const answer = JSON.parse((await read.run({ path: `${OWN}/pull-requests?limit=2` })).text);
@@ -191,7 +191,7 @@ describe("the gateway on a Bitbucket Data Center repository, through crewmate to
     expect(seen).toEqual([]);
   });
 
-  it("writes to its own repository at once and keeps a write anywhere else for the captain", async () => {
+  it("writes to its own repository at once and keeps a write anywhere else for the person", async () => {
     const { write, seen, tasks } = await fixture();
     const sent = JSON.parse(
       (
@@ -329,10 +329,10 @@ describe("the gateway on a Bitbucket Data Center repository, through crewmate to
           }),
         }),
       ],
-      store: new IntegrationSettingsStore(join(scratchDir("fm-dc-integration-"), "settings")),
+      store: new IntegrationSettingsStore(join(scratchDir("gm-dc-integration-"), "settings")),
       asks: {
         keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-        keepForFirstmate: (ask) => `integration-ask-${ask.id}`,
+        keepForGm: (ask) => `integration-ask-${ask.id}`,
         take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
         record: (taskId, askId, outcome) =>
           tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
@@ -341,13 +341,13 @@ describe("the gateway on a Bitbucket Data Center repository, through crewmate to
     const row = integrations.view().integrations[0];
     expect(row?.actions.map((action) => action.name)).toEqual(["read", "write"]);
     allowIntegrationReads(integrations);
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const why = "To perform the task’s requested action.";
     const id = row?.id ?? "";
     expect(
       JSON.parse(
         (
-          await crew.call(
+          await studio.call(
             id,
             "read",
             { path: "/rest/api/latest/projects/ACME/repos/site/pull-requests" },
@@ -363,7 +363,7 @@ describe("the gateway on a Bitbucket Data Center repository, through crewmate to
       path: `${OWN}/pull-requests/1/comments`,
       body: '{"text":"read"}',
     };
-    expect(await crew.call(id, "write", change, undefined, why)).toMatchObject({
+    expect(await studio.call(id, "write", change, undefined, why)).toMatchObject({
       refused: "refused",
     });
     expect(seen).toHaveLength(before);

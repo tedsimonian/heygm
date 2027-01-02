@@ -3,7 +3,7 @@ import { CAPTURE_WAIT_MS, CaptureDeadline } from "./panelCaptureWait";
 
 // Outside issue #1111: capture_panel waited more than 20 minutes with no
 // picture and no failure; the reporter expected "a capture to end within a
-// bounded time". INF-12575 found Chromium's screenshot command on the hidden
+// bounded time". An earlier task found Chromium's screenshot command on the hidden
 // copy never answering under Wayland, with nothing bounding the wait.
 describe("one panel picture's bound", () => {
   afterEach(() => {
@@ -38,7 +38,7 @@ describe("one panel picture's bound", () => {
     await ended;
   });
 
-  // Outside issue #1507: a crewmate's stop waited for the capture's step to
+  // Outside issue #1507: a helper's stop waited for the capture's step to
   // end; the reporter expected interrupts that take effect.
   it("ends the step waiting when the caller stops, with the stop's own reason", async () => {
     const stop = new AbortController();

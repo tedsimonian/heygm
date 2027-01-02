@@ -3,9 +3,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { joinHome } from "../../src/core/workMode/join";
 import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
@@ -14,9 +14,8 @@ import type { WorkHours } from "../../src/shared/workHours";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import {
@@ -30,10 +29,11 @@ import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * INF-16603's plan, part 1, item 5 (the captain's words: "this machine's
+ * A plan, part 1, item 5 (the person's words: "this machine's
  * automatic routing only takes work during those hours"), for a computer's
  * own hours: a task the app started
  * here, while the Night box's saved hours left it out, moves to the Night
@@ -45,7 +45,7 @@ import { pressWindowKey, typeInto } from "./windowKeys";
  * editor sends, the start, the turn, the hours-end sweep on its own tick,
  * the move to a computer that runs work (the helper as the work mode
  * composes it, joined as another macOS user on this Mac) and the Activity
- * lines. Stand-ins: the crew's model (`mockProvider`), which only spawns the
+ * lines. Stand-ins: the studio's model (`mockProvider`), which only spawns the
  * task and answers its turn, and both computers' processor readings,
  * recorded ones with room (`placementCpu.ts`).
  */
@@ -56,7 +56,7 @@ const GROK = starterFor("xai", "medium");
 const NIGHT_BOX = "Night box";
 const TITLE = "website footer until this computer's hours end";
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 const restores: (() => void)[] = [];
 test.afterEach(async () => {
@@ -80,16 +80,16 @@ function projectWithOrigin(): string {
   return website;
 }
 
-/** A Grok key, the crew's one account, which both computers hold, so either may run the task. */
+/** A Grok key, the studio's one account, which both computers hold, so either may run the task. */
 function seedGrokKey(dir: string): void {
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -128,7 +128,7 @@ async function homeAndNightBox() {
   apps.push(app);
   const { page } = app;
   // Both users read this one physical computer, so Automatic reads
-  // INF-1129's recorded available counters rather than the runner's load.
+  // an earlier task's recorded available counters rather than the runner's load.
   await (await holdCpuBusy(app))();
   await expect
     .poll(() => homeReading(app), { timeout: 90_000 })
@@ -149,7 +149,7 @@ async function homeAndNightBox() {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -172,9 +172,9 @@ async function homeAndNightBox() {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -230,7 +230,7 @@ test("a task moves at its turn's end to the computer whose saved hours allow it 
   const words = `Fix the ${TITLE}.`;
   await ask(app, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: TITLE,
         goal: words,

@@ -62,7 +62,7 @@ const PROCESS_SUSPEND_RESUME = 0x0800;
 const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
 /** `JOB_OBJECT_TERMINATE`, so a task can cancel its own run's job. */
 const JOB_OBJECT_TERMINATE = 0x0008;
-/** `JOB_OBJECT_QUERY`: all a program in a heavy run's, a task program's or the crew job gets with the handle that keeps its name. */
+/** `JOB_OBJECT_QUERY`: all a program in a heavy run's, a task program's or the studio job gets with the handle that keeps its name. */
 const JOB_OBJECT_QUERY = 0x0004;
 /**
  * `JOB_OBJECT_QUERY | JOB_OBJECT_ASSIGN_PROCESS | JOB_OBJECT_SET_ATTRIBUTES |
@@ -88,14 +88,14 @@ const JOB_EXTENDED_INFO_BYTES = 144;
 const JOB_FLAGS_AT = 16;
 const JOB_MEMORY_AT = 120;
 const JOB_MEMORY_FLAG = 0x200;
-/** The job messages the crew reads: a program joined, ended, or was refused memory past the crew's limit. */
+/** The job messages the studio reads: a program joined, ended, or was refused memory past the studio's limit. */
 const JOB_OBJECT_MSG_NEW_PROCESS = 6;
 const JOB_OBJECT_MSG_EXIT_PROCESS = 7;
 const JOB_OBJECT_MSG_ABNORMAL_EXIT_PROCESS = 8;
 /** `JOB_OBJECT_MSG_JOB_MEMORY_LIMIT`. */
 const JOB_OBJECT_MSG_MEMORY_REFUSED = 10;
-/** The crew job's key on the shared port; every other key is the leader of a task program's job. */
-const CREW_KEY = 0;
+/** The studio job's key on the shared port; every other key is the leader of a task program's job. */
+const STUDIO_KEY = 0;
 /** The most messages one look reads, so a flood of short programs cannot hold the app. */
 const PORT_READS_MAX = 4096;
 /** `PROCESS_BASIC_INFORMATION`'s size and its `PebBaseAddress`. */
@@ -275,7 +275,7 @@ export function loopbackOwnersFromTcpTable(buffer: Buffer, ends: LoopbackPorts):
  * leader with the programs in it), innermost first. A job made inside
  * another job lists in both, so of two jobs that list a program the smaller
  * is inside the larger, as a heavy run's job is inside the job of the
- * crewmate shell that started it; of two jobs that list the same programs,
+ * helper shell that started it; of two jobs that list the same programs,
  * the one made later (later in `lists`) is the inner one.
  */
 function jobsHolding(lists: ReadonlyMap<number, readonly number[]>): Map<number, number[]> {
@@ -299,7 +299,7 @@ function jobsHolding(lists: ReadonlyMap<number, readonly number[]>): Map<number,
  * keeps (`lists`, by leader, in the order made; `started`, the birth the app
  * kept for each job's leader). A program's group is the leader of the
  * innermost job that lists it, as a program in a heavy run inside a
- * crewmate's shell is in the run's group, and 0 in none; each larger job
+ * helper's shell is in the run's group, and 0 in none; each larger job
  * that lists it too is one of its `outerGroups`.
  */
 export function setGroupsFromJobs(
@@ -337,15 +337,15 @@ export function jobName(pid: number, started: string): string {
 }
 
 /**
- * The crew job's name, one for each data folder (`key`), so an app that
- * restarts reopens the crew job a program it left running is still held in.
+ * The studio job's name, one for each data folder (`key`), so an app that
+ * restarts reopens the studio job a program it left running is still held in.
  */
-export function crewJobName(key: string): string {
-  return `Local\\HeyGM-crew-${createHash("sha256").update(key).digest("hex").slice(0, 16)}`;
+export function studioJobName(key: string): string {
+  return `Local\\HeyGM-studio-${createHash("sha256").update(key).digest("hex").slice(0, 16)}`;
 }
 
 /** A task program's job, as the app saves it to find again after a restart. */
-export type SavedCrewTask = CrewTask & { pid: number; started: string };
+export type SavedStudioTask = StudioTask & { pid: number; started: string };
 
 type Handle = unknown;
 type Native = {
@@ -813,7 +813,7 @@ function joinStarted(job: Handle, leader: number): void {
 }
 
 /** The task a task program's job runs for, and the words that name the program where the app has them. */
-export type CrewTask = { owner: string; label?: string };
+export type StudioTask = { owner: string; label?: string };
 
 /** Points the job's messages at the port under `key`; a null port takes the job's port away. */
 function associate(job: Handle, port: Handle | null, key: number): boolean {
@@ -857,26 +857,26 @@ function jobMembers(job: Handle): number[] | null {
 
 /**
  * The Windows job objects the app makes in place of process groups: one for
- * each crewmate shell, each Claude crewmate's command, each heavy run and
+ * each helper shell, each Claude helper's command, each heavy run and
  * each run of the Antigravity allowance read, led by the program the app put in it first. Every program a program in a
  * job starts is in the job too, after the program that started it ends; no
  * program in it may leave, since Git Bash's programs leave every job that
  * lets them. A job is named after its leader's number and birth (`jobName`),
  * so the app finds a heavy run's or a task program's job again after it
- * restarts (`adopt`, `adoptCrewTask`). Windows drops a job's name once no
+ * restarts (`adopt`, `adoptStudioTask`). Windows drops a job's name once no
  * program holds a handle to it, even while programs are still in it, so
- * each program in a heavy run's job, a task program's job or the crew job is
+ * each program in a heavy run's job, a task program's job or the studio job is
  * handed one (`handOut`). A program's own job sets no limit: nothing in it
  * is slowed, capped or ended for being in it, until the app ends its
  * programs (`end`, `stop`).
  *
- * A program led for a task also joins the crew job first (`openCrew`), so its
- * own job nests inside it: the crew job holds every task program together
+ * A program led for a task also joins the studio job first (`openStudio`), so its
+ * own job nests inside it: the studio job holds every task program together
  * under one memory limit, and Windows refuses a task program's allocation
  * past it, long before the system's commit limit, where it would refuse the
- * app's own (#480). Each task program's job and the crew job tell one
+ * app's own (#480). Each task program's job and the studio job tell one
  * completion port which programs join and end, and which one was refused
- * memory (`crewRefusals`).
+ * memory (`studioRefusals`).
  */
 export class WindowsJobs {
   /**
@@ -888,70 +888,70 @@ export class WindowsJobs {
     number,
     { handle: Handle; started: string; given?: Set<number> }
   >();
-  /** `given` holds the programs in the crew job handed a handle to it, as a heavy run's job's are. */
-  private crew: { job: Handle; port: Handle; given: Set<number>; reopened: boolean } | undefined;
+  /** `given` holds the programs in the studio job handed a handle to it, as a heavy run's job's are. */
+  private studio: { job: Handle; port: Handle; given: Set<number>; reopened: boolean } | undefined;
   /** Each task program's job leader, with the task it runs for. */
-  private readonly tasks = new Map<number, CrewTask>();
+  private readonly tasks = new Map<number, StudioTask>();
   /** Each program in a task program's job, by the leader of that job, from the port's messages. */
   private readonly leaders = new Map<number, number>();
 
   /**
-   * Makes the crew job, once, holding every task program led from now on to
+   * Makes the studio job, once, holding every task program led from now on to
    * `ceilingBytes` of private memory together, or sets a made one's limit
-   * again. A crew job by `name` that an earlier run of the app left, while a
+   * again. A studio job by `name` that an earlier run of the app left, while a
    * program it holds still runs, is reopened instead: its programs and the
    * new ones share the one limit, and its refusals come to this run's port,
    * which replaces the earlier run's. A found job that will not take this
-   * run's port or limit is left, and a new crew job without its name holds
+   * run's port or limit is left, and a new studio job without its name holds
    * the new task programs, so this run keeps a limit. False where Windows
    * would not make or limit one: task programs then lead their own jobs
    * alone, as before.
    */
-  openCrew(ceilingBytes: number, name?: string): boolean {
+  openStudio(ceilingBytes: number, name?: string): boolean {
     try {
       const native = system();
-      if (!this.crew) {
+      if (!this.studio) {
         const left = name ? native.openJob(JOB_ACCESS, 0, name) : null;
-        if (left && this.holdCrew(left, ceilingBytes, true)) return true;
+        if (left && this.holdStudio(left, ceilingBytes, true)) return true;
         // Making a job by a name already taken opens that job, so the new one goes unnamed.
         const job = native.createJob(null, (left ? null : (name ?? null)) as unknown as string);
-        return Boolean(job) && this.holdCrew(job, ceilingBytes, false);
+        return Boolean(job) && this.holdStudio(job, ceilingBytes, false);
       }
-      return limitJobMemory(this.crew.job, ceilingBytes);
+      return limitJobMemory(this.studio.job, ceilingBytes);
     } catch {
       return false;
     }
   }
 
-  /** Keeps `job` as the crew job when it takes a new port and the limit; closes it otherwise. */
-  private holdCrew(job: Handle, ceilingBytes: number, reopened: boolean): boolean {
+  /** Keeps `job` as the studio job when it takes a new port and the limit; closes it otherwise. */
+  private holdStudio(job: Handle, ceilingBytes: number, reopened: boolean): boolean {
     const native = system();
     const port = native.createPort(-1, null, 0, 1);
-    if (!port || !reassociate(job, port, CREW_KEY) || !limitJobMemory(job, ceilingBytes)) {
+    if (!port || !reassociate(job, port, STUDIO_KEY) || !limitJobMemory(job, ceilingBytes)) {
       if (port) native.closeHandle(port);
       native.closeHandle(job);
       return false;
     }
-    this.crew = { job, port, given: new Set(), reopened };
+    this.studio = { job, port, given: new Set(), reopened };
     return true;
   }
 
-  /** Whether the crew job is one an earlier run of the app left. */
-  crewReopened(): boolean {
-    return this.crew?.reopened === true;
+  /** Whether the studio job is one an earlier run of the app left. */
+  studioReopened(): boolean {
+    return this.studio?.reopened === true;
   }
 
   /**
    * Finds a task program's job an earlier run of the app led (`saved`) inside
-   * the reopened crew job, while a program is still in it, so that task's
-   * memory counts and its refusals reach its crewmate again. False when the
+   * the reopened studio job, while a program is still in it, so that task's
+   * memory counts and its refusals reach its helper again. False when the
    * job has ended or Windows would not reopen it.
    */
-  adoptCrewTask(saved: SavedCrewTask): boolean {
-    const crew = this.crew;
-    if (!crew || !this.adopt(saved.pid, saved.started)) return false;
+  adoptStudioTask(saved: SavedStudioTask): boolean {
+    const studio = this.studio;
+    if (!studio || !this.adopt(saved.pid, saved.started)) return false;
     const held = this.jobs.get(saved.pid);
-    if (!held || !reassociate(held.handle, crew.port, saved.pid)) return false;
+    if (!held || !reassociate(held.handle, studio.port, saved.pid)) return false;
     this.tasks.set(saved.pid, {
       owner: saved.owner,
       ...(saved.label === undefined ? {} : { label: saved.label }),
@@ -961,9 +961,9 @@ export class WindowsJobs {
     return true;
   }
 
-  /** Each task program's job the app keeps, to save for the next run's `adoptCrewTask`. */
-  crewSaved(): SavedCrewTask[] {
-    const saved: SavedCrewTask[] = [];
+  /** Each task program's job the app keeps, to save for the next run's `adoptStudioTask`. */
+  studioSaved(): SavedStudioTask[] {
+    const saved: SavedStudioTask[] = [];
     for (const [pid, task] of this.tasks) {
       const held = this.jobs.get(pid);
       if (held) saved.push({ ...task, pid, started: held.started });
@@ -972,36 +972,36 @@ export class WindowsJobs {
   }
 
   /**
-   * The tasks whose programs Windows refused memory past the crew's limit
+   * The tasks whose programs Windows refused memory past the studio's limit
    * since the last call, one entry for each refusal it reported, with the
    * refused program's number. Reads every message waiting and none more.
-   * Hands each program in the crew job a handle to it, so the job's name
+   * Hands each program in the studio job a handle to it, so the job's name
    * outlives this run of the app while a task program runs.
    */
-  crewRefusals(): { pid: number; task: CrewTask }[] {
-    const crew = this.crew;
-    if (!crew) return [];
-    const refused: { pid: number; task: CrewTask }[] = [];
+  studioRefusals(): { pid: number; task: StudioTask }[] {
+    const studio = this.studio;
+    if (!studio) return [];
+    const refused: { pid: number; task: StudioTask }[] = [];
     try {
       const { readPort } = system();
       for (let read = 0; read < PORT_READS_MAX; read++) {
         const message = [0];
         const key: (number | bigint)[] = [0];
         const program: (number | bigint)[] = [0];
-        if (readPort(crew.port, message, key, program, 0) === 0) break;
+        if (readPort(studio.port, message, key, program, 0) === 0) break;
         const pid = Number(program[0]);
         const leader = Number(key[0]);
         const kind = message[0];
-        if (kind === JOB_OBJECT_MSG_NEW_PROCESS && leader !== CREW_KEY) {
+        if (kind === JOB_OBJECT_MSG_NEW_PROCESS && leader !== STUDIO_KEY) {
           // A program in a heavy run's job inside a shell's is in both; its first job is the shell's.
           if (!this.leaders.has(pid)) this.leaders.set(pid, leader);
         } else if (
           kind === JOB_OBJECT_MSG_EXIT_PROCESS ||
           kind === JOB_OBJECT_MSG_ABNORMAL_EXIT_PROCESS
         ) {
-          // The crew's own message for an ending program comes after any refusal
-          // it had; a job outside the crew has no other.
-          if (leader === CREW_KEY || !this.tasks.has(leader)) this.leaders.delete(pid);
+          // The studio's own message for an ending program comes after any refusal
+          // it had; a job outside the studio has no other.
+          if (leader === STUDIO_KEY || !this.tasks.has(leader)) this.leaders.delete(pid);
         } else if (kind === JOB_OBJECT_MSG_MEMORY_REFUSED) {
           const task = this.tasks.get(leader) ?? this.tasks.get(this.leaders.get(pid) ?? -1);
           if (task) refused.push({ pid, task });
@@ -1011,8 +1011,8 @@ export class WindowsJobs {
       // A port that cannot be read reports nothing more this time.
     }
     try {
-      const pids = jobMembers(crew.job);
-      if (pids) this.handOut(crew.job, crew.given, pids);
+      const pids = jobMembers(studio.job);
+      if (pids) this.handOut(studio.job, studio.given, pids);
     } catch {
       // A program not handed one this time is handed one at the next call.
     }
@@ -1022,7 +1022,7 @@ export class WindowsJobs {
   }
 
   /** The task programs' own jobs, by leader, with the task each runs for, for measuring a task's memory. */
-  crewTasks(): Map<number, CrewTask> {
+  studioTasks(): Map<number, StudioTask> {
     return new Map(this.tasks);
   }
 
@@ -1032,9 +1032,9 @@ export class WindowsJobs {
    * starts from now on is in its group. The answer is the leader's birth,
    * or undefined when the app cannot reach it, it has ended, or a job the app
    * keeps under its number still holds a program. A program led for a
-   * `task` joins the crew job first, where there is one.
+   * `task` joins the studio job first, where there is one.
    */
-  lead(pid: number, started?: string, task?: CrewTask): string | undefined {
+  lead(pid: number, started?: string, task?: StudioTask): string | undefined {
     const held = this.jobs.get(pid);
     if (held && held.started === started) return started;
     try {
@@ -1054,14 +1054,14 @@ export class WindowsJobs {
           if (!job) return undefined;
           // Told to the port before the program joins, so every program the
           // job ever holds is named, however briefly it runs. Then the
-          // program joins the crew job before its own, which makes its own
-          // job a child of the crew job: a program can only nest a new job
+          // program joins the studio job before its own, which makes its own
+          // job a child of the studio job: a program can only nest a new job
           // inside one it is already in.
-          const crew = task ? this.crew : undefined;
-          // A program Windows keeps out of the crew job, such as one already
-          // in a job of another hierarchy, is no crew task: nothing holds it,
+          const studio = task ? this.studio : undefined;
+          // A program Windows keeps out of the studio job, such as one already
+          // in a job of another hierarchy, is no studio task: nothing holds it,
           // so its memory stays the app's to count.
-          if (crew && task && associate(job, crew.port, pid) && assign(crew.job, process))
+          if (studio && task && associate(job, studio.port, pid) && assign(studio.job, process))
             this.tasks.set(pid, task);
           else this.tasks.delete(pid);
           // The job sets no rule, not even leaving on request: Git Bash's
@@ -1076,7 +1076,7 @@ export class WindowsJobs {
           // Kept in the order made, which `setGroupsFromJobs` reads for nesting.
           this.jobs.delete(pid);
           // A task's job is handed out as a heavy run's is, so its name lasts
-          // for the next run's `adoptCrewTask`.
+          // for the next run's `adoptStudioTask`.
           this.jobs.set(pid, {
             handle: job,
             started: birth,

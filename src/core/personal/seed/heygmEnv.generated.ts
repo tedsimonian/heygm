@@ -63,8 +63,8 @@ declare module "@heygm/contracts" {
    * The reads a panel may declare in \`manifest.json\` (\`reads\`) and subscribe
    * to through \`PanelProps.reads\`: the app's own quota reading, its live task
    * board, one task in full, closed work found by a key or title, its
-   * activity feed, the captain's open pull requests where their projects
-   * live, and - in alpha and development builds only - what the crew learned
+   * activity feed, the person's open pull requests where their projects
+   * live, and - in alpha and development builds only - what the studio learned
    * (\`knowledge.*\`). Declared and least-privilege: a panel is served exactly
    * the reads its manifest names, and nothing it did not.
    */
@@ -162,7 +162,7 @@ declare module "@heygm/contracts" {
     provider: string;
     label: string;
     /**
-     * The account's name here: the one the captain gave it, or for a Claude
+     * The account's name here: the one the person gave it, or for a Claude
      * account its place among the Claude accounts ("Account 2"), never a
      * sign-in email. Absent when the reading names no account: show \`label\`.
      */
@@ -199,9 +199,9 @@ declare module "@heygm/contracts" {
    * One of the moves on a task: the task record's own buttons and the
    * task board's. \`start-task\` starts it now; \`start-again\` replaces dropped work; \`stop-task\` drops started work,
    * keeping a copy of what it did; \`continue-task\` tells an interrupted
-   * crewmate to carry on; \`drop-task\` drops work that never started;
+   * helper to carry on; \`drop-task\` drops work that never started;
    * \`queue-task\` lets never-started work start by itself once nothing holds
-   * it; \`unqueue-task\` makes it wait for the captain's word again. Merge and
+   * it; \`unqueue-task\` makes it wait for the person's word again. Merge and
    * discard are never moves: they stay on the task's own card.
    */
   export type PanelTaskMove =
@@ -238,8 +238,8 @@ declare module "@heygm/contracts" {
     parentId: string | null;
     /** A script-run program; its direct children are its parts. Absent on older homes. */
     program?: true;
-    /** Assigned to the first mate: \`handed\` once it has the task, \`assigned\` before. Absent otherwise, and on older homes. */
-    firstmate?: "assigned" | "handed";
+    /** Assigned to the GM: \`handed\` once it has the task, \`assigned\` before. Absent otherwise, and on older homes. */
+    gm?: "assigned" | "handed";
     kind: "work" | "question" | "decision" | "operation";
     title: string;
     /**
@@ -255,13 +255,13 @@ declare module "@heygm/contracts" {
     /** 0 urgent .. 3 low. */
     priority: number;
     status: "open" | "active" | "done" | "dropped";
-    /** While active: what the crewmate is doing right now. */
+    /** While active: what the helper is doing right now. */
     activity: "starting" | "running" | "idle" | "interrupted" | null;
     closedReason: string | null;
     /** needsYou is broader attention, not a ready decision. */
     flags: { blocked: boolean; held: boolean; needsYou: boolean; ready: boolean };
     /**
-     * How never-started work starts: \`on-request\` waits for the captain's word (the board's Backlog),
+     * How never-started work starts: \`on-request\` waits for the person's word (the board's Backlog),
      * \`when-ready\` starts by itself once nothing holds it (Queued).
      */
     startPolicy: "when-ready" | "on-request";
@@ -278,7 +278,7 @@ declare module "@heygm/contracts" {
      * waits for an app update. Absent otherwise, and on an older home.
      */
     waitChain?: { on: string; end?: string; until?: number; update?: true };
-    /** The home’s dated start-wait line, also read by the first mate. */
+    /** The home’s dated start-wait line, also read by the GM. */
     queueWait?: { line: string; since?: number };
     /**
      * Started work that went back to the backlog: when it went. It waits for Start with its work
@@ -288,9 +288,9 @@ declare module "@heygm/contracts" {
     /** On a backlog parent that runs no program and nothing blocks: its open parts' status. */
     partsStatus?: "waiting" | "interrupted" | "working" | "starting" | "idle" | "queued" | "backlog";
     /** Its project's tags it carries, alphabetical, with who set each; absent while none. */
-    tags?: { id: string; name: string; by: "decision" | "captain" | "firstmate" }[];
+    tags?: { id: string; name: string; by: "decision" | "person" | "gm" }[];
     /**
-     * When the captain pinned it to the top of Tasks: the Tasks panel lists it in Pinned whatever its
+     * When the person pinned it to the top of Tasks: the Tasks panel lists it in Pinned whatever its
      * state. Absent while it is not pinned, and on an older home.
      */
     pinnedAt?: number;
@@ -306,29 +306,29 @@ declare module "@heygm/contracts" {
     };
     /** Reachable shown ready decision, null on hidden/working/closed tasks. */
     waitingCardId: string | null;
-    /** A saved marked answer waits for the captain’s Done, even after it is read. */
+    /** A saved marked answer waits for the person’s Done, even after it is read. */
     answerNoteId?: string;
     answerSince?: number;
     /** Desktop presentation only; leaves task status and operational waiting unchanged. */
     minimizedCardId?: string;
     /** Its waiting card settles with a merge: only that card's own button merges. */
     waitingCardMerges?: true;
-    /** Its crewmate said it waits on the captain, card or no card. */
-    captainWait?: true;
+    /** Its helper said it waits on the person, card or no card. */
+    personWait?: true;
     requiredAction?: {
       cardId: string;
       state: "blocked" | "ready" | "deferred" | "confirmed" | "checked" | "cancelled";
       result: string;
     };
-    /** The key of the task a crewmate filed it from; absent for one the captain asked for. */
+    /** The key of the task a helper filed it from; absent for one the person asked for. */
     foundOn?: string;
-    /** A crewmate filed it and the captain has not opened its record yet. */
+    /** A helper filed it and the person has not opened its record yet. */
     filingNew?: boolean;
     /**
-     * A crew filing waiting in the backlog: \`unread\` before the first mate's verdict, \`yours\` after
+     * A studio filing waiting in the backlog: \`unread\` before the GM's verdict, \`yours\` after
      * it, with that verdict. Absent on any other row, and on an older home.
      */
-    crewFiling?: { state: "unread" | "yours"; verdict?: string };
+    studioFiling?: { state: "unread" | "yours"; verdict?: string };
     /**
      * Open or underway work only: which of the six moves it allows now, and why not, by the task
      * record's own rule. The app checks again when a move runs.
@@ -410,11 +410,11 @@ declare module "@heygm/contracts" {
 
   /**
    * \`tasks.detail\` (\`reads.subscribe("tasks.detail", { id }, listener)\`): one task in full - its
-   * board row, the brief its crewmate ran from, its latest report, and while Drop task applies the
+   * board row, the brief its helper ran from, its latest report, and while Drop task applies the
    * tasks it would name. A task that is not there is a read that fails: the listener is not called.
    */
   export type PanelTaskDetail = PanelTaskRow & {
-    /** The rendered brief its crewmate ran from. */
+    /** The rendered brief its helper ran from. */
     brief: string;
     /** The latest complete report. */
     outcome: string | null;
@@ -447,7 +447,7 @@ declare module "@heygm/contracts" {
   };
 
   /**
-   * One of the captain's open pull requests where their projects live - a
+   * One of the person's open pull requests where their projects live - a
    * merge request on GitLab - read by the app through their own sign-in: the
    * row a panel renders, already shaped. \`checks\` is the one reading the
    * row's status dot needs.
@@ -461,7 +461,7 @@ declare module "@heygm/contracts" {
     /** The host's own name for it, to show: \`#12\` on GitHub, \`!4\` on GitLab. */
     label?: string;
     title: string;
-    /** The change's own page, for the captain to open. */
+    /** The change's own page, for the person to open. */
     url: string;
     draft: boolean;
     checks: "passed" | "failed" | "pending" | "none";
@@ -469,7 +469,7 @@ declare module "@heygm/contracts" {
   };
 
   /**
-   * \`forge.changes\`: the captain's open pull requests, newest first.
+   * \`forge.changes\`: the person's open pull requests, newest first.
    * \`signedIn\` false means the app has no sign-in where projects live - the
    * rows are empty and that is not a failure; \`reachable\` false means a host
    * could not be read this time, and the rows are empty until it can.
@@ -481,9 +481,9 @@ declare module "@heygm/contracts" {
   };
 
   /**
-   * One automation rule, as \`automation.list\` gives it: a schedule Firstmate
+   * One automation rule, as \`automation.list\` gives it: a schedule GM
    * runs with a saved prompt (docs/automation.md). A \`draft\` never runs until
-   * the captain turns it on. \`nextFire\` is null unless the rule is running,
+   * the person turns it on. \`nextFire\` is null unless the rule is running,
    * and always for an \`event\` rule, which runs when an integration's event
    * arrives and says so in \`when\`; times are epoch milliseconds.
    */
@@ -503,7 +503,7 @@ declare module "@heygm/contracts" {
     revision: number;
     nextFire: number | null;
     lastFired: number | null;
-    captainRequested: boolean;
+    personRequested: boolean;
     /** What an event rule listens for, in plain words ("When an item arrives in Stand-in"). */
     when?: string;
   };
@@ -518,10 +518,10 @@ declare module "@heygm/contracts" {
     | { state: "unavailable"; reason: string; rules: PanelAutomationRule[] };
 
   /**
-   * One job the captain asked to keep running past its task's close, as
+   * One job the person asked to keep running past its task's close, as
    * \`automation.kept\` gives it (docs/leftover-programs.md, "Kept running"):
    * its label, the computer it runs on (\`computer\` null for the computer the
-   * first mate lives on) and that computer's name, the account it runs as,
+   * GM lives on) and that computer's name, the account it runs as,
    * the task that set it up, when its close kept it, how its last check went
    * and how a remove that did not finish went. Times are epoch milliseconds.
    */
@@ -581,11 +581,11 @@ declare module "@heygm/contracts" {
     gap: number | null;
     /** When the next batch may form under the gap, or null for at once. */
     nextBatchAt: number | null;
-    /** When the captain paused new batches, or null while they form; absent from a home before batch controls. */
+    /** When the person paused new batches, or null while they form; absent from a home before batch controls. */
     paused?: number | null;
     /** Since when a Start now waits for its batch to open; absent with none, or from an older home. */
     starting?: number;
-    /** The last Start now, when it started no batch, and why in the captain's language. */
+    /** The last Start now, when it started no batch, and why in the person's language. */
     startFailed?: { at: number; reason: string };
     /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
     practiceOnHeld?: boolean;
@@ -636,7 +636,7 @@ declare module "@heygm/contracts" {
       /** The declared fixes for its hold, by key. */
       fixKeys: string[];
       /**
-       * Ready to merge, the members whose crewmates have not yet answered your newer words, each
+       * Ready to merge, the members whose helpers have not yet answered your newer words, each
        * since the batch first waited for it; absent with none, and from an older home.
        */
       waits?: (PanelBatchTask & { since: number })[];
@@ -692,7 +692,7 @@ declare module "@heygm/contracts" {
       formed: number;
       ended: number;
       outcome: "merged" | "closed";
-      /** Closed by the captain's Stop. */
+      /** Closed by the person's Stop. */
       stopped?: boolean;
       /** How many times it was held. */
       holds: number;
@@ -713,7 +713,7 @@ declare module "@heygm/contracts" {
 
   /**
    * Where a merged or landed task stands in a release. \`build\`: the project's history holds the
-   * commit the first mate's computer runs, so \`holds\` says whether that build holds the merge,
+   * commit the GM's computer runs, so \`holds\` says whether that build holds the merge,
    * \`version\` is its version and \`lacking\` names each connected computer whose build lacks it.
    * \`tag\`: the earliest tag holding the merge, or null while none does.
    */
@@ -752,9 +752,9 @@ declare module "@heygm/contracts" {
   // --- knowledge, in every build ----------------------------------------------
 
   /**
-   * The captain's personal facts and saved references: concepts and findings
-   * with their evidence in the captain's collection. Standing directions use
-   * the captain's scope or an exact project identifier. A panel reads them;
+   * The person's personal facts and saved references: concepts and findings
+   * with their evidence in the person's collection. Standing directions use
+   * the person's scope or an exact project identifier. A panel reads them;
    * it never writes them. A collection that cannot be read answers
    * \`unavailable\` with the app's words for why, never an empty one.
    */
@@ -788,7 +788,7 @@ declare module "@heygm/contracts" {
 
   /** One collection and its active entries, counted. */
   export type PanelKnowledgeCollection = {
-    /** \`captain\` for the private collection, else the project's id. */
+    /** \`person\` for the private collection, else the project's id. */
     scope: string;
     /** The project's name; empty for the private collection. */
     name: string;
@@ -1016,12 +1016,12 @@ declare module "@heygm/contracts" {
     | PanelKnowledgeUnavailable;
 
   /**
-   * Where the captain's own words for a revision of a direction were heard: their words to the first
-   * mate, their reply or click on a card (by id and title), a line they typed in a task's Crewmate tab,
+   * Where the person's own words for a revision of a direction were heard: their words to the 
+   * GM, their reply or click on a card (by id and title), a line they typed in a task's Helper tab,
    * their standing reply on a task (by key), or their own change in the window.
    */
   export type PanelKnowledgeDirectionHeard = {
-    from: "turn" | "card" | "crewmate-tab" | "standing" | "window";
+    from: "turn" | "card" | "helper-tab" | "standing" | "window";
     card?: string;
     title?: string;
     task?: string;
@@ -1038,7 +1038,7 @@ declare module "@heygm/contracts" {
     authority: "instruction" | "advice";
     revision: number;
     updatedAt: number;
-    /** Where the current revision was heard from the captain; absent when it was not. */
+    /** Where the current revision was heard from the person; absent when it was not. */
     heard?: PanelKnowledgeDirectionHeard;
     /** The task whose finish retires the direction, by id and key; absent when none does. */
     until?: PanelKnowledgeDirectionUntil;
@@ -1095,18 +1095,18 @@ declare module "@heygm/contracts" {
     font: { fonts: { app?: string; reading?: string; code?: string } };
     "window-wash": { strength: number };
     "window-size": { size: number };
-    /** Whether the crew labels show at all, whatever they show. */
-    "crew-model-names": { visible: boolean };
-    /** What each crewmate's label in the crew animation shows: its model, its task's key, its task's short title, or nothing. */
-    "crew-labels": { label: "model" | "key" | "short" | "off" };
-    /** Whether the ambient music is on, paused by the captain, its style and its volume in percent. */
+    /** Whether the studio labels show at all, whatever they show. */
+    "studio-model-names": { visible: boolean };
+    /** What each helper's label in the studio animation shows: its model, its task's key, its task's short title, or nothing. */
+    "studio-labels": { label: "model" | "key" | "short" | "off" };
+    /** Whether the ambient music is on, paused by the person, its style and its volume in percent. */
     "ambient-music": { on: boolean; paused: boolean; style: string; volume: number };
     notifications: { enabled: boolean };
     /** The app's per-task cost limit, in estimated US dollars, or none. */
     "cost-limit": { limit: { usd: number } | { none: true } };
     "summary-point": { point: "automatic" | "model" | 150000 | 200000 | 300000 | 500000 };
     "personal-resources": { enabled: boolean };
-    /** Whether the captain's own panels are on. */
+    /** Whether the person's own panels are on. */
     "panels-switch": { enabled: boolean };
   };
 
@@ -1182,7 +1182,7 @@ declare module "@heygm/contracts" {
     | "v_cards_v1"
     | "v_card_answers_v1"
     | "v_card_threads_v1"
-    | "v_captain_messages_v1";
+    | "v_person_messages_v1";
 
   /** A value bound to a \`?\` in the query, in order. */
   export type SqlParam = string | number | null;
@@ -1378,7 +1378,7 @@ declare module "@heygm/contracts" {
 
   /**
    * The cards this panel has on the main card stack, any number of them (at
-   * most 50 open at once). A card put up from the captain's own click or key
+   * most 50 open at once). A card put up from the person's own click or key
    * inside the panel or the card comes to the front; one put up otherwise
    * waits behind the card they are reading, marked new. Nothing a card does is
    * saved: Hide, a relaunch, or turning the panels off takes it away.
@@ -1420,7 +1420,7 @@ declare module "@heygm/contracts" {
   /**
    * The card a card view draws: its id, the data it was last put up with,
    * and the place it keeps. Only the shown card runs a page, so a card the
-   * captain pages away from is born again when they page back: \`kept\` is what
+   * person pages away from is born again when they page back: \`kept\` is what
    * it last kept, handed back at that birth, and \`keep\` stores a new place.
    */
   export type PanelCard = {
@@ -1456,7 +1456,7 @@ declare module "@heygm/contracts" {
    * Pointing at the app's own tasks and cards, for a panel that reads
    * \`tasks.board\`: each names a task or a card by the id that read gave it.
    * Opening a task, bringing a card forward and aiming count only from the
-   * captain's own click or key in this panel or card; one made otherwise
+   * person's own click or key in this panel or card; one made otherwise
    * does nothing and answers false. Resting on a task needs no click.
    * \`draft\` names nothing of the app's, so any panel may.
    */
@@ -1470,7 +1470,7 @@ declare module "@heygm/contracts" {
     openRecord: (taskId: string) => Promise<boolean>;
     /**
      * The task the pointer or the keyboard rests on, with its box in this
-     * page, or null to let go: the app opens the crew summary beside it,
+     * page, or null to let go: the app opens the studio summary beside it,
      * adding where the page sits in the window. \`part\` is the part of a task
      * key it rests on: \`project\` opens the summary of that task's project
      * instead; none, or \`number\`, the task's.
@@ -1484,13 +1484,13 @@ declare module "@heygm/contracts" {
      */
     showCard: (cardId: string) => Promise<boolean>;
     /**
-     * In a card view: while this card is the one on screen, the captain's
+     * In a card view: while this card is the one on screen, the person's
      * next message is about this task, as it is about a task whose record is
      * shown. Null lets go. Only a task the read lists.
      */
     aim: (taskId: string | null) => Promise<boolean>;
     /**
-     * Puts words at the head of the captain's next message, in the main
+     * Puts words at the head of the person's next message, in the main
      * message field, with the keyboard there and the caret after them for them
      * to finish or change; what they had typed stays after them, and nothing is
      * sent until they send it. Any panel may: one line of at most
@@ -1516,7 +1516,7 @@ declare module "@heygm/contracts" {
   };
 
   /**
-   * What the captain has open, pushed in by the app for a panel that reads
+   * What the person has open, pushed in by the app for a panel that reads
    * \`tasks.board\`; empty for any other panel.
    */
   export type PanelView = {
@@ -1526,7 +1526,7 @@ declare module "@heygm/contracts" {
     shownTaskId: string | null;
     /**
      * The task the pointer or the keyboard rests on anywhere in the window - a
-     * Tasks row or tile, a crewmate, a task key in a card, a thread, an
+     * Tasks row or tile, a helper, a task key in a card, a thread, an
      * Activity line - or null. A panel draws it as its own rest, without the
      * summary (INF-237).
      */
@@ -1564,7 +1564,7 @@ declare module "@heygm/contracts" {
 
   // --- moving tasks -----------------------------------------------------------------
 
-  /** The effects of Drop task the captain reviewed: the keys \`tasks.detail\`'s \`dropEffects\` listed. */
+  /** The effects of Drop task the person reviewed: the keys \`tasks.detail\`'s \`dropEffects\` listed. */
   export type PanelDropReview = { parts: string[]; waiting: string[]; underway: string[] };
 
   /** What a move did: the app took it, or why not in its own words, with nothing written. */
@@ -1572,7 +1572,7 @@ declare module "@heygm/contracts" {
 
   /**
    * The moves a panel that asked for them (\`manifest.json\` \`"moves": true\`)
-   * makes on the captain's tasks. A move counts only from their own click or
+   * makes on the person's tasks. A move counts only from their own click or
    * key in this panel or card, runs the same path and checks as the task
    * record's buttons, and lands on the task's record as theirs. Drop task on
    * never-started work sends the \`review\` its \`tasks.detail\` listed.
@@ -1581,13 +1581,13 @@ declare module "@heygm/contracts" {
     run: (taskId: string, move: PanelTaskMove, review?: PanelDropReview) => Promise<PanelMoveResult>;
     /**
      * Pin a task to the top of Tasks, or unpin it (\`pinned\` false): a fact on
-     * its own record, written on the captain's own click or key in this page,
+     * its own record, written on the person's own click or key in this page,
      * like a move. A refusal comes back as the app's words.
      */
     pin: (taskId: string, pinned: boolean) => Promise<PanelMoveResult>;
   };
 
-  /** An app setting a panel may change (\`manifest.json\` \`"actions"\`): a line of the app's action catalog, the same one the first mate changes it through. */
+  /** An app setting a panel may change (\`manifest.json\` \`"actions"\`): a line of the app's action catalog, the same one the GM changes it through. */
   export type PanelChangeSetting =
     | "account-pause"
     | "account-prefer"
@@ -1603,13 +1603,13 @@ declare module "@heygm/contracts" {
     | "card-view"
     | "copy-stop"
     | "cost-limit"
-    | "crew-grouping"
-    | "crew-labels"
-    | "crew-model-names"
-    | "crew-reasoning"
-    | "crew-slots"
-    | "crew-slots-reset"
-    | "crew-speed"
+    | "studio-grouping"
+    | "studio-labels"
+    | "studio-model-names"
+    | "studio-reasoning"
+    | "studio-slots"
+    | "studio-slots-reset"
+    | "studio-speed"
     | "custom-connection-file"
     | "decision-model"
     | "decision-use-off"
@@ -1619,8 +1619,8 @@ declare module "@heygm/contracts" {
     | "device-rename"
     | "device-try-again"
     | "dictation"
-    | "firstmate-account"
-    | "firstmate-model"
+    | "gm-account"
+    | "gm-model"
     | "font"
     | "home-move-cancel"
     | "inbox-link"
@@ -1662,7 +1662,7 @@ declare module "@heygm/contracts" {
 
   /**
    * The settings a panel that names them (\`manifest.json\` \`"actions"\`) changes,
-   * and for one from elsewhere that the captain agreed to. A change counts only
+   * and for one from elsewhere that the person agreed to. A change counts only
    * while their own click or key is in this panel or card, as a task move does;
    * it runs as theirs, through the same checks as Settings, and
    * Activity names the panel it came from. \`value\` is what the setting's
@@ -1778,10 +1778,10 @@ declare module "@heygm/contracts" {
   };
 
   /**
-   * An integration's answer, the same one the first mate and a crewmate get:
+   * An integration's answer, the same one the GM and a helper get:
    * words, or a refusal that says why and what to do. \`refused: "refused"\`
-   * means the app or the captain's rule turned it down (paused, off, asking
-   * the captain, an unknown outcome); \`"invalid"\` means the call itself was
+   * means the app or the person's rule turned it down (paused, off, asking
+   * the person, an unknown outcome); \`"invalid"\` means the call itself was
    * wrong (an unknown name, an input that does not fit).
    */
   export type PanelIntegrationAnswer = { text: string; refused?: "refused" | "invalid" };
@@ -1791,7 +1791,7 @@ declare module "@heygm/contracts" {
 
   /**
    * The integrations a panel reaches (\`PanelProps.integrations\`,
-   * \`ServerContext.integrations\`): the same three verbs a crewmate's
+   * \`ServerContext.integrations\`): the same three verbs a helper's
    * integrations command has, with the same answers, plus the events its
    * manifest names. A panel sees only the connections its manifest names.
    */
@@ -1852,8 +1852,8 @@ declare module "@heygm/contracts" {
   /**
    * Showing a kept file (\`PanelProps.files\`): \`show\` opens it in the app's own
    * viewer over the window, only while this page holds the window's focus
-   * after the captain's own click or key in it, and answers whether it opened.
-   * Call it from that click's or key's own handler: once the captain has
+   * after the person's own click or key in it, and answers whether it opened.
+   * Call it from that click's or key's own handler: once the person has
    * moved elsewhere it opens nothing and answers false, and so does an id
    * this panel's server does not keep. It rejects in a panel with no
    * \`server.ts\` and for a value that is not a kept file's id.
@@ -1877,7 +1877,7 @@ declare module "@heygm/contracts" {
     reads: PanelReads;
     /** The integrations the manifest names (\`integrations\`), under each action's own rule. */
     integrations: PanelIntegrations;
-    /** Showing a file its \`server.ts\` kept in the app's own viewer, on the captain's press. */
+    /** Showing a file its \`server.ts\` kept in the app's own viewer, on the person's press. */
     files: PanelShownFiles;
     /** The shell's theme; the design tokens already follow it. */
     theme: PanelTheme;
@@ -1887,13 +1887,13 @@ declare module "@heygm/contracts" {
     asks: PanelAsks;
     /** Pointing at the app's own tasks and cards; a panel that reads \`tasks.board\` may. */
     point: PanelPoint;
-    /** What the captain has open, for a panel that reads \`tasks.board\`. */
+    /** What the person has open, for a panel that reads \`tasks.board\`. */
     view: PanelView;
     /** The keys its own commands have now, by command id, for the controls that do the same. */
     keys: PanelKeys;
-    /** Set only for a panel whose manifest asks for \`moves\`, and one from elsewhere the captain agreed to. */
+    /** Set only for a panel whose manifest asks for \`moves\`, and one from elsewhere the person agreed to. */
     tasks?: PanelTasks;
-    /** Set only for a panel whose manifest names \`actions\`, and one from elsewhere the captain agreed to. */
+    /** Set only for a panel whose manifest names \`actions\`, and one from elsewhere the person agreed to. */
     settings?: PanelSettingChanges;
     /** Set only in the panel itself, never in a card view: the panel on its rail. */
     rail?: PanelRail;
@@ -2050,7 +2050,7 @@ declare module "@heygm/contracts" {
 
   /**
    * \`manifest.json\`, every field optional: the ONE plugin manifest, whether
-   * the panel is the captain's own (their personal workspace) or one they added
+   * the panel is the person's own (their personal workspace) or one they added
    * (npm, a git address, a folder). Where it came from is the host's to
    * stamp and never a field here. \`reads\`, \`sql\`, \`moves\`, \`integrations\`
    * and \`storage\` are its capabilities: what it is served, and - for one they
@@ -2067,7 +2067,7 @@ declare module "@heygm/contracts" {
     api?: 1 | 2;
     /**
      * Who a plugin is by, at most 40 characters: the name on the header of a
-     * panel the captain added (their own always read "yours"). Required to add one.
+     * panel the person added (their own always read "yours"). Required to add one.
      */
     name?: string;
     /** Semver (\`1.2.0\`). Required to add a plugin; an update is a new version. */
@@ -2096,7 +2096,7 @@ declare module "@heygm/contracts" {
      */
     reads?: PanelReadName[];
     /**
-     * It moves the captain's tasks (\`PanelProps.tasks\`), each move only on their
+     * It moves the person's tasks (\`PanelProps.tasks\`), each move only on their
      * click or key in it. A panel from elsewhere asks them once, when they add it.
      */
     moves?: true;
@@ -2115,8 +2115,8 @@ declare module "@heygm/contracts" {
     /**
      * The integrations it uses (Settings -> Integrations), each by the connection's name or id, with
      * the actions it calls, the events it hears and one line of why. A call or event it does not name
-     * is refused. Each call follows that action's own rule in Settings, the same rule the first mate
-     * and every crewmate follow. A panel brings no host, key or sign-in of its own: a service outside
+     * is refused. Each call follows that action's own rule in Settings, the same rule the GM
+     * and every helper follow. A panel brings no host, key or sign-in of its own: a service outside
      * your projects is reached only through an integration.
      */
     integrations?: PanelIntegrationUse[];
@@ -2130,7 +2130,7 @@ declare module "@heygm/contracts" {
   };
 }
 
-declare module "@firstmate/contracts" {
+declare module "@gm/contracts" {
   export * from "@heygm/contracts";
 }
 

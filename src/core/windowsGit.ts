@@ -4,7 +4,7 @@ import { win32 } from "node:path";
 
 /**
  * The Git a Windows PC's app uses (docs/windows.md, "Git for Windows"): one
- * Git for Windows install, with its `git` and the Git Bash a crewmate's
+ * Git for Windows install, with its `git` and the Git Bash a helper's
  * commands run in (`pi/windowsBash.ts`). Windows ships neither, so the
  * installed app looks for a suitable one before its window opens and, when
  * there is none, offers to install Git for Windows for this person alone
@@ -121,7 +121,7 @@ let chosen: WindowsGit | undefined;
 /**
  * The Git this run uses, set once before the window opens. Its `cmd` folder
  * joins the children's search path (`hostEnv.ts`) and its Git Bash runs
- * the crew's commands (`pi/windowsBash.ts`).
+ * the studio's commands (`pi/windowsBash.ts`).
  */
 export function configureWindowsGit(git: WindowsGit | undefined): void {
   chosen = git;

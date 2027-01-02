@@ -14,9 +14,9 @@ import {
   allowanceSpent,
   type BandRank,
   bandOf,
-  CREW_NEAR_FLOOR_PERCENT,
   compareBandRank,
   type SpendBand,
+  STUDIO_NEAR_FLOOR_PERCENT,
 } from "@shared/quotaSignals";
 import type { RoutingCandidateFact } from "../storage/decisionStore";
 import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./capability";
@@ -25,9 +25,9 @@ import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./ca
  * The routing engine (docs/architecture.md section 6): a pure function over
  * the task, the quota catalog, Pi availability, user slots, and user pins.
  *
- * 1. The reasoning class arrives as a judgment from the caller - Firstmate
+ * 1. The reasoning class arrives as a judgment from the caller - GM
  *    reads the task and says low, medium, high, or premium (see the
- *    routing rule in FIRSTMATE_PROMPT_CORE). No prompt heuristic lives
+ *    routing rule in GM_PROMPT_CORE). No prompt heuristic lives
  *    here; absent a class the request is medium.
  * 2. Candidates = slot ∩ Pi-available models, minus exhausted scopes. A
  *    model with no allowance row - a checked custom connection's, an
@@ -36,7 +36,7 @@ import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./ca
  *    offered model while the catalog is empty: no allowance has been read
  *    yet (before the first reading, or when none lands), which is unknown,
  *    never zero.
- * 3. Within a slot, serveable candidates rank band first (INF-1714): an
+ * 3. Within a slot, serveable candidates rank band first: an
  *    unadjusted reading projected to last through every reset, then one
  *    projected to run out, then one at or below the near-floor, then an
  *    unknown one. Inside a band they rank by spend priority (adjusted for
@@ -44,9 +44,9 @@ import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./ca
  *    signals keep runway order among themselves, and a newer id of the
  *    same model line in the same band still overrides (recency within slot).
  *    Models no allowance is read for, placed by a person, take turns: the
- *    one picked least recently goes (`turns`, INF-3782).
+ *    one picked least recently goes (`turns`).
  * 4. Pins always win. Unoffered providers never become a choice.
- * 5. After the pins, a review's preferred model (`prefer`, INF-5021) goes
+ * 5. After the pins, a review's preferred model (`prefer`) goes
  *    next, ahead of the ladder, only while it passes the ladder's own
  *    per-model checks (`preferenceMiss`); `avoidProvider` does not apply
  *    to it.
@@ -54,7 +54,7 @@ import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./ca
  *    models at its level, except that it stays on the builder's provider
  *    when every other provider's model there is at or below the near-floor
  *    or on credits and a builder-provider model there is above it
- *    (INF-9161, the captain's near-floor answer).
+ *    (the person's near-floor answer).
  *
  * Two boundaries sit outside the ladder:
  *
@@ -62,7 +62,7 @@ import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./ca
  *   user placed in a slot. A pin still may - naming a model IS the user
  *   placing it for that request.
  * - PREMIUM: a premium-slot model is reached only by a premium REQUEST -
- *   which Firstmate may make only when the user asked for it - by a pin,
+ *   which GM may make only when the user asked for it - by a pin,
  *   or by a review's preferred model, which a standing direction names. No other class can fall into it: `premium` appears on no other
  *   row of BUCKET_FALLBACK.
  *
@@ -113,7 +113,7 @@ export type RoutingInput = {
   named?: ModelPin;
   pins: ModelPin[];
   /**
-   * The reasoning class for this task, as judged by the caller (Firstmate,
+   * The reasoning class for this task, as judged by the caller (GM,
    * from the task itself). Absent means medium - the default class.
    */
   bucket?: IntelligenceBucket;
@@ -127,14 +127,14 @@ export type RoutingInput = {
    * than the one that served its builder when any other signed-in provider
    * can serve the slot, and falls back to it - saying so - when none can.
    * Never descends a tier for it, and a pin or a review's preferred model
-   * (`prefer`) still wins. The one exception (INF-9161): when every other
+   * (`prefer`) still wins. The one exception: when every other
    * provider's model at the slot is at or below the near-floor or on
    * credits, and one of this provider's is above the floor, the review
    * stays on this provider.
    */
   avoidProvider?: string;
   /**
-   * Taking turns (INF-3782): set only when `slotted` is the person's own
+   * Taking turns: set only when `slotted` is the person's own
    * placement, never the slot record's fallback. Each model with no
    * allowance row maps to the id of its newest chosen routing row; a model
    * absent from the map was never picked. When the leader of a slot is such
@@ -144,7 +144,7 @@ export type RoutingInput = {
    */
   turns?: { lastPicked: ReadonlyMap<string, number> };
   /**
-   * A model to try before the ladder, never a pin (INF-5021, the reviewer
+   * A model to try before the ladder, never a pin (the reviewer
    * pick from the person's standing directions): it is chosen only while it
    * passes the ladder's own checks for this turn (`preferenceMiss`), and
    * otherwise the ladder chooses as if it were not set, saying why.
@@ -191,19 +191,19 @@ export type RoutingDecision = {
    */
   candidates: RoutingCandidateFact[];
   /**
-   * How many offered models sat at no level (INF-11730), so a reader can say
+   * How many offered models sat at no level, so a reader can say
    * how many the levels left out; absent without a slot record.
    */
   unplaced?: number;
   /**
-   * What decided the choice, as a typed fact for the record (INF-1714):
+   * What decided the choice, as a typed fact for the record:
    * a pin, the band (the runner-up sat in a lower one), spend priority
    * inside the band, same-line recency, runway order, or the only candidate.
    */
   decidedBy?: DecidedBy;
   /**
-   * Set when models with no allowance reading took turns for this choice
-   * (INF-3782); `decidedBy` stays `runway-order`, the closed set's word for
+   * Set when models with no allowance reading took turns for this choice;
+   * `decidedBy` stays `runway-order`, the closed set's word for
    * a choice no reading made.
    */
   turns?: true;
@@ -215,7 +215,7 @@ export type RoutingDecision = {
   preferPassed?: string;
   /**
    * Set when the reviewer placement (`avoidProvider`) changed which model
-   * a review got (INF-9161): `kept` - it stayed on the builder's provider
+   * a review got: `kept` - it stayed on the builder's provider
    * because every other provider's model at its level was at or below the
    * near-floor or on credits; `away` - it went to another provider while a
    * builder-provider model ranked ahead. `passedOver` is the model the
@@ -242,7 +242,7 @@ function aboveFloor(rank: BandRank): boolean {
   return (
     band === "unknown" &&
     typeof rank.effectivePercentRemaining === "number" &&
-    rank.effectivePercentRemaining > CREW_NEAR_FLOOR_PERCENT
+    rank.effectivePercentRemaining > STUDIO_NEAR_FLOOR_PERCENT
   );
 }
 
@@ -304,12 +304,12 @@ function newerId(aId: string, bId: string): boolean | undefined {
 }
 
 /**
- * The ladder. `premium` appears on exactly one row - its own - so captain
+ * The ladder. `premium` appears on exactly one row - its own - so person
  * decision A holds structurally: no request but a premium one can reach a
  * premium model, whatever the quota state.
  *
  * A premium REQUEST is served from the premium slot and falls to high
- * downward when nothing premium can serve, saying so. Firstmate may only
+ * downward when nothing premium can serve, saying so. GM may only
  * ask for it when the user did, which is what makes an automatic premium
  * choice impossible.
  */
@@ -456,7 +456,7 @@ export function route(input: RoutingInput): RoutingDecision {
     return slots.get(`${ref.provider}/${ref.id}`);
   };
 
-  // The levels each model sits at, saved beside what became of it (INF-11730).
+  // The levels each model sits at, saved beside what became of it.
   const levelsOf = (ref: PiModelRef): { levels: Slot[] } => ({
     levels: [...new Set(slotsOf(ref) ?? [])],
   });
@@ -471,7 +471,7 @@ export function route(input: RoutingInput): RoutingDecision {
           : undefined;
       if (row && allowanceSpent(row)) {
         const ref = { provider: piProvider, id: pin.id };
-        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
         reasons.push(`skipped the named ${piProvider}/${pin.id}: its allowance is spent`);
         return {
           bucket,
@@ -596,7 +596,7 @@ export function route(input: RoutingInput): RoutingDecision {
       model: { provider: string; id: string } & BandRank;
       ref: PiModelRef;
       slot: Slot;
-      /** A model no allowance is read for, which may take turns (INF-3782). */
+      /** A model no allowance is read for, which may take turns. */
       turnTaker?: true;
     }[] = input.catalog.flatMap((model) => {
       const ref = toPiRef(model);
@@ -609,7 +609,7 @@ export function route(input: RoutingInput): RoutingDecision {
       }
       if (!memberSlots.includes(candidateSlot)) return [];
       // A spent allowance stays out unless its account keeps going on
-      // credits: then it routes in the last band (INF-4104 piece 2).
+      // credits: then it routes in the last band.
       if (allowanceSpent(model)) {
         mark(ref, `skipped: exhausted at ${candidateSlot}`, "used-up");
         return [];
@@ -665,7 +665,7 @@ export function route(input: RoutingInput): RoutingDecision {
     if (inSlot.length === 0) continue;
     // Reviewer placement (R9): another provider at this slot when one can
     // serve, else the avoided one with the fallback on the record. The
-    // exception (INF-9161): every other provider's model here is at or
+    // exception: every other provider's model here is at or
     // below the near-floor or on credits while one of the builder's is
     // above it, so the review stays on the builder's provider.
     const avoid = input.avoidProvider;
@@ -679,7 +679,7 @@ export function route(input: RoutingInput): RoutingDecision {
     const kept = leaves && roomy.length === 0;
     if (avoid) {
       reasons.push(
-        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
         kept
           ? `rule R9: every other provider's model at ${candidateSlot} is at or below the near-floor or on credits; kept the review on ${avoid} (the builder's), which is above it`
           : roomy.length > 0
@@ -688,7 +688,7 @@ export function route(input: RoutingInput): RoutingDecision {
       );
       if (leaves && !kept && roomy.length < elsewhere.length)
         reasons.push(
-          // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+          // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
           `rule R9: left out the other providers' models at ${candidateSlot} at or below the near-floor or on credits`,
         );
     }
@@ -731,7 +731,7 @@ export function route(input: RoutingInput): RoutingDecision {
         recencyOverride = true;
       }
     }
-    // Taking turns (INF-3782): when the leader is a model no allowance is
+    // Taking turns: when the leader is a model no allowance is
     // read for, it and every other such model in the pool tie - nothing
     // ranks them - so the one picked least recently goes, never-picked
     // first in list order. A model with a newer id of its line among them

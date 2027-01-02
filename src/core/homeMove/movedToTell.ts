@@ -5,9 +5,9 @@ import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 
 /**
- * A move that put the first mate here and Activity has not said yet
+ * A move that put the GM here and Activity has not said yet
  * (docs/devices.md, "The stop"): the arrive writes it in the data folder
- * before it starts the first mate, whose first start says it once.
+ * before it starts the GM, whose first start says it once.
  */
 export const MOVED_TO_TELL_FILE = "moved-here.json";
 
@@ -15,7 +15,7 @@ const movedSchema = z.object({
   version: z.literal(1),
   /** The old home's own name. */
   from: z.string().min(1).max(160),
-  /** Whether the first mate starts here at login, read as the arrive set it. */
+  /** Whether the GM starts here at login, read as the arrive set it. */
   atLogin: z.boolean(),
 });
 
@@ -28,7 +28,7 @@ export function forgetMoved(homeData: string): void {
   rmSync(join(homeData, MOVED_TO_TELL_FILE), { force: true });
 }
 
-/** Activity's line for the move that put the first mate here, given this computer's name; null with none to say. */
+/** Activity's line for the move that put the GM here, given this computer's name; null with none to say. */
 export function movedToTell(homeData: string): ((computer: string) => Said) | null {
   const path = join(homeData, MOVED_TO_TELL_FILE);
   if (!existsSync(path)) return null;

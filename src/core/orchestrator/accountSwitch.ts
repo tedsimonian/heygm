@@ -6,16 +6,16 @@ import type { ServedPool } from "../routing/computerPool";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { moveHoldsLane } from "./computerMoveEligibility";
-import { briefCarriesPictures } from "./crewBrief";
-import type { MoveAsk, TaskRuntime } from "./crewRuntime";
-import type { CrewmateSpec } from "./crewSession";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { briefCarriesPictures } from "./studioBrief";
+import type { MoveAsk, TaskRuntime } from "./studioRuntime";
+import type { HelperSpec } from "./studioSession";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { spentMoveLine } from "./switchLines";
 import type { TaskMovesHost } from "./taskMoves";
 
 export type AccountSwitchDeps = {
   options: Pick<
-    CrewSupervisorOptions,
+    StudioSupervisorOptions,
     "tasks" | "router" | "accounts" | "inbox" | "machines" | "broadcastEvent"
   >;
   host: Pick<
@@ -29,7 +29,7 @@ export type AccountSwitchDeps = {
     | "clearSignInCard"
     | "resumeTask"
     | "deliverPendingToTask"
-    | "broadcastCrewCounts"
+    | "broadcastStudioCounts"
   >;
   /** Tasks moving now (`TaskMoves.isMoving`), shared with every other move. */
   moving: Set<string>;
@@ -37,7 +37,7 @@ export type AccountSwitchDeps = {
     record: TaskRecord,
     model: { provider: string; id: string },
     level: Slot,
-  ): NonNullable<CrewmateSpec["thinkingLevel"]>;
+  ): NonNullable<HelperSpec["thinkingLevel"]>;
   providerName(provider: string): string;
   servedThere(machine: string, taskId: string): Promise<ServedPool | undefined> | undefined;
   moveToProvider(taskId: string, ask: MoveAsk): Promise<void>;
@@ -83,31 +83,30 @@ export async function switchTaskAccount(
 ): Promise<{ ok: boolean; said: Said }> {
   const { options, host, moving } = deps;
   const record = options.tasks.get(taskId);
-  if (record?.status !== "active") return { ok: false, said: said("crewmateSwitchNotRunning") };
+  if (record?.status !== "active") return { ok: false, said: said("helperSwitchNotRunning") };
   const task = `${record.key || record.id} "${record.title}"`;
   // First, before any reading of where it runs: those readings are of the computer it leaves.
   // The `account-switch` door: a move that holds the stay let go of the
   // conversation, and opening it again on the new account would hold it on
   // the computer the move leaves; one that landed opens its new
-  // conversation first (docs/helper/stay-holder.md).
+  // conversation first (docs/work-mode/stay-holder.md).
   if (
     options.tasks.stays.door(taskId, "account-switch").kind !== "pass" ||
     moveHoldsLane(record.shape?.computer_move, false)
   )
-    return { ok: false, said: said("crewmateSwitchMoving", { task }) };
+    return { ok: false, said: said("helperSwitchMoving", { task }) };
   const machine = host.machineOf(taskId);
   const there = parseAccountKey(accountId);
   if (machine !== (there?.deviceId ?? LOCAL_MACHINE_ID))
-    return { ok: false, said: said("crewmateSwitchElsewhere", { task }) };
+    return { ok: false, said: said("helperSwitchElsewhere", { task }) };
   const current = there ? options.machines?.accountOf(machine, taskId) : record.accountId;
-  if (current === accountId)
-    return { ok: false, said: said("crewmateSwitchAlreadyThere", { task }) };
-  // Use on holds for every move, the captain's click included.
+  if (current === accountId) return { ok: false, said: said("helperSwitchAlreadyThere", { task }) };
+  // Use on holds for every move, the person's click included.
   if (options.accounts?.allowsTask?.(accountId, taskId) === false)
-    return { ok: false, said: said("crewmateSwitchNotForProject", { task }) };
+    return { ok: false, said: said("helperSwitchNotForProject", { task }) };
   const routed = options.router?.servedChoice(taskId);
-  if (!routed) return { ok: false, said: said("crewmateSwitchNoModel", { task }) };
-  if (moving.has(taskId)) return { ok: false, said: said("crewmateSwitchMoving", { task }) };
+  if (!routed) return { ok: false, said: said("helperSwitchNoModel", { task }) };
+  if (moving.has(taskId)) return { ok: false, said: said("helperSwitchMoving", { task }) };
   const runtime = host.runtime(taskId);
   if (runtime?.turn.busy) {
     if (ranOut?.queueIfBusy) {
@@ -116,9 +115,9 @@ export async function switchTaskAccount(
         fallbackAccountId: accountId,
         ...(ranOut.disconnect ? { disconnect: true as const } : {}),
       });
-      return { ok: true, said: said("crewmateSwitchAfterTurn", { task }) };
+      return { ok: true, said: said("helperSwitchAfterTurn", { task }) };
     }
-    return { ok: false, said: said("crewmateSwitchBusy", { task }) };
+    return { ok: false, said: said("helperSwitchBusy", { task }) };
   }
   moving.add(taskId);
   let crossProviderMove: MoveAsk | undefined;
@@ -130,7 +129,7 @@ export async function switchTaskAccount(
       ? thereSignIns?.accounts.find((row) => row.id === there.accountId)?.providerId
       : options.accounts?.providerOf?.(accountId, null);
     if (targetProvider && targetProvider !== routed.model.provider) {
-      return { ok: false, said: said("crewmateSwitchOtherProvider", { task }) };
+      return { ok: false, said: said("helperSwitchOtherProvider", { task }) };
     }
     const label = there
       ? (thereSignIns?.accounts.find((row) => row.id === there.accountId)?.label ?? there.accountId)
@@ -178,17 +177,17 @@ export async function switchTaskAccount(
         };
       });
       if (rerouted.kind === "none") {
-        return { ok: false, said: said("crewmateSwitchNoModel", { task }) };
+        return { ok: false, said: said("helperSwitchNoModel", { task }) };
       }
       if (rerouted.kind === "cross") {
         // Hand cross-provider reroutes to TaskMoves.runMove after releasing `moving`.
         crossProviderMove = {
-          by: ranOut?.asked?.by ?? "captain",
+          by: ranOut?.asked?.by ?? "person",
           model: rerouted.model,
           keepCrashHold: true,
           ...(ranOut?.asked?.ranOut ? { ranOut: ranOut.asked.ranOut } : {}),
         };
-        return { ok: true, said: said("crewmateSwitchDone", { task, account: label }) };
+        return { ok: true, said: said("helperSwitchDone", { task, account: label }) };
       }
       targetModel = rerouted.model;
       targetSlot = rerouted.slot;
@@ -200,18 +199,18 @@ export async function switchTaskAccount(
     const oneActive = isOneActiveProvider(targetModel.provider);
     const switched = saidLine(
       ranOut?.disconnect || ranOut?.asked
-        ? said("crewmateSwitchDone", { task, account: label })
+        ? said("helperSwitchDone", { task, account: label })
         : ranOut?.fromLabel
-          ? said("crewmateClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
+          ? said("helperClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
           : oneActive
-            ? said("crewmateAccountSwitchedNewConversation", { account: label })
-            : said("crewmateClaudeSwitched", { account: label }),
+            ? said("helperAccountSwitchedNewConversation", { account: label })
+            : said("helperClaudeSwitched", { account: label }),
     );
     const line = spentMoveLine(switched, ranOut?.asked?.ranOut, host.now(), true);
     options.tasks.placement.recordMove(taskId, {
       model: targetModel,
       accountId: there ? null : accountId,
-      actor: ranOut?.disconnect || ranOut?.fromLabel ? "host" : (ranOut?.asked?.by ?? "captain"),
+      actor: ranOut?.disconnect || ranOut?.fromLabel ? "host" : (ranOut?.asked?.by ?? "person"),
       text: line.text,
       data: {
         moved: { from: record.model, to: offeringKey(targetModel), accountId },
@@ -235,10 +234,10 @@ export async function switchTaskAccount(
       ...(oneActive ? { fresh: true as const } : {}),
     });
     if (ranOut?.deliver !== false) host.deliverPendingToTask(resumed);
-    return { ok: true, said: said("crewmateSwitchDone", { task, account: label }) };
+    return { ok: true, said: said("helperSwitchDone", { task, account: label }) };
   } finally {
     moving.delete(taskId);
-    host.broadcastCrewCounts();
+    host.broadcastStudioCounts();
     if (crossProviderMove) {
       void deps.moveToProvider(taskId, crossProviderMove);
     }
@@ -253,7 +252,7 @@ export async function switchTaskAccount(
  */
 export function runQueuedTaskAccountSwitch(
   options: Pick<
-    CrewSupervisorOptions,
+    StudioSupervisorOptions,
     "tasks" | "router" | "machines" | "accounts" | "broadcastEvent"
   >,
   switchAccount: (...move: SwitchMove) => ReturnType<typeof switchTaskAccount>,
@@ -294,7 +293,7 @@ export function runQueuedTaskAccountSwitch(
     .then((answer) => {
       if (!answer.ok) {
         options.broadcastEvent({
-          type: "firstmate_note",
+          type: "gm_note",
           ...saidLine(answer.said),
           taskId,
         });
@@ -305,8 +304,8 @@ export function runQueuedTaskAccountSwitch(
       const detail = error instanceof Error ? error.message : String(error);
       const label = record ? `${record.key || record.id} "${record.title}"` : taskId;
       options.broadcastEvent({
-        type: "firstmate_note",
-        ...saidLine(said("crewmateAccountSwitchFailed", { task: label, detail })),
+        type: "gm_note",
+        ...saidLine(said("helperAccountSwitchFailed", { task: label, detail })),
         taskId,
       });
       onFallback();

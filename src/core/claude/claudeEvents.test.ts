@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   type ClaudeNormalizeResult,
   createNormalizerState,
-  fmEventsFromClaudeMessage,
+  gmEventsFromClaudeMessage,
   STOPPED_EARLY_TEXT,
 } from "./claudeEvents";
 
@@ -19,7 +19,7 @@ import {
 function turn(...messages: unknown[]): ClaudeNormalizeResult {
   const state = createNormalizerState();
   let last: ClaudeNormalizeResult = { events: [] };
-  for (const message of messages) last = fmEventsFromClaudeMessage(message, "task-1", state);
+  for (const message of messages) last = gmEventsFromClaudeMessage(message, "task-1", state);
   return last;
 }
 
@@ -55,7 +55,7 @@ function errorResult(subtype: string, errors: string[]) {
   };
 }
 
-describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
+describe("gmEventsFromClaudeMessage, a turn's outcome", () => {
   it("settles a turn that answered clean, with its text", () => {
     const outcome = turn(successResult());
     expect(outcome.events).toEqual([{ type: "turn_end", taskId: "task-1" }]);
@@ -106,7 +106,7 @@ describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
   });
 
   it("reads a network block page the client labelled a sign-in failure as an ordinary failed turn", () => {
-    // The messages a crewmate's session got when a firewall's block page
+    // The messages a helper's session got when a firewall's block page
     // answered its request: the client's sign-in label, with status 403.
     const words = "Failed to authenticate. API Error: 403 Attention Required! | Cloudflare";
     const outcome = turn(
@@ -174,7 +174,7 @@ describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
     expect(outcome.failure).toEqual({ error: "API Error: 401 Unauthorized" });
   });
 
-  it("INF-447: marks exhausted length recovery only from the typed terminal reason", () => {
+  it("marks exhausted length recovery only from the typed terminal reason", () => {
     expect(
       turn(
         successResult({
@@ -247,19 +247,19 @@ describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
 
   it("classifies each turn with its own signals only", () => {
     const state = createNormalizerState();
-    fmEventsFromClaudeMessage(
+    gmEventsFromClaudeMessage(
       apiErrorMessage("authentication_failed", "Failed to authenticate."),
       "task-1",
       state,
     );
-    fmEventsFromClaudeMessage(
+    gmEventsFromClaudeMessage(
       successResult({ is_error: true, result: "Failed to authenticate." }),
       "task-1",
       state,
     );
-    const next = fmEventsFromClaudeMessage(successResult(), "task-1", state);
+    const next = gmEventsFromClaudeMessage(successResult(), "task-1", state);
     expect(next.failure).toBeUndefined();
-    const after = fmEventsFromClaudeMessage(
+    const after = gmEventsFromClaudeMessage(
       errorResult("error_max_turns", ["Stopped."]),
       "task-1",
       state,
@@ -268,7 +268,7 @@ describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
   });
 
   it("hands the quota surface the pushed reading, with its status and a reset in ms", () => {
-    const outcome = fmEventsFromClaudeMessage(
+    const outcome = gmEventsFromClaudeMessage(
       {
         type: "rate_limit_event",
         rate_limit_info: {
@@ -294,9 +294,9 @@ describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
 });
 
 /**
- * The model's safety filter refusing a conversation (INF-7250's finding 1),
- * in the shape a Claude Code 2.1.332 crewmate's session recorded it on
- * INF-6971: an assistant message with `stop_reason` `refusal`, its
+ * The model's safety filter refusing a conversation,
+ * in the shape a Claude Code 2.1.332 helper's session recorded it on
+ * an earlier task: an assistant message with `stop_reason` `refusal`, its
  * `stop_details` category, and words that name a fresh request and message
  * id each time.
  */
@@ -335,10 +335,10 @@ describe("a turn the model's safety filter refused", () => {
       turn(message, successResult({ is_error: true, result: "API Error: 500" })).failure,
     ).toEqual({ error: "API Error: 500" });
     const state = createNormalizerState();
-    fmEventsFromClaudeMessage(safetyRefusal(3).message, "task-1", state);
-    fmEventsFromClaudeMessage(successResult(), "task-1", state);
+    gmEventsFromClaudeMessage(safetyRefusal(3).message, "task-1", state);
+    gmEventsFromClaudeMessage(successResult(), "task-1", state);
     expect(
-      fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(
         successResult({ is_error: true, result: "API Error: 500" }),
         "task-1",
         state,
@@ -354,7 +354,7 @@ describe("extra usage in the pushed reading", () => {
     ) as unknown;
 
   it("hands the quota surface what the reading says about extra usage", () => {
-    const onExtra = fmEventsFromClaudeMessage(
+    const onExtra = gmEventsFromClaudeMessage(
       fixture("claude-rate-limit-on-extra-usage.json"),
       "task-1",
       createNormalizerState(),
@@ -365,7 +365,7 @@ describe("extra usage in the pushed reading", () => {
       overageStatus: "allowed",
       usingOverage: true,
     });
-    const spent = fmEventsFromClaudeMessage(
+    const spent = gmEventsFromClaudeMessage(
       fixture("claude-rate-limit-out-of-credits.json"),
       "task-1",
       createNormalizerState(),
@@ -380,8 +380,8 @@ describe("extra usage in the pushed reading", () => {
   it("keeps a turn that failed on extra usage from reading as a spent allowance", () => {
     const failedAfter = (name: string) => {
       const state = createNormalizerState();
-      fmEventsFromClaudeMessage(fixture(name), "task-1", state);
-      return fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(fixture(name), "task-1", state);
+      return gmEventsFromClaudeMessage(
         successResult({ is_error: true, result: "API Error: 429" }),
         "task-1",
         state,
@@ -402,8 +402,8 @@ describe("extra usage in the pushed reading", () => {
     const failedOn = (name: string) => {
       const state = createNormalizerState();
       state.model = "claude-fable-5-2";
-      fmEventsFromClaudeMessage(fixture(name), "task-1", state);
-      return fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(fixture(name), "task-1", state);
+      return gmEventsFromClaudeMessage(
         successResult({ is_error: true, result: "API Error: 429" }),
         "task-1",
         state,
@@ -425,7 +425,7 @@ describe("client background membership", () => {
   it("replaces rather than accumulates the complete list, including empty, and ignores malformed signals", () => {
     const state = createNormalizerState();
     const signal = (tasks: unknown) =>
-      fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(
         { type: "system", subtype: "background_tasks_changed", tasks },
         "t",
         state,
@@ -442,10 +442,10 @@ describe("client background membership", () => {
     expect(signal(undefined).backgroundJobs).toBeUndefined();
   });
 
-  // INF-379: a computer that runs work keeps the tasks that end with the
-  // client, so its next start can tell a crewmate which its stop cut off.
+  // A computer that runs work keeps the tasks that end with the
+  // client, so its next start can tell a helper which its stop cut off.
   it("names the tasks that run inside the client by the id its model was given, and leaves out a remote one", () => {
-    const listed = fmEventsFromClaudeMessage(
+    const listed = gmEventsFromClaudeMessage(
       {
         type: "system",
         subtype: "background_tasks_changed",
@@ -472,7 +472,7 @@ describe("client background membership", () => {
 
 describe("Claude Code's refusal fallback", () => {
   const notice = (fields: Record<string, unknown>) =>
-    fmEventsFromClaudeMessage(
+    gmEventsFromClaudeMessage(
       {
         type: "system",
         subtype: "model_refusal_fallback",
@@ -540,7 +540,7 @@ describe("a turn's usage, model by model", () => {
   it("records each model's own share of a turn, under the model that served it", () => {
     const state = createNormalizerState();
     const usage = usageOf(
-      fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(
         totals({ "claude-opus-4-1": [100, 20, 0.5], "claude-haiku-4-5": [40, 4, 0.01] }),
         "t",
         state,
@@ -573,13 +573,13 @@ describe("a turn's usage, model by model", () => {
 
   it("turns the running totals into each turn's spend, and leaves a model the turn did not use out", () => {
     const state = createNormalizerState();
-    fmEventsFromClaudeMessage(
+    gmEventsFromClaudeMessage(
       totals({ "claude-opus-4-1": [100, 20, 0.5], "claude-haiku-4-5": [40, 4, 0.01] }),
       "t",
       state,
     );
     const usage = usageOf(
-      fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(
         totals({ "claude-opus-4-1": [160, 30, 0.8], "claude-haiku-4-5": [40, 4, 0.01] }),
         "t",
         state,
@@ -599,11 +599,11 @@ describe("a turn's usage, model by model", () => {
       readFileSync(join(__dirname, "../../../tests/fixtures/claude-resume/results.json"), "utf8"),
     ) as { firstClient: unknown[]; resumedClient: unknown[] };
     const firstTurn = usageOf(
-      fmEventsFromClaudeMessage(firstClient[0], "t", createNormalizerState()),
+      gmEventsFromClaudeMessage(firstClient[0], "t", createNormalizerState()),
     );
     const resumed = createNormalizerState();
     const resumedTurns = resumedClient.map((result) =>
-      usageOf(fmEventsFromClaudeMessage(result, "t", resumed)),
+      usageOf(gmEventsFromClaudeMessage(result, "t", resumed)),
     );
     // The stub answers every request alike, so each turn spent what the first did.
     expect(firstTurn?.input).toBeGreaterThan(0);
@@ -613,17 +613,17 @@ describe("a turn's usage, model by model", () => {
   it("spends nothing on a result reported twice", () => {
     const state = createNormalizerState();
     const result = totals({ "claude-opus-4-1": [100, 20, 0.5] });
-    fmEventsFromClaudeMessage(result, "t", state);
-    expect(fmEventsFromClaudeMessage(result, "t", state).events).toEqual([
+    gmEventsFromClaudeMessage(result, "t", state);
+    expect(gmEventsFromClaudeMessage(result, "t", state).events).toEqual([
       { type: "turn_end", taskId: "t" },
     ]);
   });
 
   it("counts a model's totals from zero again when the client starts over", () => {
     const state = createNormalizerState();
-    fmEventsFromClaudeMessage(totals({ "claude-opus-4-1": [500, 50, 2] }), "t", state);
+    gmEventsFromClaudeMessage(totals({ "claude-opus-4-1": [500, 50, 2] }), "t", state);
     const usage = usageOf(
-      fmEventsFromClaudeMessage(totals({ "claude-opus-4-1": [30, 5, 0.1] }), "t", state),
+      gmEventsFromClaudeMessage(totals({ "claude-opus-4-1": [30, 5, 0.1] }), "t", state),
     );
     expect(usage?.models).toEqual([
       expect.objectContaining({ model: "claude-opus-4-1", input: 30, output: 5, cost: 0.1 }),
@@ -642,7 +642,7 @@ describe("a turn's usage, model by model", () => {
       const state = createNormalizerState();
       const report = (row: Record<string, number>) =>
         usageOf(
-          fmEventsFromClaudeMessage(successResult({ modelUsage: { opus: row } }), "t", state),
+          gmEventsFromClaudeMessage(successResult({ modelUsage: { opus: row } }), "t", state),
         );
       report({ [wire]: 100 });
       // A missing counter must not trigger a restart of the reported counter.
@@ -658,20 +658,20 @@ describe("a turn's usage, model by model", () => {
 
   it("clears omitted baselines on a proven model restart, without restarting other models", () => {
     const state = createNormalizerState();
-    fmEventsFromClaudeMessage(totals({ opus: [100, 10, 1], haiku: [50, 5, 0.5] }), "t", state);
+    gmEventsFromClaudeMessage(totals({ opus: [100, 10, 1], haiku: [50, 5, 0.5] }), "t", state);
     const restarted = successResult({
       modelUsage: {
         opus: { outputTokens: 0, costUSD: 0.1 },
         haiku: { outputTokens: 10, costUSD: 1 },
       },
     });
-    expect(usageOf(fmEventsFromClaudeMessage(restarted, "t", state))?.models).toEqual([
+    expect(usageOf(gmEventsFromClaudeMessage(restarted, "t", state))?.models).toEqual([
       { model: "opus", output: 0, cost: 0.1, costSource: "claude" },
       { model: "haiku", output: 5, cost: 0.5, costSource: "claude" },
     ]);
-    expect(usageOf(fmEventsFromClaudeMessage(restarted, "t", state))).toBeUndefined();
+    expect(usageOf(gmEventsFromClaudeMessage(restarted, "t", state))).toBeUndefined();
     const resumed = usageOf(
-      fmEventsFromClaudeMessage(
+      gmEventsFromClaudeMessage(
         successResult({
           modelUsage: {
             opus: { inputTokens: 150, outputTokens: 5, costUSD: 0.2 },
@@ -692,7 +692,7 @@ describe("a turn's usage, model by model", () => {
     const state = createNormalizerState();
     const report = (fields: Record<string, unknown>) =>
       usageOf(
-        fmEventsFromClaudeMessage(
+        gmEventsFromClaudeMessage(
           successResult({ total_cost_usd: undefined, ...fields }),
           "t",
           state,

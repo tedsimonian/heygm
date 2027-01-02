@@ -6,7 +6,7 @@ import { git } from "./git";
 import { OPERATION_UNDER_WAY } from "./operationUnderWay";
 
 /**
- * The warm worktree pool (scout fm3000-warm-worktree-pool-s1, captain's
+ * The warm worktree pool (scout fm3000-warm-worktree-pool-s1, person's
  * board answer 2026-09-23: "Hybrid - HeyGM code, treehouse design"). A
  * closed task's working copy is not deleted: once its work is saved (the
  * kept ref, #270), it is reset clean - every tracked change and every
@@ -56,7 +56,7 @@ const KEPT_DIR = "node_modules";
  * Set on a slot's commit as it leaves for a task's path, and dropped once
  * the task's branch is checked out (`dropHandoverMark`). The closed task's
  * branch is gone by then, and its kept ref can be missing too, as a move of
- * the first mate that carried only branches and tags leaves a project folder
+ * the GM that carried only branches and tags leaves a project folder
  * (`savedWorkRefs.ts`), so this ref is what lets a quit's leftover prove its
  * switch loses no commit. Under
  * `refs/worktree/`, so it belongs to that one checkout: it moves with
@@ -364,7 +364,7 @@ export async function copyToTakeBack(dir: string, repoDir: string): Promise<"poo
 /**
  * Whether a copy of `repoDir`'s repository at `dir` is detached on exactly
  * the commit `branch` points at, with no git operation waiting to be
- * finished in it: what a crewmate's own `git checkout <sha>` of its branch's
+ * finished in it: what a helper's own `git checkout <sha>` of its branch's
  * commit leaves, so checking the branch out again changes no file and loses
  * no commit. Edits are the caller's to read. False for anything else, a copy
  * git cannot read included.

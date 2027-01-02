@@ -19,7 +19,7 @@ access: 5 entries
         don't-require-password
         description: Claude Code-credentials
         applications (2):
-            0: /Applications/Firstmate 3000.app (OK)
+            0: /Applications/Gm 3000.app (OK)
             1: /usr/bin/security (OK)
     entry 1:
         authorizations (1): partition_id
@@ -49,7 +49,7 @@ describe("Claude's trusted Apple-tool read", () => {
     expect(toolMayReadClaudeItem(ITEM.replace("apple-tool:", "teamid:OTHER"), "someone")).toBe(
       false,
     );
-    // INF-3081: Claude Code's own saves flip the bit; the listed tool still reads.
+    // Claude Code's own saves flip the bit; the listed tool still reads.
     expect(
       toolMayReadClaudeItem(ITEM.replace("don't-require-password", "require-password"), "someone"),
     ).toBe(true);
@@ -139,7 +139,7 @@ describe("Claude's trusted Apple-tool read", () => {
     expect(calls).toHaveLength(1);
   });
 
-  it("INF-2321: decodes Apple's hexadecimal output for a multiline Claude credential", async () => {
+  it("decodes Apple's hexadecimal output for a multiline Claude credential", async () => {
     const credential = JSON.stringify(
       { claudeAiOauth: { accessToken: "not-a-real-credential" } },
       null,

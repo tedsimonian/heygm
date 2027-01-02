@@ -3,7 +3,7 @@ import XCTest
 /// The card-questions part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
     /// The desktop's question stepper on the phone (docs/keyboard.md, "Moving between a card's questions"), built from the
-    /// captain's ask for "a quick way for people to jump between decisions" on a decision card, with keys to "switch
+    /// person's ask for "a quick way for people to jump between decisions" on a decision card, with keys to "switch
     /// between decisions, and change their options all using keyboards smoothly". Data: the phone home's `question-card`,
     /// a decision asking three questions, each after a section of reading, so the last starts below the card's room.
     /// Completion: the footer's count reads 3 to answer, the questions being required, between a previous and a next arrow; the previous arrow from no
@@ -50,12 +50,12 @@ extension PhoneJourney {
         try await pressPhoneKey("j", modifiers: [.command, .shift], in: app)
         waitInView(legends[0], "⇧⌘J twice from the third question")
 
-        // INF-8777's approved plan: even a playable card steps through named questions, but staged settings do not.
+        // An approved plan: even a playable card steps through named questions, but staged settings do not.
         let preview = try await home("preview-question-card")
         let previewTitle = try XCTUnwrap(preview["title"] as? String)
         XCTAssertTrue(cardHeading(previewTitle).waitForPresence(timeout: 10), app.debugDescription)
         waitForShownBodyRevealed()
-        // INF-8777's approved plan: a playable card counts in a decision's words, its required questions still to answer.
+        // An approved plan: a playable card counts in a decision's words, its required questions still to answer.
         waitForCount("3 to answer")
         XCTAssertTrue(previous.exists && next.exists, app.debugDescription)
         picture("preview-card-questions-footer")
@@ -71,7 +71,7 @@ extension PhoneJourney {
         let settingsTitle = try XCTUnwrap(settings["title"] as? String)
         XCTAssertTrue(cardHeading(settingsTitle).waitForPresence(timeout: 10), app.debugDescription)
         waitForShownBodyRevealed()
-        // Its hidden field and staged setting count as picked (INF-8777).
+        // Its hidden field and staged setting count as picked.
         XCTAssertTrue(app.staticTexts["2 of 2 picked · 1 changed"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(count.exists || previous.exists || next.exists, app.debugDescription)
         // A native shortcut would give the WebView first responder even when there is no question to focus.
@@ -84,8 +84,8 @@ extension PhoneJourney {
         }
         try await dismissKeyboardForProbe()
 
-        // INF-4425, the captain: "change the pill to "default" in such cases ... and footer says "2 defaults"?". Data: the
-        // phone home's `default-card`, one required question and a select the captain may skip with Friday marked.
+        // The person: "change the pill to "default" in such cases ... and footer says "2 defaults"?". Data: the
+        // phone home's `default-card`, one required question and a select the person may skip with Friday marked.
         // Completion: the select's line reads Default: Friday and the count 1 to answer · 1 default, as on the Mac.
         let defaults = try await home("default-card")
         let defaultTitle = try XCTUnwrap(defaults["title"] as? String)
@@ -96,7 +96,7 @@ extension PhoneJourney {
         waitForCount("1 to answer · 1 default")
         picture("card-questions-default")
 
-        // INF-8777's approved plan: the same card with a drawing of its own asks its questions the same way, so its
+        // An approved plan: the same card with a drawing of its own asks its questions the same way, so its
         // select still reads Default: Friday and the count 1 to answer · 1 default.
         let previewDefaults = try await home("preview-default-card")
         let previewDefaultTitle = try XCTUnwrap(previewDefaults["title"] as? String)
@@ -106,7 +106,7 @@ extension PhoneJourney {
         waitForCount("1 to answer · 1 default")
         picture("preview-card-questions-default")
 
-        // INF-7092's approved plan: Google's question shows its choices as footer buttons in Google's own labels, checked
+        // An approved plan: Google's question shows its choices as footer buttons in Google's own labels, checked
         // "at phone width with Gmail's four labels". Data: the phone home's `google-question-card`, Gmail's question about
         // a send with the Google stand-in's four choices. Completion: each choice is a button inside the screen's width
         // that a tap can reach, and no two cover each other. It fails when a long label pushes a button off the screen or
@@ -149,14 +149,14 @@ extension PhoneJourney {
         }
         picture("card-questions-google-buttons")
 
-        // INF-7994, the captain: "careful review vs not is an orthogonal choice that should not affect the technical
+        // The person: "careful review vs not is an orthogonal choice that should not affect the technical
         // decisions", answered by a tick the app draws on each part's row. Data: the phone home's `plan-careful-card`, a
         // plan of three parts whose approach question offers no careful review, the second part recommended for one.
         // Completion: each approach option and each part's tick shows its words on the phone, and the only words
         // naming careful review are the three ticks'. It fails when the strip draws no tick or an approach offers careful
-        // review. INF-7986's plan, the captain's picks "After the plan's questions, before its folded sections" and "Move
+        // review. A plan, the person's picks "After the plan's questions, before its folded sections" and "Move
         // it down beside the list, after your questions": the opening sentence, the question, the chart's ticks, the one
-        // step only the captain can do, then the folded section, top to bottom, the step drawn once, in the body only.
+        // step only the person can do, then the folded section, top to bottom, the step drawn once, in the body only.
         let plan = try await home("plan-careful-card")
         let planTitle = try XCTUnwrap(plan["title"] as? String)
         let approaches = try XCTUnwrap(plan["approaches"] as? [String])
@@ -186,7 +186,7 @@ extension PhoneJourney {
         XCTAssertEqual(order, order.sorted(), "Opening, question, ticks, step and fold run out of order: \(order)")
         picture("card-questions-plan-careful")
 
-        // INF-9448 (INF-9424 part 1): batch project-setup card on the phone draws each project row with its tick, note
+        // Batch project-setup card on the phone draws each project row with its tick, note
         // and suggested settings; opening a row changes a setting away from its suggestion, unticking another row skips
         // it, and tapping Add projects sets up only the ticked project with the chosen setting before the batch wake lands.
         let batch = try await home("batch-setup-card")
@@ -231,7 +231,7 @@ extension PhoneJourney {
         XCTAssertEqual(rows.last?["outcome"] as? String, "not-ticked")
     }
 
-    /// The count's first part (3 to answer while required questions wait, INF-4425); later parts follow it after a dot.
+    /// The count's first part (3 to answer while required questions wait); later parts follow it after a dot.
     private func waitForCount(_ words: String) {
         let count = app.buttons["card-answers"]
         let read = NSPredicate { _, _ in count.exists && (count.label == words || count.label.hasPrefix(words + " · ")) }

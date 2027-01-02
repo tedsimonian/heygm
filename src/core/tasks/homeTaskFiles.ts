@@ -41,8 +41,8 @@ export type KeptFilesControl = {
   computers(): KeptFilesComputers;
 };
 
-/** A computer's answer to `inf:session:clean-temp`, as the temporary folder pass reads it. */
-export function tempRemovalOf(result: WorkOrderResponse<"inf:session:clean-temp">): TempRemoval {
+/** A computer's answer to `gm:session:clean-temp`, as the temporary folder pass reads it. */
+export function tempRemovalOf(result: WorkOrderResponse<"gm:session:clean-temp">): TempRemoval {
   if (result.status === "removed")
     return { status: result.kept ? "kept" : "removed", bytes: result.bytes };
   if (result.status === "pending")
@@ -53,16 +53,16 @@ export function tempRemovalOf(result: WorkOrderResponse<"inf:session:clean-temp"
 /**
  * The home's open tasks for `RestingTaskFiles`. A working copy counts only
  * when the app made it on this computer: a project's own folder never does,
- * and one elsewhere is that computer's to free (../helper/conversations.ts).
+ * and one elsewhere is that computer's to free (../workMode/conversations.ts).
  */
 export function homeRestingTasks(
   tasks: Pick<TaskService, "listLive">,
-  paths: Pick<AppPaths, "worktreesDir" | "crewmatesDir">,
+  paths: Pick<AppPaths, "worktreesDir" | "helpersDir">,
 ): RestingTask[] {
   return tasks.listLive().map(({ id, worktreeDir }) => ({
     id,
     work: worktreeDir && dirname(worktreeDir) === paths.worktreesDir ? worktreeDir : null,
-    temp: join(paths.crewmatesDir, id, TEMP_DIR_NAME),
+    temp: join(paths.helpersDir, id, TEMP_DIR_NAME),
   }));
 }
 

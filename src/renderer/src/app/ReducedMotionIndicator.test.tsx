@@ -4,7 +4,7 @@ import { REDUCED_MOTION_COPY, ReducedMotionPanel } from "./ReducedMotionIndicato
 
 /**
  * The reduced motion panel names what the Mac's setting changes here, and
- * where to change it. The words are the captain-approved copy (FI3-646); the
+ * where to change it. The words are the person-approved copy; the
  * place on a Mac is the page Apple's Mac User Guide names for that macOS
  * version (#1936: macOS 26 moved Reduce motion to Accessibility › Motion).
  */
@@ -14,11 +14,11 @@ describe("ReducedMotionPanel", () => {
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ");
 
-  it("says the Mac causes it and that Firstmate holds still", () => {
+  it("says the Mac causes it and that GM holds still", () => {
     expect(text).toContain("Your computer is set to reduce motion, so your GM holds still.");
   });
 
-  it("covers the Firstmate, the crew, the voice waveform and the interface", () => {
+  it("covers the GM, the studio, the voice waveform and the interface", () => {
     expect(REDUCED_MOTION_COPY.points.map((p) => p.subject)).toEqual([
       "Your GM",
       "Helpers",

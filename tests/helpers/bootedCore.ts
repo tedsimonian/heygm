@@ -130,13 +130,13 @@ export async function serveConnection(
 }
 
 /**
- * Firstmate opened at its first launch on another app here: a link for a
+ * GM opened at its first launch on another app here: a link for a
  * Mac, used from this Mac itself, joins as a second app that only controls.
  */
 export const AT_FIRST_LAUNCH = {
   kind: "mac",
   window: true,
-  user: { name: "captain", uid: process.getuid?.() ?? 0 },
+  user: { name: "person", uid: process.getuid?.() ?? 0 },
 } as const;
 
 export function listening(port: number): Promise<boolean> {

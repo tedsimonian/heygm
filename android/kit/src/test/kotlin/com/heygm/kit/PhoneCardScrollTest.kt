@@ -5,8 +5,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * A Home card's kept place (`docs/android.md`, "Home"): a turn of the phone keeps the card's place (INF-13708, filed from
- * INF-13689's emulator reading, where a dark look and a turn and back moved a card read at its Send 98 px).
+ * A Home card's kept place (`docs/android.md`, "Home"): a turn of the phone keeps the card's place (filed from
+ * an earlier task's emulator reading, where a dark look and a turn and back moved a card read at its Send 98 px).
  *
  * Bounded checks: every layout of a card's content up to a bound, its head, body and foot, and every scroll the card can
  * take in it, each held to the rule worked out from the layout alone. A length step stands for any number of pixels.

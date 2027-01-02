@@ -126,7 +126,7 @@ export function adviceWords(advice: UsageAdvice): {
           { action: "cost-limit", label: m.settingsUsageAdviceTaskLimit() },
         ],
       };
-    case "firstmate":
+    case "gm":
       return {
         title: m.settingsUsageAdviceChat(),
         note: m.settingsUsageAdviceChatNote(),

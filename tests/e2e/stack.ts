@@ -28,15 +28,15 @@ import { focusOn } from "./windowKeys";
  * Paging helpers for the card stack.
  *
  * The stack sorts by priority, then oldest first, so two cards of the same
- * priority land in whichever order their timestamps fell - and a crewmate
+ * priority land in whichever order their timestamps fell - and a helper
  * that emits several in one turn can write them inside the same millisecond.
- * The mock crewmate emits two decisions (one of them a working preview), so
+ * The mock helper emits two decisions (one of them a working preview), so
  * which of the two tops the stack is not a contract a test should hold the
  * app to: these helpers ask for a card by name and for the stack by size.
  */
 
 /**
- * INF-2022: a drawn foreground update is read only once its owner records it.
+ * A drawn foreground update is read only once its owner records it.
  * A refusal baseline must include that real reading, not race its quiet timeline entry.
  */
 export async function expectUpdateSeen(page: Page, cardId: string): Promise<void> {
@@ -52,9 +52,9 @@ export async function expectUpdateSeen(page: Page, cardId: string): Promise<void
 }
 
 /**
- * Returns once the captain has seen the open card titled `title`: the stage
+ * Returns once the person has seen the open card titled `title`: the stage
  * drew it in the window in front of them and its owner recorded the reading.
- * A card its author ends stays up, ended, only after this (INF-3071), so a
+ * A card its author ends stays up, ended, only after this, so a
  * journey waits here before the step that has its author end it.
  */
 export async function expectCardSeen(page: Page, title: string): Promise<void> {
@@ -73,18 +73,18 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
 
 /**
  * Pushes a card list to the window as the host's card stack does when it
- * refreshes its cards (`CardService`'s broadcast on the core's `inf:cards`
+ * refreshes its cards (`CardService`'s broadcast on the core's `gm:cards`
  * push), so a journey can land a refresh at a moment it holds, such as
  * while a press is down. The channel and the list's shape are the push
  * contract's (`src/shared/ipc.ts`), so a renamed channel or a changed card
- * fails the typecheck here rather than pushing nothing. INF-2456 repairs
- * the hand-built pushes INF-2417's ledger found in two journeys.
+ * fails the typecheck here rather than pushing nothing. An earlier task repairs
+ * the hand-built pushes an earlier task's ledger found in two journeys.
  */
 export async function pushCards(
   app: ElectronApplication,
-  cards: PushPayload<"inf:cards">,
+  cards: PushPayload<"gm:cards">,
 ): Promise<void> {
-  const channel: PushChannel = "inf:cards";
+  const channel: PushChannel = "gm:cards";
   await app.evaluate(
     ({ BrowserWindow }, { channel, cards }) => {
       BrowserWindow.getAllWindows()[0]?.webContents.send(channel, cards);
@@ -148,8 +148,8 @@ export async function showCard(page: Page, title: string): Promise<void> {
 }
 
 /**
- * The shown stack entry, the only one the captain can act on. The stage may
- * also hold, inert and hidden, the successor it prepares while the captain
+ * The shown stack entry, the only one the person can act on. The stage may
+ * also hold, inert and hidden, the successor it prepares while the person
  * reads and the drawing that is leaving (docs/renderer.md); a selector for
  * "the shown card's X" starts here.
  */
@@ -167,7 +167,7 @@ export const shownCard = (page: Page, title: string) =>
 
 /**
  * The shown card's meta line (`data-card-meta`): who wrote it -
- * `cardMetaWords(FIRSTMATE_CARD_META)` on the Firstmate's own card - read on that card
+ * `cardMetaWords(GM_CARD_META)` on the GM's own card - read on that card
  * alone, never page-wide.
  */
 export const cardMeta = (page: Page, title: string) =>
@@ -261,7 +261,7 @@ export async function focusFrameAfterStage(
  * the drawing it replaces in front of it, behind a shield that takes the
  * pointer, so a wheel turn aimed at it scrolls nothing (docs/renderer.md). A
  * journey whose native press or wheel turn goes into the shown card right after
- * the stage changed waits here, as the captain clicks or scrolls a card once it
+ * the stage changed waits here, as the person clicks or scrolls a card once it
  * has come to rest. A key needs no wait here: every journey key waits for a
  * card still arriving on its own (`cardArrived`, `cardArrival.ts`).
  */
@@ -320,7 +320,7 @@ export async function clickInBody(target: Locator): Promise<void> {
 
 /**
  * The shown card's own surface: a lone card, or the card and its thread as one
- * pair. Its box is the card the captain sees; the `[data-card-layer]` around it
+ * pair. Its box is the card the person sees; the `[data-card-layer]` around it
  * is the stage's fixed envelope, which keeps its top while the card moves inside.
  */
 export const cardSurface = (page: Page) =>
@@ -328,24 +328,24 @@ export const cardSurface = (page: Page) =>
 
 /**
  * The shown card's revised line under its title ("Revised 14:02 · 2 parts
- * new", "Rewritten 14:02"), absent on a card unchanged since the captain
+ * new", "Rewritten 14:02"), absent on a card unchanged since the person
  * last saw it (design skill ResponseCard, "revised line").
  */
 export const revisedLine = (page: Page) => page.locator(`${SHOWN_ENTRY} [data-card-revised]`);
 
 /**
  * A card body's change bars and the parts they mark: one bar per part new
- * since the captain last saw the card, drawn by the frame stylesheet.
+ * since the person last saw the card, drawn by the frame stylesheet.
  */
 export function changeMarks(frame: FrameLocator): { parts: Locator; bars: Locator } {
-  return { parts: frame.locator("[data-inf-changed]"), bars: frame.locator("[data-inf-bar]") };
+  return { parts: frame.locator("[data-gm-changed]"), bars: frame.locator("[data-gm-bar]") };
 }
 
 /** The outer body scroll surface, shared by lone cards and the card column of a thread. */
 export const cardScroller = (page: Page) => page.locator(`${SHOWN_ENTRY} [data-card-body]`);
 
 /**
- * The captain's drag on the shown lone card's right edge, to `width` px. The
+ * The person's drag on the shown lone card's right edge, to `width` px. The
  * card grows from its centre by twice the pointer's travel (design skill
  * ResponseCard, widths), so the pointer travels half the difference. The
  * drag holds while the card is up; a double click on an edge gives back the
@@ -381,7 +381,7 @@ export function cardThread(page: Page, cardId: string): Locator {
 }
 
 /**
- * The shown card's one field and its Chat (INF-924): the field above the
+ * The shown card's one field and its Chat: the field above the
  * card's choices with Chat at the right edge of their row, or both at the
  * foot of the thread open beside the card.
  */
@@ -428,11 +428,11 @@ export type FactsStrip = Readonly<Record<SettleFact, Locator>> & {
   readonly cell: (fact: SettleFact) => Locator;
   /** A state's words on rest, on the line the keyboard's focus shows under the states. */
   readonly rest: (fact: SettleFact) => Locator;
-  /** Why a state needs the captain, in the open under the status line. */
+  /** Why a state needs the person, in the open under the status line. */
   readonly why: (fact: SettleFact) => Locator;
   /** The facts the strip holds, in the order it shows them. */
   readonly facts: () => Promise<SettleFact[]>;
-  /** The app's line saying that the task continues after the merge (INF-2490), before the buttons; a merge that closes the task says so on rest (`mergeClosesOnRest`). */
+  /** The app's line saying that the task continues after the merge, before the buttons; a merge that closes the task says so on rest (`mergeClosesOnRest`). */
   readonly mergeLine: Locator;
 };
 
@@ -472,7 +472,7 @@ export function factsStrip(frame: FrameLocator): FactsStrip {
 /**
  * The merge button of the card whose body frame this is, when it says that the
  * merge closes the task: its words on rest, which are its accessible
- * description too, with no line of the card's own (INF-17677).
+ * description too, with no line of the card's own.
  */
 export function mergeClosesOnRest(frame: FrameLocator): Locator {
   const card = frame.owner().locator("xpath=ancestor::section[@data-response-card][1]");
@@ -484,11 +484,11 @@ export function mergeClosesOnRest(frame: FrameLocator): Locator {
 /**
  * A card body's first element its author wrote. A merge card's body starts
  * with the app's own spacer for the risk chart beside the headline
- * (`data-inf-inset`, docs/card-authoring.md "The risk chart"), which is not
+ * (`data-gm-inset`, docs/card-authoring.md "The risk chart"), which is not
  * the author's.
  */
 export const authoredFirst = (frame: FrameLocator) =>
-  frame.locator("body > :not([data-inf-inset])").first();
+  frame.locator("body > :not([data-gm-inset])").first();
 
 /** A change's seven ratings, as the Risk tab of Advanced information lists them. */
 export type RiskRatingsReader = {
@@ -507,22 +507,22 @@ export function riskRatings(page: Page): RiskRatingsReader {
   return { chart, dot: (dimension) => chart.locator(`[data-risk-dot="${dimension}"]`) };
 }
 
-/** INF-1879: every card's one leaving control is owned here, not by copied labels. */
+/** Every card's one leaving control is owned here, not by copied labels. */
 export const cardLeave = (page: Page, scope: Locator = shownEntry(page)) =>
   scope.locator("[data-card-leave]").and(shownEntry(page).locator("[data-card-leave]"));
 
-/** A live note's one footer button, Done or Got it (INF-2794); the minus only puts it aside. */
+/** A live note's one footer button, Done or Got it; the minus only puts it aside. */
 export const noteDone = (page: Page, scope: Locator = shownEntry(page)) =>
   scope.locator("[data-note-done]").and(shownEntry(page).locator("[data-note-done]"));
 
-/** The shown card's ended line in its thread (INF-3071), with its own Close card button. */
+/** The shown card's ended line in its thread, with its own Close card button. */
 export const endedLine = (page: Page) => shownEntry(page).locator("[data-thread-ended]");
 export const endedCloseCard = (page: Page) =>
   endedLine(page).getByRole("button", { name: m.cardEndedCloseCard(), exact: true });
 
 /**
  * Returns once the card titled `title`, ended by its author while the
- * captain had seen it, is on the stack marked ended (INF-3071), shown, with
+ * person had seen it, is on the stack marked ended, shown, with
  * its line and one Close: the record closed it, the stack keeps it.
  */
 export async function expectEndedCard(
@@ -602,7 +602,7 @@ export const closeQuestion = (page: Page) => page.getByRole("dialog");
  * presses × on it fails whenever the card leaves between the read and the
  * press (three fixes of this helper in a day, each for a new gap between
  * what the window showed and what the core had already done). A card a
- * crewmate re-files after its close is closed again until the stack is
+ * helper re-files after its close is closed again until the stack is
  * empty.
  */
 export async function closeOpenCards(page: Page): Promise<void> {

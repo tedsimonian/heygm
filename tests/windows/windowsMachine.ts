@@ -205,21 +205,21 @@ export function pressDialogButton(pid: number, button: string, treeFile?: string
         # A classic dialog's button, which offers no pattern while its
         # window keeps it: the window's own click message presses it.
         if (-not $pressed -and $candidate.Current.ClassName -eq 'Button' -and $candidate.Current.NativeWindowHandle -ne 0) {
-          if (-not ('InfDialog.Button' -as [type])) {
-            Add-Type -Name Button -Namespace InfDialog -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr hWnd, uint msg, System.IntPtr w, System.IntPtr l);'
+          if (-not ('GmDialog.Button' -as [type])) {
+            Add-Type -Name Button -Namespace GmDialog -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr hWnd, uint msg, System.IntPtr w, System.IntPtr l);'
           }
-          $pressed = [InfDialog.Button]::PostMessage([System.IntPtr]$candidate.Current.NativeWindowHandle, 0x00F5, [System.IntPtr]::Zero, [System.IntPtr]::Zero)
+          $pressed = [GmDialog.Button]::PostMessage([System.IntPtr]$candidate.Current.NativeWindowHandle, 0x00F5, [System.IntPtr]::Zero, [System.IntPtr]::Zero)
         }
         # A task dialog's button, as each of Electron's buttons on Windows is, shows in this tree
         # as a pane that offers no pattern, named by its id (CommandLink_100, CommandButton_1).
         # The dialog's own click message presses that id without the focus and capture the
         # button's own click needs, which a window keeping the front takes away.
         if (-not $pressed -and $candidate.Current.AutomationId -match '^Command(Link|Button)_(\\d+)$' -and [System.Windows.Automation.TreeWalker]::RawViewWalker.GetParent($candidate).Current.ClassName -eq 'TaskDialog' -and $window.Current.NativeWindowHandle -ne 0) {
-          if (-not ('InfDialog.Button' -as [type])) {
-            Add-Type -Name Button -Namespace InfDialog -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr hWnd, uint msg, System.IntPtr w, System.IntPtr l);'
+          if (-not ('GmDialog.Button' -as [type])) {
+            Add-Type -Name Button -Namespace GmDialog -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr hWnd, uint msg, System.IntPtr w, System.IntPtr l);'
           }
           # TDM_CLICK_BUTTON
-          $pressed = [InfDialog.Button]::PostMessage([System.IntPtr]$window.Current.NativeWindowHandle, 0x0466, [System.IntPtr][int]$Matches[2], [System.IntPtr]::Zero)
+          $pressed = [GmDialog.Button]::PostMessage([System.IntPtr]$window.Current.NativeWindowHandle, 0x0466, [System.IntPtr][int]$Matches[2], [System.IntPtr]::Zero)
         }
         if ($pressed) { break }
       }

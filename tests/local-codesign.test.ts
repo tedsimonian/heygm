@@ -878,7 +878,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
 });
 
 /**
- * The signer before the HeyGM rename lived in ~/.firstmate-3000/local-codesign.
+ * The signer before the HeyGM rename lived in ~/.gm-3000/local-codesign.
  * It stays as it was, for a rollback: the signer reads, moves and deletes
  * nothing there, and makes its own material in ~/.heygm/local-codesign.
  */
@@ -904,15 +904,15 @@ describe("the signer from before the HeyGM rename", () => {
 
   function scratchHome() {
     const home = temporaryDir();
-    const oldDir = join(home, ".firstmate-3000", "local-codesign");
+    const oldDir = join(home, ".gm-3000", "local-codesign");
     mkdirSync(oldDir, { recursive: true, mode: 0o700 });
     writeFileSync(join(oldDir, "local-codesign.cert.pem"), "old certificate\n");
     writeFileSync(join(oldDir, "local-codesign.p12"), "old bundle", { mode: 0o600 });
-    writeFileSync(join(oldDir, "firstmate-3000-local.keychain-db"), "old keychain");
+    writeFileSync(join(oldDir, "gm-3000-local.keychain-db"), "old keychain");
     writeFileSync(join(oldDir, "secret"), "old-secret\n", { mode: 0o600 });
     writeFileSync(
       join(oldDir, "designated-requirement.txt"),
-      'identifier "com.kunchenguid.firstmate3000.dev" and certificate leaf = H"old"\n',
+      'identifier "com.kunchenguid.gm3000.dev" and certificate leaf = H"old"\n',
     );
     writeFileSync(join(oldDir, "search-list-dropped"), "dropped\n");
     return { home, oldDir, newDir: join(home, ".heygm", "local-codesign") };
@@ -938,7 +938,7 @@ describe("the signer from before the HeyGM rename", () => {
   });
 
   it.skipIf(!onMacOS)(
-    "signs under a scratch home and leaves ~/.firstmate-3000/local-codesign byte for byte as it was",
+    "signs under a scratch home and leaves ~/.gm-3000/local-codesign byte for byte as it was",
     () => {
       chmodSync(fakeSecurity, 0o755);
       chmodSync(fakeCodesign, 0o755);
@@ -984,7 +984,7 @@ describe("the signer from before the HeyGM rename", () => {
       );
 
       const calls = [...readCalls(securityLog), ...readCalls(codesignLog)];
-      expect(calls.some((args) => args.some((arg) => arg.includes(".firstmate-3000")))).toBe(false);
+      expect(calls.some((args) => args.some((arg) => arg.includes(".gm-3000")))).toBe(false);
       expect(snapshot(oldDir)).toEqual(before);
     },
   );

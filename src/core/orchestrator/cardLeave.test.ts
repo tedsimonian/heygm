@@ -8,7 +8,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { CardService } from "./cardService";
 
-// Intent: INF-1879's one minus, narrowed by INF-2794's approved plan: the minus
+// Intent: An earlier task's one minus, narrowed by an approved plan: the minus
 // only ever puts a card aside. The saved card is the real fixture.
 for (const kind of CARD_PRESENTATIONS) {
   for (const awaiting of [undefined, "answer"] as const) {
@@ -24,10 +24,10 @@ for (const kind of CARD_PRESENTATIONS) {
       const card: Card = {
         id: "card-launch-review",
         taskId: task.id,
-        author: kind === "attention" ? "host" : "crewmate",
+        author: kind === "attention" ? "host" : "helper",
         title: "Review the launch window",
         body: "<p>The review stays beside the checklist.</p>",
-        meta: "crew",
+        meta: "studio",
         status: "ready",
         priority: 10,
         createdAt: Date.now(),
@@ -41,12 +41,12 @@ for (const kind of CARD_PRESENTATIONS) {
         now: Date.now,
         tasks,
         cardStore: store,
-        syncCaptainGate: () => {},
+        syncPersonGate: () => {},
         closeAnsweredTask: closed,
-        captainResponded: responded,
+        personResponded: responded,
         settleFacts: () => undefined,
         followupNotice: () => undefined,
-        broadcastCrewCounts: () => {},
+        broadcastStudioCounts: () => {},
         broadcastEvent: () => {},
         broadcastCards: () => {},
         broadcastThread: () => {},
@@ -56,14 +56,14 @@ for (const kind of CARD_PRESENTATIONS) {
         expect(cardPresentation(shown)).toBe(kind);
         expect(shown.corner).toEqual(cardCornerOf(kind));
         expect(shown.corner?.operation).toBe("aside");
-        // INF-2794: every live note carries its one button; nothing else does.
+        // Every live note carries its one button; nothing else does.
         expect(shown.noteDone).toEqual(kind === "note" ? noteDoneOf(task.key, false) : undefined);
         service.dismiss(shown);
         expect(tasks.get(task.id)).toEqual(task);
         expect(closed).not.toHaveBeenCalled();
         // Putting a card aside reads nothing and reaches nobody.
         expect(responded).not.toHaveBeenCalled();
-        // Its choices stay as shown, the app's Decline on a decision included (INF-3108).
+        // Its choices stay as shown, the app's Decline on a decision included.
         expect(service.shown(card.id)).toMatchObject({
           minimized: true,
           actions: withAppDecline(card).actions,
@@ -90,10 +90,10 @@ it("an answer put aside remains eligible for Done after restarting its owner", (
   store.upsert({
     id: "card-launch-answer",
     taskId: "launch",
-    author: "crewmate",
+    author: "helper",
     title: "The launch window is ready",
     body: "<p>The review is ready.</p>",
-    meta: "crew",
+    meta: "studio",
     status: "ready",
     priority: 10,
     createdAt: Date.now(),
@@ -106,12 +106,12 @@ it("an answer put aside remains eligible for Done after restarting its owner", (
       now: Date.now,
       tasks,
       cardStore: store,
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
-      captainResponded: responded,
+      personResponded: responded,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: () => {},
       broadcastThread: () => {},
@@ -119,7 +119,7 @@ it("an answer put aside remains eligible for Done after restarting its owner", (
   const first = make();
   try {
     expect(first.shown("card-launch-answer")?.answerDone?.taskId).toBe("launch");
-    // INF-2794: the answer note's button says Done, because its click closes the task.
+    // The answer note's button says Done, because its click closes the task.
     expect(first.shown("card-launch-answer")?.noteDone).toEqual(noteDoneOf(task.key, true));
     first.dismiss(first.shown("card-launch-answer")!);
     expect(responded).not.toHaveBeenCalled();
@@ -128,12 +128,12 @@ it("an answer put aside remains eligible for Done after restarting its owner", (
     first.dispose();
   }
   store.upsert({
-    id: "card-fm-launch-followup",
+    id: "card-gm-launch-followup",
     taskId: "launch",
-    author: "firstmate",
+    author: "gm",
     title: "The answer stays on its record",
     body: "<p>The answer remains available.</p>",
-    meta: "firstmate",
+    meta: "gm",
     status: "ready",
     priority: 10,
     createdAt: Date.now() + 1,
@@ -150,9 +150,9 @@ it("an answer put aside remains eligible for Done after restarting its owner", (
   }
 });
 
-// Intent: INF-2794 point 4: Got it closes the note, its record keeps it, and its
-// past card names the button the captain pressed.
-it("a note's Got it reads it and its past card says the captain pressed Got it", () => {
+// Intent: Got it closes the note, its record keeps it, and its
+// past card names the button the person pressed.
+it("a note's Got it reads it and its past card says the person pressed Got it", () => {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, { id: "launch", title: "Review the launch window", status: "idle" });
@@ -160,13 +160,13 @@ it("a note's Got it reads it and its past card says the captain pressed Got it",
   store.upsert({
     id: "card-launch-note",
     taskId: task.id,
-    author: "crewmate",
+    author: "helper",
     title: "The launch window is measured",
     body: "<p>The window opens at dawn.</p>",
     // A written card carries its lifecycle and offer, which its evidence names.
     lifecycleId: "lifecycle-launch-note",
     offerId: "offer-launch-note",
-    meta: "crew",
+    meta: "studio",
     status: "ready",
     priority: 10,
     createdAt: Date.now(),
@@ -178,12 +178,12 @@ it("a note's Got it reads it and its past card says the captain pressed Got it",
     now: Date.now,
     tasks,
     cardStore: store,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: closed,
-    captainResponded: responded,
+    personResponded: responded,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -199,7 +199,7 @@ it("a note's Got it reads it and its past card says the captain pressed Got it",
     expect(store.past("card-launch-note")?.ending).toMatchObject({
       how: "chose",
       label: NOTE_GOT_IT_LABEL,
-      by: "captain",
+      by: "person",
     });
   } finally {
     service.dispose();

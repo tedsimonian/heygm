@@ -33,8 +33,8 @@ test("at the narrowest box, every language's return hint names Emacs's Ctrl+X m 
     "ctrl",
   );
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:keyboard:keymap", () => keymap.current());
-  bridge.answer("inf:keyboard:panels", (panels) => keymap.setPanels(panels));
+  bridge.answer("gm:keyboard:keymap", () => keymap.current());
+  bridge.answer("gm:keyboard:panels", (panels) => keymap.setPanels(panels));
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox() !== null).toBe(true);
@@ -52,7 +52,7 @@ test("at the narrowest box, every language's return hint names Emacs's Ctrl+X m 
       m.shellPromptReturnToMessage({ key: KEY }),
       m.shellPromptReturnToMessageShort({ key: KEY }),
       m.shellPromptReturnToMessageShortest({ key: KEY }),
-      m.shellPromptMessageFirstMate(),
+      m.shellPromptMessageGm(),
     ]);
     useShellStore.setState({ language });
     await expect.poll(() => document.documentElement.lang).toBe(language);

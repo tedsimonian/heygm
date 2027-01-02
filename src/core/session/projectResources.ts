@@ -2,11 +2,11 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * A working copy's own instructions and skills, which every crewmate's
- * coding session loads at its start (FI3-789): the project's AGENTS.md, or
+ * A working copy's own instructions and skills, which every helper's
+ * coding session loads at its start: the project's AGENTS.md, or
  * its CLAUDE.md where it has none, and the skill folders under
  * `.claude/skills` and `.agents/skills`. Each backend serves them its own
- * way - Pi through the crewmate's resource loader, Claude through the
+ * way - Pi through the helper's resource loader, Claude through the
  * prompt it appends and a local plugin, Antigravity in the instructions at
  * the head of its conversation (docs/architecture.md section 5,
  * docs/claude-client.md, docs/antigravity-client.md) - but each reads them

@@ -5,8 +5,8 @@ import { z } from "zod";
  * "Work hours"): one or more windows, each on some weekdays from one time
  * of day to another, read in the time zone saved with them. No hours means
  * any time. Only work the app chooses a computer for follows them; a
- * computer the captain names for a task, its parent or its project runs it
- * whatever the hours, and so does a captain's Start now.
+ * computer the person names for a task, its parent or its project runs it
+ * whatever the hours, and so does a person's Start now.
  */
 
 /** Minutes after local midnight, 0 to 1439. */
@@ -23,7 +23,7 @@ export const workHoursWindowSchema = z.strictObject({
     .array(z.number().int().min(0).max(6))
     .min(1)
     .max(7)
-    // i18n-exempt: a refusal the core sends the first mate in English; the editor never sends repeated days
+    // i18n-exempt: a refusal the core sends the GM in English; the editor never sends repeated days
     .refine((days) => new Set(days).size === days.length, "Each weekday once."),
   from: minuteOfDaySchema,
   to: minuteOfDaySchema,

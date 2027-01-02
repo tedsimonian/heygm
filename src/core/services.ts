@@ -18,7 +18,7 @@ import { openHomeCalls } from "./call/homeCalls";
 import { homeCallCardDoors } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
-import { claudeCrewMode } from "./claude/claudePermissionMode";
+import { claudeStudioMode } from "./claude/claudePermissionMode";
 import type { Computer, SignInsNow } from "./computers/computers";
 import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
@@ -26,9 +26,9 @@ import type { CoreServiceOptions, CoreServices } from "./coreServices";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
-import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { homeDeviceServices, startHomeDevices } from "./devices/homeDevices";
+import { PersonPlaces } from "./devices/personPlaces";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
@@ -58,18 +58,18 @@ import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
-import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
+import type { GmAgent } from "./orchestrator/gmAgent";
 import { startHomeAsks } from "./orchestrator/homeAsks";
 import { startHomeAutomation } from "./orchestrator/homeAutomation";
 import { startHomeChangeDelivery } from "./orchestrator/homeChangeDelivery";
-import { startHomeCrew } from "./orchestrator/homeCrew";
-import { startHomeFirstmate } from "./orchestrator/homeFirstmate";
+import { startHomeGm } from "./orchestrator/homeGm";
 import { openHomeInbox, recoverHomeInbox } from "./orchestrator/homeInbox";
 import { startHomeJobs } from "./orchestrator/homeJobs";
 import { startHomeSeat } from "./orchestrator/homeSeat";
+import { startHomeStudio } from "./orchestrator/homeStudio";
 import { openHomeTicker } from "./orchestrator/homeTicker";
 import { OfferAnswers } from "./orchestrator/offerAnswers";
+import type { StudioSupervisor } from "./orchestrator/studioSupervisor";
 import { printSlowPass } from "./orchestrator/ticker";
 import { waitingMovesOf } from "./orchestrator/waitingMovesHost";
 import type { TypedWake } from "./orchestrator/wakes";
@@ -85,17 +85,17 @@ import { attachComputerNotices } from "./placed/computerNotices";
 import { startHomeAutomaticPlacement } from "./placed/homeAutomaticPlacement";
 import { startHomeAwake } from "./placed/homeAwake";
 import { startHomeFseventsd } from "./placed/homeFseventsd";
-import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
+import { servePlacedToStudio } from "./placed/homePlacedStudio";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { Playtests } from "./playtest/playtests";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
 import type { ActionGate } from "./policy/actionGateService";
-import { crewApprovals } from "./policy/crewApprovals";
 import { startHomePolicy } from "./policy/homePolicy";
 import { startLocalYes } from "./policy/localYesWiring";
+import { studioApprovals } from "./policy/studioApprovals";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
 import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetRows";
 import { lateHomeCredits, startHomeCredits } from "./quota/homeCredits";
@@ -128,12 +128,12 @@ import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startReadsAhead } from "./storage/startReads";
 import { startHomeStory } from "./story/homeStory";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
-import { CrewLiveText } from "./tasks/crewTranscript";
-import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
 import { startHomeLeftovers } from "./tasks/homeLeftovers";
+import { startHomeStudioRecords } from "./tasks/homeStudioRecords";
 import { startHomeTaskFiles } from "./tasks/homeTaskFiles";
-import { attachCrewFacts, startHomeTaskProtocol } from "./tasks/homeTaskProtocol";
+import { attachStudioFacts, startHomeTaskProtocol } from "./tasks/homeTaskProtocol";
 import { startHomeWorkPresentation } from "./tasks/homeWorkPresentation";
+import { StudioLiveText } from "./tasks/studioTranscript";
 import { TaskService } from "./tasks/taskService";
 import { HomeAdminSteps } from "./terminalStep/homeAdminSteps";
 import { startTerminalSteps } from "./terminalStep/startTerminalSteps";
@@ -173,7 +173,7 @@ async function buildServices(
   startTimings.mark("saved-data-check");
   options.accepted?.();
   // A message-length cap that truncates spills its full text here (2026-09-04
-  // captain decision) rather than just dropping it - wire the app-scoped dir
+  // person decision) rather than just dropping it - wire the app-scoped dir
   // before anything can call capWithOverflow.
   initOverflowDir(paths.overflowDir);
   initAttachmentsDir(paths.attachmentsDir);
@@ -204,14 +204,14 @@ async function buildServices(
   // (hostEnv.ts). Awaited below, before anything that can dispatch work.
   const loginPath = captureLoginPath();
   // The app's own git (git integration phase 2): every host git runs it and
-  // a crewmate's shell finds it first, before anything below runs git.
+  // a helper's shell finds it first, before anything below runs git.
   adoptBundledGit(host.app);
   const auth = await PiAuthService.create(paths);
   // Settled reads move the lists and the news; wired once the feed exists.
   let onCatalogSettled: () => void = () => {};
   // Late-bound like the settled reads: the news is wired once the feed exists.
   let modelNews: () => Promise<void> = async () => {};
-  // A sign-in or sign-out first holds the Firstmate's seat off the account
+  // A sign-in or sign-out first holds the GM's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
   let atHome = () => false;
@@ -242,13 +242,13 @@ async function buildServices(
   startTimings.mark("shell-path");
   const claudeLoginFolders = () => claudeLoginFoldersOf(vault);
   // Checked at the top of this start, before anything could write to it.
-  // Optional query index builds run after startCore returns (INF-9443, INF-9464).
+  // Optional query index builds run after startCore returns.
   const db = await openDatabaseForStart(paths.userData);
   startTimings.mark("database-open");
   // The one decision ledger (P6): routing, account and whose-turn sort rows,
   // one writer.
   const ledger = new DecisionStore(db);
-  const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "firstmate.db"));
+  const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "gm.db"));
   // The person's own-server hosts the app knows (GitHub Enterprise), read from the sign-ins below.
   let knownForgeHosts: () => KnownForgeHost[] = () => [];
   const knownHosts = () => knownForgeHosts();
@@ -294,7 +294,7 @@ async function buildServices(
     host,
     paths,
     repos,
-    push: (view) => emit("inf:forges", view),
+    push: (view) => emit("gm:forges", view),
     beforeAct,
   });
   startTimings.mark("forges");
@@ -329,13 +329,13 @@ async function buildServices(
   attachHomeProjectGit(gitRoute, tasks, repos);
   const { sql, agentSql, agentSqlService } = startHomeSql({
     sqlProcess: host.sqlProcess,
-    databasePath: join(paths.userData, "firstmate.db"),
+    databasePath: join(paths.userData, "gm.db"),
     db,
     tasks,
   });
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
-  // Boot recovery and the inbox below word their turns in the captain's choice.
+  // Boot recovery and the inbox below word their turns in the person's choice.
   await speakChoice(settings.getAppearance().language, options.computerLanguage);
   if (!options.paused) closeInterruptedSetups(tasks);
   const sharing = startHomeSharing({ host, settings, emit, tasks, policy });
@@ -372,18 +372,24 @@ async function buildServices(
     backendOf: (accountId) => vault.backendIdOf(accountId),
   });
   recoverHomeInbox(inbox, tasks, runNote);
-  // The Crewmate tab's transcripts: what each crewmate is writing now, fed from the seam below.
-  const crewLive = new CrewLiveText();
+  // The Helper tab's transcripts: what each helper is writing now, fed from the seam below.
+  const studioLive = new StudioLiveText();
   let scheduleWorkPresentation: (trigger?: string) => void = () => {};
-  let crewCountsPass: () => void = () => {};
+  let studioCountsPass: () => void = () => {};
   let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
-  const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
+  const eventSeam = createEventSeam({ tasks, activity, sharing, studioLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
-  // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.
-  const crewRecords = startHomeCrewRecords({ paths, vault, tasks, cards: cardStore, modelLabel });
-  const { crewmateTranscript, timeline } = crewRecords;
+  // The record's Activity, timeline and transcripts read what each helper did from its kept sessions.
+  const studioRecords = startHomeStudioRecords({
+    paths,
+    vault,
+    tasks,
+    cards: cardStore,
+    modelLabel,
+  });
+  const { helperTranscript, timeline } = studioRecords;
   const {
     taskProtocol,
     late: taskFacts,
@@ -393,7 +399,7 @@ async function buildServices(
     paths,
     repos,
     cardStore,
-    crewRecords,
+    studioRecords,
     ledger,
     settings,
     recordReader: host.recordProcess ? recordReader : undefined,
@@ -423,12 +429,12 @@ async function buildServices(
     shellGroups,
     devices: () => devices,
   });
-  // A refresh can un-bench a quota-benched Firstmate; wired after creation.
+  // A refresh can un-bench a quota-benched GM; wired after creation.
   let onQuotaRefreshed: () => void = () => {};
   let reconcileFirstRun: () => void = () => {};
   let onCardsChanged: () => void = () => {};
   let onCardPlaced: (card: import("@shared/cards").Card) => void = () => {};
-  let onCaptainTurnAccepted: () => void = () => {};
+  let onPersonTurnAccepted: () => void = () => {};
   let sayOnCall: (askId: string, words: string) => boolean = () => false;
   const placedWork = new PlacedWorkScores(
     db,
@@ -439,7 +445,7 @@ async function buildServices(
   // one budget and are routed there by it (docs/quota.md, "A spending budget").
   let budgetCopies: () => BudgetCopy[] = () => [];
   // Each computer that runs work, whose accounts follow the home's on the
-  // first mate's allowance line (docs/quota.md, "Offering a reader").
+  // GM's allowance line (docs/quota.md, "Offering a reader").
   let workComputers: () => Computer[] = () => [];
   // The quota sensor, its catalog and the readings sessions push (docs/quota.md).
   const homeQuota = startHomeQuota({
@@ -452,7 +458,7 @@ async function buildServices(
         placedWork.observe("home", snapshot);
         onQuotaRefreshed();
         reconcileFirstRun();
-        emit("inf:quota", snapshot);
+        emit("gm:quota", snapshot);
       }),
     allowanceReaderOffers: () => settings.allowanceReaderOffers(),
     step,
@@ -473,11 +479,11 @@ async function buildServices(
   // The run-out cards and saved-reset use (docs/quota.md); attached once the
   // card stack and the computers' sign-ins exist.
   const credits = lateHomeCredits();
-  // The crew's approval mode on each computer (docs/managed-policy.md, "Approval modes").
-  const crewApproval = crewApprovals({
+  // The studio's approval mode on each computer (docs/managed-policy.md, "Approval modes").
+  const studioApproval = studioApprovals({
     homePolicy: () => policy.current(),
     saidPolicy: (deviceId) => saidPolicies.of(deviceId),
-    pick: () => settings.getCrewApprovalMode(),
+    pick: () => settings.getStudioApprovalMode(),
   });
   const homeRouting = startHomeRouting({
     onSpentAt: credits.onSpentAt,
@@ -533,7 +539,7 @@ async function buildServices(
     // A computer's Codex and Grok lists are judged by this Mac's rail.
     protectedIds: (providerId) => slots.protectedIds(providerId),
     laid: laidBudgets,
-    // Late-bound: the board's presentation refresh is set up with the crew below.
+    // Late-bound: the board's presentation refresh is set up with the studio below.
     scheduleWorkPresentation: () => scheduleWorkPresentation("devices"),
     step,
     // The build this Mac runs, which each computer is matched to (docs/devices.md, "Matching the home's build").
@@ -589,7 +595,7 @@ async function buildServices(
     sessionFactories,
     repos,
     workspace,
-    // The crew is not built yet; its repair path is needed only when a branch is refused.
+    // The studio is not built yet; its repair path is needed only when a branch is refused.
     folderMissing: (repoId, taskId): string =>
       supervisor.inPlaceWork.folderMissing(repoId, "branch-home", tasks.get(taskId)),
     quotaCatalogModels,
@@ -603,16 +609,16 @@ async function buildServices(
   });
   homeRouting.attachComputerSignIns(deviceSignIns);
   /**
-   * A crewmate's account to its binding: the account's own Pi runtime, or
+   * A helper's account to its binding: the account's own Pi runtime, or
    * the machine's Claude login, by the account's provider. Direct injection
    * (broker phase 4): exactly one store in reach.
    */
-  const crewBinder = new SessionBinder({
+  const studioBinder = new SessionBinder({
     runtimeFor: (accountId) => vault.runtimeFor(accountId),
     baseRuntime: auth.modelRuntime,
   });
   const { usageRoutes, usageStore, costLimitStore, appCostLimitView, recordUsage, ...usage } =
-    org.usage(db, crewmateTranscript, eventSeam, {
+    org.usage(db, helperTranscript, eventSeam, {
       appLimit: () => settings.getTaskCostLimit(),
       projectLimit: (repoId) => repos.get(repoId)?.costLimit,
       records: recordReader,
@@ -650,7 +656,7 @@ async function buildServices(
     file: paths.playtestFile,
     pages: host.playtestPages,
     desktop: host.gameDesktop,
-    changed: (view) => emit("inf:playtest:changed", view),
+    changed: (view) => emit("gm:playtest:changed", view),
   });
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
@@ -675,7 +681,7 @@ async function buildServices(
     boardRows: () => taskProtocol.builtBoard()?.tasks ?? null,
     later: {
       supervisor: () => supervisor,
-      firstmate: () => firstmateForSeat,
+      gm: () => gmForSeat,
       projectContributions: () => projectContributions,
     },
   });
@@ -686,7 +692,7 @@ async function buildServices(
   const axiBinDir = host.app.packaged
     ? join(host.app.resourcesDir, "axi-bin")
     : join(host.app.appDir, "resources", "axi-bin");
-  // Secrets is built after the crew it raises cards through, so these keys reach it late.
+  // Secrets is built after the studio it raises cards through, so these keys reach it late.
   const secretKeys = lateSecretKeys(() => host.secrets !== undefined);
   const integrationKeys = usageRoutes.keys(secretKeys.keys);
   // The home's action gate, built once the decision models exist below.
@@ -711,7 +717,7 @@ async function buildServices(
     tasks,
     paidJobLimit: () => settings.getPaidJobLimit(),
     panelOutside,
-    crew: () => supervisor,
+    studio: () => supervisor,
     decisions: () => decisions,
     deleteOutside: (label) => savedOutsideData.deleteNow(label),
     policy: { home: policy, on: devicePolicy },
@@ -720,10 +726,10 @@ async function buildServices(
     port: () => computerPort,
     directionYeses: () => directionYeses(knowledge.directions, (repoId) => repos.get(repoId)?.name),
     audit: (owner, call) => org.telemetry.audit(owner, call),
-    // The one consent check reads the crew's mode where the task runs, and
+    // The one consent check reads the studio's mode where the task runs, and
     // under Automatic review the action gate's reviewer, built below.
-    crewMode: {
-      mode: (taskId) => crewApproval(tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID).mode,
+    studioMode: {
+      mode: (taskId) => studioApproval(tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID).mode,
       review: (taskId, call) =>
         actionGate.reviewWrite(taskId, tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID, call),
     },
@@ -747,7 +753,7 @@ async function buildServices(
     sql,
     integrations,
     panelAsks,
-    crew: () => supervisor,
+    studio: () => supervisor,
     pluginRecords,
     runbooks,
     projectPanels,
@@ -798,8 +804,8 @@ async function buildServices(
     now: ticker.now,
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     judges: () => playtests.judges(),
-    crew: () => supervisor,
-    note: (line) => broadcastEvent({ type: "firstmate_note", ...line }),
+    studio: () => supervisor,
+    note: (line) => broadcastEvent({ type: "gm_note", ...line }),
     questions: {
       paths,
       settings,
@@ -842,7 +848,7 @@ async function buildServices(
   taskFacts.browserDisabled = browserDisabled;
   taskFacts.browser = (taskId) => readBrowsers()?.fact(taskId);
   startTimings.mark("task-channel");
-  // Files on the captain's other computers, for every crewmate (docs/files.md).
+  // Files on the person's other computers, for every helper (docs/files.md).
   const files = startHomeFiles({
     paths,
     homeName,
@@ -851,10 +857,10 @@ async function buildServices(
     onThisMac: (deviceId) => devices.onThisMac(deviceId),
     work: workDevices,
     tasks,
-    crew: () => supervisor,
+    studio: () => supervisor,
     ...(host.setAsideProcess ? { setAsideProcess: host.setAsideProcess } : {}),
   });
-  // A computer connected on an older Firstmate takes no new work: answered
+  // A computer connected on an older GM takes no new work: answered
   // by the devices list, which is made after the supervisor.
   const { takesNoWorkUntilUpdated } = homeDevices;
   const { placement: automaticPlacement, directed: computerDirections } =
@@ -882,13 +888,13 @@ async function buildServices(
     homeName,
     runs: () => loadLine.snapshot().runs,
   });
-  // Where the captain's input comes from, for a crewmate's card that needs
-  // them at a named computer (docs/devices.md, "Where the captain is").
-  const captainPlaces = new CaptainPlaces({
+  // Where the person's input comes from, for a helper's card that needs
+  // them at a named computer (docs/devices.md, "Where the person is").
+  const personPlaces = new PersonPlaces({
     devices: () => devices.list(),
     homeName,
     now: ticker.now,
-    onPhone: () => emit("inf:window:captain-on-phone", {}),
+    onPhone: () => emit("gm:window:person-on-phone", {}),
   });
   // What a /feedback report's command reads and keeps (docs/feedback.md).
   const feedbackHost = startHomeFeedback({
@@ -909,7 +915,7 @@ async function buildServices(
   // A call's voice reads the card in front with its picks, so a change to its draft reaches the call too.
   let draftChanged = () => {};
   const cardDrafts = new CardDrafts(db, (draft) => {
-    emit("inf:cards:draft", draft);
+    emit("gm:cards:draft", draft);
     draftChanged();
   });
   // The search services the person adds with their own keys and the routed search (docs/web-search.md).
@@ -919,7 +925,7 @@ async function buildServices(
     packaged: host.app.packaged,
     accounts: (providerId) => vault.list(providerId),
     sessions: sessionFactories,
-    bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
+    bindAccount: (accountId, providerId) => studioBinder.bindAccount(accountId, providerId),
     selectAccount: (taskId, providerId) => homeRouting.accounts.selectForSpawn(taskId, providerId),
     availableModels: () => routableModels(),
     catalog: () => quota.latestModels()?.models ?? [],
@@ -930,7 +936,7 @@ async function buildServices(
     },
     recordUsage,
   });
-  // The crew's pictures from a Codex plan or Grok subscription, from the Image generation
+  // The studio's pictures from a Codex plan or Grok subscription, from the Image generation
   // list (docs/image-generation.md), reading each computer's accounts through the port once it
   // is built below.
   let imageSignIns: (machineId: string) => SignInsNow | null = () => null;
@@ -939,22 +945,22 @@ async function buildServices(
     signIns: (machineId) => imageSignIns(machineId),
     workComputers: () => deviceSignIns.deviceIds(),
     sessions: sessionFactories,
-    bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
+    bindAccount: (accountId, providerId) => studioBinder.bindAccount(accountId, providerId),
     availableModels: () => routableModels(),
     catalog: () => quota.latestModels()?.models ?? [],
     recordUsage,
   });
-  // The crew's restore draws each open merge card's project-files line, which
+  // The studio's restore draws each open merge card's project-files line, which
   // names rules the scheduler keeps, but startHomeAutomation makes the
   // scheduler only once the supervisor exists: until then the line names each
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
-  actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
-  const supervisor: CrewSupervisor = startHomeCrew({
+  actionGate = actionGateAtHome(tasks, studioApproval, studioRecords, decisions);
+  const supervisor: StudioSupervisor = startHomeStudio({
     actionGate,
     webSearch,
     images,
-    captainPlaces,
+    personPlaces,
     decisions,
     tasks,
     automaticPlacement,
@@ -970,13 +976,13 @@ async function buildServices(
     takesNoWorkUntilUpdated,
     reachOf,
     homeDevices,
-    crewBinder,
+    studioBinder,
     vault,
     classifier,
     workspace,
     gitCreated: gitRoute.endpoint,
     repos,
-    crewRecords,
+    studioRecords,
     ...taskReads,
     cardStore,
     knowledge,
@@ -1014,7 +1020,7 @@ async function buildServices(
     homePersonal,
     readBrowsers: () => browserData,
     browserDisabled,
-    crewApproval,
+    studioApproval,
     taskCommands,
     feedback: feedbackHost,
     leftBehind,
@@ -1024,10 +1030,10 @@ async function buildServices(
     availableModels,
     quota,
     broadcastEvent,
-    scheduleWorkPresentation: () => scheduleWorkPresentation("crew"),
-    // A crewmate's client, or the computer running it, counts its background work through this.
-    crewCountsPass: () => {
-      crewCountsPass();
+    scheduleWorkPresentation: () => scheduleWorkPresentation("studio"),
+    // A helper's client, or the computer running it, counts its background work through this.
+    studioCountsPass: () => {
+      studioCountsPass();
       awakeBackgroundMoved();
     },
     notifier,
@@ -1043,10 +1049,10 @@ async function buildServices(
       projectRunbooks,
       projectPanels,
       port: () => computerPort,
-      firstmate: () => firstmate,
+      gm: () => gm,
     },
   });
-  attachCrewFacts(taskFacts, supervisor, computerLoads);
+  attachStudioFacts(taskFacts, supervisor, computerLoads);
   closingResolutionOf = (taskId) => supervisor.cards.newestResolutionForTask(taskId);
   const { secrets, secretBrings } = startHomeSecrets({
     host,
@@ -1096,7 +1102,7 @@ async function buildServices(
   const { workPresentation } = presentation;
   holdUpdates = presentation.holdUpdates;
   scheduleWorkPresentation = presentation.scheduleWorkPresentation;
-  crewCountsPass = presentation.crewCountsPass;
+  studioCountsPass = presentation.studioCountsPass;
 
   // The microphone note an earlier version raised on the first hold to talk
   // is a line under the input now (docs/composer.md, "Voice"); one still on
@@ -1126,7 +1132,7 @@ async function buildServices(
       ticker,
       listingsUrl: standIns.listingsUrl,
     });
-  startTimings.mark("crew-plugins");
+  startTimings.mark("studio-plugins");
   const { projectContributions, projectSetups, projectChanges, teamQueueLeft } = startHomeProjects({
     repos,
     tasks,
@@ -1134,35 +1140,35 @@ async function buildServices(
     forgeFor,
     supervisor,
     broadcastEvent,
-    notify: (notice) => firstmateForSeat?.notifyOp(notice, "agent"),
+    notify: (notice) => gmForSeat?.notifyOp(notice, "agent"),
     // The scheduler starts below; a move card is only asked for later.
     scheduler: () => scheduler,
     projectRunbooks,
     projectPanels,
     workspace,
   });
-  // A sign-in where projects live, as the captain meets it (PR 1.2), and
+  // A sign-in where projects live, as the person meets it (PR 1.2), and
   // the first read of every sign-in, below the UI.
-  forges.attachCrew({
+  forges.attachStudio({
     supervisor,
     tasks,
     broadcastEvent,
     settings,
     resumeProjectSetups: (host) => projectSetups.resumeAfterSignIn(host),
   });
-  // The quiet-crewmate watchdog (P4): a stalled turn surfaces instead of
+  // The quiet-helper watchdog (P4): a stalled turn surfaces instead of
   // spinning forever; escalation only, never an automatic interrupt.
   supervisor.watch.startWatchdog(ticker, restClock.every);
-  servePlacedToCrew({ placed, supervisor, workDevices, ticker, leftovers: leftoverPrograms });
+  servePlacedToStudio({ placed, supervisor, workDevices, ticker, leftovers: leftoverPrograms });
   // Your devices, Remove and Update, and each computer's setup and update
   // cards (docs/devices.md), now that the supervisor holds the stack.
-  // Staying awake while the crew works (docs/helper.md, "Staying awake while it works").
+  // Staying awake while the studio works (docs/work-mode.md, "Staying awake while it works").
   let awakeComputers: { refresh(): void } | undefined;
   const awake = startHomeAwake({
     host,
     tasks,
     jobs,
-    crew: supervisor.facts,
+    studio: supervisor.facts,
     models: decisions,
     directions: knowledge.directions,
     work: workDevices,
@@ -1174,7 +1180,7 @@ async function buildServices(
     changed: () => awakeComputers?.refresh(),
   });
   awakeBackgroundMoved = awake.backgroundMoved;
-  const { computers, deviceSetup, settingPress } = homeDevices.attachCrew({
+  const { computers, deviceSetup, settingPress } = homeDevices.attachStudio({
     supervisor,
     placed,
     keptRunning,
@@ -1195,7 +1201,7 @@ async function buildServices(
     settings,
     outsideReads,
   });
-  let firstmateForSeat: FirstmateAgent | undefined;
+  let gmForSeat: GmAgent | undefined;
   const { flagship, localOrchestrator, localSeat } = await startHomeSeat({
     host,
     paths,
@@ -1205,13 +1211,13 @@ async function buildServices(
     baseRuntime: auth.modelRuntime,
     ledger,
     broadcastEvent,
-    firstmate: () => firstmateForSeat,
+    gm: () => gmForSeat,
   });
   startTimings.mark("local-orchestrator");
-  // Persistent cron prompts (R3) wake the first mate through the inbox, late-bound as it is built
+  // Persistent cron prompts (R3) wake the GM through the inbox, late-bound as it is built
   // below; the scheduler follows each delivery's row, and runbooks bring the heartbeat's rule.
-  let notifyFirstmate: (wake: TypedWake, origin: "scheduled") => number | null = () => null;
-  // One home record of declined app-raised offers, written only by SettingsStore (INF-9313 part 2).
+  let notifyGm: (wake: TypedWake, origin: "scheduled") => number | null = () => null;
+  // One home record of declined app-raised offers, written only by SettingsStore.
   const offerAnswers = new OfferAnswers(settings, ticker.now);
   supervisor.hostOps.setDeclineOffer((arg) => {
     offerAnswers.recordFromArg(arg);
@@ -1226,7 +1232,7 @@ async function buildServices(
     repos,
     ...(standIns.steamUrl ? { steam: standIns.steamUrl } : {}),
     emit,
-    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    note: (text) => broadcastEvent({ type: "gm_note", text }),
     now: ticker.now,
   });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
@@ -1234,7 +1240,7 @@ async function buildServices(
     decisions,
     supervisor,
     broadcastEvent,
-    notifyFirstmate: (wake, origin) => notifyFirstmate(wake, origin),
+    notifyGm: (wake, origin) => notifyGm(wake, origin),
     inbox,
     now: ticker.now,
     tasks,
@@ -1261,8 +1267,8 @@ async function buildServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
-  // The first mate's allowance line names every computer's accounts; the port is built after it.
-  const firstmate = startHomeFirstmate({
+  // The GM's allowance line names every computer's accounts; the port is built after it.
+  const gm = startHomeGm({
     step,
     corrections,
     decisions,
@@ -1276,7 +1282,7 @@ async function buildServices(
     inbox,
     ticker,
     settings,
-    onCaptainTurnAccepted: () => onCaptainTurnAccepted(),
+    onPersonTurnAccepted: () => onPersonTurnAccepted(),
     sayOnCall: (askId, words) => sayOnCall(askId, words),
     forges,
     integrations,
@@ -1320,17 +1326,17 @@ async function buildServices(
     projectChanges,
     settingPress,
   });
-  firstmateForSeat = firstmate;
-  notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
-  homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
-  // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
+  gmForSeat = gm;
+  notifyGm = (wake, origin) => gm.notifyOp(wake, origin);
+  homePersonal.attachGm((wake) => gm.notifyOp(wake, "agent"));
+  // A call with the GM (docs/live-voice.md): its voice, its key and its bridge to the turn.
   const { liveVoice, calls } = openHomeCalls({
     build: host.app,
     settings,
     keys: integrationKeys,
     vault,
-    bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
-    firstMate: () => firstmate,
+    bindAccount: (accountId, providerId) => studioBinder.bindAccount(accountId, providerId),
+    gm: () => gm,
     card: (cardId) => cardStore.get(cardId),
     ...homeCallCardDoors({ supervisor, drafts: cardDrafts, tasks }),
     onEvent: eventSeam.listen,
@@ -1339,7 +1345,7 @@ async function buildServices(
   });
   sayOnCall = (askId, words) => calls.say(askId, words);
   draftChanged = () => calls.cardsChanged();
-  homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
+  homeDevices.cardAdds.attach((wake) => gm.notifyOp(wake, "agent"));
   // Cards shared as links (docs/card-links.md): built, sealed and sent here, whichever window asked.
   const { cardLinks, cardLinkInput } = startHomeCardLinks({
     db,
@@ -1363,7 +1369,7 @@ async function buildServices(
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
   const terminalSteps = startTerminalSteps({
     ...terminalStepsUse,
-    tell: (wake) => firstmate.notifyOp(wake, "agent"),
+    tell: (wake) => gm.notifyOp(wake, "agent"),
   });
   const { observe: observeFseventsd, fileEvents } = startHomeFseventsd({
     homeName,
@@ -1380,7 +1386,7 @@ async function buildServices(
     cards: supervisor.cards,
     here: leftBehind,
     work: workDevices,
-    notify: (wake) => notifyFirstmate(wake, "scheduled"),
+    notify: (wake) => notifyGm(wake, "scheduled"),
     steer: (taskId, wake) => supervisor.steer.heavyRunQuiet(taskId, wake),
     steerProgram: (taskId, wake) => supervisor.steer.programEvent(taskId, wake),
     steerOverAsk: (taskId, wake) => supervisor.steer.heavyRunOverAsk(taskId, wake),
@@ -1389,7 +1395,7 @@ async function buildServices(
     workPosture: (record) => supervisor.postures.workPosture(record),
     onHomeMac: (id) => homeDevices.pairing.onThisMac(id),
     broadcast: broadcastEvent,
-    waitingMoves: waitingMovesOf({ tasks, crew: supervisor, automatic: automaticPlacement }),
+    waitingMoves: waitingMovesOf({ tasks, studio: supervisor, automatic: automaticPlacement }),
   });
   // The freeze recorder, in alpha builds only (docs/freeze-recorder.md).
   const freezeRecorder = startHomeFreezeRecorder({
@@ -1398,11 +1404,11 @@ async function buildServices(
     build: () => readSelfSourceIdentity(sourceLocation),
     steps: passSteps,
     projects: () => repos.list(),
-    notify: (wake) => notifyFirstmate(wake, "scheduled"),
+    notify: (wake) => notifyGm(wake, "scheduled"),
     tasks,
     largestPrograms: homeDevices.largestPrograms,
   });
-  holdSeat = (accountId) => firstmate.holdSeatFor(accountId);
+  holdSeat = (accountId) => gm.holdSeatFor(accountId);
   if (!options.paused) {
     scheduler.start(ticker);
     projectFiles.start(ticker);
@@ -1428,10 +1434,10 @@ async function buildServices(
     integrations,
     claudeLoginFolders,
     settings,
-    firstmate,
+    gm,
     supervisor,
     placed,
-    setAside: homeDevices.setAsideWords(ticker.now, () => settings.getFirstmateClaudeSession()),
+    setAside: homeDevices.setAsideWords(ticker.now, () => settings.getGmClaudeSession()),
     scheduleStore,
     inbox,
     ticker,
@@ -1445,7 +1451,7 @@ async function buildServices(
     homeQuota,
     settings,
     slots,
-    firstmate,
+    gm,
     supervisor,
     emit,
     firstRun: () => firstLaunch.firstRun,
@@ -1474,9 +1480,9 @@ async function buildServices(
     homeName,
   });
   if (!options.paused) ticker.start();
-  homeJobs.attachOwners({ firstmate, supervisor, broadcastEvent });
+  homeJobs.attachOwners({ gm, supervisor, broadcastEvent });
   // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
-  // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the first mate.
+  // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the GM.
   const recovered = options.paused
     ? undefined
     : recoverAtBoot({
@@ -1501,7 +1507,7 @@ async function buildServices(
     offerAnswers,
     vault,
     homeQuota,
-    firstmate,
+    gm,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
   });
   const accountUpkeep = startHomeAccountUpkeep({
@@ -1522,13 +1528,13 @@ async function buildServices(
     claudeCards,
     ticker,
     quota,
-    firstmate,
+    gm,
     reconcileFirstRun: () => reconcileFirstRun(),
     step,
   });
   workComputers = () => deviceSignIns.deviceIds().map((deviceId) => computerPort.at(deviceId));
   imageSignIns = (machineId) => computerPort.atMachine(machineId).signIns.now();
-  firstmate.startDeliveryAtBoot();
+  gm.startDeliveryAtBoot();
   const homeCredits = startHomeCredits({
     homeQuota,
     vault,
@@ -1552,12 +1558,12 @@ async function buildServices(
     paths,
     standIns,
     settings,
-    routing: { firstmateRoutableModels: homeRouting.firstmateRoutableModels, availableModels },
+    routing: { gmRoutableModels: homeRouting.gmRoutableModels, availableModels },
     flagship,
     localOrchestrator,
     vault,
     auth,
-    firstmate,
+    gm,
     tasks,
     cards: cardStore,
     repos,
@@ -1577,8 +1583,8 @@ async function buildServices(
     calls.cardsChanged();
   };
   onCardPlaced = (card) => firstLaunch.cardPlaced(card);
-  onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
-  eventSeam.attachFirstLaunch((taskId) => firstLaunch.crewmateStarted(taskId));
+  onPersonTurnAccepted = () => firstLaunch.personTurnAccepted();
+  eventSeam.attachFirstLaunch((taskId) => firstLaunch.helperStarted(taskId));
   firstLaunch.begin();
   const stopAccountIntervals = sweeps.startIntervals();
   const observe = startHomeObserve({
@@ -1587,8 +1593,8 @@ async function buildServices(
     tasks,
     settings,
     repos,
-    firstmate,
-    crewmateTranscript,
+    gm,
+    helperTranscript,
     supervisor,
     eventSeam,
   });
@@ -1602,7 +1608,7 @@ async function buildServices(
   // Boot recovery's idle sweep runs on a turn of its own, after the rest of
   // the start above, and the quota's first reading on the turn after it: the
   // gate sweep and cards a reading moves made the first of those stretches
-  // too long on a slow processor (INF-15995). The services return, and the
+  // too long on a slow processor. The services return, and the
   // window opens, once both have run, and the start's held presentation pass
   // and board push wait from then.
   await recovered;
@@ -1611,7 +1617,7 @@ async function buildServices(
     quota.start();
   }
   presentation.startEnded();
-  startTimings.mark("firstmate-wiring");
+  startTimings.mark("gm-wiring");
   startTimings.finish();
   return {
     paths,
@@ -1619,7 +1625,7 @@ async function buildServices(
     recordDatabase: db,
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),
     cardDrafts,
-    captainPlaces,
+    personPlaces,
     timeline,
     auth,
     vault,
@@ -1653,7 +1659,7 @@ async function buildServices(
     saidPolicies,
     claudePolicy: async () => {
       const read = await readClaudeWorkSettings(claudeWorkSettings).catch(() => undefined);
-      return read ? claudeCrewMode(read) : null;
+      return read ? claudeStudioMode(read) : null;
     },
     availableModels,
     slots,
@@ -1683,11 +1689,11 @@ async function buildServices(
     taskProtocol,
     askBoard: asks.board,
     stopAsks: asks.stop,
-    firstmate,
+    gm,
     firstRun: firstLaunch.firstRun,
     localOrchestrator,
     observe,
-    crewLive,
+    studioLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
     costLimit: {
       view: () => appCostLimitView(),
@@ -1777,7 +1783,7 @@ async function buildServices(
     reports: new OutputReports(sharing, {
       card: (cardId) => cardStore.get(cardId) ?? cardStore.past(cardId) ?? null,
       taskProvider: (taskId) => newestProvider(tasks.archive.recordedSessions(taskId)),
-      firstmateProvider: () => firstmate.modelRef()?.provider ?? null,
+      gmProvider: () => gm.modelRef()?.provider ?? null,
     }),
     cardLinks,
     cardLinkInput,

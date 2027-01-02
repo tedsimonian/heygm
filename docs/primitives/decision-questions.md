@@ -11,7 +11,7 @@ Adding a consumer is adding a question, not a model, a transport or a setting.
 ## When to use it, and when not
 
 Use a decision question when the answer is closed and cheap: a category, a yes/no as a two-option `choice`, or a small JSON value checked by code.
-When the work needs tools, files, several turns or a transcript, dispatch a task to a crewmate instead ([tasks.md](tasks.md)).
+When the work needs tools, files, several turns or a transcript, dispatch a task to a helper instead ([tasks.md](tasks.md)).
 Do not write a host parser or keyword table to judge what a person meant;
 give the facts to a decision question or to an agent's instructions ([principles](../principles.md),
 "Put ambiguous judgments in agent instructions").
@@ -105,7 +105,7 @@ The endpoint is listed as an egress in [architecture](../architecture.md) §1.
 - Settings' Uses list draws one switch per entry of `DECISION_USES`; the switches are the `decision-uses` settings row ([decision models](../decision-models.md), "The uses").
 - The adapter opens its session on the session contract's question preset,
   bound through `SessionBinder`,
-  the same account-to-binding step the seat and crew use ([architecture](../architecture.md) §2).
+  the same account-to-binding step the seat and studio use ([architecture](../architecture.md) §2).
 
 ## Failure and recovery
 
@@ -119,8 +119,8 @@ A typed cut-off the adapter's session sees is recorded on the account (`noteCutO
 ## Uses
 
 - Task kind classification at dispatch (`DecisionKindClassifier`, [`../src/core/routing/decisionKindClassifier.ts`](../../src/core/routing/decisionKindClassifier.ts)).
-- Reply checks on the captain's new input ([`../src/core/decisions/correctionQuestion.ts`](../../src/core/decisions/correctionQuestion.ts)).
-- The automation event screen ([`../src/core/decisions/eventScreen.ts`](../../src/core/decisions/eventScreen.ts)) and the reader check on a crewmate's card ([`../src/core/decisions/cardReader.ts`](../../src/core/decisions/cardReader.ts));
+- Reply checks on the person's new input ([`../src/core/decisions/correctionQuestion.ts`](../../src/core/decisions/correctionQuestion.ts)).
+- The automation event screen ([`../src/core/decisions/eventScreen.ts`](../../src/core/decisions/eventScreen.ts)) and the reader check on a helper's card ([`../src/core/decisions/cardReader.ts`](../../src/core/decisions/cardReader.ts));
   the listed uses and their switches are in [decision models](../decision-models.md),
   "The uses".
 - A program's `ask(prompt, schema)` (`askJson`), the one JSON-answer consumer.

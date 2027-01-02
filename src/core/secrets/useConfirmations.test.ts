@@ -5,7 +5,7 @@ import { ProtectedSecrets } from "./protected";
 import type { ElsewhereUse, UseAsker } from "./requests";
 
 // Intent: docs/secrets.md, "Allow for this task": the person's yes covers one
-// task, and only a use its card may offer that for. INF-17908 found that no
+// task, and only a use its card may offer that for. An earlier task found that no
 // test noticed when a confirmation stopped holding to either.
 
 const EXPIRES = 2000;

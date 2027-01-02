@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class CardReplyPhotosTest : PhoneScreenFixture() {
     /**
-     * INF-10381's part 3, a paste as the message box takes one (INF-11895): a picture copied to the clipboard pastes into a
+     * A paste as the message box takes one: a picture copied to the clipboard pastes into a
      * card's reply as one more photo, and the words already typed stay as they are.
      */
     @Test fun aCopiedPicturePastesIntoACardsReplyAsAPhoto() {
@@ -45,7 +45,7 @@ class CardReplyPhotosTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-10381's part 3, Take photo as the iPhone's reply offers it: on a phone with a camera, Add photos offers Take photo,
+     * Take photo as the iPhone's reply offers it: on a phone with a camera, Add photos offers Take photo,
      * and the picture the camera saves joins the reply as one more photo.
      */
     @Test fun aPhotoTakenWithTheCameraJoinsACardsReply() {

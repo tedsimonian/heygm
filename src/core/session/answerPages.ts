@@ -3,12 +3,12 @@ import { Type } from "typebox";
 import { type BoundTool, boundTool, type ToolOutput } from "./tools";
 
 /**
- * The first mate's tool answers, paged inside what its model client takes
+ * The GM's tool answers, paged inside what its model client takes
  * whole (`ControlProfile.toolAnswerWhole`). A client that cuts a longer
  * answer on its own - Antigravity's program keeps only its two ends, and
- * the first mate has no file tool to open the whole one the program saves
- * (docs/antigravity-client.md, "The first mate's seat") - would otherwise
- * hand the first mate part of an answer without saying so (INF-8950,
+ * the GM has no file tool to open the whole one the program saves
+ * (docs/antigravity-client.md, "The GM's seat") - would otherwise
+ * hand the GM part of an answer without saying so (an earlier task,
  * finding 1). A longer answer arrives as its first page, which names how
  * the rest is read; the rest is read from the answer the host keeps, never
  * by running the tool again, so a page never repeats a tool's effect and
@@ -19,21 +19,21 @@ export const READ_MORE_TOOL_NAME = "read_more";
 
 /**
  * How many paged answers a seat's tools keep for `read_more`: the newest,
- * so a first mate reading several long answers in one turn can finish each,
+ * so a GM reading several long answers in one turn can finish each,
  * while a conversation of thousands of calls holds a bounded few.
  */
 const KEPT_ANSWERS = 16;
 
-// i18n-exempt: served to the first mate, a model, never shown
+// i18n-exempt: served to the GM, a model, never shown
 const FIRST_PAGE_NOTE =
   "This answer does not fit one read. Read the rest with read_more before acting: one call for each offset in pageOffsets, all at once.";
 
-// i18n-exempt: served to the first mate, a model, never shown
+// i18n-exempt: served to the GM, a model, never shown
 const CHAINED_NOTE =
   "This answer does not fit one read. Read the rest with read_more before acting; nextOffset continues.";
 
 function pageLine(answer: string, offset: number, next: number | null, length: number): string {
-  // i18n-exempt: served to the first mate, a model, never shown
+  // i18n-exempt: served to the GM, a model, never shown
   return `answer ${answer}, offset ${offset}, nextOffset ${next ?? "none"}, length ${length}\n`;
 }
 
@@ -105,7 +105,7 @@ export function answerPage(
     if (lineEnd > start + (end - start) / 2) end = lineEnd;
   }
   if (end <= start && start < text.length) {
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     throw new Error("A tool answer's page line does not fit the client's whole answer");
   }
   return head(end < text.length ? end + 1 : null) + text.slice(start, end);
@@ -134,7 +134,7 @@ const offsetsLine = (offsets: number[]) => `pageOffsets ${offsets.join(", ")}\n`
 
 /**
  * The first page of a long answer. It lists every later page's offset, so
- * the first mate reads them all in one round of `read_more` calls: a client
+ * the GM reads them all in one round of `read_more` calls: a client
  * such as Antigravity counts each round as a model request against the
  * turn's bound. Each later page is the one `read_more` serves from its
  * offset, so the first page ends where the list's first offset starts; a
@@ -193,7 +193,7 @@ export function pageToolAnswers<const T extends readonly BoundTool[]>(
     name: READ_MORE_TOOL_NAME,
     // i18n-exempt: Pi's label for its own transcript, never shown in the app
     label: "Read more",
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     description:
       "Read on in a tool answer that did not fit one read: answer comes from its page line, offset from its first page's pageOffsets, or nextOffset.",
     parameters: Type.Object({
@@ -204,12 +204,12 @@ export function pageToolAnswers<const T extends readonly BoundTool[]>(
       const text = kept.get(answer);
       if (text === undefined) {
         return {
-          // i18n-exempt: served to the first mate, a model, never shown
+          // i18n-exempt: served to the GM, a model, never shown
           text: `No kept answer ${answer}: only this conversation's newest long answers are kept. Call its tool again.`,
         };
       }
       if (offset > text.length) {
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         return { text: `offset ${offset} is past answer ${answer} (length ${text.length}).` };
       }
       return { text: answerPage(answer, text, offset, whole ?? Number.POSITIVE_INFINITY) };

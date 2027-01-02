@@ -27,17 +27,17 @@ import {
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { type DeviceSignIns, signInPlace, wordedPlace } from "@shared/signIns";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import { closeReaderSheet, useReaderSheet } from "../settings/AllowanceReaderSheet";
 import { useDeviceSignIns } from "../settings/useDeviceSignIns";
 import { CustomApiFileRow, FileApproval, FileConnectionRow, FileWarnings } from "./CustomApiFile";
-import { type FirstmateModel, FirstmateRadio } from "./CustomApiFirstmate";
 import { CustomApiDialog, CustomApiForm } from "./CustomApiForm";
+import { type GmModel, GmRadio } from "./CustomApiGm";
 import { CustomCheckedOnHome } from "./CustomCheckedOnHome";
 import { type CustomApiClient, deviceCustomClient } from "./customApiClient";
 
 /**
- * What each of the first mate's computer's own connections says now, by its
+ * What each of the GM's computer's own connections says now, by its
  * account id there, as a computer that runs work follows it. Read only while
  * `active`, such as while a computer has a connection approved from one of them.
  */
@@ -74,11 +74,11 @@ export function useHomeCustomDefinitions(active: boolean): Map<string, CustomHom
 }
 
 /**
- * One custom connection's block, wherever it is saved (INF-8661's plan,
+ * One custom connection's block, wherever it is saved (a plan,
  * part 5): its name and address with its tags and status, Edit (or Approve
  * again), Pause or Resume and Disconnect, then a line per model, what holds
- * it, how to use it and what the crew does with it. The first mate's own
- * computer adds a Firstmate column (`firstmate`); a computer that runs work
+ * it, how to use it and what the studio does with it. The GM's own
+ * computer adds a GM column (`gm`); a computer that runs work
  * (`place`) saves its edits there, through `client`.
  */
 export function CustomConnection({
@@ -99,8 +99,8 @@ export function CustomConnection({
   pauseOff,
   useOn,
   disconnect,
-  firstmate,
-  crewUse,
+  gm,
+  studioUse,
   budget,
   children,
 }: {
@@ -108,7 +108,7 @@ export function CustomConnection({
   /** Its account where it is saved, and that computer's allowance row for it. */
   account?: AccountView;
   quotaRow?: QuotaProviderView;
-  /** A computer that runs work it is saved on; absent for the first mate's own computer. */
+  /** A computer that runs work it is saved on; absent for the GM's own computer. */
   place?: { who: string; on: string };
   client?: CustomApiClient;
   /** The connection it follows, which its edit form starts from. */
@@ -118,7 +118,7 @@ export function CustomConnection({
   /** A change where it comes from holds it until approved again: it runs nothing. */
   held: boolean;
   heldLine?: React.ReactNode;
-  /** Where it comes from: the connection file, or the first mate's computer. */
+  /** Where it comes from: the connection file, or the GM's computer. */
   tag?: React.ReactNode;
   /** Its source changed and can be approved again, in Edit's place. */
   approveAgain: boolean;
@@ -131,12 +131,12 @@ export function CustomConnection({
   /** Its Use on as that computer said it, and how to change it (docs/subscriptions-tab.md, "Use on"). */
   useOn?: { current: readonly string[] | undefined; offer: UseOnOffer };
   disconnect: { warning: string; label: string; run: () => void };
-  /** The first mate's own computer's Firstmate choice for one model. */
-  firstmate?: (model: CustomApiView["models"][number], running: boolean) => React.ReactNode;
-  crewUse: string;
+  /** The GM's own computer's GM choice for one model. */
+  gm?: (model: CustomApiView["models"][number], running: boolean) => React.ReactNode;
+  studioUse: string;
   /**
    * Saves or removes its spending budget (docs/custom-api.md, "A spending
-   * budget"): the first mate's computer's own connections only.
+   * budget"): the GM's computer's own connections only.
    */
   budget?: (budget: AccountBudget | null) => Promise<unknown>;
   /** Lines of its own after its models, such as the file's warnings and the home's Use on <computer> buttons that copy it to another computer. */
@@ -148,7 +148,7 @@ export function CustomConnection({
   const [armed, setArmed] = useState(false);
   const [useOnOpen, setUseOnOpen] = useState(false);
   const budgetOpen = useBudgetSheet((state) => state.open === view.accountId);
-  const home = useFirstMatePlace();
+  const home = useGmPlace();
   const accountId = view.accountId ?? "";
   const checked = view.models.length > 0 && view.models.every((model) => model.checked);
   const running = view.enabled && !held;
@@ -171,7 +171,7 @@ export function CustomConnection({
       : counts === "free"
         ? m.settingsBudgetAllFree()
         : undefined;
-  // Prices a file or the first mate's computer sets are locked in Edit, so only a connection's own form offers them.
+  // Prices a file or the GM's computer sets are locked in Edit, so only a connection's own form offers them.
   const pricesHere = !onEdit && !approveAgain && !replaced && !fromHome && !view.file && !view.home;
   const modelWord = (model: CustomApiView["models"][number]) =>
     model.checked
@@ -180,28 +180,28 @@ export function CustomConnection({
         : m.accountsCustomApiStatusChecked()
       : m.accountsCustomApiStatusNotChecked();
   return (
-    <section className="fm-custom-conn" data-custom-account={accountId}>
-      <div className="fm-custom-conn-head">
+    <section className="gm-custom-conn" data-custom-account={accountId}>
+      <div className="gm-custom-conn-head">
         <h3>{view.label}</h3>
-        <span className="fm-custom-mono fm-custom-address">{view.baseUrl}</span>
+        <span className="gm-custom-mono gm-custom-address">{view.baseUrl}</span>
         {view.baseUrl.startsWith("http:") && (
-          <span className="fm-custom-tag" data-tone="warn">
+          <span className="gm-custom-tag" data-tone="warn">
             {m.accountsCustomApiUnencrypted()}
           </span>
         )}
         {view.tokenCommand && (
-          <span className="fm-custom-tag">{m.accountsCustomApiTokenCommand()}</span>
+          <span className="gm-custom-tag">{m.accountsCustomApiTokenCommand()}</span>
         )}
         <CustomReaderTag view={view} />
         {view.addressException && (
-          <span className="fm-custom-tag" data-tone="warn">
+          <span className="gm-custom-tag" data-tone="warn">
             {CUSTOM_EXCEPTION_WORDS.tag}
           </span>
         )}
         {tag}
         {useOn && <UseOnTag useOn={useOn.current} projects={useOn.offer.projects} />}
         <span
-          className="fm-custom-tag"
+          className="gm-custom-tag"
           data-tone={view.tokenCommandFailed ? "danger" : ready ? "ok" : "idle"}
         >
           {view.tokenCommandFailed
@@ -214,7 +214,7 @@ export function CustomConnection({
                   ? m.accountsCustomApiStatusPaused()
                   : m.accountsCustomApiStatusPausedNotChecked()}
         </span>
-        <span className="fm-custom-acts">
+        <span className="gm-custom-acts">
           {replaced ? null : approveAgain ? (
             <Button variant="secondary" size="sm" onClick={edit}>
               {m.accountsCustomApiFileApproveAgain()}
@@ -282,17 +282,17 @@ export function CustomConnection({
         />
       )}
       {view.tokenCommandFailed && (
-        <p role="alert" className="fm-custom-field-error">
+        <p role="alert" className="gm-custom-field-error">
           {CUSTOM_TOKEN_FAILURE.row}
         </p>
       )}
       <CustomAllowance view={view} account={account} row={quotaRow} />
       {offersBudget && account?.budget && (
-        <BudgetLine className="fm-custom-allowance-note" budget={account.budget} row={quotaRow} />
+        <BudgetLine className="gm-custom-allowance-note" budget={account.budget} row={quotaRow} />
       )}
       {!view.allowanceReader && accountId && (
         <SpendLine
-          className="fm-custom-allowance-note"
+          className="gm-custom-allowance-note"
           accountId={accountId}
           unpricedModels={unpriced.map((model) => model.name ?? model.id)}
           {...(pricesHere && unpriced[0]
@@ -305,15 +305,15 @@ export function CustomConnection({
             : {})}
         />
       )}
-      <div className="fm-custom-lrow fm-custom-lcols" aria-hidden="true">
+      <div className="gm-custom-lrow gm-custom-lcols" aria-hidden="true">
         <span>{m.accountsCustomApiColumnModel()}</span>
         <span>{m.accountsCustomApiColumnStatus()}</span>
-        {firstmate && <span>{m.accountsCustomApiColumnFirstmate()}</span>}
+        {gm && <span>{m.accountsCustomApiColumnGm()}</span>}
       </div>
       {view.models.map((model) => (
-        <div className="fm-custom-lrow" key={model.id} data-custom-model={model.id}>
-          <span className="fm-custom-model-cell">
-            <span className="fm-custom-mono fm-custom-model-id">{model.id}</span>
+        <div className="gm-custom-lrow" key={model.id} data-custom-model={model.id}>
+          <span className="gm-custom-model-cell">
+            <span className="gm-custom-mono gm-custom-model-id">{model.id}</span>
             <CustomReasoningStatus
               way={model.checked ? model.statedReasoning?.discovered : undefined}
               unseen={model.statedReasoning?.unseen}
@@ -322,7 +322,7 @@ export function CustomConnection({
             />
             {model.checkedOnHome && <CustomCheckedOnHome home={home.this} />}
           </span>
-          <span className="fm-custom-status">
+          <span className="gm-custom-status">
             <StatusDot
               tone={model.checked ? (running ? "ok" : "idle") : "ring"}
               label={modelWord(model)}
@@ -331,21 +331,21 @@ export function CustomConnection({
             {modelWord(model)}
             {model.readsPictures && <Badge tone="accent">{CUSTOM_READS_PICTURES}</Badge>}
           </span>
-          {firstmate?.(model, running)}
+          {gm?.(model, running)}
         </div>
       ))}
       {heldLine}
       {children}
       {held ? null : !checked ? (
-        <p className="fm-custom-lock">{m.accountsCustomApiCheckBeforeUse()}</p>
+        <p className="gm-custom-lock">{m.accountsCustomApiCheckBeforeUse()}</p>
       ) : !view.enabled ? (
-        <p className="fm-custom-lock">{m.accountsCustomApiPausedHint()}</p>
+        <p className="gm-custom-lock">{m.accountsCustomApiPausedHint()}</p>
       ) : null}
-      <p className="fm-custom-lock">{crewUse}</p>
+      <p className="gm-custom-lock">{studioUse}</p>
       {armed && (
-        <div className="fm-custom-disconnect">
+        <div className="gm-custom-disconnect">
           <p>{disconnect.warning}</p>
-          <div className="fm-custom-acts">
+          <div className="gm-custom-acts">
             <Button
               variant="secondary"
               size="sm"
@@ -393,7 +393,7 @@ export function CustomConnection({
 
 /**
  * One connection saved on a computer that runs work, as its group draws it:
- * the one block (`CustomConnection`), held by a change at the first mate's
+ * the one block (`CustomConnection`), held by a change at the GM's
  * computer it was approved from, and saved there.
  */
 export function ComputerCustomConnection({
@@ -424,7 +424,7 @@ export function ComputerCustomConnection({
   /** Its Use on as that computer said it, and how to change it (docs/subscriptions-tab.md, "Use on"). */
   useOn?: { current: readonly string[] | undefined; offer: UseOnOffer };
 }) {
-  const home = useFirstMatePlace().this;
+  const home = useGmPlace().this;
   // A refusal from that computer shows under its block, as this computer's own do.
   const [error, setError] = useState("");
   const failed = (fallback: string) => (caught: unknown) =>
@@ -452,20 +452,20 @@ export function ComputerCustomConnection({
       held={held}
       heldLine={
         view.home?.state === "changed" ? (
-          <p className="fm-custom-lock" data-custom-home-held>
+          <p className="gm-custom-lock" data-custom-home-held>
             {replaced
               ? m.accountsCustomApiHomeReplaced({ home, who: place.who })
               : m.accountsCustomApiHomeChanged({ home, who: place.who })}
           </p>
         ) : view.home?.state === "missing" ? (
-          <p className="fm-custom-lock" data-custom-home-held>
+          <p className="gm-custom-lock" data-custom-home-held>
             {m.accountsCustomApiHomeGone({ home, who: place.who })}
           </p>
         ) : null
       }
       tag={
         view.home ? (
-          <span className="fm-custom-tag" data-custom-home-tag>
+          <span className="gm-custom-tag" data-custom-home-tag>
             {m.accountsCustomApiHomeTag({ home })}
           </span>
         ) : null
@@ -485,10 +485,10 @@ export function ComputerCustomConnection({
           void onDisconnect(accountId).catch(failed(m.accountsCustomApiDisconnectFailed()));
         },
       }}
-      crewUse={m.accountsCustomApiCrewUseRemote({ who: place.who })}
+      studioUse={m.accountsCustomApiStudioUseRemote({ who: place.who })}
     >
       {error && (
-        <p role="alert" className="fm-custom-field-error" data-custom-error="">
+        <p role="alert" className="gm-custom-field-error" data-custom-error="">
           {error}
         </p>
       )}
@@ -503,7 +503,7 @@ export function CustomApiAccountsSection() {
   // Allowance its reader read, for a connection with one (docs/custom-api.md, "An allowance reader").
   const [snapshot, setSnapshot] = useState<QuotaSnapshotView | null>(null);
   const useOnProjects = useUseOnProjects();
-  const [chosen, setChosen] = useState<FirstmateModel>(null);
+  const [chosen, setChosen] = useState<GmModel>(null);
   // A choice in flight is shown at once; the poll does not put the old one back meanwhile.
   const choosing = useRef(false);
   const [editing, setEditing] = useState<CustomApiView>();
@@ -527,7 +527,7 @@ export function CustomApiAccountsSection() {
     void Promise.all([
       window.heygm.accounts.custom.list(),
       window.heygm.accounts.list(),
-      window.heygm.settings.getFirstmateModel(),
+      window.heygm.settings.getGmModel(),
     ])
       .then(([custom, accounts, selected]) => {
         setViews(custom);
@@ -583,7 +583,7 @@ export function CustomApiAccountsSection() {
         !views.some((view) => view.file?.name === entry.name && view.file.state !== "missing"),
     ) ?? [];
   return (
-    <div className="fm-custom-list" data-custom-api-accounts>
+    <div className="gm-custom-list" data-custom-api-accounts>
       <CustomApiFileRow
         file={file}
         onChanged={(next) => {
@@ -618,18 +618,18 @@ export function CustomApiAccountsSection() {
             held={held}
             heldLine={
               view.file?.state === "changed" ? (
-                <p className="fm-custom-lock" data-custom-file-held>
+                <p className="gm-custom-lock" data-custom-file-held>
                   {replaced ? m.accountsCustomApiFileReplaced() : m.accountsCustomApiFileChanged()}
                 </p>
               ) : view.file?.state === "missing" ? (
-                <p className="fm-custom-lock" data-custom-file-held>
+                <p className="gm-custom-lock" data-custom-file-held>
                   {m.accountsCustomApiFileGone()}
                 </p>
               ) : null
             }
             tag={
               view.file ? (
-                <span className="fm-custom-tag" data-custom-file-tag>
+                <span className="gm-custom-tag" data-custom-file-tag>
                   {m.accountsCustomApiFileTag()}
                 </span>
               ) : null
@@ -652,11 +652,11 @@ export function CustomApiAccountsSection() {
                   .then(refresh)
                   .catch(failed(m.accountsCustomApiDisconnectFailed())),
             }}
-            firstmate={(model, running) => {
+            gm={(model, running) => {
               const usable = Boolean(provider) && running && model.checked;
               const isChosen = chosen?.provider === provider && chosen.id === model.id;
               return (
-                <FirstmateRadio
+                <GmRadio
                   model={model.id}
                   chosen={isChosen}
                   off={
@@ -673,7 +673,7 @@ export function CustomApiAccountsSection() {
                     choosing.current = true;
                     setChosen({ provider, id: model.id });
                     void window.heygm.settings
-                      .setFirstmateModel({ provider, id: model.id })
+                      .setGmModel({ provider, id: model.id })
                       .then(setChosen, (caught: unknown) => {
                         setChosen(before);
                         failed(m.accountsCustomApiChooseFailed())(caught);
@@ -686,7 +686,7 @@ export function CustomApiAccountsSection() {
                 />
               );
             }}
-            crewUse={m.accountsCustomApiCrewUse()}
+            studioUse={m.accountsCustomApiStudioUse()}
             {...(accountId
               ? {
                   budget: (budget: AccountBudget | null) =>
@@ -718,7 +718,7 @@ export function CustomApiAccountsSection() {
                   )
                 : [];
               return definition && offered.length > 0 ? (
-                <p className="fm-custom-lock fm-custom-acts" data-custom-use-there>
+                <p className="gm-custom-lock gm-custom-acts" data-custom-use-there>
                   {offered.map((device) => (
                     <Button
                       key={device.deviceId}
@@ -789,7 +789,7 @@ export function CustomApiAccountsSection() {
         </CustomApiDialog>
       )}
       {error && (
-        <p role="alert" className="fm-custom-field-error">
+        <p role="alert" className="gm-custom-field-error">
           {error}
         </p>
       )}

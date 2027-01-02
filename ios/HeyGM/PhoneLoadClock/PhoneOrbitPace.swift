@@ -1,12 +1,12 @@
 import CoreGraphics
 import Foundation
 
-/// INF-2039: a crewmate orbits its first mate and never holds still, so a tap on one aims at the frame XCTest read a
+/// A helper orbits its GM and never holds still, so a tap on one aims at the frame XCTest read a
 /// moment before the touch lands. At an orbit's own pace a neighbour needs over a second to reach the point the
-/// crewmate left; while the first mate's warp fidget speeds the home crew up five to eleven times, it needs less than
-/// the tap's own delay, and the neighbour takes the tap. A warp moves the whole home crew, and its corkscrew moves a
-/// tapped crewmate's neighbours before the crewmate itself, so a tap on an orbiting crewmate first waits until every
-/// orbiting crewmate rides one of the orbits no faster than that orbit's own pace.
+/// helper left; while the GM's warp fidget speeds the home studio up five to eleven times, it needs less than
+/// the tap's own delay, and the neighbour takes the tap. A warp moves the whole home studio, and its corkscrew moves a
+/// tapped helper's neighbours before the helper itself, so a tap on an orbiting helper first waits until every
+/// orbiting helper rides one of the orbits no faster than that orbit's own pace.
 /// It lives beside the load clock because both test targets compile this folder: the journey taps by it, and the
 /// app-hosted PhoneWarpTests hold it against the scene's own motion.
 struct PhoneOrbitPace: Sendable {
@@ -23,28 +23,28 @@ struct PhoneOrbitPace: Sendable {
     /// How much older than its time a reading's frame may be: a snapshot of the app takes up to this long.
     static let lag: TimeInterval = 0.1
 
-    /// A crewmate's center and its first mate's, both in screen points, read at `time` (system uptime, seconds).
+    /// A helper's center and its GM's, both in screen points, read at `time` (system uptime, seconds).
     struct Reading: Sendable {
         let point: CGPoint
         let center: CGPoint
         let time: TimeInterval
     }
 
-    /// Successive readings of one crewmate.
+    /// Successive readings of one helper.
     struct Watch: Sendable {
         let pace: PhoneOrbitPace
         private var readings: [(offset: CGPoint, time: TimeInterval)] = []
-        /// The last window on each orbit: how far the crewmate turned along it and what its pace allowed, radians, and
+        /// The last window on each orbit: how far the helper turned along it and what its pace allowed, radians, and
         /// how far it drifted off that orbit's circle, points, for a failure's message.
         private(set) var last: [(turned: Double, allowed: Double, drift: Double)] = []
 
         init(pace: PhoneOrbitPace) { self.pace = pace }
 
-        /// Adds `reading`; true once, from the latest reading at least a window earlier to this one, the crewmate keeps
+        /// Adds `reading`; true once, from the latest reading at least a window earlier to this one, the helper keeps
         /// to one orbit's circle and turns along it no faster than that orbit's pace, allowing a point of frame
-        /// rounding on each reading. Each reading is drawn back onto the orbit's own untilted circle, where a crewmate
+        /// rounding on each reading. Each reading is drawn back onto the orbit's own untilted circle, where a helper
         /// at the orbit's pace keeps its radius and turns evenly, so a warp's speed, flattening or detour shows at once.
-        /// Its place is read from its first mate's, so a pan between readings moves neither.
+        /// Its place is read from its GM's, so a pan between readings moves neither.
         mutating func read(_ reading: Reading) -> Bool {
             readings.append((CGPoint(x: reading.point.x - reading.center.x, y: reading.point.y - reading.center.y), reading.time))
             guard let from = readings.lastIndex(where: { reading.time - $0.time >= PhoneOrbitPace.window }) else { return false }
@@ -71,14 +71,14 @@ struct PhoneOrbitPace: Sendable {
         var atPace: Bool { last.contains { $0.turned <= $0.allowed && $0.drift <= 2 } }
     }
 
-    struct Crew: Sendable {
+    struct Studio: Sendable {
         let pace: PhoneOrbitPace
         private(set) var watches: [String: Watch] = [:]
 
         init(pace: PhoneOrbitPace) { self.pace = pace }
 
-        /// Adds one reading of the crew, each crewmate's center by its id; true once `target` and every other crewmate
-        /// read ride their orbits at pace. A crewmate missing from a reading starts its watch again.
+        /// Adds one reading of the studio, each helper's center by its id; true once `target` and every other helper
+        /// read ride their orbits at pace. A helper missing from a reading starts its watch again.
         mutating func read(_ points: [String: CGPoint], center: CGPoint, time: TimeInterval, target: String) -> Bool {
             guard points[target] != nil else { watches = [:]; return false }
             watches = watches.filter { points[$0.key] != nil }

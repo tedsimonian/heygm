@@ -34,10 +34,10 @@ vi.mock("../../../utilityQos", async (importOriginal) =>
 
 afterEach(closeOpened);
 
-// INF-3984, from INF-785 (the captain: "secrets used to access the external
+// From an earlier task (the person: "secrets used to access the external
 // data should be handled by the planned secret management capability"): a
 // server's key moves into Secrets and its line keeps only a reference; the
-// program still gets it as it starts. The captain on INF-3984's review: "when
+// program still gets it as it starts. The person on a review: "when
 // a user puts a value into the mcp server config, that's their consent for it
 // to be used whenever the mcp server is needed", so no start asks; and PATH
 // stays on the line, since it decides which program runs.
@@ -349,7 +349,7 @@ describe("an MCP server's key", () => {
     }
   });
 
-  // INF-3984's review: every value on a line moves, not only the first.
+  // A review: every value on a line moves, not only the first.
   it("moves with every other value on its line, the last word for a name written twice", async () => {
     const root = scratchDir("mcp-keys-");
     const secrets = integrationKeys();
@@ -382,7 +382,7 @@ describe("an MCP server's key", () => {
     expect(secrets.cards).toEqual([]);
   });
 
-  // The captain on INF-3984's review: "Keep PATH on the line as a setting that never moves".
+  // The person on a review: "Keep PATH on the line as a setting that never moves".
   it("leaves PATH on the line, where the program is found and runs with it", async () => {
     const root = scratchDir("mcp-keys-");
     const secrets = integrationKeys();
@@ -478,7 +478,7 @@ describe("an MCP server's key", () => {
     expect(secrets.cards).toEqual([]);
   });
 
-  // INF-3984's review: a list the app cannot read whole never makes a key
+  // A review: a list the app cannot read whole never makes a key
   // look unused, or switching back to an older build would forget them all.
   it("is kept at launch while the saved list cannot be read whole", async () => {
     const root = scratchDir("mcp-keys-");
@@ -510,7 +510,7 @@ describe("an MCP server's key", () => {
     for (const [kind, text] of Object.entries(files)) {
       writeFileSync(join(root, "mcp.json"), text);
       const { binding, close } = serviceIn(root, secrets.keys);
-      // The review of INF-5409: a file that cannot be read whole may hold servers, so it counts as set up.
+      // The review of an earlier task: a file that cannot be read whole may hold servers, so it counts as set up.
       expect(binding.saved?.(), kind).toBe(true);
       await binding.moveKeys();
       close();

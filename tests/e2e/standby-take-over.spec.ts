@@ -5,16 +5,16 @@ import { expect, type Page, test } from "@playwright/test";
 import electronPath from "electron";
 import { readHomeNumber } from "../../src/core/devices/homeNumber";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { joinHome } from "../../src/core/helper/join";
 import { readStandbyHome, readStandbyState } from "../../src/core/standby/keeper";
 import { readTakeOver, readTakeOverAnswer } from "../../src/core/standby/takeOver";
 import { TAKE_OVER_WORDS } from "../../src/core/standby/words";
+import { joinHome } from "../../src/core/workMode/join";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import {
   builtAppDir,
   defaultClaudeStubDir,
@@ -28,25 +28,25 @@ import { launchSecrets } from "./secretsHarness";
 import { pressKey } from "./windowKeys";
 
 /**
- * Taking over from a copy, and the old home's return (INF-4207 piece 8;
+ * Taking over from a copy, and the old home's return (an earlier task;
  * docs/devices.md, "Taking over", "Bringing in a newer copy" and "An old
  * home that returns"). The home is the built app on a scratch data folder;
  * Mac Studio and Mac mini are work modes in this process, each joined to it
  * as another Mac and listening for the other copy on loopback. Mac Studio's
- * data folder's parent is that computer's app's own. The captain turns on
+ * data folder's parent is that computer's app's own. The person turns on
  * Can run your GM in both rows by keys, and both copies read in sync. Mac
  * Studio's work stops while the home saves more, so only Mac mini's copy
  * holds the newest changes. Mac Studio's app then opens as a window of the
  * home, and the home's process ends, as when that computer dies. Mac
  * Studio's work starts again, and its window offers Take over, listing Mac
- * mini's copy; the captain presses Take over by keys and confirms, with a
+ * mini's copy; the person presses Take over by keys and confirms, with a
  * stand-in for Touch ID. Mac Studio brings in Mac mini's newer copy first,
- * starts the first mate as the app on its own folder at the address it
- * said, with the next number, and hands its own work to that first mate,
+ * starts the GM as the app on its own folder at the address it
+ * said, with the next number, and hands its own work to that GM,
  * whose run of its work mode then ends (docs/devices.md, "The work already
  * there"). Mac mini
  * runs on this same computer and dials the home at loopback, where a
- * computer never follows another address (`src/core/helper/homePlace.ts`),
+ * computer never follows another address (`src/core/workMode/homePlace.ts`),
  * so a separate computer following the copy's address is
  * `src/core/devices/homeRoutes.test.ts`'s. The old home then starts again
  * on its own record: it hears the home on Mac Studio with a higher number,
@@ -55,7 +55,7 @@ import { pressKey } from "./windowKeys";
  *
  * Promised result: the window's own Take over, confirmed, makes Mac Studio
  * home number 2 holding Mac mini's newer copy, with its own work handed to
- * the first mate there and its work mode ended;
+ * the GM there and its work mode ended;
  * the old home, started again, ends its own process with no click, keeps a
  * window's grant to Mac Studio at number 2 with its record set aside, and
  * its window controls the new home in reach and reads Stepped down under
@@ -72,7 +72,7 @@ const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC
 const STUDIO = { HEYGM_DEVICE_NAME: "Mac Studio" };
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const stops: (() => Promise<void>)[] = [];
 test.afterEach(async () => {
   for (const stop of stops.splice(0)) await stop();
@@ -85,7 +85,7 @@ function appVersion(): string {
   return JSON.parse(readFileSync(join(builtAppDir(), "package.json"), "utf8")).version;
 }
 
-/** The first mate saves: the captain turns notifications on and off, each a change of the record. */
+/** The GM saves: the person turns notifications on and off, each a change of the record. */
 async function saves(page: Page, count: number): Promise<void> {
   await page.evaluate(async (count) => {
     for (let index = 0; index < count; index++)
@@ -165,17 +165,17 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
   const deviceId = await joinHomeAs(pro, dataDir, "Mac Studio", "mac");
   let studio: Promise<LaunchedApp> | null = null;
   const startStudio = () => {
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir,
       say: () => {},
       retryMs: [50],
       log: () => {},
       appVersion: appVersion(),
-      // It listens for other copies on loopback alone, and says where its first mate would answer.
+      // It listens for other copies on loopback alone, and says where its GM would answer.
       copies: { hosts: () => ["127.0.0.1"], port: studioCopies },
       homeAddresses: () => [`127.0.0.1:${studioPort}`],
       homeFolder: join(studioRoot, "home"),
-      // The first mate starts there as the app on that folder, at the address the work mode gave.
+      // The GM starts there as the app on that folder, at the address the work mode gave.
       startHome: async () => {
         studio = launchApp({
           userDataDir: studioRoot,
@@ -194,7 +194,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
   // Mac mini: another computer that keeps a copy.
   const miniDir = join(scratchDir("heygm-take-over-mini-"), "work");
   const miniId = await joinHomeAs(pro, miniDir, "Mac mini", "work");
-  const mini = startHelper({
+  const mini = startWorkMode({
     dataDir: miniDir,
     say: () => {},
     retryMs: [50],
@@ -251,7 +251,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
   const studioWindow = await launchSecrets({ userDataDir: studioRoot, env: STUDIO });
   apps.push(studioWindow);
 
-  await test.step("the home dies; Mac Studio's window offers Take over, and the captain takes over by keys", async () => {
+  await test.step("the home dies; Mac Studio's window offers Take over, and the person takes over by keys", async () => {
     await expect(studioWindow.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
@@ -266,7 +266,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     await openDevices(studioWindow.page);
     const offer = studioWindow.page.locator("[data-take-over]");
     await expect(offer).toBeVisible({ timeout: 90_000 });
-    // It lists Mac mini's copy as the first mate's computer last said it.
+    // It lists Mac mini's copy as the GM's computer last said it.
     await expect(offer.locator('[data-take-over-copy="Mac mini"]')).toBeVisible();
     await regionShot(offer, test.info().outputPath("take-over-offer.png"));
     const takeOver = offer.getByRole("button", { name: m.settingsTakeOverButton(), exact: true });
@@ -275,7 +275,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     await regionShot(offer, test.info().outputPath("take-over-ask.png"));
     const closed = ended(studioWindow);
     await pressKey(takeOver, "Enter");
-    // Confirmed, the work there answers, and the window starts over as its own first mate.
+    // Confirmed, the work there answers, and the window starts over as its own GM.
     await expect
       .poll(() => readTakeOverAnswer(dataDir)?.state, { timeout: 120_000 })
       .toBe("started");
@@ -286,7 +286,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     apps.splice(apps.indexOf(studioWindow), 1);
   });
 
-  await test.step("Mac Studio is home 2, holding Mac mini's newer copy, and its own work went to that first mate", async () => {
+  await test.step("Mac Studio is home 2, holding Mac mini's newer copy, and its own work went to that GM", async () => {
     expect(readHomeNumber(join(studioRoot, "devices"))).toBe(2);
     const record = readTakeOver(studioRoot);
     expect(record).toMatchObject({
@@ -296,14 +296,14 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     });
     if (!studio) throw new Error("The work mode never started the GM.");
     const home = await studio;
-    // Its work mode's run ends once the first mate there took its work over
+    // Its work mode's run ends once the GM there took its work over
     // (docs/devices.md, "The work already there"), so Mac Studio is one device.
     let ended: string | undefined;
     void studioRun.ended.then((how) => {
       ended = how;
     });
     await expect.poll(() => ended, { timeout: 90_000 }).toBe("stopped");
-    // The first mate there knows Mac Studio as itself, never as a copy of its own.
+    // The GM there knows Mac Studio as itself, never as a copy of its own.
     const list = await home.page.evaluate(() => window.heygm.devices.standby.list());
     expect(list.standbys.map((each) => each.deviceId)).not.toContain(deviceId);
   });
@@ -315,7 +315,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     expect(kept.homeNumber()).toBe(2);
     expect(kept.steppedDown()?.from).toBe("Mac Studio");
     // Its own record went aside, deleted nowhere.
-    expect(existsSync(join(proDir, "firstmate.db"))).toBe(false);
+    expect(existsSync(join(proDir, "gm.db"))).toBe(false);
     // Its way back's key went with it: the grant it keeps holds its own.
     expect(existsSync(join(proDir, "devices", "returning-key.json"))).toBe(false);
     expect(existsSync(join(proDir, "moved-away"))).toBe(true);

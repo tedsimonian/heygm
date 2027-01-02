@@ -1,19 +1,19 @@
 /**
- * The character emotes the Firstmate agent may ask for, in one place: the
- * `emote` tool's parameter, the `firstmate_emote` event and the renderer's
+ * The character emotes the GM agent may ask for, in one place: the
+ * `emote` tool's parameter, the `gm_emote` event and the renderer's
  * character all read this list.
  *
  * The reply emotes are the short acknowledgements for the replies that
- * carry no card (captain's board verdict, 2026-09-22): nod "got it", salute
+ * carry no card (person's board verdict, 2026-09-22): nod "got it", salute
  * "on it", tick "all set", tuck "noted", aww "any time". One asked for during the
- * Firstmate's own turn plays as that turn ends. The ones the host fires
+ * GM's own turn plays as that turn ends. The ones the host fires
  * itself carry the words of AUTOMATIC_EMOTE_WORDS below.
  */
 export const REPLY_EMOTES = ["nod", "salute", "tick", "tuck", "aww"] as const;
 
 export type ReplyEmote = (typeof REPLY_EMOTES)[number];
 
-export const FIRSTMATE_EMOTES = [
+export const GM_EMOTES = [
   "greet",
   "celebrate",
   "ponder",
@@ -22,16 +22,16 @@ export const FIRSTMATE_EMOTES = [
   ...REPLY_EMOTES,
 ] as const;
 
-export type AgentEmote = (typeof FIRSTMATE_EMOTES)[number];
+export type AgentEmote = (typeof GM_EMOTES)[number];
 
 export const isReplyEmote = (name: string): name is ReplyEmote =>
   (REPLY_EMOTES as readonly string[]).includes(name);
 
 /**
- * The words of the reply emotes the host fires itself on a captain turn
- * (FirstmateAgent.replyEmote): a steer delivered nods, a note kept tucks, a
+ * The words of the reply emotes the host fires itself on a person turn
+ * (GmAgent.replyEmote): a steer delivered nods, a note kept tucks, a
  * personalize or app change applied ticks. The first of them in a turn is
- * its reply line beside the captain's message when the Firstmate gave no
+ * its reply line beside the person's message when the GM gave no
  * words, card or started work of its own (core orchestrator/replyLine.ts,
  * docs/composer.md "The last turn"). Each is clean and within
  * EMOTE_WORDS_MAX by the shared rule (`emoteWords`; emotes.test.ts).
@@ -47,14 +47,14 @@ export type HostReplyEmote = "nod" | "tuck" | "tick";
 
 /**
  * The most words an emote may carry, in characters (Unicode code points):
- * the captain's choice of 40 on FI3-622's plan, which fits one line in the
+ * the person's choice of 40 on a plan, which fits one line in the
  * narrowest docked stage.
  */
 export const EMOTE_WORDS_MAX = 40;
 
 /**
  * The words an emote carries, by the one rule the `emote` tool and the
- * `firstmate_emote` event read: trimmed, every
+ * `gm_emote` event read: trimmed, every
  * whitespace run (line breaks included) one space, control characters
  * dropped, counted in code points. Empty after that is no words; past
  * EMOTE_WORDS_MAX is refused, never cut short.

@@ -16,7 +16,7 @@ import {
   type ThisMac,
 } from "@shared/devices";
 import { REMOTE_LOGIN_TIME_LIMIT_MS } from "@shared/remoteLogin";
-import { type CaptainAction, captainActionResult } from "@shared/requiredActions";
+import { type PersonAction, personActionResult } from "@shared/requiredActions";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type AdminConnection, readAdminStep, runAdminStep } from "./adminSteps";
 
@@ -48,7 +48,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function pair(saved?: CaptainAction) {
+function pair(saved?: PersonAction) {
   const app = { platform: "linux" };
   const device: Pick<DeviceView, "kind" | "system" | "onThisMac" | "id"> = {
     kind: "view",
@@ -68,7 +68,7 @@ function pair(saved?: CaptainAction) {
     name: "Studio",
   };
   const terminal = { command, on: ["this-mac"] };
-  const action: CaptainAction = saved ?? {
+  const action: PersonAction = saved ?? {
     generation: 2,
     presentedGeneration: 2,
     state: "deferred",
@@ -97,7 +97,7 @@ function pair(saved?: CaptainAction) {
   const wakes: string[] = [];
   const completed: string[] = [];
   const terminalSteps = new TerminalSteps({
-    task: (id) => (id === source.task ? { key: "INF-7", status: "open", action } : undefined),
+    task: (id) => (id === source.task ? { key: "HGM-7", status: "open", action } : undefined),
     ready: () => state.ready,
     complete: (id, _generation, receipt) => {
       action.ran = receipt;
@@ -206,8 +206,8 @@ describe("the window's administrator step", () => {
   });
 
   // OpenSSH counts the three connections of each key scan against the
-  // first mate's loopback, even when different cards or windows asked.
-  it("shares a successful key read across concurrent reviews, rechecks and grants on one first mate only", async () => {
+  // GM's loopback, even when different cards or windows asked.
+  it("shares a successful key read across concurrent reviews, rechecks and grants on one GM only", async () => {
     vi.useFakeTimers();
     const probe = vi.spyOn(hostKey, "readOwnHostKey").mockResolvedValue(key);
     const f = pair();
@@ -321,7 +321,7 @@ describe("the window's administrator step", () => {
       await f.ask({ kind: "finish", runId: grant.runId, exit });
       expect(f.messages.at(-1)).toBe(`It ran over SSH on Studio and exited with status ${exit}.`);
     }
-    expect(captainActionResult(f.action)).toBe("Ran over SSH");
+    expect(personActionResult(f.action)).toBe("Ran over SSH");
     expect(f.wakes).toHaveLength(1);
     expect(f.wakes[0]).toContain("Run command over SSH");
     expect(f.wakes[0]).toContain("status 17. SSH output is not returned.");
@@ -351,7 +351,7 @@ describe("the window's administrator step", () => {
         delete f.action.opened;
         f.state.ready = false;
         await f.ask(late);
-        expect(captainActionResult(f.action)).toBe("Confirmed by you");
+        expect(personActionResult(f.action)).toBe("Confirmed by you");
         expect(f.completed).toEqual([]);
         continue;
       }

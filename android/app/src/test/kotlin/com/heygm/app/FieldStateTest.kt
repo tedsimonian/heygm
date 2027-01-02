@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * INF-13773's review of INF-10381's part 3: a card's reply and a task's steer keep their words in a `TextFieldState` that
+ * A review of an earlier task: a card's reply and a task's steer keep their words in a `TextFieldState` that
  * `rememberFieldState` holds in step with a draft kept elsewhere, which hears each word a frame or more later. A key typed
  * before that echo comes back stays, with the caret after it; a draft changed from outside, such as a send emptying it,
  * still replaces the field's words.

@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * The administrator's MCP server limits (docs/managed-policy.md, "MCP
  * servers"): `allowedMcpServers`, the servers that may run, and
- * `deniedMcpTools`, tools no crewmate or first mate may call, in the entry
+ * `deniedMcpTools`, tools no helper or GM may call, in the entry
  * shapes Claude Code's managed settings use. An entry names a server by
  * `serverUrl`, a pattern where `*` stands for any run of characters, matched
  * against the whole address as it was saved, or by `serverCommand`, the

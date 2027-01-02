@@ -21,7 +21,7 @@ export function AdvancedButton({
   return (
     <button
       type="button"
-      className="fm-advanced-button"
+      className="gm-advanced-button"
       data-advanced-button=""
       data-small={small ? "" : undefined}
       aria-expanded={open}

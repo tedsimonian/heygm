@@ -194,7 +194,7 @@ While out of reach, the shown body stays readable, and no change waits to be sen
 A body that stopped answering leaves the card's controls usable, says that choices use the last saved answers, and offers Retry in its place.
 
 **The helper scene.**
-An empty stage shows the GM with the helpers circling it, where the desktop shows its table; its numbers are `docs/crew-orbits.md`'s.
+An empty stage shows the GM with the helpers circling it, where the desktop shows its table; its numbers are `docs/studio-orbits.md`'s.
 One orbit widens as helpers arrive and a second opens inside it on another tilt, with no orbit outlines; the orbits are a little smaller on a phone, so eight helpers fit the narrowest iPhone held upright.
 The computer's own formation stands at full size and other computers at half, panned continuously rather than paged or shrunk to fit.
 Each helper keeps its level's color, whether it works or rests, and its computer; programs show their parts, and a computer out of reach shows frozen, unknown activity.

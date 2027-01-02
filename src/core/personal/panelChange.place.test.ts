@@ -20,13 +20,13 @@ vi.mock("../pi/appTools", () => ({ actionRequest: async () => [] }));
  * "Changing settings"):
  *
  * 1. A change runs only a setting the panel's grant names.
- * 2. A change from another device never writes the first mate's computer's
+ * 2. A change from another device never writes the GM's computer's
  *    own settings: a setting that stays there is refused before anything is
  *    read or written, a window's own setting goes only to the window of the
  *    computer that asked, and a phone's changes nothing of a window's own.
  *
  * Every setting a panel may be granted (`PANEL_CHANGE_NAMES`), pressed in the
- * window of the first mate's computer, in a computer that controls it, and on
+ * window of the GM's computer, in a computer that controls it, and on
  * a phone, granted and not.
  */
 
@@ -102,7 +102,7 @@ describe("a panel's setting change, every grantable setting from every kind of d
       }
   });
 
-  it("never writes the first mate's computer's own settings from another device", async () => {
+  it("never writes the GM's computer's own settings from another device", async () => {
     const reached = { shared: 0, window: 0 };
     for (const device of DEVICES.filter((one) => one.asker))
       for (const action of PANEL_CHANGE_NAMES) {
@@ -136,8 +136,8 @@ describe("a panel's setting change, every grantable setting from every kind of d
           continue;
         }
         for (const { channel, actor } of changes()) {
-          expect(actor?.kind, label).toBe("captain");
-          const window = actor?.kind === "captain" ? actor.window : undefined;
+          expect(actor?.kind, label).toBe("person");
+          const window = actor?.kind === "person" ? actor.window : undefined;
           if (isWindowChannel(channel)) expect(window?.deviceId, label).toBe(STUDIO.deviceId);
           else {
             expect(

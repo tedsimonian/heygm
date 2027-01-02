@@ -5,11 +5,11 @@ import { readFile, readlink } from "node:fs/promises";
 import { connect, createServer } from "node:net";
 import { basename, join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { runIdentity } from "@core/helper/runAgent";
-import { RUN_RECORD_FILE, requestRunStop, windowsLockHeld } from "@core/helper/windowsTask";
 import { captureLoginPath, hostEnv } from "@core/hostEnv";
 import { hostPlatform } from "@core/platform";
 import type { DataRefusal } from "@core/storage/dataFolderRefusal";
+import { runIdentity } from "@core/workMode/runAgent";
+import { RUN_RECORD_FILE, requestRunStop, windowsLockHeld } from "@core/workMode/windowsTask";
 import { APP_IDENTITIES } from "@shared/codeNames";
 import { COMPUTER } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
@@ -21,7 +21,7 @@ import { commandWords } from "./workCommand";
 
 /**
  * HeyGM started by a command (docs/run.md): `<app> run` starts the whole
- * app - its record, first mate, crew and scheduler - with no window, for
+ * app - its record, GM, studio and scheduler - with no window, for
  * whatever started the command to keep running: a boot entry, a login, a
  * terminal. The app owns only what no starter can do: running with no window,
  * a clean stop, and an exit with its reason; when, as which account and how
@@ -69,7 +69,7 @@ export function runOptions(args: readonly string[]): RunOptions | null {
  * path as soon as it starts, while the app's code loads, rather than when
  * its core starts (docs/run.md): the core awaits the same one answer
  * (`captureLoginPath`), so a shell whose startup files take a while to
- * answer no longer holds the first mate's start. A run with a settings file
+ * answer no longer holds the GM's start. A run with a settings file
  * asks no shell, and words that end the run with its usage ask nothing.
  * Answers whether it asked.
  */
@@ -99,7 +99,7 @@ export const RUN_WORDS = {
   ],
   alreadyOpen: ["HeyGM is already open here, as this user.", "Quit it, then run this again."],
   handOver: [
-    `HeyGM has work from ${APP_IDENTITIES.fm.app.release} to bring over first.`,
+    `HeyGM has work from ${APP_IDENTITIES.gm.app.release} to bring over first.`,
     "Open HeyGM with its window once to bring it over, then run this again.",
   ],
   controls: [
@@ -129,8 +129,8 @@ export const RUN_WORDS = {
 
 /**
  * The window opened while the command runs here joins it as a view of its
- * first mate (docs/run.md, "The window opened beside it"; INF-1352's plan,
- * the captain's answer window_joins=join). Two programs cannot share one
+ * GM (docs/run.md, "The window opened beside it"; a plan,
+ * the person's answer window_joins=join). Two programs cannot share one
  * browser profile, so the window keeps its own in this folder inside the
  * data folder, and holds its single-instance lock there.
  */
@@ -151,7 +151,7 @@ export const RUN_UPDATED_EXIT = 75;
  * The code a run ends with when its settings file cannot be used: "a
  * configuration error" (`EX_CONFIG`), so a starter can tell a file to fix
  * from a start that failed for another reason. A run a Mac's own agent
- * started ends with 0 instead (`agentRunExit`, src/core/helper/background.ts).
+ * started ends with 0 instead (`agentRunExit`, src/core/workMode/background.ts).
  */
 export const RUN_SETTINGS_EXIT = 78;
 
@@ -160,7 +160,7 @@ export const RUN_SETTINGS_EXIT = 78;
  * person acts: newer saved work is in it, or it moved to another place for
  * good. "The input data was incorrect" (`EX_DATAERR`), so a starter that
  * starts it again after a failure can spare this one, as the Linux unit does
- * (`BOOT_UNIT_KEEPS_STOPPED`, src/core/helper/background.ts): starting the
+ * (`BOOT_UNIT_KEEPS_STOPPED`, src/core/workMode/background.ts): starting the
  * same version again only meets the same refusal (#775). launchd cannot
  * spare it, so a run a Mac's own agent started ends with 0 instead
  * (`agentRunExit`).
@@ -364,7 +364,7 @@ export function commandHolding(
  * waits in the work folder (docs/view.md, "Following along"): with no grant
  * it always does; with a grant and no command running it does not, so the
  * window opens as that home's view as it always has (`Shell.start`), and a
- * grant this window kept its own first mate beside counts as none
+ * grant this window kept its own GM beside counts as none
  * (`JoinedHome.keepOwn`); beside a running command, only when
  * this app's own agent started it, so following along stops that command
  * and never one the person started by hand. Read from the one reading of the

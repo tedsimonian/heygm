@@ -19,7 +19,7 @@ export function Rows({ rows }) {
 `;
 
 describe("readPanelGraph", () => {
-  // INF-14701: a panel's module can run again in a frame the panel makes, so
+  // A panel's module can run again in a frame the panel makes, so
   // every file its frame can load opens with the WebRTC guard.
   it("serves each compiled module opening with the frame's WebRTC guard, its own bytes after it", async () => {
     const dir = scratchDir("heygm-panel-graph-");

@@ -7,7 +7,7 @@ and the routing that picks an offering for a piece of agent work from the tier i
 
 ## Intended use
 
-Use the buckets whenever agent work needs a model: a crewmate's spawn, an escalation, a review, a held task waiting for a tier.
+Use the buckets whenever agent work needs a model: a helper's spawn, an escalation, a review, a held task waiting for a tier.
 The slot names are the contract (`slotSchema`,
 [`../src/shared/modelSlots.ts`](../../src/shared/modelSlots.ts)):
 the tier the work-shape policy computes,
@@ -18,12 +18,12 @@ The person places each offering in zero or more slots; off means in no slot, nev
 
 ## When to use it, and when not
 
-Use the router for every model choice for crew work, and describe the work through its shape, not through a model name.
+Use the router for every model choice for studio work, and describe the work through its shape, not through a model name.
 Do not write a per-feature model picker,
 a hard-coded model id,
 or a prompt that asks a model which tier the work deserves:
 the tier is computed unless a program explicitly chooses its part's level,
-and a captain-named model is a pin carried in the shape (`override_model_id`).
+and a person-named model is a pin carried in the shape (`override_model_id`).
 Do not add a fifth bucket for a bounded judgment:
 a typed one-value answer is a [Decision question](decision-questions.md),
 which holds exactly one model and no session ([`../docs/decision-models.md`](../decision-models.md)).
@@ -36,13 +36,13 @@ routing reads those facts and never redefines them.
 Do not use buckets to choose a computer:
 Automatic placement compares computers' previews of this routing ([`../docs/routing.md`](../routing.md),
 "Read-only computer evaluation";
-[`../docs/helper.md`](../helper.md),
+[`../docs/work-mode.md`](../work-mode.md),
 "Automatic starts").
 
 ## Owner and entry points
 
 - Owner: `Router` ([`../src/core/routing/router.ts`](../../src/core/routing/router.ts)) with `decide`, `preview` and `commit`; it records every decision.
-- Every initial crew binding uses the same eligibility rules as computer previews and requested model moves.
+- Every initial studio binding uses the same eligibility rules as computer previews and requested model moves.
 - The ladder:
   `route` ([`../src/core/routing/routingEngine.ts`](../../src/core/routing/routingEngine.ts)),
   with the cheap-first candidate walk ([`../src/core/routing/candidates.ts`](../../src/core/routing/candidates.ts)) and capability checks ([`../src/core/routing/capability.ts`](../../src/core/routing/capability.ts)).
@@ -57,13 +57,13 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
   `routingPolicySchema`,
   `DEFAULT_ROUTING_POLICY` and `levelDefaultReasoning` ([`../src/shared/routingPolicy.ts`](../../src/shared/routingPolicy.ts)).
 - The tier: `tierFor` and `escalationFloor` ([`../src/core/routing/policy.ts`](../../src/core/routing/policy.ts)), pure and reading no task text.
-- The kind: `KindClassifier` ([`../src/core/routing/kindClassifier.ts`](../../src/core/routing/kindClassifier.ts)), never the engine and never the first mate.
+- The kind: `KindClassifier` ([`../src/core/routing/kindClassifier.ts`](../../src/core/routing/kindClassifier.ts)), never the engine and never the GM.
 - The ledger: `routing_decisions` and `account_decisions`, written through `DecisionStore` ([`../src/core/storage/decisionStore.ts`](../../src/core/storage/decisionStore.ts)).
 
 ## Operations and lifecycle
 
 - Routing is computed from the work's shape,
-  never judged (captain-approved 2026-09-18):
+  never judged (person-approved 2026-09-18):
   `TaskIntake.commission` builds the shape (kind,
   basis,
   `premium_ask`,
@@ -71,7 +71,7 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
   `escalate_from`,
   escalation) and stores it on `tasks.shape_json`,
   so a queued row dispatches from what it was commissioned with.
-- A program may declare `program_part.intelligence`; R11 reads low, medium or high before kind rules, after captain overrides and escalation; premium still needs `premium_ask`.
+- A program may declare `program_part.intelligence`; R11 reads low, medium or high before kind rules, after person overrides and escalation; premium still needs `premium_ask`.
 - An operation skips the classifier and requests medium through R12 after named models, premium, escalation and program intelligence.
 - `tierFor` maps the shape to a rule and a requested tier; an `unclear` kind routes high.
 - Requested versus served:
@@ -82,17 +82,17 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
   and a downgrade says so in the feed (`downgradeLine`).
 - Ladder: slotted offerings, then the starter map virtually, then every listed model at medium, then the whole signed-in pool; a shortlist is a preference, never a way to brick routing.
 - Pins:
-  a captain-named model routes first when it can serve;
+  a person-named model routes first when it can serve;
   otherwise every start,
   on Automatic or one computer,
-  waits for a computer that serves it and the first mate hears that once,
+  waits for a computer that serves it and the GM hears that once,
   while a review's spawn,
   which has no queue to wait in,
   is refused with the same ask;
   saved Settings pins come next and bypass the slots,
   since naming a model is its own placement.
 - Reasoning:
-  a fresh crewmate inherits the served slot's level (premium and high Extra high,
+  a fresh helper inherits the served slot's level (premium and high Extra high,
   medium and low Medium),
   clamped to what the runtime offers;
   a Settings choice per offering and level,
@@ -100,11 +100,11 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
   overrides it ([`../docs/model-lists.md`](../model-lists.md),
   "Reasoning in each level").
 - Escalation to a stronger model is the ladder's one automatic rung:
-  `spawn_crewmate` carries `escalate_from`,
+  `spawn_helper` carries `escalate_from`,
   `resolveEscalation` in `workShape.ts` refuses an unknown task,
   one that never ran,
   a lineage past `maxEscalations` (2) or nothing above premium,
-  and the fresh crewmate is briefed anew,
+  and the fresh helper is briefed anew,
   never resumed.
 - An escalation or premium ask that cannot be served now waits on a `bucket:<tier>` gate (`quotaGateCleared`,
   [`../src/core/routing/quotaGate.ts`](../../src/core/routing/quotaGate.ts)) rather than starting at a weaker tier.
@@ -112,17 +112,17 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
 ## Authority
 
 - The tier is computed from the work's shape, never judged; premium is never auto-picked; never quiet the `routing_decisions` / `account_decisions` observability.
-- Crew premium restriction:
-  crewmate automatic selection never picks `PREMIUM_SLOT` - not in `route()`,
+- Studio premium restriction:
+  helper automatic selection never picks `PREMIUM_SLOT` - not in `route()`,
   nor in the candidate walk including its uncatalogued tail;
-  only a captain ask (`premium_ask`) or the escalation rung reaches it.
-- The first mate's own Auto is a separate ladder (high, medium, premium, low) and does not change the crew rule.
-- Escalation is the captain's:
-  `escalate_from` is refused on any turn that is not a captain turn,
-  so a crewmate's own "I am blocked" never climbs,
-  and only the captain's click on the escalation card is the say-so.
+  only a person ask (`premium_ask`) or the escalation rung reaches it.
+- The GM's own Auto is a separate ladder (high, medium, premium, low) and does not change the studio rule.
+- Escalation is the person's:
+  `escalate_from` is refused on any turn that is not a person turn,
+  so a helper's own "I am blocked" never climbs,
+  and only the person's click on the escalation card is the say-so.
 - Every skip and every rung lands in the ledger;
-  Observe's crewmate header and the task's "why this model" line read its typed columns (`modelReasonOf`,
+  Observe's helper header and the task's "why this model" line read its typed columns (`modelReasonOf`,
   [`../src/core/routing/modelReason.ts`](../../src/core/routing/modelReason.ts)),
   never the reasons prose.
 - Per-account control is the account's pause, not a second toggle in the slot record.
@@ -136,8 +136,8 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
   and the account pick ranks the same way;
   a withheld account leaves the pool ([`../docs/quota.md`](../quota.md),
   "The cut-off on the account").
-- With work devices: a task on a computer that runs work routes among that computer's own pool, never the home's ([`../docs/helper.md`](../helper.md), "A task's model").
-- With [Cards and consent](cards-and-consent.md): a crewmate's blocked report earns one decision card with a premium way or a stronger-model way.
+- With work devices: a task on a computer that runs work routes among that computer's own pool, never the home's ([`../docs/work-mode.md`](../work-mode.md), "A task's model").
+- With [Cards and consent](cards-and-consent.md): a helper's blocked report earns one decision card with a premium way or a stronger-model way.
 
 ## Failure and recovery
 
@@ -145,12 +145,12 @@ Automatic placement compares computers' previews of this routing ([`../docs/rout
 - An unavailable pin is ignored with a reason line and routing continues.
 - When no available model sits at a tier, the route says so (`emptyBucket`), and the wait ends only once a model is placed there.
 - A provider that failed a started task can be left out of the next route (`withoutProvider`), with no fallback to it.
-- There is deliberately no failure or incident ledger; the captain cut it.
+- There is deliberately no failure or incident ledger; the person cut it.
 
 ## Uses
 
-- Every crewmate spawn, from a quick lookup (R10 to low) through implementation from a verified plan (R4 to medium) to teaching (R2 to high).
-- Captain-requested escalation of a blocked crewmate to premium or the next rung.
+- Every helper spawn, from a quick lookup (R10 to low) through implementation from a verified plan (R4 to medium) to teaching (R2 to high).
+- Person-requested escalation of a blocked helper to premium or the next rung.
 - Automatic placement, which previews this routing on each computer and records only the chosen preview.
 - Possible: a new kind of agent work routed by adding a kind or shape field to the policy data, never a new picker.
 

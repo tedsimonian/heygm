@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { FolderMove } from "@core/folderMove/due";
 import type { TakeOverDeps } from "@core/folderMove/takeOver";
-import { pauseInBackground, resumeInBackground, writeInstalled } from "@core/helper/background";
-import { helperPlace } from "@core/helper/place";
 import { isProfileRetired } from "@core/storage/retiredProfile";
+import { pauseInBackground, resumeInBackground, writeInstalled } from "@core/workMode/background";
+import { workModePlace } from "@core/workMode/place";
 import { workLabelOf } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import { afterEach, describe, expect, it } from "vitest";
@@ -15,8 +15,8 @@ import { type RunHandOverOptions, runHandOverInTerminal } from "./runHandOver";
 
 /**
  * The one-time move for a run a command started (docs/run.md, "Before it
- * starts"). The intent is the user's report behind INF-5468: an older
- * Firstmate 3000 started from a terminal held the saved work, and the
+ * starts"). The intent is the user's report behind an earlier task: an older
+ * GM 3000 started from a terminal held the saved work, and the
  * update could not go on until he found its process and killed it by hand;
  * a run then only said to open the window once. Each case starts a real
  * process that holds a scratch older folder the way an older copy does -
@@ -27,11 +27,11 @@ import { type RunHandOverOptions, runHandOverInTerminal } from "./runHandOver";
  * stand-in that writes down what it was asked.
  */
 
-const OLDER_LABEL = workLabelOf("fm", "release");
+const OLDER_LABEL = workLabelOf("gm", "release");
 const HOSTNAME = "builder-mac";
 /** The stand-in older copy runs as Node, named as one of our programs here. */
 const PROGRAMS = [basename(process.execPath)];
-const NAMES = { from: "Firstmate 3000", to: "HeyGM" };
+const NAMES = { from: "GM 3000", to: "HeyGM" };
 
 const HOLDER = `
 const { mkdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } = require("node:fs");
@@ -93,7 +93,7 @@ function stillRunning(holder: Holder): boolean {
 }
 
 /**
- * Firstmate 3000's folder with saved work and its background agent
+ * GM 3000's folder with saved work and its background agent
  * recorded, due to move into HeyGM's, and what a run hands over with:
  * every line it prints, the answer it is given at a terminal, and a
  * launchctl stand-in.
@@ -101,7 +101,7 @@ function stillRunning(holder: Holder): boolean {
 function olderFolder(answer?: string) {
   const appData = scratchDir("heygm-run-hand-over-");
   const homeDir = scratchDir("heygm-run-hand-over-home-");
-  const from = join(appData, "firstmate-3000");
+  const from = join(appData, "gm-3000");
   const work = join(from, "work");
   mkdirSync(work, { recursive: true });
   writeFileSync(join(from, "saved-work.txt"), "the record\n", { mode: 0o600 });
@@ -111,19 +111,19 @@ function olderFolder(answer?: string) {
     file: join(homeDir, "Library", "LaunchAgents", `${OLDER_LABEL}.plist`),
   };
   writeInstalled(work, { service, app: null });
-  const move = helperPlace({
+  const move = workModePlace({
     packaged: true,
     flavor: "release",
     appData,
     env: {},
-    spelling: "inf",
+    spelling: "gm",
   }).move as FolderMove;
   if (!move) throw new Error("The scratch older folder should be due to move.");
   const asked: string[][] = [];
   const background = {
     flavor: "release" as const,
     dataDir: work,
-    spelling: "fm" as const,
+    spelling: "gm" as const,
     homeDir,
     uid: 502,
     launchctl: async (args: readonly string[]) => {

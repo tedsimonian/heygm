@@ -9,7 +9,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `fold-control` part (scripts/android-test-plan.ts), approved Android plan part android-device-tiers (INF-10381): the
+ * The `fold-control` part (scripts/android-test-plan.ts), approved Android plan part android-device-tiers: the
  * emulator's fold, half fold and unfold, driven from a journey through the runner's device control, which is how the fold
  * parts that follow (`fold` on the iPhone) will fold the foldable. It checks the control, not a layout: after each pose the
  * system reports a device state of its own, the app stays in front and its first screen still shows.

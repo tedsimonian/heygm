@@ -112,7 +112,7 @@ function hasOnlyAppleToolPartition(description: string): boolean {
  * The decrypt entry's require-password bit is not read: a listed app
  * satisfies that entry without its password window, and each of Claude
  * Code's own saves swaps the bytes of the entry's prompt selector, so the
- * bit comes and goes while the listed apps stay (INF-3081).
+ * bit comes and goes while the listed apps stay.
  */
 export function appleToolMayRead(entries: readonly ClaudeAclEntry[]): boolean {
   const trusted = entries.some(

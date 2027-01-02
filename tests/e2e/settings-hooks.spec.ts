@@ -7,7 +7,7 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
-// INF-11292's approved plan, part personal-hooks, from outside request #422:
+// An approved plan, part personal-hooks, from outside request #422:
 // Settings, General's Hooks row is off by default; turned on, it lists each
 // hook with the exact command and each file it names with a fingerprint and a
 // way to read it, says where hooks run, and

@@ -12,19 +12,19 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
  * A rule's notes in Settings → Automation, by keys (docs/automation.md, "A
- * rule's notes"; docs/keyboard.md, "A new feature"). The captain's ask: every
+ * rule's notes"; docs/keyboard.md, "A new feature"). The person's ask: every
  * automation rule keeps limited-size learning notes that its runs change, so
- * later runs are faster; the captain reads, edits and clears them.
+ * later runs are faster; the person reads, edits and clears them.
  *
- * - Promised result: the Notes tab shows the page a crewmate wrote; edited and
+ * - Promised result: the Notes tab shows the page a helper wrote; edited and
  *   saved by keys it becomes the next version; Earlier versions opens by
  *   Enter and lists both versions with who wrote each; Clear notes by Enter
  *   saves an empty version and the field empties; each save leaves one
- *   Activity line naming the captain.
+ *   Activity line naming the person.
  * - Data: one daily rule saved through the core's own `Scheduler` before the
- *   launch, with a crewmate's notes page as its first version.
+ *   launch, with a helper's notes page as its first version.
  * - Completion signal: each Activity line, by the Scheduler's own words and
- *   the captain as actor; the versions Earlier versions lists.
+ *   the person as actor; the versions Earlier versions lists.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
@@ -53,7 +53,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
     true,
     AUDIT,
   );
-  scheduler.saveNotes(rule.id, LEARNED, { by: "crewmate", taskId: "seeded-run" });
+  scheduler.saveNotes(rule.id, LEARNED, { by: "helper", taskId: "seeded-run" });
   db.close();
   const app = await launchApp({ userDataDir });
   try {
@@ -88,14 +88,14 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
     await expect(version(2)).toContainText(`${LEARNED}\n${ADDED}`);
     await expect(version(2)).toContainText(writer(m.settingsAutomationNotesByYou));
     await expect(version(1)).toContainText(LEARNED);
-    await expect(version(1)).toContainText(writer(m.settingsAutomationNotesByCrew));
+    await expect(version(1)).toContainText(writer(m.settingsAutomationNotesByStudio));
 
     await pressKey(tab.locator("[data-automation-notes-clear]"), "Enter");
     await expect(field).toHaveValue("");
     await expect(version(3)).toContainText(m.settingsAutomationNotesEmpty());
     await expect(tab.locator("[data-automation-notes-version]")).toHaveCount(3);
 
-    // Each save left one Activity line naming the captain, read once Settings
+    // Each save left one Activity line naming the person, read once Settings
     // no longer covers the Activity panel.
     await page.keyboard.press("Escape");
     for (const cleared of [false, true]) {
@@ -103,7 +103,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
         feedLineOf(page, {
           type: "personalized",
           text: automationWords.notes(rule, cleared),
-          actor: "captain",
+          actor: "person",
         }),
       ).toHaveCount(1);
     }

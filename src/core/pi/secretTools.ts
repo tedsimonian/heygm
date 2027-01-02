@@ -5,11 +5,11 @@ import { type SecretGiveCommand, type SecretGiveRequest, validSecretGive } from 
 import { boundTool } from "../session/tools";
 
 /**
- * The first mate's ask to keep a secret (docs/secrets.md, "Asking to keep a
- * secret"): the same ask a crewmate makes with `heygm-secrets-axi ask`.
- * The first mate names each secret and why, never a value; HeyGM raises
- * its own card with a masked field per secret, and the first mate hears
- * once, as a wake, the references kept or that the captain did not keep them.
+ * The GM's ask to keep a secret (docs/secrets.md, "Asking to keep a
+ * secret"): the same ask a helper makes with `heygm-secrets-axi ask`.
+ * The GM names each secret and why, never a value; HeyGM raises
+ * its own card with a masked field per secret, and the GM hears
+ * once, as a wake, the references kept or that the person did not keep them.
  */
 
 export const ASK_SECRET_TOOL_NAME = "ask_secret";
@@ -22,7 +22,7 @@ export const GIVE_SECRET_TOOL_NAME = "give_secret";
 export const GIVE_SECRET_TOOL_DESCRIPTION =
   "Give a kept secret, by reference, to a connection that runs a program (an MCP server), in the variable it reads; never ask the user to paste one. runs adds the connection too. The app checks first, then raises its one card; emit none. You hear once how it ended; cancel withdraws.";
 
-/** What the first mate's ask and give reach: the Secrets owner's, for the first mate. */
+/** What the GM's ask and give reach: the Secrets owner's, for the GM. */
 export type SecretAskReach = Partial<Pick<SecretGiveCommand, "give" | "cancelGive">> & {
   restartLocked?: () => boolean;
   ask: (input: SecretAskInput) => Promise<SecretAskAnswer>;
@@ -31,7 +31,7 @@ export type SecretAskReach = Partial<Pick<SecretGiveCommand, "give" | "cancelGiv
   giveCard?: (id: string) => string | undefined;
 };
 
-/** `raised` hears the ask's or give's id when it waits for the captain, so the turn counts its card. */
+/** `raised` hears the ask's or give's id when it waits for the person, so the turn counts its card. */
 export function createSecretTools(
   reach: SecretAskReach,
   raised?: (id: string, tool: typeof ASK_SECRET_TOOL_NAME | typeof GIVE_SECRET_TOOL_NAME) => void,
@@ -135,7 +135,7 @@ function giveTool(
       if (answer.state !== "waiting") return { text: JSON.stringify(answer) };
       raised?.(answer.give, GIVE_SECRET_TOOL_NAME);
       return {
-        text: JSON.stringify({ ...answer, help: SECRET_GIVE_COMMAND_WORDS.waitingFirstMate }),
+        text: JSON.stringify({ ...answer, help: SECRET_GIVE_COMMAND_WORDS.waitingGm }),
       };
     },
   });

@@ -2,7 +2,7 @@ import { CARD_SEEN_UPDATE_SINCE, FOLDED_INTO_16_SINCE } from "@shared/contractFe
 import { describe, expect, it } from "vitest";
 import { homeCardReads } from "./homeCardReads";
 
-// INF-10325's plan, part health-checks-once: a view's cards take from `ThisMac` what its home's
+// A plan, part health-checks-once: a view's cards take from `ThisMac` what its home's
 // welcome lists. The rule, from docs/view.md ("What the cards there read") and each change's page:
 // a fact is there exactly when the welcome lists its change, or for notes and the exact update seen,
 // when the home speaks the major that folded the change in.
@@ -11,7 +11,7 @@ const NAMED = {
   cardAnnotations: "card-annotations",
   notePlaces: "card-note-places",
   choiceAttachments: "choice-attachments",
-  crewmateFiles: "crewmate-tab-files",
+  helperFiles: "helper-tab-files",
   seenUpdates: "card-current-update-seen",
   cardDrafts: "card-drafts",
 } as const;

@@ -38,16 +38,16 @@ public enum PhoneJSON: Codable, Sendable, Equatable {
     }
 }
 
-/// The "You asked" line's message: when the captain sent it and their words, whole (INF-1610).
+/// The "You asked" line's message: when the person sent it and their words, whole.
 /// A question's words, shared by the card's asked line and the conversation's question bubble.
-/// Folded, whitespace runs together; opened, the original paragraphs remain (INF-1963, INF-2219).
+/// Folded, whitespace runs together; opened, the original paragraphs remain.
 public func phoneQuestionWords(_ text: String, open: Bool) -> String {
     let words = open ? text.trimmingCharacters(in: .whitespacesAndNewlines)
         : text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     return words.isEmpty ? PhoneMessages.phoneAskedPicture() : words
 }
 
-/// Where a card's work came from (INF-2326), as the Mac read it: the captain's message that filed or started it,
+/// Where a card's work came from, as the Mac read it: the person's message that filed or started it,
 /// a message of theirs aimed at that work alone, their click, a reply under a card, an automation, or the nearest task it came from.
 public enum PhoneAskedKind: String, Equatable, Sendable {
     case asked, said, chose, replied, automation, from
@@ -59,7 +59,7 @@ public struct PhoneAsked: Equatable, Sendable {
     public var kind: PhoneAskedKind = .asked
     /// A click's button words.
     public var choice: String? = nil
-    /// The title of the card a click or reply was on (INF-2744).
+    /// The title of the card a click or reply was on.
     public var card: String? = nil
     /// The source card's id so the line can open it.
     public var cardId: String? = nil
@@ -79,9 +79,9 @@ public struct PhoneAsked: Equatable, Sendable {
         self.through = through
     }
 
-    /// The captain's own words sit in the bubble; an automation's name and a task's title sit without it.
+    /// The person's own words sit in the bubble; an automation's name and a task's title sit without it.
     public var inBubble: Bool { kind != .automation && kind != .from }
-    /// The words the line shows: a click's button words, then what the captain wrote with it.
+    /// The words the line shows: a click's button words, then what the person wrote with it.
     public var shown: String {
         guard kind == .chose else { return text }
         let written = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -90,7 +90,7 @@ public struct PhoneAsked: Equatable, Sendable {
     /// Folded, the lines of a long message run together; opened, its paragraphs stay as written.
     public func words(open: Bool) -> String { phoneQuestionWords(shown, open: open) }
     /// "You asked · 9:10 AM", with the date in front when it was not today, as the Mac writes it, then
-    /// "· through 3 tasks" when the source is on another task; "From INF-2081" for the nearest task.
+    /// "· through 3 tasks" when the source is on another task; "From HGM-2081" for the nearest task.
     public func label(now: Date = Date(), calendar: Calendar = .current) -> String {
         if kind == .from { return PhoneMessages.phoneAskedFrom(key: key ?? "") }
         let name: String
@@ -108,7 +108,7 @@ public struct PhoneAsked: Equatable, Sendable {
     }
 }
 
-/// What a card's head and thread read of the task the card is about: the key that opens its record, and what its crewmate
+/// What a card's head and thread read of the task the card is about: the key that opens its record, and what its helper
 /// is doing (`PhoneCard.working`). A push that changes anything else of the task leaves it as it was.
 public struct PhoneCardTask: Equatable, Sendable {
     public let key: String
@@ -116,9 +116,9 @@ public struct PhoneCardTask: Equatable, Sendable {
 
     public init(_ task: PhoneTask) { key = task.key; activity = task.activity }
 
-    /// The task a card is about: its own, or the task a review finding is about. A first mate card is its own (INF-2714).
+    /// The task a card is about: its own, or the task a review finding is about. A GM card is its own.
     public static func taskID(_ card: PhoneCard) -> String? {
-        guard !card.isFirstmateOwn else { return nil }
+        guard !card.isGmOwn else { return nil }
         return card.value["taskId"].text ?? card.reviewTaskId
     }
 }
@@ -152,7 +152,7 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
         guard let label = done["label"].text else { return nil }
         return (worded.text(label, said: done["said"]["label"]), worded.text(done["restWords"].text ?? "", said: done["said"]["restWords"]))
     }
-    /// The computer's line on a card its author ended (INF-3071), in the phone's language from the fact saved beside it,
+    /// The computer's line on a card its author ended, in the phone's language from the fact saved beside it,
     /// as the Mac's `endedLineWords`; the English as saved on a card ended before that fact. Nil on a card not ended.
     public var endedLine: String? {
         let ended = value["ended"]
@@ -166,8 +166,8 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
         guard let effort = value["modelEffort"].text, let level = PhoneTaskFacts.levelWords[effort] else { return model }
         return PhoneMessages.cardModelAndEffort(level: level, model: model)
     }
-    /// INF-2714: the first mate's own answer, whose head says first mate and names no task, as the Mac's `firstmateOwnCard`.
-    public var isFirstmateOwn: Bool { author == "firstmate" && meta == "firstmate" }
+    /// The GM's own answer, whose head says GM and names no task, as the Mac's `gmOwnCard`.
+    public var isGmOwn: Bool { author == "gm" && meta == "gm" }
     public var reviewTaskId: String? { value["reviewTaskId"].text }
     public var taskID: String? { value["taskId"].text }
     public var awaiting: String? { value["awaiting"].text }
@@ -185,18 +185,18 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
     public var currentUpdateID: String? { value["currentUpdateId"].text }
     public var currentUpdateSeen: Bool { value["currentUpdateSeen"].flag }
     public var actions: [PhoneJSON] { value["actions"].list }
-    /// The captain's own steps the lead above the body draws, as the Mac's afterMergeStrip: none on a card that merges
+    /// The person's own steps the lead above the body draws, as the Mac's afterMergeStrip: none on a card that merges
     /// nothing whose body the host drew them in, beside when each part of its plan starts (the Mac's `planStepsInBody`).
     /// A card shown before the host drew them there keeps them above the body.
-    public func captainSteps(merges: Bool) -> [PhoneJSON] {
+    public func personSteps(merges: Bool) -> [PhoneJSON] {
         let steps = value["requiredActions"].list
         // The search reads the whole body, so a card with no steps never makes it.
         guard !merges, !steps.isEmpty else { return steps }
-        let inBody = body.range(of: #"<section\b[^>]*\sdata-inf-plan-steps[\s=>]"#, options: .regularExpression) != nil
+        let inBody = body.range(of: #"<section\b[^>]*\sdata-gm-plan-steps[\s=>]"#, options: .regularExpression) != nil
         return inBody ? [] : steps
     }
-    /// INF-1610: the captain's message the card is about, which the Mac read from the saved message, never the body.
-    /// INF-2326: or the click, automation or task it came from instead.
+    /// The person's message the card is about, which the Mac read from the saved message, never the body.
+    /// Or the click, automation or task it came from instead.
     public var asked: PhoneAsked? {
         let line = value["asked"]
         guard let at = line["at"].numeric, let text = line["text"].text else { return nil }
@@ -206,46 +206,46 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
             choice: line["choice"].text, card: line["card"].text, cardId: line["cardId"].text, key: line["key"].text,
             through: line["through"].numeric.map { Int($0) })
     }
-    /// INF-1670: the Mac's stuck alert is the host's, and names the first mate as the one who answers it; the Mac's
-    /// own card for a crewmate's ask names that crewmate (`cardAnswerer` on the Mac).
+    /// The Mac's stuck alert is the host's, and names the GM as the one who answers it; the Mac's
+    /// own card for a helper's ask names that helper (`cardAnswerer` on the Mac).
     public var takesReplies: Bool {
         value["replies"] != .bool(false)
-            && (author == "firstmate" || value["answeredBy"] == .string("firstmate")
-                || ((author == "crewmate" || value["answeredBy"] == .string("crewmate"))
+            && (author == "gm" || value["answeredBy"] == .string("gm")
+                || ((author == "helper" || value["answeredBy"] == .string("helper"))
                     && value["taskId"].text != nil))
     }
-    /// Its answerer is at work on it, as the Mac's `entryWorking`: the first mate's turn on a card it wrote or answers,
-    /// the Mac's own cards it answers included, otherwise its task's crewmate running.
-    public func working(firstmateBusy: @autoclosure () -> Bool, taskActivity: @autoclosure () -> String?) -> Bool {
+    /// Its answerer is at work on it, as the Mac's `entryWorking`: the GM's turn on a card it wrote or answers,
+    /// the Mac's own cards it answers included, otherwise its task's helper running.
+    public func working(gmBusy: @autoclosure () -> Bool, taskActivity: @autoclosure () -> String?) -> Bool {
         if isPast { return false }
-        let firstmateAnswers = value["replies"] != .bool(false) && value["answeredBy"] == .string("firstmate")
-        if author == "firstmate" || firstmateAnswers { return firstmateBusy() }
+        let gmAnswers = value["replies"] != .bool(false) && value["answeredBy"] == .string("gm")
+        if author == "gm" || gmAnswers { return gmBusy() }
         return ["running", "starting"].contains(taskActivity() ?? "")
     }
-    /// INF-16612: the working row at the foot of a card its task's crewmate answers, while that crewmate's turn runs and
+    /// The working row at the foot of a card its task's helper answers, while that helper's turn runs and
     /// nobody has written under the card yet, so no latest line says it works (the Mac's `cardWorkingSign`, which gives a
-    /// first mate card none: the message box's mark says the first mate works).
+    /// GM card none: the message box's mark says the GM works).
     public func workingBeforeThread(taskActivity: String?, messages: Int) -> Bool {
         guard !isPast, messages == 0, takesReplies else { return false }
-        let firstmateAnswers = author == "firstmate" || value["answeredBy"] == .string("firstmate")
-        return !firstmateAnswers && working(firstmateBusy: false, taskActivity: taskActivity)
+        let gmAnswers = author == "gm" || value["answeredBy"] == .string("gm")
+        return !gmAnswers && working(gmBusy: false, taskActivity: taskActivity)
     }
     public var isPast: Bool { value["ending"] != .null }
     /// Minimized on the Mac: still open, but off its stack.
     public var minimized: Bool { value["minimized"] == .bool(true) }
     /// A merge card whose Merge the computer holds behind its change, as the Mac's `mergeHeldOn` (src/shared/cards.ts):
-    /// it asks nothing until its crewmate shows the newer version, so its task never waits on the captain for it.
-    /// The search reads the whole body, so ask it last (INF-18779).
+    /// it asks nothing until its helper shows the newer version, so its task never waits on the person for it.
+    /// The search reads the whole body, so ask it last.
     public var mergeHeld: Bool {
         worded.searchingForHeld()
         return value["body"].text?.contains(PhoneContract.mergeHeldMark) == true
     }
-    /// The evidence actor may be "frame"; name that frame's author, never the captain. The chosen button's label
+    /// The evidence actor may be "frame"; name that frame's author, never the person. The chosen button's label
     /// reads as the card's buttons do (`label(of:)`), in the phone's language when the card saved its fact.
     /// Keep the stored ending untouched and reuse the shared owner's words after this typed projection.
     public var endingForWords: PhoneJSON {
         guard case .object(var ending) = value["ending"] else { return value["ending"] }
-        if ending["by"] == .string("frame") { ending["by"] = .string(author == "crewmate" ? "crewmate" : "firstmate") }
+        if ending["by"] == .string("frame") { ending["by"] = .string(author == "helper" ? "helper" : "gm") }
         if let label = value["ending"]["label"].text {
             ending["label"] = .string(worded.text(label, body: value["body"].text, said: value["ending"]["labelSaid"]))
         }
@@ -316,9 +316,9 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
         }
         return .object(fields)
     }
-    /// A card the phone already read, with a field the intent layer folded in (INF-2553).
+    /// A card the phone already read, with a field the intent layer folded in.
     init(trusted value: PhoneJSON, worded: PhoneCardWorded = PhoneCardWorded()) { self.value = value; self.worded = worded }
-    /// INF-3830 piece 3: a panel's card in Home's row, held on this phone (`PhonePanelCards`), never one of the computer's
+    /// A panel's card in Home's row, held on this phone (`PhonePanelCards`), never one of the computer's
     /// cards: it has no body, choices or thread of its own, and its panel's card view draws it.
     public static func panelCard(_ entry: PhonePanelCardEntry) -> PhoneCard {
         PhoneCard(trusted: .object([

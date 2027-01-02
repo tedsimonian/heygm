@@ -1,7 +1,7 @@
 package com.heygm.app
 
 /**
- * Where a card back's thread stands, as the iPhone's `PhoneThreadScroller` keeps it: INF-3124, the captain's direction B
+ * Where a card back's thread stands, as the iPhone's `PhoneThreadScroller` keeps it: The person's direction B
  * (docs/card-threads.md, "Keeping your place"). The thread opens at its foot and follows new lines only while the reader
  * rests there; new lines taller than the view open at their first line and hold there; the reader's own reply always goes
  * to the foot; once the reader scrolls up nothing else moves the view, and the other lines that arrive meanwhile are
@@ -40,15 +40,15 @@ internal class ThreadPlace(private val slack: Int) {
     private var taken = -1
 
     /**
-     * The thread now holds [count] lines; [captain] says whether the line at an index is the reader's own. The first call
+     * The thread now holds [count] lines; [person] says whether the line at an index is the reader's own. The first call
      * only takes the count: a thread opens with nothing new.
      */
-    fun took(count: Int, captain: (Int) -> Boolean) {
+    fun took(count: Int, person: (Int) -> Boolean) {
         val old = taken
         taken = count
         if (old < 0 || count <= old) return
         when {
-            (old until count).any(captain) -> { follows = true; opening = null; clear() }
+            (old until count).any(person) -> { follows = true; opening = null; clear() }
             !follows || readerScrolls -> {
                 // Counted lines show the jump at once, a finger still on the thread included; reaching the foot ends it.
                 follows = false

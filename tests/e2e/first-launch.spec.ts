@@ -13,7 +13,7 @@ import { expectClaudeConnected } from "./claudeAccount";
 import { claudeSeatRequests, NO_CLAUDE_LOGIN_USER, otherSeatRequests } from "./claudeSeat";
 import { DICTATION_KEY, hintOnThisComputer, holdPastTheHold } from "./dictation";
 import {
-  chooseWhereFirstMateLives,
+  chooseWhereGmLives,
   committedStageGreeting,
   EARLY_WORDS,
   firstGame,
@@ -33,7 +33,7 @@ import { cardReply, expectNoCard, showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * The first launch (captain decisions 2026-09-19; docs/first-launch.md).
+ * The first launch (person decisions 2026-09-19; docs/first-launch.md).
  *
  * A fresh install has no model that can answer, so the stage carries the
  * gate - a caption under the character and the provider chip row, with the
@@ -41,7 +41,7 @@ import { pressKey } from "./windowKeys";
  * nothing it has not measured. Connecting through the stage's own chip (a
  * key pasted into the provider's own prompt: the one sign-in that needs no
  * browser) closes the gate, the caption dissolves, the input reads the
- * first-run hint, and the host commits one approved Firstmate-owned note without inference. The captain's first turn returns the standard hint, and a
+ * first-run hint, and the host commits one approved Gm-owned note without inference. The person's first turn returns the standard hint, and a
  * relaunch keeps all of it.
  *
  * The models.json here defines no custom provider: the base runtime serves
@@ -58,7 +58,7 @@ const clients = () => ({
 async function connectThroughGate(page: Page): Promise<void> {
   const gate = page.locator("[data-first-run-gate]");
   await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-  await chooseWhereFirstMateLives(page, "here");
+  await chooseWhereGmLives(page, "here");
   await gate.locator(`[data-connect-provider="${MOCK_KEY_PROVIDER_ID}"]`).click();
   await gate.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
   const aside = gate.locator("[data-connect-aside]");
@@ -187,11 +187,11 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   );
 });
 
-// Source: user feedback that the first answer hid behind the welcome (INF-9573, part stage-greeting).
+// Source: user feedback that the first answer hid behind the welcome (part stage-greeting).
 test("fresh key setup shows the stage greeting without inference, restores it, and clears it on the first turn", async () => {
   const { page, mockProvider } = launched;
   if (!mockProvider) throw new Error("no mock provider");
-  mockProvider.failFirstmate(true);
+  mockProvider.failGm(true);
   const gate = page.locator("[data-first-run-gate]");
   await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
   await expect(promptInput(page)).toBeDisabled();
@@ -202,7 +202,7 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
     "Null state",
   );
   await page.keyboard.up(DICTATION_KEY);
-  await chooseWhereFirstMateLives(page, "here");
+  await chooseWhereGmLives(page, "here");
   await gate.locator(`[data-connect-provider="${MOCK_KEY_PROVIDER_ID}"]`).click();
   const choice = gate.locator("[data-connect-method]");
   await choice.getByRole("button", { name: "API key" }).click();
@@ -260,8 +260,8 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   expect(mockProvider.requests()).toBe(0);
 
   // Enter asks before anything starts; "just talk" sends the words, which clears the greeting
-  // and brings the first answer card up alone in front, with the greeting words in first-mate context.
-  mockProvider.failFirstmate(false);
+  // and brings the first answer card up alone in front, with the greeting words in gm context.
+  mockProvider.failGm(false);
   await justTalkFromStart(launched.page, `What can we make? ${ANSWER_PROMPT_MARKER}`);
   await expect(firstGame(launched.page)).toHaveCount(0);
   expect(await gameProjects(launched.page)).toEqual([]);
@@ -291,7 +291,7 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
 test("the start works by keys: an idea to begin from, a game that exists already, and one on the web", async () => {
   const { app, page, mockProvider } = launched;
   if (!mockProvider) throw new Error("no mock provider");
-  mockProvider.failFirstmate(true);
+  mockProvider.failGm(true);
   await connectThroughGate(page);
   await committedStageGreeting(page);
   await resizeWindow(app, page, await minimumWindowSize(app));
@@ -414,7 +414,7 @@ test("words sent on the Path before an AI is connected lead to the first sign-in
 test("a fresh profile keeps words typed before it has read the gate, sends none, and still gets its stage greeting", async () => {
   const { page, mockProvider } = launched;
   if (!mockProvider) throw new Error("no mock provider");
-  mockProvider.failFirstmate(true);
+  mockProvider.failGm(true);
   const gate = page.locator("[data-first-run-gate]");
   await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
   await reloadTypingEarly(page);
@@ -470,16 +470,16 @@ test("an idea typed before an AI is connected waits, and just talking says no ga
   expect(await gameProjects(page)).toEqual([]);
 });
 
-test("a Mac with only Claude: connecting it on the stage closes the gate, and the Firstmate answers on Claude", async () => {
+test("a Mac with only Claude: connecting it on the stage closes the gate, and the GM answers on Claude", async () => {
   // A person who already uses Claude Code on this Mac, and nothing else.
   // Connect never takes the Terminal's login: it signs in afresh into the
-  // new account's own folder, and the Firstmate runs there (W1 S12;
+  // new account's own folder, and the GM runs there (W1 S12;
   // docs/claude-client.md, "Each Claude account's own folder"), through the
   // SDK's own client against the mock provider. The app runs as a user the
   // Keychain holds no Claude login for, so no read reaches the person's own
   // (tests/e2e/claudeSeat.ts).
   const mockProvider = await startMockProvider();
-  mockProvider.failFirstmate(true);
+  mockProvider.failGm(true);
   const quotaDir = seedQuotaFixture(scratchDir("heygm-quota-fixture-"), {
     generatedAt: new Date().toISOString(),
     fetchedAt: Date.now(),
@@ -500,7 +500,7 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
 
     // Claude signs in one way: the chip runs Claude Code's own sign-in into
     // a folder of the account's own.
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await gate.locator(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`).click();
     // An immediately arriving card can replace the null-state layer before
     // a test samples the caption's transient fade; assert the ready outcome.
@@ -518,9 +518,9 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
     await committedStageGreeting(page);
     expect(mockProvider.requestBodies()).toEqual([]);
     await page.screenshot({ path: test.info().outputPath("stage-greeting-claude-ready.png") });
-    mockProvider.failFirstmate(false);
+    mockProvider.failGm(false);
     expect(otherSeatRequests(mockProvider)).toEqual([]);
-    const model = await page.evaluate(() => window.heygm.settings.getFirstmateModel());
+    const model = await page.evaluate(() => window.heygm.settings.getGmModel());
     expect(model?.provider).toBe(CLAUDE_PROVIDER_ID);
 
     await justTalkFromStart(page, `what can you do? ${ANSWER_PROMPT_MARKER}`);

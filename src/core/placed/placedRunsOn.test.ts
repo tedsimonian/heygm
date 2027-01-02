@@ -77,8 +77,8 @@ function holdNext(placed: PlacedHome["placed"], read: "served" | "signInsOf") {
 }
 
 /**
- * The wait the first mate hears after its start_now answered at once
- * (INF-3060), when the task's tile does not name it.
+ * The wait the GM hears after its start_now answered at once,
+ * when the task's tile does not name it.
  */
 function askedStartWait(home: PlacedHome, taskId: string): string | undefined {
   const facts = home.wakes.find(
@@ -111,7 +111,7 @@ describe("a project that runs on a computer that runs work", () => {
     expect(waits()).toEqual([
       "home's next task waits for Builder. It never runs on this computer instead.",
     ]);
-    // The first mate's start_now answers at once (INF-3060), then hears the wait.
+    // The GM's start_now answers at once, then hears the wait.
     expect(await home.supervisor.starts.startQueuedNow("t-next")).toContain(
       `${home.tasks.get("t-next")?.key} "footer" is starting.`,
     );
@@ -127,7 +127,7 @@ describe("a project that runs on a computer that runs work", () => {
       "Running as Builder has been out of reach for a day. home's next task still waits.",
     ]);
     expect(feed(home)).toContain("To run it here instead, set home to run on this computer.");
-    // INF-3676: here and this computer are places a computer that controls the first mate names.
+    // Here and this computer are places a computer that controls the GM names.
     expect(feedNamedThere(home, "To run it here instead", "MacBook Pro")).toBe(
       "To run it on MacBook Pro instead, set home to run on MacBook Pro.",
     );
@@ -141,7 +141,7 @@ describe("a project that runs on a computer that runs work", () => {
     // Its coming back runs the ready sweep, which starts the task.
     await home.supervisor.starts.dispatchQueuedTask("t-next");
     // The home names its branch from the title and the task's code, and the
-    // computer makes that branch (INF-4195's plan, piece 2).
+    // computer makes that branch (a plan, piece 2).
     await expect.poll(() => home.tasks.get("t-next")?.branch).toBe("heygm/footer-t-ne");
     expect(home.tasks.get("t-next")).toMatchObject({
       status: "active",
@@ -182,7 +182,7 @@ describe("a project that runs on a computer that runs work", () => {
       intent: { goal: "Make the footer blue.", userWords: "make the footer blue" },
       repoId: repo.id,
     });
-    // The spawn answers before its start runs (INF-3060); the start waits.
+    // The spawn answers before its start runs; the start waits.
     await started;
     expect(home.tasks.get(taskId)).toMatchObject({ status: "open", deviceId: at.deviceId });
     expect(feed(home)).toContain(
@@ -198,7 +198,7 @@ describe("a project that runs on a computer that runs work", () => {
     );
   });
 
-  // INF-15297's approved plan, part B: a project with no origin may run on
+  // An approved plan, part B: a project with no origin may run on
   // a computer that runs work; it starts here until its Runs on names one.
   it("starts a project with no origin here until its Runs on names a computer, and keeps the one it names", async () => {
     const at = await world();
@@ -217,15 +217,15 @@ describe("a project that runs on a computer that runs work", () => {
 });
 
 /**
- * A project's Runs on (docs/helper.md, "Runs on"): the project's next task
+ * A project's Runs on (docs/work-mode.md, "Runs on"): the project's next task
  * starts on the computer it names, waits while that computer is out of
  * reach and says so once, and never runs here instead; moving the project
  * leaves a started task where it is.
  */
 
 /**
- * The captain's word on where a filed task runs, as update_task's runs_on
- * carries it (the Firstmate's update delegate): refused in plain words, or
+ * The person's word on where a filed task runs, as update_task's runs_on
+ * carries it (the GM's update delegate): refused in plain words, or
  * kept on the record, and the task and its parts that have not started go
  * there. Answers the refusal, or the change the record keeps.
  */
@@ -233,7 +233,7 @@ function askRunsOn(home: PlacedHome, taskId: string, ask: string | null): string
   const refused = home.supervisor.placement.runsOnRefusal(taskId, ask);
   if (refused) return refused;
   const words = home.supervisor.placement.runsOnWords(taskId, ask);
-  const changes = home.tasks.updateFields(taskId, { runsOn: { ask, words } }, "firstmate");
+  const changes = home.tasks.updateFields(taskId, { runsOn: { ask, words } }, "gm");
   home.supervisor.placement.runsOnChanged(taskId);
   return changes.join(", ");
 }
@@ -248,13 +248,13 @@ function recordOf(home: PlacedHome, taskId: string) {
 const STARTED_HERE = "A placed task asked this Mac's workspace for createTaskWorktree.";
 
 /**
- * A task's own Runs on (docs/helper.md, "A task's own Runs on"): the
- * captain tells Firstmate where one task runs, before it starts. It wins
+ * A task's own Runs on (docs/work-mode.md, "A task's own Runs on"): the
+ * person tells GM where one task runs, before it starts. It wins
  * over its project's Runs on, for the task and each part of it with none
  * of its own, and stays when the project moves.
  */
 describe("a task's own Runs on", () => {
-  // INF-1582: a named computer starts real placed work, not merely a queued row.
+  // A named computer starts real placed work, not merely a queued row.
   it("starts work by computer name and keeps its stable device ID", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
@@ -268,13 +268,13 @@ describe("a task's own Runs on", () => {
       },
       { text: "Started on the named computer." },
     ]);
-    const { taskId, crewmate } = await home.supervisor.intake.commission({
+    const { taskId, helper } = await home.supervisor.intake.commission({
       title: "named footer",
       intent: { goal: "Make the footer blue.", userWords: "make the footer blue on Mac mini" },
       repoId: repo.id,
       shape: { runs_on_ask: "Mac mini" },
     });
-    expect(crewmate).not.toBe("queued");
+    expect(helper).not.toBe("queued");
     await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^heygm\//);
     expect(home.tasks.get(taskId)).toMatchObject({
       status: "active",
@@ -290,12 +290,12 @@ describe("a task's own Runs on", () => {
         selected: "Mac mini",
         storedComputer: home.tasks.get(taskId)?.deviceId,
         branch: home.tasks.get(taskId)?.branch,
-        result: "The placed crewmate emitted its card.",
+        result: "The placed helper emitted its card.",
       }),
     );
   });
 
-  it("starts a task on the computer the captain named while its project runs here, and its card says where", async () => {
+  it("starts a task on the computer the person named while its project runs here, and its card says where", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
     const home = at.home();
@@ -305,13 +305,13 @@ describe("a task's own Runs on", () => {
       { tools: [{ name: "emit_card", args: { title: "Footer started", body: "<p>On it.</p>" } }] },
       { text: "Started on the footer." },
     ]);
-    const { taskId, crewmate } = await home.supervisor.intake.commission({
+    const { taskId, helper } = await home.supervisor.intake.commission({
       title: "footer",
       intent: { goal: "Make the footer blue.", userWords: "make the footer blue on the mini" },
       repoId: repo.id,
       shape: { runs_on_ask: at.deviceId },
     });
-    expect(crewmate).not.toBe("queued");
+    expect(helper).not.toBe("queued");
     await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^heygm\//);
     expect(home.tasks.get(taskId)).toMatchObject({
       status: "active",
@@ -339,7 +339,7 @@ describe("a task's own Runs on", () => {
     expect(couldNotStartOf(home.tasks.get("t-here"))).toBe(STARTED_HERE);
   });
 
-  it("waits by its own name for the computer the captain named, stays when its project moves, and runs here once reset", async () => {
+  it("waits by its own name for the computer the person named, stays when its project moves, and runs here once reset", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
     const home = at.home();
@@ -352,7 +352,7 @@ describe("a task's own Runs on", () => {
     expect(askRunsOn(home, "t-own", at.deviceId)).toBe("Runs on: Running as Builder (This task)");
     // The record keeps it, and the feed shows it as it shows a policy edit.
     expect(home.tasks.timeline("t-own").at(-1)).toMatchObject({
-      actor: "firstmate",
+      actor: "gm",
       text: "updated: Runs on: Running as Builder (This task)",
       feed: true,
     });
@@ -364,7 +364,7 @@ describe("a task's own Runs on", () => {
     expect(waits()).toEqual([
       '"footer" waits for Builder. It never runs on this computer instead.',
     ]);
-    // The first mate's start_now answers at once (INF-3060), then hears the wait.
+    // The GM's start_now answers at once, then hears the wait.
     expect(await home.supervisor.starts.startQueuedNow("t-own")).toContain(
       `${recordOf(home, "t-own").key} "footer" is starting.`,
     );
@@ -395,7 +395,7 @@ describe("a task's own Runs on", () => {
     expect(couldNotStartOf(home.tasks.get("t-own"))).toBe(STARTED_HERE);
   });
 
-  it("keeps a task on this Mac when the captain says so while its project runs on the computer", async () => {
+  it("keeps a task on this Mac when the person says so while its project runs on the computer", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
     const home = at.home();
@@ -412,10 +412,10 @@ describe("a task's own Runs on", () => {
     expect(couldNotStartOf(home.tasks.get("t-stays"))).toBe(STARTED_HERE);
   });
 
-  // Intent: INF-409's goal - a Runs on changed while a start waits on a
+  // Intent: An earlier task's goal - a Runs on changed while a start waits on a
   // computer starts the task where it now runs, routed among that place's
   // own subscriptions, never with a route chosen for the computer it left.
-  it("routes among this Mac's subscriptions and starts here when the captain runs it here while it waited for that computer's (INF-409)", async () => {
+  it("routes among this Mac's subscriptions and starts here when the person runs it here while it waited for that computer's", async () => {
     // This Mac serves the starter map's medium Codex model, which routing
     // takes here; that computer's Codex account serves GPT-6 Sol alone.
     const at = await world(undefined, {
@@ -452,7 +452,7 @@ describe("a task's own Runs on", () => {
     expect(at.holds()).toEqual({ tasks: [], workingCopies: [] });
   });
 
-  it("is never held for that computer's GitHub sign-in once the captain runs it here while that computer's sign-ins were read (INF-409)", async () => {
+  it("is never held for that computer's GitHub sign-in once the person runs it here while that computer's sign-ins were read", async () => {
     // That computer offers a GitHub sign-in from here and has none yet.
     const forges: ComputerForges = { hosts: [{ host: "github.com", name: "GitHub" }], signIns: [] };
     const at = await world(undefined, {
@@ -486,7 +486,7 @@ describe("a task's own Runs on", () => {
     expect(at.holds()).toEqual({ tasks: [], workingCopies: [] });
   });
 
-  it("waits for the model the captain named, never starting on the computer's own, when the computer it runs on does not serve it (INF-1429)", async () => {
+  it("waits for the model the person named, never starting on the computer's own, when the computer it runs on does not serve it", async () => {
     // This Mac serves GPT-6 Sol; the computer the project runs on serves Grok alone.
     const at = await world(undefined, {
       routing: THIS_MAC_ON_CODEX,
@@ -571,12 +571,12 @@ describe("a task's own Runs on", () => {
       repoId: repo.id,
       parent: "t-parent",
     });
-    // The spawn answers before its start runs (INF-3060); the start waits.
+    // The spawn answers before its start runs; the start waits.
     await started;
     expect(home.tasks.get(taskId)).toMatchObject({ status: "open", deviceId: at.deviceId });
   });
 
-  it("forgets the captain's word for a computer being removed, so the task and its parts follow the project", async () => {
+  it("forgets the person's word for a computer being removed, so the task and its parts follow the project", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
     const home = at.home();
@@ -596,7 +596,7 @@ describe("a task's own Runs on", () => {
     );
   });
 
-  it("keeps the captain's word on where a task runs through Start again and a stronger-model retry", async () => {
+  it("keeps the person's word on where a task runs through Start again and a stronger-model retry", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)));
     const home = at.home();
@@ -615,8 +615,8 @@ describe("a task's own Runs on", () => {
     const again = home.supervisor.starts.startAgain("t-dropped");
     if (!again.ok) throw new Error(again.text);
     expect(again.task.shape?.runs_on_ask).toBe(at.deviceId);
-    // The first mate's answer waits for nothing more (INF-3060); the start
-    // then waits for Builder, never running here instead, and the first mate
+    // The GM's answer waits for nothing more; the start
+    // then waits for Builder, never running here instead, and the GM
     // hears that wait, which the task's tile does not name.
     expect(await again.started).toContain('"footer" is starting.');
     await expect
@@ -677,7 +677,7 @@ describe("a task's own Runs on", () => {
       'KEY "panel" builds in your personal workspace, which stays on this computer.',
     );
     seedTask(home.tasks, { id: "t-notes", title: "notes", status: "queued", repoId: notes.id });
-    // INF-15297's approved plan, part B: its history crosses there from here.
+    // An approved plan, part B: its history crosses there from here.
     expect(refusal("t-notes")).toBeUndefined();
     seedTask(home.tasks, {
       id: "t-review",
@@ -713,7 +713,7 @@ describe("a task's own Runs on", () => {
     ).rejects.toThrow(
       `Nothing was spawned. A review runs on its builder's computer: ${recordOf(home, "t-going").key} runs on this computer. The same call without runs_on_ask starts the review there.`,
     );
-    // INF-3718: the refusal names the builder's computer, the one the review runs on.
+    // The refusal names the builder's computer, the one the review runs on.
     seedTask(home.tasks, {
       id: "t-away",
       title: "header",

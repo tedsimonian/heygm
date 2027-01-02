@@ -1,12 +1,12 @@
 import Foundation
 
-/// INF-2820 piece 2, the captain's approved plan: the phone's own project focus, picked from the Filter button, which
-/// narrows Tasks, the tag row, Activity, the crew's light, Panels, messages and Home's cards to one project, as a Mac
+/// The person's approved plan: the phone's own project focus, picked from the Filter button, which
+/// narrows Tasks, the tag row, Activity, the studio's light, Panels, messages and Home's cards to one project, as a Mac
 /// window's focus does (docs/project-focus.md). A port of the desktop's src/shared/projectFocus.ts (`projectPillsOf`,
 /// `pillShown`, `heldFocus`, `waitingElsewhere`, `holdsBack`) and src/panels/activity/feedRows.ts (`linesInFocus`), so
 /// both read one rule.
 public enum PhoneProjectFocus {
-    /// One project the Filter sheet offers, and how many of its tasks wait on the captain, work now and stand idle.
+    /// One project the Filter sheet offers, and how many of its tasks wait on the person, work now and stand idle.
     public struct Pill: Equatable, Sendable, Identifiable {
         public let id: String
         public let key: String
@@ -82,9 +82,9 @@ public enum PhoneProjectFocus {
         group == .working && PhoneTaskList.rest(task) == nil
     }
 
-    /// The Mac's `workingLightOf` (INF-9261): a task that counts as working is working now while its row mark is the
+    /// The Mac's `workingLightOf`: a task that counts as working is working now while its row mark is the
     /// ember working mark - a turn, a background job, queued guidance or a settlement, a running task whose posture is
-    /// not read yet, or work the first mate holds - and idle otherwise, a checks or batch wait included. Nil for a task
+    /// not read yet, or work the GM holds - and idle otherwise, a checks or batch wait included. Nil for a task
     /// that does not count as working. The widget's record lists its working rows by `.now`, so its rows agree with the
     /// working count.
     public static func light(_ task: PhoneTask) -> Light? { light(task, group: task.group) }
@@ -92,7 +92,7 @@ public enum PhoneProjectFocus {
     /// `light` for a task whose group is read already.
     static func light(_ task: PhoneTask, group: PhoneTaskGroup?) -> Light? {
         guard countsAsWorking(task, group: group) else { return nil }
-        // Open work counts as working only while the first mate holds it.
+        // Open work counts as working only while the GM holds it.
         if task.status == "open" { return .now }
         if let posture = task.workPosture { return posture.state == "active" && posture.reason != "checks" ? .now : .idle }
         return task.activity == "running" || task.activity == "starting" ? .now : .idle
@@ -112,7 +112,7 @@ public enum PhoneProjectFocus {
         return pills.shown && pills.projects.contains { $0.id == saved } ? saved : nil
     }
 
-    /// The Mac's `waitingElsewhere`: tasks waiting on the captain in projects other than the focused one.
+    /// The Mac's `waitingElsewhere`: tasks waiting on the person in projects other than the focused one.
     public static func waitingElsewhere(_ pills: Pills, focus: String?) -> Int {
         guard let focus else { return 0 }
         return pills.waiting - (pills.projects.first { $0.id == focus }?.waiting ?? 0)
@@ -127,7 +127,7 @@ public enum PhoneProjectFocus {
         return lines.filter { line in line.taskKey.map { $0.hasPrefix(prefix) } ?? true }
     }
 
-    /// The Mac's `holdsBack` (INF-2820 piece 3, the captain's "Held back until you pick their project or All projects"):
+    /// The Mac's `holdsBack` (the person's "Held back until you pick their project or All projects"):
     /// the focus holds a card about another project's task off Home. A card about no task stays, and so does one whose
     /// task the board does not list; before the board is read nothing is held, so a board that cannot be read never hides
     /// a card behind a Filter that is not shown.
@@ -137,7 +137,7 @@ public enum PhoneProjectFocus {
         return project != focus
     }
 
-    /// The cards the captain pointed at, and the focus they were pointed under: a held card pointed at comes forward on
+    /// The cards the person pointed at, and the focus they were pointed under: a held card pointed at comes forward on
     /// Home without moving the focus, and stays only until the focus changes, as the Mac's `letThroughCardIds` do.
     public struct LetThrough: Equatable, Sendable {
         public private(set) var focus: String?
@@ -173,7 +173,7 @@ public enum PhoneProjectFocus {
         return board?.projects.first { $0.id == focus }?.key
     }
 
-    /// The captain's answer "Its own, saved on the phone for each computer": one focus per kept computer, by its pin,
+    /// The person's answer "Its own, saved on the phone for each computer": one focus per kept computer, by its pin,
     /// kept on the phone alone; nothing is written to the computer.
     public static func saved(computer pin: String, in defaults: UserDefaults = .standard) -> String? {
         defaults.string(forKey: savedKey + pin)

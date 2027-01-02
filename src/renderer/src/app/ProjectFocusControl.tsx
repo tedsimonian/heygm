@@ -23,7 +23,7 @@ import { projectFocus, useProjectFocus } from "./projectFocus";
  * press outside the row and a pick fold it too.
  *
  * Focused, the pill wears the accent border and a × beside it (Show all
- * projects), and a quiet tail says how many tasks wait on the captain in
+ * projects), and a quiet tail says how many tasks wait on the person in
  * other projects, which opens the row. A row too wide for the bar's room
  * ends in a +N pill that lists the rest.
  */
@@ -74,19 +74,19 @@ function Counts({ waiting, working, idle }: CountsOf) {
   return (
     <>
       {waiting > 0 && (
-        <span className="fm-pf-n" data-pf-count="waiting">
+        <span className="gm-pf-n" data-pf-count="waiting">
           {waitingMark}
           {waiting}
         </span>
       )}
       {working > 0 && (
-        <span className="fm-pf-n" data-pf-count="working">
+        <span className="gm-pf-n" data-pf-count="working">
           {workingMark}
           {working}
         </span>
       )}
       {idle > 0 && (
-        <span className="fm-pf-n" data-pf-count="idle">
+        <span className="gm-pf-n" data-pf-count="idle">
           {idleMark}
           {idle}
         </span>
@@ -141,7 +141,7 @@ function OptionPill({
       ref={ref}
       type="button"
       role="radio"
-      className="fm-pf-pill fm-pf-slide"
+      className="gm-pf-pill gm-pf-slide"
       aria-checked={checked ? "true" : "false"}
       aria-label={wordsOf(item.name, item)}
       tabIndex={stop ? 0 : -1}
@@ -156,7 +156,7 @@ function OptionPill({
       // The stage lights the pill once the pointer moves onto it, never on
       // enter: the row opens under the pointer that pressed the folded pill,
       // and the browser reports that pill entered with no movement, which
-      // dimmed every crewmate on a still click (INF-1292).
+      // dimmed every helper on a still click.
       onPointerMove={() => projectFocus.setRest(item.id)}
       onPointerLeave={(event) => {
         rest.onPointerLeave(event);
@@ -421,7 +421,7 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
         {focused && elsewhere > 0 && (
           <button
             type="button"
-            className="fm-pf-tail"
+            className="gm-pf-tail"
             data-project-focus-elsewhere=""
             onClick={openRow}
           >
@@ -470,7 +470,7 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
         <button
           ref={moreRef}
           type="button"
-          className="fm-pf-pill fm-pf-slide"
+          className="gm-pf-pill gm-pf-slide"
           data-project-focus-more=""
           aria-haspopup="menu"
           aria-expanded={menu ? "true" : "false"}
@@ -483,11 +483,11 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
             setMenu(true);
           }}
         >
-          <span className="fm-pf-n" style={{ color: "inherit" }}>{`+${hidden.length}`}</span>
+          <span className="gm-pf-n" style={{ color: "inherit" }}>{`+${hidden.length}`}</span>
           <Counts waiting={hiddenWaiting} working={0} idle={0} />
         </button>
       )}
-      <span className="fm-pf-slide" style={slide("fold", shownIds.length + 2)}>
+      <span className="gm-pf-slide" style={slide("fold", shownIds.length + 2)}>
         <IconButton
           label={m.shellProjectCloseRow()}
           keys="Esc"
@@ -542,7 +542,7 @@ function SummaryPill({
       {...rest}
       ref={setRef}
       type="button"
-      className="fm-pf-pill"
+      className="gm-pf-pill"
       data-project-focus-pill=""
       data-pf-focused={focused ? "" : undefined}
       aria-haspopup="true"
@@ -552,9 +552,9 @@ function SummaryPill({
       data-key-command={keys["data-key-command"]}
       onClick={onOpen}
     >
-      <span className="fm-pf-name">{name}</span>
+      <span className="gm-pf-name">{name}</span>
       <Counts {...counts} />
-      <span className="fm-pf-arrow">{arrow(false)}</span>
+      <span className="gm-pf-arrow">{arrow(false)}</span>
     </button>
   );
 }
@@ -578,7 +578,7 @@ function MoreMenu({
     // biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between its items
     <div
       ref={ref}
-      className="fm-pf-menu"
+      className="gm-pf-menu"
       role="menu"
       aria-label={m.shellProjectMoreMenu()}
       data-project-focus-menu=""
@@ -605,7 +605,7 @@ function MoreMenu({
           key={project.id}
           type="button"
           role="menuitemradio"
-          className="fm-pf-item"
+          className="gm-pf-item"
           aria-checked={focus === project.id ? "true" : "false"}
           data-project-focus-option={project.key}
           onClick={() => onPick(project.id)}

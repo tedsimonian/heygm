@@ -1,12 +1,12 @@
-import { CREWMATE_ANSWER_ASK } from "../../../src/core/orchestrator/answerDelivery";
+import { HELPER_ANSWER_ASK } from "../../../src/core/orchestrator/answerDelivery";
 import type { Scenario } from "../mockProvider";
 import { providerMessages } from "../providerRequest";
 
 /**
- * The deliverable axis (crew-posture rationalization Task B). A Firstmate
+ * The deliverable axis (studio-posture rationalization Task B). A GM
  * turn carrying "find out and answer:" spawns an investigation with the
  * typed `read-only` constraint, so the host derives `deliverable: answer`
- * from a fact rather than from the classifier's mood; the crewmate that
+ * from a fact rather than from the classifier's mood; the helper that
  * receives that brief lands ONE decision card carrying the answer and
  * reports. It emits no completion card and never commits: the brief told
  * it so, and the host refuses either way.
@@ -23,31 +23,31 @@ const MOCK_ANSWER_CARD_BODY =
 export const MOCK_ANSWER_REPORT =
   "The claim query filters on repo_id and seven idle rows carry none; the card shows where.";
 /**
- * INF-1879: the captain explicitly asks the answer's author to finish without a build.
+ * The person explicitly asks the answer's author to finish without a build.
  * The author answers the thread, withdraws the obsolete decision and reports finished.
- * The first mate hears that report and closes the answer through settle_task answered.
+ * The GM hears that report and closes the answer through settle_task answered.
  */
 export const MOCK_ANSWER_FINISHED_REPORT =
   "The user read the answer on the card, and nothing is left for me to do.";
 /**
- * With no marked answer card, the answer-delivery boundary refuses the finished report once
- * (INF-1610 piece 2); the author explains the explicit finish request, and its report stands.
+ * With no marked answer card, the answer-delivery boundary refuses the finished report once;
+ * the author explains the explicit finish request, and its report stands.
  */
 export const MOCK_ANSWER_FINISHED_AGAIN =
   "My card held the whole answer and the user explicitly asked me to finish without a build; I have nothing more to show.";
 
 export const answerTask: Scenario = () => {
   let saidWhy = false;
-  return ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  return ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       if (hasToolResults || !latestUserTail.includes(ANSWER_TASK_PROMPT_MARKER)) return undefined;
       const title =
         latestUserTail.match(/find out and answer: ([^"\\]+)/)?.[1]?.trim() ?? "Mock investigation";
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: `Find out ${title} and answer it.`,
@@ -63,7 +63,7 @@ export const answerTask: Scenario = () => {
       const reply =
         providerMessages(body).findLast((message) => message.role === "user")?.text ?? "";
       const cardId = reply.match(/\((card-[\w-]+)\)/)?.[1] ?? "missing";
-      if (hasToolResults && body.includes(CREWMATE_ANSWER_ASK) && !saidWhy) {
+      if (hasToolResults && body.includes(HELPER_ANSWER_ASK) && !saidWhy) {
         saidWhy = true;
         return {
           calls: [{ name: "report", args: { text: MOCK_ANSWER_FINISHED_AGAIN, finished: true } }],

@@ -33,9 +33,9 @@ import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, untilWindowCommands } from "./windowKeys";
 
 /**
- * The model menu on Critique and Review first (INF-17040's plan, part
+ * The model menu on Critique and Review first (a plan, part
  * review-model-menu; docs/delivery-rigor.md, "Choosing the model that
- * reviews"). The captain's words: "i want these critique, advise and review
+ * reviews"). The person's words: "i want these critique, advise and review
  * carefully button to all have a dropdown that can allow the user to
  * specify what model to use", and on the thread, "how do we remove the
  * manual selection though?". The chevron beside the button opens a menu of
@@ -82,14 +82,14 @@ test.afterEach(async () => {
 /** One xAI key and its three models, served by the stand-in provider, the Mini's allowance used up. */
 function xaiWorld(dir: string) {
   process.env.PI_OFFLINE = "1";
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -291,7 +291,7 @@ test("Critique's model menu: a pick sets the button and starts nothing, Auto and
     await expect.poll(() => modelOf(page, critic.id), { timeout: 30_000 }).toBe(PICK);
     await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
     await expect(
-      cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]"),
+      cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-gm-plan-critique]"),
     ).toContainText(new RegExp(`${PICK}(?! Heavy| Mini)`), { timeout: 60_000 });
   });
 });
@@ -371,9 +371,9 @@ test("Review first's model menu: the press reviews on the picked model and the b
     .toBe(true);
 });
 
-// The captain's choice on the review of this change: "Share the pick with every window in this change".
-test("a pick on one Mac's card shows on another Mac controlling the same first mate, and Auto there clears it on both", async () => {
-  // Two launches: the first mate's computer and the Mac that joins it.
+// The person's choice on the review of this change: "Share the pick with every window in this change".
+test("a pick on one Mac's card shows on another Mac controlling the same GM, and Auto there clears it on both", async () => {
+  // Two launches: the GM's computer and the Mac that joins it.
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-review-model-menu-windows-");
   const repo = seedRepo(userDataDir);
@@ -411,7 +411,7 @@ test("a pick on one Mac's card shows on another Mac controlling the same first m
   const there = shownCard(view, PLAN_CRITIQUE_CARD_TITLE);
   const picked = m.cardReviewModelWith({ button: m.cardPlanCritique(), model: PICK });
 
-  await test.step("a pick on the first mate's computer shows on the joined Mac's button", async () => {
+  await test.step("a pick on the GM's computer shows on the joined Mac's button", async () => {
     await pickRunning(page, card.locator("[data-review-model-menu]"));
     await expect(card.getByRole("button", { name: picked, exact: true })).toBeVisible();
     await expect(there.getByRole("button", { name: picked, exact: true })).toBeVisible();

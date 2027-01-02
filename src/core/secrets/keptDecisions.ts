@@ -32,7 +32,7 @@ export function withoutKept(rules: readonly Rule[], entries: DecisionEntries): R
 
 /**
  * The secrets set to Always allowed that still apply (docs/secrets.md, "Always
- * allowed"): each one a crew-visible entry kept now. A forgotten secret's
+ * allowed"): each one a studio-visible entry kept now. A forgotten secret's
  * setting goes with it, and its reference is never given to a new one
  * (`namedSecrets`); a hidden entry's consent was its giving.
  */

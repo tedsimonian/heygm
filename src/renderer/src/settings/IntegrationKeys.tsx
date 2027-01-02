@@ -1,7 +1,7 @@
 import { INTEGRATION_SECRET_WORDS, type IntegrationView } from "@shared/integrations";
 import { useState } from "react";
 import { Button, Input } from "../design";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 
 /**
  * An open row's keys (docs/integrations.md, "Keys"): each slot its kind
@@ -20,8 +20,8 @@ export function IntegrationKeys({
   const words = INTEGRATION_SECRET_WORDS;
   const here = useHereAs();
   return (
-    <div className="fm-integrations-keys" data-integration-keys={integration.id}>
-      <div className="fm-integrations-keys-head">{words.heading}</div>
+    <div className="gm-integrations-keys" data-integration-keys={integration.id}>
+      <div className="gm-integrations-keys-head">{words.heading}</div>
       <ul aria-label={`${integration.name} ${words.heading.toLowerCase()}`}>
         {(integration.secrets ?? []).map((slot) => {
           const draft = drafts[slot.name] ?? "";
@@ -32,12 +32,12 @@ export function IntegrationKeys({
           };
           return (
             <li key={slot.name} data-integration-key={slot.name} data-kept={slot.kept}>
-              <span className="fm-integrations-action-label">{slot.label}</span>
-              <span className="fm-forges-state" data-tone={slot.kept ? undefined : "danger"}>
+              <span className="gm-integrations-action-label">{slot.label}</span>
+              <span className="gm-forges-state" data-tone={slot.kept ? undefined : "danger"}>
                 {slot.kept ? here(words.kept) : words.missing}
               </span>
               <form
-                className="fm-integrations-key-entry"
+                className="gm-integrations-key-entry"
                 onSubmit={(event) => {
                   event.preventDefault();
                   save();
@@ -67,7 +67,7 @@ export function IntegrationKeys({
           );
         })}
       </ul>
-      <p className="fm-integrations-keys-note">{here(words.stays)}</p>
+      <p className="gm-integrations-keys-note">{here(words.stays)}</p>
     </div>
   );
 }

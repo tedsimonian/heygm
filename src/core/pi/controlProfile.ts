@@ -8,9 +8,9 @@ export const PI_CONTROL_PROFILE: ControlProfile = {
   steer: "native",
   interruptGranularity: "turn",
   quotaEvents: false,
-  // The crewmate's bash is the host's own tool (it shadows Pi's blocking
+  // The helper's bash is the host's own tool (it shadows Pi's blocking
   // builtin), so every background job is in the job registry: an idle Pi
-  // crewmate with an empty registry and an empty lane is provably stopped.
+  // helper with an empty registry and an empty lane is provably stopped.
   backgroundWork: "host",
   // Pi reports a failed turn as prose; `isAuthFailureMessage` reads it.
   failureSignals: "text",

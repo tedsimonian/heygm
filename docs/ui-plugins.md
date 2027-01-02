@@ -1,6 +1,6 @@
 # The UI plugin system
 
-Design record for the captain-accepted proposal (`firstmate/data/fm3000-ui-plugin-system-study-s1/report.md`, revised 2026-08-31; the board the captain reviewed) and its phase-0, phase-1, and phase-2 implementations (captain's go 2026-09-05: "emphasize clean, maintainable, scalable and durable architecture").
+Design record for the person-accepted proposal (`gm/data/fm3000-ui-plugin-system-study-s1/report.md`, revised 2026-08-31; the board the person reviewed) and its phase-0, phase-1, and phase-2 implementations (person's go 2026-09-05: "emphasize clean, maintainable, scalable and durable architecture").
 Read this before touching `src/renderer/src/plugins/`, `src/shared/plugins/`, `src/shared/reads.ts`, or `src/main/frames/`.
 
 Personal extensions - the workspace, the compiler, the host modules, the store and how a panel mounts - are "Personal extensions" below (talk-to-personalize Step 2).
@@ -38,13 +38,13 @@ The app's own UI is the first plugin: `src/renderer/src/plugins/builtin/manifest
 Consequences:
 
 - A card presentation's chrome and body policy is a manifest row, read by the card layer through `describeCardKind` with the presentation it derived (`cardPresentation` in `src/shared/cards.ts`: actions = decision, host author = attention, none = note; an undescribed name gets the neutral note dress, never a crash).
-  A row says only how a STREAMING body is shown; there is no body profile since the sanitizer was removed (captain decision, 2026-09-15).
+  A row says only how a STREAMING body is shown; there is no body profile since the sanitizer was removed (person decision, 2026-09-15).
   `builtin/index.test.ts` fails if a presentation in `CARD_PRESENTATIONS` ships without a row.
 - A settings tab is a manifest entry plus a binding; `SettingsScreen` renders the registry in `order`, resolving each binding's `enabled` gate (Observe's development and alpha gate) before offering it.
   A binding is a React component (Tier 1: General, Subscriptions) or a frame template (Tier 2: Observe, since phase 1); the registry never knows which.
 - The built-in manifest declares `capabilities.reads` for the three reads Observe's frame subscribes to, like any plugin would; a host serving no catalog refuses it, and `builtin/index.test.ts` pins that every read the frame script names is declared.
-- The left rail carries the activity feed as a Tier-2 side panel (phase 2, below; the crew strip that shipped beside it was removed on 2026-09-13); the right rail carries the now panel (task-system P4, below), the one panel the captain chose for it.
-  Once a task has finished and no panel of the captain's own exists, the left rail opens with the create-your-own-panel slot, the app's own chrome rather than a panel (`docs/first-launch.md`).
+- The left rail carries the activity feed as a Tier-2 side panel (phase 2, below; the studio strip that shipped beside it was removed on 2026-09-13); the right rail carries the now panel (task-system P4, below), the one panel the person chose for it.
+  Once a task has finished and no panel of the person's own exists, the left rail opens with the create-your-own-panel slot, the app's own chrome rather than a panel (`docs/first-launch.md`).
 
 ## D5: the two side rails
 
@@ -58,12 +58,12 @@ Six rules, each with its test:
 | One rail width token, not resizable | `--rail-width` (skill and app `tokens/spacing.css`); `resize: none`; no resize affordance exists | `side-rails.spec.ts` |
 | A rail is a vertical stack of panels; the host owns title, attribution, and collapse; the plugin styles only the body | `SidePanelChrome` renders title/attribution from manifest data and the collapse control; the body sits in `[data-side-panel-body]`; collapse state is host-owned (`railStore.ts`) and kept by the CORE, in the `layout` preference (`src/shared/preferences.ts`), so it survives a relaunch; the host's own panels carry no attribution (the app never names itself) | `Rail.test.tsx`; `railStore.test.ts`; `side-rails.spec.ts` collapses a real panel and finds no attribution on the built-in ones, and `preferences.spec.ts` relaunches with a fresh window profile |
 | Home view only in v1 | `App.tsx` renders rails only when `view === "home"` | `side-rails.spec.ts` |
-| A rail holds every panel placed on it; expanded panels share its height evenly and scroll their bodies | the side-panel registry admits any number of panels, and the first mate's move check counts none; the stylesheet shares the rail's height (design/styles.css) | `personalPlugins.test.ts` docks the app's panels and the tests' five personal panels, four on the right rail, in placement order |
+| A rail holds every panel placed on it; expanded panels share its height evenly and scroll their bodies | the side-panel registry admits any number of panels, and the GM's move check counts none; the stylesheet shares the rail's height (design/styles.css) | `personalPlugins.test.ts` docks the app's panels and the tests' five personal panels, four on the right rail, in placement order |
 
 **Visibility is data, not a verb.**
 A side panel binds a `PanelSource<T>` (`subscribe` + `get`, framework-free); `null` means nothing to show, and the host renders no chrome for it.
 There is no `show_panel` / `hide_panel` anywhere, and none is planned.
-Placement: a contribution declares a `preferredPlacement` (`x`: left/right rail, `y`: top/bottom of that rail's stack), an order, and a `size` (`content` hugs what it shows; `fill` takes the rail height its siblings leave); `placeSidePanels` stacks each rail's top group above its bottom group, in the order the captain's one saved arrangement lists them ("Preferences by talking"), and puts a panel the arrangement does not list yet in the slot its `preferredPlacement` asks for.
+Placement: a contribution declares a `preferredPlacement` (`x`: left/right rail, `y`: top/bottom of that rail's stack), an order, and a `size` (`content` hugs what it shows; `fill` takes the rail height its siblings leave); `placeSidePanels` stacks each rail's top group above its bottom group, in the order the person's one saved arrangement lists them ("Preferences by talking"), and puts a panel the arrangement does not list yet in the slot its `preferredPlacement` asks for.
 A collapsed panel keeps its whole header height when a sibling overflows; expanded panels share the remaining space evenly, each capped at its own content, so a short panel shows all of it and a long one scrolls its body.
 The bottom group docks together: only its first shown panel consumes spare height above it, and later panels keep only the rail's normal gap.
 Hidden bottom panels do not consume the group's leading margin.
@@ -75,7 +75,7 @@ Above the left rail's top group, `Rail` draws the create-your-own-panel slot whi
 ## D6: the capability posture
 
 The finding stands as the proposal put it: letting a Jira plugin fetch Jira needs a mediated verb, not a relaxed sandbox.
-That verb is the integrations (INF-2334; the captain's principle of 2026-11-02, `docs/principles.md`): a panel reaches a service outside your projects only through a connection the captain made, as one more caller of `IntegrationsService`, never through hosts or keys of its own (`docs/integrations.md`, "How a panel reaches them").
+That verb is the integrations (the person's principle of 2026-11-02, `docs/principles.md`): a panel reaches a service outside your projects only through a connection the person made, as one more caller of `IntegrationsService`, never through hosts or keys of its own (`docs/integrations.md`, "How a panel reaches them").
 
 What stands:
 
@@ -84,20 +84,20 @@ What stands:
 - Refusal of anything a host cannot serve: `unservableGrants` lists them read by read; `PluginHost.registerPlugin` throws on a non-empty list.
   A plugin never runs believing it has a grant it does not.
 - The consent unit as a pure derivation: `consentSummary` yields what the panel reads, the integrations it uses with their actions, events and why, its moves and its storage cap, for the consent card to render and to diff on update.
-- One definition of the frame boundary for every frame the host opens: `FRAME_SANDBOX` (`allow-scripts` alone), `FRAME_ALLOW` (no focus without the captain's gesture, "Focus and the frames" below, and no sound before a press inside the frame, `docs/live-prototype-security.md` "Sound"; a panel the captain has pressed in once gets `FRAME_ALLOW_WITH_SOUND` instead) and `FRAME_CSP` (`default-src 'none'`, inline styles, the hash-pinned bridge) in `src/shared/plugins/containment.ts`; card bodies consume them.
+- One definition of the frame boundary for every frame the host opens: `FRAME_SANDBOX` (`allow-scripts` alone), `FRAME_ALLOW` (no focus without the person's gesture, "Focus and the frames" below, and no sound before a press inside the frame, `docs/live-prototype-security.md` "Sound"; a panel the person has pressed in once gets `FRAME_ALLOW_WITH_SOUND` instead) and `FRAME_CSP` (`default-src 'none'`, inline styles, the hash-pinned bridge) in `src/shared/plugins/containment.ts`; card bodies consume them.
   `containment.test.ts` walks `STRUCTURALLY_IMPOSSIBLE` and pins one assertion per entry.
 
-The mediated fetch service (`src/core/plugins/mediatedFetch.ts`) still answers the `inf:plugins:fetch` core channel, which stays for older readers of the contract, and refuses every call with `capability_not_granted`, saying to name an integration instead.
+The mediated fetch service (`src/core/plugins/mediatedFetch.ts`) still answers the `gm:plugins:fetch` core channel, which stays for older readers of the contract, and refuses every call with `capability_not_granted`, saying to name an integration instead.
 
 **The honest ledger** is unchanged for third-party plugins: plugin code never runs in the renderer or main realm, no same-origin access, no direct IPC, no reading another plugin's data or the accounts, no undeclared host, never holding or seeing a credential.
 Residual risk stays prompt-injection-shaped (response bodies and card content the agent reads back), which the write-boundary threat scan and host-stamped provenance exist to catch.
 A panel's integration answers carry the same fence as every caller's, and words of a kind kept for a while leave its store with that kind's days.
 
-A panel the captain ADDED from elsewhere is inside the ledger (one plugin vehicle, captain's A1a): its code runs only in the frame realm - a sandboxed frame at a host of its own, loading the app's React and components from a pinned lib - its data comes through the reads, views and store slice the host serves its mount, and nothing it ships runs in the core ("The frame realm" below).
+A panel the person ADDED from elsewhere is inside the ledger (one plugin vehicle, person's A1a): its code runs only in the frame realm - a sandboxed frame at a host of its own, loading the app's React and components from a pinned lib - its data comes through the reads, views and store slice the host serves its mount, and nothing it ships runs in the core ("The frame realm" below).
 
-**Personal extensions are outside that ledger, on purpose** (captain decision Q7, 2026-09-18; "Personal extensions" below).
-A panel the captain asked for and the app's own crewmate wrote is trusted like the crewmate that wrote it - which already holds unjailed bash on the machine by a captain KEEP call (`docs/architecture.md` section 4) - so its `server.ts` runs with the captain's privilege, in a process of its own.
-Its drawing still runs in the frame realm, like every panel's (INF-2205 piece C): a panel that hangs or throws stops only its own frame, never the app's window.
+**Personal extensions are outside that ledger, on purpose** (person decision Q7, 2026-09-18; "Personal extensions" below).
+A panel the person asked for and the app's own helper wrote is trusted like the helper that wrote it - which already holds unjailed bash on the machine by a person KEEP call (`docs/architecture.md` section 4) - so its `server.ts` runs with the person's privilege, in a process of its own.
+Its drawing still runs in the frame realm, like every panel's: a panel that hangs or throws stops only its own frame, never the app's window.
 Nothing about the third-party posture moved: the frame vehicle, `FRAME_CSP` at `default-src 'none'`, and the consent ceremony are untouched, and a panel of either source reaches outside your projects only through the integrations, and `containment.test.ts` and `tests/e2e/card-containment.spec.ts` keep proving it.
 The app's own CSP admits no panel code: no panel module is a script source of the window.
 
@@ -106,19 +106,19 @@ The app's own CSP admits no panel code: no panel module is a script source of th
 
 ### The vehicle, and why it is a served document
 
-The bridge has one host-to-frame channel that is not a read: `inf.state` / `inf.onState`, pushed by `FrameController.setState` and re-pushed on every document birth beside the theme.
-It carries VIEW state the host owns and the core knows nothing about - a panel's header presses and focus asks, what the captain has open, whether its dock is collapsed, and a panel card's data, revision and kept place ("A panel's cards" below).
-It is deliberately not a read: a read is app data the core serves over its own channel, with declared invalidation, and none of that is true of "which row does the captain have open".
+The bridge has one host-to-frame channel that is not a read: `gm.state` / `gm.onState`, pushed by `FrameController.setState` and re-pushed on every document birth beside the theme.
+It carries VIEW state the host owns and the core knows nothing about - a panel's header presses and focus asks, what the person has open, whether its dock is collapsed, and a panel card's data, revision and kept place ("A panel's cards" below).
+It is deliberately not a read: a read is app data the core serves over its own channel, with declared invalidation, and none of that is true of "which row does the person have open".
 A frame that ignores the push loses nothing.
-The bridge also keeps the first state the host pushed at the document's birth, `inf.birthState`, which later pushes never replace, so a page that starts reading late can still tell what was pushed after it was born.
+The bridge also keeps the first state the host pushed at the document's birth, `gm.birthState`, which later pushes never replace, so a page that starts reading late can still tell what was pushed after it was born.
 Adding it changed the bridge script, so `FRAME_BRIDGE_SHA256` moved with it (`frameBridgeHash.test.ts` pins the pair, and every frame CSP carries the new hash); `docs/live-prototype-security.md` is the review that covers the bridge's surface.
 
 A panel's action now also learns WHERE its frame was when the gesture was made: `onAction(id, value, frame)` carries the iframe's rect, because only the host knows a frame's place in the window.
-A panel's `point.peekTask` uses it: the panel names a row's box in its own page, and the host adds the frame's rect to place the crew summary beside a row it cannot see.
+A panel's `point.peekTask` uses it: the panel names a row's box in its own page, and the host adds the frame's rect to place the studio summary beside a row it cannot see.
 
 A srcdoc document inherits the app's CSP, whose `script-src` admits `'self'` and one hash: a template's own script could never run there, and with `font-src 'self'` no font could load in an opaque-origin frame either.
 So a template mount is a document the host **serves** over its own privileged scheme, `app-frame:` (`src/main/frames/`; the voice model's `app-model:` is the pattern), with the frame's CSP as a response header: `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '<bridge hash>' '<this mount's script hash>'` (`frameCsp` in `src/shared/plugins/containment.ts`).
-The renderer hands the host a template over `inf:frames:mount` (a `surface: "host"` channel - a shell without a desktop frame would answer with its own vehicle), gets back `app-frame://mount/<random id>`, and loads it in an `<iframe sandbox="allow-scripts">`; `inf:frames:unmount` forgets it, and a renderer navigation forgets them all.
+The renderer hands the host a template over `gm:frames:mount` (a `surface: "host"` channel - a shell without a desktop frame would answer with its own vehicle), gets back `app-frame://mount/<random id>`, and loads it in an `<iframe sandbox="allow-scripts">`; `gm:frames:unmount` forgets it, and a renderer navigation forgets them all.
 `FrameMountRegistry` (`frameMounts.ts`) is plain Node and bounded (`FRAME_MOUNT_CAP`); the scheme handler (`frameProtocol.ts`) is the thin Electron half.
 A plugin template runs only its one `template.script`, opening with the frames' WebRTC guard (`docs/live-prototype-security.md`, "WebRTC"); inline scripts inside its markup remain unhashed and do not run.
 A card body without a script stays on srcdoc: it is data, so the inherited policy plus the bridge hash is exactly right for it - and it gets the same document builder, stylesheet, and bridge.
@@ -131,50 +131,50 @@ One assembler for every frame: `buildFrameDocument` (`src/shared/plugins/frameDo
 ### Bridge v2
 
 One app-owned, hash-pinned script for every frame (`src/shared/plugins/frameScript.ts`, `FRAME_BRIDGE_SHA256` on the app CSP and every frame CSP; `src/main/security/frameBridgeHash.test.ts` pins the pair).
-Inside the frame it exposes `window.inf` and nothing more:
+Inside the frame it exposes `window.gm` and nothing more:
 
 | Verb | Shape | Bound by |
 |---|---|---|
-| `inf.subscribe(read, args, onValue, onError?)` | a read-catalog subscription; the host pushes the first value and every later one as `data` messages | the plugin's declared reads; the catalog's own args schema; `FRAME_MAX_SUBSCRIPTIONS` per mount |
-| `inf.action(id, value?)` | a declared action with a bounded value | the mount's declared action ids; `ACTION_VALUE_MAX_BYTES` |
-| `inf.fetch(alias, request)` | kept for older pages: a request of the page's own | forwarded to `inf:plugins:fetch`, which refuses every call; a panel calls its integrations through the `integrations` action instead |
-| `inf.theme` / `inf.onTheme(cb)` | theme as data, Dark or Light; the bridge applies `data-theme` itself, and the window's color theme rule with it (`docs/themes.md`) | - |
-| `inf.store(request)` / `inf.onStore(cb)` | the mount's own store slice (a panel in the frame realm's `PanelProps.store`): get, set, delete, list by key; `onStore` hears its keys change | the slice the HOST bound to the mount (`FrameMountSpec.store`); refused on a mount bound to none |
-| `inf.data(src)` | the text of a data file a card's body names by `src` (`docs/card-authoring.md`, "Data by reference") | the names the HOST read from the card's body (`FrameMountSpec.data`); refused on a mount with none and for any other address |
-| `inf.bytes(src)` | an `ArrayBuffer` of a binary file a card's body names by `src` (`docs/card-authoring.md`, "Code and binary files by reference") | the names the HOST read from the card's body (`FrameMountSpec.binary`); refused on a mount with none and for any other address |
-| `inf.stage(name, value, apply?)` | a JSON snapshot staged under a name beside a card body's form; kept in the card's unsent draft, which every window shows (`docs/card-authoring.md`, "Unsent picks follow you"), and sent only with a footer click or author-directed reply; `apply(snapshot)` sets the preview's own controls to a setting from another window or a later birth, and a press sends only what the preview stages back; with no `apply`, or one that fails, the preview keeps what it shows and sends | the answers' 64 KiB bound at submission |
-| `inf.expand(element, state)` / `inf.expanded(element)` | a `data-inf-expand` part of the body full screen in a live copy of the body, at its state, which comes back as an `inf-expanded` event on close; `expanded` reads the state in the copy and fixes the part to the window, a pinch reaching it as Ctrl-scroll | a mount that offers it (`keys.expand`); 4,096 bytes of state; the captain's own press |
-| `inf.picture(svg)` | one of the body's own drawings in the picture viewer, as a press on a diagram sends it, marked as asked; one-way, nothing comes back | a mount that opens pictures; the host's own gesture and focus rules, as for a press |
+| `gm.subscribe(read, args, onValue, onError?)` | a read-catalog subscription; the host pushes the first value and every later one as `data` messages | the plugin's declared reads; the catalog's own args schema; `FRAME_MAX_SUBSCRIPTIONS` per mount |
+| `gm.action(id, value?)` | a declared action with a bounded value | the mount's declared action ids; `ACTION_VALUE_MAX_BYTES` |
+| `gm.fetch(alias, request)` | kept for older pages: a request of the page's own | forwarded to `gm:plugins:fetch`, which refuses every call; a panel calls its integrations through the `integrations` action instead |
+| `gm.theme` / `gm.onTheme(cb)` | theme as data, Dark or Light; the bridge applies `data-theme` itself, and the window's color theme rule with it (`docs/themes.md`) | - |
+| `gm.store(request)` / `gm.onStore(cb)` | the mount's own store slice (a panel in the frame realm's `PanelProps.store`): get, set, delete, list by key; `onStore` hears its keys change | the slice the HOST bound to the mount (`FrameMountSpec.store`); refused on a mount bound to none |
+| `gm.data(src)` | the text of a data file a card's body names by `src` (`docs/card-authoring.md`, "Data by reference") | the names the HOST read from the card's body (`FrameMountSpec.data`); refused on a mount with none and for any other address |
+| `gm.bytes(src)` | an `ArrayBuffer` of a binary file a card's body names by `src` (`docs/card-authoring.md`, "Code and binary files by reference") | the names the HOST read from the card's body (`FrameMountSpec.binary`); refused on a mount with none and for any other address |
+| `gm.stage(name, value, apply?)` | a JSON snapshot staged under a name beside a card body's form; kept in the card's unsent draft, which every window shows (`docs/card-authoring.md`, "Unsent picks follow you"), and sent only with a footer click or author-directed reply; `apply(snapshot)` sets the preview's own controls to a setting from another window or a later birth, and a press sends only what the preview stages back; with no `apply`, or one that fails, the preview keeps what it shows and sends | the answers' 64 KiB bound at submission |
+| `gm.expand(element, state)` / `gm.expanded(element)` | a `data-gm-expand` part of the body full screen in a live copy of the body, at its state, which comes back as an `gm-expanded` event on close; `expanded` reads the state in the copy and fixes the part to the window, a pinch reaching it as Ctrl-scroll | a mount that offers it (`keys.expand`); 4,096 bytes of state; the person's own press |
+| `gm.picture(svg)` | one of the body's own drawings in the picture viewer, as a press on a diagram sends it, marked as asked; one-way, nothing comes back | a mount that opens pictures; the host's own gesture and focus rules, as for a press |
 
 Every verb is request/response with a correlation id (`FrameRequest` / `HostMessage`), so a later verb is an addition to the same envelope.
-`resize` and `link` stay as one-way notifications, and `data-inf-action` clicks plus `window.infAction` stay for agent-authored card bodies.
-`draft` is the link's sibling for the message box (FI3-1164): a click on a `data-inf-draft` control posts its words, one line, which a card's host puts at the start of the message box only from the card on screen whose frame holds the window's focus (`FrameMountSpec.onDraft`, `docs/card-authoring.md` "Style"); a mount that takes none ignores it, and adding it moved `FRAME_BRIDGE_SHA256`.
-`image` is their sibling (card pictures, phase 3): a click on any `<img>` - or on a `figure.inf-pictures` group's `+N` tile - posts the clicked index and every picture of the body in reading order, and a card body's host opens the picture viewer on the ones it may show (`docs/card-authoring.md`, "The viewer").
+`resize` and `link` stay as one-way notifications, and `data-gm-action` clicks plus `window.gmAction` stay for agent-authored card bodies.
+`draft` is the link's sibling for the message box: a click on a `data-gm-draft` control posts its words, one line, which a card's host puts at the start of the message box only from the card on screen whose frame holds the window's focus (`FrameMountSpec.onDraft`, `docs/card-authoring.md` "Style"); a mount that takes none ignores it, and adding it moved `FRAME_BRIDGE_SHA256`.
+`image` is their sibling (card pictures, phase 3): a click on any `<img>` - or on a `figure.gm-pictures` group's `+N` tile - posts the clicked index and every picture of the body in reading order, and a card body's host opens the picture viewer on the ones it may show (`docs/card-authoring.md`, "The viewer").
 
 Every hook reads in either spelling of the app's code names (the HeyGM rename; `src/shared/codeNames.ts`), so a card or panel written before the rename works here.
-The bridge is `window.inf` as well as `window.fm`, and `window.infAction` as well as `window.fmAction`.
-As each element arrives, and again as one of its attributes changes, the bridge gives a Firstmate 3000 hook - `data-fm-action`, an `fm-mono` class - this build's own beside it, `data-inf-action` or `inf-mono`, so the stylesheet and the bridge read it unchanged; the author's own attributes and classes stay as written, and an element that arrives with a hook in both spellings keeps this build's value.
+The bridge is `window.gm` as well as `window.gm`, and `window.gmAction` as well as `window.gmAction`.
+As each element arrives, and again as one of its attributes changes, the bridge gives a GM 3000 hook - `data-gm-action`, an `gm-mono` class - this build's own beside it, `data-gm-action` or `gm-mono`, so the stylesheet and the bridge read it unchanged; the author's own attributes and classes stay as written, and an element that arrives with a hook in both spellings keeps this build's value.
 The host's own readers of a body - the card lint, its pictures and demos, its width, its parts and its fact strip - read either spelling the same way (`hasHook`, `hasHookClass`).
 Adding it moved `FRAME_BRIDGE_SHA256` once more.
 A card body's FORM is the bridge's to read (inline decisions, contract 4.22; `docs/card-authoring.md` "Questions in the body"): after the host's `form` message - which only a card mount sends (`FrameMountSpec.form`), carrying the shell's draft to reapply by name - the bridge watches the named controls and posts the one-way `answers` message (`answered`, `of`, `changed`, `picked`, the answers); the host's `collect` asks for a fresh reading, answered by an `answers` message carrying its `seq`.
 A panel or section never has its controls read.
 That moved the hash again.
-A card body's TASK KEYS are the bridge's to link (FI3-594, FI3-1271; `docs/card-authoring.md` "Task keys"): after the host's `tasks` message - which only a card mount or a task's record sends (`FrameMountSpec.taskKeys`), naming the keys the body writes that are recorded tasks, a record's own task's aside - the bridge wraps each where text writes it, outside links and controls (a toggle's summary, a `role=button` element and a draft button among them) but inside a choice's label, whose key click opens the task and leaves the choice as it was, as its two parts (#311) - `<span data-inf-key>` holding an `<a data-inf-task data-inf-key-part>` for the project part and one for the number part - and posts the one-way `task` message (`rest` with the part's box, `leave`, `open`) with the key and the closed `part`, `project` or `number`.
+A card body's TASK KEYS are the bridge's to link (`docs/card-authoring.md` "Task keys"): after the host's `tasks` message - which only a card mount or a task's record sends (`FrameMountSpec.taskKeys`), naming the keys the body writes that are recorded tasks, a record's own task's aside - the bridge wraps each where text writes it, outside links and controls (a toggle's summary, a `role=button` element and a draft button among them) but inside a choice's label, whose key click opens the task and leaves the choice as it was, as its two parts (#311) - `<span data-gm-key>` holding an `<a data-gm-task data-gm-key-part>` for the project part and one for the number part - and posts the one-way `task` message (`rest` with the part's box, `leave`, `open`) with the key and the closed `part`, `project` or `number`.
 The host takes a gesture only on a key it told that document, so a frame can point at no task its body does not name, and reads the task and its project from the key itself, so a frame names no project; a message with no `part`, from a frame built before keys split, is the number part's (`frameController.ts`).
 Linking moves no text, so it is not a live change; it too moved the hash.
-A card body's KNOWLEDGE REFERENCES are linked the same way (FI3-1150; `docs/knowledge.md` "References in an answer"): after the host's `entries` message - which only a card mount sends (`FrameMountSpec.entryRefs`), naming the entry ids the body writes that the window reads, each with the words it is read by and its standing's mark (`ok`, `warn`, `none`) - the bridge wraps each where text writes it in `<a data-inf-entry>`, and a click or Enter posts the one-way `entry` message; a reference has no rest.
-The host takes one only for an id it told that document, and opens it only from the captain's own gesture; that moved the hash once more.
-A card body's KEYBOARD is the bridge's to complete (FI3-800 piece 6; `docs/keyboard.md` "Cards and frames"): after the host's `keys` message - sent to a mount that opens pictures (`onImage`) or hears Escape (`FrameMountSpec.onEscape`), so a panel's pictures stay off the Tab order - each picture a click would open is a Tab stop that Enter or Space opens, and an Escape nothing in the body used posts the one-way `escape`.
+A card body's KNOWLEDGE REFERENCES are linked the same way (`docs/knowledge.md` "References in an answer"): after the host's `entries` message - which only a card mount sends (`FrameMountSpec.entryRefs`), naming the entry ids the body writes that the window reads, each with the words it is read by and its standing's mark (`ok`, `warn`, `none`) - the bridge wraps each where text writes it in `<a data-gm-entry>`, and a click or Enter posts the one-way `entry` message; a reference has no rest.
+The host takes one only for an id it told that document, and opens it only from the person's own gesture; that moved the hash once more.
+A card body's KEYBOARD is the bridge's to complete (`docs/keyboard.md` "Cards and frames"): after the host's `keys` message - sent to a mount that opens pictures (`onImage`) or hears Escape (`FrameMountSpec.onEscape`), so a panel's pictures stay off the Tab order - each picture a click would open is a Tab stop that Enter or Space opens, and an Escape nothing in the body used posts the one-way `escape`.
 A task key the keyboard moves focus to posts `rest` as the pointer's does.
 The host's `move` message presses a movement command's key where focus is in the body, for the frame that holds focus (`docs/keyboard.md`, "Moving by a key of your own"); that moved the hash again.
-A card's page is born HELD (FI3-871; `docs/renderer.md` "Held preparation"): its builder marks it, its scripts and animations wait for the host's `activate` (`FrameController.activate`, which only a card body calls), and a held page's `resize` carries `held`.
+A card's page is born HELD (`docs/renderer.md` "Held preparation"): its builder marks it, its scripts and animations wait for the host's `activate` (`FrameController.activate`, which only a card body calls), and a held page's `resize` carries `held`.
 A `resize` also carries `line`, the width a card's facts strip takes on one line, which decides whether the strip starts the card's buttons row (`docs/card-authoring.md`, "The host's settle facts");
 that moved the hash again.
 A panel's page is never held; this too moved the hash.
 The bridge keeps the element that last had focus in its document and a text field's caret; the host's `focus` message, sent right after the host gave the frame focus back, puts focus back there, in a panel's frame as in a card's.
-The host counts a gesture that opens something over the window or in the browser, or moves the captain's focus (`image`, a task's `open`, a card body's `link`, `escape`), only from a frame that holds the window's focus (`whenFrameHeld`): the window's page first and, when the page never names the frame, where Chromium itself keeps focus (`frameHoldsFocus`), as a panel's gesture is read below.
+The host counts a gesture that opens something over the window or in the browser, or moves the person's focus (`image`, a task's `open`, a card body's `link`, `escape`), only from a frame that holds the window's focus (`whenFrameHeld`): the window's page first and, when the page never names the frame, where Chromium itself keeps focus (`frameHoldsFocus`), as a panel's gesture is read below.
 That moved the hash again.
-A document's MARKUP can be refreshed in place (FI3-1093): the host's `markup` message carries it anew (`FrameMountSpec.markup`, pushed after every `ready` and on every change), and the bridge rewrites only what differs - an attribute, a text, an element that is not the one in its place - so every node the refresh leaves alone is the same node afterwards.
+A document's MARKUP can be refreshed in place: the host's `markup` message carries it anew (`FrameMountSpec.markup`, pushed after every `ready` and on every change), and the bridge rewrites only what differs - an attribute, a text, an element that is not the one in its place - so every node the refresh leaves alone is the same node afterwards.
 Only a card's fact strip asks for it (`CardFactsFrame`): the host rewrites its facts every minute while the checks' running time grows, and a new document under a press on its pull request link ended that press in another document, so no click came.
 While the original document is loading, the bridge keeps only the latest refresh and applies it after `DOMContentLoaded`, including a refresh received before the body exists.
 Morphing before that point would let the original parser append the same facts again; `tests/e2e/card-facts-link.spec.ts` holds that parser order before exercising the retained press.
@@ -191,20 +191,20 @@ An answer finished after the document that asked was replaced (`expectDocument`,
 ### The read catalog, v0
 
 `src/shared/reads.ts` - beside the protocol, never in a plugin-only namespace.
-Eight names, frozen: `observe.sessions`, `observe.session`, `observe.live`, `quota.snapshot`, `feed.recent`, `crew.counts`, `repos.list`, `update.status`.
-Task-system P3 (2026-09-09) added three, frozen the same way: `tasks.board` (re-reads on the `inf:tasks` push, never per task event), `tasks.detail` (re-reads on a `task_changed` / `task_event` for its own id, the whole-board push, a board delta that moves a row it names (`boardDeltaMovesRecord`), a model response of a task in its family (`responseMovesRecord`) and a card push, and repaints on presentation-only changes) and `projects.list` - over `inf:tasks:board`, `inf:tasks:detail`, `inf:projects:list` (`src/shared/tasks.ts` carries the shapes, contract 1.2.0).
-Git integration PR 1.2 (contract 1.28.0) added `forge.changes` over `inf:forges:changes`: the captain's open proposed changes, read with the captain's in-app sign-in, re-read on the `inf:forges` push and every five minutes.
-The Batches panel added `batches.list` over `inf:batches:list`: each project on batched pull requests with its line, open batch and checks reading, changes left out and the batches that ended in the last day, re-read on `repo_batch`, `batch_checks` and a project's setup, configuration or removal, and every minute (`docs/forge.md`, "The Batches panel").
-The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
-The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.
+Eight names, frozen: `observe.sessions`, `observe.session`, `observe.live`, `quota.snapshot`, `feed.recent`, `studio.counts`, `repos.list`, `update.status`.
+Task-system P3 (2026-09-09) added three, frozen the same way: `tasks.board` (re-reads on the `gm:tasks` push, never per task event), `tasks.detail` (re-reads on a `task_changed` / `task_event` for its own id, the whole-board push, a board delta that moves a row it names (`boardDeltaMovesRecord`), a model response of a task in its family (`responseMovesRecord`) and a card push, and repaints on presentation-only changes) and `projects.list` - over `gm:tasks:board`, `gm:tasks:detail`, `gm:projects:list` (`src/shared/tasks.ts` carries the shapes, contract 1.2.0).
+Git integration PR 1.2 (contract 1.28.0) added `forge.changes` over `gm:forges:changes`: the person's open proposed changes, read with the person's in-app sign-in, re-read on the `gm:forges` push and every five minutes.
+The Batches panel added `batches.list` over `gm:batches:list`: each project on batched pull requests with its line, open batch and checks reading, changes left out and the batches that ended in the last day, re-read on `repo_batch`, `batch_checks` and a project's setup, configuration or removal, and every minute (`docs/forge.md`, "The Batches panel").
+The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the GM's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
+The task card's Helper tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Helper tab") added two: `tasks.helper`, a task's helper's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.helper.live`, what that helper is writing in its running turn, re-read on its stream - over `gm:tasks:helper` and `gm:tasks:helper:live`; no panel declares them.
 A panel read that takes arguments has its listener third (`reads.subscribe(name, args, listener)`), in either realm, whatever its name.
 The same phase made `feed.recent` a view over the task record: a task's line is authored by the core from its timeline row (`src/core/tasks/taskFeed.ts`), carries `taskKey`, and the activity frame paints the key as a dim mono prefix; only task-less lines still persist through `activity_events`.
-A captain's settled run, or a copy's count of what it sent so far, rewrites its one task-less line in place, and `feed.recent` re-reads on that rewrite and on the line's withdrawal (`changesFeed`; `docs/orchestrator-contract.md`, "Settled runs").
+A person's settled run, or a copy's count of what it sent so far, rewrites its one task-less line in place, and `feed.recent` re-reads on that rewrite and on the line's withdrawal (`changesFeed`; `docs/orchestrator-contract.md`, "Settled runs").
 Each entry maps a name onto a `surface: "core"` channel of `src/shared/ipc.ts`, a strict args schema (a frame chooses a parameter, never composes a query), and an invalidation - an event predicate, which may weigh the value the readers hold, a push channel, a push channel that re-runs the read only when its payload may move the value held (`pushesWhen`), a push whose payload is the read's own value (`valueFromPush`, task-system P4), or a poll interval.
 `reads.test.ts` pins the names, that every entry's request parses against its channel, and that nothing account-, auth-, or card-shaped is in it.
-The one new read channel is `inf:observe:live`: the core now holds a session's in-flight turn (`src/core/observe/liveBuffer.ts`, fed at the `broadcastEvent` seam), so a frame that never sees raw events can render the stream, and an Observe pane opened mid-turn shows it - something the React tab could not do.
+The one new read channel is `gm:observe:live`: the core now holds a session's in-flight turn (`src/core/observe/liveBuffer.ts`, fed at the `broadcastEvent` seam), so a frame that never sees raw events can render the stream, and an Observe pane opened mid-turn shows it - something the React tab could not do.
 
-The `computers.resources` read serves shared live CPU, memory and disk space observations, with receiver-owned age and unknown reasons, through `inf:computers:resources` and its same-named value push (`docs/helper.md`, "Shared live readings").
+The `computers.resources` read serves shared live CPU, memory and disk space observations, with receiver-owned age and unknown reasons, through `gm:computers:resources` and its same-named value push (`docs/work-mode.md`, "Shared live readings").
 Its polling only renews a bounded demand lease; the core's `ComputerResourceFeed`, not a subscriber's executor, owns the single per-computer sampling cadence.
 The renderer shares its upstream resource push and fans the same frozen value out to every local subscriber.
 Personal panels may declare this read; no undeclared frame or panel can subscribe.
@@ -212,8 +212,8 @@ No resource refresh writes the task record or the panel store.
 
 The host executes and pushes: `ReadExecutor` (`src/renderer/src/plugins/reads/executor.ts`) validates args, runs the read over `window.heygm.plugins.read` (the preload maps the name to its channel and validates the response like any invoke), re-runs on each declared invalidation, and coalesces bursts to one read per `COALESCE_MS` with exactly one follow-up for an invalidation that lands mid-read.
 Readers of the same request share one run and one held value when the entry's value is kept current by its pushes (`valueFromPush`, `deltaFromPush`) or the entry is marked `shared`, as `tasks.detail` is: a shown record has two readers, its card and its body's frame, and a second reader adds no read of its own.
-An entry that declares `held` names the revision of the value it holds on each re-read and reads the answer against that value: an answer saying it still stands is not delivered, an answer carrying only what moved is applied to it, and one that does not fit it sends the next read without a revision, so an unmoved value never crosses whole and a moved one crosses only what moved (`tasks.crewmate`); a subscriber still receives only complete values.
-A read whose last run failed runs again when the link to the first mate comes back or the person presses a record's Try again (`retryFailedReads`, `resync.ts`), once for each, and its readers are then told the value even when it did not move; a read that did not fail is left alone (`executor.failedReads.test.ts` checks both in every order of up to five events).
+An entry that declares `held` names the revision of the value it holds on each re-read and reads the answer against that value: an answer saying it still stands is not delivered, an answer carrying only what moved is applied to it, and one that does not fit it sends the next read without a revision, so an unmoved value never crosses whole and a moved one crosses only what moved (`tasks.helper`); a subscriber still receives only complete values.
+A read whose last run failed runs again when the link to the GM comes back or the person presses a record's Try again (`retryFailedReads`, `resync.ts`), once for each, and its readers are then told the value even when it did not move; a read that did not fail is left alone (`executor.failedReads.test.ts` checks both in every order of up to five events).
 The plugin host serves the catalog as its one capability (`new PluginHost({ reads: READ_NAMES })`) and keeps each plugin's admitted capabilities so a controller can enforce `read_not_declared` per mount.
 Read values are immutable projections: a subscriber receives the complete value, and unchanged rows may retain their identity between deliveries.
 A frame whose `ready` declares `reuseReads` receives unchanged array members by their positions in that subscription's previous value, with only new members crossing the message boundary (`src/shared/plugins/readTransfer.ts`).
@@ -235,13 +235,13 @@ The papercut is closed for every frame, cards included: `frameStylesheet()` (`sr
 ### Focus and the frames
 
 A frame's own script cannot take the window's focus.
-Every plugin frame, a card body's and a panel's alike, carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`; its `autoplay 'none'` is the sound rule, `docs/live-prototype-security.md` "Sound", and a panel the captain has pressed in once carries `autoplay` instead, `FRAME_ALLOW_WITH_SOUND`), and the main process turns on the Blink feature that makes Chromium honour it, `BlockingFocusWithoutUserActivation`, for every renderer before the app is ready (`src/main/app.ts`).
+Every plugin frame, a card body's and a panel's alike, carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`; its `autoplay 'none'` is the sound rule, `docs/live-prototype-security.md` "Sound", and a panel the person has pressed in once carries `autoplay` instead, `FRAME_ALLOW_WITH_SOUND`), and the main process turns on the Blink feature that makes Chromium honour it, `BlockingFocusWithoutUserActivation`, for every renderer before the app is ready (`src/main/app.ts`).
 A `focus()`, `window.focus()`, `select()`, label click, `showModal()` or `reportValidity()` that a frame's script runs while focus is elsewhere does nothing, so the main message keeps its focus, its caret and the keys typed next.
-The captain's own click or key in the frame, and the shell's own move, still put focus there, and a script may move focus inside a frame that already holds it.
+The person's own click or key in the frame, and the shell's own move, still put focus there, and a script may move focus inside a frame that already holds it.
 So when the shell asks a frame to focus something inside it, the shell gives the frame focus first, as a click on it would: a panel's header button pressed into it and F6 into a panel (`FramedPanelBody`, `Rail.tsx`), a card's unanswered question when its waiting default is pressed, and only once the body's fresh reading finds one (`useCollect` in `PrototypeBody.tsx`), and the field a frame held before an overlay took focus (`giveFocusBack`).
 When focus left a panel's frame straight for another frame, the window's page may still name the panel's frame as its active element, and focusing it again would move nothing, so a header button's press lets go of the frame first and then focuses it (`focusFrame` in `frameFocus.ts`).
 It is also what keeps the gesture rule honest (`whenFrameHeld`, "Bridge v2" above): a script cannot take focus first to make its own picture, task, link, Escape or step past a card's last question count.
-The policy counts a frame's own user activation, which lasts about five seconds after the captain's last click or key inside it, so the shell spends it as focus leaves the frame.
+The policy counts a frame's own user activation, which lasts about five seconds after the person's last click or key inside it, so the shell spends it as focus leaves the frame.
 Each time focus comes back to the window's own page, by a press, a window key, Tab or the shell's own move, the shell spends the page's user activation, and Chromium spends it in every frame of the page at once (`guardFrameActivation`, `src/renderer/src/plugins/frames/frameActivation.ts`).
 It calls Web Share with empty data: Blink consumes activation before rejecting the data with `TypeError`, without asking the browser or the OS to share anything.
 The app window enables `WebShare` on every desktop platform; task browsers and media probes do not enable it, and sandboxed frames have no web-share grant.
@@ -250,18 +250,18 @@ The page hears its own focus before it tells Chromium where focus went, so a fra
 Focus that moves from one frame straight to another passes the page by, and the frame left learns it lost focus before the page could hear of the move.
 So while a frame holds focus, the shell spends the activation as soon as the pointer moves over the page's own content, which it crosses on its way to a click in any other frame.
 It spends it again when it sees that focus moved from one frame to another: it reads where focus is each time a frame speaks, and each frame's bridge says when its own window gains or loses focus (`focused`), heard before any script of the body's and sent through what the bridge held from its start.
-Each frame's bridge says the same way when a press begins in its own window (`pressed`), which the window's page does not hear either: the window counts the captain's presses, and a card he pointed at takes focus once it appears only if he began none since (`docs/keyboard.md`, "Cards and frames").
+Each frame's bridge says the same way when a press begins in its own window (`pressed`), which the window's page does not hear either: the window counts the person's presses, and a card he pointed at takes focus once it appears only if he began none since (`docs/keyboard.md`, "Cards and frames").
 The key reminder hears it too, and a press inside a frame takes a shown reminder away (`docs/keyboard.md`, "The key reminder").
 A frame's script that sends `pressed` itself can only keep a card from taking focus or take a key reminder away.
 A frame reports `typing` on focus changes using the same typing-control test as its unused key offers.
 The host reads it only from the focused frame's current document; no report counts as typing.
 This word changes only the **Continue writing** hint, never focus, a command, a native press witness or permissions.
 A panel's pointing asks its frame to answer a ping before that card decides (`FrameController.heard`), so a `pressed` the frame's process sent late, just after the pointing, still counts.
-Where the pointer never crossed the page, a script may still take focus back in the task right after its frame lost it; for the activation's lifespan after focus left a frame for another, focus that lands back in it while no click or key of the captain's holds the page goes back to the frame the captain moved to (`giveFocusBack`).
-The window's own gates read the captain's gesture through `windowGesture`, which keeps counting a spent one for as long as it would have lasted, so a press that brings focus back from a frame still counts as the captain's.
-When the window's own page takes focus off a frame without the captain's doing, as a page in a new process does the first time the window is focused, the shell gives it back, whether the page's focus then rests on the frame or on nothing (`guardFrameFocus`, `docs/keyboard.md` "Cards and frames").
-Focus the captain's own click had put there goes back through the frame's window, so the page still sees the captain click from that frame straight into another, and the guards above still hold.
-`tests/e2e/frame-focus.spec.ts` proves the rule for a card body and an added panel, also right after the captain's own click or key in a card, whether the captain goes from the card to the main message or straight to a panel's field, and that the captain's key and click and the shell's own move still work.
+Where the pointer never crossed the page, a script may still take focus back in the task right after its frame lost it; for the activation's lifespan after focus left a frame for another, focus that lands back in it while no click or key of the person's holds the page goes back to the frame the person moved to (`giveFocusBack`).
+The window's own gates read the person's gesture through `windowGesture`, which keeps counting a spent one for as long as it would have lasted, so a press that brings focus back from a frame still counts as the person's.
+When the window's own page takes focus off a frame without the person's doing, as a page in a new process does the first time the window is focused, the shell gives it back, whether the page's focus then rests on the frame or on nothing (`guardFrameFocus`, `docs/keyboard.md` "Cards and frames").
+Focus the person's own click had put there goes back through the frame's window, so the page still sees the person click from that frame straight into another, and the guards above still hold.
+`tests/e2e/frame-focus.spec.ts` proves the rule for a card body and an added panel, also right after the person's own click or key in a card, whether the person goes from the card to the main message or straight to a panel's field, and that the person's key and click and the shell's own move still work.
 
 ### A frame's links
 
@@ -269,10 +269,10 @@ A link in a frame opens only through the host:
 the bridge turns a click, a middle click (`auxclick`, button 1) or Enter on an `a[href]` into the one-way `link` message,
 and a card frame's host opens it in the browser (`openFrameLink` in `src/renderer/src/plugins/frames/frameLink.ts`).
 Every step that stops it leaves one quiet line on the console, `[heygm] link <address>: <what happened>`.
-When the captain's own press on the shown card (or a past card or task record) hits an address the card gate (`isSafeCardHref`) or the main-process gate (`inf:app:open-external`) refuses, the card also shows a short notice in its attachment strip (`CardRefusedLink`) naming the refused address in mono with Copy and Dismiss, rather than failing silently to the console; an unadmitted or unfocused frame never raises that notice, and opening an allowed link or switching cards clears it.
+When the person's own press on the shown card (or a past card or task record) hits an address the card gate (`isSafeCardHref`) or the main-process gate (`gm:app:open-external`) refuses, the card also shows a short notice in its attachment strip (`CardRefusedLink`) naming the refused address in mono with Copy and Dismiss, rather than failing silently to the console; an unadmitted or unfocused frame never raises that notice, and opening an allowed link or switching cards clears it.
 The window says it heard the frame (`FrameController.receive`), or why it dropped the message first: outside the envelope, from a document the frame no longer shows, or after the frame was gone.
 A card frame's host then says why it did not open it - not an address a card may open (`isSafeCardHref`), its card not the one on screen, or its frame not holding the window's focus, naming what the window's page held (`whenFrameHeld`) - or that it is opening it, and why the main process refused or the system could not.
-The main process says when `inf:app:open-external` refuses an address (answering `{ ok: false, refused: true }`) or the system fails to open it.
+The main process says when `gm:app:open-external` refuses an address (answering `{ ok: false, refused: true }`) or the system fails to open it.
 An address longer than the frame's `link` message can carry stays words, including one the author already wrote as a link, so that press never becomes a message the window drops.
 A click that leaves no line at all never became a `link` message in its frame.
 The window's lines are on its developer console, and on the Terminal for an app started from it with `ELECTRON_ENABLE_LOGGING=1`; the main process's are on the Terminal it was started from.
@@ -281,7 +281,7 @@ On the phone, a body's link still checks `isSafeCardHref` before leaving the fra
 
 ### Frame scripts are their own compilation
 
-A template script runs in its frame, not the renderer's realm: it sees `window.inf` and nothing of the app.
+A template script runs in its frame, not the renderer's realm: it sees `window.gm` and nothing of the app.
 `tsconfig.frames.json` checks `src/renderer/src/plugins/**/*.frame.js` as JavaScript against the bridge's own types (`FrameBridgeApi`) and the shared schemas, and the renderer project never sees them.
 Since the one plugin vehicle (Phase A item 6) only Observe and the task record are templates; the rail panels are ordinary panel folders ("The app's own panels are ordinary folders" below).
 Vitest loads the design tokens as text for the stylesheet (`css: true` in `vitest.config.ts`); without it every `.css?raw` import is blank.
@@ -299,9 +299,9 @@ Auto-height panel documents leave vertical scrolling to the host from birth, pre
 **Whether a panel shows is its own code's.**
 A Tier-2 panel's frame paints its own data over the bridge; what the host needs to know is only whether there is anything to show, because a hidden panel takes no width and an empty rail is zero-width.
 The host no longer reads a panel's data to decide: a panel whose manifest says `presence: { "code": true }` starts off its rail, its page running, until its own code says `rail.show(true)` ("A collapsed panel speaks for itself" below), so its own subscription is the one read.
-The Tasks panel says it while the board has a row it would list; Activity declares no presence and is always docked - the dock is present and collapsed on a fresh window, its collapsed header reading its title and `quiet` until the first line (`79a59c2`, `af06b16`; captain-confirmed 2026-09-19; `tests/e2e/side-rails.spec.ts` pins it).
-From the first line on, the collapsed header shows the newest line in the title's place, with its age at the right, and keeps it until a newer one comes, after a relaunch too (FI3-1223; the captain approved the plan of FI3-1222: "when there is a line shown, can we remove the "ACTIVITY" prefix?").
-Every line shows there, the captain's own included.
+The Tasks panel says it while the board has a row it would list; Activity declares no presence and is always docked - the dock is present and collapsed on a fresh window, its collapsed header reading its title and `quiet` until the first line (`79a59c2`, `af06b16`; person-confirmed 2026-09-19; `tests/e2e/side-rails.spec.ts` pins it).
+From the first line on, the collapsed header shows the newest line in the title's place, with its age at the right, and keeps it until a newer one comes, after a relaunch too (the person approved the plan of an earlier task: "when there is a line shown, can we remove the "ACTIVITY" prefix?").
+Every line shows there, the person's own included.
 
 The host's own panels carry no attribution: `registerPlugin(manifest, bindings, { firstParty: true })` marks the built-in plugin, and `SidePanelChrome` renders the title alone for it.
 Every other plugin is attributed by its manifest name, as D5 rule 4 says.
@@ -309,7 +309,7 @@ Every other plugin is attributed by its manifest name, as D5 rule 4 says.
 ### Feed paint work
 
 The frame script records `feed:lag` and `feed:render`.
-Every run prints the durations; only a perf run (`verify.yml`'s on-demand `perf` input, the `@perf`-tagged specs, `tests/e2e/perf.ts`) grades a wall-clock budget, because a loaded machine measures the machine and not the frame (captain's B1, 2026-09-24: "one clock, budgets measured").
+Every run prints the durations; only a perf run (`verify.yml`'s on-demand `perf` input, the `@perf`-tagged specs, `tests/e2e/perf.ts`) grades a wall-clock budget, because a loaded machine measures the machine and not the frame (person's B1, 2026-09-24: "one clock, budgets measured").
 What every run grades is the work: a growing feed never rebuilds a row and builds each line exactly once, the boot paint builds all two hundred rows in one go, and a new line on a full window removes the oldest row and appends one, with the other rows the same nodes.
 
 ## Task-system P4: the now panel and the record card
@@ -321,12 +321,12 @@ The panel is the folder `src/panels/now/` ("The app's own panels are ordinary fo
 The paragraphs that follow describe the behavior every shape it has had shares.
 
 It is the right rail's one `side-panel`, fed by `tasks.board`.
-It shows once the board holds an ask's record or a row it would list (`onRail` in `src/panels/now/rows.ts`, said with `rail.show`; FI3-1164), so a new profile's welcome, whose record is an answered question, docks it collapsed on the right, while a window with no tasks, or only the trail of app changes, keeps the rail zero-width, and `side-rails.spec.ts` stays pixel-identical with nothing open.
+It shows once the board holds an ask's record or a row it would list (`onRail` in `src/panels/now/rows.ts`, said with `rail.show`), so a new profile's welcome, whose record is an answered question, docks it collapsed on the right, while a window with no tasks, or only the trail of app changes, keeps the rail zero-width, and `side-rails.spec.ts` stays pixel-identical with nothing open.
 Which rows it lists, and under which of its five groups (waiting on you, working, queued, backlog, done · 7d), is the one shared rule, `nowGroupsOf` in `src/shared/nowPanel.ts`, which the folder imports from `@heygm/ui`.
 Its collapsed header counts each task by its own state (`nowGroupOf`), not the contextual tree rows the expanded Working group shows, and splits Working by each row's mark into working now and idle (`workingCountsOf`; `summaryOf` in `rows.ts`, said with `rail.summarize`).
-A started task that only someone outside the captain and crew can move, or that waits on the captain's own put-off, still lists in Working but rests at its end (`workingRestOf` in `src/shared/nowPanel.ts`): under a "waiting on others" sub-line, then a "put off by you" one, each row's word naming who holds it, and it leaves the Working counts of the collapsed header, the top bar's pills and the status command (`countsAsWorking`); the board's Working column still counts every tile it lists.
+A started task that only someone outside the person and studio can move, or that waits on the person's own put-off, still lists in Working but rests at its end (`workingRestOf` in `src/shared/nowPanel.ts`): under a "waiting on others" sub-line, then a "put off by you" one, each row's word naming who holds it, and it leaves the Working counts of the collapsed header, the top bar's pills and the status command (`countsAsWorking`); the board's Working column still counts every tile it lists.
 A tree rests only when every live row in it rests the same way (`restingLast` in `rows.ts`), and a wait on a clock keeps its place and its count.
-Dropped rows and closed question/operation rows are deliberately outside the panel: an answered question is not landed work, and every plain captain turn files one (P1).
+Dropped rows and closed question/operation rows are deliberately outside the panel: an answered question is not landed work, and every plain person turn files one (P1).
 
 Minimal by default: a counts line, a Search tasks button in its header (a key/title search with project chips and, while one project's tags apply, tag chips, the document's own state, so the header is never rebuilt), Group tasks while it is open (By status, By tag or By priority, `docs/task-tags.md`), rows for the two open groups, the other three collapsed to a count.
 Typed text opens every group that holds a match, so a key or title the search finds is always a row in view.
@@ -339,37 +339,37 @@ The panel points with the calls every panel that reads the board gets ("Pointing
 A click on a row is `point.openTask`: put-aside cards return first, then the waiting decision, deferred required action or newest showable card comes forward; only with none does the task's record open.
 Resting on a row is `point.peekTask` with the row's box in the panel's page,
 or `null`;
-the host adds the frame's rect and opens the crew summary beside that row (FI3-565 piece 3,
-`docs/crew-stage.md` "From a Tasks row").
+the host adds the frame's rect and opens the studio summary beside that row (an earlier task,
+`docs/studio-stage.md` "From a Tasks row").
 A panel that reads `feed.recent` may also send `point.peekLine` with the line exactly as read and its box, or `null` to let go.
 The host checks the line against the feed it presented, the app's own or a panel's with its accounts named, and opens its full recorded words and time in the same window-wide summary layer, with the task title and project when known.
 A `PanelSummaryLine` may carry `feed`, that recorded line, so the host's collapsed header opens the same summary on rest or keyboard focus without trusting the shortened header words.
 The Activity panel uses both paths; its keys keep `peekTask`, its list keeps keyboard wrapping, and its line summaries never read a task's whole report in place of the feed's recorded words.
 Nothing a row's gesture does mutates app data.
-Activity points from each recorded line and from the task keys on its lines (FI3-1271): it reads `tasks.board` and `tasks.search` to know which keys name tasks, and a key is pointed at as a row is.
+Activity points from each recorded line and from the task keys on its lines: it reads `tasks.board` and `tasks.search` to know which keys name tasks, and a key is pointed at as a row is.
 
 **The board push is the read's value.**
-`tasks.board` now declares `valueFromPush: "inf:tasks"` (`src/shared/reads.ts`): the executor hands the pushed board to every subscriber as it lands, with no second coalescing window and no round trip, and drops a read still in flight from before it as stale (`executor.test.ts`).
+`tasks.board` now declares `valueFromPush: "gm:tasks"` (`src/shared/reads.ts`): the executor hands the pushed board to every subscriber as it lands, with no second coalescing window and no round trip, and drops a read still in flight from before it as stale (`executor.test.ts`).
 The push is the board the core brought up to date after the commit, equal to a fresh read by construction (`taskProtocol.push.test.ts`), so the shortcut is exact.
-For the same reason every subscriber of the board shares one held value: a hover summary that opens on each row, or a Tasks panel remounted on the way back from Settings, takes the board the window already holds instead of asking the core to rebuild it (INF-1860).
-It crosses the preload bridge once per push, as text (`tasks.onBoardJson`), and is parsed once and shared, deep-frozen, by every subscriber (`src/renderer/src/plugins/reads/sharedPush.ts`): contextBridge copies an object into the page value by value on the renderer's main thread - the thread that draws the character - and a copy per subscriber of a few-hundred-row board cost 3-11 ms a push, several pushes per crewmate spawn or dispose (character-jank scout, 2026-09-22; a string crossing cut it 78-86%).
-Measured on the captain's MacBook against the mock provider: a row paints 36-56 ms after the core's write (`now:lag`, from the row's own `updatedAt` to its paint; the 40 ms board coalescing window is most of it), one paint of the groups under 1 ms.
+For the same reason every subscriber of the board shares one held value: a hover summary that opens on each row, or a Tasks panel remounted on the way back from Settings, takes the board the window already holds instead of asking the core to rebuild it.
+It crosses the preload bridge once per push, as text (`tasks.onBoardJson`), and is parsed once and shared, deep-frozen, by every subscriber (`src/renderer/src/plugins/reads/sharedPush.ts`): contextBridge copies an object into the page value by value on the renderer's main thread - the thread that draws the character - and a copy per subscriber of a few-hundred-row board cost 3-11 ms a push, several pushes per helper spawn or dispose (character-jank scout, 2026-09-22; a string crossing cut it 78-86%).
+Measured on the person's MacBook against the mock provider: a row paints 36-56 ms after the core's write (`now:lag`, from the row's own `updatedAt` to its paint; the 40 ms board coalescing window is most of it), one paint of the groups under 1 ms.
 `now-panel.spec.ts` reads both User Timing measures back from inside the frame, asserts them against budgets, and prints them; the task board's own, `board:lag` and `board:render`, are `task-board-moves.spec.ts`'s.
 
 ### The task-record card
 
 `task-record` is a fourth row in the built-in manifest's card-kind slot (`chrome: record`, the design system's "Task" chip) and NOT something the wire can carry: since cards/tasks/agents P1 the wire card has no kind field at all (`cardSchema` is strict), so the card store cannot persist one and `emit_card` cannot produce one (`builtin/index.test.ts`).
 It is a VIEW the shell holds - `records` in the store (`src/renderer/src/app/stackActions.ts`), the stack's front entry while open, so the pager, close, and the working layout treat it like any card - rendered by `src/renderer/src/cards/RecordCard.tsx`: host chrome (chip, title, a meta line of key and state in the panel's own words via `taskStatusWord`, close) around a template body, `plugins/builtin/record/`, instantiated per opened task with the task id stamped on the template's root (`recordTemplate(taskId)`) so the frame subscribes to `tasks.detail` for exactly that task.
-Goal, the captain's words verbatim, graph, timeline tail with "earlier · N more" (each report's line opens to its whole text), delivery, crew - and no button anywhere: the card's only control is close (captain's second note; superseded 2026-09-28, see "The record's action bar").
+Goal, the person's words verbatim, graph, timeline tail with "earlier · N more" (each report's line opens to its whole text), delivery, studio - and no button anywhere: the card's only control is close (person's second note; superseded 2026-09-28, see "The record's action bar").
 The chrome subscribes to the same read for the title and meta, so a state change re-titles the card the moment the record changes.
 
-While the record is the shown entry, a turn carries its task as `taskId` on `inf:converse` - the hint P1 reserved for it - the way a persisted card's id rides `visibleCardId`; the core's about line and the host fallback attach the ask to that task (`now-panel.spec.ts`; the about line's words are `firstmateAgent.capture.test.ts`'s).
+While the record is the shown entry, a turn carries its task as `taskId` on `gm:converse` - the hint P1 reserved for it - the way a persisted card's id rides `visibleCardId`; the core's about line and the host fallback attach the ask to that task (`now-panel.spec.ts`; the about line's words are `gmAgent.capture.test.ts`'s).
 Closing the last stack entry is a shell-only act that reveals the character.
 
-### The record's action bar (2026-09-28; one bar since FI3-565 piece 4)
+### The record's action bar (2026-09-28; one bar since an earlier task)
 
-The captain's picks on the task popup board (2026-09-28: "1C 2B 3C 4A", then "ship") reversed the read-only record: **the record's buttons are lifecycle toggles only; judgment calls stay on cards.**
-FI3-565 direction A piece 4 gave them one shape: every open record's footer is the action bar (`RecordPaneFooter`, `cards/RecordPaneChrome.tsx`) - one row of buttons under the fact strip, the end slot at its left edge and the next slot at its right (FI3-948, the captain's layout B), so neither button moves between states.
+The person's picks on the task popup board (2026-09-28: "1C 2B 3C 4A", then "ship") reversed the read-only record: **the record's buttons are lifecycle toggles only; judgment calls stay on cards.**
+an earlier task piece 4 gave them one shape: every open record's footer is the action bar (`RecordPaneFooter`, `cards/RecordPaneChrome.tsx`) - one row of buttons under the fact strip, the end slot at its left edge and the next slot at its right (the person's layout B), so neither button moves between states.
 The bar says nothing of its own at rest: the status reason beside the pill says what happens next, and the body's attention box carries what the reason cannot - a blocker, a dropped dependency, a parent whose parts do the work, a hold or another need.
 The one exception is a start that could not begin: Could not start and its reason sit between Drop task and Try again, never in the title row (`RecordPaneFooter`'s `notice`).
 The shared `recordStartOf` (`src/shared/recordStart.ts`) reads that line and the pill's reason while a start is in flight from the task's typed start fields and the time, for the record and for the phone's record alike.
@@ -384,32 +384,32 @@ The design skill's `TaskRecord` owns the layout and the attention box's words.
 | Backlog or Queued with live blockers, or a dropped dependency edge | Drop task | Start, disabled; the attention box names what it waits on |
 | Backlog or Queued with parts of its own | Drop task. Open parts refuse the drop. | empty: the attention box says what its open parts wait on, or on a queued parent or a program its queue line, Waiting for its parts |
 | Queued: when-ready work, held for a later start or not | Drop task | empty: no Start now |
-| Working or Idle | Drop task | empty: nothing needs the captain |
+| Working or Idle | Drop task | empty: nothing needs the person |
 | Interrupted | Drop task | Continue (primary) |
 | Waiting on you: a ready decision card | Drop task | Show the card (primary) |
-| The first mate's own decision or operation rows | empty: no host op ends it | as above |
+| The GM's own decision or operation rows | empty: no host op ends it | as above |
 | Dropped without a replacement or parts | empty | Start again |
 | Done | no bar | no bar |
 
-Drop task is the one end verb (the captain's `end_verb`): on never-started work it runs the footer's own `drop-task` (FI3-243), captain-attributed `dropped/cancelled` with reason "No longer wanted"; once started it runs the host op `stop-task` (the captain's cancel; unlanded work is kept under `refs/heygm/kept/<id>`).
+Drop task is the one end verb (the person's `end_verb`): on never-started work it runs the footer's own `drop-task`, person-attributed `dropped/cancelled` with reason "No longer wanted"; once started it runs the host op `stop-task` (the person's cancel; unlanded work is kept under `refs/heygm/kept/<id>`).
 It asks once, inline, and the confirm sentence between the slots says whether unfinished work is kept (`dropConfirmLead`): Cancel takes the end slot and focus, and the danger Drop task the next slot.
 An accepted Drop task closes the record, as an accepted Start does; the task stays dropped on its record, which the Tasks panel opens again with Start again.
 Tab reaches the buttons in the order shown.
-Continue and Start run the host ops `continue-task` (the ladder's nudge with the captain's authority, which the stall card's Nudge also runs) and `start-task`, which runs `startQueuedNow` - the first mate's `update_task start_now`, which also clears a hold.
-A click goes through `inf:task:run` (`window.heygm.task.run`), lands on the task's history as the captain's with `via: "task-card"` (a Continue here reads apart from the stall card's Nudge), and wakes nobody: the first mate's next context block lists it beside the captain's card choices (FI3-695, `docs/inbox.md`).
+Continue and Start run the host ops `continue-task` (the ladder's nudge with the person's authority, which the stall card's Nudge also runs) and `start-task`, which runs `startQueuedNow` - the GM's `update_task start_now`, which also clears a hold.
+A click goes through `gm:task:run` (`window.heygm.task.run`), lands on the task's history as the person's with `via: "task-card"` (a Continue here reads apart from the stall card's Nudge), and wakes nobody: the GM's next context block lists it beside the person's card choices (`docs/inbox.md`).
 On never-started work, open parts are refused and nothing is written; tasks waiting on it stay waiting, and the blocks edge stays.
 A refusal is inline text; a Start the host refuses at once also comes back inline beside its feed line, and stop and continue refuse as a feed line.
 The task board runs the same ops on a tile, plus its own `queue-task` and `unqueue-task` on never-started work (`docs/task-board.md`, "Moves").
 Nothing resolves a card as an answer; a dropped task's outstanding cards come down as obsolete.
 Put in, discard and keep are not here.
-An accepted Start dismisses the record card, as Hide does (`closeTaskRecord`, by task, so a record the captain paged away from still goes); the row reopens it.
+An accepted Start dismisses the record card, as Hide does (`closeTaskRecord`, by task, so a record the person paged away from still goes); the row reopens it.
 The top-right minus is Hide and only puts the record card away.
 Show the card is a pointing gesture: the host refreshes the task's waiting association and brings its decision card forward with `focusCard`, writing nothing.
 The record body declares no actions and carries no buttons.
 `record-controls.spec.ts` drives every bar state against the built app through the shared `expectRecordBar` (`tests/e2e/rails.ts`).
 
-The same ship made the model a chip app-wide (1C): wherever a container's top row names a model - the record card's chrome, a crewmate card's head (the card's typed `model`, migration 56, beside its meta line instead of inside it), Observe's session rows and header - it is the outline Badge in mono (`design/core/ModelChip.tsx`), which never truncates and is never pushed out of view: the neighbor (the key, the meta line) takes the ellipsis, and a name longer than all the room there is wraps inside the chip.
-(Since FI3-565 piece 2 the record card's top row names no model: the record shows it in the shared facts' fact strip, through the one model-name lookup.)
+The same ship made the model a chip app-wide (1C): wherever a container's top row names a model - the record card's chrome, a helper card's head (the card's typed `model`, migration 56, beside its meta line instead of inside it), Observe's session rows and header - it is the outline Badge in mono (`design/core/ModelChip.tsx`), which never truncates and is never pushed out of view: the neighbor (the key, the meta line) takes the ellipsis, and a name longer than all the room there is wraps inside the chip.
+(Since an earlier task the record card's top row names no model: the record shows it in the shared facts' fact strip, through the one model-name lookup.)
 
 ### The stage on a narrow window
 
@@ -429,18 +429,18 @@ A card's `maxHeight` keeps its top clear of the 52px top bar at the shortest win
 
 
 **The views** (`src/core/storage/views.ts`, their one writer) are the contract; the tables keep migrating underneath.
-Seventeen in v1: `v_version_v1`, `v_tasks_v1`, `v_task_events_v1`, `v_usage_v1`, `v_feed_v1`, `v_quota_windows_v1`, `v_routing_v1`, `v_placements_v1`, `v_projects_v1`, `v_repos_v1`, `v_task_time_v1`, `v_task_links_v1`, `v_task_tags_v1`, `v_cards_v1`, `v_card_answers_v1`, `v_card_threads_v1`, `v_captain_messages_v1`.
-Not published: card bodies, memories, settings, the inbox, the first mate's own side of the conversation, jobs, schedules - and no view carries an account id or a path.
+Seventeen in v1: `v_version_v1`, `v_tasks_v1`, `v_task_events_v1`, `v_usage_v1`, `v_feed_v1`, `v_quota_windows_v1`, `v_routing_v1`, `v_placements_v1`, `v_projects_v1`, `v_repos_v1`, `v_task_time_v1`, `v_task_links_v1`, `v_task_tags_v1`, `v_cards_v1`, `v_card_answers_v1`, `v_card_threads_v1`, `v_person_messages_v1`.
+Not published: card bodies, memories, settings, the inbox, the GM's own side of the conversation, jobs, schedules - and no view carries an account id or a path.
 Settings reach a panel through the typed read `settings.current` instead,
 never a view:
 each action catalog line with a panel value,
 cut to that value (`PANEL_SETTINGS`,
 `src/shared/panelSettings.ts`;
 docs/primitives/live-reads.md).
-The honesty the typed reads carried lives in the columns (B4 b): a count nobody recorded stays null, `v_quota_windows_v1` carries `status`, `stale`, `measured_at` and a nullable `percent_remaining`, the first mate's own usage is keyed `FIRSTMATE`, and an account is named as `quota.snapshot` names it to a panel, from the latest quota reading's `panelAccountLabel`: its label, or for a Claude account its place among the Claude accounts, never a sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
-`v_feed_v1`'s lines are authored by the feed's own function (`taskFeedLine`, registered as the SQL functions `fm_feed_text` / `fm_feed_kind` on every connection that reads the views), so it says what `feed.recent` says (`views.test.ts` compares them), save one thing.
-A line in `v_feed_v1` or `v_task_events_v1` that names a Claude account by its sign-in email names it as `v_quota_windows_v1` does ("Account 2"), through the SQL function `fm_panel_names` and the latest quota reading's `panelSignInNames`, so no view hands a panel a Claude sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
-`feed.recent` and `tasks.detail` do the same for every frame that is not the app's own, the captain's and added panels and every card on the desktop and the phone, through the read's `panel` grant; the app's own Activity panel and a task's record keep the email.
+The honesty the typed reads carried lives in the columns (B4 b): a count nobody recorded stays null, `v_quota_windows_v1` carries `status`, `stale`, `measured_at` and a nullable `percent_remaining`, the GM's own usage is keyed `GM`, and an account is named as `quota.snapshot` names it to a panel, from the latest quota reading's `panelAccountLabel`: its label, or for a Claude account its place among the Claude accounts, never a sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
+`v_feed_v1`'s lines are authored by the feed's own function (`taskFeedLine`, registered as the SQL functions `gm_feed_text` / `gm_feed_kind` on every connection that reads the views), so it says what `feed.recent` says (`views.test.ts` compares them), save one thing.
+A line in `v_feed_v1` or `v_task_events_v1` that names a Claude account by its sign-in email names it as `v_quota_windows_v1` does ("Account 2"), through the SQL function `gm_panel_names` and the latest quota reading's `panelSignInNames`, so no view hands a panel a Claude sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
+`feed.recent` and `tasks.detail` do the same for every frame that is not the app's own, the person's and added panels and every card on the desktop and the phone, through the read's `panel` grant; the app's own Activity panel and a task's record keep the email.
 Migration 42 created them; every later migration drops them first and re-creates them last, and every open reconciles them against `views.ts`, so an edit there reaches an existing database.
 
 **Versioning** (B5 b): every name carries its version and a query names it exactly - there is no plain `v_usage` and no aliasing.
@@ -451,34 +451,34 @@ A manifest naming a view this version does not publish mounts nothing, with the 
 1.1 appended `v_tasks_v1.basis`, the task the work builds on as the record names it (`docs/task-record.md`).
 1.3 added `v_task_time_v1`, each finished task's time as its close kept it, one row per task and lane (`docs/task-record.md`, "A finished task's time, kept").
 1.4 added `v_task_links_v1`, the task graph's links with each end's id and key, and `v_task_tags_v1`, each task's tags on or off while the tag belongs to its project.
-1.5 added the captain's cards and words: `v_cards_v1`, one row per card without its body, with what closed it as stored (an action's id, `close`, `host:<id>`, `script:<id>`, or the words some app and agent closes record) and the label of the action it names; `v_card_answers_v1`, one row per value a closing press answered, with its label, whether the captain changed it and any words written in; `v_card_threads_v1`, each thread line and who wrote it; and `v_captain_messages_v1`, each message to the first mate with each task it attached to (`docs/task-capture.md`).
-A panel's consent card names them as the captain's cards, answers, threads and messages to the first mate (`VIEW_WORDS`, `src/shared/vocabulary.ts`).
+1.5 added the person's cards and words: `v_cards_v1`, one row per card without its body, with what closed it as stored (an action's id, `close`, `host:<id>`, `script:<id>`, or the words some app and agent closes record) and the label of the action it names; `v_card_answers_v1`, one row per value a closing press answered, with its label, whether the person changed it and any words written in; `v_card_threads_v1`, each thread line and who wrote it; and `v_person_messages_v1`, each message to the GM with each task it attached to (`docs/task-capture.md`).
+A panel's consent card names them as the person's cards, answers, threads and messages to the GM (`VIEW_WORDS`, `src/shared/vocabulary.ts`).
 
-**The read**: catalog entry `sql` (`src/shared/reads.ts`), args `{ sql, params? }` strict (4 KB of SQL, 32 params) over `inf:sql:query` (`PROTOCOL_VERSION` 1.29.0).
+**The read**: catalog entry `sql` (`src/shared/reads.ts`), args `{ sql, params? }` strict (4 KB of SQL, 32 params) over `gm:sql:query` (`PROTOCOL_VERSION` 1.29.0).
 The views a query may reach are the plugin's GRANT, added by the host - `ReadGrant`, passed by the read executor to `toRequest` - never by the subscriber.
 The answer is `{ columns, rows, truncated, elapsedMs }` (rows keyed by column, cut at 2,000 rows or 256 KB at a whole row) or `{ refused, message }` with `sql_view_not_declared`, `sql_not_readonly`, `sql_invalid`, `sql_timeout` or `sql_too_large`.
-Liveness (B3 a): the entry re-runs on any `inf:event` and on the `inf:quota` push (a quota reading is not an event), on the executor's 40 ms coalescing tick; the query process answers from what it has until `PRAGMA data_version` moves; and `sameValue` keeps an answer that says the same thing from being delivered twice.
-`tests/e2e/token-dashboard.spec.ts` measures a first mate turn's usage reaching the painted panel (~50 ms here).
+Liveness (B3 a): the entry re-runs on any `gm:event` and on the `gm:quota` push (a quota reading is not an event), on the executor's 40 ms coalescing tick; the query process answers from what it has until `PRAGMA data_version` moves; and `sameValue` keeps an answer that says the same thing from being delivered twice.
+`tests/e2e/token-dashboard.spec.ts` measures a GM turn's usage reaching the painted panel (~50 ms here).
 
 **The engine** (`src/core/sql/`): `node:sqlite` (verified inside Electron 43's own Node, 24.18.1, SQLite 3.53.1 - no fallback needed) on a connection opened `readOnly` with `PRAGMA query_only`, no extensions and the defensive flag.
 Names are PROVEN before anything runs: the query is first compiled on a scratch in-memory database holding only the declared views, as empty tables with the same columns, under an authorizer that admits SELECT, functions, recursion, reads of those names, the JSON table functions and the query's own CTEs - so SQLite's own resolver is the allowlist, and a CTE the query names like a published view can never reach a table behind it (an authorizer keyed on the "innermost view" argument would let exactly that through).
 A statement with no result columns is not a read (VACUUM never meets the authorizer).
 The real connection's authorizer then admits only read actions.
-**It runs in a process of its own, never a worker thread** (the captain's call on the vehicle, 2026-09-24): one native SQLite step cannot be interrupted from JavaScript, and a worker whose statement never ends keeps spinning after `terminate()`, holds its WAL read snapshot and blocks the app's quit.
+**It runs in a process of its own, never a worker thread** (the person's call on the vehicle, 2026-09-24): one native SQLite step cannot be interrupted from JavaScript, and a worker whose statement never ends keeps spinning after `terminate()`, holds its WAL read snapshot and blocks the app's quit.
 `SqlService` (`services.sql`) starts the process on the first query, hands it one query at a time with the database path in its first message, and KILLS it when a statement passes 250 ms - the caller gets `sql_timeout` and the next query a fresh process.
 The 250 ms timer runs on the core's main thread, so when it comes due it first reads an answer the process already sent (a main-thread stall makes it fire late), and refuses and kills only a statement still running.
 The process is Electron's `utilityProcess` in the app (`HostCapabilities.sqlProcess`, `src/main/host/sqlProcess.ts`; the build's own `sqlProcess` entry beside `keychainProcessMain`) and Node's `fork` in tests and a headless core (`forkChildProcess`), because the packaged binary's run-as-node fuse is off.
 
 **The grant**: `capabilities.sql: ["v_usage_v1"]` on the plugin manifest (`unservableGrants` refuses an unpublished view as `sql:<name>`, and `reads: ["sql"]` as a bare read; `consentSummary` lists the `views`), and `sql` beside `reads` on a personal `manifest.json` until Phase A folds both into the one manifest's capability block.
-A personal panel runs `reads.subscribe("sql", { sql, params }, listener)`; a `server.ts` runs `await context.sql(sql, params)` over the views its manifest names at the time of the call; a frame runs `inf.subscribe("sql", ...)` with its plugin's grant.
+A personal panel runs `reads.subscribe("sql", { sql, params }, listener)`; a `server.ts` runs `await context.sql(sql, params)` over the views its manifest names at the time of the call; a frame runs `gm.subscribe("sql", ...)` with its plugin's grant.
 The authoring guide is the seeded `usage` skill (`resources/personal-workspace/skills/usage/`), with `tests/fixtures/personal-skills/token-watch` as its fixture.
 The typed reads stay for now; retiring them, one at a time once their consumers read the views, is a follow-up.
 
 ### Agents' queries
 
-The first mate and crewmates count, group and join across the record with `heygm-task-axi sql --query "<one SELECT>" [--param <value> ...] [--out <file>]` (`src/core/pi/sqlTool.ts`, `src/core/sql/agentSql.ts`).
-It is a command only, never a typed tool: every crewmate but an unsafe data reader holds it, and the first mate where its seat serves commands.
-A query reads every published view but `v_feed_v1`, which holds the captain's recent words to the first mate (`SQL_AGENT_VIEWS`, `src/shared/sql.ts`), each by its plain name.
+The GM and helpers count, group and join across the record with `heygm-task-axi sql --query "<one SELECT>" [--param <value> ...] [--out <file>]` (`src/core/pi/sqlTool.ts`, `src/core/sql/agentSql.ts`).
+It is a command only, never a typed tool: every helper but an unsafe data reader holds it, and the GM where its seat serves commands.
+A query reads every published view but `v_feed_v1`, which holds the person's recent words to the GM (`SQL_AGENT_VIEWS`, `src/shared/sql.ts`), each by its plain name.
 Concise help names the views, and `--help --full` gives their columns.
 A refusal of a view names the views a query may read, and a refusal of a column names the columns of each view the query's text names (`SqlEngine.refusalFor`).
 A `--param` that reads as a plain number with no leading zero binds as a number, any other as text.
@@ -490,31 +490,31 @@ The caps are the panels' own: 4 KB of SQL, 32 params, 2,000 rows and 256 KB.
 
 **The agents' form of the views.**
 The agents' process makes each view again as a `TEMP` view of the same name, with every value drawn from an unsafe data reader's words, or from a title one wrote, read as `(reader words: read <KEY> by key)` (`agentViewSql`, `src/core/storage/views.ts`; `docs/agents-reach.md`, "An unsafe data reader").
-A reader's every timeline text goes, and so does a line on another task's timeline that points at a held task, such as a follow-up's filing note quoting the reader's why, a move naming a held parent's title, or the captain's message typed under a reader's card (a held task's card, or an automation run's card, which may draw one in a row), whose saved text carries the card's pointed-at excerpts and settings' labels; on a task whose title a reader wrote (`readerWroteTitle`) its title, goal and branch go, and so does a timeline line naming that title; a link line naming such a task goes wherever it shows.
-On a reader's own card, and on every automation run's card, held whole since an answered row leaves its body while its answers and thread keep that row's words, its title, closing action and that action's label, each answer's question, value and label, and every thread line go, the captain's too, since a captain's line ends with the card's settings; on a card of a task whose title a reader wrote, each of those that names the title goes.
+A reader's every timeline text goes, and so does a line on another task's timeline that points at a held task, such as a follow-up's filing note quoting the reader's why, a move naming a held parent's title, or the person's message typed under a reader's card (a held task's card, or an automation run's card, which may draw one in a row), whose saved text carries the card's pointed-at excerpts and settings' labels; on a task whose title a reader wrote (`readerWroteTitle`) its title, goal and branch go, and so does a timeline line naming that title; a link line naming such a task goes wherever it shows.
+On a reader's own card, and on every automation run's card, held whole since an answered row leaves its body while its answers and thread keep that row's words, its title, closing action and that action's label, each answer's question, value and label, and every thread line go, the person's too, since a person's line ends with the card's settings; on a card of a task whose title a reader wrote, each of those that names the title goes.
 Only a dismissal (`close`) stays: `host:<id>` names the author's action.
-A captain message goes when it attached to a reader's task, was typed under a held task's card or a run card (`typed_card_id`, the rule its ask line on the timeline reads), or names a title a reader wrote, since its stored text carries the card's excerpts and settings.
-The captain's written-in words stay.
+A person message goes when it attached to a reader's task, was typed under a held task's card or a run card (`typed_card_id`, the rule its ask line on the timeline reads), or names a title a reader wrote, since its stored text carries the card's excerpts and settings.
+The person's written-in words stay.
 A held card of no task, such as a run card, reads `(reader words: read card <id> by id)`, the card read that marks its words.
 Its rows still count.
-The core works out the tasks to hold as it sends each query (`TaskGraph.readerHeld`), with a mark of the record it read them from (`agentHeldMark`: the readers, the newest link and the newest timeline line), and the view reads them through the SQL function `fm_reader_hold`.
+The core works out the tasks to hold as it sends each query (`TaskGraph.readerHeld`), with a mark of the record it read them from (`agentHeldMark`: the readers, the newest link and the newest timeline line), and the view reads them through the SQL function `gm_reader_hold`.
 The process reads the mark again in the same read as the query; when it moved, such as a follow-up a reader filed in between, the core works the holds out again once, and a second move answers a refusal to run the query again.
 The name proof's scratch database holds the agents' views as `TEMP` tables, so `main.v_tasks_v1`, the view as stored, is refused.
 
 **The answer.**
 A TOON table: `columns`, `row_count`, `elapsed_ms`, `engine_cut` and `rows`, at most 8,000 characters cut at a whole row, each cell at most 300 characters with its full length named (`src/core/sql/agentSqlAnswers.ts`).
-A cut answer names `shown_rows`, and its help names GROUP BY, LIMIT with OFFSET and, for a crewmate, `--out`.
-A crewmate's `--out <file>` writes every row the engine answered as JSON lines to a file inside its working copy or temporary folder, and answers the path, row count and bytes; the path is checked as written and at its folder's real place, and a link at the path is refused.
-The first mate has no `--out`: it counts in SQL or asks a crewmate for an export.
+A cut answer names `shown_rows`, and its help names GROUP BY, LIMIT with OFFSET and, for a helper, `--out`.
+A helper's `--out <file>` writes every row the engine answered as JSON lines to a file inside its working copy or temporary folder, and answers the path, row count and bytes; the path is checked as written and at its folder's real place, and a link at the path is refused.
+The GM has no `--out`: it counts in SQL or asks a helper for an export.
 
-**On a computer that runs work** the crewmate asks the home over `inf:work:sql` (contract change `agent-sql`), and writes an `--out` file there itself; a home whose contract lacks the change answers that it cannot run queries yet.
+**On a computer that runs work** the helper asks the home over `gm:work:sql` (contract change `agent-sql`), and writes an `--out` file there itself; a home whose contract lacks the change answers that it cannot run queries yet.
 
-## A card's reads (INF-5531, INF-16652)
+## A card's reads
 
-A crewmate's card and the first mate's read live app data through the same interface a custom panel uses: the read catalog, the executor and bridge v2's `inf.subscribe`, with no verb of its own.
+A helper's card and the GM's read live app data through the same interface a custom panel uses: the read catalog, the executor and bridge v2's `gm.subscribe`, with no verb of its own.
 Its author names what the body's script may read in `emit_card`'s `reads` (names from a custom panel's list, `PANEL_READ_NAMES`) and `sql` (published views, as a panel manifest's `sql` names them).
 The home checks both when the card is emitted (`cardReadsOf` in `src/core/pi/cardTool.ts`) and refuses a name outside those lists in words that name what to drop; `buildEmittedCard` keeps only names this home lists, so a card a newer computer that runs work sent keeps what this home can grant.
-The first mate's schema describes the two in a few words, since they count in its fixed context; its refusals name the lists.
+The GM's schema describes the two in a few words, since they count in its fixed context; its refusals name the lists.
 The host's own cards declare none.
 The card keeps both on its row (`cards.live_reads_json`), and a revision passes them again, as it passes its actions.
 A write on someone else's card passes neither: it is refused naming the card's own, which stay (`docs/card-threads.md`, "Shared cards").
@@ -528,27 +528,27 @@ The security review is `docs/live-prototype-security.md`, "Live reads on a card"
 ## The one plugin vehicle (Phase A)
 
 
-| | The app's own (Tasks, Activity) | The captain's own | Added from elsewhere |
+| | The app's own (Tasks, Activity) | The person's own | Added from elsewhere |
 |---|---|---|---|
-| comes from | the app bundle, as lib files | `userData/fleet/personal/<id>`, written by a crewmate | `userData/plugins/<id>`, pinned at install |
+| comes from | the app bundle, as lib files | `userData/fleet/personal/<id>`, written by a helper | `userData/plugins/<id>`, pinned at install |
 | where it runs | the frame realm | the frame realm; its `server.ts` in a process of its own | the frame realm |
-| data | declared reads | declared reads, views, integrations, its store slice, its own `server.ts` | the reads, views, integrations and store slice the captain agreed to; no server |
-| can it act? | the host's own gestures (`open`, `point`) and view state | its server's actions, its cards on the stack, pointing, and its moves | its cards on the stack, pointing, and the moves the captain agreed to, nothing else |
+| data | declared reads | declared reads, views, integrations, its store slice, its own `server.ts` | the reads, views, integrations and store slice the person agreed to; no server |
+| can it act? | the host's own gestures (`open`, `point`) and view state | its server's actions, its cards on the stack, pointing, and its moves | its cards on the stack, pointing, and the moves the person agreed to, nothing else |
 | chrome | no attribution | no attribution, and the host's status mark | the plugin's name |
 | control | `personalize` moves or hides it | the switch, safe mode, `personalize remove` | consent, the switch, safe mode, `personalize remove` |
 
 **One manifest** (items 1 and 5; PR 326): the personal `manifest.json` is the plugin manifest (`personalManifestSchema`); its capability keys `reads`, `sql`, `integrations`, `storage`, `moves` and `actions` are the grant block `manifestCapabilities` reads, and the retired `net` and `secrets` are refused for every source.
 The host stamps `source` (`yours` | `installed`) from the root it found the plugin in.
-`personalPlugins.ts` registers both sources from one snapshot through `registerPlugin`, the captain's own unattributed and an added one by the plugin's name, with the grants it is served.
+`personalPlugins.ts` registers both sources from one snapshot through `registerPlugin`, the person's own unattributed and an added one by the plugin's name, with the grants it is served.
 
 **Two roots, one scan** (item 2): `PersonalExtensions` scans `userData/plugins/<id>` from the `plugins` table (migration 43, `PluginRecords` its one writer: id, source, pinned version, installed-at, the consented capabilities).
-An added plugin is served only what the captain consented to: a tree on disk asking for anything else, or holding a `server.ts`, mounts nothing, with the reason named.
+An added plugin is served only what the person consented to: a tree on disk asking for anything else, or holding a `server.ts`, mounts nothing, with the reason named.
 A third root holds the panels of the runbooks that are on (`docs/runbooks.md`, "Panels"), checked the same way by `src/core/personal/framedPanels.ts`; an id either root above holds stays theirs, and the runbook's panel is named in the snapshot's `refused` list, which the window lists among its refused panels.
-The same root holds the panels of a project's own `.heygm/panels/` folder and of the project runbooks the captain added (`docs/project-files.md`, "Panels"), each served from its kept copy only the grants agreed on its add card (`FramedGrants` `{ within }`): a kept copy asking for more is refused, never widened.
-Their shown id joins the folder's name and a mark of their repository and path there, and their store slice is keyed by repository and folder, so neither clashes with another root's; the snapshot names their `project`, and `asksMore` when a newer version waits for the captain's Allow (`inf:plugins:allow`).
+The same root holds the panels of a project's own `.heygm/panels/` folder and of the project runbooks the person added (`docs/project-files.md`, "Panels"), each served from its kept copy only the grants agreed on its add card (`FramedGrants` `{ within }`): a kept copy asking for more is refused, never widened.
+Their shown id joins the folder's name and a mark of their repository and path there, and their store slice is keyed by repository and folder, so neither clashes with another root's; the snapshot names their `project`, and `asksMore` when a newer version waits for the person's Allow (`gm:plugins:allow`).
 
 **Install by talking** (item 3):
-`install_plugin` (the first mate's 25th tool) -> `PluginInstaller` (`src/core/plugins/`):
+`install_plugin` (the GM's 25th tool) -> `PluginInstaller` (`src/core/plugins/`):
 fetch as plain files (npm `pack --ignore-scripts`,
 git with hooks off,
 a folder,
@@ -565,7 +565,7 @@ whose `checkPluginTree` is the same check the scan runs (the manifest,
 no server code,
 the tidy-up's refusals,
 a compile for the frame realm) -> one host consent card (`card-plugin-<id>`,
-host ops `add-plugin` / `decline-plugin` only the captain's click on card chrome,
+host ops `add-plugin` / `decline-plugin` only the person's click on card chrome,
 or their spoken yes on a call,
 runs;
 only Don't add declines,
@@ -580,39 +580,39 @@ An added panel's update asks again only on a capability diff, while every runboo
 
 ### The frame realm (item 4)
 
-Every panel runs in a sandboxed frame - the app's own, the captain's own and one added from elsewhere - and the frame needs what the app's window would give a panel in-process.
+Every panel runs in a sandboxed frame - the app's own, the person's own and one added from elsewhere - and the frame needs what the app's window would give a panel in-process.
 Four pieces:
 
 - **The lib** (`scripts/frame-lib.ts`, run by the main build): React, the JSX runtimes, `@heygm/ui` (the design barrel, `src/renderer/src/design/index.ts`), the runtime, and the app's own panel modules, built as ES modules into `out/frame-lib/`.
-  Every file's SHA-256 is baked into the main bundle (`virtual:fm-frame-lib`, read by `src/main/frames/frameLibFiles.ts`).
+  Every file's SHA-256 is baked into the main bundle (`virtual:gm-frame-lib`, read by `src/main/frames/frameLibFiles.ts`).
   The shell serves `app-frame://lib/<file>` only for a pinned name whose bytes still match its pin (`frameProtocol.ts`); nothing else exists under the host.
   It is a production build in dev too, and a change to it needs the app restarted.
   The app's own file viewer is built beside it into `viewer/` (`buildFileViewer`): its entry, `src/renderer/src/frameRealm/viewer/view.ts`, and PDF.js, pinned the same way and loaded by no panel; a view of a card's file mounts at a host of its own, `app-frame://view-<32 hex>/`, under a policy that admits only `app-frame://lib/viewer/` and its one file (`fileViewerCsp`; `docs/live-prototype-security.md`, "The file viewer's frame").
-- **The mount** (`FrameMountRegistry.mountPanel`, `inf:frames:mount` with `kind: "panel"`, `PROTOCOL_VERSION` 1.31.0): a document at a host of its own, `app-frame://panel-<random id>/` - its own site, so its own renderer process, like a scripted card.
-  For an added panel or one of the captain's own the shell asks the first mate for the compiled graph's files (`inf:plugins:files`, answered through `PersonalExtensions.framePanelDir`: only a panel of that source it serves right now, at exactly that version, and a crewmate's draft only when the mount asks for the draft), and serves exactly those bytes under the mount's host.
-  The first mate reads the `.mjs` files once where they are and sends them with the version of the app they were built for, naming no folder, so a window on its own computer, one opened beside a command and one on another computer mount from the same answer (`docs/view.md`, "Panels in every window").
-  The files import the panel library of the version they were built for: a window on another version of the app than the first mate's asks the first mate for that library (`inf:plugins:library`), holds it in memory only if every file matches the pin the answer names, one copy per version while a mount draws from it, and serves it at that version's own host, `app-frame://lib-<16 hex of the version's SHA-256>/` (`frameLibVersionHost`); without it the mount answers `other-version` (`docs/view.md`, "Panels in every window").
-  A panel mount the shell refuses answers a typed reason instead of a mount (`PANEL_MOUNT_REFUSALS`: `other-version`, `first-mate-out-of-reach`, `not-served-now`, `too-large`, `no-entry`, `too-many-open`), which the window words from its catalog; a mount this build cannot assemble at all, such as one without its panel library, rejects, and the window shows its one line for an unexpected failure (`docs/view.md`, "A panel that cannot open").
-  A phone, which never carries the first mate's build, asks for that library the same way (`docs/view.md`, "Panels on the phone").
+- **The mount** (`FrameMountRegistry.mountPanel`, `gm:frames:mount` with `kind: "panel"`, `PROTOCOL_VERSION` 1.31.0): a document at a host of its own, `app-frame://panel-<random id>/` - its own site, so its own renderer process, like a scripted card.
+  For an added panel or one of the person's own the shell asks the GM for the compiled graph's files (`gm:plugins:files`, answered through `PersonalExtensions.framePanelDir`: only a panel of that source it serves right now, at exactly that version, and a helper's draft only when the mount asks for the draft), and serves exactly those bytes under the mount's host.
+  The GM reads the `.mjs` files once where they are and sends them with the version of the app they were built for, naming no folder, so a window on its own computer, one opened beside a command and one on another computer mount from the same answer (`docs/view.md`, "Panels in every window").
+  The files import the panel library of the version they were built for: a window on another version of the app than the GM's asks the GM for that library (`gm:plugins:library`), holds it in memory only if every file matches the pin the answer names, one copy per version while a mount draws from it, and serves it at that version's own host, `app-frame://lib-<16 hex of the version's SHA-256>/` (`frameLibVersionHost`); without it the mount answers `other-version` (`docs/view.md`, "Panels in every window").
+  A panel mount the shell refuses answers a typed reason instead of a mount (`PANEL_MOUNT_REFUSALS`: `other-version`, `gm-out-of-reach`, `not-served-now`, `too-large`, `no-entry`, `too-many-open`), which the window words from its catalog; a mount this build cannot assemble at all, such as one without its panel library, rejects, and the window shows its one line for an unexpected failure (`docs/view.md`, "A panel that cannot open").
+  A phone, which never carries the GM's build, asks for that library the same way (`docs/view.md`, "Panels on the phone").
   The document carries the bridge, an inline import map whose `integrity` pins every lib file and every one of the mount's files, a JSON config block, and one module script, the lib's `boot.mjs`.
   On another version's library the import map's `imports` also sends each `app-frame://lib/<file>` the panel's files may name to that file at the version host, one exact key per file: a single `app-frame://lib/` prefix key does not remap this scheme's URLs in Chromium.
   The `integrity` and the boot script then name the version host, and `app-frame://lib/` appears only as the import map's keys, which load nothing from it.
   Its policy is `panelFrameCsp` (`src/shared/plugins/containment.ts`): the frame policy with `script-src` = the bridge's hash, the import map's hash, the library's host (`app-frame://lib/`, or the version host) and `app-frame://panel-<id>/`.
-- **The runtime** (`src/renderer/src/frameRealm/`): `bootPanel` reads the config, imports the panel module, and renders it with `PanelProps` built over the bridge (`framePanelProps`): `reads.subscribe` is `inf.subscribe` (an undeclared read throws at the call, in the app window's words), `store` is the bridge's `store` verb, `invoke` is the host's `server.invoke` action for a panel with a `server.ts` (the captain's own; an added panel has none, so its `invoke` rejects), `theme` follows `inf.onTheme`.
+- **The runtime** (`src/renderer/src/frameRealm/`): `bootPanel` reads the config, imports the panel module, and renders it with `PanelProps` built over the bridge (`framePanelProps`): `reads.subscribe` is `gm.subscribe` (an undeclared read throws at the call, in the app window's words), `store` is the bridge's `store` verb, `invoke` is the host's `server.invoke` action for a panel with a `server.ts` (the person's own; an added panel has none, so its `invoke` rejects), `theme` follows `gm.onTheme`.
   A module that will not import or a render that throws shows the quiet line (`personal/panelBoundary.tsx`), and a panel's own page tells the host how its body fared (`panel.body`: drawn, or stopped and why), which is what `place_panel` reads back.
 - **The host side**: `FrameMount` given `panel` instead of `template`, with the panel stylesheet (`panelStylesheet()`: the tokens, the typefaces, and exactly the side panel body's context - not `FRAME_BASE_STYLE`, which dresses a card's bare markup).
-  The controller binds the store verb to the mount's extension id (`FrameMountSpec.store`, a crewmate's draft to its draft slice) - the frame names a key, never whose slice - and an added panel declares only the card actions every panel has and receives only its header buttons' presses as view state ("A panel's cards" above).
+  The controller binds the store verb to the mount's extension id (`FrameMountSpec.store`, a helper's draft to its draft slice) - the frame names a key, never whose slice - and an added panel declares only the card actions every panel has and receives only its header buttons' presses as view state ("A panel's cards" above).
   Its watchdog is armed: a panel whose page is showing and leaves four pings unanswered is torn down and mounted again on its own once per start; a second stop after that start shows "This panel stopped responding." with a Retry, and its header says that instead of the counts the page last sent.
-  A start is the first mount, a Retry, or a page mounted again on its own that then answered four pings in a row, as many as a stop misses (`onSteady`, INF-3798): a reload that worked earns a later stop its own reload, while a page that stops again at once is left to Retry.
+  A start is the first mount, a Retry, or a page mounted again on its own that then answered four pings in a row, as many as a stop misses (`onSteady`): a reload that worked earns a later stop its own reload, while a page that stops again at once is left to Retry.
   A collapsed panel, one off its rail, a panel on a rail while the rails are folded away under a wide card, the expanded message box or Settings (`railsFolded()`, `src/renderer/src/app/shellLayout.ts`), or any frame while the window is hidden is not stopped for missed pings, so it keeps refreshing when it can run again: Windows runs a hidden frame's renderer at idle priority, which a busy computer gives no time (`frameWatchPaused`, `tests/browser/panel-watchdog-folded-rails.test.ts`).
-  Every message between the window and a frame passes through the main process, so each tick also asks the main process (`inf:frames:alive`); a tick whose question it has not answered counts against no frame, and a pause of the app's own main process never stops a page (INF-935).
-  A ping goes out before its tick's question and is judged by the answer to the next tick's question, so the page's answer, sent as the ping arrived, has already passed through the main process: a main process that stalls again moments after each answer cannot make a healthy page miss (INF-3798).
+  Every message between the window and a frame passes through the main process, so each tick also asks the main process (`gm:frames:alive`); a tick whose question it has not answered counts against no frame, and a pause of the app's own main process never stops a page.
+  A ping goes out before its tick's question and is judged by the answer to the next tick's question, so the page's answer, sent as the ping arrived, has already passed through the main process: a main process that stalls again moments after each answer cannot make a healthy page miss.
   A stop therefore comes at most `FRAME_WATCHDOG_STOP_INTERVALS` ticks after a page stops answering.
   A page being loaded waits on the main process at every step, so a tick it has not answered starts that page's window to be born again.
   The bridge reports a body's exact height, and a panel mount takes it unrounded, so it lays out exactly as the panel's own content does.
 
 The compiler points every panel's host imports at `app-frame://lib/<file>`; the allowlist is the same for every source.
-`FramedPanelBody` is that frame for every panel; what the host knows about the captain's own that its code cannot say, such as background work it stopped, is the status mark beside the title (`FramedPanelStatus`; `docs/personal-panels.md`, "The status mark"), never a line above the frame.
+`FramedPanelBody` is that frame for every panel; what the host knows about the person's own that its code cannot say, such as background work it stopped, is the status mark beside the title (`FramedPanelStatus`; `docs/personal-panels.md`, "The status mark"), never a line above the frame.
 `capture_panel` photographs a framed panel by reading each frame's own markup and CSS inside that frame and setting it back as a script-free `srcdoc` frame in the hidden capture document (`src/main/host/panelCapture.ts`).
 
 The evidence: `tests/e2e/installed-panels.spec.ts` (an added panel drawn in its frame from its consented view), `tests/e2e/installed-panel-containment.spec.ts` (a hostile panel refused at every way out, and a runaway one torn down while its sibling draws), and `docs/live-prototype-security.md` ("The frame realm") for the review.
@@ -624,11 +624,11 @@ Since piece 7 of a panel's cards they are ordinary panel folders with no binding
 F6 (`docs/keyboard.md`, "Parts of the window") asks a panel for focus in its body through `railStore.askBodyFocus`: once the document is born, the host gives the panel's frame focus and the panel hears it on `asks.onFocus`, and Tasks and Activity put focus on their list; an ask a document was born with is never a new one.
 Their templates (`now.html`, `now.frame.js`, `activity.html`, `activity.frame.js`) are retired; Observe and the task record stay templates.
 
-## A panel's cards (FI3-1014)
+## A panel's cards
 
-The captain's words that started it: "a generic facility for plugins to render a card in the main card stack. ideally, this kanban board should be able to be fully migrated to the generic facility once it's done".
-The captain's approved plan (FI3-1014) builds one way for any panel, whoever made it, to put up any number of cards on the main stack, in seven pieces that merged in order (each below); in piece 7 the task board moved onto them.
-The plan's answers: moving tasks is asked for once and agreed when the panel is added, a collapsed panel says what it holds from its own code in a page kept running, and a panel may put up a card without the captain's click, behind the card the captain is reading, marked new.
+The person's words that started it: "a generic facility for plugins to render a card in the main card stack. ideally, this kanban board should be able to be fully migrated to the generic facility once it's done".
+The person's approved plan builds one way for any panel, whoever made it, to put up any number of cards on the main stack, in seven pieces that merged in order (each below); in piece 7 the task board moved onto them.
+The plan's answers: moving tasks is asked for once and agreed when the panel is added, a collapsed panel says what it holds from its own code in a page kept running, and a panel may put up a card without the person's click, behind the card the person is reading, marked new.
 
 **One call.**
 `PanelProps.cards.emit({ id?, view, title, width?, height?, data? })` puts a card up and answers its id (`src/shared/personal/contracts.ts`); an open id is revised in place, its view hearing the new data, and `cards.close(id)` and `cards.open()` complete it.
@@ -646,12 +646,12 @@ A command that `asks` names an ask of the panel's own with no button, and is pus
 An ask says how it came, `click` or `key` (`asks.subscribe((button, via) => ...)`): the Tasks panel's search opens and closes on a click and opens with the caret in it on Find a task.
 The panel's page and its cards read the keys its commands have now as `PanelProps.keys`, by command id, so a control that does what a command does names its key: `<Button {...keys.find}>` (`docs/keyboard.md`, "A panel's commands").
 Each also marks the control with its command (`data-key-command`), so a mouse click on it shows the command's key at the bottom of the window (`docs/keyboard.md`, "The key reminder"); a control that draws the key itself passes the mark on beside `aria-keyshortcuts`.
-A name that points at nothing the folder has is the panel's error: the captain's own panel draws without its cards, buttons and commands, and one from elsewhere is refused at install (`panelCardsProblem`).
+A name that points at nothing the folder has is the panel's error: the person's own panel draws without its cards, buttons and commands, and one from elsewhere is refused at install (`panelCardsProblem`).
 `api` names the panel API a folder is written for; this app serves 1, and a folder naming another mounts nothing.
 
 **On the stack.**
 A card is a shell-held entry, `OpenRecord`'s `{ panelCard: { panel, id, view, title, width, data } }` (`src/renderer/src/app/stack.ts`), any number per panel, never saved.
-From the captain's own click or key - the app's header button or command, or inside the panel or a card - it comes to the front; otherwise it waits behind the entry the captain is reading, marked new (`emitPanelCard`).
+From the person's own click or key - the app's header button or command, or inside the panel or a card - it comes to the front; otherwise it waits behind the entry the person is reading, marked new (`emitPanelCard`).
 That is the panel's frame holding the window's focus (`framePanelCardAction`, `frameHoldsFocus`); a header button or command is the window's own gesture (`windowPanelCards`, `windowGesture`).
 The stage draws `PanelCardView`: the app's one row of chrome - the title, an added panel's maker's name, Hide - and the panel binding's `CardBody` under it.
 A card runs where its panel runs, in a frame of its own (`framedCardBody`, a `kind: "panel"` mount whose `panel.view` names the card view - the module `cards/<view>.mjs` beside `panel.mjs` - and whose config carries the card's id; its data rides view state).
@@ -659,18 +659,18 @@ Only the shown card runs a page: the stage prepares no held entry, so waiting ca
 Hide or an Escape nothing in the card used hides it (the bridge's `escape`), F6 lands on it and gives the card's page focus (`enterCard`), and a panel that leaves the core's snapshot - removed, or every panel taken back by the switch or safe mode - takes its cards with it (`PersonalPlugins.closeCards`).
 
 **What the frame realm gained.**
-A frame's action is now answered with its handler's plain data (`FrameController`; the bridge already resolved `inf.action` with the response's `result`, so its script and its hash are unchanged).
-Every panel mount declares only the actions its grants allow (`framePanelActions`, `plugins/panelActions.ts`): the three card actions, `card.keep` on a card's own page, `point.*` for one that reads `tasks.board`, `tasks.run` and `tasks.pin` for one the captain agreed may move the captain's tasks, `rail.*` on the panel's own page, `keys.clicked` on every page but a crewmate's draft (`docs/keyboard.md`, "The key reminder"), and for the captain's own panels `panel.body` on that page, `server.invoke` (its value at most a store value's size, 256 KiB) and `files.show` on every page but a draft's, which opens a file its server kept in the app's viewer on the captain's own click or key (`docs/personal-panels.md`, "Files a panel shows").
-A page drawn for a crewmate's build is declared the same actions but `keys.clicked`, bound apart: its draft's rail copy and store slice, cards that reach no stack, and no click or key of the captain's.
-Its view state carries the presses of its header buttons, counted, with how the latest came and the letters typed after it while its page was being born, and F6's focus asks, counted, so the runtime hears only an ask made after the document was born, counted from `inf.birthState`, and the view, whether it is collapsed, the keys its commands have now, and a card's data, revision and kept place (`frameRealm/panelProps.ts`).
+A frame's action is now answered with its handler's plain data (`FrameController`; the bridge already resolved `gm.action` with the response's `result`, so its script and its hash are unchanged).
+Every panel mount declares only the actions its grants allow (`framePanelActions`, `plugins/panelActions.ts`): the three card actions, `card.keep` on a card's own page, `point.*` for one that reads `tasks.board`, `tasks.run` and `tasks.pin` for one the person agreed may move the person's tasks, `rail.*` on the panel's own page, `keys.clicked` on every page but a helper's draft (`docs/keyboard.md`, "The key reminder"), and for the person's own panels `panel.body` on that page, `server.invoke` (its value at most a store value's size, 256 KiB) and `files.show` on every page but a draft's, which opens a file its server kept in the app's viewer on the person's own click or key (`docs/personal-panels.md`, "Files a panel shows").
+A page drawn for a helper's build is declared the same actions but `keys.clicked`, bound apart: its draft's rail copy and store slice, cards that reach no stack, and no click or key of the person's.
+Its view state carries the presses of its header buttons, counted, with how the latest came and the letters typed after it while its page was being born, and F6's focus asks, counted, so the runtime hears only an ask made after the document was born, counted from `gm.birthState`, and the view, whether it is collapsed, the keys its commands have now, and a card's data, revision and kept place (`frameRealm/panelProps.ts`).
 
 **Its commands are the window's.**
 A panel's commands are `panel:<panel>/<command>` (docs/keyboard.md, "A panel's commands"), installed with the catalog's in the order the panels were added, each suggested key given only where nothing else uses it.
-The app's own Tasks keeps ⌘B and ⇧⌘F that way (`panel:now/board`, `panel:now/find`), because the app adds it before any other panel, and keys the captain saved under the commands it had before, `tasks.*`, are read as these (`RETIRED_COMMANDS` in `src/shared/keymap.ts`).
+The app's own Tasks keeps ⌘B and ⇧⌘F that way (`panel:now/board`, `panel:now/find`), because the app adds it before any other panel, and keys the person saved under the commands it had before, `tasks.*`, are read as these (`RETIRED_COMMANDS` in `src/shared/keymap.ts`).
 
 ### Each card's kept place (piece 2)
 
-Only the shown card runs a page, so a card the captain pages away from is born again when the captain pages back.
+Only the shown card runs a page, so a card the person pages away from is born again when the person pages back.
 `PanelProps.card.keep(value)` keeps the card's place - its scroll, a tab, its Find - on its stack entry (`PanelCardEntry.kept`), at most 4,096 bytes of JSON (`PANEL_CARD_KEPT_MAX_BYTES`), until Hide takes the card away; a revision of the card keeps it.
 `card.kept` is what the card last kept, as its page was born: the value in the first view state the host pushes, which the runtime waits for before it draws a card (`firstState`).
 A later `keep` is for the next page, never a re-render of this one.
@@ -682,27 +682,27 @@ A panel that reads `tasks.board` gets `PanelProps.point` (`src/renderer/src/plug
 
 - `openTask(taskId)` opens a task as a Tasks row does: restore put-aside cards, then show its waiting decision, deferred action, newest showable card or record (`openTask` in `plugins/point/openTask.ts`).
 - `openRecord(taskId)` opens the task's record at the front even while a card waits for it, as the board's Open record does.
-- `peekTask({ taskId, box, part? } | null)` rests on a task: `part: "project"` rests on a task key's project part and opens the summary of the project the window reads for that task (#311), never one the page names; the box is in the page's own pixels, the host adds where the page's frame currently sits, and the crew summary opens beside the panel on its rail, as a Tasks row's does, or on the stack beside the box itself, as the task board's tiles' always have (`PanelPeek` in `plugins/point/taskPeek.ts`, drawn by `PeekSummary` as `[data-point-summary]`).
+- `peekTask({ taskId, box, part? } | null)` rests on a task: `part: "project"` rests on a task key's project part and opens the summary of the project the window reads for that task (#311), never one the page names; the box is in the page's own pixels, the host adds where the page's frame currently sits, and the studio summary opens beside the panel on its rail, as a Tasks row's does, or on the stack beside the box itself, as the task board's tiles' always have (`PanelPeek` in `plugins/point/taskPeek.ts`, drawn by `PeekSummary` as `[data-point-summary]`).
   A frame resizing after the page reports its row repositions the summary from those page coordinates, so a shorter row moving into Backlog keeps its hairline.
 - `showCard(cardId)` brings a task's waiting card forward, by the `waitingCardId` the read gave, and answers whether it came forward.
-- `aim(taskId | null)`, in a card view only, aims the captain's next message: while that card is the shown entry, `submit` sends its aim as the turn's task, as a shown record does (`PanelCardEntry.aim`).
-- `draft(text)` starts the captain's next message: one line of at most 500 characters at the head of the main message field, the keyboard there and the caret after it, what the captain had typed kept after it (`beginDraft`, as the Create panel slot starts one); nothing is sent until the captain sends it.
+- `aim(taskId | null)`, in a card view only, aims the person's next message: while that card is the shown entry, `submit` sends its aim as the turn's task, as a shown record does (`PanelCardEntry.aim`).
+- `draft(text)` starts the person's next message: one line of at most 500 characters at the head of the main message field, the keyboard there and the caret after it, what the person had typed kept after it (`beginDraft`, as the Create panel slot starts one); nothing is sent until the person sends it.
   It names nothing of the app's, so every panel has it, whatever it reads (`PANEL_DRAFT_ACTION`); it answers false while the message field is held, a recording for one.
   The Knowledge browser's Ask about this uses it (`docs/knowledge.md`).
-- `openSettings(section, item?)` opens Settings at a section this window offers, by its id, and hands that section `item`, at most 128 characters on one line, to show on arrival (the shell's `settingsItem`, which the section reads once and clears); it answers false for a section the window does not offer, a view's hidden sections and a section whose own gate is closed among them, and opens nothing then (`src/renderer/src/plugins/point/settingsPlace.ts`, the check the first mate's `show-settings` meets too).
-  The newest pointing wins: a call whose section check is still answering when a later pointing (a panel's, or the first mate's `show-task` or `show-settings`) begins, or whose panel's frame went meanwhile, answers false and leaves the window where it is (`beginPointing`).
-  Like `draft` it names nothing of the app's record, so every panel has it (`PANEL_OPEN_SETTINGS_ACTION`), and it counts only from the captain's own click or key.
+- `openSettings(section, item?)` opens Settings at a section this window offers, by its id, and hands that section `item`, at most 128 characters on one line, to show on arrival (the shell's `settingsItem`, which the section reads once and clears); it answers false for a section the window does not offer, a view's hidden sections and a section whose own gate is closed among them, and opens nothing then (`src/renderer/src/plugins/point/settingsPlace.ts`, the check the GM's `show-settings` meets too).
+  The newest pointing wins: a call whose section check is still answering when a later pointing (a panel's, or the GM's `show-task` or `show-settings`) begins, or whose panel's frame went meanwhile, answers false and leaves the window where it is (`beginPointing`).
+  Like `draft` it names nothing of the app's record, so every panel has it (`PANEL_OPEN_SETTINGS_ACTION`), and it counts only from the person's own click or key.
   The Automation panel's rows use it to open a rule's page, and its header's Open Automation, an ask, to open the full list (`docs/automation.md`).
   The sections that read an `item`: Projects opens a project's page by the project's id or key or a repository's id, Devices chooses a computer's row by its id, Secrets opens Manage on a page (`decisions`, `phone`, `history` or `copy`), Integrations focuses the HeyGM command's switch for `inbox`, and Automation opens a rule's page by its id or a kept job by `kept:<id>`.
   Any section also takes a row the shared list of places names (`src/shared/settingsPlaces.ts`), such as `notifications` in General: Settings lands on that row, in view, its control ringed and the row marked until focus leaves it (`src/renderer/src/settings/settingsLanding.ts`), or says in one line that this computer has no such setting.
-  An item only chooses and shows; every control there stays the captain's, and the first mate's hand-over cards and `show-settings` name the same items (`docs/primitives/app-actions.md`).
-  On the phone both `draft` and `openSettings` work the same way from the captain's own tap, over the phone's own message box and Settings (`docs/ios.md`, "Panels").
+  An item only chooses and shows; every control there stays the person's, and the GM's hand-over cards and `show-settings` name the same items (`docs/primitives/app-actions.md`).
+  On the phone both `draft` and `openSettings` work the same way from the person's own tap, over the phone's own message box and Settings (`docs/ios.md`, "Panels").
 - `focusProject(projectId)` focuses the window on a project the board lists, or on every project with null: the same focus as the top bar's project pill, saved with this computer's layout (`docs/project-focus.md`).
-  It counts only from the captain's own click or key; the Tasks panel's and the board's project chips use it.
+  It counts only from the person's own click or key; the Tasks panel's and the board's project chips use it.
 
 The host checks every id against the board it presented (`boardOnScreen`): a task or a card the board does not list does nothing - except a closed task the panel's own `tasks.search` found, which it may open and point at, so a board's Find reaches done and dropped work.
-Opening, bringing forward, aiming, focusing a project and drafting move the captain's focus or the captain's words, so they count only from the captain's own click or key in that page - the window's own gesture for a panel of the captain's own (`windowGesture`), the frame holding the window's focus for one from elsewhere - and answer false otherwise; resting, and letting go of an aim with `aim(null)`, need no click.
-`PanelProps.view` is what the captain has open,
+Opening, bringing forward, aiming, focusing a project and drafting move the person's focus or the person's words, so they count only from the person's own click or key in that page - the window's own gesture for a panel of the person's own (`windowGesture`), the frame holding the window's focus for one from elsewhere - and answer false otherwise; resting, and letting go of an aim with `aim(null)`, need no click.
+`PanelProps.view` is what the person has open,
 pushed in for a panel that reads the board:
 `openTaskIds` (the records on the stack),
 `shownTaskId` (the task of the shown entry - a record,
@@ -712,55 +712,55 @@ or a card's aim),
 `litTaskId` (the task a rest anywhere in the window lights,
 or null;
 `plugins/point/litTask.ts`,
-`docs/crew-stage.md` "The lit task") and `focusedProjectId` (the project the window is focused on,
+`docs/studio-stage.md` "The lit task") and `focusedProjectId` (the project the window is focused on,
 or null for every project;
 `docs/project-focus.md`).
 A panel draws `litTaskId` as its own rest, without the summary: the Tasks panel marks the row `data-now-lit` and lights its blocker edges, the board marks the tile `data-board-lit`, and `PanelTaskKeyText` takes `litTaskId` and lights its keys of that task (`litTaskIn` lets a memoized row hand it on only where it writes that key).
-A card body's and a record's frame hears the same through the bridge's host-to-frame `lit` message, the key of the lit task or null, pushed only to a mount whose `taskKeys` name that key and again to every new document: the bridge sets `data-inf-lit` on each `[data-inf-key]` it split for that key, and on a lone `a[data-inf-task]` an author wrote, and the frame stylesheet draws it as the hover surface on the key's number part, or on that lone link.
+A card body's and a record's frame hears the same through the bridge's host-to-frame `lit` message, the key of the lit task or null, pushed only to a mount whose `taskKeys` name that key and again to every new document: the bridge sets `data-gm-lit` on each `[data-gm-key]` it split for that key, and on a lone `a[data-gm-task]` an author wrote, and the frame stylesheet draws it as the hover surface on the key's number part, or on that lone link.
 A panel that does not read the board gets an empty view, and its `point` throws at the call - every call but `draft`.
 
-A panel links the task keys its words write with the library's own pieces (FI3-1271; the design skill's core rule "Task keys"): `usePanelTaskKeys(reads, texts)` finds which keys name tasks from the panel's own `tasks.board` read, and from one exact `tasks.search` for a key the board does not list, and `PanelTaskKeyText` draws the words with each such key a `SplitTaskKey`, its project part and number part two links (#311) - a rest on either is `point.peekTask` with the part's box and `part`, a click or Enter on either is `point.openRecord`.
+A panel links the task keys its words write with the library's own pieces (the design skill's core rule "Task keys"): `usePanelTaskKeys(reads, texts)` finds which keys name tasks from the panel's own `tasks.board` read, and from one exact `tasks.search` for a key the board does not list, and `PanelTaskKeyText` draws the words with each such key a `SplitTaskKey`, its project part and number part two links (#311) - a rest on either is `point.peekTask` with the part's box and `part`, a click or Enter on either is `point.openRecord`.
 Activity links every key on its lines and the Knowledge browser the keys in its inspector, outside its rows; neither changes the shape of a read.
 
 ### Moving tasks (piece 4)
 
-The captain's answer on FI3-1014: "Asked for once, agreed when you add it, then each move on your click or key".
+The person's answer on an earlier task: "Asked for once, agreed when you add it, then each move on your click or key".
 `manifest.json` `"moves": true` is a capability like `reads` (`capabilitiesSchema.moves`, `PLUGIN_HOST_SUPPORT.moves`): the consent card of a panel from elsewhere says in its Moves row "Your tasks when you click: queue, start and drop", and under Full details "Your tasks, each only when you click or press a key in it.
 It can never merge or discard.", and an update that adds it asks again, because the canonical block differs.
-A panel with the grant gets `PanelProps.tasks.run(taskId, move, review?)` (`panelTasks.ts`): one of the lifecycle moves (`TASK_LIFECYCLE_OPS`), run through the task record's own `inf:task:run` and its write-time checks, answering `{ ok: true }` or the app's words with nothing written.
-A move counts only from the captain's click or key, gated as pointing is; one made otherwise answers "Only your own click or key in this panel moves a task.
+A panel with the grant gets `PanelProps.tasks.run(taskId, move, review?)` (`panelTasks.ts`): one of the lifecycle moves (`TASK_LIFECYCLE_OPS`), run through the task record's own `gm:task:run` and its write-time checks, answering `{ ok: true }` or the app's words with nothing written.
+A move counts only from the person's click or key, gated as pointing is; one made otherwise answers "Only your own click or key in this panel moves a task.
 Nothing was written."
-It lands on the task's record as the captain's, naming the panel: `inf:task:run` carries `{ panel: <title> }`, every history entry the move writes records it (`data.panel`), the record's Activity line says so ("From the Task desk panel.", `condenseActivity`), and the first mate's context names it ("from the Task desk panel").
+It lands on the task's record as the person's, naming the panel: `gm:task:run` carries `{ panel: <title> }`, every history entry the move writes records it (`data.panel`), the record's Activity line says so ("From the Task desk panel.", `condenseActivity`), and the GM's context names it ("from the Task desk panel").
 The app's own panels name none, as they carry no maker's name: their moves read as the record's own buttons' do (`panelTasks`'s `own`).
-The same grant gives `PanelProps.tasks.pin(taskId, pinned)` (INF-3127): it pins or unpins the task at the top of the Tasks panel through `inf:task:pin`, a fact on the task rather than a move, gated as a move is and naming the panel on the task's timeline line (`data.panel`) the same way.
+The same grant gives `PanelProps.tasks.pin(taskId, pinned)`: it pins or unpins the task at the top of the Tasks panel through `gm:task:pin`, a fact on the task rather than a move, gated as a move is and naming the panel on the task's timeline line (`data.panel`) the same way.
 `tasks.detail` joins the panel reads with its `{ id }` argument (`reads.subscribe("tasks.detail", { id }, listener)`), so a never-started Drop task can send the `review` its `dropEffects` list.
 `tasks.search` joins them too, with its `{ query }` argument: the app's own search over every task, closed ones included, so a panel's Find lists done and dropped work the board no longer carries.
 Each live or dropped work row of the board says which lifecycle moves it allows now, and why not (`TaskView.moves`, `taskMovesOf` in `src/shared/taskMoves.ts`, from `recordBarOf` and the task service's queue guard), and whether its waiting card settles with a merge (`waitingCardMerges`); `presentTask` recomputes both when the stack shows another card for the task, or none.
 
 ### Changing settings
 
-A panel can change the captain's settings through the same lines the first mate uses: the action catalog (`ACTIONS`, `src/shared/actions.ts`; docs/primitives/app-actions.md).
+A panel can change the person's settings through the same lines the GM uses: the action catalog (`ACTIONS`, `src/shared/actions.ts`; docs/primitives/app-actions.md).
 `manifest.json` `"actions": ["theme", "window-size"]` names the catalog lines a panel may change, a grant like `moves` (`capabilitiesSchema.actions`, `PLUGIN_HOST_SUPPORT.actions`).
 The host serves only lines on its allowlist, `PANEL_CHANGES` (`src/shared/panelChanges.ts`), where every catalog line answers yes or gives an excuse from the catalog's closed set of grounds.
 The allowlist covers how the app looks and sounds and how work runs: projects, models, accounts and automations.
-It never covers a sign-in or key, an answer on a consent card, a deletion, or a move of the first mate's record; a manifest naming such a line is refused as an unservable grant (`actions:<name>`).
+It never covers a sign-in or key, an answer on a consent card, a deletion, or a move of the GM's record; a manifest naming such a line is refused as an unservable grant (`actions:<name>`).
 A line that both saves and removes, as your own ambient styles do, keeps only its save for a panel: the core refuses a panel's `remove` with "A panel never deletes anything of yours" (`panelChange.ts`).
-Some lines it covers widen how far the app goes on its own, and a panel granted them may change them on the captain's click: a project's `autonomy` (merging without asking) and `requireChecks`, the cost limit (including lifting it), and an automation's prompt, which runs as the captain's scheduled words.
+Some lines it covers widen how far the app goes on its own, and a panel granted them may change them on the person's click: a project's `autonomy` (merging without asking) and `requireChecks`, the cost limit (including lifting it), and an automation's prompt, which runs as the person's scheduled words.
 The approval card names each such setting, as it names every other.
-The consent card of a panel from elsewhere names each setting as its own value in a Changes row, worded in the captain's language, with the catalog names and the click qualifier under Full details; a runbook's add card gives each setting one line under its panel's name (`consentWords.ts`), and an update that adds one asks again, because the canonical block differs.
+The consent card of a panel from elsewhere names each setting as its own value in a Changes row, worded in the person's language, with the catalog names and the click qualifier under Full details; a runbook's add card gives each setting one line under its panel's name (`consentWords.ts`), and an update that adds one asks again, because the canonical block differs.
 An app panel, one a runbook ships with the app, holds the grant its own manifest's `actions` names with no consent card, since it ships with the app (`appPanelChangeGrant`, `src/core/personal/appPanelsServed.ts`); the core reads it while the runbook is on and the panel open, and the feed names the panel in its reader's language (docs/i18n.md, "Saved facts").
 The Batches panel is the first: it names `project-batch-control` and `project-batch-answer` (`docs/forge.md`, "Batch controls").
-A panel with the grant gets `PanelProps.settings.change(action, value)` (`panelSettings.ts`), whose value is the line's own value, as the first mate's `app_change` takes it.
-A change counts only while the captain's click or key is in the page: the panel's frame holds the window's focus, the same gate as a task move.
-The gate reads the window's page first and, when the page never names the panel's frame, asks where Chromium itself keeps focus (`frameHoldsFocus`, `inf:frames:focused`): after the shell put focus on a card's frame itself, such as closing command search back into it, the page goes on naming that card when the captain's click moves focus straight into the panel.
+A panel with the grant gets `PanelProps.settings.change(action, value)` (`panelSettings.ts`), whose value is the line's own value, as the GM's `app_change` takes it.
+A change counts only while the person's click or key is in the page: the panel's frame holds the window's focus, the same gate as a task move.
+The gate reads the window's page first and, when the page never names the panel's frame, asks where Chromium itself keeps focus (`frameHoldsFocus`, `gm:frames:focused`): after the shell put focus on a card's frame itself, such as closing command search back into it, the page goes on naming that card when the person's click moves focus straight into the panel.
 A change asked without it answers "Only your own click or key press in this panel changes a setting.
 Nothing was changed.", and nothing is written.
-Focus is the gate rather than a count of presses, because a frame's own script can send `pressed` itself, so while the captain's focus stays in the panel it may make more than one granted change.
-The core reads the grant again on every change (`inf:plugins:settings:change`, `src/core/personal/panelChange.ts`), builds the request with the first mate's own builder (`actionRequest`), and runs the line's channel as the captain, so Settings, the first mate and a panel change a setting the same way.
+Focus is the gate rather than a count of presses, because a frame's own script can send `pressed` itself, so while the person's focus stays in the panel it may make more than one granted change.
+The core reads the grant again on every change (`gm:plugins:settings:change`, `src/core/personal/panelChange.ts`), builds the request with the GM's own builder (`actionRequest`), and runs the line's channel as the person, so Settings, the GM and a panel change a setting the same way.
 Where a project's code lives and where it is pushed never change from a panel: its folder (`path`), its git address (`origin`) and whether new work goes to the original project or a fork (`contributionDestination`) stay on the app's exact-change card.
-The feed names the panel: "Captain, in the Look panel · Theme set to light" (`feedCaptainSetInPanel`), and a settled run from a panel never merges with one from Settings.
+The feed names the panel: "Person, in the Look panel · Theme set to light" (`feedPersonSetInPanel`), and a settled run from a panel never merges with one from Settings.
 The request has `reach` `views` (the `panel-settings-from-a-view` contract change), so a panel pressed in another computer's window changes settings too, and where each setting lives decides what happens (`panelChangePlace`, `src/shared/panelChangePlace.ts`, written out so the window's page needs no contract, and held by its test to the line's own change request).
-A setting that lives with the first mate, whose request has `reach` `views`, such as the Batches panel's Start now and Pause, runs as the captain on the first mate's computer, and the feed names the panel.
+A setting that lives with the GM, whose request has `reach` `views`, such as the Batches panel's Start now and Pause, runs as the person on the GM's computer, and the feed names the panel.
 A window's own setting (`WINDOW_CHANNELS`,
 `src/shared/windowAsks.ts`),
 such as the theme,
@@ -768,25 +768,25 @@ layout,
 update,
 dictation switch and key or local speech model,
 changes the window of the computer the press came from,
-asked over its connection as the first mate's `app_change` with `computer` asks it (`ViewWindows`;
+asked over its connection as the GM's `app_change` with `computer` asks it (`ViewWindows`;
 `docs/view.md`,
-"What the first mate asks of a window"),
+"What the GM asks of a window"),
 and the feed names that computer.
 Pressed on a phone, a window's own setting is refused in words saying it belongs to each computer's own window (`panelChangeOwnWindow`).
-HeyGM on iPhone and iPad hands a panel only the granted settings that live with the first mate, on the same two conditions, and its page checks each change the way a window's does (`pageSettings`, `src/renderer/src/plugins/panelSettingChange.ts`; `docs/ios.md`, "Panels").
-A setting that stays with the first mate's computer,
+HeyGM on iPhone and iPad hands a panel only the granted settings that live with the GM, on the same two conditions, and its page checks each change the way a window's does (`pageSettings`, `src/renderer/src/plugins/panelSettingChange.ts`; `docs/ios.md`, "Panels").
+A setting that stays with the GM's computer,
 whose request has `reach` `home`,
 such as start at login or the Dock,
 is refused from every other device before anything is read or written,
 in words naming where to change it (`panelChangeHomeOnly`).
-A window of another computer hands a panel the settings it may change there only once the first mate's computer lists `panel-settings-from-a-view` in its welcome (`ThisMac.panelSettings`) and the window may do more than read (`readOnly`), and leaves out those that stay with the first mate's computer (`viewPanelChanges`, `src/renderer/src/plugins/panelSettings.ts`); against an older first mate the panel draws with no `settings`, as before.
-The window also leaves out `dictation` and `voice-model` until the first mate lists `window-dictation`: an older first mate cannot ask the window to change them.
-The grant stays while the first mate's computer is out of reach, since it is part of the frame's config and dropping it would rebuild every granted panel on each drop and return; a press meanwhile answers at once in the words a card's button says while that computer is away, and is never sent later (`changeFrom`).
+A window of another computer hands a panel the settings it may change there only once the GM's computer lists `panel-settings-from-a-view` in its welcome (`ThisMac.panelSettings`) and the window may do more than read (`readOnly`), and leaves out those that stay with the GM's computer (`viewPanelChanges`, `src/renderer/src/plugins/panelSettings.ts`); against an older GM the panel draws with no `settings`, as before.
+The window also leaves out `dictation` and `voice-model` until the GM lists `window-dictation`: an older GM cannot ask the window to change them.
+The grant stays while the GM's computer is out of reach, since it is part of the frame's config and dropping it would rebuild every granted panel on each drop and return; a press meanwhile answers at once in the words a card's button says while that computer is away, and is never sent later (`changeFrom`).
 The app panel list a phone reads (`appPanelViewSchema`) carries each app panel's `actions`, so a view with no copy of this build knows the grant.
 
 ### A collapsed panel speaks for itself (piece 5)
 
-The captain chose "Its own code, in a page kept running while it is collapsed".
+The person chose "Its own code, in a page kept running while it is collapsed".
 Every panel of the one shape keeps its body mounted while its dock is collapsed (`SidePanelBinding.rail`, `SidePanelChrome` `keepBody`), so its page runs on until it is let go ("A panel let go" below), and `PanelProps.rail` (the panel itself, never a card view) carries `collapsed`, `kept` and four calls (`panelRail.ts`):
 
 - `rail.summarize(parts | null)`: at most four parts of at most 32 characters, drawn by the app in the collapsed header as its own chrome (`[data-panel-summary]`), a `strong` part in the primary color as the Tasks panel's waiting count is.
@@ -814,8 +814,8 @@ In a frame the four calls are actions (`PANEL_RAIL_ACTIONS`), and `collapsed` an
 
 ### A panel let go
 
-The captain's answer on the plan for less memory at rest: "Let it go after a minute: saves about 60 MB; reopening it waits for it to load".
-The captain's later answer on the plan to cut idle CPU and memory at rest moved it to 15 seconds: "After 15 seconds at rest: 107 MB less, sooner; hidden panels reload more".
+The person's answer on the plan for less memory at rest: "Let it go after a minute: saves about 60 MB; reopening it waits for it to load".
+The person's later answer on the plan to cut idle CPU and memory at rest moved it to 15 seconds: "After 15 seconds at rest: 107 MB less, sooner; hidden panels reload more".
 A side panel's page that is out of sight with its body kept - collapsed or folded while it speaks for itself, off its rail by its own code or the project focus, or gathered into More - for 15 seconds while the window is at rest (`PANEL_LET_GO_MS`; the rail's own `useAtRest(PANEL_LET_GO_MS)`, 15 seconds with no pointer move, key, scroll, focus or press in a card's frame) is let go, so a page out of sight goes 15 seconds after the window was last touched; the stage's prepared card keeps its own minute (`PREPARED_REST_MS`): `Rail.tsx` stops drawing its body, so its frame and its renderer process end, while its chrome and what its code last said stay (`usePanelLetGo`, `src/renderer/src/plugins/panelLetGo.ts`).
 Each panel that is born again keeps its own site and process (`docs/live-prototype-security.md`).
 The page is born again when the panel shows, when the window is touched, when one of the reads the page held live would deliver a value other than the last it drew, or when its own store slice changes: as the frame ends, `FrameMountSpec.onEnd` hands the reads it held (`FrameSubscriptions.liveReads`) and the extension whose store it was bound to, and the window watches the reads on the shared executor under the same grant (`watchReads`) and the store's changes (`watchStore`) until one moves.
@@ -846,26 +846,26 @@ The compiler admits a panel's own stylesheet as text: `import styles from "./boa
 
 Tasks and Activity are `src/panels/now/` and `src/panels/activity/`, each the folder a panel from elsewhere is: a `manifest.json`, a `panel.tsx`, card views under `cards/`, its own stylesheets, and files of its own, importing only React, `@heygm/ui`, its own files and `@heygm/contracts` for types.
 The task board is the Tasks panel's card `board` (`docs/task-board.md`), its header button and its commands the manifest's.
-No code of the app's names either: the app reads each folder's manifest once (`APP_PANEL_FOLDERS` in `src/shared/surfaces.ts`) for the rails' titles and places and the first mate's "your surfaces", and registers each as a side panel exactly as it registers a panel from elsewhere (`FramedPanelBody`, `framedCardBody`), served the reads and moves its manifest asks for, with one difference, a label: the app's own carry no maker's name.
+No code of the app's names either: the app reads each folder's manifest once (`APP_PANEL_FOLDERS` in `src/shared/surfaces.ts`) for the rails' titles and places and the GM's "your surfaces", and registers each as a side panel exactly as it registers a panel from elsewhere (`FramedPanelBody`, `framedCardBody`), served the reads and moves its manifest asks for, with one difference, a label: the app's own carry no maker's name.
 The main build compiles each folder with the panel compiler for the frame realm (`compileAppPanels` in `scripts/frame-lib.ts`, through Vite's `runnerImport`) into the lib as `builtin/<id>/panel.mjs` and `builtin/<id>/cards/<view>.mjs`, pinned like every lib file; a mount names one with `{ source: "builtin" }`.
 `src/core/personal/appPanels.test.ts` holds each folder to what a panel from elsewhere passes - its manifest parses, it compiles for the frame realm, every card, button and command it names is one it has, and the panel lint finds nothing - and to the list the app registers.
 `tests/e2e/tasks-from-elsewhere.spec.ts` adds the Tasks folder from elsewhere under another id and a maker's name, and runs the board's journey on it by keys, drag and menu.
 
 The panel API gained what the two needed, each generic: `tasks.search` as a panel read, `point.openRecord`, an ask's `via` and `asks.onFocus`, a card's `revision` and `height`, a command's `words`, header asks drawn only while expanded, wide cards that give way to the docks, closed tasks a panel's own search found as ones it may point at, and a panel's own words for why it is off its rail (each above).
-What a person does with them did not change (the captain, on FI3-1043: "I want all user-facing behaviors to stay unchanged, unless there's a very concrete reason we can't achieve it").
+What a person does with them did not change (the person, on an earlier task: "I want all user-facing behaviors to stay unchanged, unless there's a very concrete reason we can't achieve it").
 So the app's own panels read as the app: their commands are the window's own in command search and Keyboard settings (`PanelCommand.own`), their moves name no panel, and a card's summary sits beside the tile it rests on.
 The one change is the board's title row: the app draws Tasks and Hide for every panel's card, where it names who made a panel from elsewhere, so the board's count, chips and Find sit on its own row beneath.
 
 #### A folder that waits on a gate
 
 Knowledge, `src/panels/knowledge/`, is an app panel folder available in every build when Knowledge has something to show (`docs/knowledge.md`, "The browser"), and Automation, `src/panels/automation/`, one that exists only while a saved automation rule or a kept job does (`docs/automation.md`, "The Automation panel").
-Each entry in `APP_PANEL_FOLDERS` names the gate it waits on (`gate: "knowledge"`, open while the build keeps knowledge and has some to show; `gate: "automation"`, open while `automation.list` holds a rule or `automation.kept` a job), and nothing about them is special beyond that: the built-in plugin registers the ungated folders before the first render as before, and once the captain's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate, `firstmate-gated-<gate>` (`registerGatedPanels`, `startGatedPanels`, `gatedPluginId`), with its own reads as that plugin's grant, so one gate coming or going never remounts another's panel.
-For Knowledge the window asks `inf:knowledge:enabled`, again after each `knowledge_changed` and each project that comes or goes; for Automation it follows the `automation.list` and `automation.kept` reads, and an `unavailable` answer leaves the gate as it was.
+Each entry in `APP_PANEL_FOLDERS` names the gate it waits on (`gate: "knowledge"`, open while the build keeps knowledge and has some to show; `gate: "automation"`, open while `automation.list` holds a rule or `automation.kept` a job), and nothing about them is special beyond that: the built-in plugin registers the ungated folders before the first render as before, and once the person's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate, `gm-gated-<gate>` (`registerGatedPanels`, `startGatedPanels`, `gatedPluginId`), with its own reads as that plugin's grant, so one gate coming or going never remounts another's panel.
+For Knowledge the window asks `gm:knowledge:enabled`, again after each `knowledge_changed` and each project that comes or goes; for Automation it follows the `automation.list` and `automation.kept` reads, and an `unavailable` answer leaves the gate as it was.
 It takes a folder - its panel, cards and command - away when its gate shuts.
-Registered after the captain's own panels, a gated folder takes no suggested key from a panel added before it and takes its place on its rail however many panels the rail already holds; where its gate is shut - or, for Knowledge, on a view of a first mate too old to answer its question (`devicesNeedUpdateThere`) - it registers no panel, card or command.
-A home window asks Knowledge's question again on each resync, and every window asks it again each time its link comes back: a welcome after a drop (`thisMac`'s `linkBack`, which a view counts even when a short drop kept it in reach) or a view's first mate coming back in reach (`linkCameBack`, `src/renderer/src/devices/viewWords.ts`), since an ask made before the first mate answers or while it is away is refused.
+Registered after the person's own panels, a gated folder takes no suggested key from a panel added before it and takes its place on its rail however many panels the rail already holds; where its gate is shut - or, for Knowledge, on a view of a GM too old to answer its question (`devicesNeedUpdateThere`) - it registers no panel, card or command.
+A home window asks Knowledge's question again on each resync, and every window asks it again each time its link comes back: a welcome after a drop (`thisMac`'s `linkBack`, which a view counts even when a short drop kept it in reach) or a view's GM coming back in reach (`linkCameBack`, `src/renderer/src/devices/viewWords.ts`), since an ask made before the GM answers or while it is away is refused.
 A view of another Mac follows that Mac's `automation.list` and `automation.kept`, so it shows the Automation panel as that Mac does; a Mac older than kept jobs refuses `automation.kept`, and the gate follows its rules alone.
-The core lists a gated folder among the first mate's surfaces only where its gate is open (`builtinSurfacesFor`, `listSurfaces`), and every app folder's id stays reserved from panels added from elsewhere either way.
+The core lists a gated folder among the GM's surfaces only where its gate is open (`builtinSurfacesFor`, `listSurfaces`), and every app folder's id stays reserved from panels added from elsewhere either way.
 A built-in runbook's panel folder, such as Batches in `resources/runbooks/batches/panel/`, is one more gated folder: its gate is `runbook-<id>`, open while that built-in runbook is on, read from the runbooks list at start, after each `runbooks_changed`, on each home-window resync, and each time the window's link comes back (`runbookGatesOf`; `docs/runbooks.md`, "Built-in panels").
 
 
@@ -874,7 +874,7 @@ A built-in runbook's panel folder, such as Batches in `resources/runbooks/batche
 
 **The workspace** (`src/core/personal/workspace.ts`) is a git repo the app seeds at every boot and never prunes: the managed files - `AGENTS.md`, `tsconfig.json`, and `heygm-env.d.ts` - are force-copied when their text differs (a stray edit is restored, a new app version ships a new contract), committed under the app's identity only when the staged text differs from HEAD, and nothing else is ever deleted.
 The app's start never waits for that commit: the service queues it behind the seed on the workspace's queue of git writes (`commitLater`, `serialWrite`), so a turn's commit still waits for it, while a workspace the seed just created commits before the seed returns.
-`heygm-env.d.ts` is GENERATED from the type-only contracts in `src/shared/personal/contracts.ts` by `pnpm generate:personal-env` into `src/core/personal/seed/firstmateEnv.generated.ts`; `firstmateEnv.test.ts` renders it again and compares, and type-checks a sample panel and server against it with no node_modules, so a contracts change without regeneration fails CI.
+`heygm-env.d.ts` is GENERATED from the type-only contracts in `src/shared/personal/contracts.ts` by `pnpm generate:personal-env` into `src/core/personal/seed/gmEnv.generated.ts`; `gmEnv.test.ts` renders it again and compares, and type-checks a sample panel and server against it with no node_modules, so a contracts change without regeneration fails CI.
 The managed set is data (`MANAGED_FILES`): Step 3 adds the app-owned skills under `.claude/skills/` as rows.
 
 **The compiler** (`src/core/personal/compiler.ts`) is where coherence is enforced, at admission rather than display (design section 6, layer 3).
@@ -888,9 +888,9 @@ The compiler rewrites an admitted host import into a default import of the frame
 No panel code is imported by the app's window.
 
 **Mounting** goes through the host's one door: `src/renderer/src/personal/personalPlugins.ts` registers every extension in the core's snapshot with `registerPlugin` as a plugin `personal-<id>` whose one side-panel contribution binds a Tier-1 `Body` (`FramedPanelBody`, the frame every panel draws in), so the rails learn no new concept; it registers unattributed, so its header names no maker, never a plugin name.
-Two things ride sources rather than registration: the panel's content (`null` while its presence rule is unsatisfied or it has no compiled panel, so the rail shows no chrome - visibility stays data, D5) and `running` (a new optional `PanelSource<boolean>` on `SidePanelBinding`: the host draws a `busy` `StatusDot` in the header while true - the design skill's StatusDot gained that tone, ember, the working crewmate's heat).
-A change to the manifest data (title, placement, order, size) re-registers; a rail holds every panel placed on it, and only a real error in registering a panel, such as an id another plugin holds, is a refusal, which the window logs, keeps with its own words (`railRefusals`) and reports to the core with its answer about every panel, so the crewmate that placed the panel and the first mate both read why it is missing (`docs/personal-panels.md`, "Placed on the rail").
-`FramedPanelBody` mounts the panel's pinned version in a frame of its own (`code.source: "personal"`), whose runtime hands the component `PanelProps` (`id`, its `store` slice through the bridge, `invoke` through the host's `server.invoke` to `inf:plugins:invoke`, the theme), and keeps a throw - or a module that will not import - inside one boundary that shows the design system's quiet line (`This panel stopped drawing.`, `[data-personal-stopped]`, inside the frame) with the chrome staying; the next version is a new frame, never a timer.
+Two things ride sources rather than registration: the panel's content (`null` while its presence rule is unsatisfied or it has no compiled panel, so the rail shows no chrome - visibility stays data, D5) and `running` (a new optional `PanelSource<boolean>` on `SidePanelBinding`: the host draws a `busy` `StatusDot` in the header while true - the design skill's StatusDot gained that tone, ember, the working helper's heat).
+A change to the manifest data (title, placement, order, size) re-registers; a rail holds every panel placed on it, and only a real error in registering a panel, such as an id another plugin holds, is a refusal, which the window logs, keeps with its own words (`railRefusals`) and reports to the core with its answer about every panel, so the helper that placed the panel and the GM both read why it is missing (`docs/personal-panels.md`, "Placed on the rail").
+`FramedPanelBody` mounts the panel's pinned version in a frame of its own (`code.source: "personal"`), whose runtime hands the component `PanelProps` (`id`, its `store` slice through the bridge, `invoke` through the host's `server.invoke` to `gm:plugins:invoke`, the theme), and keeps a throw - or a module that will not import - inside one boundary that shows the design system's quiet line (`This panel stopped drawing.`, `[data-personal-stopped]`, inside the frame) with the chrome staying; the next version is a new frame, never a timer.
 Each body on a rail says how its version fared - drawn, or stopped with the error's first line (`panel.body`, kept in `panelBodies`) - for the same answer, and a frame that stops answering is a stopped body too.
 
 **The core service** (`src/core/personal/personalExtensions.ts`,
@@ -907,7 +907,7 @@ a throw logged and the timer kept),
 watches the workspace with `watchFolder` recursive and a 150 ms debounce,
 scanning source mtimes on a short clock only while no watch holds,
 so a workspace at rest wakes nothing,
-and pushes ONE snapshot (`inf:plugins:personal`,
+and pushes ONE snapshot (`gm:plugins:personal`,
 `PersonalExtensionView[]`):
 title,
 placement,
@@ -921,9 +921,9 @@ one home and one test),
 `running` (`manifest.origin.taskId` names an `active` task;
 Step 4 stamps it),
 and any `error` with its stage.
-While a crewmate builds an extension the snapshot carries its last commit and the working files as `drafts`, run apart (`docs/personal-panels.md`, "Built apart"), so the hot reload above reaches the rails for an edit made by hand and, for a build, at its report.
-Stopping the service (`dispose`), at a quit or before a first mate's move takes its last copy, ends every `server.ts`, one still loading included, and waits for a rebuild already running, so nothing is compiled after it; a quit waits at most `QUIT_SEND_MS`.
-The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.heygm.plugins.db` in the renderer are the same table, every write pushes one `inf:plugins:db` notice and re-evaluates presence.
+While a helper builds an extension the snapshot carries its last commit and the working files as `drafts`, run apart (`docs/personal-panels.md`, "Built apart"), so the hot reload above reaches the rails for an edit made by hand and, for a build, at its report.
+Stopping the service (`dispose`), at a quit or before a GM's move takes its last copy, ends every `server.ts`, one still loading included, and waits for a rebuild already running, so nothing is compiled after it; a quit waits at most `QUIT_SEND_MS`.
+The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.heygm.plugins.db` in the renderer are the same table, every write pushes one `gm:plugins:db` notice and re-evaluates presence.
 The D-13 purge clears the store and the compiled cache; the workspace's files stay, like a repo's.
 
 Frozen surfaces: no new top-level `window.heygm` key (`plugins` gained `personal`, `invoke`, and `db`), no new tool, three core invoke channels and two core pushes, `PROTOCOL_VERSION` 1.5.0.
@@ -931,7 +931,7 @@ The word "extension" and the word "plugin" reach no user surface (`tests/e2e/per
 The e2e drives two of the three fixtures under `tests/fixtures/personal/` through the built app: a panel built from `@heygm/ui` renders on the rail while its presence key holds data and disappears when a server action empties it; a background task declared at 1 s reads 60 s in the snapshot and has written through the bound store; a thrown render shows the quiet line with the chrome and the rail staying, and rewriting the file on disk reloads it.
 The third, `bad/panel.tsx`, has its `lodash` import refused with the path named, and nothing mounts for it (`src/core/personal/personalExtensions.test.ts`).
 
-Built since, by the plan's own sequencing and documented in `docs/personal-panels.md`: the component library, the skills and `pluginLint` (Step 3); the `personal` workspace kind, the crewmate brief, the stamp and the commit at turn end, `lint_panel` and `capture_panel`, the declared app-data reads, "your surfaces" and `personalize remove` (Step 4); the host-owned switch, the safe-mode boot and Observe's Panels group (Step 5, the last).
+Built since, by the plan's own sequencing and documented in `docs/personal-panels.md`: the component library, the skills and `pluginLint` (Step 3); the `personal` workspace kind, the helper brief, the stamp and the commit at turn end, `lint_panel` and `capture_panel`, the declared app-data reads, "your surfaces" and `personalize remove` (Step 4); the host-owned switch, the safe-mode boot and Observe's Panels group (Step 5, the last).
 Rail overflow follows the measured fold ladder below.
 
 ## Preferences by talking (talk-to-personalize Step 1)
@@ -939,12 +939,12 @@ Rail overflow follows the measured fold ladder below.
 
 **One writer, one read.**
 `ShellPreferencesService` (`src/core/preferences/shellPreferences.ts`, `services.preferences`) is the only thing that writes the `appearance` and `layout` rows Step 0 introduced.
-The window's own controls reach it over `inf:settings:appearance|layout:set`, the first mate over `personalize`, and every write pushes the WHOLE value as `inf:shell:preferences` - the value of the new read-catalog entry `shell.preferences` (`valueFromPush`, like the board), so a pushed value equals a fresh read by construction and the window applies it with no round trip (`renderer/src/app/preferences.ts`: `applyPreferences` seeds the theme, never through `setTheme`, which would write it straight back).
+The window's own controls reach it over `gm:settings:appearance|layout:set`, the GM over `personalize`, and every write pushes the WHOLE value as `gm:shell:preferences` - the value of the new read-catalog entry `shell.preferences` (`valueFromPush`, like the board), so a pushed value equals a fresh read by construction and the window applies it with no round trip (`renderer/src/app/preferences.ts`: `applyPreferences` seeds the theme, never through `setTheme`, which would write it straight back).
 `PROTOCOL_VERSION` 1.6.0: one core channel, one core push, `settings.getPreferences`/`onPreferences` under the existing key.
 
-**The layout record carries one deviation, one arrangement and each panel's projects** (`src/shared/preferences.ts`): `hiddenPanels` (`true` keeps a panel off its rail whatever its data says - the rail is zero-width for it, exactly as if its source were `null`) and `arrangement` (INF-2344), which lists every panel the app knows in each of the four slots, each rail's top and bottom group, top to bottom as the rails draw them.
+**The layout record carries one deviation, one arrangement and each panel's projects** (`src/shared/preferences.ts`): `hiddenPanels` (`true` keeps a panel off its rail whatever its data says - the rail is zero-width for it, exactly as if its source were `null`) and `arrangement`, which lists every panel the app knows in each of the four slots, each rail's top and bottom group, top to bottom as the rails draw them.
 `hiddenPanels` defaults to empty so a Step 0 row still parses.
-The arrangement is the one source of every panel's slot and order: the rails, Settings → Panels, a header drag, a More pick and the first mate's `panel` action all read and write it through `src/shared/panelArrangement.ts`.
+The arrangement is the one source of every panel's slot and order: the rails, Settings → Panels, a header drag, a More pick and the GM's `panel` action all read and write it through `src/shared/panelArrangement.ts`.
 A slot's edge is the end at the window's edge, the top of a top group and the bottom of a bottom group; its middle is the end facing the other group.
 The core writes the arrangement in once from where the rails drew each panel before it existed, so nothing moves (`ShellPreferencesService.reconcile`, run at start and with each personal snapshot, before the window hears of it).
 After that a new panel lands at its slot's middle, and a panel the app stops serving keeps its place until `remove` forgets it.
@@ -956,26 +956,26 @@ A hidden panel is skipped, not unregistered, so "show tasks again" is a record d
 `SettingsStore` keeps it in its own row, `panel-projects`.
 
 **Surfaces have ids.**
-`src/shared/surfaces.ts` declares the app's own panels once (`activity` "Activity", `now` "Tasks", with their default placements); the built-in manifest declares its side panels FROM it, and the first mate's context block gains a bounded "your surfaces" section (`FirstmateContext.renderSurfaces`, with `renderSurfacesSection` in `src/core/pi/personalizeTool.ts` its plain-text form): the theme, each app panel, each personal extension from Step 2's snapshot (marked `(yours)`, capped at twelve with a count for the rest), listed in the arrangement's order, with its rail, its end of that rail, its place in that slot (`2 of 3`) and its state.
+`src/shared/surfaces.ts` declares the app's own panels once (`activity` "Activity", `now` "Tasks", with their default placements); the built-in manifest declares its side panels FROM it, and the GM's context block gains a bounded "your surfaces" section (`GmContext.renderSurfaces`, with `renderSurfacesSection` in `src/core/pi/personalizeTool.ts` its plain-text form): the theme, each app panel, each personal extension from Step 2's snapshot (marked `(yours)`, capped at twelve with a count for the rest), listed in the arrangement's order, with its rail, its end of that rail, its place in that slot (`2 of 3`) and its state.
 The state is the window's own word on the panel (`surfaceState`: drawn, collapsed, folded for room, in its rail's More row, loading, stopped, off, hidden or refused, with the reason), never read from the layout alone, and "no word from the window" until a window has answered (`docs/personal-panels.md`, "Placed on the rail").
 `personalize` resolves a surface by that id (a title is accepted too) and refuses an unknown one WITH the list, never guessing.
 
 **The tool** (`createPersonalizeTool`): `theme` (dark|light; an already-set theme is text, no feed line); `panel` (surface plus any of rail, position, above, below, visible, projects; rail and position move the panel to that slot's middle, and above or below, which name the slot themselves, put it just above or below another panel; a move onto either rail is allowed however many panels it holds; the create-your-own-panel slot is never moved and never a neighbour; projects is a list of project names, keys or ids, or "all"); `remove` (an app panel is hidden and every record about it forgotten - it cannot leave; a personal extension leaves the workspace through `PersonalExtensions.remove`: `git rm` and one commit under the app's identity, its store slice cleared, the snapshot pushed without it, which is what unregisters the panel).
-`remove` acts only on an action that names a source carrying the captain's authority (the same per-action authority `remember`'s create gate uses); the theme and a panel's place may follow a schedule the captain set ("dark in the evening").
-Every outcome is one `personalized` FmEvent - the feed line's text verbatim (`switched to the light theme`, `Tasks hidden`, `Activity moved to the right rail, top, above Tasks`, `Open PRs removed`); a change that moves several panels at once, such as Settings → Panels' Reset to defaults, is one line (`Panels put back where each asks to be`, `Panels rearranged`) - and the tool files an `operation` task through the same helper as the other operate tools.
+`remove` acts only on an action that names a source carrying the person's authority (the same per-action authority `remember`'s create gate uses); the theme and a panel's place may follow a schedule the person set ("dark in the evening").
+Every outcome is one `personalized` GmEvent - the feed line's text verbatim (`switched to the light theme`, `Tasks hidden`, `Activity moved to the right rail, top, above Tasks`, `Open PRs removed`); a change that moves several panels at once, such as Settings → Panels' Reset to defaults, is one line (`Panels put back where each asks to be`, `Panels rearranged`) - and the tool files an `operation` task through the same helper as the other operate tools.
 Refusals are text, never throws.
 
-**Panel instructions are standing directions** (INF-1054): "always use compact rows in my panels" is one `app_change` `direction` add scoped to the personal workspace, which is registered as a project at startup.
-Every crewmate working there,
+**Panel instructions are standing directions**: "always use compact rows in my panels" is one `app_change` `direction` add scoped to the personal workspace, which is registered as a project at startup.
+Every helper working there,
 building a panel or teaching a lesson,
 receives it on its first turn and again when it changes,
-and the captain sees,
+and the person sees,
 revises or retires it in the Knowledge browser like any direction (`docs/primitives/standing-directions.md`).
-The seeded `AGENTS.md` and both personal briefs tell the crewmate to follow the directions its turns carry.
-An older build kept these lines in `.claude/skills/captain/SKILL.md`; `carryPanelInstructions` (`src/core/personal/panelInstructions.ts`) carries them to directions once at startup and removes the file.
+The seeded `AGENTS.md` and both personal briefs tell the helper to follow the directions its turns carry.
+An older build kept these lines in `.claude/skills/person/SKILL.md`; `carryPanelInstructions` (`src/core/personal/panelInstructions.ts`) carries them to directions once at startup and removes the file.
 
-**The contract moved to v2.8**: personalization is the operate move's case for the app itself, stated in the prompt with the boundary (a new panel or a change to how one draws is crewmate work), so the six moves and the extractor's classes are unchanged (`personalize` joins the extractor's operate tools).
-The replay gate stamps the new prompt sha and its baseline is unmoved: no recorded session called the tool, so the engine builds its first mate without it.
+**The contract moved to v2.8**: personalization is the operate move's case for the app itself, stated in the prompt with the boundary (a new panel or a change to how one draws is helper work), so the six moves and the extractor's classes are unchanged (`personalize` joins the extractor's operate tools).
+The replay gate stamps the new prompt sha and its baseline is unmoved: no recorded session called the tool, so the engine builds its GM without it.
 Frozen surfaces: no new top-level `window.heygm` key, one new tool (24 in the self-map), the read catalog gains `shell.preferences`.
 The words "preference", "extension" and "plugin" reach no user surface; `tests/e2e/personalize.spec.ts` drives the three acceptance asks through the mock provider and asserts the feed line, the applied change, the zero-width rail, the committed skill, and the absence of any card.
 
@@ -983,72 +983,72 @@ The words "preference", "extension" and "plugin" reach no user surface; `tests/e
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- The UI plugin system (phase 0, captain's go 2026-09-05; design record and phase gates in `docs/ui-plugins.md` - read it before touching `src/renderer/src/plugins/` or `src/shared/plugins/`).
+- The UI plugin system (phase 0, person's go 2026-09-05; design record and phase gates in `docs/ui-plugins.md` - read it before touching `src/renderer/src/plugins/` or `src/shared/plugins/`).
   Three of the four contribution slots are hosted (`card-kind`, `settings-section`, `side-panel`; `agent-pack` is reserved) behind one door, `pluginHost.registerPlugin(manifest, bindings)` (`src/renderer/src/plugins/host.ts`), and the app's own UI is the first plugin (`plugins/builtin/`): a new wire card kind is a manifest row (the built-in test fails without one) and a settings tab is a manifest entry plus a binding, never a hard-coded list again.
-  The manifest schema (`src/shared/plugins/manifest.ts`) is strict at every level and requires `capabilities` even when empty; it is the D6 grant model's DECLARATION side - the reads, the views and the store are served since the one plugin vehicle (below), and the integrations since INF-2334; the retired fetch and secret slots are refused.
+  The manifest schema (`src/shared/plugins/manifest.ts`) is strict at every level and requires `capabilities` even when empty; it is the D6 grant model's DECLARATION side - the reads, the views and the store are served since the one plugin vehicle (below), and the integrations since an earlier task; the retired fetch and secret slots are refused.
   Frame containment is one definition for every frame (`src/shared/plugins/containment.ts`; `containment.test.ts` pins the structurally-impossible ledger).
   The home shell is two dock rails framing a stage: an empty rail is an empty element that `[data-rail]:empty` makes zero-width, visibility is data (a `PanelSource` returning null) and never a verb, and `tests/e2e/side-rails.spec.ts` proves the rail-less window is pixel-identical and a docked rail insets the stage.
   Phase 1 (frame vehicle v2, read catalog v0, ObserveTab as the first Tier-2 plugin) names the catalog as `surface: "core"` channels in `src/shared/ipc.ts` - D0/D1 landed, nothing blocks it - and is its own PR.
-- Phase 1 of the plugin system (landed 2026-09-05; "Phase 1" in `docs/ui-plugins.md`): a Tier-2 contribution is a TEMPLATE (`FrameTemplate`: markup plus at most one script) the shell serves at `app-frame://mount/<id>` with the frame CSP as a header pinning the bridge and that mount's script by hash (`src/main/frames/frameMounts.ts`, node-only; `frameProtocol.ts`, the Electron half); DATA is pushed over bridge v2 (`src/shared/plugins/frameScript.ts`: `inf.subscribe/action/fetch/onTheme`, every verb correlated) from the read catalog (`src/shared/reads.ts`: eleven frozen names - eight at phase 1, three task reads from task-system P3 - each over a `surface: "core"` channel, strict args, declared invalidation; executed by `src/renderer/src/plugins/reads/executor.ts`, coalesced).
+- Phase 1 of the plugin system (landed 2026-09-05; "Phase 1" in `docs/ui-plugins.md`): a Tier-2 contribution is a TEMPLATE (`FrameTemplate`: markup plus at most one script) the shell serves at `app-frame://mount/<id>` with the frame CSP as a header pinning the bridge and that mount's script by hash (`src/main/frames/frameMounts.ts`, node-only; `frameProtocol.ts`, the Electron half); DATA is pushed over bridge v2 (`src/shared/plugins/frameScript.ts`: `gm.subscribe/action/fetch/onTheme`, every verb correlated) from the read catalog (`src/shared/reads.ts`: eleven frozen names - eight at phase 1, three task reads from task-system P3 - each over a `surface: "core"` channel, strict args, declared invalidation; executed by `src/renderer/src/plugins/reads/executor.ts`, coalesced).
   `FrameController` is the host side for every frame; `FrameMount` owns a template mount and `HtmlCardBody` uses the same controller over srcdoc.
   Observe is the first contribution on it (`plugins/builtin/observe/`, a `.frame.js` checked by `tsconfig.frames.json` against the bridge's types) and `src/core/observe/liveBuffer.ts` holds a session's in-flight turn for its `observe.live` read.
   Fonts reach every frame from `app-frame://fonts/<file>` (`src/main/frames/fontFiles.ts`, electron-vite `?asset` over the one vendored copy; `font-src app-frame:` is the sole network-shaped frame directive), and a preview's project fonts from its kept copies at `app-frame://typefaces/<name>` (`docs/card-authoring.md`, "Fonts by reference").
-  The mediated fetch seam is `src/core/plugins/mediatedFetch.ts` over `inf:plugins:fetch`, refusing everything: a panel reaches outside your projects through its integrations.
+  The mediated fetch seam is `src/core/plugins/mediatedFetch.ts` over `gm:plugins:fetch`, refusing everything: a panel reaches outside your projects through its integrations.
   Agent scripts in card bodies (WI-16, review in `docs/live-prototype-security.md`): a body with `<script>` is a `kind: "card"` mount at `app-frame://card-<id>/` - its OWN host, because a site shares one renderer process and a runaway card under `mount/` froze every sibling frame - with the sandbox and CSP unchanged beyond that mount's script hashes; `FrameController`'s ping/pong watchdog tears a wedged frame down to a Retry line.
-  Figures: the bridge is the only host-owned script a frame carries, except that a card shared as a link also carries the app's vote drawing (`FRAME_VOTE_AUTHOR_SCRIPT`, `docs/live-prototype-security.md`, "A shared card's counts") - the `fm.viz` recipe helper was deleted at contract v2.5 (the first mate cannot call a script and it was never used), so a scripted body hand-writes its SVG and a scripted card's `script-src` is the bridge plus its own hashes, and on a shared card the vote drawing's hash too.
+  Figures: the bridge is the only host-owned script a frame carries, except that a card shared as a link also carries the app's vote drawing (`FRAME_VOTE_AUTHOR_SCRIPT`, `docs/live-prototype-security.md`, "A shared card's counts") - the `gm.viz` recipe helper was deleted at contract v2.5 (the GM cannot call a script and it was never used), so a scripted body hand-writes its SVG and a scripted card's `script-src` is the bridge plus its own hashes, and on a shared card the vote drawing's hash too.
   The design skill states how a figure should LOOK to belong in the app (`components/viz/Viz.prompt.md`: scaling, token color, StatusDot's state-color semantics, type, weight) and prescribes no shape.
   Sharp edges paid for: the bridge posts `ready` at INSTALL, before any template code, so it marks a document's birth (posting it at `load` dropped the subscriptions a template opened while parsing); `protocol.registerSchemesAsPrivileged` may run once per process, so the window's schemes go through `src/main/schemes.ts` and the work mode registers the frame scheme alone when its module loads; vitest blanks every `.css?raw` import unless `css: true`; Chromium drops native clicks into a hidden window's sandboxed frames, so e2e dispatches clicks in-frame; an iframe fires `load` even for a 404, so a served mount's presence is asserted with Electron's `session.fetch`, which speaks the scheme.
-- Phase 2 of the plugin system (landed 2026-09-05; "Phase 2" in `docs/ui-plugins.md`): the activity feed is a `side-panel` of the built-in plugin on the LEFT rail (the folder `src/panels/activity/`, in the frame realm since Phase A item 6); the crew strip shipped beside it and was removed on 2026-09-13 (`9949d70`) because the crew orbit around the character already says who is working; the shell store holds no feed lines or crew counts, and the design library has no React feed, strip, or crewmate glyph - the frames are the reference now.
+- Phase 2 of the plugin system (landed 2026-09-05; "Phase 2" in `docs/ui-plugins.md`): the activity feed is a `side-panel` of the built-in plugin on the LEFT rail (the folder `src/panels/activity/`, in the frame realm since Phase A item 6); the studio strip shipped beside it and was removed on 2026-09-13 (`9949d70`) because the studio orbit around the character already says who is working; the shell store holds no feed lines or studio counts, and the design library has no React feed, strip, or helper glyph - the frames are the reference now.
   A panel's own code says whether it shows (`presence: { "code": true }` and `rail.show`).
-  The now panel shows only once the board has a row, so a fresh window has no right rail; the Activity dock is DELIBERATELY present and collapsed even with no feed lines (captain-confirmed 2026-09-19; `79a59c2` kept it visible, `af06b16` collapsed it with the compact header, which reads `quiet` until the first line) and `tests/e2e/side-rails.spec.ts:107` pins that - never hide it until the first line, and never make a panel of your own render chrome to say it is empty.
+  The now panel shows only once the board has a row, so a fresh window has no right rail; the Activity dock is DELIBERATELY present and collapsed even with no feed lines (person-confirmed 2026-09-19; `79a59c2` kept it visible, `af06b16` collapsed it with the compact header, which reads `quiet` until the first line) and `tests/e2e/side-rails.spec.ts:107` pins that - never hide it until the first line, and never make a panel of your own render chrome to say it is empty.
   A manifest side panel carries `size` (`content` | `fill`); the host's own panels are registered `firstParty` and carry no attribution.
   The streaming probe passed (a line paints ~37 ms after the core writes it; 200 lines in ~10 ms) and `tests/e2e/rail-panels.spec.ts` asserts the work each paint did (rows added and removed, node identity across a slide) and measures the durations from the User Timing marks the frame script records through `tests/e2e/perf.ts`.
   Every e2e that reads a feed line or a now-panel row goes through `tests/e2e/rails.ts` - a page-level locator cannot see inside the frame, and both docks start collapsed (`DEFAULT_COLLAPSED_PANELS`, `railStore.ts`) with their frames running out of sight, where they never paint, so `expandDock` there is the one awaited, deduped expand (the chevron is a toggle; two overlapping clicks close it again, and presses on two docks take turns) and a frame-side measurement such as the now panel's write-to-paint lag can only see writes that land after the expand, never the row that docked it.
   The right rail carries the now panel (task-system P4, below) and nothing else.
 - The collapsed Tasks header counts each task by its own state, not the contextual tree rows the expanded Working group shows (`summaryOf` in `src/panels/now/rows.ts`).
-- The now panel and the record card (task-system P4, design section 10, captain decisions D3/D4 and the two panel notes; "Task-system P4" in `docs/ui-plugins.md`): the right rail's ONE panel is the folder `src/panels/now/` (the Tasks panel, id `now`; an ordinary panel folder in the frame realm, "The app's own panels are ordinary folders" above) over `tasks.board` - minimal by default (counts, "waiting on you" and "working" rows, the other groups collapsed to a count, filters behind the header), visible once its `onRail` (`src/panels/now/rows.ts`, on the one grouping rule in `src/shared/nowPanel.ts`; `tests/e2e/now-panel.spec.ts` pins what it paints) says the board holds an ask's record or a row it lists - dropped rows and closed question/operation rows never show as rows, and an ask's record docks the panel collapsed, with its counts (FI3-1164: Tasks shows from the welcome on).
-  A row's gestures are POINTING, never a mutation: a click is `point.openTask`, which restores put-aside cards and shows the waiting decision, deferred action, newest showable card or record, and a rest is `point.peekTask`, which opens the crew summary beside the row the pointer rests on.
+- The now panel and the record card (task-system P4, design section 10, person decisions D3/D4 and the two panel notes; "Task-system P4" in `docs/ui-plugins.md`): the right rail's ONE panel is the folder `src/panels/now/` (the Tasks panel, id `now`; an ordinary panel folder in the frame realm, "The app's own panels are ordinary folders" above) over `tasks.board` - minimal by default (counts, "waiting on you" and "working" rows, the other groups collapsed to a count, filters behind the header), visible once its `onRail` (`src/panels/now/rows.ts`, on the one grouping rule in `src/shared/nowPanel.ts`; `tests/e2e/now-panel.spec.ts` pins what it paints) says the board holds an ask's record or a row it lists - dropped rows and closed question/operation rows never show as rows, and an ask's record docks the panel collapsed, with its counts (Tasks shows from the welcome on).
+  A row's gestures are POINTING, never a mutation: a click is `point.openTask`, which restores put-aside cards and shows the waiting decision, deferred action, newest showable card or record, and a rest is `point.peekTask`, which opens the studio summary beside the row the pointer rests on.
   Hover-only view updates reuse the Tasks panel's grouped rows, navigation and measured row positions; memoized row components repaint only changed row inputs.
-  A pushed board is reconciled against the one the panel holds (`src/panels/now/reconcile.ts`, INF-2105 on INF-2078's accepted plan): a task or project whose fields read the same keeps its object, so a change paints only the rows it touched, and a push that moves nothing listed paints nothing; every row stays in the page.
-  A group's derived row list also keeps its identity while its tasks, order and nesting stay unchanged, and its body reuses the actual row elements until a row input changes rather than rebuilding them on another group's crew write.
+  A pushed board is reconciled against the one the panel holds (`src/panels/now/reconcile.ts`, an earlier task on an accepted plan): a task or project whose fields read the same keeps its object, so a change paints only the rows it touched, and a push that moves nothing listed paints nothing; every row stays in the page.
+  A group's derived row list also keeps its identity while its tasks, order and nesting stay unchanged, and its body reuses the actual row elements until a row input changes rather than rebuilding them on another group's studio write.
   A changed board, filter or expanded group refreshes the positions, and a retained ResizeObserver follows layout changes; the group's reveal ending refreshes its settled positions too.
   The positions measured are only those a dependency line needs - the ends of each listed blocked-by pair - never the whole list; each paint's `now:render` measure carries the rows it built in its `detail`, which `tests/e2e/now-changes.spec.ts` reads with the rows' rect reads.
   Dependency inspection reads those positions without measuring the list again (`tests/e2e/now-hover.spec.ts`).
-  That record is host-owned, and its buttons are the action bar's lifecycle toggles only (the captain's 4A, 2026-09-28, reversing the read-only, no-buttons call; one bar since FI3-565 piece 4; "The record's action bar" below) - judgment calls stay on cards and every other write happens by talking to the first mate; it is a manifest card-kind row (`chrome: record`) that is NOT a wire kind (`cardKindSchema` refuses it: never persisted, never agent-emitted) and a per-task template body (`recordTemplate(taskId)`, `builtin/record/`) subscribed to `tasks.detail`.
-  The accepted FI3-309 answers replace the former gutter pane with one shell-held entry per task (`cards/RecordCard.tsx`), in the normal main stack, opened at the front and shown immediately.
+  That record is host-owned, and its buttons are the action bar's lifecycle toggles only (the person's 4A, 2026-09-28, reversing the read-only, no-buttons call; one bar since an earlier task; "The record's action bar" below) - judgment calls stay on cards and every other write happens by talking to the GM; it is a manifest card-kind row (`chrome: record`) that is NOT a wire kind (`cardKindSchema` refuses it: never persisted, never agent-emitted) and a per-task template body (`recordTemplate(taskId)`, `builtin/record/`) subscribed to `tasks.detail`.
+  The accepted earlier task answers replace the former gutter pane with one shell-held entry per task (`cards/RecordCard.tsx`), in the normal main stack, opened at the front and shown immediately.
   Hide or Esc closes only the shown record; outside clicks do nothing.
   Records page with cards, count for Working and character hiding, keep the action bar, and have normal width/drag/scroll with no thread.
   Only the shown entry supplies `taskId` or `visibleCardId`, never both.
   The panel receives all open task ids as selected-row view state; no record anchor, tie or notch remains, and the one row box the panel reports is the rested row's, for its summary.
   The bridge, read contracts and core card store are unchanged.
-- The captain's presentation choices are the CORE's, not the window's (`src/shared/preferences.ts`): the theme is the `appearance` KV and rail collapse the `layout` KV, both on `SettingsStore` behind `inf:settings:appearance|layout:get|set`.
+- The person's presentation choices are the CORE's, not the window's (`src/shared/preferences.ts`): the theme is the `appearance` KV and rail collapse the `layout` KV, both on `SettingsStore` behind `gm:settings:appearance|layout:get|set`.
   The renderer reads them once BEFORE the first render (`renderer/src/app/preferences.ts`, awaited in `main.tsx`) and writes every change through, so nothing paints a default it is about to replace.
   Never put a preference back in `localStorage` or the shell store alone: `tests/e2e/preferences.spec.ts` relaunches with Chromium's own storage wiped and the app's userData kept, which is exactly what those copies could not survive.
-- Preferences by talking (talk-to-personalize Step 1, landed 2026-09-18; captain decision Q5; "Preferences by talking" in `docs/ui-plugins.md`): `ShellPreferencesService` (`src/core/preferences/shellPreferences.ts`) is the ONE writer of the `appearance`/`layout` rows - the window's controls and the first mate's `personalize` tool both go through it, and every write pushes the whole value as `inf:shell:preferences`, the `shell.preferences` read the renderer applies (`applyPreferences`: theme seeded, never through `setTheme`; layout into `railStore`).
-  The layout record carries `hiddenPanels` beside `collapsedPanels`, each a deviation only, and the one `arrangement` of every panel's slot and order (INF-2344); `placeSidePanels(panels, layout)` applies them and `src/shared/surfaces.ts` names the app's panels once for the built-in manifest and the first mate's bounded "your surfaces" context section alike.
-  `personalize` (`src/core/pi/personalizeTool.ts`: `remove`; theme and panel are `app_change`) refuses an unknown surface with the list, hides an app panel on `remove` (it cannot leave) and takes a personal extension out through `PersonalExtensions.remove` (one commit; git keeps the history); `remove` needs an action naming the captain's authority, the theme may follow a schedule.
+- Preferences by talking (talk-to-personalize Step 1, landed 2026-09-18; person decision Q5; "Preferences by talking" in `docs/ui-plugins.md`): `ShellPreferencesService` (`src/core/preferences/shellPreferences.ts`) is the ONE writer of the `appearance`/`layout` rows - the window's controls and the GM's `personalize` tool both go through it, and every write pushes the whole value as `gm:shell:preferences`, the `shell.preferences` read the renderer applies (`applyPreferences`: theme seeded, never through `setTheme`; layout into `railStore`).
+  The layout record carries `hiddenPanels` beside `collapsedPanels`, each a deviation only, and the one `arrangement` of every panel's slot and order; `placeSidePanels(panels, layout)` applies them and `src/shared/surfaces.ts` names the app's panels once for the built-in manifest and the GM's bounded "your surfaces" context section alike.
+  `personalize` (`src/core/pi/personalizeTool.ts`: `remove`; theme and panel are `app_change`) refuses an unknown surface with the list, hides an app panel on `remove` (it cannot leave) and takes a personal extension out through `PersonalExtensions.remove` (one commit; git keeps the history); `remove` needs an action naming the person's authority, the theme may follow a schedule.
   A panel instruction is a standing direction scoped to the personal workspace (`app_change` `direction`), never a file in the workspace.
-  Every outcome is one `personalized` FmEvent, the feed line verbatim; the words "preference", "extension" and "plugin" reach no user surface (`tests/e2e/personalize.spec.ts`).
-- Personal extensions (talk-to-personalize Step 2, landed 2026-09-18; captain decision Q7; "Personal extensions" in `docs/ui-plugins.md` - read it before touching `src/core/personal/`, `src/renderer/src/personal/`, `src/shared/personal/`, or `src/main/plugins/`): a personal panel is a `<id>/panel.tsx` (+ optional `server.ts`, `manifest.json`) in the seeded git workspace `userData/fleet/personal/` (`paths.personalWorkspaceDir`, the name reserved in `RepoRegistry`), compiled by the core at runtime (`typescript` is a runtime dependency for it) drawn in a frame like every panel and its server module run in a process of its own - trusted like the crewmate that wrote it; third-party plugins keep the frame vehicle and D6 unchanged.
+  Every outcome is one `personalized` GmEvent, the feed line verbatim; the words "preference", "extension" and "plugin" reach no user surface (`tests/e2e/personalize.spec.ts`).
+- Personal extensions (talk-to-personalize Step 2, landed 2026-09-18; person decision Q7; "Personal extensions" in `docs/ui-plugins.md` - read it before touching `src/core/personal/`, `src/renderer/src/personal/`, `src/shared/personal/`, or `src/main/plugins/`): a personal panel is a `<id>/panel.tsx` (+ optional `server.ts`, `manifest.json`) in the seeded git workspace `userData/fleet/personal/` (`paths.personalWorkspaceDir`, the name reserved in `RepoRegistry`), compiled by the core at runtime (`typescript` is a runtime dependency for it) drawn in a frame like every panel and its server module run in a process of its own - trusted like the helper that wrote it; third-party plugins keep the frame vehicle and D6 unchanged.
   The compiler (`src/core/personal/compiler.ts`) is the coherence gate: `react`, the JSX runtimes, `@heygm/ui`, type-only `@heygm/contracts`, and local files for a panel, `node:*` and local files for a server, everything else refused as `<id>/<file> imports "x"...` - never relax it at display time.
   `@heygm/ui` is `src/renderer/src/design/index.ts`, built into the frame lib; host imports are rewritten to destructure the lib's module, so adding a component is exporting it there, with no list to maintain.
   Output is content-addressed under `userData/cache/personal/<id>/<hash>/` and the hash IS the version: a new hash is the hot reload, a new frame, and the core's module-cache bust.
-  Visibility stays data: the core evaluates `presence` against the store and pushes `present` in one snapshot (`inf:plugins:personal`); the renderer's `personalPlugins.ts` registers each through `registerPlugin` (unattributed, `running` source for the busy dot, a Tier-1 `FramedPanelBody` whose frame holds the error boundary and the quiet line).
-  `src/shared/personal/contracts.ts` is TYPE-ONLY and generates the workspace's `heygm-env.d.ts` (`pnpm generate:personal-env`; `firstmateEnv.test.ts` fails on drift) - a change there is a contract change.
+  Visibility stays data: the core evaluates `presence` against the store and pushes `present` in one snapshot (`gm:plugins:personal`); the renderer's `personalPlugins.ts` registers each through `registerPlugin` (unattributed, `running` source for the busy dot, a Tier-1 `FramedPanelBody` whose frame holds the error boundary and the quiet line).
+  `src/shared/personal/contracts.ts` is TYPE-ONLY and generates the workspace's `heygm-env.d.ts` (`pnpm generate:personal-env`; `gmEnv.test.ts` fails on drift) - a change there is a contract change.
   `plugin_kv` (migration 33, `PersonalStore`) is the one store, namespaced and capped, cleared by the D-13 purge with the compiled cache; the workspace's files are never deleted by the app.
   The words "extension" and "plugin" reach no user surface (`tests/e2e/personal-panels.spec.ts`).
-- The record, through SQL (plugin data surface, Phase B, captain's locked plan 2026-09-24; "The record, through SQL" in `docs/ui-plugins.md` is the one home): a plugin reads the app's record with one read-only query over the eleven published views `v_*_v1` - the `sql` read over `inf:sql:query`, the views a query may reach being the plugin's GRANT the host adds (`ReadGrant`), never the subscriber's args.
-  `src/core/storage/views.ts` is the ONLY writer of view SQL; names carry their version and are queried exactly (no plain name, no aliasing - captain's B5 b); additive changes keep the name and bump `SQL_VIEWS_MINOR`, a break ships `_v<N+1>` and keeps the old view two releases; `views.test.ts` pins every column list.
+- The record, through SQL (plugin data surface, Phase B, person's locked plan 2026-09-24; "The record, through SQL" in `docs/ui-plugins.md` is the one home): a plugin reads the app's record with one read-only query over the eleven published views `v_*_v1` - the `sql` read over `gm:sql:query`, the views a query may reach being the plugin's GRANT the host adds (`ReadGrant`), never the subscriber's args.
+  `src/core/storage/views.ts` is the ONLY writer of view SQL; names carry their version and are queried exactly (no plain name, no aliasing - person's B5 b); additive changes keep the name and bump `SQL_VIEWS_MINOR`, a break ships `_v<N+1>` and keeps the old view two releases; `views.test.ts` pins every column list.
   Every migration after 42 runs with the views dropped and re-creates them last, and every open reconciles them, so a migration test that reverses a column a view reads must `dropViews` first.
   The engine (`src/core/sql/`) proves names by compiling the query on a scratch schema of the declared views before running it read-only - never trust the authorizer's "innermost view" argument, a query's own CTE can carry a published view's name - and runs in a PROCESS, never a worker thread: `Worker.terminate()` cannot stop one native SQLite step, and the 250 ms cap is a kill (`utilityProcess` via `HostCapabilities.sqlProcess` in the app, `forkChildProcess` in tests, where `tests/helpers/sqlProcessBundle.ts` builds the entry because Node cannot resolve `@shared` aliases).
-  `v_feed_v1` is authored by `taskFeedLine` through SQL functions every reading connection registers (`registerViewFunctions`), and it and `v_task_events_v1` write each Claude sign-in email as its account's name (`fm_panel_names`).
+  `v_feed_v1` is authored by `taskFeedLine` through SQL functions every reading connection registers (`registerViewFunctions`), and it and `v_task_events_v1` write each Claude sign-in email as its account's name (`gm_panel_names`).
   The authoring guide is the seeded `usage` skill; retiring the typed reads is a follow-up, one read at a time.
-- One plugin vehicle (Phase A, captain's locked plan 2026-09-24, calls A1a-A4a; "The one plugin vehicle" in `docs/ui-plugins.md` is the one home, `docs/personal-panels.md` "Panels for others" the author's guide): every panel is ONE shape (`panel.tsx` taking `PanelProps` + `manifest.json`) and the source decides the privilege.
+- One plugin vehicle (Phase A, person's locked plan 2026-09-24, calls A1a-A4a; "The one plugin vehicle" in `docs/ui-plugins.md` is the one home, `docs/personal-panels.md` "Panels for others" the author's guide): every panel is ONE shape (`panel.tsx` taking `PanelProps` + `manifest.json`) and the source decides the privilege.
   The personal `manifest.json` is THE plugin manifest (`personalManifestSchema`; capability keys `reads`/`sql`/`integrations`/`storage`/`moves`; the retired `net`/`secrets` are refused for every source).
-  `PersonalExtensions` scans a second root, `userData/plugins/<id>`, from the `plugins` table (migration 43, `PluginRecords`) and stamps `source: yours | installed`; an installed plugin is served only what the captain CONSENTED to and a tree holding `server.ts` mounts nothing.
-  Install by talking: `install_plugin` (the first mate's 25th tool) -> `PluginInstaller` (npm pack `--ignore-scripts`, git hooks off, a folder; pinned) -> `checkPluginTree` -> one host consent card (`card-plugin-<id>`) -> one feed line; `personalize remove` uninstalls an added panel; the `panels` switch and safe mode cover every root, the runbooks' panels included.
-  Every panel runs ONLY in the frame realm (`src/renderer/src/frameRealm/`), the captain's own included (INF-2205 piece C): a sandboxed document at its own host `app-frame://panel-<id>/` (`FrameMountRegistry.mountPanel`, `inf:frames:mount` `kind: "panel"`) loading React, the JSX runtime and `@heygm/ui` from `app-frame://lib/` - built by `scripts/frame-lib.ts` inside the MAIN build into `out/frame-lib/`, every file's SHA-256 baked into main (`virtual:fm-frame-lib`) and served only while its bytes match - with its own compiled files (`compilePersonalModule`, read once at mount from `PersonalExtensions.framePanelDir`, each opening with the frames' WebRTC guard) pinned in the document's import map `integrity`, under `panelFrameCsp` (the frame policy plus `script-src app-frame://lib/ app-frame://panel-<id>/`; reviewed in `docs/live-prototype-security.md` "The frame realm").
-  `PanelProps` there is built over the bridge (`framePanelProps`: reads -> `inf.subscribe`, store -> the bridge's `store` verb whose slice the HOST binds, `invoke` -> the host's `server.invoke` for the captain's own and a rejection for an added panel).
+  `PersonalExtensions` scans a second root, `userData/plugins/<id>`, from the `plugins` table (migration 43, `PluginRecords`) and stamps `source: yours | installed`; an installed plugin is served only what the person CONSENTED to and a tree holding `server.ts` mounts nothing.
+  Install by talking: `install_plugin` (the GM's 25th tool) -> `PluginInstaller` (npm pack `--ignore-scripts`, git hooks off, a folder; pinned) -> `checkPluginTree` -> one host consent card (`card-plugin-<id>`) -> one feed line; `personalize remove` uninstalls an added panel; the `panels` switch and safe mode cover every root, the runbooks' panels included.
+  Every panel runs ONLY in the frame realm (`src/renderer/src/frameRealm/`), the person's own included: a sandboxed document at its own host `app-frame://panel-<id>/` (`FrameMountRegistry.mountPanel`, `gm:frames:mount` `kind: "panel"`) loading React, the JSX runtime and `@heygm/ui` from `app-frame://lib/` - built by `scripts/frame-lib.ts` inside the MAIN build into `out/frame-lib/`, every file's SHA-256 baked into main (`virtual:gm-frame-lib`) and served only while its bytes match - with its own compiled files (`compilePersonalModule`, read once at mount from `PersonalExtensions.framePanelDir`, each opening with the frames' WebRTC guard) pinned in the document's import map `integrity`, under `panelFrameCsp` (the frame policy plus `script-src app-frame://lib/ app-frame://panel-<id>/`; reviewed in `docs/live-prototype-security.md` "The frame realm").
+  `PanelProps` there is built over the bridge (`framePanelProps`: reads -> `gm.subscribe`, store -> the bridge's `store` verb whose slice the HOST binds, `invoke` -> the host's `server.invoke` for the person's own and a rejection for an added panel).
   The app's own Tasks and Activity are ordinary panel folders (`src/panels/now/`, `src/panels/activity/`), compiled by the same compiler into the lib and registered first-party exactly as a panel from elsewhere is, on the same API.
   A frame panel's header press reaches its page once the page is born, drawn or not: Chromium drops focus handed to an out-of-process frame still being born, and a page that lists nothing draws nothing until the press opens something in it.
   A press the page hears before its panel listens is held for the panel's first listener.
@@ -1056,10 +1056,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 ## Arranging the panels
 
-Every panel's place is one saved arrangement ("Preferences by talking"), and the captain arranges it three ways, each a write through `railStore` to the core's one writer (INF-2344, captain: "Both: the tab, and arranging on the rails").
+Every panel's place is one saved arrangement ("Preferences by talking"), and the person arranges it three ways, each a write through `railStore` to the core's one writer (person: "Both: the tab, and arranging on the rails").
 
 - **On the rails.**
-  Every panel header is a handle, with no arrange mode to turn on (captain: "make all panel headers draggable. there shouldn't be a toggle").
+  Every panel header is a handle, with no arrange mode to turn on (person: "make all panel headers draggable. there shouldn't be a toggle").
   A press on a header that travels a few pixels picks the panel up (`pressPanel`, `src/renderer/src/plugins/panelDrag.ts`); a ghost follows the pointer, the nearest place it could land on either rail is drawn as a line, or as an outline over an empty rail or group, and letting go there moves it (`movePanel`).
   Letting go anywhere else, or Escape, puts it back, and the release is never a click on the header's buttons.
   Pressing ⌥ and an arrow on a header's chevron moves the panel one place, as on a Settings row (`docs/keyboard.md`, "Lists and Settings").
@@ -1067,17 +1067,17 @@ Every panel's place is one saved arrangement ("Preferences by talking"), and the
   A row drags as a header does, and the keyboard moves it.
   Reset to defaults asks once more on the same button, then puts every panel where it asks to be in its declared order (`defaultArrangement`), clears the placements and More picks saved before the arrangement, and keeps each panel's collapse and visibility.
   The button is available whenever a reset would change the saved layout (`resetChangesLayout`): a panel out of its default place, a saved More pick, or a placement or More pick saved before the arrangement.
-  On a Mac that controls another, the tab arranges that Mac's own layout and writes nothing to the first mate's computer (`docs/view.md`, "Settings on a view").
-- **The first mate's `panel` action** moves one panel to a slot's middle, or just above or below another, makes one a full rail's More pick, which moves it to its slot's edge, or, with `reset` alone, does what Reset to defaults does (`resetLayout`) ("Preferences by talking").
-  A reset is the one first mate change that may move several panels at once, and only while it keeps every panel's visibility and collapse.
+  On a Mac that controls another, the tab arranges that Mac's own layout and writes nothing to the GM's computer (`docs/view.md`, "Settings on a view").
+- **The GM's `panel` action** moves one panel to a slot's middle, or just above or below another, makes one a full rail's More pick, which moves it to its slot's edge, or, with `reset` alone, does what Reset to defaults does (`resetLayout`) ("Preferences by talking").
+  A reset is the one GM change that may move several panels at once, and only while it keeps every panel's visibility and collapse.
 
 **Removing a panel by hand.**
-While one of the captain's own or added panels is held on the rails, a remove zone shows above the message box, as wide as it (`removeZoneAbove`, `src/renderer/src/plugins/panelDrag.ts`); over it the zone names the panel and the ghost and line go, and letting go there puts the panel back and asks in the zone's place (`PanelRemoveBar.tsx`). ⌫ or Delete on the panel's chevron asks the same, and a Settings → Panels row asks in the row from its Remove button or ⌫.
-The question's Cancel has focus, Escape or a press outside it closes it, and only its Remove removes, through the one step every door takes (`stepRemove`, `panelRemoveFlow.ts`) and the core's one removal (`inf:plugins:remove`, `docs/personal-panels.md`, "Fix forward, remove").
-After a removal, focus goes to the next panel's chevron on that rail, or the row now in the removed row's place; the app's own panels and a runbook's offer no zone and no Remove, and their rows say why on ⌫ (the captain's pick: no zone for the app's own panels).
+While one of the person's own or added panels is held on the rails, a remove zone shows above the message box, as wide as it (`removeZoneAbove`, `src/renderer/src/plugins/panelDrag.ts`); over it the zone names the panel and the ghost and line go, and letting go there puts the panel back and asks in the zone's place (`PanelRemoveBar.tsx`). ⌫ or Delete on the panel's chevron asks the same, and a Settings → Panels row asks in the row from its Remove button or ⌫.
+The question's Cancel has focus, Escape or a press outside it closes it, and only its Remove removes, through the one step every door takes (`stepRemove`, `panelRemoveFlow.ts`) and the core's one removal (`gm:plugins:remove`, `docs/personal-panels.md`, "Fix forward, remove").
+After a removal, focus goes to the next panel's chevron on that rail, or the row now in the removed row's place; the app's own panels and a runbook's offer no zone and no Remove, and their rows say why on ⌫ (the person's pick: no zone for the app's own panels).
 
 A move names one panel on the Activity feed, with where it now sits ("Tokyo moved to the right rail, top, above Tasks"); a change that moves several at once is one line, and so is a More pick or a reset that moved nothing on screen.
-Two neighbours that trade places read the same either way, so the window's write names the panel the captain moved (`LayoutMove`, the optional second part of `inf:settings:layout:set`), and the first mate's `panel` action names its own.
+Two neighbours that trade places read the same either way, so the window's write names the panel the person moved (`LayoutMove`, the optional second part of `gm:settings:layout:set`), and the GM's `panel` action names its own.
 Settings' tabs run down a column on its left (the design skill's `components/core/SettingsTabs.prompt.md`), since the tabs no longer fit one row.
 
 ## When a rail runs out of room
@@ -1088,7 +1088,7 @@ Top and bottom groups keep their anchored ends; equal distances fold the top pan
 Bodies with less than four rows of content need only their full content height.
 A fold never writes collapse or visibility settings, and room returning restores the panel.
 When headers alone cannot fit, the ladder reserves one header for More and hides as many middle panels as needed, leaving their pages mounted.
-More uses the existing keyboard RowMenu, shows the hidden titles and their last summaries, and moves a picked panel to its slot's edge in the saved arrangement (`pickToEdge`), where Settings → Panels shows it first in a top group and last in a bottom group (INF-2344, captain: "Yes, to the end of its slot, saved in the layout where you can see it").
+More uses the existing keyboard RowMenu, shows the hidden titles and their last summaries, and moves a picked panel to its slot's edge in the saved arrangement (`pickToEdge`), where Settings → Panels shows it first in a top group and last in a bottom group (person: "Yes, to the end of its slot, saved in the layout where you can see it").
 The layout also keeps that panel as `morePick`, and a reset of the panel forgets it.
 The More row participates in F6 as a panel region, and its menu takes arrows and Escape.
 The narrow-window fold and each panel’s own presence remain independent.

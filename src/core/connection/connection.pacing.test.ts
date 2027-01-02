@@ -23,7 +23,7 @@ function heavyCard(bytes: number) {
   return cardSchema.parse({
     id: "card-harbour-log",
     title: "The season's harbour log",
-    author: "firstmate",
+    author: "gm",
     priority: 15,
     meta: "GM",
     body: line.repeat(Math.ceil(bytes / line.length)),
@@ -91,14 +91,14 @@ function stallingBeat(beatEvery: BeatEvery, ms: number) {
   };
 }
 
-// INF-2669: the home's ping waited behind everything it was sending, so a device on a slow link was cut while it
+// The home's ping waited behind everything it was sending, so a device on a slow link was cut while it
 // was still receiving.
 describe("pacing and liveness", () => {
   // This home pings every 100 ms and lets nothing go ahead of an answer (`aheadTrips: 0`), so it writes one 1 KiB
   // piece and its ping at a time. The relay passes a little more than that each 20 ms step, so the device answers
   // every step, and the 20 KiB push takes about half a second: over four heartbeats. Were the ping behind the whole
   // push, the device would answer nothing for over two heartbeats and be cut. Letting more go ahead spaces the
-  // answers nearly a heartbeat this short apart (INF-2984); the outbox's own tests cover how much goes ahead.
+  // answers nearly a heartbeat this short apart; the outbox's own tests cover how much goes ahead.
   it("keeps a device that receives a long push slowly, and delivers it whole on one connection", async () => {
     const at = await home({ heartbeatMs: 100, pieceBytes: 1024, aheadTrips: 0 });
     const grant = await at.join();
@@ -108,9 +108,9 @@ describe("pacing and liveness", () => {
       at.connection.onViewDevice((contact) => heard.push(contact));
       const device = await connectClient(grant, { dial: link.dial });
       const card = heavyCard(20 * 1024);
-      at.events.emit("inf:cards", [card]);
+      at.events.emit("gm:cards", [card]);
       const push = await Promise.race([
-        device.push((received) => received.channel === "inf:cards"),
+        device.push((received) => received.channel === "gm:cards"),
         device.closed.then((code) => {
           throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
@@ -151,9 +151,9 @@ describe("pacing and liveness", () => {
       expect(stall.held()).toBe(1);
       stall.next();
       const card = heavyCard(20 * 1024);
-      at.events.emit("inf:cards", [card]);
+      at.events.emit("gm:cards", [card]);
       const push = await Promise.race([
-        device.push((received) => received.channel === "inf:cards"),
+        device.push((received) => received.channel === "gm:cards"),
         device.closed.then((code) => {
           throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
@@ -199,12 +199,12 @@ describe("pacing and liveness", () => {
     }
   });
 
-  // INF-2832: a phone hears a message only once it has arrived whole, so a long one came to it as one long silence.
+  // A phone hears a message only once it has arrived whole, so a long one came to it as one long silence.
   // A piece's length follows the rate the device's answers measure, so this home lets nothing go ahead of an
   // answer (`aheadTrips: 0`): every piece stays one `pieceBytes` long on any link, and the push spans 96 of them.
   it("sends a long push in parts to a device that reads them, and as one message to one that does not", async () => {
     const at = await home({ heartbeatMs: 250, pieceBytes: 1024, aheadTrips: 0 });
-    // INF-3042: current peers need no retired name; older views still negotiate it.
+    // Current peers need no retired name; older views still negotiate it.
     const reads = await connectClient(await at.join());
     const named = await connectClient(await at.join("view", "Named older view"), {
       protocolVersion: "14.0.0",
@@ -215,10 +215,10 @@ describe("pacing and liveness", () => {
     });
     const [readsBefore, namedBefore, olderBefore] = [reads.joined, named.joined, older.joined];
     const card = heavyCard(96 * 1024);
-    at.events.emit("inf:cards", [card]);
+    at.events.emit("gm:cards", [card]);
     for (const device of [reads, named, older]) {
       const push = await Promise.race([
-        device.push((received) => received.channel === "inf:cards"),
+        device.push((received) => received.channel === "gm:cards"),
         device.closed.then((code) => {
           throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
@@ -234,7 +234,7 @@ describe("pacing and liveness", () => {
     await older.close();
   });
 
-  // #356 (INF-10325's part E): on a 190 ms link with 2% loss a 44 B card answer waited 5,794 ms behind long reads.
+  // #356: on a 190 ms link with 2% loss a 44 B card answer waited 5,794 ms behind long reads.
   // Here a long card list is being sent when the view asks a 121 KiB read and then one whose answer is 44 B: the
   // long read has not begun, so the short answer goes ahead of it, after the card list ends whole.
   it("answers a short read ahead of a long one that has not begun, behind the push being sent", async () => {
@@ -242,7 +242,7 @@ describe("pacing and liveness", () => {
     let reads = 0;
     const core = standInCore();
     const dispatch = (async (channel, args, actor) => {
-      if (channel !== "inf:cards:list") return core.dispatch(channel, args, actor);
+      if (channel !== "gm:cards:list") return core.dispatch(channel, args, actor);
       reads++;
       return reads === 1 ? [long] : [];
     }) as CoreDispatch;
@@ -254,12 +254,12 @@ describe("pacing and liveness", () => {
     try {
       const device = await connectClient(grant, { dial: link.dial });
       const arrived: string[] = [];
-      at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
-      const pushed = device.push((received) => received.channel === "inf:cards");
-      const longRead = device.invoke("inf:cards:list", []).then((cards) => {
+      at.events.emit("gm:cards", [heavyCard(96 * 1024)]);
+      const pushed = device.push((received) => received.channel === "gm:cards");
+      const longRead = device.invoke("gm:cards:list", []).then((cards) => {
         arrived.push(`read of ${cards.length} card`);
       });
-      const shortRead = device.invoke("inf:cards:list", []).then((cards) => {
+      const shortRead = device.invoke("gm:cards:list", []).then((cards) => {
         arrived.push(`read of ${cards.length} cards`);
       });
       await pushed.then(() => arrived.push("card list pushed"));
@@ -271,7 +271,7 @@ describe("pacing and liveness", () => {
     }
   });
 
-  // INF-17557: on a phone call the voice waited seconds behind a long board or card list the home was sending. A move
+  // On a phone call the voice waited seconds behind a long board or card list the home was sending. A move
   // names a card such a list may bring, so it still comes after it, and a device that does not list the change reads
   // everything in the order it was sent.
   it.each([
@@ -291,7 +291,7 @@ describe("pacing and liveness", () => {
     const callId = "call-1";
     const core = standInCore();
     const dispatch = (async (channel, args, actor, viewer) => {
-      if (channel !== "inf:call:start") return core.dispatch(channel, args, actor);
+      if (channel !== "gm:call:start") return core.dispatch(channel, args, actor);
       viewer?.hear?.({ kind: "audio", callId, pcm: "AAAA" });
       viewer?.hear?.({ kind: "move", callId, moveId: "move-1", move: "cards.next" });
       viewer?.hear?.({ kind: "audio", callId, pcm: "AAAA" });
@@ -306,13 +306,13 @@ describe("pacing and liveness", () => {
       let answered = false;
       let beforeTheList: { answered: boolean; heard: string[] } | undefined;
       const card = heavyCard(96 * 1024);
-      at.events.emit("inf:cards", [card]);
+      at.events.emit("gm:cards", [card]);
       const pushed = device.push((received) => {
-        if (received.channel !== "inf:cards") return false;
+        if (received.channel !== "gm:cards") return false;
         beforeTheList ??= { answered, heard: heard() };
         return true;
       });
-      await device.invoke("inf:call:start", [{}]).then(() => {
+      await device.invoke("gm:call:start", [{}]).then(() => {
         answered = true;
       });
       const [list] = (await pushed).payload as { body: string }[];
@@ -325,7 +325,7 @@ describe("pacing and liveness", () => {
     }
   });
 
-  // INF-14289's review of #1487: a link that slowed after a fast spell still carries what the faster one sent ahead of
+  // A review of #1487: a link that slowed after a fast spell still carries what the faster one sent ahead of
   // an answer, in pieces a quarter of that window long, so the next pong waits a whole piece's time at the new rate.
   // The device pings the home a third of a heartbeat apart, as a Mac's link and the phone do every 10 s against the
   // home's 30 s, and its pings travel the other way at once. At 32 KiB a second the 96 KiB push takes about three
@@ -341,9 +341,9 @@ describe("pacing and liveness", () => {
       const device = await connectClient(grant, { dial: link.dial, pingMs: heartbeatMs / 3 });
       const cardsPushed = (card: ReturnType<typeof heavyCard>) => {
         const after = device.pushes.at(-1)?.seq ?? 0;
-        at.events.emit("inf:cards", [card]);
+        at.events.emit("gm:cards", [card]);
         return Promise.race([
-          device.push((push) => push.channel === "inf:cards" && push.seq > after),
+          device.push((push) => push.channel === "gm:cards" && push.seq > after),
           device.closed.then((code) => {
             throw new Error(`The home cut the device (${code}) before the push arrived`);
           }),
@@ -364,7 +364,7 @@ describe("pacing and liveness", () => {
     }
   });
 
-  // INF-14357's report: after the home's process is held for a whole heartbeat, the beat that comes as it wakes ran
+  // A report: after the home's process is held for a whole heartbeat, the beat that comes as it wakes ran
   // before the home read what its devices sent while it was held, so it cut a device whose answer was waiting there.
   // These devices share the home's worker, so the hold holds them too: the answering one writes its pong to the
   // beat's ping and is then held, its pong unread as one that arrived while the home was held; the silent one stops
@@ -440,7 +440,7 @@ describe("pacing and liveness", () => {
     await silentDevice.closed;
   });
 
-  // INF-15678: on a long record the window's reload asked the whole board several times at once, about 21.5 MB
+  // On a long record the window's reload asked the whole board several times at once, about 21.5 MB
   // each, and the home cut it as behind on those answers, so it read everything again and was cut again, about
   // twenty times a minute. Scaled down: three answers each three quarters of a 256 KiB limit, and a push behind them.
   it("keeps a view that asks long reads together past the limit, and answers each whole", async () => {
@@ -461,7 +461,7 @@ describe("pacing and liveness", () => {
     const core = standInCore();
     let answered = 0;
     const dispatch = (async (channel, args, actor) => {
-      if (channel !== "inf:tasks:board") return core.dispatch(channel, args, actor);
+      if (channel !== "gm:tasks:board") return core.dispatch(channel, args, actor);
       answered++;
       return board;
     }) as CoreDispatch;
@@ -473,16 +473,16 @@ describe("pacing and liveness", () => {
     });
     const grant = await at.join();
     const device = await connectClient(grant);
-    const reads = [1, 2, 3].map(() => device.invoke("inf:tasks:board", []));
+    const reads = [1, 2, 3].map(() => device.invoke("gm:tasks:board", []));
     await expect.poll(() => answered).toBe(3);
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("gm:models:changed", { ok: true });
     const heard = await Promise.race([
       device.closed.then((code) => ({ closed: code })),
       Promise.all(reads).then((answers) => ({ answers })),
     ]);
     expect(problems).toEqual([]);
     expect(heard).toEqual({ answers: [board, board, board] });
-    await device.push((pushed) => pushed.channel === "inf:models:changed");
+    await device.push((pushed) => pushed.channel === "gm:models:changed");
     await device.close();
   });
 
@@ -500,7 +500,7 @@ describe("pacing and liveness", () => {
     const frozen = await pausedDevice(grant);
     const text = "The pilot boat came in on the evening tide. ".repeat(800);
     for (let i = 0; i < 40 && problems.length === 0; i++)
-      at.events.emit("inf:event", { type: "firstmate_reply", text });
+      at.events.emit("gm:event", { type: "gm_reply", text });
     expect(problems).toEqual([
       expect.stringMatching(/^cut a view connection from a view device as behind: .*pushes/),
     ]);
@@ -515,14 +515,14 @@ describe("pacing and liveness", () => {
     at.connection.onViewDevice((contact) => heard.push(contact));
     const frozen = await pausedDevice(grant);
     await expect.poll(() => heard.at(-1)?.contact).toBe("in-reach");
-    at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
+    at.events.emit("gm:cards", [heavyCard(96 * 1024)]);
     await expect.poll(() => heard.at(-1)?.contact, { timeout: 2_000 }).toBe("gone");
     frozen.ws.resume();
     await frozen.closed;
   });
 });
 
-// INF-5635's plan, piece 3: Match sends a committed source archive to a computer that runs work,
+// A plan, piece 3: Match sends a committed source archive to a computer that runs work,
 // committed code only.
 describe("this home's source, for a computer it asks to build it", () => {
   const COMMIT = "e".repeat(40);

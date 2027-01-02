@@ -5,7 +5,7 @@ import { expect, it, vi } from "vitest";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-4305's finding: a failed check showed only "Process completed with exit
+ * An earlier task's finding: a failed check showed only "Process completed with exit
  * code 1." in GitHub's summary, because the journeys' and the timed unit
  * groups' reporters print the reason only into the log (docs/testing.md, "A
  * failed check says why"). Each case runs the real configuration, as a check
@@ -96,9 +96,9 @@ it("names a generated file out of step and the command that refreshes it, in the
     "scripts/generate-runbook-fallback.ts",
     "scripts/github-errors.ts",
     "resources/runbooks/care/radar.md",
-    "resources/runbooks/delivery/crew.md",
+    "resources/runbooks/delivery/studio.md",
     "resources/runbooks/naming/guide.md",
-    "resources/runbooks/testing/crew.md",
+    "resources/runbooks/testing/studio.md",
     "src/core/runbooks/fallback.generated.ts",
   ]) {
     mkdirSync(dirname(join(dir, file)), { recursive: true });

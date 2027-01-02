@@ -12,10 +12,10 @@ import {
 import { afterEach, describe, expect, it } from "vitest";
 import { type UpdateStepPresses, updateStep } from "./updateStep";
 
-// INF-2073, the captain's direction A: the update line says what Check for updates found.
-// INF-2670, the captain's direction A: every state names its next step beside the button
+// The person's direction A: the update line says what Check for updates found.
+// The person's direction A: every state names its next step beside the button
 // that takes it, in the Version row and the update notice alike.
-// INF-3405, the captain's direction B: "we still need to provide the "check for update" button
+// The person's direction B: "we still need to provide the "check for update" button
 // because it could be that there's an even newer version" - Check for updates sits beside the
 // next step while a version is offered, and the version in the line opens its release page.
 const NOW = 1_800_000_000_000;
@@ -238,7 +238,7 @@ describe("the update ladder", () => {
     expect(downloading?.secondary).toBeUndefined();
   });
 
-  // INF-2245: the crew's work around this computer's update, saved then resumed.
+  // The studio's work around this computer's update, saved then resumed.
   it("says the update saves work, then updates, then resumes the work it paused", () => {
     expect(
       step({
@@ -273,7 +273,7 @@ describe("the update ladder", () => {
     ]);
   });
 
-  // INF-12196, the captain's pick: wait 2 minutes, then cut what still runs.
+  // The person's pick: wait 2 minutes, then cut what still runs.
   // The line says when the cut comes; an older core's let-go reads as its offer.
   it("says when a saving update stops what still runs, and reads an older core's let-go as its offer", () => {
     const until = new Date(2026, 10, 30, 21, 5).getTime();
@@ -324,7 +324,7 @@ describe("the update ladder", () => {
     expect(blocked?.secondary).toBeUndefined();
   });
 
-  // INF-5635's approved plan, piece 2: a copy run by pnpm dev names main's newer
+  // An approved plan, piece 2: a copy run by pnpm dev names main's newer
   // commits, offers Update and restart when it can move forward to them, and
   // says why when it cannot.
   it("names a source copy's newer commits, or why it cannot move forward to them", () => {
@@ -355,7 +355,7 @@ describe("the update ladder", () => {
     );
   });
 
-  // INF-5635's approved plan, piece 2, review finding f-source-release-link: a copy run
+  // An approved plan, piece 2, review finding f-source-release-link: a copy run
   // from source has no releases page, so no control offers one, and its offered commit
   // opens only a page comparing the two commits where the project's host has one.
   it("gives a source copy only controls that do something", () => {

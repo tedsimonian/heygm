@@ -23,7 +23,7 @@ import { type ProcessWindow, ResourceSampler } from "./resourceSampler";
 // Measured live case: 0.77 s on the Mac mini; a 5 s budget covers five times that reading.
 vi.setConfig({ testTimeout: 5_000 });
 
-/** INF-1621: a task's real shell and Claude-style client remain visible without a screen. No sign-in or real client. */
+/** A task's real shell and Claude-style client remain visible without a screen. No sign-in or real client. */
 describe("live task process observation", () => {
   it("attributes a shell job and a client process, then releases both roots when they exit", async () => {
     const dir = scratchDir("heygm-process-shares-");
@@ -31,7 +31,7 @@ describe("live task process observation", () => {
     const finish = join(dir, "finish");
     // Both waits are marks a process appends to, each watched as a file, never through
     // the folder: on macOS a folder's watch is FSEvents, which held or dropped a new
-    // file's event past the whole budget while other runs churned the disk (INF-2578).
+    // file's event past the whole budget while other runs churned the disk.
     const started = reachMark(ready);
     writeFileSync(finish, "", { flag: "wx" });
     let ended!: () => void;
@@ -97,7 +97,7 @@ describe("live task process observation", () => {
         expect(task?.residentBytes).toBeGreaterThan(0);
         expect(task?.cpuCores).toBeTypeOf("number");
       }
-      // INF-17878's plan: a Mac's reading also counts graphics and compressed memory, so its
+      // A plan: a Mac's reading also counts graphics and compressed memory, so its
       // shares carry held memory; `ps` alone gives none.
       for (const id of ["shell", "client"]) {
         const held = observation.processes.tasks.find((task) => task.taskId === id)?.heldBytes;
@@ -122,7 +122,7 @@ describe("live task process observation", () => {
       if (measured.status !== "sampled") throw new Error("Work use unavailable");
       console.info("Measured hashing work", JSON.stringify(measured.tasks));
       expect(measured.tasks.find((task) => task.taskId === "client")?.cpuCores).toBeGreaterThan(0);
-      // INF-1685: a refresh reuses the preceding real process endpoint, including
+      // A refresh reuses the preceding real process endpoint, including
       // the hashing work between reads rather than only a new quarter-second slice.
       const refreshed = await sampler.read();
       expect(refreshed.status).toBe("sampled");
@@ -143,7 +143,7 @@ describe("live task process observation", () => {
   });
 
   /**
-   * INF-2123, from the captain's "why most cards show processor use unavailable":
+   * From the person's "why most cards show processor use unavailable":
    * a task whose wait loop starts a new process inside a reading window keeps its
    * processor figure, counted from that process's start. Fixture: a real idle task
    * root that starts a real child doing bounded hashing between the sampler's two
@@ -198,7 +198,7 @@ describe("live task process observation", () => {
   });
 
   /**
-   * INF-4072 finding 3: a running task's test programs, left behind when their shell
+   * A running task's test programs, left behind when their shell
    * ended, held 59 GB the memory warning blamed on programs no task owns. Fixture: a
    * real shell in a task's working copy starts a program in the background and exits,
    * so the program is reparented out of every registered tree. Fails when that

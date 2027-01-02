@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ProviderChips } from "./ConnectChips";
 
 /**
- * Intent: the captain's ask after a person could not add Antigravity with
+ * Intent: the person's ask after a person could not add Antigravity with
  * Google's Antigravity app installed - the greyed-out Antigravity chip names
  * Antigravity CLI (agy), links Google's install page beside it, and says so
  * when the app or IDE is there without the program, also for a computer that

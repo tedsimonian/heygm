@@ -3,17 +3,17 @@ import { formatUsd as formatMoney } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * The per-task cost limit (docs/usage.md, "The cost limit"; INF-3112's
+ * The per-task cost limit (docs/usage.md, "The cost limit"; an earlier task's
  * plan): an amount in estimated US dollars, the same estimate Settings →
- * Usage shows, past which a task asks the captain before it spends more.
+ * Usage shows, past which a task asks the person before it spends more.
  * It counts the task and everything under it, its parts and its review
  * included. The first explicit answer wins, read live: the task itself, the nearest
  * task above it, its project, then the app.
  */
 
 /**
- * The app's limit until the captain changes it: the captain's choice on
- * INF-3112's plan, drawn from the captain's own ledger (about 22 asks a
+ * The app's limit until the person changes it: the person's choice on
+ * a plan, drawn from the person's own ledger (about 22 asks a
  * week at their volume, 29% of task spend past it).
  */
 export const COST_LIMIT_DEFAULT_USD = 50;
@@ -56,7 +56,7 @@ export function formatUsd(usd: number): string {
  * The limit Allow more sets: the limit raised by `step`, as many times as
  * it takes to sit above what the task has already spent, so the task can
  * spend at least `step` more before it asks again and the amount stays a
- * round multiple the captain recognises ($50 → $100 → $150).
+ * round multiple the person recognises ($50 → $100 → $150).
  */
 export function raisedLimit(limit: number, step: number, spent: number): number {
   let next = limit + step;

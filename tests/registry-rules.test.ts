@@ -1,6 +1,6 @@
 /**
  * The registry's rules over every case (docs/public-ci.md, "The registry"). The intent is the
- * approved registry plan's repo part (INF-17153, filed as INF-17176): "nothing merges without a
+ * approved registry plan's repo part (filed as an earlier task): "nothing merges without a
  * passing check and review of the exact commit; no job touches a pull request based on another
  * branch", "at most 3 an author and 60 in all a day", and the check's refusal of "any changed file
  * but one listing file, another author's listing and a listed version".

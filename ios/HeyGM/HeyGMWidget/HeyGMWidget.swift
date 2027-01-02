@@ -2,7 +2,7 @@ import HeyGMKit
 import SwiftUI
 import WidgetKit
 
-/// INF-7417, piece 1 of INF-7404's approved plan (docs/ios.md, "The Home Screen widget"): HeyGM's Home Screen
+/// Piece 1 of an approved plan (docs/ios.md, "The Home Screen widget"): HeyGM's Home Screen
 /// widget, a still of the app's Home in the small, medium and large sizes. It reads the record the app keeps in their
 /// shared keychain group (`PhoneGlanceStore`) and changes nothing: every tap opens the app.
 @main struct HeyGMWidgets: WidgetBundle {

@@ -1,5 +1,5 @@
 /**
- * What a model holds after reading the first mate's contexts in order, read
+ * What a model holds after reading the GM's contexts in order, read
  * by the rule a complete context's `delivery` words state (`DELIVERY_COMPLETE`,
  * and after a fold `DELIVERY_COMPACT`,
  * docs/orchestrator-contract.md "What a context carries"). It is written from
@@ -9,11 +9,11 @@
 
 export type HeldContext = Record<string, unknown>;
 
-/** The field each row section names its rows by, as the first mate's context renders them. */
+/** The field each row section names its rows by, as the GM's context renders them. */
 export const CONTEXT_ROW_IDS: Readonly<Record<string, string>> = {
   repos: "repo_id",
-  crew: "task_id",
-  firstmate_tasks: "task_id",
+  studio: "task_id",
+  gm_tasks: "task_id",
   open_cards: "card_id",
   open_asks: "ask_id",
   schedules: "id",
@@ -22,7 +22,7 @@ export const CONTEXT_ROW_IDS: Readonly<Record<string, string>> = {
 
 /** The section that holds each row section's lines in the compact context after a fold. */
 export const CONTEXT_LINES: Readonly<Record<string, string>> = {
-  crew: "crew_lines",
+  studio: "studio_lines",
   open_cards: "open_card_lines",
   open_asks: "open_ask_lines",
 };
@@ -68,7 +68,7 @@ export function readDirections(section: unknown): { rules: string; rows: Row[] }
 }
 
 /** The field a section's lines name their row by, where not by its id. */
-export const CONTEXT_LINE_IDS: Readonly<Record<string, string>> = { crew: "key" };
+export const CONTEXT_LINE_IDS: Readonly<Record<string, string>> = { studio: "key" };
 
 /** Row sections that add new rows as they come, their oldest leaving unannounced. */
 export const CONTEXT_ROLLING: readonly string[] = ["recent_fleet_outcomes"];
@@ -78,11 +78,11 @@ export const CONTEXT_TURN_ONLY: readonly string[] = [
   "delivery",
   "as_of",
   "knowledge",
-  "captain_resolutions",
+  "person_resolutions",
   "thread_activity",
   "visible_card_hint",
   "about",
-  "captain_at",
+  "person_at",
   "recovery",
 ];
 
@@ -94,7 +94,7 @@ export type ContextShape = {
   turnOnly: readonly string[];
 };
 
-const FIRST_MATE: ContextShape = {
+const GM: ContextShape = {
   ids: CONTEXT_ROW_IDS,
   rolling: CONTEXT_ROLLING,
   lines: CONTEXT_LINES,
@@ -123,7 +123,7 @@ function isRowChange(value: unknown): value is RowChange {
 export function readContext(
   held: HeldContext,
   context: HeldContext,
-  shape: ContextShape = FIRST_MATE,
+  shape: ContextShape = GM,
 ): HeldContext {
   if (String(context.delivery ?? "").startsWith("complete")) return { ...context };
   const next: HeldContext = Object.fromEntries(
@@ -167,7 +167,7 @@ export function readContext(
 /** What a model holds after reading these decoded contexts in order. */
 export function readContexts(
   contexts: readonly HeldContext[],
-  shape: ContextShape = FIRST_MATE,
+  shape: ContextShape = GM,
 ): HeldContext {
   return contexts.reduce<HeldContext>((held, context) => readContext(held, context, shape), {});
 }

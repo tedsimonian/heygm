@@ -36,9 +36,9 @@ import { foundOnWords, ROW_CATCHING_UP, ROW_REACH_WORDS, ROW_WORDS } from "./wor
 export { NOW_GROUPS, type NowGroup };
 
 /**
- * `earlier` is the search's own group (FI3-579 piece 3): closed work the
+ * `earlier` is the search's own group: closed work the
  * board does not list, found only by typed words. `pinned` is the panel's
- * own group at its top (INF-3127): every task the captain pinned, whatever
+ * own group at its top: every task the person pinned, whatever
  * its state, with its parts under it. Neither is a board group, so the
  * shared rule the board and the phone read (`nowGroupOf`) keeps its five.
  */
@@ -85,7 +85,7 @@ export type NowRow = {
   task: PanelTaskRow;
   group: PanelGroup;
   depth: number;
-  /** Where a row in Pinned would list otherwise (INF-3127): its Start and wait line follow it. */
+  /** Where a row in Pinned would list otherwise: its Start and wait line follow it. */
   home?: NowGroup | null;
   /** A Working row resting at the group's end (`workingRestOf`), under that rest's sub-line. */
   rest?: WorkingRest;
@@ -133,7 +133,7 @@ export function rowWaitLine(
 }
 
 /**
- * Backlog's order (INF-8181's plan, the captain's answer "First in
+ * Backlog's order (a plan, the person's answer "First in
  * Backlog"): tasks whose start failed first, since someone already pressed
  * Start on them, then by priority, then oldest first.
  */
@@ -146,10 +146,10 @@ export function backlogOrder(a: PanelTaskRow, b: PanelTaskRow): number {
 }
 
 /**
- * The one dim word a row may carry. A crew filing reads "found on X"; work
+ * The one dim word a row may carry. A studio filing reads "found on X"; work
  * waiting on its checks reads "checks", or "batch" for a pending batch status;
- * work resting on someone outside names who, work the captain put off
- * reads "put off", and a task assigned to the first mate reads "first mate".
+ * work resting on someone outside names who, work the person put off
+ * reads "put off", and a task assigned to the GM reads "GM".
  */
 export function wordOf(task: PanelTaskRow): string {
   const marks = startMarks(task);
@@ -161,8 +161,8 @@ export function wordOf(task: PanelTaskRow): string {
     return ROW_WORDS.starting;
   }
   if (marks.startNotice) return ROW_WORDS.couldNotStart;
-  // The row shows no reason, so the checks watch says itself (INF-676), and
-  // so does a started crewmate idle on the tasks it waits on (INF-38): the
+  // The row shows no reason, so the checks watch says itself, and
+  // so does a started helper idle on the tasks it waits on: the
   // row's margin arrow points at them and its summary names each one.
   const rest = restWordOf(task);
   if (rest) return rest;
@@ -173,10 +173,10 @@ export function wordOf(task: PanelTaskRow): string {
   if (task.status !== "open") return "";
   if (task.flags.blocked) return ROW_WORDS.blocked;
   if (task.flags.held) return ROW_WORDS.held;
-  // A task assigned to the first mate, handed or not, says whose it is (the
-  // captain's answer on INF-8452's review: "Show it under Working, marked
-  // first mate, Start off"); a wait still says itself first.
-  if (task.firstmate) return ROW_WORDS.firstmate;
+  // A task assigned to the GM, handed or not, says whose it is (the
+  // person's answer on a review: "Show it under Working, marked
+  // GM, Start off"); a wait still says itself first.
+  if (task.gm) return ROW_WORDS.gm;
   if (task.foundOn) return foundOnWords(task.foundOn);
   return "";
 }
@@ -197,8 +197,8 @@ function restWordOf(task: PanelTaskRow): string {
 export type RowStart = { label: string; reason: string | null };
 
 /**
- * The Start a backlog row offers on rest (INF-1663, the captain's direction
- * A on INF-1662): the record's own Start, read from the move the row already
+ * The Start a backlog row offers on rest (the person's direction
+ * A on an earlier task): the record's own Start, read from the move the row already
  * carries (`moves`, the record's rule), so the row starts exactly what the
  * record would, and says the record's reason where it cannot. Null on a row
  * with no moves: a decision, a question, or an older home.
@@ -212,7 +212,7 @@ export function rowStartOf(task: PanelTaskRow): RowStart | null {
   };
 }
 
-/** Crew-filed rows in this group the captain has not opened. */
+/** Studio-filed rows in this group the person has not opened. */
 export function newFilingCount(rows: readonly NowRow[]): number {
   return rows.filter((row) => row.task.filingNew).length;
 }
@@ -269,7 +269,7 @@ export function rowTrailing(task: PanelTaskRow): RowTrailing {
 /**
  * The groups of a board, read once per board: the panel reads them for its
  * rows, its project chips and the newest listed write on every push, and
- * a push's board holds its identity until the next change (INF-2105).
+ * a push's board holds its identity until the next change.
  */
 const groupsByBoard = new WeakMap<PanelTaskBoard, ReadonlyMap<string, NowGroup | null>>();
 
@@ -321,8 +321,8 @@ export type RowControls = { start: RowStart | null; pin: "pin" | "unpin" | null 
 
 /**
  * The controls a row of a panel that moves tasks shows on rest: a backlog
- * row's Start (INF-1663), a pinned task's too when it would list in the
- * backlog (INF-3127), then the pin on every row with a task behind it,
+ * row's Start, a pinned task's too when it would list in the
+ * backlog, then the pin on every row with a task behind it,
  * whatever its state: Pin, or Unpin on a pinned task. The phone's long press
  * offers each of them (scripts/generate-phone-scene.ts records them).
  */
@@ -342,8 +342,8 @@ export function rowControlsOf(
  * Backlog's failed starts first, `backlogOrder`), a child placed under its
  * parent when both are in the same group. A pinned
  * task lists in Pinned, whatever its state or age, by priority, then in the
- * order it was pinned, newest last (INF-3127, INF-11097's question 2), and
- * its parts move there with it, under it (INF-3512, `pinnedRowsOf`); each
+ * order it was pinned, newest last (an earlier task's question 2), and
+ * its parts move there with it, under it (`pinnedRowsOf`); each
  * task lists once.
  */
 export function rowsOf(board: PanelTaskBoard, filter: NowFilter): Map<PanelGroup, NowRow[]> {
@@ -397,7 +397,7 @@ export function rowsOf(board: PanelTaskBoard, filter: NowFilter): Map<PanelGroup
  * Roots in their order, the ones that rest moved last when `rests` holds
  * (Working, in the Tasks list and on the board), each rest in WORKING_RESTS
  * order. A part stays under its parent, so a tree rests only when every live
- * row in it rests the same way (INF-7344).
+ * row in it rests the same way.
  */
 export function restingLast(
   roots: readonly PanelTaskRow[],
@@ -420,14 +420,14 @@ export function restingLast(
 
 /**
  * The Pinned rows, and every task they hold, which lists in no other group.
- * The captain's words (INF-3512): "when pinning a parent task, i think all child tasks
+ * The person's words: "when pinning a parent task, i think all child tasks
  * should move with it into the pinned section (only at presentation layer,
  * child tasks aren't really "pinned" in their data)". So a pinned task's
  * parts, and theirs, list under it here, by priority then age, and leave
  * their own groups, each still reading as unpinned; only parts some group
  * would list come along. A part pinned itself lists once, under its pinned
  * parent. A search narrows Pinned like any group: a part whose parent it
- * hides moves up in its place. A finished part stays in Done (the captain's
+ * hides moves up in its place. A finished part stays in Done (the person's
  * words: "in the pinned section of the tasks panel, we should not show
  * already completed children that aren't pinned themselves"), as a working
  * tree's finished parts do.
@@ -439,7 +439,7 @@ function pinnedRowsOf(
 ): { rows: NowRow[]; held: ReadonlySet<string> } {
   const pins = board.tasks.filter(isPinned);
   if (pins.length === 0) return { rows: [], held: new Set() };
-  // INF-11097's plan, the captain's answer to question 2: "By priority, then
+  // A plan, the person's answer to question 2: "By priority, then
   // the order you pinned them"; the phone's PhoneTaskList ranks them alike.
   pins.sort((a, b) => a.priority - b.priority || (a.pinnedAt ?? 0) - (b.pinnedAt ?? 0));
   const byId = new Map(board.tasks.map((task) => [task.id, task]));
@@ -652,7 +652,7 @@ export function openTagGroupsOf(value: unknown): TagGroupKey[] {
 /**
  * The panel store's key for the priority groups as last pressed open; until
  * the first press, urgent and high start open and normal and low folded
- * (INF-11097's plan, the captain's answer B to question 1).
+ * (a plan, the person's answer B to question 1).
  */
 export const OPEN_PRIORITY_GROUPS_KEY = "openPriorityGroups";
 
@@ -705,7 +705,7 @@ export function gatheredRowsOf(rows: ReadonlyMap<PanelGroup, NowRow[]>): NowRow[
  * The groups Tasks lists by tag (design skill NowPanel, "By tag"): one per
  * tag of the project that a gathered task carries (`gatheredRowsOf`),
  * alphabetically, then No tag; a task with two tags lists under both. Each
- * group ranks its rows by priority first (INF-11097's plan, the captain's
+ * group ranks its rows by priority first (a plan, the person's
  * words "even in other grouping, we should use priority to rank within each
  * group"), then in the gathered order: waiting on you, working, queued,
  * backlog, oldest first.
@@ -761,8 +761,8 @@ export function gatheredGroupBarOf(group: GatheredGroup): PartSegment[] {
 }
 
 /**
- * The rows a gathered group still lists while folded (the captain's choice
- * 1b on INF-6803's plan, kept for priority groups by INF-11097's): its tasks
+ * The rows a gathered group still lists while folded (the person's choice
+ * 1b on a plan, kept for priority groups by an earlier task's): its tasks
  * waiting on you, so no decision hides behind a fold, as a collapsed task
  * never hides a part waiting on you (`foldRows`).
  */
@@ -773,7 +773,7 @@ export function foldedGatheredRowsOf(rows: readonly NowRow[]): NowRow[] {
 /**
  * The rows a folded group still lists: a gathered group's tasks waiting on
  * you (`foldedGatheredRowsOf`), and Backlog's tasks whose start failed
- * (INF-8181's plan, the captain's answer "First in Backlog: the board's
+ * (a plan, the person's answer "First in Backlog: the board's
  * column and list, and the panel's group even while folded"), so the count
  * the collapsed header says is a row the panel shows.
  */
@@ -822,7 +822,7 @@ export function newestListedWrite(board: PanelTaskBoard): number {
 /**
  * Whether the panel is on its rail: while the board has a row it lists, or
  * the record of an ask - the welcome's, on a new profile, so the words "Every
- * ask gets a record here" point at something from the welcome on (FI3-1164).
+ * ask gets a record here" point at something from the welcome on.
  * An `operation` row alone, the trail of an app change, docks nothing.
  */
 export function onRail(board: PanelTaskBoard): boolean {
@@ -848,15 +848,15 @@ export function leftOutDone(board: PanelTaskBoard, projectId: string | null = nu
 
 /**
  * What the collapsed panel says it holds, in order of who moves next
- * (INF-8181's plan): how many tasks wait on the captain, the part that
+ * (a plan): how many tasks wait on the person, the part that
  * matters while any do, how many could not start while any could not, and
  * how many are working now and, while any are, how many stand idle. A zero
  * waiting count is said only on rest while any task could not start, so the
  * narrowest rail still draws that news. Each task counts by its own state
  * (`workingCountsOf`): a parent the Working group shows only beside a working
- * child counts as itself (FI3-1049), a task resting at Working's end counts
+ * child counts as itself, a task resting at Working's end counts
  * in none, and the rest of Working splits by its row's mark, ember working
- * now and cyan idle (INF-9261).
+ * now and cyan idle.
  * Focused on a project, only its tasks count, as the top bar's pill counts
  * them (src/shared/projectFocus.ts).
  */
@@ -884,10 +884,10 @@ export function summaryOf(
 }
 
 /**
- * How far a task's parts are along (INF-3823's plan, direction B, the
- * captain's choice "Every task filed under it, reviews and dropped ones
+ * How far a task's parts are along (a plan, direction B, the
+ * person's choice "Every task filed under it, reviews and dropped ones
  * included, as the app counts today"): every task filed under it at any
- * depth (INF-13436's plan, the captain's choice "Count and bar read the
+ * depth (a plan, the person's choice "Count and bar read the
  * whole tree"), finished or dropped ones counted as finished, from the
  * row's own counts - its tree's where the host sent them, its direct parts'
  * otherwise. Null on a task with no parts.
@@ -982,12 +982,12 @@ function openTreeOf(board: PanelTaskBoard, task: PanelTaskRow): PanelTaskRow[] {
  * (`partsCountOf`), the finished ones first, in the order they closed, then
  * each open one in its order - waiting on you, working now, or not
  * finished. With the host's tree counts the bar reads every task under it
- * at any depth, so work under a finished part shows (INF-13436's plan, the
- * captain's choice "Count and bar read the whole tree"), each open task in
+ * at any depth, so work under a finished part shows (a plan, the
+ * person's choice "Count and bar read the whole tree"), each open task in
  * `openTreeOf`'s order; without them, its direct parts. The board lists
  * every open task, so a task the board does not hold is finished; a count
  * the board cannot match reads not finished. Each segment names its task
- * (INF-4147's plan, direction B), so a rest on it opens that task's
+ * (a plan, direction B), so a rest on it opens that task's
  * summary: a finished one from the row's `closedIds`, an open one from the
  * board; a segment with no name to give (an older home's finished parts,
  * or padding) names none.
@@ -1023,7 +1023,7 @@ export type FoldedRows = {
 };
 
 /**
- * Leaves out the parts of collapsed tasks (INF-3823's plan): every row
+ * Leaves out the parts of collapsed tasks (a plan): every row
  * listed under a collapsed task, at any depth, except a part that waits on
  * you, which is never hidden. A row's tree is the list's own indentation,
  * so it agrees with what the group draws.
@@ -1049,7 +1049,7 @@ export function foldRows(rows: readonly NowRow[], collapsed: ReadonlySet<string>
   return { shown, parents, hiddenUnder, parentRowOf };
 }
 
-/** Where the panel keeps the tasks the captain collapsed, in its own store slice. */
+/** Where the panel keeps the tasks the person collapsed, in its own store slice. */
 export const COLLAPSED_KEY = "collapsed";
 
 export function collapsedIdsOf(value: unknown): string[] {

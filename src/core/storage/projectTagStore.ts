@@ -36,7 +36,7 @@ function fromRow(row: Row): ProjectTag {
   };
 }
 
-/** A tag change the store refuses, in words the first mate and Settings both show. */
+/** A tag change the store refuses, in words the GM and Settings both show. */
 export class ProjectTagRefusal extends Error {}
 
 /** Every project's tags, each with how many tasks carry it (`ProjectTagStore.views`). */
@@ -104,7 +104,7 @@ export class ProjectTagStore {
     );
     if (taken)
       throw new ProjectTagRefusal(
-        // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+        // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
         `This project already has a tag named ${taken.name}. Choose another name.`,
       );
   }

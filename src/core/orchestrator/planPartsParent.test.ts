@@ -1,6 +1,6 @@
 /**
  * Where an approved plan files its parts (the Dec 9 product audit's finding 5,
- * which the captain started with the words "doesn't the plan itself usually
+ * which the person started with the words "doesn't the plan itself usually
  * have a parent that's suited for this? we should avoid fragmenting the task
  * graph, but yes also avoid creating a lot of orphan nodes";
  * docs/task-graph.md, "An approved plan's chain"): under the plan's parent,
@@ -10,16 +10,16 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { CHAIN, GUARD, plannerWithPlanCard } from "../../../tests/helpers/planCards";
 import {
-  fakeCrewTimersEachTest,
+  fakeStudioTimersEachTest,
   intentOf,
   type setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { CHAIN, GUARD, plannerWithPlanCard } from "../../../tests/helpers/planCards";
+} from "../../../tests/helpers/studioHarness";
 import { seedProject } from "../workspace/seedProject";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Harness = Awaited<ReturnType<typeof plannerWithPlanCard>>;
 
@@ -70,7 +70,7 @@ describe("an approved plan's parts", () => {
       title: "Offer a Gemini sign-in",
       intent: intentOf("offer a Gemini sign-in"),
     });
-    h.tasks.setParent(h.taskId, stream.id, "firstmate");
+    h.tasks.setParent(h.taskId, stream.id, "gm");
     const parts = await approveAndFile(h);
     expect(parts.map((part) => part.parentId)).toEqual(CHAIN.parts.map(() => stream.id));
   });

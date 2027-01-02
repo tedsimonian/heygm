@@ -5,7 +5,7 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { readRunSettings } from "./runSettings";
 
 /**
- * The settings file a run names (docs/run.md, "A settings file"; INF-1228's
+ * The settings file a run names (docs/run.md, "A settings file"; an earlier task's
  * approved plan, piece 4: "`--settings <file>` names a file of settings.
  * With it, the app finds programs where the file says and asks no login
  * shell"). The folders below are the ones a Mac with Homebrew and nvm, or a
@@ -14,7 +14,7 @@ import { readRunSettings } from "./runSettings";
 
 const HOMEBREW_AND_NVM = [
   "/opt/homebrew/bin",
-  "/Users/fm/.nvm/versions/node/v22.11.0/bin",
+  "/Users/gm/.nvm/versions/node/v22.11.0/bin",
   "/usr/bin",
   "/bin",
   "/usr/sbin",
@@ -39,7 +39,7 @@ describe("a run's settings file", () => {
   });
 
   it("finds a file named from where the command ran, and names it in full", () => {
-    const { dir, file } = settingsFile(JSON.stringify({ path: ["/home/fm/.local/bin"] }));
+    const { dir, file } = settingsFile(JSON.stringify({ path: ["/home/gm/.local/bin"] }));
     expect(readRunSettings("heygm.json", dir)).toMatchObject({ ok: true, file });
     expect(readRunSettings("missing.json", dir)).toEqual({
       ok: false,

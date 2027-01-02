@@ -5,9 +5,9 @@ import { PanelOutsideData } from "./panelOutsideData";
 import { PersonalStore } from "./personalStore";
 
 /**
- * INF-2334 piece 1: a panel that read words of a kind kept only for a while
+ * A panel that read words of a kind kept only for a while
  * (Google's 30 days) loses the store keys it has not rewritten within those
- * days, and the captain's delete of words from outside empties its store.
+ * days, and the person's delete of words from outside empties its store.
  */
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -46,7 +46,7 @@ describe("PanelOutsideData", () => {
     expect(new PanelOutsideData(f.dir, f.store).panels()).toEqual(["workspace:mail-board"]);
   });
 
-  it("empties every panel that read a kept kind when the captain deletes words from outside", () => {
+  it("empties every panel that read a kept kind when the person deletes words from outside", () => {
     const f = fixture();
     f.store.set("mail-board", "fresh", "Dentist on Thursday");
     f.store.set("clock", "zone", "Tokyo");

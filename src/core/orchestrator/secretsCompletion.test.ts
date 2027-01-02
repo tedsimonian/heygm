@@ -1,22 +1,22 @@
 import { randomUUID } from "node:crypto";
-import { FIRSTMATE_CARD_META } from "@shared/cards";
+import { GM_CARD_META } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-30: Ask releases the command channel, then the protected result resumes the requesting task.
+// Ask releases the command channel, then the protected result resumes the requesting task.
 describe("Secrets request completion", () => {
   it("spends a Secrets offer only from the trusted card controls, never its frame", async () => {
-    // INF-1109: secret authority starts at the app's own chrome, not a card script.
-    const h = setup(fakeCrewmate());
+    // Secret authority starts at the app's own chrome, not a card script.
+    const h = setup(fakeHelper());
     const decide = vi.fn(async () => {});
     h.supervisor.hostOps.setSecretsDecision(decide);
     const offer = randomUUID();
@@ -25,7 +25,7 @@ describe("Secrets request completion", () => {
       id: cardId,
       title: "Allow this use of your secrets?",
       body: "<p>Give the staging key to the checked deployment recipient once?</p>",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       actions: [
         {
           id: "allow",
@@ -42,10 +42,10 @@ describe("Secrets request completion", () => {
     expect(decide).toHaveBeenCalledExactlyOnceWith(offer, undefined);
   });
 
-  // INF-10968's plan, part 1: a card listing several uses answers the rows
+  // A plan, part 1: a card listing several uses answers the rows
   // its click read; an older offer and a click allowing no row run nothing.
   it("hands a shared Secrets card's row answers to its decision and refuses an answer it cannot read", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const decide = vi.fn(async () => {});
     h.supervisor.hostOps.setSecretsDecision(decide);
     const cardId = "card-secrets-use-shared";
@@ -55,7 +55,7 @@ describe("Secrets request completion", () => {
         id: cardId,
         title: "Give secrets to 2 programs?",
         body: "<p>Two helper runs wait for the staging key.</p>",
-        meta: FIRSTMATE_CARD_META,
+        meta: GM_CARD_META,
         actions: [
           {
             id: "allow",
@@ -66,8 +66,8 @@ describe("Secrets request completion", () => {
       });
     draw("allow-once:first");
     const answers = [
-      { name: `inf-secret-allow-${a}`, values: ["allow"], changed: false },
-      { name: `inf-secret-allow-${b}`, values: [], changed: true },
+      { name: `gm-secret-allow-${a}`, values: ["allow"], changed: false },
+      { name: `gm-secret-allow-${b}`, values: [], changed: true },
     ];
     h.supervisor.cardActions.act(cardId, "allow", "chrome", { answers });
     expect(decide).toHaveBeenCalledExactlyOnceWith("allow-once:first", answers);
@@ -79,7 +79,7 @@ describe("Secrets request completion", () => {
     ).toThrow("Tick at least one check");
     expect(() =>
       h.supervisor.cardActions.act(cardId, "allow", "chrome", {
-        answers: [{ name: `inf-secret-allow-${a}`, values: ["always"], changed: true }],
+        answers: [{ name: `gm-secret-allow-${a}`, values: ["always"], changed: true }],
       }),
     ).toThrow("Nothing ran");
     expect(() => h.supervisor.cardActions.act(cardId, "allow-older", "chrome")).toThrow(
@@ -91,20 +91,20 @@ describe("Secrets request completion", () => {
   it.each(["completed", "unknown"] as const)(
     "delivers %s once through the task inbox",
     async (state) => {
-      const crewmate = fakeCrewmate();
-      const h = setup(crewmate);
+      const helper = fakeHelper();
+      const h = setup(helper);
       const { taskId } = await h.supervisor.intake.commission({
         title: "Check the staging deployment",
         intent: intentOf("Check the staging deployment with its approved key"),
       });
       await tick();
       const endTurn = async () => {
-        crewmate.emit({ type: "turn_end", taskId });
-        crewmate.finishPrompt();
+        helper.emit({ type: "turn_end", taskId });
+        helper.finishPrompt();
         await tick();
       };
       await endTurn();
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       const receipt = {
         request: randomUUID(),
         state,
@@ -112,8 +112,8 @@ describe("Secrets request completion", () => {
       };
       h.supervisor.steer.secretsUseEnded(taskId, receipt);
       await tick();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.promptCalls.at(-1)).toBe(
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls.at(-1)).toBe(
         renderWake({ facts: { kind: "secrets-use-ended", receipt } }),
       );
       expect(
@@ -125,66 +125,66 @@ describe("Secrets request completion", () => {
       await endTurn();
       h.supervisor.steer.secretsUseEnded(taskId, receipt);
       await tick();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
     },
   );
 
-  // INF-7106: a crewmate that reported it waits on the captain's approval of
-  // a secret run kept waiting until the program ended, and the first mate
-  // was told the task waited on the captain with no card up.
-  it("delivers an approved use's start once, before its end, and ends the task's wait on the captain", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+  // A helper that reported it waits on the person's approval of
+  // a secret run kept waiting until the program ended, and the GM
+  // was told the task waited on the person with no card up.
+  it("delivers an approved use's start once, before its end, and ends the task's wait on the person", async () => {
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Deploy the staging service",
       intent: intentOf("Deploy the staging service with its approved key"),
     });
     await tick();
     const endTurn = async () => {
-      crewmate.emit({ type: "turn_end", taskId });
-      crewmate.finishPrompt();
+      helper.emit({ type: "turn_end", taskId });
+      helper.finishPrompt();
       await tick();
     };
     h.specs[0]?.onReport?.("The deploy waits on the user's Secrets approval.", undefined, {
       wait: { reason: "allow the deploy's secret run" },
     });
     await endTurn();
-    expect(h.tasks.get(taskId)?.delivery?.captainWait).toEqual(
+    expect(h.tasks.get(taskId)?.delivery?.personWait).toEqual(
       expect.objectContaining({ reason: "allow the deploy's secret run" }),
     );
-    const prompts = crewmate.promptCalls.length;
+    const prompts = helper.promptCalls.length;
     const request = randomUUID();
     const started = renderWake({ facts: { kind: "secrets-use-started", request } });
 
     h.supervisor.steer.secretsUseStarted(taskId, request);
     await tick();
-    expect(crewmate.promptCalls.slice(prompts)).toEqual([started]);
-    expect(h.tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
+    expect(helper.promptCalls.slice(prompts)).toEqual([started]);
+    expect(h.tasks.get(taskId)?.delivery?.personWait).toBeUndefined();
     await endTurn();
 
     const receipt = { request, state: "completed" as const, exitCode: 0 };
     h.supervisor.steer.secretsUseStarted(taskId, request);
     h.supervisor.steer.secretsUseEnded(taskId, receipt);
     await tick();
-    expect(crewmate.promptCalls.slice(prompts)).toEqual([
+    expect(helper.promptCalls.slice(prompts)).toEqual([
       started,
       renderWake({ facts: { kind: "secrets-use-ended", receipt } }),
     ]);
   });
 
-  // INF-7106: a run that ends at once is told in order, each once.
+  // A run that ends at once is told in order, each once.
   it("delivers a start and an end that arrive together in that order", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Check the staging service",
       intent: intentOf("Check the staging service with its approved key"),
     });
     await tick();
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
-    const prompts = crewmate.promptCalls.length;
+    const prompts = helper.promptCalls.length;
     const request = randomUUID();
     const receipt = { request, state: "completed" as const, exitCode: 0 };
     h.supervisor.steer.secretsUseStarted(taskId, request);
@@ -193,8 +193,8 @@ describe("Secrets request completion", () => {
     const started = renderWake({ facts: { kind: "secrets-use-started", request } });
     const ended = renderWake({ facts: { kind: "secrets-use-ended", receipt } });
     // The start opens the next turn and the end is steered into it.
-    expect(crewmate.promptCalls.slice(prompts)).toEqual([started]);
-    expect(crewmate.steer.mock.calls.map(([text]) => text)).toEqual([ended]);
+    expect(helper.promptCalls.slice(prompts)).toEqual([started]);
+    expect(helper.steer.mock.calls.map(([text]) => text)).toEqual([ended]);
     expect(
       h.tasks
         .timeline(taskId)
@@ -204,19 +204,19 @@ describe("Secrets request completion", () => {
   });
 });
 
-// Intent: INF-13309's session audit, finding 1, which the captain chose to
-// build: the Allow on a Secrets card that starts a crew run is kept on its
-// task as the captain's yes for the check the crewmate's reason names, apart
-// from the key's permission, so the crewmate asks on no card of its own.
+// Intent: An earlier task's session audit, finding 1, which the person chose to
+// build: the Allow on a Secrets card that starts a studio run is kept on its
+// task as the person's yes for the check the helper's reason names, apart
+// from the key's permission, so the helper asks on no card of its own.
 describe("a Secrets Allow kept as the check's consent", () => {
   const voice =
     "Test the voice call with your Gemini key: about 2 cents a run; this yes lasts for the rest of this task";
   const realtime =
     "Test OpenAI's call voices with your OpenAI key: about 5 cents a run; this yes lasts for the rest of this task";
 
-  it("keeps the crewmate's reason as a yes on the task, once per reason, joining two rows of one card", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+  it("keeps the helper's reason as a yes on the task, once per reason, joining two rows of one card", async () => {
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Test the call voices",
       intent: intentOf("Test the call voices with my kept keys"),
@@ -226,7 +226,7 @@ describe("a Secrets Allow kept as the check's consent", () => {
     const title = "Give the Gemini API key to node?";
     h.supervisor.steer.secretsUseStarted(taskId, randomUUID(), { card, title, reason: voice });
     await tick();
-    expect(h.tasks.get(taskId)?.delivery?.captainAllowances).toEqual([
+    expect(h.tasks.get(taskId)?.delivery?.personAllowances).toEqual([
       {
         words:
           'Allow on the Secrets card "Give the Gemini API key to node?": a yes only for the check its reason names, never a deploy, send or other action',
@@ -248,13 +248,13 @@ describe("a Secrets Allow kept as the check's consent", () => {
       reason: realtime,
     });
     await tick();
-    expect(h.tasks.get(taskId)?.delivery?.captainAllowances?.map((one) => one.covers)).toEqual([
+    expect(h.tasks.get(taskId)?.delivery?.personAllowances?.map((one) => one.covers)).toEqual([
       `${voice}; ${realtime}`,
     ]);
   });
 
   it("keeps nothing for a start that carries no consent", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const { taskId } = await h.supervisor.intake.commission({
       title: "Deploy the staging service",
       intent: intentOf("Deploy the staging service with its approved key"),
@@ -262,6 +262,6 @@ describe("a Secrets Allow kept as the check's consent", () => {
     await tick();
     h.supervisor.steer.secretsUseStarted(taskId, randomUUID());
     await tick();
-    expect(h.tasks.get(taskId)?.delivery?.captainAllowances).toBeUndefined();
+    expect(h.tasks.get(taskId)?.delivery?.personAllowances).toBeUndefined();
   });
 });

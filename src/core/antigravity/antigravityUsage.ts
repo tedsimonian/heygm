@@ -29,17 +29,17 @@ import {
 export { usageEnv };
 
 /**
- * The Antigravity allowance (INF-7957, the captain's approved plan;
+ * The Antigravity allowance (the person's approved plan;
  * docs/antigravity-client.md, "The allowance"). The program's own
  * print-mode usage report (`agy -p /usage --output-format json`) answers
  * without starting a turn, spending any of the plan or leaving a
  * conversation behind, so it is the one read: it runs every five minutes
- * while a crewmate's turn runs on the program and whenever the person opens
+ * while a helper's turn runs on the program and whenever the person opens
  * Subscriptions or presses Recheck allowance, never while the account is
  * signed out and with the program's own automatic update switched off for
  * the run. Nothing here reads the program's saved sign-in or calls Google.
  *
- * A read starts nothing of the person's (#716, INF-10041's lab): the
+ * A read starts nothing of the person's (#716, an earlier task's lab): the
  * program starts every tool server named in its home's `~/.gemini`, so it
  * runs in a home of the app's own; a signed-out print-mode run opens
  * Google's sign-in in the browser, so the program's `agy usage` subcommand,
@@ -435,7 +435,7 @@ export class AntigravityAllowance {
   }
 
   /**
-   * A crewmate's turn on the account, on `model`, ended the way the program
+   * A helper's turn on the account, on `model`, ended the way the program
    * ends a failed one: read that account now and answer what the reading
    * holds (`spentHold`): when the model's group's spent limit resets, with
    * the group's name, or for a model no group names when the account's
@@ -472,7 +472,7 @@ export class AntigravityAllowance {
   }
 
   /**
-   * A crewmate's turn on the program started (true) or ended (false). While
+   * A helper's turn on the program started (true) or ended (false). While
    * any turn runs the active account's allowance is read every five minutes,
    * and a turn that starts more than five minutes after the last reading reads
    * at once. Inactive accounts are never read here.

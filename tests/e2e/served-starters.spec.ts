@@ -11,7 +11,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
 
 /**
- * The served starter list end to end (captain's direction C on INF-1904:
+ * The served starter list end to end (person's direction C on an earlier task:
  * "a starter list served by us so defaults move for every install without
  * a release"; docs/model-lists.md, "The served starter list").
  *

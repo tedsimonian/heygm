@@ -20,7 +20,7 @@ export const spentHoldSchema = z.object({
 export type SpentHold = z.infer<typeof spentHoldSchema>;
 
 /**
- * A switch of a started task to another model, asked while its crewmate's
+ * A switch of a started task to another model, asked while its helper's
  * turn runs (docs/task-record.md, "Switching a started task to another
  * model"): saved on the record so it survives a quit, and run once at the
  * end of that turn, or when the task next opens after a restart, before an
@@ -38,7 +38,7 @@ export type SpentHold = z.infer<typeof spentHoldSchema>;
  */
 export const modelSwitchSchema = z.object({
   at: z.number(),
-  by: z.enum(["captain", "firstmate"]),
+  by: z.enum(["person", "gm"]),
   model: z.string().min(1).optional(),
   level: slotSchema.optional(),
   to: z.string().min(1).optional(),
@@ -90,7 +90,7 @@ export type ModelSwitchView = z.infer<typeof modelSwitchViewSchema>;
  */
 export const effortSwitchSchema = z.object({
   at: z.number(),
-  by: z.enum(["captain", "firstmate"]),
+  by: z.enum(["person", "gm"]),
   running: reasoningSchema.shape.level.optional(),
   before: reasoningChoiceSchema.optional(),
   /** `before` was Persistent (Max with its mark), with its time budget's start when one began. */
@@ -117,7 +117,7 @@ export type EffortSwitchView = z.infer<typeof effortSwitchViewSchema>;
  * Why a model in the record's model menu cannot take the task now, by the
  * routing ladder's own per-model checks (`preferenceMissKind`): its
  * provider is not offered, no sign-in serves it where the task runs, the
- * person's settings (Use on, the crew's approval mode, the reader fence)
+ * person's settings (Use on, the studio's approval mode, the reader fence)
  * keep it off this task, it is in no level, its allowance is spent, it cannot read the pictures the brief
  * carries, or the brief does not fit its context window.
  */
@@ -179,7 +179,7 @@ export type SwitchLevel = z.infer<typeof switchLevelSchema>;
 
 /**
  * What the record's model menu lists for a started task
- * (`inf:task:switch-options`): the model it runs on (`running`, by
+ * (`gm:task:switch-options`): the model it runs on (`running`, by
  * `provider/id`), the choice it keeps or a waiting switch asked for
  * (`chosen`: a named model by its listed key, a level, or both; neither is
  * the app's pick at the level it runs at), and the four levels, strongest

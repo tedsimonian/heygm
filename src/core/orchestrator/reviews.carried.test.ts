@@ -3,23 +3,23 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { crewmateCardPicturesDir } from "../paths";
+import { helperCardPicturesDir } from "../paths";
 
 // This file chains real git and is not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const BUILDER_REPORT =
   "Intent: the meter test passes ten runs in a row. What changed: the test awaits the queue flush. Verified: pnpm test on the final commit; PR is green. Risk: low. Not done: nothing.";
@@ -71,7 +71,7 @@ const run = {
 async function reviewOfCarriedRun(first: string, second: string | undefined) {
   const repo = gitRepo();
   try {
-    const builder = fakeCrewmate();
+    const builder = fakeHelper();
     const { supervisor, tasks, repos, paths, workspace } = setup(builder);
     const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
     repos.configure(view.id, { delivery: "direct-pr" });
@@ -83,7 +83,7 @@ async function reviewOfCarriedRun(first: string, second: string | undefined) {
     await tick();
     await reportTurn(builder, builderId, BUILDER_REPORT);
     vi.mocked(workspace.branchHead).mockResolvedValue(HEAD);
-    const pictures = crewmateCardPicturesDir(paths, builderId);
+    const pictures = helperCardPicturesDir(paths, builderId);
     mkdirSync(pictures, { recursive: true });
     const kept = (id: string, file: string, text: string) => {
       writeFileSync(join(pictures, file), text);
@@ -160,7 +160,7 @@ const turnsLog = (bytes: number) => {
 
 describe("a reviewer's brief for a run that carries observations", () => {
   it("serves the reader a carried observation's home run and its kept file", async () => {
-    // INF-11899 part F: a run carries an unchanged scenario's observation by
+    // A run carries an unchanged scenario's observation by
     // reference; its evidence stays on the earlier run, which the proof read
     // is served beside it.
     const { prompt, files } = await reviewOfCarriedRun(
@@ -183,7 +183,7 @@ describe("a reviewer's brief for a run that carries observations", () => {
   });
 
   it("hands over each run's kept transcripts by path when the two runs' text together passes 1 MB", async () => {
-    // INF-16359: a review hand-off was refused with "Kept transcripts exceed
+    // A review hand-off was refused with "Kept transcripts exceed
     // 1 MB in this report." for a run that kept 1,003,390 bytes of text and
     // carried a run that kept 966,861; each report keeps its own 1 MB.
     const first = turnsLog(966_861);

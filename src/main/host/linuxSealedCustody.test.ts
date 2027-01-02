@@ -709,7 +709,7 @@ describe("a selected Linux credential", () => {
     );
   });
 
-  // Intent: INF-17050, the captain's choice that Allow for this task holds
+  // Intent: The person's choice that Allow for this task holds
   // through restarts, on a computer whose Secrets move to its TPM. A recovery
   // resets every saved Allow, this one included.
   it("keeps a task's allowance through the move and a restart, and drops it on recovery", async () => {

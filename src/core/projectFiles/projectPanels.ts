@@ -25,15 +25,15 @@ import { runbookTreeAt, runbookTreeChanges, writeRunbookTree } from "./runbookFo
 
 /**
  * Panels from a repository's own `.heygm/panels/` folder
- * (docs/project-files.md, "Panels"; INF-14675's approved plan, part 2). The
+ * (docs/project-files.md, "Panels"; an approved plan, part 2). The
  * one writer of their saved switches, grants and kept copies, under
  * `<userData>/project-panels/`.
  *
- * A panel a repository brings arrives off and draws nothing. The captain's
+ * A panel a repository brings arrives off and draws nothing. The person's
  * Add it on the host's add card, which names what it reads and does, keeps
  * the version the card showed and records those grants; only kept copies
  * draw. A later version within the grants replaces the kept copy when every
- * commit touching its folder landed through a merge the captain clicked,
+ * commit touching its folder landed through a merge the person clicked,
  * and otherwise waits for Apply, as a project runbook's does. A version
  * asking for more never replaces it by any merge: the kept copy draws on
  * and Allow puts the add card up for the new grants. A copy draws only in
@@ -41,7 +41,7 @@ import { runbookTreeAt, runbookTreeChanges, writeRunbookTree } from "./runbookFo
  * keyed by repository and folder, stays until the repository leaves.
  */
 
-/** One panel the captain added: the version its kept copy holds, what was agreed, its project and its switch. */
+/** One panel the person added: the version its kept copy holds, what was agreed, its project and its switch. */
 const savedPanelSchema = z.strictObject({
   repoId: z.string(),
   folder: z.string(),
@@ -53,7 +53,7 @@ const savedPanelSchema = z.strictObject({
   on: z.boolean(),
   at: z.number(),
   title: z.string(),
-  /** What the captain agreed to on its add card; a kept copy never asks for more. */
+  /** What the person agreed to on its add card; a kept copy never asks for more. */
   agreed: capabilitiesSchema,
 });
 type SavedPanel = z.infer<typeof savedPanelSchema>;
@@ -92,7 +92,7 @@ export type ProjectPanelsOptions = {
   place?: (shownId: string, projectId: string) => void;
   /** Clears the saved data, kept files and places of a repository's panels when it leaves. */
   clearData?: (repoId: string, shownIds: string[]) => Promise<void> | void;
-  /** Whether the panels the captain's added panels toggle are on, for the added line's tail. */
+  /** Whether the panels the person's added panels toggle are on, for the added line's tail. */
   panelsOn?: () => boolean;
   now: () => number;
 };
@@ -413,9 +413,9 @@ export class ProjectPanels {
   }
 
   /**
-   * The captain's switch: off is a plain switch, and on turns back on a
+   * The person's switch: off is a plain switch, and on turns back on a
    * panel already added in this project; one never added puts up its add
-   * card, which only the captain's Add it answers.
+   * card, which only the person's Add it answers.
    */
   set(id: string, on: boolean): "on" | "off" | "asking" {
     const named = projectPanelItemOf(id);
@@ -520,7 +520,7 @@ export class ProjectPanels {
     this.changed();
   }
 
-  /** The captain's Add it: keeps the version the card showed with the grants it named, and turns it on. */
+  /** The person's Add it: keeps the version the card showed with the grants it named, and turns it on. */
   async add(arg: string): Promise<void> {
     try {
       await this.addAt(arg);
@@ -576,7 +576,7 @@ export class ProjectPanels {
     this.waiting.delete(id);
     this.save();
     const shown = projectPanelShownId(named.repoId, named.folder);
-    // On its first turn-on a panel is set to its own project; the captain's later choice stands.
+    // On its first turn-on a panel is set to its own project; the person's later choice stands.
     if (!earlier) this.options.place?.(shown, project.id);
     const panelsOn = this.options.panelsOn?.() ?? true;
     this.cards?.line(
@@ -587,7 +587,7 @@ export class ProjectPanels {
     this.changed();
   }
 
-  /** The captain's Don't add or Keep this version. */
+  /** The person's Don't add or Keep this version. */
   decline(arg: string): void {
     const { id } = consentArg(arg);
     this.endAsk(id, "obsolete");
@@ -595,7 +595,7 @@ export class ProjectPanels {
   }
 
   /**
-   * The captain's Apply of a waiting change, at the commit Settings showed:
+   * The person's Apply of a waiting change, at the commit Settings showed:
    * the kept copy takes that version, or the panel goes when its folder was
    * removed. A change asking for more puts its add card up instead.
    */
@@ -655,7 +655,7 @@ export class ProjectPanels {
       });
   }
 
-  /** Every project panel as Settings lists it: each one a read offered or the captain added, by project, then folder. */
+  /** Every project panel as Settings lists it: each one a read offered or the person added, by project, then folder. */
   views(allowed = true): ProjectPanelView[] {
     const ids = new Set<string>();
     for (const [repoId, read] of this.reads)

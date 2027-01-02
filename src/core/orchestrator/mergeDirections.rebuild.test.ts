@@ -97,7 +97,7 @@ it("enqueues fresh-offer guidance for a rebuild and a sent-back project decision
   }
 });
 
-// The captain's re-offer choice keeps an approval waiting without spending it while the revised card is read.
+// The person's re-offer choice keeps an approval waiting without spending it while the revised card is read.
 it("keeps a direction approval during the recheck and invalidates it once its grant is gone", async () => {
   const direction = {
     id: "d-meter",
@@ -136,7 +136,7 @@ it("retains the green batch during a recheck and sends only after its answer", a
   expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
 });
 
-// INF-14302: a new direction made every waiting direction approval read as
+// A new direction made every waiting direction approval read as
 // no longer covered, and the batch left those changes out before anything
 // asked the merge question again. The batch waits for the kept merge's run,
 // which asks again at the same version, and goes on once the answer is read.

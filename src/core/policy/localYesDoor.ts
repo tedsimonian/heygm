@@ -19,7 +19,7 @@ import type { LocalYes, LocalYesVerdict } from "./localYes";
 export const LOCAL_YES_KEY_HEADER = "x-heygm-local-yes";
 
 // i18n-exempt: command output; the window words its own refusals from the catalog.
-export const LOCAL_YES_CREW_REFUSED =
+export const LOCAL_YES_STUDIO_REFUSED =
   "A yes on this computer is for the person here, never for the helpers, and a program HeyGM started asked, so nothing changed.";
 // i18n-exempt: command output.
 export const LOCAL_YES_CALLER_UNREAD =
@@ -30,10 +30,10 @@ const BODY_MAX = 4096;
 export type LocalYesDoorOptions = {
   folder: string;
   yes: LocalYes;
-  /** The running process whose descendants are the crew's; this one unless a test names another. */
+  /** The running process whose descendants are the studio's; this one unless a test names another. */
   appPid?: number;
-  /** A crewmate shell's group while its task is open, where this computer keeps them. */
-  crewShell?: (group: number) => ShellGroup | undefined;
+  /** A helper shell's group while its task is open, where this computer keeps them. */
+  studioShell?: (group: number) => ShellGroup | undefined;
   /** Reads who holds the asking end; the system's process table unless a test stands in. */
   caller?: typeof loopbackCaller;
   /**
@@ -47,11 +47,11 @@ export type LocalYesDoorOptions = {
  * The door to a computer's yes (docs/managed-policy.md, "A yes on this
  * computer"): a loopback listener of its running process, whose port and key
  * it writes to `local-yes-door.json` in its data folder, readable by this
- * account alone. A first mate’s `allow` and a work computer’s window,
+ * account alone. A GM’s `allow` and a work computer’s window,
  * notification, `work allow`, `work end` and `work status` reach it there.
  * The home's update over Remote Login (`work update --from-home`) asks
  * through it. Like `heygm-axi`'s
- * door (docs/axi-commands.md, "Never the crew's"), it reads which program
+ * door (docs/axi-commands.md, "Never the studio's"), it reads which program
  * holds the other end of each request from the system's process table, and
  * refuses a program this run started, directly or through programs it
  * started, and one whose caller it could not read.
@@ -101,7 +101,7 @@ export class LocalYesDoorServer {
       });
       return;
     }
-    const refusal = await this.crewRefusal(request);
+    const refusal = await this.studioRefusal(request);
     if (refusal) {
       send(403, { ok: false, refused: refusal });
       request.resume();
@@ -135,7 +135,7 @@ export class LocalYesDoorServer {
     send(200, { ok: true, state: yes.state(), answered });
   }
 
-  private async crewRefusal(request: IncomingMessage): Promise<string | undefined> {
+  private async studioRefusal(request: IncomingMessage): Promise<string | undefined> {
     const reading = await (this.options.caller ?? loopbackCaller)(
       {
         clientPort: Number(request.socket.remotePort),
@@ -143,10 +143,10 @@ export class LocalYesDoorServer {
       },
       {
         appPid: this.options.appPid ?? process.pid,
-        ...(this.options.crewShell ? { shells: this.options.crewShell } : {}),
+        ...(this.options.studioShell ? { shells: this.options.studioShell } : {}),
       },
     );
-    if (reading.status === "checked") return reading.crew ? LOCAL_YES_CREW_REFUSED : undefined;
+    if (reading.status === "checked") return reading.studio ? LOCAL_YES_STUDIO_REFUSED : undefined;
     return reading.status === "unreadable" ? LOCAL_YES_CALLER_UNREAD : undefined;
   }
 }

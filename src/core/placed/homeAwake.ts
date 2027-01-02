@@ -1,5 +1,5 @@
 import { AWAKE_ORDER, type AwakeLine, awakeOrders } from "@shared/awake";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { GM_SESSION_ID } from "@shared/observe";
 import { COMPUTER_AWAKE } from "../connection/cardCompatibility";
 import { listsChange } from "../connection/contractChanges";
 import type { HostCapabilities } from "../host";
@@ -11,33 +11,33 @@ import { AwakeHold } from "./stayAwake";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * Where crewmates work now, one entry per piece of work: a turn starting or
- * running (`TaskService.workingDevices`), background work a crewmate's
+ * Where helpers work now, one entry per piece of work: a turn starting or
+ * running (`TaskService.workingDevices`), background work a helper's
  * client or another computer counts, and this computer's job runner holding
- * a crewmate's command. Each is a device id, or null on this computer.
- * Staying awake and the resource feed (`crewAtWork`) both follow it.
+ * a helper's command. Each is a device id, or null on this computer.
+ * Staying awake and the resource feed (`studioAtWork`) both follow it.
  */
-export function crewWorkDevices(sources: {
+export function studioWorkDevices(sources: {
   tasks: { workingDevices(): (string | null)[] };
   jobs: { runningByOwner(): ReadonlyMap<string, number> };
-  crew: { clientWorkDevices(): (string | null)[] };
+  studio: { clientWorkDevices(): (string | null)[] };
 }): (string | null)[] {
-  const crewJobs = [...sources.jobs.runningByOwner().keys()].some(
-    (owner) => owner !== FIRSTMATE_SESSION_ID,
+  const studioJobs = [...sources.jobs.runningByOwner().keys()].some(
+    (owner) => owner !== GM_SESSION_ID,
   );
   return [
     ...sources.tasks.workingDevices(),
-    ...sources.crew.clientWorkDevices(),
-    ...(crewJobs ? [null] : []),
+    ...sources.studio.clientWorkDevices(),
+    ...(studioJobs ? [null] : []),
   ];
 }
 
 /**
- * Staying awake on the home (docs/helper.md, "Staying awake while it
+ * Staying awake on the home (docs/work-mode.md, "Staying awake while it
  * works"): this computer's own hold and every computer's awake question,
- * following where crewmates' turns and background runs go on. `line` is each
- * row's line in Settings -> Devices, null for this computer; `crewWork` is
- * where that work goes on now (`crewWorkDevices`); `stop` lets this
+ * following where helpers' turns and background runs go on. `line` is each
+ * row's line in Settings -> Devices, null for this computer; `studioWork` is
+ * where that work goes on now (`studioWorkDevices`); `stop` lets this
  * computer's hold go at quit.
  */
 export function startHomeAwake(options: {
@@ -48,8 +48,8 @@ export function startHomeAwake(options: {
   };
   /** The background commands this computer's job runner holds, by owner (`JobManager`). */
   jobs: { runningByOwner(): ReadonlyMap<string, number> };
-  /** Background work a crewmate's client or another computer counts (`CrewFacts.clientWorkDevices`). */
-  crew: { clientWorkDevices(): (string | null)[] };
+  /** Background work a helper's client or another computer counts (`StudioFacts.clientWorkDevices`). */
+  studio: { clientWorkDevices(): (string | null)[] };
   models: Pick<ComputerChoiceModels, "decide" | "allowsUse">;
   directions: { every(): string[] };
   work: Pick<WorkDevices, "ask" | "inReach" | "version">;
@@ -58,7 +58,7 @@ export function startHomeAwake(options: {
   changed: () => void;
 }): {
   line: (computerId: string | null) => AwakeLine | undefined;
-  crewWork: () => (string | null)[];
+  studioWork: () => (string | null)[];
   /** Background work started or ended, which no task write tells. */
   backgroundMoved: () => void;
   stop: () => void;
@@ -92,14 +92,14 @@ export function startHomeAwake(options: {
   });
   const following = followWorkingComputers(
     {
-      devices: () => crewWorkDevices(options),
+      devices: () => studioWorkDevices(options),
       onChange: (listener) => options.tasks.onChange(listener),
     },
     (computerId, working) => choices.setWorking(computerId, working),
   );
   return {
     line: (computerId) => choices.line(computerId),
-    crewWork: () => crewWorkDevices(options),
+    studioWork: () => studioWorkDevices(options),
     backgroundMoved: following.read,
     stop: () => {
       following.stop();

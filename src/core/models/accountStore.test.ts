@@ -23,8 +23,8 @@ import { SettingsStore } from "../storage/settingsStore";
 import { createAccountStore, SETTINGS_READ_GAP_TICKS } from "./accountStore";
 
 /**
- * A Claude account's models keep their names through the account store
- * (INF-713): the Models board names a model by the account's own name for it
+ * A Claude account's models keep their names through the account store:
+ * the Models board names a model by the account's own name for it
  * until the first allowance read builds the quota catalog, so a store that
  * dropped them showed "claude-opus-5-5" for as long as that read took.
  */
@@ -137,7 +137,7 @@ describe("a Claude account's model list", () => {
 });
 
 /**
- * INF-8664's approved plan, part 2 ("Read every account's model list on one
+ * An approved plan, part 2 ("Read every account's model list on one
  * schedule"): Claude's list joins the catalog pass, a read a sign-in
  * deferred lands at the next allowance read, and opening Settings reads an
  * account again only once its last read is ten minutes old.
@@ -211,7 +211,7 @@ async function countedClaudeStore(
 }
 
 describe("when a Claude account's list is read again", () => {
-  // INF-16348's approved plan, part 1 (4): every computer's catalog pass,
+  // An approved plan, part 1 (4): every computer's catalog pass,
   // this Mac's and a work computer's alike, reads the client's list.
   it("the catalog pass reads the client's list and lists the model it gained", async () => {
     const store = await countedClaudeStore();
@@ -223,7 +223,7 @@ describe("when a Claude account's list is read again", () => {
     expect(store.servedIds()).toContain("claude-sonnet-5-6");
   });
 
-  // INF-16348's approved plan, part 1: the first mate's client never lets go
+  // An approved plan, part 1: the GM's client never lets go
   // of its account's store, so the pass reads beside it.
   it("this Mac's catalog pass lists a model the client gained while a session holds its store", async () => {
     const store = await countedClaudeStore();
@@ -237,7 +237,7 @@ describe("when a Claude account's list is read again", () => {
     release();
   });
 
-  // INF-16348's approved plan, part 1: a sign-in started during a list read
+  // An approved plan, part 1: a sign-in started during a list read
   // ends that read and waits for its client to exit; the dropped read lands
   // at the next allowance reading, not the next day.
   it("a sign-in started mid-read ends the read first, and the next allowance reading lists the model", async () => {
@@ -303,7 +303,7 @@ describe("when a Claude account's list is read again", () => {
         const pick = random();
         if (pick < 0.45) {
           const lastRan = store.client.reads.at(-1);
-          // A session's hold on the store changes nothing (INF-16348, part 1).
+          // A session's hold on the store changes nothing.
           const due = lastRan === undefined || store.now() - lastRan >= TEN_MINUTES;
           const before = store.client.reads.length;
           await store.readStale(TEN_MINUTES);
@@ -323,7 +323,7 @@ describe("when a Claude account's list is read again", () => {
 });
 
 /**
- * INF-8664's approved plan, part 3: Check for new models reads one
+ * An approved plan, part 3: Check for new models reads one
  * account's list now and the row says "Checked just now" or why it failed.
  */
 describe("Check for new models on one account", () => {
@@ -337,7 +337,7 @@ describe("Check for new models on one account", () => {
     expect(store.servedIds()).toContain("claude-sonnet-5-6");
   });
 
-  // INF-16348's approved plan, part 1: the press reads beside the work, and
+  // An approved plan, part 1: the press reads beside the work, and
   // busy means only that the account's sign-in is being updated.
   it("answers checked while a session holds the account's store, and lists the model the client gained", async () => {
     const store = await countedClaudeStore();
@@ -422,7 +422,7 @@ async function boardedClaudeStore() {
 }
 
 /**
- * INF-16348's approved plan, part 2: "every check names the program version
+ * An approved plan, part 2: "every check names the program version
  * that decides its list where one does (Codex today, Claude Code added),
  * names models carrying the board's new mark and where they sit, or says no
  * new models".
@@ -457,7 +457,7 @@ describe("what Check for new models on a Claude account found", () => {
 });
 
 /**
- * The captain's answer on the review of part 3, "Ask pi.dev now on each
+ * The person's answer on the review of part 3, "Ask pi.dev now on each
  * press, no tokens": a press on a Pi account asks pi.dev even inside Pi's
  * own 4-hour window, the schedule's reads do not, and a catalog that did
  * not land fails the check before the account's own list is read. The real
@@ -570,8 +570,8 @@ describe("Check for new models on a Pi account", () => {
     expect(store.listReads.length).toBe(listReadsBefore + 1);
   });
 
-  // Intent: INF-12506's finding 1, which the captain chose to build: "a
-  // models check answers ... the catalog's date"; and the captain's answer
+  // Intent: Which the person chose to build: "a
+  // models check answers ... the catalog's date"; and the person's answer
   // on its review, "Name unrunnable models for Codex accounts only": xAI's
   // list names image and video models too, such as grok-imagine-image-2.0,
   // which Pi's chat catalog never defines.

@@ -2,7 +2,7 @@ import XCTest
 
 /// The join-read part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2125 direction C, the first of the join tests split from testJoinAndRecover: a wrong Mac, joining and reading.
+    /// The first of the join tests split from testJoinAndRecover: a wrong Mac, joining and reading.
     /// Data: the disposable home's join note and a review finding. Completion: the phone reads both cards and its own
     /// sheets, keeps the strip at the largest type, and keeps its connection when idle, streamed to or made inactive.
     func testJoinAndRead() async throws {
@@ -15,19 +15,19 @@ extension PhoneJourney {
         picture("wrong-mac")
         // The one join typed into the paste field, so a pasted link's whole way in stays checked.
         try await join(typed: true)
-        // INF-63 accepted B survives the move from the read-only list to native card chrome.
+        // An earlier task accepted B survives the move from the read-only list to native card chrome.
         // Finish the finding before the feed snapshot used by the foundation's Activity checks.
         _ = try await home("review-finding")
         showCard("Review the phone connection finding")
         XCTAssertTrue(app.staticTexts["Review finding"].waitForPresence(timeout: 10))
-        // INF-2714: the first mate's card is its own, so its head carries no task's key or title.
+        // The GM's card is its own, so its head carries no task's key or title.
         XCTAssertFalse(app.buttons["card-task-key"].exists)
         XCTAssertFalse(app.staticTexts["Check the phone connection"].exists)
         XCTAssertTrue(app.webViews.staticTexts["The review needs your choice on the Mac."].waitForPresence(timeout: 10))
-        // INF-64 piece 4's approved native choices replace the foundation's read-only absence check.
+        // An earlier task's approved native choices replace the foundation's read-only absence check.
         let keepFinding = app.buttons["card-action-keep"]
         XCTAssertTrue(keepFinding.waitForPresence(timeout: 10))
-        // INF-1083: body text exists before its drawn acknowledgement enables the native footer.
+        // Body text exists before its drawn acknowledgement enables the native footer.
         waitUntilEnabled(keepFinding)
         XCTAssertTrue(keepFinding.isEnabled)
         picture("review-finding")
@@ -44,10 +44,10 @@ extension PhoneJourney {
         verifyPhoneComposerBounds(app: app)
         picture("cards")
         try await appearances("cards", showing: app.staticTexts["Your phone is reading your Mac"])
-        // INF-1062: the computer's name leaves the bar for its page, and Leave stays behind that page (INF-209).
+        // The computer's name leaves the bar for its page, and Leave stays behind that page.
         XCTAssertFalse(app.staticTexts["home-name"].exists, "The bar no longer carries the computer's name")
         XCTAssertFalse(app.buttons["leave"].exists)
-        // INF-355: details must also work as the first hardware chord after relaunch. INF-2820 piece 1: Command-I opens
+        // Details must also work as the first hardware chord after relaunch. Command-I opens
         // Settings at Your computer.
         app.terminate(); try await launchPhoneApp(app)
         reach("Live", timeout: 20)
@@ -58,17 +58,17 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["reached-address"].label.hasPrefix("127.0.0.1:"), "Your computer names the route reached, not the saved preference")
         XCTAssertTrue(app.buttons["leave"].exists)
         XCTAssertTrue(app.buttons["add-computer"].exists)
-        // INF-14041: under the computers, what this phone may do there and Tailscale in this app, which Devices held.
+        // Under the computers, what this phone may do there and Tailscale in this app, which Devices held.
         XCTAssertTrue(app.staticTexts["this-phone-capability"].exists, app.debugDescription)
         XCTAssertTrue(app.staticTexts["Conversation stays on Test Mac mini."].exists, app.debugDescription)
         XCTAssertTrue(app.descendants(matching: .any)["tailscale-section"].exists, app.debugDescription)
-        // Back from Your computer lands on Settings' list at its First mate side, where the computer is the first row
+        // Back from Your computer lands on Settings' list at its GM side, where the computer is the first row
         // and names the computer and its reach.
         try await settingsBack()
         let sides = phoneSettingsSides
-        let firstMate = sides.buttons["First mate"], thisDevice = sides.buttons[UIDevice.current.userInterfaceIdiom == .pad ? "This iPad" : "This phone"]
-        XCTAssertTrue(firstMate.exists && thisDevice.exists, "The switch names First mate and this device: \(app.debugDescription)")
-        XCTAssertTrue(firstMate.isSelected, "Settings shows the First mate side")
+        let gm = sides.buttons["GM"], thisDevice = sides.buttons[UIDevice.current.userInterfaceIdiom == .pad ? "This iPad" : "This phone"]
+        XCTAssertTrue(gm.exists && thisDevice.exists, "The switch names GM and this device: \(app.debugDescription)")
+        XCTAssertTrue(gm.isSelected, "Settings shows the GM side")
         let computerRow = app.buttons["phone-settings-computer"]
         XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(computerRow.staticTexts["Test Mac mini"].exists, "The row names the computer shown: \(app.debugDescription)")
@@ -76,7 +76,7 @@ extension PhoneJourney {
         XCTAssertLessThan(sides.frame.maxY, computerRow.frame.minY, "The switch sits above the computer's row")
         try await appearances("phone-settings-list", showing: computerRow)
         closeComputerDetails()
-        // INF-1062, the captain's pick: Settings at the bar's left is this phone's own sheet, with no Leave in it.
+        // The person's pick: Settings at the bar's left is this phone's own sheet, with no Leave in it.
         try await pressPhoneKey(",", modifiers: .command, in: app)
         XCTAssertTrue(app.buttons["close-phone-settings"].waitForPresence(timeout: 10), app.debugDescription)
         // Accepted phone Settings plan: the same section list on iPhone and iPad, with keyboard reach to each page.
@@ -84,15 +84,15 @@ extension PhoneJourney {
         // Completion: each destination's content, Back restoring the list, and Done closing the sheet.
         let integrations = app.buttons["phone-settings-integrations"]
         XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
-        // INF-3454: Integrations joins the list once the computer answers its connections, in the desktop's place.
+        // Integrations joins the list once the computer answers its connections, in the desktop's place.
         XCTAssertTrue(integrations.waitForPresence(timeout: 20), app.debugDescription)
-        // INF-3563: the five sections the computer answers join the list together. INF-4241: their order, each in the
+        // The five sections the computer answers join the list together. their order, each in the
         // desktop's place, is the settings-pages part's to read (testSettingsPages); the keys below need them listed.
         let computerSections = ["projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
         for row in computerSections { XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription) }
-        // INF-14041: General and Devices are gone, and this phone's own pages wait on the other side.
+        // General and Devices are gone, and this phone's own pages wait on the other side.
         for gone in ["general", "devices", "appearance", "about"] {
-            XCTAssertFalse(app.buttons["phone-settings-\(gone)"].exists, "No \(gone) row on the First mate side: \(app.debugDescription)")
+            XCTAssertFalse(app.buttons["phone-settings-\(gone)"].exists, "No \(gone) row on the GM side: \(app.debugDescription)")
         }
         XCTAssertFalse(app.staticTexts["app-version"].exists, "Version content lives on About, not the list")
         XCTAssertFalse(phoneThemeTiles.exists)
@@ -109,17 +109,17 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.descendants(matching: .any)["google-section"].waitForPresence(timeout: 10), app.debugDescription)
         try await settingsBack()
-        // The right arrow shows This phone, ringing its first row; the left arrow comes back to First mate.
+        // The right arrow shows This phone, ringing its first row; the left arrow comes back to GM.
         let about = app.buttons["phone-settings-about"], appearance = app.buttons["phone-settings-appearance"]
         waitForSteadyTarget(integrations)
         app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(thisDevice.isSelected, "The right arrow shows this device's side")
-        XCTAssertFalse(integrations.exists, "The First mate side's rows leave with it")
+        XCTAssertFalse(integrations.exists, "The GM side's rows leave with it")
         try await appearances("phone-settings-this-phone", showing: about)
         app.typeKey(XCUIKeyboardKey.leftArrow.rawValue, modifierFlags: [])
         XCTAssertTrue(integrations.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(firstMate.isSelected, "The left arrow shows the First mate side again")
+        XCTAssertTrue(gm.isSelected, "The left arrow shows the GM side again")
         app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
         // About is this side's last row: Down as many times as the side has rows rests there, whichever rows show.
@@ -147,9 +147,9 @@ extension PhoneJourney {
         XCTAssertTrue(waitForPhonePress(settings)); XCTAssertEqual(settings.label, "Settings")
         let strip = [app.buttons["tab-home"], app.buttons["tab-tasks"], app.buttons["tab-activity"]]
         XCTAssertLessThan(settings.frame.maxX, strip[0].frame.minX, "Settings sits left of the strip")
-        // INF-1328: the segmented control draws its tabs edge to edge, in order and never overlapping.
+        // The segmented control draws its tabs edge to edge, in order and never overlapping.
         XCTAssertLessThanOrEqual(strip[0].frame.maxX, strip[1].frame.minX); XCTAssertLessThanOrEqual(strip[1].frame.maxX, strip[2].frame.minX)
-        // INF-2820 piece 2: Filter takes the computer button's place; Settings names the computer, and Command-I still
+        // Filter takes the computer button's place; Settings names the computer, and Command-I still
         // opens Your computer.
         XCTAssertFalse(app.buttons["computer-details"].exists, "No computer button in the bar")
         XCTAssertTrue(settings.value as? String == "Test Mac mini · Live", "Settings names the computer shown: \(settings.value ?? "")")
@@ -158,10 +158,10 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["phone-settings-back"].exists, "Command-I opens Your computer inside Settings")
         closeComputerDetails()
         XCTAssertTrue(strip[0].isSelected, "Home is the lit tab")
-        // INF-1541 piece 1: the card's heading redraws at the largest type before the strip is read against it.
+        // The card's heading redraws at the largest type before the strip is read against it.
         let heading = app.staticTexts["Your phone is reading your Mac"]
         let standard = waitForRedraw(heading, from: nil)
-        // INF-4713's Approve and build: the card's body follows the device's Text Size too, so at the largest standard
+        // An earlier task's Approve and build: the card's body follows the device's Text Size too, so at the largest standard
         // size its words draw taller than at the default; before, they kept the Mac's sizes at every Text Size.
         waitForShownBodyRevealed()
         let words = app.webViews.matching(identifier: "card-body").firstMatch.staticTexts["This card belongs to the disposable test home."]
@@ -173,8 +173,8 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(grown, object: nil, timeout: 10), .completed,
                        "At the largest standard Text Size the card's words stayed \(standardWords) points tall")
         XCTAssertTrue(waitForPhonePress(settings))
-        // INF-1062: growing words once truncated Activity and lost a tap on the bar's right; Settings stays pressable at
-        // the largest standard type. INF-4241: that the strip keeps the bar's own size through a change of
+        // Growing words once truncated Activity and lost a tap on the bar's right; Settings stays pressable at
+        // the largest standard type. That the strip keeps the bar's own size through a change of
         // type size is PhoneShellTests' testTabStripKeepsItsSizeFromLaunch.
         picture("cards-largest-standard-type")
         computerDetails()
@@ -184,7 +184,7 @@ extension PhoneJourney {
         _ = try await home("display-light", budget: displayBudget)
         _ = waitForRedraw(heading, from: largest)
         if phoneTurnedLayout(app) == .wide {
-            // INF-1541 piece 1: turned, the card's heading moves onto the stage beside the sidebar, and back upright.
+            // Turned, the card's heading moves onto the stage beside the sidebar, and back upright.
             turnPhone(to: .landscapeLeft, in: app, moving: heading)
             XCTAssertEqual(phoneShownLayout(app), .wide, "Turned, the app shows the layout read before the turn")
             let sidebar = phoneSidebar(app)
@@ -192,8 +192,8 @@ extension PhoneJourney {
             XCTAssertTrue(app.staticTexts["Your phone is reading your Mac"].exists)
             XCTAssertLessThanOrEqual(sidebar.frame.maxX, app.scrollViews["card-scroll"].frame.minX)
             try await appearances("ipad-landscape", showing: app.staticTexts["Your phone is reading your Mac"])
-            // INF-589 item 16: Tasks and Activity are a segmented pair at the sidebar's top, each scrolling alone.
-            // INF-944 item 6: in the tabs' order, Tasks then Activity, opening on Tasks.
+            // Tasks and Activity are a segmented pair at the sidebar's top, each scrolling alone.
+            // In the tabs' order, Tasks then Activity, opening on Tasks.
             let tasksRail = phoneSidebarRail("Tasks", in: sidebar), activityRail = phoneSidebarRail("Activity", in: sidebar)
             XCTAssertLessThan(tasksRail.frame.midX, activityRail.frame.midX, "Tasks comes before Activity")
             XCTAssertTrue(tasksRail.isSelected)
@@ -213,12 +213,12 @@ extension PhoneJourney {
             turnPhone(to: .portrait, in: app, moving: heading)
             XCTAssertTrue(sidebar.waitForAbsence(timeout: 10))
         }
-        // INF-136 #2: no product traffic for longer than both former pairing deadlines.
+        // An earlier task #2: no product traffic for longer than both former pairing deadlines.
         let idle = try await home("idle")
         let idleBefore = try XCTUnwrap(idle["before"] as? [String: Int])
         let idleAfter = try XCTUnwrap(idle["after"] as? [String: Int])
         XCTAssertEqual(idleAfter["connections"], idleBefore["connections"], "An idle phone must keep its existing connection")
-        // INF-136 #1/#12: a card revision witnesses processing all preceding stream pushes.
+        // An earlier task #1/#12: a card revision witnesses processing all preceding stream pushes.
         let stream = try await home("stream")
         XCTAssertTrue(app.staticTexts["Streaming finished"].waitForPresence(timeout: 10))
         let streamed = try await home("state", method: "GET")
@@ -228,9 +228,9 @@ extension PhoneJourney {
         XCTAssertEqual(afterStream["cards"], beforeStream["cards"], "The push already carries the card snapshot")
         _ = try await home("stream-reset")
         XCTAssertTrue(app.staticTexts["Your phone is reading your Mac"].waitForPresence(timeout: 10))
-        // INF-136 #9: Control Center makes the scene inactive, not backgrounded.
+        // An earlier task #9: Control Center makes the scene inactive, not backgrounded.
         let beforeInactive = try await home("state", method: "GET")
-        // INF-1646: a starved SpringBoard can stall on the pull's first touch, and the system keeps only its first ~180 ms of touches.
+        // A starved SpringBoard can stall on the pull's first touch, and the system keeps only its first ~180 ms of touches.
         // A default-speed pull lasts over a second, so its lift is dropped and Control Center never finishes opening; this pull lifts
         // within a tenth of a second and waits whole in that queue, so Control Center opens once SpringBoard resumes.
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.01)).press(forDuration: 0.05,
@@ -260,7 +260,7 @@ extension PhoneJourney {
         XCTAssertTrue(back.waitForAbsence(timeout: 10), "Back leaves the destination once its navigation transition finishes")
     }
 
-    /// The captain's Approve and build on the phone's own theme, from Settings open on a light simulator: Dark drawn
+    /// The person's Approve and build on the phone's own theme, from Settings open on a light simulator: Dark drawn
     /// dark across the whole screen with the simulator still light, still dark after a relaunch, and Device chosen by
     /// keyboard (the left arrow) follows the simulator's light again. Leaves Settings open, drawing light.
     /// Data: the join part's test home and its one card. Resources: this part's own simulator; no account or signing.
@@ -270,10 +270,10 @@ extension PhoneJourney {
         try await appearances("phone-settings-appearance", showing: theme)
         let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
         XCTAssertEqual(app.staticTexts["phone-theme-scope"].label, "Set on this \(device) only. Test Mac mini keeps its own.")
-        // INF-4713: under Theme, one line names where the size of HeyGM's words is set, with no control of its own.
+        // Under Theme, one line names where the size of HeyGM's words is set, with no control of its own.
         XCTAssertEqual(app.staticTexts["phone-text-size"].label,
                        "HeyGM follows this \(device)'s Text Size. For HeyGM alone, use Text Size in Control Center.")
-        // INF-6888's part 3: the built-in color themes follow Device, Dark and Light under their makers' names.
+        // The built-in color themes follow Device, Dark and Light under their makers' names.
         XCTAssertEqual(try phoneLabels(of: .button, in: theme), ["Device", "Dark", "Light"] + Self.builtInThemes.map(\.name))
         XCTAssertTrue(theme.buttons["Device"].isSelected, "A new install matches the device")
         tapOnPhone(theme.buttons["Dark"])
@@ -294,7 +294,7 @@ extension PhoneJourney {
         XCTAssertTrue(theme.buttons["Dark"].isSelected, "The choice survives a relaunch")
         waitForSteadyTarget(theme)
         // BackBoard publishes only chords with a modifier, so an unmodified arrow has no registration to wait for; as
-        // INF-1066's browsing keys, it is one actual input with visible-result proof, no wait or retry.
+        // an earlier task's browsing keys, it is one actual input with visible-result proof, no wait or retry.
         app.typeKey(XCUIKeyboardKey.leftArrow.rawValue, modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: theme.buttons["Device"], timeout: 10),
                        .completed, "In Settings the left arrow moves the theme from Dark to Device")
@@ -303,11 +303,11 @@ extension PhoneJourney {
         try await phoneOwnTheme()
     }
 
-    /// INF-7024: an own theme saved at the computer reaches Settings, open on the phone, under Yours after the built-in
+    /// An own theme saved at the computer reaches Settings, open on the phone, under Yours after the built-in
     /// themes; picked, it draws the whole screen on its base, and Settings' quiet words and Home's card in the computer's
     /// worked-out colors; removed at the computer, it leaves Yours and the pick goes back to its base, Dark. Device is
     /// chosen again.
-    /// Data: the join part's test home and INF-6888's old green terminal. Leaves Settings open, drawing light.
+    /// Data: the join part's test home and an earlier task's old green terminal. Leaves Settings open, drawing light.
     private func phoneOwnTheme() async throws {
         let theme = phoneThemeTiles, scope = app.staticTexts["phone-theme-scope"], yours = app.staticTexts["phone-theme-yours"]
         XCTAssertFalse(yours.exists, "No own theme shows no Yours")
@@ -361,9 +361,9 @@ extension PhoneJourney {
         try drawn("phone-theme-device-after-own", dark: false)
     }
 
-    /// INF-6888's part 3, the computer's built-in themes in the computer's order: each one's base, and its background
+    /// The computer's built-in themes in the computer's order: each one's base, and its background
     /// (--bg-0, `PhoneTheme.background`) and quiet words (--fg-2, `PhoneTheme.secondary`) as the computer's
-    /// workOutTheme in src/shared/colorThemes.ts works them out for the captain's chosen themes.
+    /// workOutTheme in src/shared/colorThemes.ts works them out for the person's chosen themes.
     private static let builtInThemes: [(name: String, dark: Bool, background: UInt32, quiet: UInt32)] = [
         ("Rosé Pine", true, 0x191724, 0x9796ae), ("Rosé Pine Moon", true, 0x232136, 0xa5a4bc),
         ("Rosé Pine Dawn", false, 0xfaf4ed, 0x716b95), ("Catppuccin Latte", false, 0xeff1f5, 0x696c88),
@@ -379,7 +379,7 @@ extension PhoneJourney {
     private static let themeVisits = ["Rosé Pine", "Rosé Pine Moon", "Rosé Pine Dawn", "Catppuccin Frappé", "Catppuccin Macchiato",
         "Catppuccin Mocha", "One Dark", "One Light", "Night Owl", "Night Owl Light", "Dracula", "Tokyo Night", "Catppuccin Latte"]
 
-    /// INF-6888's part 3: each built-in theme, tapped in turn on a light simulator, draws the whole screen on its own
+    /// Each built-in theme, tapped in turn on a light simulator, draws the whole screen on its own
     /// base and Settings' quiet words in its own colors; with Settings closed, the home behind it draws on the theme's
     /// background and its card's body in the theme's quiet words, without a relaunch. Dracula is then picked again and
     /// survives a relaunch; Device is chosen again. Leaves Settings open, drawing light.
@@ -446,7 +446,7 @@ extension PhoneJourney {
         XCTAssertTrue(phoneThemeTiles.waitForPresence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-6888's part 3: waits until one screenshot draws each ink, an sRGB color, on at least `least` pixels inside its
+    /// Waits until one screenshot draws each ink, an sRGB color, on at least `least` pixels inside its
     /// element's frame, or the whole screen for nil. A view left on the previous theme's colors draws none of them: the
     /// built-in themes share no background or quiet words.
     private func waitForInks(_ theme: String, _ inks: [(color: UInt32, element: XCUIElement?, least: Int, what: String)]) {
@@ -462,7 +462,7 @@ extension PhoneJourney {
         }
     }
 
-    /// The captain's Split at the fold switch by keys, on a simulator told at launch that it has seen a fold, as an open
+    /// The person's Split at the fold switch by keys, on a simulator told at launch that it has seen a fold, as an open
     /// iPhone Duo would: Theme holds focus as Appearance opens, the down arrow passes Language and Swipe to decide to the
     /// switch, Space and Return each flip it, and the choice it was left at survives a relaunch. Leaves Appearance open with the switch off.
     /// Data: the join part's test home. Resources: this part's own simulator; no account or signing.
@@ -503,7 +503,7 @@ extension PhoneJourney {
 
     private func openAppearanceByKeys() async throws {
         try await pressPhoneKey(",", modifiers: .command, in: app)
-        // INF-14041: the right arrow shows the This phone side, where Appearance is.
+        // The right arrow shows the This phone side, where Appearance is.
         waitForSteadyTarget(app.buttons["phone-settings-computer"])
         app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
         let appearance = app.buttons["phone-settings-appearance"]

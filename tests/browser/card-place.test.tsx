@@ -10,7 +10,7 @@ import { openWindow } from "./window";
 
 /**
  * A card from a task that runs on another computer names where it runs in
- * its head, whatever the length of its task's title (FI3-1019; docs/helper.md,
+ * its head, whatever the length of its task's title (docs/work-mode.md,
  * "A card from there"): the title gives way, the place reads whole.
  */
 
@@ -28,7 +28,7 @@ test("a card from a task on another Mac names where it runs whole, however long 
   const bridge = fakeBridge(await seededHome({ title: TITLE, place: PLACE, card: CARD }));
   // The window reports the card it draws as seen whenever its page holds the
   // focus, which an earlier file in the same browser session can leave it holding.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openWindow(bridge);
   for (const size of [
     { width: 1200, height: 800 },

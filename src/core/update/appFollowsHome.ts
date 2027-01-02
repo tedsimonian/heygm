@@ -6,17 +6,17 @@ import type { UpdateChecker } from "./updateChecker";
 
 /**
  * An app open on another computer follows the version of the computer it
- * controls, its home (docs/view.md, "Following the home's version"; INF-5372's
- * plan, piece 2, the captain's "by itself, while nobody is using it" and
+ * controls, its home (docs/view.md, "Following the home's version"; an earlier task's
+ * plan, piece 2, the person's "by itself, while nobody is using it" and
  * "the home's version"). At each connection it reads the version the home
  * runs; while that is newer than its own, it gets that exact version through
  * its own updater, in the background, and starts again on it once nobody
  * here uses it: none of its windows is in front and none holds words not
- * yet sent. Update on the home's Devices row (the captain's "i think we
+ * yet sent. Update on the home's Devices row (the person's "i think we
  * should still provide a manual update flow in the devices view") has it
  * start again as soon as it has the version, even with a window in front,
  * but never while words are left unsent there: those wait, and it starts
- * again once they are sent or cleared (the captain's "start the update now;
+ * again once they are sent or cleared (the person's "start the update now;
  * restart after the draft is resolved"). A try that does not go through is
  * tried again by itself a few times while the connection lasts
  * (`TRY_AGAIN_AFTER_MS`). It tells the home each step, and what it cannot do
@@ -60,7 +60,7 @@ const PROGRESS_EVERY_MS = 1_000;
  * not go through, such as a download the network cut while the home and this
  * computer's work were starting again on a new version: the home hears
  * `failed`, which raises its card, only once the last of these tries failed
- * too (the captain's "why would it not go through by itself?").
+ * too (the person's "why would it not go through by itself?").
  */
 export const TRY_AGAIN_AFTER_MS = [30_000, 2 * 60_000, 10 * 60_000] as const;
 
@@ -144,7 +144,7 @@ export class AppFollowsHome {
   }
 
   /**
-   * The window shows another first mate now: what this one started ends,
+   * The window shows another GM now: what this one started ends,
    * and this app's own channel's newest is its offer again until the next
    * `connected`.
    */
@@ -158,7 +158,7 @@ export class AppFollowsHome {
   /**
    * This app no longer controls that home: its own channel's newest is its
    * offer again. `unfollow` false ends this follower alone, for one that
-   * stepped aside already while another first mate's follower may be
+   * stepped aside already while another GM's follower may be
    * getting a version.
    */
   dispose(unfollow = true): void {
@@ -274,7 +274,7 @@ export class AppFollowsHome {
       updates.whenFollowable
     ) {
       // Once it may, it catches up again and waits for nobody to use it, as at a connection
-      // (the captain's "Check again once the work keeps its copy, then follow when idle").
+      // (the person's "Check again once the work keeps its copy, then follow when idle").
       this.stopLook = updates.whenFollowable(() => {
         this.stopLook = null;
         if (this.current(connection)) this.resume();
@@ -313,7 +313,7 @@ export class AppFollowsHome {
   /**
    * Starts again on the version it has, and only that version: the home
    * hears it restarting, or why it did not. Whether it may start again
-   * (`free`) is asked first, then again once the crew's work is saved,
+   * (`free`) is asked first, then again once the studio's work is saved,
    * before native staging and once staged, before it quits; false keeps it
    * running and waiting, staged or not, with the row's press still held.
    */

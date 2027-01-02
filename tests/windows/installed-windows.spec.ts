@@ -34,25 +34,25 @@ import { PhoneDoor } from "../../src/core/devices/phoneDoor";
 import { systemSshTool } from "../../src/core/devices/ssh";
 import type { CoreDispatch } from "../../src/core/dispatcher";
 import { CoreEventBus } from "../../src/core/events";
-import { serviceLabel } from "../../src/core/helper/background";
-import { type RunAgentContext, stopRunAgent } from "../../src/core/helper/runAgent";
+import { readWindowsTable, resumeWindowsRun } from "../../src/core/placed/windowsProcesses";
+import { onlyOwnerReaches, readAccessList } from "../../src/core/storage/ownerOnly";
+import { GIT_FOR_WINDOWS } from "../../src/core/windowsGit";
+import { serviceLabel } from "../../src/core/workMode/background";
+import { type RunAgentContext, stopRunAgent } from "../../src/core/workMode/runAgent";
 import {
   endRunByForce,
   RUN_FORCE_DIR,
   RUN_FORCE_WATCH_SOURCE,
   wakeRun,
-} from "../../src/core/helper/runForce";
+} from "../../src/core/workMode/runForce";
 import {
   powerShellTaskLookup,
   RUN_RECORD_FILE,
   requestRunStop,
   runTaskFile,
   WORK_TASK_AGAIN,
-} from "../../src/core/helper/windowsTask";
-import { helperWords } from "../../src/core/helper/words";
-import { readWindowsTable, resumeWindowsRun } from "../../src/core/placed/windowsProcesses";
-import { onlyOwnerReaches, readAccessList } from "../../src/core/storage/ownerOnly";
-import { GIT_FOR_WINDOWS } from "../../src/core/windowsGit";
+} from "../../src/core/workMode/windowsTask";
+import { workModeWords } from "../../src/core/workMode/words";
 import { START_HERE_ARG } from "../../src/main/besideRun";
 import { LINK_WORDS } from "../../src/main/linkCommand";
 import { PERSON_WORD_ARG, WORD_TEMP_DIR } from "../../src/main/personWordArg";
@@ -74,13 +74,6 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type InstalledApp, launchInstalled } from "../installed/installedApp";
 import { startLoopbackSshd } from "./loopbackSshd";
 import { verifyPowerShellTaskCommands } from "./powershellAxiCheck";
-import {
-  JOB_PIDS_FILE,
-  stepMark,
-  WINDOWS_CREW_MARKER,
-  WINDOWS_CREW_STEPS,
-  windowsCrew,
-} from "./windowsCrew";
 import {
   childApps,
   closeShownWindow,
@@ -104,22 +97,29 @@ import {
   uninstallerOf,
   workRunProcesses,
 } from "./windowsMachine";
+import {
+  JOB_PIDS_FILE,
+  stepMark,
+  WINDOWS_STUDIO_MARKER,
+  WINDOWS_STUDIO_STEPS,
+  windowsStudio,
+} from "./windowsStudio";
 
 /**
  * The Windows installer on a fresh Windows 11 PC (docs/windows.md, "The
- * checks"; INF-4243's piece 1). windows.yml has run the installer the way
+ * checks"). windows.yml has run the installer the way
  * a person's double-click does, silently, with the app opening at its end.
  * The journey checks the install, presses the Git for Windows offer's
  * install button as a person would, checks that the window starts the
  * command with no window through this person's Task Scheduler and that
- * start-at-boot sets it to start at sign-in (INF-4243's piece 5), starts a
+ * start-at-boot sets it to start at sign-in, starts a
  * task in a project on Automatic, the default for one that lives elsewhere,
- * which once waited on every check Automatic makes of a PC (INF-4650), runs
- * its crew turn, whose commands use that Git, stops the crewmate's job, joins
+ * which once waited on every check Automatic makes of a PC, runs
+ * its studio turn, whose commands use that Git, stops the helper's job, joins
  * a home as a computer that runs its work through Task Scheduler, once with
  * the line Devices shows another Windows user, its yes typed in a PowerShell
  * console, and once from the window's pasted link, starts that work again
- * after it crashed and leaves it when the home removes it (INF-4260's piece
+ * after it crashed and leaves it when the home removes it (an earlier task's piece
  * 10), and removes the app.
  */
 
@@ -318,7 +318,7 @@ function nodeProject(git: string): string {
   return dir;
 }
 
-test("the Windows installer installs for this person, offers Git, starts the command through Task Scheduler, runs a crew turn, runs a home's work and removes cleanly", async () => {
+test("the Windows installer installs for this person, offers Git, starts the command through Task Scheduler, runs a studio turn, runs a home's work and removes cleanly", async () => {
   test.setTimeout(62 * 60_000);
   const appData = process.env.APPDATA as string;
   const localAppData = process.env.LOCALAPPDATA as string;
@@ -465,12 +465,12 @@ test("the Windows installer installs for this person, offers Git, starts the com
       await expect.poll(() => stillRunning([pid]), { timeout: 30_000 }).toEqual([]);
     };
 
-    // The first window found no Git, so it offered it and ran its own first
-    // mate: a command it started then could not have found Git.
+    // The first window found no Git, so it offered it and ran its own
+    // GM: a command it started then could not have found Git.
     expect(runProcesses()).toEqual([]);
     expect(runTask(label)).toBe(null);
     const ownWindow = await windowOpened();
-    // A second launch while that window holds the data folder's own lock (the review of INF-5409):
+    // A second launch while that window holds the data folder's own lock (the review of an earlier task):
     // refused Electron's lock on this PC, it asks the window to answer through the lock itself,
     // and the window's answer ends it, starting no command and no second window. On this PC a
     // refused launch calls its holder a window only from that window's answer, never from what the
@@ -512,7 +512,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(showsWindow(ownWindow)).toBe(true);
     expect(runProcesses()).toEqual([]);
     expect(runTask(label)).toBe(null);
-    // The person closes that last window: on this PC the app keeps its first mate by the clock's
+    // The person closes that last window: on this PC the app keeps its GM by the clock's
     // icon with no window, as a Mac keeps it in the Dock. A launch refused then is answered by
     // that same program, which opens its window again for the person, and ends; no second app and
     // no command start.
@@ -528,7 +528,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     // The lock window Electron made for that window, by its class and the folder that titles it: a
     // stand-in holder (`holdLockAsStandIn`) copies it, as a window from before windows answered a
     // launch would hold the folder, answering nothing and holding no command's pipe, so a refused
-    // launch has to tell that holder apart by what it shows (the review of INF-5409).
+    // launch has to tell that holder apart by what it shows (the review of an earlier task).
     const lockWindows = messageWindows(ownWindow);
     keep("lock-windows.json", JSON.stringify(lockWindows, null, 2));
     const lockWindow = lockWindows.find(
@@ -631,7 +631,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
         const kept = join(scratch, "check-scratch.txt");
         writeFileSync(kept, "kept\n");
         await holder.letGoSeen();
-        // Start it here takes the folder while the question is up, and runs its own first mate.
+        // Start it here takes the folder while the question is up, and runs its own GM.
         const window = startLaunch("start-here-window.txt", [START_HERE_ARG]);
         launches.push(window);
         expect(await turnover.ended, turnover.said()).toBe(0);
@@ -717,12 +717,12 @@ test("the Windows installer installs for this person, offers Git, starts the com
     const window = await windowOpened();
     await expectRunning("off");
     // The installed command holds its pipe on this PC's own named pipes, by the folder it runs on,
-    // which a window launch refused the lock tells a command by (the review of INF-5409); it goes
+    // which a window launch refused the lock tells a command by (the review of an earlier task); it goes
     // with the command.
     expect(await commandPipeHeld(commandPipe(dataDir))).toBe(true);
     keepTask("task-from-window.json");
     if (evidence) screenshot(join(evidence, "window-beside-command.png"));
-    // A second launch while that window holds the folder (the review of INF-5409): refused
+    // A second launch while that window holds the folder (the review of an earlier task): refused
     // Electron's own lock on this PC, it is answered by that window and ends without starting the
     // app again, so the one window stays the only one and the person's later close of it stays.
     // A launch that started the app again would have done so before it ended.
@@ -745,7 +745,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(secondEnd).toBe(0);
     await expect.poll(() => showsWindow(window), { timeout: 30_000 }).toBe(true);
     expect(windows()).toEqual([window]);
-    // Closing the window leaves the command and its first mate running.
+    // Closing the window leaves the command and its GM running.
     await closeWindow(window);
     expect(runProcesses().length).toBe(1);
     expect(windows()).toEqual([]);
@@ -759,7 +759,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await expectRunning("on");
     keepTask("task-from-start-at-boot.json");
 
-    // Windows suspends the installed run whole (the captain on INF-17278: "this should only happen
+    // Windows suspends the installed run whole (the person on an earlier task: "this should only happen
     // when we're 100% sure the app is indeed bricked"). Its guard, at its real times, wakes it once
     // and it goes on in the same process, as it does when only the last wake before an end brings it
     // back; suspended past every wake, it is ended once, and Task Scheduler starts the command
@@ -801,7 +801,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(guardNotes().match(/and is ended/g)).toHaveLength(1);
 
     // Restart it and Start it here's force stop, on a running installed command (the review of
-    // INF-5409): the installed run reads a force stop naming it by its process and start on a
+    // an earlier task): the installed run reads a force stop naming it by its process and start on a
     // thread of its own and ends itself, a stop naming another start ends nothing and is
     // withdrawn, and the stop is called ended only once no program runs under the run's number.
     // A bystander program the stop does not name keeps running. The run is named only once its
@@ -849,8 +849,8 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await expect.poll(() => runProcesses().length, { timeout: 120_000 }).toBe(0);
     await expect.poll(() => runTask(label)?.state, { timeout: 60_000 }).toBe("Ready");
 
-    // A run whose whole process is suspended, as a fully frozen first mate's (the review of
-    // INF-5409), through the force stop Restart it and Start it here ask (`stopRunAgent`'s
+    // A run whose whole process is suspended, as a fully frozen GM's (the review of
+    // an earlier task), through the force stop Restart it and Start it here ask (`stopRunAgent`'s
     // force): the starter lets the run go on only through a handle to the program whose birth its
     // record keeps, which Windows itself reads (`readWindowsTable`), and reads the run by that birth
     // too. A record naming another birth is no run of the stop: nothing is asked or woken and the
@@ -858,7 +858,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await suspendedRunForce();
 
     // Task Scheduler's own answer for this task, which a refused removal reads before it lets
-    // the task's file go (the review of INF-5409): there while it is registered.
+    // the task's file go (the review of an earlier task): there while it is registered.
     expect(await powerShellTaskLookup(process.env, label)).toBe("there");
 
     const off = execFileSync(executable, ["start-at-boot", "--off"], { encoding: "utf8" });
@@ -871,8 +871,8 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await expect.poll(() => topAppProcesses().length, { timeout: 30_000 }).toBe(0);
   });
 
-  await test.step("a task in a project that lives elsewhere starts on this PC through Automatic, its crewmate's commands run in that Git's Git Bash, and stopping its job ends every program under it", async () => {
-    const launched = await launchInstalled({ scenarios: [windowsCrew] });
+  await test.step("a task in a project that lives elsewhere starts on this PC through Automatic, its helper's commands run in that Git's Git Bash, and stopping its job ends every program under it", async () => {
+    const launched = await launchInstalled({ scenarios: [windowsStudio] });
     try {
       const { page, mockProvider } = launched;
       const health = await page.evaluate(() => window.heygm.app.healthcheck());
@@ -884,7 +884,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
         repo,
       );
       expect(project.runsOn).toBe(AUTOMATIC_COMPUTER);
-      const title = `${WINDOWS_CREW_MARKER} in ${basename(repo)}`;
+      const title = `${WINDOWS_STUDIO_MARKER} in ${basename(repo)}`;
       const input = promptInput(page);
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
@@ -934,10 +934,10 @@ test("the Windows installer installs for this person, offers Git, starts the com
           .first(),
       ).toBeVisible({ timeout: 10 * 60_000 });
       const bodies = mockProvider.requestBodies().join("\n");
-      keep("crew-requests.txt", bodies);
-      for (const step of WINDOWS_CREW_STEPS)
+      keep("studio-requests.txt", bodies);
+      for (const step of WINDOWS_STUDIO_STEPS)
         expect(bodies.includes(stepMark(step.id)), `${step.id}: ${step.command}`).toBe(true);
-      if (evidence) await page.screenshot({ path: join(evidence, "crew-turn.png") });
+      if (evidence) await page.screenshot({ path: join(evidence, "studio-turn.png") });
 
       // The job's program and its own child, both still running.
       const pidsFile = await jobPidsFile(join(gitRoot, "cmd", "git.exe"), repo);
@@ -992,7 +992,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     }
   });
 
-  await test.step("crew task commands answer from Windows PowerShell 5.1 and PowerShell 7, preserve quotes and JSON, claim the shell job for heavy runs, and keep heygm-axi refused", async () => {
+  await test.step("studio task commands answer from Windows PowerShell 5.1 and PowerShell 7, preserve quotes and JSON, claim the shell job for heavy runs, and keep heygm-axi refused", async () => {
     const pwsh7 = process.env.HEYGM_WINDOWS_PWSH7;
     if (!pwsh7 || !existsSync(pwsh7)) {
       throw new Error(
@@ -1032,13 +1032,13 @@ test("the Windows installer installs for this person, offers Git, starts the com
       );
       await expect
         .poll(() => consoleText(consolePid), { timeout: 120_000, intervals: [1_000] })
-        .toContain(helperWords.prompt.trim());
+        .toContain(workModeWords.prompt.trim());
       expect(typeInConsole(consolePid, "yes")).toBe(true);
       // A long line wraps on the console's screen: compare without the spaces and breaks.
       const flat = (text: string) => text.replace(/\s+/g, "");
       await expect
         .poll(() => flat(consoleText(consolePid)), { timeout: 120_000 })
-        .toContain(flat(helperWords.sameUser[0] ?? ""));
+        .toContain(flat(workModeWords.sameUser[0] ?? ""));
       keep("same-user-console.txt", consoleText(consolePid));
       if (evidence) screenshot(join(evidence, "same-user-console.png"));
       expect(home.pairing.list()).toEqual([]);
@@ -1073,7 +1073,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // Pasted into a PowerShell window, which asks its question there; the
       // yes is typed into that console's input as a keyboard types it.
       consolePid = openConsole(line);
-      const question = helperWords.prompt.trim();
+      const question = workModeWords.prompt.trim();
       await expect
         .poll(() => consoleText(consolePid), { timeout: 120_000, intervals: [1_000] })
         .toContain(question);
@@ -1114,10 +1114,10 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // of the copy is still open (docs/windows.md, "Keeping a copy, moving
       // and taking over").
       const copyDir = join(workDir, "standby", "copy");
-      const first = { "knowledge/notes.md": "first copy\n", "crewmates/T-1/report.md": "kept\n" };
+      const first = { "knowledge/notes.md": "first copy\n", "helpers/T-1/report.md": "kept\n" };
       await sendFullCopy(home, device?.id ?? "", first, 1);
       expect(readFileSync(join(copyDir, "knowledge", "notes.md"), "utf8")).toBe("first copy\n");
-      const newer = { "knowledge/notes.md": "newer copy\n", "crewmates/T-1/report.md": "kept\n" };
+      const newer = { "knowledge/notes.md": "newer copy\n", "helpers/T-1/report.md": "kept\n" };
       await sendFullCopy(home, device?.id ?? "", newer, 2);
       expect(readFileSync(join(copyDir, "knowledge", "notes.md"), "utf8")).toBe("newer copy\n");
       expect(existsSync(join(workDir, "standby", "copy-old"))).toBe(false);
@@ -1198,7 +1198,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       await expect
         .poll(() => runProcesses().map((run) => run.pid), { timeout: 60_000 })
         .not.toContain(started.pid);
-      // No run of this computer's own first mate is left at all, a later one included.
+      // No run of this computer's own GM is left at all, a later one included.
       expect(runProcesses()).toEqual([]);
       expect(workRunProcesses().length).toBe(1);
       // And that work run answers the home now, not only once before: a read-only ask it answers
@@ -1209,7 +1209,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
         })
         .toBe(true);
       if (evidence) screenshot(join(evidence, "window-joined.png"));
-      // INF-10078's approved plan, part windows-hello-approver: the home asks this
+      // An approved plan, part windows-hello-approver: the home asks this
       // PC to approve secret uses; its Windows Hello bindings load and answer, and
       // this check's machine has no Windows Hello set up, so the PC offers no key
       // and says so rather than asking for the Windows password.
@@ -1277,7 +1277,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       const version = spawnSync(systemSshTool("ssh"), ["-V"], { encoding: "utf8" });
       keep("windows-ssh-version.txt", `${version.stdout}${version.stderr}`);
       await joinReady(launched.page);
-      // A Windows PC's own ssh keeps no control connection, so its first mate adds no computer by
+      // A Windows PC's own ssh keeps no control connection, so its GM adds no computer by
       // its address and Devices offers only the link and the command (docs/windows.md).
       const addresses = await launched.page.evaluate(() => window.heygm.devices.addresses());
       expect(addresses.addsByAddress).toBe(false);
@@ -1436,7 +1436,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
 });
 
 /**
- * Waits until the window accepts a pasted link (the review of INF-5409): it started the command
+ * Waits until the window accepts a pasted link (the review of an earlier task): it started the command
  * through Task Scheduler as it opened, which answers before the run begins, and Paste its link is
  * accepted only once that run has welcomed the window as its own, so the join stops that run
  * rather than leaving it beside the view. The link is then used once.
@@ -1526,12 +1526,12 @@ async function standInHome(
     // runs work (`joinedKind`, docs/devices.md, "Joining").
     ...(options.anotherComputer ? { joinsFromAnotherMac: true } : {}),
   });
-  /** What a window offered `inf:secrets:enroll` while the home asked it to approve secret uses. */
+  /** What a window offered `gm:secrets:enroll` while the home asked it to approve secret uses. */
   const enrolls: unknown[] = [];
   const connection = startConnection({
     dispatch: (async (channel, rawArgs) => {
-      // As the captain's switch on its Devices row does (`ask-phone`): the next read answers `asked`.
-      if (options.asksApproval && channel === "inf:secrets:approvals")
+      // As the person's switch on its Devices row does (`ask-phone`): the next read answers `asked`.
+      if (options.asksApproval && channel === "gm:secrets:approvals")
         return {
           availability: "available",
           home: "stand-in-home",
@@ -1540,7 +1540,7 @@ async function standInHome(
           asked: true,
           waiting: [],
         };
-      if (options.asksApproval && channel === "inf:secrets:enroll") {
+      if (options.asksApproval && channel === "gm:secrets:enroll") {
         enrolls.push((rawArgs as unknown[])[0]);
         return null;
       }

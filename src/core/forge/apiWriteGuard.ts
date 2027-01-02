@@ -103,7 +103,7 @@ const WRITE_GRAMMAR: Record<ApiDialect, WriteGrammar> = {
 };
 
 /**
- * Recognize typed API operations, not the crewmate's words. Scope and path
+ * Recognize typed API operations, not the helper's words. Scope and path
  * validation run first. Read the default branch fresh only for a write that
  * could move it; an unreadable destination refuses the write, never guesses.
  */

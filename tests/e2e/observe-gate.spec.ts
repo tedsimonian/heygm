@@ -25,19 +25,19 @@ function readSessions(page: Page) {
   );
 }
 
-test("an installed alpha offers Observe in Settings with the Firstmate's session", async () => {
+test("an installed alpha offers Observe in Settings with the GM's session", async () => {
   const launched = await launchApp({ withMockProvider: true, packaged: true, version: ALPHA });
   const { page } = launched;
   try {
     expect(await page.evaluate(() => window.heygm.observe.enabled())).toEqual({
       enabled: true,
     });
-    expect(await readSessions(page)).toEqual({ listed: expect.arrayContaining(["firstmate"]) });
+    expect(await readSessions(page)).toEqual({ listed: expect.arrayContaining(["gm"]) });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "observe");
     await expect(observeElement(page)).toBeVisible();
     const frame = observeBody(page);
-    await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
+    await expect(frame.locator('[data-observe-session="gm"]')).toBeVisible();
     await expect(frame.locator("[data-observe-detail]")).toContainText("GM");
   } finally {
     await launched.close();

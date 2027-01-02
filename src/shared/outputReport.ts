@@ -13,7 +13,7 @@ import {
  * themselves are never named here, so they cannot leave.
  */
 
-/** What is reported: a card the first mate or a crewmate wrote, or the first mate's reply to a message. */
+/** What is reported: a card the GM or a helper wrote, or the GM's reply to a message. */
 export const outputReportTargetSchema = z.discriminatedUnion("place", [
   z.strictObject({ place: z.literal("card"), cardId: z.string().min(1).max(200) }),
   z.strictObject({ place: z.literal("reply") }),

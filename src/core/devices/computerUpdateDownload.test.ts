@@ -20,7 +20,7 @@ afterEach(async () => {
 });
 
 /**
- * A Mac a command added downloads its update itself (INF-322, the captain's
+ * A Mac a command added downloads its update itself (the person's
  * direction B: every work computer, its count in Devices and the feed, and
  * this Mac's own copy at once when it cannot): the home names where its
  * version is published, and the computer's own run fetches it over HTTPS
@@ -166,7 +166,7 @@ describe.runIf(process.platform === "darwin")(
       expect(leftovers(at.dataDir)).toEqual([]);
     });
 
-    // INF-369 F1, the captain's choice: this computer reconnects and follows the running download until the new version is up.
+    // An earlier task F1, the person's choice: this computer reconnects and follows the running download until the new version is up.
     it("followed through a dropped connection, its download goes on and the home waits for its new version", async () => {
       const release = await published();
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
@@ -184,7 +184,7 @@ describe.runIf(process.platform === "darwin")(
       await expect.poll(() => at.view()?.inReach).toBe(true);
       // Asked again while it downloads, it says so, and changes nothing.
       expect(
-        await at.work.ask(at.deviceId, "fm:firstmate:update-download", [release.download], {
+        await at.work.ask(at.deviceId, "gm:gm:update-download", [release.download], {
           anyVersion: true,
         }),
       ).toEqual({ updating: true });
@@ -215,7 +215,7 @@ describe.runIf(process.platform === "darwin")(
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       // An earlier update whose answer this Mac never heard, as after it restarted.
       release.signature("hold");
-      const earlier = at.work.ask(at.deviceId, "fm:firstmate:update-download", [release.download], {
+      const earlier = at.work.ask(at.deviceId, "gm:gm:update-download", [release.download], {
         anyVersion: true,
       });
       await expect.poll(() => existsSync(release.verificationReady)).toBe(true);
@@ -236,7 +236,7 @@ describe.runIf(process.platform === "darwin")(
       expect(release.requests()).toBe(1);
     });
 
-    // INF-369 N2: a home that could not look its version up asks the update order while an earlier download still runs there.
+    // An earlier task N2: a home that could not look its version up asks the update order while an earlier download still runs there.
     it.each([
       ["kept its copy, answers as that download ended", "valid", "the published copy"],
       ["ended with nothing changed, goes on with the update", "invalid", "the home's own copy"],
@@ -252,14 +252,9 @@ describe.runIf(process.platform === "darwin")(
         });
         await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
         release.signature("hold");
-        const earlier = at.work.ask(
-          at.deviceId,
-          "fm:firstmate:update-download",
-          [release.download],
-          {
-            anyVersion: true,
-          },
-        );
+        const earlier = at.work.ask(at.deviceId, "gm:gm:update-download", [release.download], {
+          anyVersion: true,
+        });
         await expect.poll(() => existsSync(release.verificationReady)).toBe(true);
         const updating = at.computers.update(at.deviceId);
         await expect.poll(() => lines(at.said)).toEqual([remoteLoginWords.updating(mini)]);

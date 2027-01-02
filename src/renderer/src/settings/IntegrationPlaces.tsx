@@ -12,8 +12,8 @@ import { openKnowledgeDirections, useKnowledgeHere } from "../plugins/point/open
 import { ruleWords } from "./IntegrationRule";
 
 /**
- * The Always choice the place keeps for the call this action is named for
- * (INF-9048), under the action: that the place stopped asking, and what that
+ * The Always choice the place keeps for the call this action is named for,
+ * under the action: that the place stopped asking, and what that
  * means under the action's rule now. The place keeps it, so it has no Remove.
  */
 export function ActionPlaceKept({
@@ -42,20 +42,20 @@ export function ActionPlaceKept({
         : m.settingsIntegrationsPlaceKeptOff(said);
   return (
     <li
-      className="fm-integrations-place"
+      className="gm-integrations-place"
       data-integration-place-kept={action.name}
       data-integration-place-kept-rule={action.rule}
     >
-      <span className="fm-integrations-place-kind">
+      <span className="gm-integrations-place-kind">
         {m.settingsIntegrationsPlaceKept({ asker: kept.asker })}
       </span>
-      <span className="fm-integrations-place-words">{words}</span>
+      <span className="gm-integrations-place-words">{words}</span>
     </li>
   );
 }
 
 /**
- * The places an action always runs in (INF-7339 piece 2), each a row under
+ * The places an action always runs in, each a row under
  * the action with its Remove, which the keyboard reaches as any button.
  */
 export function ActionPlaces({
@@ -73,12 +73,12 @@ export function ActionPlaces({
     return (
       <li
         key={`place-${action}-${place.scope}`}
-        className="fm-integrations-place"
+        className="gm-integrations-place"
         data-integration-place={place.scope}
         data-integration-place-action={action}
       >
-        <span className="fm-integrations-place-kind">{m.settingsIntegrationsPlace()}</span>
-        <span className="fm-integrations-place-words">{words}</span>
+        <span className="gm-integrations-place-kind">{m.settingsIntegrationsPlace()}</span>
+        <span className="gm-integrations-place-words">{words}</span>
         <Button
           variant="ghost"
           size="sm"
@@ -108,20 +108,20 @@ export function TaskYeses({
   });
   if (!shown.length) return null;
   return (
-    <section className="fm-integrations-task-yeses" data-integration-task-yeses={integration.id}>
-      <div className="fm-integrations-keys-head">
+    <section className="gm-integrations-task-yeses" data-integration-task-yeses={integration.id}>
+      <div className="gm-integrations-keys-head">
         {m.settingsIntegrationsTaskYeses()} · {m.settingsIntegrationsTaskYesesNote()}
       </div>
       <ul>
         {shown.map((task) => (
           <li key={task.task} data-integration-task-yes={task.key ?? task.task}>
-            <span className="fm-integrations-task-yes-title">
-              {task.key ? <span className="inf-mono">{task.key}</span> : null} {task.title}
+            <span className="gm-integrations-task-yes-title">
+              {task.key ? <span className="gm-mono">{task.key}</span> : null} {task.title}
             </span>
             {task.yeses.map((yes) => (
               <span
                 key={`${yes.action}-${yes.words}`}
-                className="fm-integrations-task-yes-line"
+                className="gm-integrations-task-yes-line"
                 data-integration-task-yes-action={yes.action}
               >
                 {m.settingsIntegrationsTaskYes({
@@ -138,8 +138,8 @@ export function TaskYeses({
 }
 
 /**
- * Where directions heard from the captain can let a crewmate's write on a
- * forge go (INF-8232 part 3): one line per project, then Everywhere, each
+ * Where directions heard from the person can let a helper's write on a
+ * forge go: one line per project, then Everywhere, each
  * opening those directions in Knowledge where the window has it.
  */
 export function DirectionYeses({
@@ -150,8 +150,8 @@ export function DirectionYeses({
   const here = useKnowledgeHere();
   if (!directions?.length) return null;
   return (
-    <section className="fm-integrations-task-yeses" data-integration-direction-yeses="">
-      <div className="fm-integrations-keys-head">
+    <section className="gm-integrations-task-yeses" data-integration-direction-yeses="">
+      <div className="gm-integrations-keys-head">
         {m.settingsIntegrationsDirectionYeses()} · {m.settingsIntegrationsDirectionYesesNote()}
       </div>
       <ul>
@@ -162,11 +162,11 @@ export function DirectionYeses({
           return (
             <li
               key={line.scope}
-              className="fm-integrations-direction-yes"
+              className="gm-integrations-direction-yes"
               data-integration-direction-yes={line.scope}
             >
-              <span className="fm-integrations-task-yes-title">{where}</span>
-              <span className="fm-integrations-task-yes-line">
+              <span className="gm-integrations-task-yes-title">{where}</span>
+              <span className="gm-integrations-task-yes-line">
                 {m.settingsIntegrationsDirectionYesCount({ count: line.count })}
               </span>
               {here ? (

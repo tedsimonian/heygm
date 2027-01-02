@@ -5,14 +5,14 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
 /**
- * The phone's side of moving the first mate to another computer, ported from the iPhone's `PhoneHomeMove`
- * (docs/devices.md, "Moving the first mate"; `src/shared/contract-changes/home-move.md`): the home's number rides each
- * welcome, a move sends `inf:home:moved` with the new home's addresses, and a home with a lower number than one already
+ * The phone's side of moving the GM to another computer, ported from the iPhone's `PhoneHomeMove`
+ * (docs/devices.md, "Moving the GM"; `src/shared/contract-changes/home-move.md`): the home's number rides each
+ * welcome, a move sends `gm:home:moved` with the new home's addresses, and a home with a lower number than one already
  * heard is one a move left behind.
  */
 object PhoneHomeMove {
     /** The live frame a home sends every device as its move finishes (`HOME_MOVED_LIVE`). */
-    const val MOVED_CHANNEL = "inf:home:moved"
+    const val MOVED_CHANNEL = "gm:home:moved"
 
     /** A home that never moved, and the number a home from before the change is read as. */
     const val FIRST_HOME_NUMBER = 1

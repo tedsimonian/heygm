@@ -24,7 +24,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * Who runs git's automatic cleanup after a fetch the app makes, on real
- * repositories (INF-14073: a fetch starts none inside its time limit, the app
+ * repositories (a fetch starts none inside its time limit, the app
  * runs it itself, and one that fails is not repeated at every fetch). Git's
  * own trace names each program it started and the program that started it.
  */
@@ -204,7 +204,7 @@ it("starts none where the repository or the fetch asks for none", async () => {
   expect(cleanups().map(({ project }) => project)).toEqual(passes(later));
 });
 
-// INF-17856: git 2.54's default cleanup deleted the folder `git worktree add`
+// Git 2.54's default cleanup deleted the folder `git worktree add`
 // had just made under .git/worktrees, before the lock that marks it as being
 // made, and the add failed.
 it.each(["geometric", "gc"])(
@@ -519,7 +519,7 @@ it("logs what held the worktree queue for five seconds or more, and nothing shor
   ]);
 });
 
-// INF-13489: a launch holds the cleanups while it names saved work again, which
+// A launch holds the cleanups while it names saved work again, which
 // one would delete, and brings a folder that is behind up to date meanwhile.
 it("starts none from any command while the cleanups are held", async () => {
   const project = projectDueForCleanup();
@@ -584,7 +584,7 @@ it("removes an empty lock a stopped git left days ago, so the cleanup drops old 
   byHand(project, "update-ref", ref, newest ?? "");
   const history = () => byHand(project, "log", "--walk-reflogs", "--format=%H", ref).split("\n");
   expect(history()).toEqual([newest, first]);
-  // What a stopped git left beside it, as old as the two locks INF-14069 found.
+  // What a stopped git left beside it, as old as the two locks an earlier task found.
   const lock = join(project, ".git", `${ref}.lock`);
   writeFileSync(lock, "");
   utimesSync(lock, daysAgo(3), daysAgo(3));
@@ -602,7 +602,7 @@ it("removes an empty lock a stopped git left days ago, so the cleanup drops old 
   );
 });
 
-// INF-17710: a project with more unnamed loose objects than git's limit was
+// A project with more unnamed loose objects than git's limit was
 // cleaned up again at every fetch, each time to no effect, for hours.
 it.each([undefined, "git version 2.43.0"])(
   "does not clean up again when only objects nothing names are left loose, with %s",

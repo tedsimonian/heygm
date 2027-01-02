@@ -2,7 +2,7 @@ import type { AbilityChoice, DeviceAbility } from "@shared/deviceAbilities";
 import { deviceJoinedLine, deviceJoinedSaid } from "@shared/deviceJoined";
 import type { DeviceAddresses, DeviceInvite, DeviceRemoveWhen, DeviceView } from "@shared/devices";
 import { deviceRunsWork } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { Said } from "@shared/i18n/said";
 import type { NearbyMacsView } from "@shared/nearbyMacs";
 import type { ComputerDirected } from "@shared/placement";
@@ -35,7 +35,7 @@ export type PhoneStep = "app" | "join";
  * The open link's or command's panel: shown, used by a device, or gone
  * unused. A phone's panel has a first step, getting the app, which holds no
  * link, so the link's clock starts only at its second step, joining. From
- * + A phone or the first mate's card, it opens at getting the app when no
+ * + A phone or the GM's card, it opens at getting the app when no
  * phone is listed and at joining when one is.
  */
 export type LinkPanel =
@@ -69,7 +69,7 @@ export function joinedNoticeClears(
  * A "could not reach" refusal, kept with the computer (and the address it
  * tried, for Change address) it was about. It is stale once that computer's
  * connection began after the refusal (`connectedAt`), or when the computer
- * is gone; every other refusal stays until the captain's next action.
+ * is gone; every other refusal stays until the person's next action.
  */
 export type ReachRefusal = {
   deviceId: string;
@@ -115,7 +115,7 @@ type PanelStore = {
 
 /** What the panel says once a device used its link. */
 export function joinedPanel(
-  event: Extract<FmEvent, { type: "device_joined" }>,
+  event: Extract<GmEvent, { type: "device_joined" }>,
 ): Extract<LinkPanel, { state: "joined" }> {
   // A link whose add form turned Can take work off joins a computer that takes no work.
   const takesWork = deviceRunsWork(event.kind) && event.can !== "control";
@@ -133,7 +133,7 @@ export function joinedPanel(
 
 /**
  * The panel outlives a tab switch, so a link made from a card is still on
- * screen when the captain comes back, and a device that joins while the tab
+ * screen when the person comes back, and a device that joins while the tab
  * is closed still turns the panel to "joined".
  */
 export const usePanel = create<PanelStore>((set, get) => ({
@@ -175,7 +175,7 @@ export type MovingMac = { deviceId: string; address: string };
 
 type SetupStore = {
   adding: AddingMac[];
-  /** Computers whose Firstmate is updating at a click here, by id. */
+  /** Computers whose GM is updating at a click here, by id. */
   updating: string[];
   /**
    * Computers this Mac is updating by itself (docs/devices.md, "Updating by
@@ -376,7 +376,7 @@ export type Busy = "link" | "remove" | "carry" | null;
 /**
  * Carry its tasks on's question (docs/devices.md, "Joined again"): asked
  * from `row`, for the tasks of `from`, a computer out of reach; `to` is the
- * row that joined again, or absent while the captain picks where they go.
+ * row that joined again, or absent while the person picks where they go.
  */
 export type CarryAsk = { row: string; from: string; to?: string };
 
@@ -409,9 +409,9 @@ export type DevicesTabViewProps = {
   packageUpdate?: DeviceView | undefined;
   /** Macs nearby with Remote Login on, while that question is open. */
   nearby: NearbyMacsView;
-  /** The check line, while the captain has not said this is the Mac. */
+  /** The check line, while the person has not said this is the Mac. */
   confirming: RemoteLoginConfirmQuestion | null;
-  /** That user's password, asked once, while the Mac did not let the captain's key in. */
+  /** That user's password, asked once, while the Mac did not let the person's key in. */
   passwording: RemoteLoginPasswordQuestion | null;
   /** The check line of the selected worker's own update, beneath it; never another flow's. */
   workerConfirming?: RemoteLoginConfirmQuestion | null;
@@ -438,10 +438,10 @@ export type DevicesTabViewProps = {
   onPortDraft: (port: string) => void;
   addressRefusal: readonly string[] | null;
   onAddressDraft: (address: string) => void;
-  /** Add it's question for a Mac whose user runs another Firstmate's work, while open. */
+  /** Add it's question for a Mac whose user runs another GM's work, while open. */
   leaving: RemoteLoginLeaveQuestion | null;
   adding: AddingMac[];
-  /** Computers whose Firstmate is updating, by id. */
+  /** Computers whose GM is updating, by id. */
   updating: string[];
   updateCopy?: Record<string, RemoteLoginCopy>;
   busy: Busy;
@@ -452,15 +452,15 @@ export type DevicesTabViewProps = {
   addAbilities?: AbilityChoice;
   onAddAbilities?: (choice: AbilityChoice) => void;
   onAddAt: (address: string) => void;
-  /** The captain's yes on the check line. */
+  /** The person's yes on the check line. */
   onConfirm: (question: RemoteLoginConfirmQuestion) => void;
   /** Cancel on the check line: the address stays, and nothing is sent. */
   onCancelConfirm: () => void;
-  /** The password the captain typed, once, to let Firstmate's own key in there. */
+  /** The password the person typed, once, to let GM's own key in there. */
   onPassword: (question: RemoteLoginPasswordQuestion, password: string) => void;
   /** Cancel on the password: the address stays, and nothing is sent. */
   onCancelPassword: () => void;
-  /** The captain's yes: add the Mac, leaving the other Firstmate should it not answer. */
+  /** The person's yes: add the Mac, leaving the other GM should it not answer. */
   onLeaveAndAdd: (address: string) => void;
   onCancelLeave: () => void;
   /** `abilities` is + A computer's form's choice, which only the form's own buttons pass. */
@@ -470,14 +470,14 @@ export type DevicesTabViewProps = {
   onStop: () => void;
   onDone: () => void;
   onAskRemove: (deviceId: string | null) => void;
-  /** Update on a computer on another version of Firstmate. */
+  /** Update on a computer on another version of GM. */
   onUpdate: (device: DeviceView) => void;
   onRemove: (deviceId: string, when?: DeviceRemoveWhen) => void;
   onKeep: (deviceId: string) => void;
   /** Carry its tasks on's open question; absent where it cannot be asked. */
   carrying?: CarryAsk | null;
   onAskCarry?: (ask: CarryAsk | null) => void;
-  /** The captain's yes: the tasks of `from` continue on `to`. */
+  /** The person's yes: the tasks of `from` continue on `to`. */
   onCarry?: (from: string, to: string) => void;
   /** Try again: this Mac's own SSH connection to a computer it stopped trying. */
   onTryAgain: (deviceId: string) => void;
@@ -494,7 +494,7 @@ export type DevicesTabViewProps = {
    */
   onUpdateApp?: (deviceId: string) => void;
   /**
-   * Update later: lets a computer's update go while its crew's work is
+   * Update later: lets a computer's update go while its studio's work is
    * being saved (docs/devices.md, "Saving work before an update"); absent
    * where it cannot be asked.
    */
@@ -515,15 +515,15 @@ export type DevicesTabViewProps = {
   onLogoutTailscale?: () => void;
   /**
    * The computer this window runs on, set only on a computer that controls
-   * another's first mate: its row shows this computer's own Tailscale from
-   * the local channels in place of the peer row the first mate's computer drives.
+   * another's GM: its row shows this computer's own Tailscale from
+   * the local channels in place of the peer row the GM's computer drives.
    */
   selfDeviceId?: string;
-  /** True while a controlling computer could not read the first mate's computer's list, so this computer's row stands alone. */
+  /** True while a controlling computer could not read the GM's computer's list, so this computer's row stands alone. */
   thisComputerAlone?: boolean;
   /** Where every device stands on Tailscale, read from the statuses above by `DevicesTabView`. */
   tailnets?: Tailnets;
-  /** The first mate's computer as a row's sentence names it: "this computer", or its name on a view. */
+  /** The GM's computer as a row's sentence names it: "this computer", or its name on a view. */
   homePlace?: string;
   /** Built-in Tailscale statuses for connected desktop computers, keyed by deviceId. */
   deviceTailscales?: Record<string, DeviceTailscale>;

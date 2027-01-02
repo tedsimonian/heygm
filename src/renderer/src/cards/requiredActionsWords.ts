@@ -7,5 +7,5 @@ import * as m from "@shared/i18n/messages.generated";
  */
 export const REQUIRED_ACTIONS_LEAD = m.cardRequiredActionsLead();
 
-/** What leads a card's steps only the captain can do when the card merges nothing, such as a plan (`m.cardCaptainStepsLead`). */
-export const CAPTAIN_STEPS_LEAD = m.cardCaptainStepsLead();
+/** What leads a card's steps only the person can do when the card merges nothing, such as a plan (`m.cardPersonStepsLead`). */
+export const PERSON_STEPS_LEAD = m.cardPersonStepsLead();

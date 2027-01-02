@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { PiAuthService } from "../pi/piAuth";
 import { startProgramQuestions } from "../program/programQuestions";
 import type { QuotaService } from "../quota/quotaService";
@@ -44,7 +44,7 @@ export function startHomeQuestions({
   noteCutOff: DecisionOptions["adapted"]["noteCutOff"];
   mergeUseOff?: () => void;
   recordUsage: DecisionOptions["recordUsage"] & ProgramOptions["recordUsage"];
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
 }) {
   const { decisionServedModels, capabilityFor, decisionNamedModels, accounts } = routing;
   // The decision models (decisions/homeDecisions.ts): typed, bounded questions for any module.
@@ -70,7 +70,7 @@ export function startHomeQuestions({
     selectAccount: selectQuestionAccount,
     mergeUseOff,
     recordUsage,
-    onNote: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    onNote: (text) => broadcastEvent({ type: "gm_note", text }),
   });
   // A program's ask() is answered by the person's own models, apart from
   // the decision models (programs/programQuestions.ts).
@@ -83,7 +83,7 @@ export function startHomeQuestions({
     selectAccount: selectQuestionAccount,
     recordUsage,
   });
-  // The class's first consumer (S7a): what a spawn IS, so the captain's table can route it.
+  // The class's first consumer (S7a): what a spawn IS, so the person's table can route it.
   const classifier = new DecisionKindClassifier(decisions);
   return { decisions, moveDecisionKeys, programQuestions, classifier, questionModels };
 }

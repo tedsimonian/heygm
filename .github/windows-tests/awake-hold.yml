@@ -1,5 +1,5 @@
 # The stay-awake hold in a real Electron, read from Windows' own list
-# of what keeps it awake (docs/helper.md, "Staying awake while it
+# of what keeps it awake (docs/work-mode.md, "Staying awake while it
 # works"), which only an administrator may read, as the hosted
 # machine's account is. It changes no power setting, and the hold ends
 # with the Electron it starts.

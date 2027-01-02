@@ -4,7 +4,7 @@ import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-/** INF-1596 (the captain's "clean up both one-off and automatically moving forward"): a phone check
+/** An earlier task (the person's "clean up both one-off and automatically moving forward"): a phone check
  * that is killed, by a task stop or the idle reboot, never reaches its own cleanup, so its simulator
  * and scratch folder stay behind. Each gate removes them before it starts its own.
  *

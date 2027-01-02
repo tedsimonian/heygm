@@ -1,5 +1,5 @@
 /**
- * What a move card counts (INF-8221's approved plan, the project-file-rules
+ * What a move card counts (an approved plan, the project-file-rules
  * part): a moved repository takes its file rules along, turned off, and the
  * move card counts them apart from the automations about a project the move
  * empties. A rule of a repository leaving an emptied project is about that
@@ -31,7 +31,7 @@ it("counts every moving repository's file rules apart from an emptied project's 
   expect(impact).toMatchObject({ automations: 2, fileRules: 3 });
 });
 
-// INF-14675's approved plan, part 1: a move takes a repository's runbooks along, arriving off, so the
+// An approved plan, part 1: a move takes a repository's runbooks along, arriving off, so the
 // card counts every moving repository's, and says nothing where there are none.
 it("counts every moving repository's runbooks, and none where no repository brings one", () => {
   const reach = { tasksJoining: () => [], automationsAbout: () => 0 };
@@ -40,7 +40,7 @@ it("counts every moving repository's runbooks, and none where no repository brin
   expect(moveImpact(move, { ...reach, runbooksOf: () => 0 })).not.toHaveProperty("runbooks");
 });
 
-// INF-14675's approved plan, part 2: a move takes a repository's panels along, arriving off, so the card
+// An approved plan, part 2: a move takes a repository's panels along, arriving off, so the card
 // counts every moving repository's, and a card shown before the count differs from one shown after.
 it("counts every moving repository's panels, and none where no repository brings one", () => {
   const reach = { tasksJoining: () => [], automationsAbout: () => 0 };

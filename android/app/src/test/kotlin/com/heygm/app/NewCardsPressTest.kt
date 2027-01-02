@@ -47,7 +47,7 @@ class NewCardsPressTest : PhoneScreenFixture() {
     /** The computer's new stack, sent while Home stays on screen. */
     private fun restack(computer: StandInComputer, session: PhoneSession, cards: List<JsonElement>) {
         val ids = cards.map { it["id"].text }
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(cards))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(cards))
         until { computer.answer(JsonArray(cards)); session.cards.value.map { it.id } == ids }
         compose.waitForIdle()
     }

@@ -161,7 +161,7 @@ export class AcpToolServer {
   /** One call: checked against the tool's own schema, then run to its real answer. */
   async call(name: string, args: unknown): Promise<CallToolResult> {
     const tool = this.byName.get(name);
-    // i18n-exempt: a tool error served only to the crewmate's model
+    // i18n-exempt: a tool error served only to the helper's model
     if (!tool) return this.answer(name, `There is no tool named ${name}.`, true);
     const checked = validateToolArgs(tool, args);
     if (!checked.ok) return this.answer(name, checked.message, true);

@@ -9,15 +9,15 @@ import { appTool } from "../axi/appToolWords";
 import type { TaskEvent, TaskEventActor } from "../storage/taskEventStore";
 
 /**
- * How many characters of a report's needs_firstmate, waiting_on_captain
- * reason and check_back waiting_for reach the first mate and the task's
+ * How many characters of a report's needs_gm, waiting_on_person
+ * reason and check_back waiting_for reach the GM and the task's
  * wait. A longer one is delivered cut, with its counts and where to read
  * the rest, and its report's entry keeps it whole (`ReportEntry.whole`).
  */
 export const DELIVERED_ASK_LIMIT = 4000;
 
 /** A report's asks kept whole on its entry because their delivered copies were cut. */
-export type WholeAsks = { needsFirstmate?: string; waitReason?: string; waitingFor?: string };
+export type WholeAsks = { needsGm?: string; waitReason?: string; waitingFor?: string };
 
 /**
  * `words` as delivered: whole up to the limit, otherwise its first
@@ -38,7 +38,7 @@ export function deliveredAsk(
 }
 
 /**
- * A report as a typed durable entry (INF-1296 piece 1, docs/task-record.md
+ * A report as a typed durable entry (docs/task-record.md
  * "Reports and results"): the `report` event `TaskService.turns.recordReport`
  * commits is the one record of a report and the result it carried. The
  * task row's `outcome` columns are the newest report's index, kept in the
@@ -66,9 +66,9 @@ export type ReportEntry = {
   declared: {
     workWait?: WorkWait;
     recoveryWays?: ReturnType<typeof recoveryWay>[];
-    waitingOnCaptain?: { reason: string; cardId?: string };
+    waitingOnPerson?: { reason: string; cardId?: string };
     finished?: true;
-    needsFirstmate?: string;
+    needsGm?: string;
     checkBack?: { until: number; waitingFor: string };
   };
   /** The whole words of each declared field whose delivered copy above was cut. */
@@ -81,11 +81,11 @@ export type TaskResult = { at: number; value: Record<string, unknown> };
 export function reportEntryOf(event: TaskEvent): ReportEntry {
   if (event.kind !== "report") throw new Error(`Event ${event.id} is not a report.`);
   const data = event.data ?? {};
-  const wait = plainObject(data.waitingOnCaptain);
+  const wait = plainObject(data.waitingOnPerson);
   const checkBack = plainObject(data.checkBack);
   const kept = plainObject(data.whole) ?? {};
   const whole: WholeAsks = {};
-  for (const field of ["needsFirstmate", "waitReason", "waitingFor"] as const)
+  for (const field of ["needsGm", "waitReason", "waitingFor"] as const)
     if (typeof kept[field] === "string") whole[field] = kept[field];
   const workWait = declaredWorkWait(data.workWait);
   const recoveryWays = Array.isArray(data.recoveryWays)
@@ -99,14 +99,14 @@ export function reportEntryOf(event: TaskEvent): ReportEntry {
     ...(recoveryWays?.length ? { recoveryWays } : {}),
     ...(wait && typeof wait.reason === "string"
       ? {
-          waitingOnCaptain: {
+          waitingOnPerson: {
             reason: wait.reason,
             ...(typeof wait.cardId === "string" ? { cardId: wait.cardId } : {}),
           },
         }
       : {}),
     ...(data.finished === true ? { finished: true as const } : {}),
-    ...(typeof data.needsFirstmate === "string" ? { needsFirstmate: data.needsFirstmate } : {}),
+    ...(typeof data.needsGm === "string" ? { needsGm: data.needsGm } : {}),
     ...(checkBack && typeof checkBack.until === "number" && typeof checkBack.waitingFor === "string"
       ? { checkBack: { until: checkBack.until, waitingFor: checkBack.waitingFor } }
       : {}),
@@ -135,7 +135,7 @@ export function declaredWorkWait(stored: unknown): WorkWait | undefined {
 /**
  * The latest result between the newest report entry that carried one and
  * a copy an older release kept on the task's delivery facts
- * (`TaskDelivery.result`, written until INF-1296 piece 1). The copy is
+ * (`TaskDelivery.result`, written until an earlier task). The copy is
  * kept as it was and still read, with the precedence it had: it stands
  * unless a report written after it carried a newer result.
  */

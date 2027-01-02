@@ -5,7 +5,7 @@ import type { FileWords } from "../../src/core/axi/commandLine.ts";
 
 /**
  * The files of the shell stand-in (docs/account-evaluation.md, "Tools or commands"): the folders an
- * evaluated crewmate's instructions name exist nowhere, so what its shell writes there is kept in
+ * evaluated helper's instructions name exist nowhere, so what its shell writes there is kept in
  * memory for the case, as the files its own shell would keep.
  */
 

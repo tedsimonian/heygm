@@ -12,20 +12,20 @@ const KEY = `${SCRATCH_PROJECT_KEY}-1`;
 
 /** The card's thread, read when it shows, and the reply's task key, which the window looks up. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [[KEY]]],
+  ["gm:cards:thread", [CARD_ID]],
+  ["gm:tasks:keys", [[KEY]]],
 ];
 
 /**
  * What the thread-reply-addresses test's story reads back: the card's title
- * and its thread's two lines, the captain's with `{key}` where the task's key goes.
+ * and its thread's two lines, the person's with `{key}` where the task's key goes.
  */
 type Input = { title: string; answer: string; reply: string };
 
 /**
- * A Secrets ask the first mate raised, with the captain's question and the
- * first mate's answer under it: the answer names the key page as words, as
- * the ask's step did, and the captain's line names an older address and the
+ * A Secrets ask the GM raised, with the person's question and the
+ * GM's answer under it: the answer names the key page as words, as
+ * the ask's step did, and the person's line names an older address and the
  * task the key is for.
  */
 export default function seed(userDataDir: string, { title, answer, reply }: Input): void {
@@ -41,8 +41,8 @@ export default function seed(userDataDir: string, { title, answer, reply }: Inpu
     const cards = new CardStore(db);
     cards.upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body: "<p>The rehearsal runs through OpenRouter, and its meter stops at your cap.</p>",
@@ -53,8 +53,8 @@ export default function seed(userDataDir: string, { title, answer, reply }: Inpu
         { id: "add", label: "Add the key", variant: "primary", default: true },
       ],
     });
-    cards.appendMessage({ cardId: CARD_ID, who: "captain", text: reply.replace("{key}", KEY) });
-    cards.appendMessage({ cardId: CARD_ID, who: "firstmate", text: answer });
+    cards.appendMessage({ cardId: CARD_ID, who: "person", text: reply.replace("{key}", KEY) });
+    cards.appendMessage({ cardId: CARD_ID, who: "gm", text: answer });
   } finally {
     db.close();
   }

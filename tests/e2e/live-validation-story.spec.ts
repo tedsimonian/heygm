@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import { presentationMarkdown } from "../../src/core/forge/presentation";
 import { ChangePresentations } from "../../src/core/orchestrator/changePresentations";
-import { appPathsFor, crewmateCardPicturesDir } from "../../src/core/paths";
+import { appPathsFor, helperCardPicturesDir } from "../../src/core/paths";
 import { stageChangePresentation } from "../../src/core/pi/changePresentation";
 import { keepValidationEvidence } from "../../src/core/pi/validationEvidence";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -32,7 +32,7 @@ const READING_LOG = "The reopened task reading";
  * judgment of this change. No account, shared service, keychain or running program is borrowed.
  * Completion is the same recorded count on the card, both description formats and task record,
  * with a keyboard-opened transcript containing the actual reopened note reading: on the card it
- * opens in the log reader from a name-and-size line, never inside the card (INF-3887).
+ * opens in the log reader from a name-and-size line, never inside the card.
  */
 test("a saved story shows its recorded scenarios and opens their kept evidence", async () => {
   const userDataDir = scratchDir("heygm-validation-story-");
@@ -58,7 +58,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     resolve("tests/fixtures/pictures/action-reply-line-dark.webp"),
     join(userDataDir, "earlier-view.webp"),
   );
-  const media = crewmateCardPicturesDir(appPathsFor(userDataDir), id);
+  const media = helperCardPicturesDir(appPathsFor(userDataDir), id);
   const scenario = {
     id: "reopen-reading",
     source: "Accepted plan: show each scenario with its kept evidence.",
@@ -184,8 +184,8 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     body: completion.body,
     pictures: completion.pictures,
     createdAt: Date.now(),
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     priority: 50,
     status: "ready",
     taskId: id,
@@ -202,7 +202,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     const table = frame.locator("[data-live-validation]");
     await expect(table).toContainText(line);
     await expect(table.getByRole("columnheader")).toHaveText(["Scenario", "Result", "Evidence"]);
-    // INF-3887: a kept log is one line, its name and size, and its text never
+    // A kept log is one line, its name and size, and its text never
     // rides the card; Enter on it opens the log reader over the card.
     const transcriptControl = table.getByRole("button", { name: READING_LOG });
     const kept = readFileSync(transcript);

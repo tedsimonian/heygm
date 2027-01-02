@@ -6,7 +6,7 @@ import {
   reviewWindowWords,
 } from "@shared/reviewWindow";
 import { Type } from "typebox";
-import { callWithSignal, crewmateTool } from "../session/tools";
+import { callWithSignal, helperTool } from "../session/tools";
 import { fitsWindowPage, packWindowPage } from "./windowPages";
 
 export const CONVERSATION_TOOL_NAME = "conversation";
@@ -42,7 +42,7 @@ function roundThatFits(
   if (fitsWindowPage(draw(round))) return round;
   const length = round.words.length;
   let keep = Math.floor(length / 2);
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   const cut = (count: number) => ({
     ...round,
     words: `${round.words.slice(0, count)} [cut: ${length} characters in all]`,
@@ -58,43 +58,43 @@ export function renderConversationWindow(
 ): string {
   const { since, until } = reviewWindowWords(window);
   return [
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     `Your messages, presses and card lines from ${since} to ${until}, newest first:`,
     JSON.stringify(rounds, null, 2),
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     ...(next ? [`More: read with next "${next}" for the next page.`] : []),
   ].join("\n");
 }
 
 /**
- * The person's own conversation with the first mate in a review window
+ * The person's own conversation with the GM in a review window
  * (docs/axi-commands.md, "Reading a review window"): their messages, their
  * presses of a card's buttons and the lines they typed under cards, read
- * from the home's record wherever the crewmate runs.
+ * from the home's record wherever the helper runs.
  */
-export const CONVERSATION_TOOL = crewmateTool({
+export const CONVERSATION_TOOL = helperTool({
   name: CONVERSATION_TOOL_NAME,
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   label: "Conversation",
   description:
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     "Page the user's own messages to the GM, their card button presses and the lines they typed under cards, in a past window, newest first.",
   parameters: Type.Object({
     since: Type.Optional(
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       Type.String({
         description: "The window's start: days ago (7) or a time. Required unless next.",
       }),
     ),
     until: Type.Optional(
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       Type.String({ description: "The window's end, days ago or a time; now when absent." }),
     ),
     limit: Type.Optional(
       Type.Integer({
         minimum: 1,
         maximum: CONVERSATION_PAGE_MAX,
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         description: `Rounds per page: 1 to ${CONVERSATION_PAGE_MAX}, default ${CONVERSATION_PAGE_DEFAULT}`,
       }),
     ),
@@ -108,12 +108,12 @@ export const CONVERSATION_TOOL = crewmateTool({
       if (params.next !== undefined) {
         const cursor = cursorOf(params.next);
         if (!cursor)
-          // i18n-exempt: served to the crew in English
+          // i18n-exempt: served to the studio in English
           return { text: "That next is not one this read gave. Read again from since." };
         start = cursor;
       } else {
         if (params.since === undefined)
-          // i18n-exempt: served to the crew in English
+          // i18n-exempt: served to the studio in English
           return { text: "conversation needs since, or next to continue a page." };
         const window = reviewWindowOf(
           { since: params.since, ...(params.until !== undefined ? { until: params.until } : {}) },

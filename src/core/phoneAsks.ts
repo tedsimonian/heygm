@@ -16,11 +16,11 @@ import type { PhoneDiagnosticEvent, SharingService } from "./sharing/sharingServ
  * the local door and a Mac are refused.
  */
 export const PHONE_ASKS = {
-  "inf:settings:sharing:phone": () => "A phone's usage event is handed only by a paired phone.",
-  "inf:devices:push": () => "Where a phone's cards are pushed is handed only by that paired phone.",
-  "inf:devices:phone-tailscale": () => m.devicesPhoneTailscaleOnlyPhone(),
-  "inf:settings:sharing:report-preview": () => m.settingsSharingReportOnlyPhone(),
-  "inf:settings:sharing:report": () => m.settingsSharingReportOnlyPhone(),
+  "gm:settings:sharing:phone": () => "A phone's usage event is handed only by a paired phone.",
+  "gm:devices:push": () => "Where a phone's cards are pushed is handed only by that paired phone.",
+  "gm:devices:phone-tailscale": () => m.devicesPhoneTailscaleOnlyPhone(),
+  "gm:settings:sharing:report-preview": () => m.settingsSharingReportOnlyPhone(),
+  "gm:settings:sharing:report": () => m.settingsSharingReportOnlyPhone(),
 } as const;
 export type PhoneAsk = keyof typeof PHONE_ASKS;
 
@@ -45,28 +45,28 @@ export async function answerPhoneAsk(
   rawArgs: unknown,
   actor: CoreActor | undefined,
 ): Promise<PhonePushAnswer | OutputReportPreview | OutputReportAnswer | { ok: true } | null> {
-  if (actor?.kind !== "captain" || !actor.view) throw new Error(PHONE_ASKS[channel]());
-  if (channel === "inf:settings:sharing:report-preview") {
-    const [target] = parseInvokeRequest("inf:settings:sharing:report-preview", rawArgs);
+  if (actor?.kind !== "person" || !actor.view) throw new Error(PHONE_ASKS[channel]());
+  if (channel === "gm:settings:sharing:report-preview") {
+    const [target] = parseInvokeRequest("gm:settings:sharing:report-preview", rawArgs);
     return services.reports.preview(target);
   }
-  if (channel === "inf:settings:sharing:report") {
-    const [request] = parseInvokeRequest("inf:settings:sharing:report", rawArgs);
+  if (channel === "gm:settings:sharing:report") {
+    const [request] = parseInvokeRequest("gm:settings:sharing:report", rawArgs);
     return services.reports.send(request);
   }
-  if (channel === "inf:devices:push") {
+  if (channel === "gm:devices:push") {
     // Pairing refuses a device that is not a phone.
-    const [registration] = parseInvokeRequest("inf:devices:push", rawArgs);
+    const [registration] = parseInvokeRequest("gm:devices:push", rawArgs);
     return services.devices.setPush(actor.view, registration);
   }
-  if (channel === "inf:devices:phone-tailscale") {
+  if (channel === "gm:devices:phone-tailscale") {
     // Pairing refuses a device that is not a phone.
-    const [report] = parseInvokeRequest("inf:devices:phone-tailscale", rawArgs);
+    const [report] = parseInvokeRequest("gm:devices:phone-tailscale", rawArgs);
     services.devices.setPhoneTailscale(actor.view, report);
     return { ok: true };
   }
   // A phone's usage event goes under that phone's own install ID.
-  const [event] = parseInvokeRequest("inf:settings:sharing:phone", rawArgs);
+  const [event] = parseInvokeRequest("gm:settings:sharing:phone", rawArgs);
   services.sharing.recordPhone(
     actor.view,
     { name: event.name, data: event.data } as PhoneDiagnosticEvent,

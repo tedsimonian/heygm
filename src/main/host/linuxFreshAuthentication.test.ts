@@ -10,7 +10,7 @@ import {
   trustedProgram,
 } from "./linuxFreshAuthentication";
 
-// Intent: INF-1105 - fresh system authentication for a human Allow on Linux
+// Intent: Fresh system authentication for a human Allow on Linux
 // (docs/secrets.md, "Trusted approvals"): only polkit's own yes confirms, and
 // nothing the person's agents can write - a program on the search path, a
 // bus address in the environment - answers in its place.
@@ -23,7 +23,7 @@ function standIn(dir: string, name: string, code: number, stdout = ""): string {
   const path = join(dir, name);
   writeFileSync(
     path,
-    // INF-1109's real non-root probe returned 127 before any prompt when the
+    // An earlier task's real non-root probe returned 127 before any prompt when the
     // app supplied --detail. Keep that observed refusal in this command fixture.
     `#!/bin/sh\nprintf '%s\\n' "$@" > "${path}.args"\nenv > "${path}.env"\nfor arg in "$@"; do [ "$arg" != --detail ] || exit 127; done\nprintf '%s' '${stdout}'\nexit ${code}\n`,
   );
@@ -32,7 +32,7 @@ function standIn(dir: string, name: string, code: number, stdout = ""): string {
 }
 
 /**
- * `pkaction --action-id` as real polkit answers it, measured by INF-8342 with
+ * `pkaction --action-id` as real polkit answers it, measured by an earlier task with
  * the package's policy installed: polkitd 124 (Ubuntu 24.04) prints the
  * action's id and exits 0, polkitd 0.105 (Ubuntu 22.04) prints it and exits 1,
  * and both print nothing on standard output and exit 1 for an action they do
@@ -101,7 +101,7 @@ describe.skipIf(process.platform !== "linux")("Linux fresh authentication", () =
     expect(await createLinuxFreshAuthentication(programs)?.confirm("Use a secret")).toBe(false);
   });
 
-  // Intent: INF-8342 - a package install on polkit 0.105 (Ubuntu 22.04),
+  // Intent: A package install on polkit 0.105 (Ubuntu 22.04),
   // whose pkaction exits 1 even for an installed action, reads the action as
   // installed, while a missing action still reads as unable to confirm.
   it.each([
@@ -117,10 +117,10 @@ describe.skipIf(process.platform !== "linux")("Linux fresh authentication", () =
     ]);
   });
 
-  // Intent: INF-7920 - a package install whose session polkit will not ask (a
+  // Intent: A package install whose session polkit will not ask (a
   // remote desktop, an SSH start, an inactive session) cannot confirm, so it
   // offers no allow that comes back unconfirmed. The exits are real polkit's
-  // dialog-less answers measured by INF-8328 on Debian 12 and Ubuntu 22.04: 2
+  // dialog-less answers measured by an earlier task on Debian 12 and Ubuntu 22.04: 2
   // ("requires authentication and -u wasn't passed") in the local session or
   // a user service under it, 1 ("Not authorized") over SSH, in a remote
   // session or outside every session.
@@ -144,7 +144,7 @@ describe.skipIf(process.platform !== "linux")("Linux fresh authentication", () =
     },
   );
 
-  // Intent: INF-8536 - a local session polkit would ask but that has no
+  // Intent: A local session polkit would ask but that has no
   // authentication agent (a console, or a desktop that runs none) cannot
   // confirm either: polkit answers a press there with exit 2, unconfirmed, so
   // it offers no allow. The busctl answers are real polkitd 122's on Debian 12
@@ -235,7 +235,7 @@ describe.skipIf(process.platform !== "linux")("Linux fresh authentication", () =
   });
 });
 
-// Intent: #479, after INF-11736's reproduction - on a computer whose own desktop
+// Intent: #479, after an earlier task's reproduction - on a computer whose own desktop
 // polkit cannot reach, Settings -> Secrets' notice names setting up an
 // approving device instead of a desktop session there that cannot be had
 // (docs/secrets.md, "On a computer that cannot confirm you").

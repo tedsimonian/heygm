@@ -10,20 +10,11 @@ import {
   type ContractChangeName,
   contractChange,
 } from "../connection/contractChanges";
-import { crewmateResumeToken } from "../orchestrator/crewSession";
+import { helperResumeToken } from "../orchestrator/studioSession";
 import { errorText } from "../personal/errorText";
 import { compactionNow } from "../session/compaction";
 import { onConversationTurn } from "../session/conversationTurns";
 import type { ControlProfile, SessionBackend, SessionSpec } from "../session/session";
-import {
-  FRESH_OPEN,
-  NeedsNewConversation,
-  NothingOpenedThere,
-  NotOpenThere,
-  OPEN_NOT_OPENED,
-  type PlacedHost,
-  REATTACH_ONLY_OPEN,
-} from "./crewMachines";
 import type { PersonalSync } from "./personalSync";
 import { replayReport } from "./placedCallbacks";
 import type { PlacedCopies } from "./placedCopies";
@@ -34,7 +25,6 @@ import {
   approvalRefusal,
   askedSpec,
   askReopen,
-  CREW_APPROVAL,
   confirmedSpec,
   FENCED_READER,
   type HeldSpec,
@@ -51,6 +41,7 @@ import {
   reopenedSpec,
   requireGrantRefresh,
   runbooksThere,
+  STUDIO_APPROVAL,
   sameModel,
   servesProjectRunbook,
   takesSpeed,
@@ -58,17 +49,26 @@ import {
   withToolsNow,
 } from "./placedSpecs";
 import { type Device, heldSession, type Placed, trackPlacedReopen } from "./placedState";
+import {
+  FRESH_OPEN,
+  NeedsNewConversation,
+  NothingOpenedThere,
+  NotOpenThere,
+  OPEN_NOT_OPENED,
+  type PlacedHost,
+  REATTACH_ONLY_OPEN,
+} from "./studioMachines";
 
 /**
  * The opens the home asks of a computer that runs work, for `PlacedSessions`
- * (docs/helper.md, "The home's side"): a crewmate's conversation opened
+ * (docs/work-mode.md, "The home's side"): a helper's conversation opened
  * there through that computer's factories ("Factories"), and opened there
  * again from its record for the session this Mac still holds ("That
  * computer restarts").
  */
 
 const BROWSER_POLICY = contractChange("task-browser-policy");
-const JOINED_CREW_PROMPT = contractChange("joined-crew-prompt");
+const JOINED_STUDIO_PROMPT = contractChange("joined-studio-prompt");
 /** The idle form of the detach order (`idle-let-go.md`). */
 const IDLE_LET_GO = contractChange("idle-let-go");
 /** The steer order's `first` (`steer-first.md`). */
@@ -131,9 +131,9 @@ export class PlacedOpens {
       throw new Error(
         `Update HeyGM on ${this.reach.nameOf(deviceId)} before it can receive this task's runbook skills.`,
       );
-    const resume = crewmateResumeToken(spec.shape.record.resume);
+    const resume = helperResumeToken(spec.shape.record.resume);
     const supportsSpeed = takesSpeed(this.options.devices.version(deviceId)?.contract);
-    // A computer from before crew speed, or before the model's provider's
+    // A computer from before studio speed, or before the model's provider's
     // own speed, sends its requests at Standard; the home says why.
     const speedThere =
       supportsSpeed &&
@@ -208,9 +208,9 @@ export class PlacedOpens {
         order: async <C extends WorkOrderChannel>(channel: C, args: unknown) => {
           // A reopen asks first and routes before it opens: words wait for
           // that open, and go back to their lane unspent if it did not open.
-          const words = channel === "inf:session:prompt" || channel === "inf:session:steer";
+          const words = channel === "gm:session:prompt" || channel === "gm:session:steer";
           if (words && (await placed.reopening) === false) throw new NotOpenThere(task);
-          if (channel === "inf:session:prompt") {
+          if (channel === "gm:session:prompt") {
             // A computer that would serve the working copy's skills anyway
             // takes no words: the task waits, open, for its update and carries
             // on by itself once it lists the change (docs/managed-policy.md).
@@ -229,11 +229,11 @@ export class PlacedOpens {
               );
             if (state.backend === "claude") {
               if (!this.options.devices.version(deviceId)) throw new DeviceOutOfReachError();
-              if (!this.reach.listsChange(deviceId, JOINED_CREW_PROMPT))
+              if (!this.reach.listsChange(deviceId, JOINED_STUDIO_PROMPT))
                 throw new ComputerBehindError(
                   `${this.reach.nameOf(deviceId)} must be updated before it can safely deliver a message to this Claude conversation.`,
                   deviceId,
-                  JOINED_CREW_PROMPT,
+                  JOINED_STUDIO_PROMPT,
                 );
             }
             const behind = approvalRefusal(spec, deviceId, (change) =>
@@ -248,7 +248,7 @@ export class PlacedOpens {
             // A reopen that began while the project was followed is waited for too.
             if ((await placed.reopening) === false) throw new NotOpenThere(task);
           }
-          if (channel === "inf:session:prompt") {
+          if (channel === "gm:session:prompt") {
             await readyPlacedPrompt({
               browser: this.options.browsers?.(),
               device: deviceId,
@@ -276,7 +276,7 @@ export class PlacedOpens {
         compaction: () => compactionNow(spec.compaction),
         // Never sent to a computer without the change, which `order` refuses first.
         approval: () =>
-          this.reach.listsChange(deviceId, CREW_APPROVAL) ? approvalNow(spec) : undefined,
+          this.reach.listsChange(deviceId, STUDIO_APPROVAL) ? approvalNow(spec) : undefined,
         // Never sent to a computer without the change, which `order` refuses first.
         hooks: () =>
           this.reach.listsChange(deviceId, PERSONAL_HOOKS) ? hooksNow(spec) : undefined,
@@ -457,7 +457,7 @@ export class PlacedOpens {
         this.reach.listsChange(deviceId, FRESH_OPEN);
       const asked = freshBrowserless ? { ...spec, fresh: true as const } : spec;
       return await openWithBrowserPolicy(deviceId, task, asked, browser, () =>
-        this.options.devices.ask(deviceId, "inf:session:open", [
+        this.options.devices.ask(deviceId, "gm:session:open", [
           { orderId: `open:${task}:${randomUUID()}`, task, spec: asked },
         ]),
       );
@@ -470,7 +470,7 @@ export class PlacedOpens {
 /**
  * Refuses a session a conversation held on another computer cannot serve:
  * one for another computer or backend, one that is not rolling, and one
- * that is not a crewmate's conversation.
+ * that is not a helper's conversation.
  */
 function refuseUnheld(
   deviceId: string,

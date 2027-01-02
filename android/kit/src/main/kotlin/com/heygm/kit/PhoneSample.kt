@@ -82,8 +82,8 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                 "id" to JsonPrimitive(mac.deviceId), "name" to JsonPrimitive(mac.name), "inReach" to JsonPrimitive(true),
             )))))
             PhoneRequest.`detail`.raw -> tasks.firstOrNull { it["id"].text == card }?.let { return listOf(result(JsonObject(it))) }
-            // A started task's Crewmate tab reads both; an empty transcript keeps it from saying the session is unreadable.
-            PhoneRequest.`crew`.raw -> return listOf(result(PhoneJson.obj(
+            // A started task's Helper tab reads both; an empty transcript keeps it from saying the session is unreadable.
+            PhoneRequest.`studio`.raw -> return listOf(result(PhoneJson.obj(
                 "taskId" to JsonPrimitive(card.orEmpty()), "earlier" to JsonPrimitive(0), "lines" to JsonArray(emptyList()),
             )))
             PhoneRequest.`live`.raw -> return listOf(result(PhoneJson.obj("text" to JsonPrimitive(""), "since" to JsonNull)))
@@ -93,8 +93,8 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                 val index = cards.indexOfFirst { it["id"].text == card }
                 if (index >= 0) {
                     val answered = cards.removeAt(index)
-                    val pushes = mutableListOf(push("inf:cards", cardList()))
-                    answered["taskId"].text?.let { task -> if (finish(task)) pushes += push("inf:tasks", board()) }
+                    val pushes = mutableListOf(push("gm:cards", cardList()))
+                    answered["taskId"].text?.let { task -> if (finish(task)) pushes += push("gm:tasks", board()) }
                     return listOf(result(none)) + pushes
                 }
             }
@@ -102,17 +102,17 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                 val index = cards.indexOfFirst { it["id"].text == card }
                 if (index >= 0) {
                     cards[index]["minimized"] = JsonPrimitive(args.getOrNull(1).bool ?: true)
-                    return listOf(result(none), push("inf:cards", cardList()))
+                    return listOf(result(none), push("gm:cards", cardList()))
                 }
             }
             PhoneCardRequest.`reply`.raw -> if (card != null && cards.any { it["id"].text == card }) {
                 val words = args.getOrNull(1)["text"].text.orEmpty()
                 val at = JsonPrimitive(wall())
                 threads[card] = threads[card].orEmpty() + listOf(
-                    PhoneJson.obj("who" to JsonPrimitive("captain"), "text" to JsonPrimitive(words), "at" to at),
-                    PhoneJson.obj("who" to JsonPrimitive("firstmate"), "text" to JsonPrimitive(PhoneMessages.`phoneSampleReply`()), "at" to at),
+                    PhoneJson.obj("who" to JsonPrimitive("person"), "text" to JsonPrimitive(words), "at" to at),
+                    PhoneJson.obj("who" to JsonPrimitive("gm"), "text" to JsonPrimitive(PhoneMessages.`phoneSampleReply`()), "at" to at),
                 )
-                return listOf(result(none), push("inf:cards:thread", thread(card)))
+                return listOf(result(none), push("gm:cards:thread", thread(card)))
             }
             PhoneRequest.`converse`.raw -> {
                 val first = args.firstOrNull()
@@ -122,7 +122,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                     "you" to JsonPrimitive(words.trim()), "previous" to previous, "sentAt" to JsonPrimitive(wall()),
                     "reply" to PhoneJson.obj("text" to JsonPrimitive(PhoneMessages.`phoneSampleReply`())),
                 )
-                return listOf(result(PhoneJson.obj("ok" to JsonPrimitive(true))), push("inf:event", PhoneJson.obj("type" to JsonPrimitive("firstmate_reply"))))
+                return listOf(result(PhoneJson.obj("ok" to JsonPrimitive(true))), push("gm:event", PhoneJson.obj("type" to JsonPrimitive("gm_reply"))))
             }
         }
         return listOf(PhoneJson.obj(
@@ -142,7 +142,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
 
     private fun thread(card: String) = PhoneJson.obj("cardId" to JsonPrimitive(card), "messages" to JsonArray(threads[card].orEmpty()))
 
-    /** The task a card was about is done once the card is answered, as the crew would finish it. */
+    /** The task a card was about is done once the card is answered, as the studio would finish it. */
     private fun finish(id: String): Boolean {
         val task = tasks.firstOrNull { it["id"].text == id } ?: return false
         task["status"] = JsonPrimitive("done"); task["activity"] = JsonPrimitive("idle"); task["closedReason"] = JsonPrimitive("completed")
@@ -187,15 +187,15 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
             ).also { if (task != null) it["taskId"] = JsonPrimitive(task) }
 
         fun sampleCards(now: Long) = listOf(
-            card("sample-photo", "firstmate", "sample-1", now - 12 * MINUTE,
+            card("sample-photo", "gm", "sample-1", now - 12 * MINUTE,
                 PhoneMessages.`phoneSampleCardPhotoTitle`(), PhoneMessages.`phoneSampleCardPhotoBody`(),
                 listOf(action("sunflowers", PhoneMessages.`phoneSampleCardPhotoSunflowers`(), default = true),
                     action("beds", PhoneMessages.`phoneSampleCardPhotoBeds`()))),
-            card("sample-friday", "firstmate", null, now - 30 * MINUTE,
+            card("sample-friday", "gm", null, now - 30 * MINUTE,
                 PhoneMessages.`phoneSampleCardFridayTitle`(), PhoneMessages.`phoneSampleCardFridayBody`(),
                 listOf(action("friday", PhoneMessages.`phoneSampleCardFridayYes`(), default = true),
                     action("monday", PhoneMessages.`phoneSampleCardFridayNo`()))),
-            card("sample-swap", "crewmate", "sample-2", now - 55 * MINUTE,
+            card("sample-swap", "helper", "sample-2", now - 55 * MINUTE,
                 PhoneMessages.`phoneSampleCardSwapTitle`(), PhoneMessages.`phoneSampleCardSwapBody`(), emptyList()),
         )
 
@@ -208,7 +208,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                     "closedReason" to if (status == "done") JsonPrimitive("completed") else JsonNull, "startPolicy" to JsonPrimitive(policy),
                     "flags" to PhoneJson.obj("blocked" to JsonPrimitive(false), "held" to JsonPrimitive(false), "needsYou" to JsonPrimitive(waiting != null)),
                     "blockedBy" to JsonArray(emptyList()), "children" to PhoneJson.obj("total" to JsonPrimitive(0), "closed" to JsonPrimitive(0)),
-                    "assignee" to JsonPrimitive("crewmate"), "waitingCardId" to PhoneJson.of(waiting),
+                    "assignee" to JsonPrimitive("helper"), "waitingCardId" to PhoneJson.of(waiting),
                     "createdAt" to JsonPrimitive(now - minutes * MINUTE), "updatedAt" to JsonPrimitive(now - minutes * MINUTE / 2),
                     "startedAt" to if (status == "open") JsonNull else JsonPrimitive(now - minutes * MINUTE / 2),
                     "closedAt" to if (status == "done") JsonPrimitive(now - minutes * MINUTE / 3) else JsonNull,
@@ -228,7 +228,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
             return JsonArray(listOf(
                 line("task_event", "GDN-4", PhoneMessages.`phoneSampleLineContact`(), now - 20 * MINUTE),
                 line("task_event", "GDN-3", PhoneMessages.`phoneSampleLineNewsletter`(), now - 25 * MINUTE),
-                line("firstmate_note", null, PhoneMessages.`phoneSampleLinePhoto`(), now - 12 * MINUTE),
+                line("gm_note", null, PhoneMessages.`phoneSampleLinePhoto`(), now - 12 * MINUTE),
                 line("task_event", "GDN-2", PhoneMessages.`phoneSampleLineSwap`(), now - 60 * MINUTE),
             ).sortedByDescending { it["at"].numeric ?: 0.0 })
         }

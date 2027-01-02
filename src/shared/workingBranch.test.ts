@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isWorkingBranchName, resolvedWorkBranch } from "./workingBranch";
 
-// The captain's working-branch setting: empty keeps the host default, and a
+// The person's working-branch setting: empty keeps the host default, and a
 // name with a space or a leading dash is not a branch name.
 describe("resolvedWorkBranch", () => {
   it("does not read the host default when a working branch is set", async () => {

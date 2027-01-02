@@ -12,7 +12,7 @@ import { DevicePairing } from "./pairing";
 /**
  * Each computer's two switches, Can control your GM and Can take
  * work (docs/devices.md, "What a computer can do" and "The saved list"),
- * as the first mate's computer keeps them: the captain's ask that a computer
+ * as the GM's computer keeps them: the person's ask that a computer
  * can be added to run work only (outside request #341), checked by a bounded
  * loop over every kind, every switch state it can reach and every one-switch
  * change, on the real `DevicePairing` and its files.
@@ -61,7 +61,7 @@ function pairingIn(dir: string): DevicePairing {
 
 /** Joins a device of `kind`, as Settings → Devices' invite does. */
 function joinDevice(pairing: DevicePairing, kind: DeviceKind): string {
-  const key = createKeyIdentity("Firstmate device");
+  const key = createKeyIdentity("GM device");
   const outcome = pairing.claim(
     {
       code: parsePairingLink(pairing.invite({ kind }).link).code,
@@ -113,7 +113,7 @@ const reachable = (kind: DeviceKind) =>
     (state) =>
       within(state, PARTS[kind]) &&
       (state.control || state.work) &&
-      // A switch the device has starts on; only the captain turns one off.
+      // A switch the device has starts on; only the person turns one off.
       (kind === "mac" ||
         (state.control === PARTS[kind].control && state.work === PARTS[kind].work)),
   );

@@ -111,16 +111,16 @@ describe("the GitHub stand-in, through the app's forge", () => {
     await api.call(
       "PATCH",
       `/repos/octo/meterlab/issues/comments/${created.id}`,
-      JSON.stringify({ body: "The verified crew story." }),
+      JSON.stringify({ body: "The verified studio story." }),
     );
     expect(JSON.parse((await api.call("GET", `${path}?per_page=100`)).body)).toEqual([
-      { ...created, body: "The verified crew story." },
+      { ...created, body: "The verified studio story." },
     ]);
-    expect(stub.comments(151)).toEqual([{ id: created.id, body: "The verified crew story." }]);
+    expect(stub.comments(151)).toEqual([{ id: created.id, body: "The verified studio story." }]);
     expect(stub.requestText(151)).toEqual({ title: "Fix typo", description: BODY });
   });
 
-  // INF-285 F4: the existing endpoint override keeps real evidence bytes off GitHub.
+  // An earlier task F4: the existing endpoint override keeps real evidence bytes off GitHub.
   it("uploads and reads back pictures and recordings entirely through the local API override", async () => {
     github = await startGitHubStub();
     const stub = github;
@@ -177,8 +177,8 @@ describe("the GitHub stand-in, through the app's forge", () => {
     });
   });
 
-  it("serves the destination, branch and updated body needed by saved stories (INF-228 F1)", async () => {
-    const branch = "fm/task-story";
+  it("serves the destination, branch and updated body needed by saved stories (HGM-228 F1)", async () => {
+    const branch = "heygm/task-story";
     const head = sha("saved story");
     const { forge } = await forgeOver({ [branch]: head });
     expect(await forge.attachments?.destination()).toMatchObject({
@@ -195,7 +195,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
   });
 
   it("accepts verification only for a pushed branch and lists its queued run at that version", async () => {
-    const branch = "fm/task-verify";
+    const branch = "heygm/task-verify";
     const { github, forge } = await forgeOver({ [branch]: sha("verification") });
     const path = "/repos/octo/meterlab/actions/workflows/verify.yml/dispatches";
     expect((await forge.api.call("POST", path, JSON.stringify({ ref: "missing" }))).status).toBe(
@@ -256,7 +256,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
   it.each(["github.com", "github.meterlab.test"])(
     "keeps the title and body a change was opened with, follows its branch's head, and squashes at the head asked for on %s",
     async (host) => {
-      const branch = "fm/task-meter";
+      const branch = "heygm/task-meter";
       const heads = { [branch]: sha("first") };
       const { github, forge } = await forgeOver(heads, host);
 
@@ -270,7 +270,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
       });
       expect(await forge.changeFor(branch)).toEqual(opened);
 
-      // The crewmate pushes again: the change's head is its branch's new commit.
+      // The helper pushes again: the change's head is its branch's new commit.
       heads[branch] = sha("second");
       const read = await forge.changeFor(branch);
       expect(read).toMatchObject({ headSha: sha("second"), title: TITLE, body: BODY });
@@ -301,7 +301,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
   it.each(["github.com", "github.meterlab.test"])(
     "keeps an external merge's receipt distinct from its source head on %s",
     async (host) => {
-      const branch = "fm/task-meter";
+      const branch = "heygm/task-meter";
       const head = sha("external meter correction");
       const { github, forge } = await forgeOver({ [branch]: head }, host);
       const opened = await forge.openChange({ branch, title: TITLE, body: BODY });
@@ -318,25 +318,28 @@ describe("the GitHub stand-in, through the app's forge", () => {
   );
 
   it("serves a seeded change with its own title and body, for the one branch it belongs to", async () => {
-    const { github, forge } = await forgeOver({ "fm/task-a": sha("a"), "fm/task-b": sha("b") });
+    const { github, forge } = await forgeOver({
+      "heygm/task-a": sha("a"),
+      "heygm/task-b": sha("b"),
+    });
     github.servePull({ number: 55, title: "feat: the helper's work", body: "Why it matters." });
 
-    expect(await forge.changeFor("fm/task-a")).toEqual({
+    expect(await forge.changeFor("heygm/task-a")).toEqual({
       number: 55,
       url: "https://github.com/octo/meterlab/pull/55",
-      branch: "fm/task-a",
+      branch: "heygm/task-a",
       base: await forge.defaultBranch(),
       headSha: sha("a"),
       title: "feat: the helper's work",
       body: "Why it matters.",
     });
     // Another branch has no change: one change never answers for two.
-    expect(await forge.changeFor("fm/task-b")).toBeNull();
+    expect(await forge.changeFor("heygm/task-b")).toBeNull();
   });
 
   it("lists each open change the app opened by its own title", async () => {
-    const { github, forge } = await forgeOver({ "fm/task-meter": sha("first") });
-    await forge.openChange({ branch: "fm/task-meter", title: TITLE, body: BODY });
+    const { github, forge } = await forgeOver({ "heygm/task-meter": sha("first") });
+    await forge.openChange({ branch: "heygm/task-meter", title: TITLE, body: BODY });
     const rows = await readOpenChanges({
       host: "github.com",
       token: "gho_e2e_sign_in",
@@ -345,7 +348,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
     expect(rows.map((row) => [row.number, row.title])).toEqual([[100, TITLE]]);
   });
 
-  // INF-14059: a merge batch's journey read three changes merged while main held only the first,
+  // A merge batch's journey read three changes merged while main held only the first,
   // because git refused the second move and the stand-in had already marked its changes merged.
   describe("a merge it reports as done always moved the default branch; one git refused is reported failed and stays open", () => {
     /** Git's own words when another git process of the same folder holds its index. */
@@ -405,7 +408,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
       for (const [order, takes] of ORDERS.entries()) {
         const changes: Change[] = [];
         for (const part of ["first", "second", "third"]) {
-          const branch = `fm/task-${order}-${part}`;
+          const branch = `heygm/task-${order}-${part}`;
           heads[branch] = sha(branch);
           changes.push(await forge.openChange({ branch, title: TITLE, body: BODY }));
         }
@@ -442,7 +445,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
     // Each refusal comes back as the background merge's failed result, in
     // GitHub's own words, which is what the app reads a refusal by.
     it("a put-in at a head the change has moved on from", async () => {
-      const branch = "fm/task-meter";
+      const branch = "heygm/task-meter";
       const heads = { [branch]: sha("checked") };
       const { github, forge } = await forgeOver(heads);
       const checked = await forge.openChange({ branch, title: TITLE, body: BODY });
@@ -459,7 +462,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
     });
 
     it("a change in conflict with newer work, until a later head carries that work - read back by its number", async () => {
-      const branch = "fm/task-meter";
+      const branch = "heygm/task-meter";
       const heads = { [branch]: sha("approved") };
       const { github, forge } = await forgeOver(heads);
       const change = await forge.openChange({ branch, title: TITLE, body: BODY });
@@ -477,7 +480,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
         message: expect.stringContaining("merge conflicts"),
       });
       expect(github.merges()).toEqual([]);
-      // INF-1342: after the refused send, a repair's background-job idle
+      // After the refused send, a repair's background-job idle
       // boundary must read the known conflict, not a forever-clean fiction.
       expect(await forge.pull(change.number as number)).toMatchObject({ readiness: "conflict" });
       heads[branch] = sha("repaired");
@@ -498,7 +501,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
     });
 
     it("a push that lands between the check and the put-in", async () => {
-      const branch = "fm/task-meter";
+      const branch = "heygm/task-meter";
       const heads = { [branch]: sha("checked") };
       const { github, forge } = await forgeOver(heads);
       const checked = await forge.openChange({ branch, title: TITLE, body: BODY });
@@ -515,10 +518,16 @@ describe("the GitHub stand-in, through the app's forge", () => {
     });
 
     it("a change GitHub has no record of", async () => {
-      const { github, forge } = await forgeOver({ "fm/task-meter": sha("first") });
+      const { github, forge } = await forgeOver({ "heygm/task-meter": sha("first") });
       await expect(
         forge.putIn(
-          { number: 99, url: null, branch: "fm/task-meter", headSha: sha("first"), title: TITLE },
+          {
+            number: 99,
+            url: null,
+            branch: "heygm/task-meter",
+            headSha: sha("first"),
+            title: TITLE,
+          },
           sha("first"),
           "squash",
         ),
@@ -527,9 +536,9 @@ describe("the GitHub stand-in, through the app's forge", () => {
     });
 
     it("hands back an unconventional title as it was, and carries it into the merge", async () => {
-      const { github, forge } = await forgeOver({ "fm/task-meter": sha("first") });
+      const { github, forge } = await forgeOver({ "heygm/task-meter": sha("first") });
       github.servePull({ number: 55, title: "Helper's work" });
-      const change = await forge.changeFor("fm/task-meter");
+      const change = await forge.changeFor("heygm/task-meter");
       expect(change?.title).toBe("Helper's work");
 
       await forge.putIn(change as NonNullable<typeof change>, sha("first"), "squash");
@@ -537,10 +546,10 @@ describe("the GitHub stand-in, through the app's forge", () => {
     });
 
     it("reads failing checks as red", async () => {
-      const { github, forge } = await forgeOver({ "fm/task-meter": sha("first") });
+      const { github, forge } = await forgeOver({ "heygm/task-meter": sha("first") });
       github.servePull({ number: 55, title: TITLE });
       github.setChecks([{ name: "linux-checks", status: "completed", conclusion: "failure" }]);
-      const change = await forge.changeFor("fm/task-meter");
+      const change = await forge.changeFor("heygm/task-meter");
       expect((await forge.checks(change as NonNullable<typeof change>)).items).toContainEqual(
         expect.objectContaining({ state: "failure" }),
       );
@@ -548,11 +557,11 @@ describe("the GitHub stand-in, through the app's forge", () => {
   });
 });
 
-// INF-717: PR #138's story gained its breaking marker, but republishing it left the old title,
+// PR #138's story gained its breaking marker, but republishing it left the old title,
 // which the squash merge uses; a person's own rename is said, never overwritten.
 describe("a saved story's title through the real GitHub forge and the stand-in", () => {
   const TASK = "ab12cd34";
-  const STORY_BRANCH = `fm/task-${TASK}`;
+  const STORY_BRANCH = `heygm/task-${TASK}`;
   const HEAD = sha("story head");
   const FIRST = "feat(cards): show live validation proof";
   const BREAKING = "feat(cards)!: show live validation proof";
@@ -609,7 +618,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       unfinished: [],
       projectText: "",
     };
-    /** Prepare a story as a crewmate does, then open or replace its pull request under that title. */
+    /** Prepare a story as a helper does, then open or replace its pull request under that title. */
     const publish = async (story: typeof draft, attests?: () => boolean) => {
       const staged = await stageChangePresentation(story, { taskId: TASK, worktree, dir: media });
       const revision = await service.prepare(TASK, staged, forge);
@@ -698,7 +707,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
   });
 });
 
-// INF-7476: the review record goes at the end of a story only where the project's checks read
+// The review record goes at the end of a story only where the project's checks read
 // it, which the app tells from the default branch's check files through the real forge.
 describe("whether a project's checks read the review record, through the real GitHub forge", () => {
   /** no-mistakes' own required check, as its project keeps it. */

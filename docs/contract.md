@@ -11,16 +11,16 @@ A view offers Highest cost only when its home lists that change, and otherwise s
 
 ## Shared card sightings
 
-`card-current-update-seen` adds optional `currentUpdateId` and `currentUpdateSeen` snapshot fields and a separate `inf:cards:seen-update(cardId, lifecycleId, updateId)` request.
-The existing two-argument `inf:cards:seen` request and lifecycle-wide `Card.seen` retain their meanings; legacy reports cannot acknowledge an unidentifiable newer answer.
-Updated views use the new request with a home on `CARD_SEEN_UPDATE_SINCE` (major 13) or later, or with an older home that lists the named change, read from the connection welcome (a view's `thisMac.seenUpdates`) or, in the window on the first mate's own computer, from the healthcheck's `protocolVersion` and optional `changes` list (`readsSeenUpdate`, `src/shared/contractFeatures.ts`).
+`card-current-update-seen` adds optional `currentUpdateId` and `currentUpdateSeen` snapshot fields and a separate `gm:cards:seen-update(cardId, lifecycleId, updateId)` request.
+The existing two-argument `gm:cards:seen` request and lifecycle-wide `Card.seen` retain their meanings; legacy reports cannot acknowledge an unidentifiable newer answer.
+Updated views use the new request with a home on `CARD_SEEN_UPDATE_SINCE` (major 13) or later, or with an older home that lists the named change, read from the connection welcome (a view's `thisMac.seenUpdates`) or, in the window on the GM's own computer, from the healthcheck's `protocolVersion` and optional `changes` list (`readsSeenUpdate`, `src/shared/contractFeatures.ts`).
 Any other home keeps the legacy path, and an older phone ignores the new fields.
 Older desktop card decoders are strict, so the connection omits the added snapshot fields for a desktop on an earlier major that did not advertise the named change, on list replies, live pushes and replay alike.
 This compatibility projection changes neither permissions nor access.
 
 ## Ended cards
 
-A card its author withdrew after the captain had seen it may carry an `ended` snapshot field; the stack keeps it with no actions and one Close until the captain closes it.
+A card its author withdrew after the person had seen it may carry an `ended` snapshot field; the stack keeps it with no actions and one Close until the person closes it.
 Major 15 absorbs the earlier `ended-cards` addition.
 The connection sends `ended` to a desktop on `ENDED_CARDS_SINCE` (major 15) or later, or an older desktop whose hello lists `ended-cards` (`readsEndedCards`, `src/shared/contractFeatures.ts`).
 This projection covers list replies, live pushes and replay alike; a phone gets the field always.
@@ -40,11 +40,11 @@ An older desktop draws such a card as a note whose one button closes it.
 | `requests` | Every core channel by name: its `effect` (`read` or `change`), its `reach` (`views`, `home` or `work`), and the JSON Schema of its `request` (the argument list) and its `response` |
 | `pushes` | Every core push by name, with the JSON Schema of its `payload` |
 | `orders` | What a home asks a computer that runs work (`src/shared/work.ts`), from the version `since` names, and the seed order and a prepare that names a seed from `seedSince`: each order's `effect`, and the JSON Schema of its `request`, which the home sends and so is published open, and of the computer's answer |
-| `signInOrders` | What a home asks a computer that runs work about its own sign-ins (`src/shared/signIns.ts`, `docs/helper.md` "Its own sign-ins"), from the version `since` names, published the same way; its sign-in where projects live (`inf:sign-ins:forge`, `inf:sign-ins:forge-out`) and Claude's pasted code from the version `forgesSince` names |
+| `signInOrders` | What a home asks a computer that runs work about its own sign-ins (`src/shared/signIns.ts`, `docs/work-mode.md` "Its own sign-ins"), from the version `since` names, published the same way; its sign-in where projects live (`gm:sign-ins:forge`, `gm:sign-ins:forge-out`) and Claude's pasted code from the version `forgesSince` names |
 | `browserOrders` | What a home asks a computer that runs work about its tasks' own browsers there (`src/shared/workBrowsers.ts`, `docs/task-browser.md` "On another computer"), from the version `since` names, published the same way |
 | `fileOrders` | What a home asks a computer that runs work for one of its files, for the files command (`src/shared/files.ts`, `docs/files.md`), on the current work major, published the same way |
 | `resourceOrders` | Computer and task-process observations from the version `since` names, plus the consented file change service restart on supporting Macs (`src/shared/resources.ts`) |
-| `setAsideWordsOrders` | What a home asks a computer that runs work, of one that lists the change `change` names, about words from outside in what a move set aside there (`src/shared/outsideWordsSetAside.ts`, `docs/helper/words-from-outside-set-aside.md`), published the same way |
+| `setAsideWordsOrders` | What a home asks a computer that runs work, of one that lists the change `change` names, about words from outside in what a move set aside there (`src/shared/outsideWordsSetAside.ts`, `docs/work-mode/words-from-outside-set-aside.md`), published the same way |
 | `updateOrders` | The one order a home asks a computer that runs work whatever its version (`src/shared/workUpdate.ts`, `docs/devices.md` "Updating over the connection"), from the version `since` names, published the same way; its name and shape never change across majors |
 
 Channels the desktop shell answers itself (`surface: "host"`) are not published: no other client can ask them.
@@ -78,7 +78,7 @@ Every change to the contract adds one Markdown file to `src/shared/contract-chan
   A major change replaces the folder's one major file, `major-<N>.md`, with `major-<N+1>.md`, removes every minor file, and sets `PROTOCOL_VERSION` to `<N+1>.0.0`.
   Its file says on a line of its own whether it broke views: `Views: keep.` or `Views: break.`
 
-The local MCP grant exception refuses a new Always allow grant from a Settings view that cannot send the displayed command revision with `inf:integrations:rule`.
+The local MCP grant exception refuses a new Always allow grant from a Settings view that cannot send the displayed command revision with `gm:integrations:rule`.
 The refusal asks the person to update that view.
 Revoking a grant and changing approvals for integrations without editable local commands still work without a revision.
 The exception does not change the view floor.
@@ -92,9 +92,9 @@ A view - a phone, or a computer with HeyGM open that controls the home - updates
 A newer view says its own floor in its hello (`viewFloor`), and is answered every request on an older home whose major that floor reaches.
 A computer viewing from before the floor says none and reads closed lists strictly, so it is answered as a computer that runs work is; a phone from before it reads those lists as text and is measured against the floor all the same.
 A client outside its window is answered its reads (`effect: "read"`) and sent every push, and each change (`effect: "change"`) is refused, as the result's error, until the older side is updated.
-A view outside its window is still answered the few changes `READ_ONLY_ASKS` lists (`src/shared/contractFeatures.ts`), each in a shape no major changes: a plain-text message to the first mate, `inf:converse` with one string, so the captain keeps talking to the first mate across a version split (`messages-while-reading`).
-The home's own update is the other: `inf:home-update:install` and `inf:home-update:later`, beside the read `inf:home-update:status`, keep their names and shapes on every major, so a view can end the split it is on (`home-update`, `src/shared/homeUpdate.ts`).
-`inf:home-update:check` passes too, since it changes nothing there but what the home last read, and so does `inf:devices:app-follow`, an older app's own word on whether it can catch up by itself (`home-update-check`).
+A view outside its window is still answered the few changes `READ_ONLY_ASKS` lists (`src/shared/contractFeatures.ts`), each in a shape no major changes: a plain-text message to the GM, `gm:converse` with one string, so the person keeps talking to the GM across a version split (`messages-while-reading`).
+The home's own update is the other: `gm:home-update:install` and `gm:home-update:later`, beside the read `gm:home-update:status`, keep their names and shapes on every major, so a view can end the split it is on (`home-update`, `src/shared/homeUpdate.ts`).
+`gm:home-update:check` passes too, since it changes nothing there but what the home last read, and so does `gm:devices:app-follow`, an older app's own word on whether it can catch up by itself (`home-update-check`).
 A view keeps its message box on while reading only from a home that lists that change or speaks a newer major (`homeHearsWhileReading`), and sends it words alone.
 A client on an answered major keeps everything it knows whatever its minor, because a minor only adds.
 
@@ -112,7 +112,7 @@ Both sides read the envelope leniently: a frame field this version does not know
 A request's arguments are read as published.
 
 A major may retire earlier shapes under their existing channel names only when it moves the view floor; views below the floor must update before changing anything.
-A computer that runs work on another major takes no work until it is updated (`takesWork`, `docs/helper.md`), while the update and download orders it is asked stay the same on every major.
+A computer that runs work on another major takes no work until it is updated (`takesWork`, `docs/work-mode.md`), while the update and download orders it is asked stay the same on every major.
 Because the phone updates slowest, a desktop release waits for a phone build that keeps changing things on it (`docs/alpha.md`, "The phone goes first").
 `src/shared/ipc.test.ts` exercises the rule with explicit versions and derives the current boundary from the version owner.
 
@@ -146,7 +146,7 @@ These cross majors:
 
 | Number | What waits for it |
 | --- | --- |
-| `WORK_UPDATE_SINCE` (1.76) | The home asks a computer the update order, `fm:firstmate:update`, on any major (`takesUpdate`); Settings -> Devices updates an older one by a new command run there (`docs/devices.md`, "Updating over the connection"). |
+| `WORK_UPDATE_SINCE` (1.76) | The home asks a computer the update order, `gm:gm:update`, on any major (`takesUpdate`); Settings -> Devices updates an older one by a new command run there (`docs/devices.md`, "Updating over the connection"). |
 | `WORK_DOWNLOAD_SINCE` (8.15) | The home has a Mac elsewhere download the home's published version itself, with the download orders, on any major (`takesDownload`); an older one is updated with the update order alone (`docs/devices.md`, "Downloading over the connection"). |
 | `FOLDED_INTO_16_SINCE` (16.0) | A view and a home have each addition major 16 folded in, which kept views, from this version on, and an older side has one only by the name it lists (`hasSince16`); a phone reads its own the same way (`PhoneContract.foldedInto16Since`). |
 | `FETCH_APP_SYSTEM_SINCE` (5.1) | A computer names its `system` and `chip` where it gets HeyGM (`fetchApp`'s request) only to a home on this version or later, which answers the copy published for them (`readsFetchAppSystem`; `docs/devices.md`, "HeyGM for another system"); an older home reads the request strictly and refuses them. |
@@ -161,12 +161,12 @@ These wait within a major, and every one but the last is older than major 10, so
 | `KNOWLEDGE_THERE_SINCE` (5.5) | The home names the knowledge pair among a task's tools and writes its saved-knowledge line into the brief (`speaksKnowledge`; `docs/knowledge.md`, "The tools"). |
 | `RESOURCE_OBSERVATIONS_SINCE` (6.3) | The home asks a computer its CPU and memory (`speaksResources`); an older one's reading is unknown, `unsupported`. |
 | `TEMP_CLEANUP_SINCE` (7.1) | The home asks a computer to remove a closed task's temporary folder (`speaksTempCleanup`), and otherwise says that computer needs an update first (`docs/task-retention.md`, "A task's temporary folder"). |
-| `PLACEMENT_FACTS_SINCE` (8.0) | The home asks a computer its placement facts (`inf:computer:placement`, `src/core/placed/automaticPlacement.ts`). |
-| `HEYGM_NAMES_SINCE` (8.4) | The home names the HeyGM rename's git refs and artifacts folder to a computer (`speaksHeyGMNames`), and Firstmate 3000's to an older one (`docs/helper.md`, "Starting from a source task"). |
+| `PLACEMENT_FACTS_SINCE` (8.0) | The home asks a computer its placement facts (`gm:computer:placement`, `src/core/placed/automaticPlacement.ts`). |
+| `HEYGM_NAMES_SINCE` (8.4) | The home names the HeyGM rename's git refs and artifacts folder to a computer (`speaksHeyGMNames`), and GM 3000's to an older one (`docs/work-mode.md`, "Starting from a source task"). |
 | `CARD_TYPEFACES_SINCE` (8.9) | A computer sends a card that names a project font only to a home that keeps one (`keepsCardTypefaces`), and refuses it in words otherwise (`docs/card-authoring.md`, "Fonts by reference"). |
 | `CHANGE_PRESENTATIONS_SINCE` (8.13) | The home and a computer use saved change stories (`speaksChangePresentations`; `docs/forge.md`, "Saved change stories"). |
-| `SESSION_RECORD_REFRESH_SINCE` (8.15) | The home asks `inf:session:copy` with `refresh` (`speaksRecordRefresh`; `docs/helper.md`, "The record's copy"). |
-| `CLIENT_JOB_ENDS_SINCE` (9.2) | A computer says a background job ended with its Claude client (`interrupted: "client"` on `inf:work:job-exit`) only to a home that hears it (`hearsClientJobEnds`), and says the end without why otherwise. |
+| `SESSION_RECORD_REFRESH_SINCE` (8.15) | The home asks `gm:session:copy` with `refresh` (`speaksRecordRefresh`; `docs/work-mode.md`, "The record's copy"). |
+| `CLIENT_JOB_ENDS_SINCE` (9.2) | A computer says a background job ended with its Claude client (`interrupted: "client"` on `gm:work:job-exit`) only to a home that hears it (`hearsClientJobEnds`), and says the end without why otherwise. |
 | `STORY_AROUND_SINCE` (10.1) | A computer sends `open_change`'s `around` only to a home that changes the words around a published story (`changesStoryAround`), and refuses it and sends nothing otherwise (`docs/forge.md`, "Saved change stories"). |
 
 ## What the contract carries
@@ -177,12 +177,12 @@ Where a feature waits for the other side, its number is in the tables above.
 ### Cards and saved stories
 
 Cards, captured offers and placed card requests carry an optional `holdsPlace`, which declares forward arrival and leaves unmarked cards unchanged.
-They also carry an optional `continues`, a crewmate's declaration that the captain's choice on the card is not its task's answer (`card-continues.md`); a home without it reads the card as before, so the choice closes a task that only answers.
-They also carry an optional `answering`, the author's declaration that the card answers the captain's message it is about, and a card in the snapshot carries an optional `asked`, when that message was sent and its words, which the home reads from the saved message and a view draws as the "You asked" line; an older view ignores both.
+They also carry an optional `continues`, a helper's declaration that the person's choice on the card is not its task's answer (`card-continues.md`); a home without it reads the card as before, so the choice closes a task that only answers.
+They also carry an optional `answering`, the author's declaration that the card answers the person's message it is about, and a card in the snapshot carries an optional `asked`, when that message was sent and its words, which the home reads from the saved message and a view draws as the "You asked" line; an older view ignores both.
 Its optional `kind`, `choice`, `key` and `through` say when the work came from a click, an automation or another task instead (added before major 14 as `card-origin-line`).
-A card in the snapshot may carry an optional `answeredBy`, "firstmate" on every host card the first mate answers (`docs/card-threads.md`, "Who answers a card"), which a view reads as taking a reply that the first mate answers; an older view draws no reply row on it, as before.
-A card action's effect may be `request_write`: a crewmate's ask to send a write it kept where its project lives, which only the captain's click, or their spoken yes on a call (`docs/live-voice.md`, "Buttons held for the click"), sends (`docs/forge.md`, "A write that asks").
-The setup card's Start / Add project and Not now carry the host ops `add-project` and `decline-project` (`docs/fleet.md`, "Asking the first mate to add a project"), and the project-change card's Apply change and Not now carry `apply-project-change` and `decline-project-change`.
+A card in the snapshot may carry an optional `answeredBy`, "gm" on every host card the GM answers (`docs/card-threads.md`, "Who answers a card"), which a view reads as taking a reply that the GM answers; an older view draws no reply row on it, as before.
+A card action's effect may be `request_write`: a helper's ask to send a write it kept where its project lives, which only the person's click, or their spoken yes on a call (`docs/live-voice.md`, "Buttons held for the click"), sends (`docs/forge.md`, "A write that asks").
+The setup card's Start / Add project and Not now carry the host ops `add-project` and `decline-project` (`docs/fleet.md`, "Asking the GM to add a project"), and the project-change card's Apply change and Not now carry `apply-project-change` and `decline-project-change`.
 A setting's card carries `change-setting`,
 whose argument names the card,
 the catalog action,
@@ -194,37 +194,37 @@ Cards, captured offers and placed requests may carry required-action declaration
 The host owns confirmation effects and observers, and old cards remain unchanged historical records.
 
 A card's live attachment has a second kind, `page`, a page from its task's project (`docs/task-browser.md`, "A page from the project").
-It is opened with the `inf:cards:open-page` request, which every view asks from `browser-from-any-view` on, declared by a placed card's optional `browserPage`, and marked on the open browser fact by the optional `own`.
+It is opened with the `gm:cards:open-page` request, which every view asks from `browser-from-any-view` on, declared by a placed card's optional `browserPage`, and marked on the open browser fact by the optional `own`.
 
-A card may carry `reviewTaskId`: the home sets it on an independent reviewer's own decision card on its review task, and refuses a first mate card unless it names an independent review of the card's task, before Review finding is drawn.
-First mate cards about a task carry the task's title in their meta line.
+A card may carry `reviewTaskId`: the home sets it on an independent reviewer's own decision card on its review task, and refuses a GM card unless it names an independent review of the card's task, before Review finding is drawn.
+GM cards about a task carry the task's title in their meta line.
 
 Cards and record card rows may carry `minimized`, and task rows the desktop presentation-only `minimizedCardId`.
-A view's `inf:cards:minimize` changes saved stack visibility without resolving a card, and its `inf:cards:show` restores an open card or shows a closed card read-only.
-`inf:cards:show-past` answers a closed card.
+A view's `gm:cards:minimize` changes saved stack visibility without resolving a card, and its `gm:cards:show` restores an open card or shows a closed card read-only.
+`gm:cards:show-past` answers a closed card.
 
-The optional fourth boolean argument of `inf:cards:reply`, an older view's send-time decision that an ordinary card leaves the stack, is read no more (INF-770).
+The optional fourth boolean argument of `gm:cards:reply`, an older view's send-time decision that an ordinary card leaves the stack, is read no more.
 Every replied-under card stays, and the home keeps the hold in the existing awaiting and reply-stamp fields; waiting stamped cards keep their place until answered.
 
-A card's files for the captain (`docs/card-authoring.md`, "Files for the captain") ride the card as references in its optional `files` (added before major 16 as `card-files`), and travel only by the `inf:cards:file` view read, a piece of 1 MB at a time, when the captain clicks Save or View on the desktop or Open on the phone.
-A preview's project fonts (`docs/card-authoring.md`, "Fonts by reference") travel by the `inf:cards:typeface` view read, which answers the home's own copy of a font by its minted name, and by the `inf:work:typeface` work request, which carries a kept font home before the card that names it.
-A card's data files (`docs/card-authoring.md`, "Data by reference"; added before major 16 as `card-data`) travel by the `inf:cards:data` view read, which answers the home's own copy of one as text by its minted name, and as a card's media by the `inf:work:media` work request before the card that names them.
+A card's files for the person (`docs/card-authoring.md`, "Files for the person") ride the card as references in its optional `files` (added before major 16 as `card-files`), and travel only by the `gm:cards:file` view read, a piece of 1 MB at a time, when the person clicks Save or View on the desktop or Open on the phone.
+A preview's project fonts (`docs/card-authoring.md`, "Fonts by reference") travel by the `gm:cards:typeface` view read, which answers the home's own copy of a font by its minted name, and by the `gm:work:typeface` work request, which carries a kept font home before the card that names it.
+A card's data files (`docs/card-authoring.md`, "Data by reference"; added before major 16 as `card-data`) travel by the `gm:cards:data` view read, which answers the home's own copy of one as text by its minted name, and as a card's media by the `gm:work:media` work request before the card that names them.
 A card's code library and binary files (`docs/card-authoring.md`,
 "Code and binary files by reference";
-added as `card-libraries`) travel by the `inf:cards:library` view read,
+added as `card-libraries`) travel by the `gm:cards:library` view read,
 a piece at a time with the file's whole size,
-and home as a card's media by `inf:work:media`.
+and home as a card's media by `gm:work:media`.
 
 A saved story's `version` is 1 or 2: version 2 carries up to six typed `checked` facts beside folded `verification` and optional `cardSections`, filled from the staged story's `sections` (`docs/forge.md`, "A section"), and a version-1 story stays readable and keeps its rendering (`docs/forge.md`, "Saved change stories").
-`inf:work:prepare-change` stages a saved change story, and change publication and merge cards may carry its revision.
-`story-squash-text` adds optional `squash` text to a staged story and `recovery.squash` to `inf:work:open-change` for a reading-bound reconciliation.
+`gm:work:prepare-change` stages a saved change story, and change publication and merge cards may carry its revision.
+`story-squash-text` adds optional `squash` text to a staged story and `recovery.squash` to `gm:work:open-change` for a reading-bound reconciliation.
 A computer running work sends these fields only when the home lists that change; it never drops the author's commit words to satisfy an older schema.
-`open_change`'s input (`inf:work:open-change`) takes an optional `around`: one exact passage of the words around a published story and what replaces it.
+`open_change`'s input (`gm:work:open-change`) takes an optional `around`: one exact passage of the words around a published story and what replaces it.
 A home before `STORY_AROUND_SINCE` would strip `around` and answer as if nothing was asked, so a computer that runs work refuses such a call to it and sends nothing.
 
 ### One merge effect
 
-A card action's effect may be `merge`, the one way to merge a pull request or branch, with `after` (`close` or `continue`) and an optional `review`, `asksFirst` and `proceedWithOpen` (major 14, INF-2744).
+A card action's effect may be `merge`, the one way to merge a pull request or branch, with `after` (`close` or `continue`) and an optional `review`, `asksFirst` and `proceedWithOpen` (major 14).
 `settle` keeps only `discard`, `request_merge` is gone, and a report's declared fields no longer carry `mergeCompletesTask`.
 A computer on another major takes no work, and a view on major 13 reads only, since it reads card actions strictly; major 14 raised the view floor for the merge effect.
 The named waits before it retire: every computer taking work on this major has each earlier change, a view still gets thread lines with their contributor fields through `SHARED_CARDS_SINCE`, and the phone hands its usage events to a home from `PHONE_DIAGNOSTICS_SINCE` on.
@@ -235,10 +235,10 @@ A project's delivery, a task's delivery and a task's asked delivery may be `queu
 A computer on another major takes no work; the current view floor is 15 because the protected Secrets host actions extend another closed set.
 Queue delivery already requires major 13, and its older readers remain read-only.
 The named waits before it retire: every computer taking work on this major has each earlier change, and a view meets an older home's current-update sightings through `CARD_SEEN_UPDATE_SINCE`.
-Major 15 also absorbs crewmate programs, first-mate folding, frame parts, GitLab queue credentials, integration task-wide Allow and shipped queue pauses.
+Major 15 also absorbs helper programs, gm folding, frame parts, GitLab queue credentials, integration task-wide Allow and shipped queue pauses.
 Connection admission owns work compatibility; placed callbacks do not repeat the same major check for each absorbed feature.
 Older read-only views still receive frame parts and task-wide Allow only when they advertise those historical additions.
-Major 16 removes the team queue from the contract: the `inf:repos:queue-answer`, `inf:repos:queue-credential` and `inf:repos:queue-credential-create` requests, a project's `queueWorkflows`, `queueAnsweredAt`, `queuePendingAt` and `queuePause`, the team queue's meaning of check_change's `answered` verdict, which now answers only the host's own merge queue removing a version, and the `repo_queue` event, which `repo_batch` replaces (`src/shared/contract-changes/major-16.md`).
+Major 16 removes the team queue from the contract: the `gm:repos:queue-answer`, `gm:repos:queue-credential` and `gm:repos:queue-credential-create` requests, a project's `queueWorkflows`, `queueAnsweredAt`, `queuePendingAt` and `queuePause`, the team queue's meaning of check_change's `answered` verdict, which now answers only the host's own merge queue removing a version, and the `repo_queue` event, which `repo_batch` replaces (`src/shared/contract-changes/major-16.md`).
 It keeps the view floor at 15: every removed field was optional, the removed requests served only the team queue's own panels, and a view ignores an event type it does not know.
 It absorbs every addition named since major 15, so a side on major 16 or later has each by its version, and a view or a home on major 15 is still served the ones it lists by name (`hasSince16`, `src/shared/contractFeatures.ts`).
 
@@ -249,37 +249,37 @@ The preceding named waits for integrations, report results, handed files, empty 
 Task delivery facts may carry an optional `reviewCapOwner`, which an older build recorded beside a review cap.
 No build sets or reads it now, and no hold rests on it (`docs/delivery-rigor.md`, "The record and its holds").
 
-A plan item's `label` and `short` in `inf:tasks:detail` carry no length limit: a plan keeps its crewmate's words, and each surface cuts what it cannot show (`docs/task-record.md`).
+A plan item's `label` and `short` in `gm:tasks:detail` carry no length limit: a plan keeps its helper's words, and each surface cuts what it cannot show (`docs/task-record.md`).
 
 `retrieval` is a work and usage kind, and `R10` one of the model reason rules.
 The retired teaching kind is no longer published; ongoing work and requested intelligence are generic declarations (`docs/routing.md`).
 
-Crew speed has a per-model write (`inf:models:speed:set`), the placed speed read (`inf:work:speed`), and optional speed fields on model rows (`speed`, `speeds`, and `servedSpeed`, the speed a reply last served for a provider whose replies name it), work computers' sign-in model rows (`speeds`, `speedsUntil`, `servedSpeed`, `servedSpeedAt`), task shapes (`override_speed`) and the placed spec (`speed`).
+Studio speed has a per-model write (`gm:models:speed:set`), the placed speed read (`gm:work:speed`), and optional speed fields on model rows (`speed`, `speeds`, and `servedSpeed`, the speed a reply last served for a provider whose replies name it), work computers' sign-in model rows (`speeds`, `speedsUntil`, `servedSpeed`, `servedSpeedAt`), task shapes (`override_speed`) and the placed spec (`speed`).
 Speed capability stays on the executing computer; only the requested setting is read from the home.
 
-A project's setup (`inf:repos:setup`) takes an optional `key`, the task key its tasks are numbered with, which the home refuses in words when another project has it (`docs/fleet.md`, "Choosing a task key").
+A project's setup (`gm:repos:setup`) takes an optional `key`, the task key its tasks are numbered with, which the home refuses in words when another project has it (`docs/fleet.md`, "Choosing a task key").
 Only the home's own window asks it.
 Project configuration takes an optional `name`, `path` and `origin` beside its policy fields (`placementRequirements`, `delivery`, `autonomy`, `rigor`).
 
-The first-run record (`inf:app:first-run`) carries the optional `thirdCrewmateDoneAt`, the moment the create-your-own-panel slot waits for (`docs/first-launch.md`).
+The first-run record (`gm:app:first-run`) carries the optional `thirdHelperDoneAt`, the moment the create-your-own-panel slot waits for (`docs/first-launch.md`).
 The home still writes `firstTaskDoneAt`, which nothing in this version reads, for a view on an older version.
 
 ### Knowledge
 
-The home-only `inf:knowledge:directions` read lists standing directions, the first page across every scope when it is given no arguments, `inf:knowledge:direction` reads one, and each knowledge collection carries an optional `directions` count.
-The home-only `inf:knowledge:direction:set` change adds, revises or retires one, as the app action catalog's `direction` line (`docs/orchestrator-contract.md`, "App action catalog").
+The home-only `gm:knowledge:directions` read lists standing directions, the first page across every scope when it is given no arguments, `gm:knowledge:direction` reads one, and each knowledge collection carries an optional `directions` count.
+The home-only `gm:knowledge:direction:set` change adds, revises or retires one, as the app action catalog's `direction` line (`docs/orchestrator-contract.md`, "App action catalog").
 `knowledge.directions` is a member of the closed read-name enum panel manifests carry (`PANEL_READ_NAMES`).
-A crewmate on a computer that runs work reads and writes the home's knowledge through the `inf:work:knowledge` and `inf:work:record-knowledge` work requests (`docs/knowledge.md`, "The tools").
-The placed write request carries the `direction` kind and an optional `lane`, which separates captain-stated personal context from saved references without granting different access; the home defaults a crewmate's omitted lane to reference.
-Carrying a direction write does not let a crewmate make one: the work request refuses it, and only the first mate, on its own judgment of what the captain wants, changes a direction (`docs/knowledge.md`, "Directions are the first mate's to keep").
-Every crewmate has equal factual access, including a task with no project; a task shape an older build saved with `knowledge_access` reads without it (`docs/saved-data-compatibility.md`, "Retired task fields").
+A helper on a computer that runs work reads and writes the home's knowledge through the `gm:work:knowledge` and `gm:work:record-knowledge` work requests (`docs/knowledge.md`, "The tools").
+The placed write request carries the `direction` kind and an optional `lane`, which separates person-stated personal context from saved references without granting different access; the home defaults a helper's omitted lane to reference.
+Carrying a direction write does not let a helper make one: the work request refuses it, and only the GM, on its own judgment of what the person wants, changes a direction (`docs/knowledge.md`, "Directions are the GM's to keep").
+Every helper has equal factual access, including a task with no project; a task shape an older build saved with `knowledge_access` reads without it (`docs/saved-data-compatibility.md`, "Retired task fields").
 Knowledge runs in every build, and a profile carried to Knowledge refuses an older notes-writing build (`docs/saved-data-compatibility.md`).
 
 ### Devices and the connection
 
 The hello and the welcome carry the optional `spellings`, the channel-name spellings each side reads (`docs/connection.md`, "Two spellings").
-A side that lists none reads only `fm` and is written Firstmate 3000's names, and the update, download and progress orders keep one name in every spelling (`FROZEN_CHANNELS`).
-The published file names channels in `inf:`, except those frozen orders, and a client written against it says it reads `inf`, as `scripts/contract-client.ts` does.
+A side that lists none reads only `gm` and is written GM 3000's names, and the update, download and progress orders keep one name in every spelling (`FROZEN_CHANNELS`).
+The published file names channels in `gm:`, except those frozen orders, and a client written against it says it reads `gm`, as `scripts/contract-client.ts` does.
 
 The pair request (`POST /pair`, `docs/devices.md`, "Joining") takes an optional `system`, and a phone that says `ios` or `android` joins as a view whichever link it used.
 A home refuses `android` as malformed unless its welcome lists `android-system` (`src/shared/contract-changes/android-system.md`).
@@ -287,22 +287,22 @@ A phone always sends it, since a first join can read no version: the welcome com
 A phone reads a `malformed` answer to its pair request as a Mac that needs updating, and says so.
 
 A pairing link may carry optional `also` addresses, and a device its optional `reachedOn`.
-Where devices find this computer (`inf:devices:addresses`) may carry its optional network `name` and an optional `firewall`, a Linux home's firewall that may keep its devices out, or `windowsFirewall`, a Windows home's (`docs/devices.md`, "A home's firewall").
+Where devices find this computer (`gm:devices:addresses`) may carry its optional network `name` and an optional `firewall`, a Linux home's firewall that may keep its devices out, or `windowsFirewall`, a Windows home's (`docs/devices.md`, "A home's firewall").
 
-`inf:devices:update` takes an optional password and may answer the same password question Add returns.
+`gm:devices:update` takes an optional password and may answer the same password question Add returns.
 A home listing `joined-ubuntu-update` also accepts an optional Remote Login address and confirmation line for a joined Ubuntu package worker and may answer with the host confirmation question.
 A view that sends `packageFallback` opts into trying the Ubuntu package route when a connection update cannot replace the installed program.
 A home listing `package-install-order` also accepts `connection: true`, which a view sends only to such a home: for a computer that takes the package install order and is using the Ubuntu package route it answers the password question with `connection: true` before anything there is saved, and the password sent back goes to that computer over its connection, not over Remote Login.
 The `package-address` question may then carry `line`, the line that updates the package there by hand, with `lineUbuntu` when it guesses the Ubuntu package, and a device on the list `packageOrder`, `packageLine` and `packageLineUbuntu`; a view whose hello lacks the change is answered and pushed both without them.
-From `package-kept-copy`, a Linux package worker can add `canKeepCopy: true` to its hello so the home checks `inf:package:copy-check` before saving work for the AppImage route.
+From `package-kept-copy`, a Linux package worker can add `canKeepCopy: true` to its hello so the home checks `gm:package:copy-check` before saving work for the AppImage route.
 This read takes no arguments and returns a boolean.
 If eligibility changes after the read, the kept-copy attempt can fail, but it cannot open a password prompt.
 Once it starts a kept AppImage, its hello and the device list say `keepsOwnCopy: true` instead; a view without the change receives the device list without that field.
-The home asks a worker on the Ubuntu package route the package install order, `inf:package:install` (`packageOrders`, `src/shared/workUpdate.ts`), with the password, the deb's size and its SHA-256, as a `secret` ask: the frame is made only at its turn to be written, goes to the socket whole without waiting in the outbox, and its bytes are zeroed once written or dropped.
+The home asks a worker on the Ubuntu package route the package install order, `gm:package:install` (`packageOrders`, `src/shared/workUpdate.ts`), with the password, the deb's size and its SHA-256, as a `secret` ask: the frame is made only at its turn to be written, goes to the socket whole without waiting in the outbox, and its bytes are zeroed once written or dropped.
 It answers `restarts`, `wrong`, `refused: "cannot-install"`, `failed` with `fetch`, `mismatch` or `install`, or `updating`, and a computer runs it only when its own run is from the Ubuntu package.
-It and `inf:devices:change-address` answer a Remote Login refusal as typed data, `{ refused, lines }`.
+It and `gm:devices:change-address` answer a Remote Login refusal as typed data, `{ refused, lines }`.
 A device on the list may carry `connectedAt`, when the connection the row calls connected began, and Settings -> Devices clears a "could not reach" line once that time is newer than the line.
-`inf:devices:shown` answers only `shown`, and only this Mac's own window asks it.
+`gm:devices:shown` answers only `shown`, and only this Mac's own window asks it.
 A Remote Login copy in its `preparing` state may carry a `download` observation: bytes received and, only when the release states it, a total.
 
 Task places, computer sign-ins and placement explanations carry the core's one reach value (`computerReachSchema`), which reads `connecting` for a computer out of reach only because its connection is being made.
@@ -310,38 +310,38 @@ A placement candidate not in reach keeps the `out-of-reach` rejection.
 
 A computer may name its `system` and `chip` where it gets HeyGM (`fetchApp`'s request), and the home answers the copy published for them (`docs/devices.md`, "HeyGM for another system").
 A home asks a Mac that runs work two download orders (`downloadOrders`, `docs/devices.md`, "Downloading over the connection").
-`fm:firstmate:update-download` downloads the home's published version there and keeps it, answers a fallback, or answers `updating` while an update already runs there.
-`fm:firstmate:update-progress` answers how far that download has got and what is under way, by which the home follows it, including after its connection dropped.
+`gm:gm:update-download` downloads the home's published version there and keeps it, answers a fallback, or answers `updating` while an update already runs there.
+`gm:gm:update-progress` answers how far that download has got and what is under way, by which the home follows it, including after its connection dropped.
 Like the update order, their names and shapes never change across majors.
-A `device_update` event may carry `copy` and `run`, a computer's `otherVersion` may carry `downloads`, and what a command sends `/firstmate` may carry `check`, which only that home's own command sends.
+A `device_update` event may carry `copy` and `run`, a computer's `otherVersion` may carry `downloads`, and what a command sends `/gm` may carry `check`, which only that home's own command sends.
 
 ### Calls
 
-A call's pushes (`inf:call:live`) go only to the window or phone that started it (`docs/live-voice.md`, "A call").
+A call's pushes (`gm:call:live`) go only to the window or phone that started it (`docs/live-voice.md`, "A call").
 A listener whose connection lists `call-turns` also hears `turn`, each exchange of the call whole each time it changes, and an optional `reply` on each `audio` push, the reply the turn holding the voice's words names (`callTurnSchema`, `src/shared/liveVoice.ts`; `docs/live-voice.md`, "Turns").
 One that does not list it hears exactly the kinds and fields it heard before, `words` included, since its strict reader drops a push with a kind or field it does not know.
 A spoken message's `user_turn` event, its last round and its conversation round carry an optional `callTurn`, the key of the turn it was spoken in, which an older side ignores.
 
 ### Computers that run work
 
-A task's browser on a computer that runs work (`docs/task-browser.md`, "On another computer") uses the `browserOrders`, the `inf:work:browser`, `inf:work:browser-frame` and `inf:work:browser-event` requests, the roster's `browsers`, the placed spec's `browser`, and a placed card's `browserButton` and `browserHandoff`.
+A task's browser on a computer that runs work (`docs/task-browser.md`, "On another computer") uses the `browserOrders`, the `gm:work:browser`, `gm:work:browser-frame` and `gm:work:browser-event` requests, the roster's `browsers`, the placed spec's `browser`, and a placed card's `browserButton` and `browserHandoff`.
 The home gives a task there a browser only when that computer's roster says `browsers`.
 
-A crewmate there runs the integrations command (`docs/integrations.md`, "On a computer that runs work") over the `inf:work:integrations` read, its list and show, and the `inf:work:use-integration` change, its call, and the placed spec's `integrations`.
+A helper there runs the integrations command (`docs/integrations.md`, "On a computer that runs work") over the `gm:work:integrations` read, its list and show, and the `gm:work:use-integration` change, its call, and the placed spec's `integrations`.
 The home sends `integrations` only to a computer that runs the current contract major and reports `taskCommands`.
 When that field is absent, the home uses the older `browsers` flag for both capabilities.
 A worker that predates browser policy cannot revoke just one capability from an existing key; the home revokes that key and holds browser-capable sessions until it can enforce the policy.
 
-A crewmate there lists the home's Secrets catalog (`docs/secrets.md`, "Current command seam") over the metadata-only `inf:work:secrets` read and the placed spec's `secrets`; no work request asks for a use.
+A helper there lists the home's Secrets catalog (`docs/secrets.md`, "Current command seam") over the metadata-only `gm:work:secrets` read and the placed spec's `secrets`; no work request asks for a use.
 The home sends `secrets` on the same terms as `integrations`, and its transport is included in the current work major.
 
 A placed card carries the optional `riskDeclaration`, `browserHandoff.signIn`, an action's `declines`, `asking`, `designOnly`, `continues`, `answering` and `request_write` effects, and a placed `check_change` the optional `pull`, `absentChecks` and `skipRules` declarations of a merge review.
-`PlacedToolFieldCoverage` (`src/core/session/toolCrossing.ts`) fails the build when a field of a crewmate tool's host callback has no place in its work request (`WORK_TOOL_REQUESTS`, `src/shared/workTools.ts`), when the callback takes another count of arguments than its request carries plus the tool's cancellation or its last argument is not that cancellation, or when a name its request carries is not one of the request's fields, naming the request and the fault, and checks a card's actions, its `browserHandoff` and the card tool's refusal record one level further; the host-resolved card fields (`attachment`, `risk`, `afterMerge`, `aboutTask`), the first mate's `taskId` and `reviewTaskId`, and `github_write`'s release `file`, which the computer refuses before sending, are left out.
-A placed crewmate's `inf:work:read-workflow` may leave out `jobId` for the run's short read, which saves the home's run watch (`docs/forge.md`, "The run watch").
-A placed crewmate's `inf:work:github-write` may name an `allowance`, the captain's yes the write rests on, which the home checks (`docs/forge.md`, "A write that asks"); an older home drops the field and keeps the write for the captain's click.
-A placed crewmate's `inf:work:followup` may carry `issue` and `startAs` (`followup-build-rows`), its `inf:work:report` `waitsOn` (`report-waits-on`) and its `inf:work:tasks` `tag` (`tasks-tag`); an older home would drop each, so the computer refuses the call in words before sending it.
+`PlacedToolFieldCoverage` (`src/core/session/toolCrossing.ts`) fails the build when a field of a helper tool's host callback has no place in its work request (`WORK_TOOL_REQUESTS`, `src/shared/workTools.ts`), when the callback takes another count of arguments than its request carries plus the tool's cancellation or its last argument is not that cancellation, or when a name its request carries is not one of the request's fields, naming the request and the fault, and checks a card's actions, its `browserHandoff` and the card tool's refusal record one level further; the host-resolved card fields (`attachment`, `risk`, `afterMerge`, `aboutTask`), the GM's `taskId` and `reviewTaskId`, and `github_write`'s release `file`, which the computer refuses before sending, are left out.
+A placed helper's `gm:work:read-workflow` may leave out `jobId` for the run's short read, which saves the home's run watch (`docs/forge.md`, "The run watch").
+A placed helper's `gm:work:github-write` may name an `allowance`, the person's yes the write rests on, which the home checks (`docs/forge.md`, "A write that asks"); an older home drops the field and keeps the write for the person's click.
+A placed helper's `gm:work:followup` may carry `issue` and `startAs` (`followup-build-rows`), its `gm:work:report` `waitsOn` (`report-waits-on`) and its `gm:work:tasks` `tag` (`tasks-tag`); an older home would drop each, so the computer refuses the call in words before sending it.
 
-The read-only `inf:working-copy:revision` order reads a task's committed revision.
+The read-only `gm:working-copy:revision` order reads a task's committed revision.
 It accepts optional `batchBases` for measuring the merge card's text line count; these do not change the revision's review evidence.
 Its answer names the commits under that revision that the default branch does not hold (`commitsUnder`),
 and the home sends the approved versions among them back as `countFrom`,
@@ -350,39 +350,39 @@ To a computer that lists `replayed-line-count` it also names approved versions t
 since a rebase gives replayed commits new ids,
 and the commit each merged version landed as (`landed`),
 since only the computer holding the change can tell whether it took that merge in.
-`inf:working-copy:prepare` takes an optional exact `base`, whose `headSha` its answer must acknowledge, so a computer that ignores the base never starts a review at another commit.
+`gm:working-copy:prepare` takes an optional exact `base`, whose `headSha` its answer must acknowledge, so a computer that ignores the base never starts a review at another commit.
 It may answer the closed variants `preparation-failed` and `preparation-unknown`.
 
-The `inf:session:source-file` and `inf:working-copy:source-ref` orders carry verified source cards, media and starting work to the destination computer (`docs/helper.md`, "Starting from a source task"), and the home names destination paths and refs only after that computer acknowledges them.
-`inf:working-copy:source-ref` fetches into `refs/heygm/sources/` from a kept ref under `refs/heygm/kept/`, and accepts Firstmate 3000's `refs/fm3000/` names too, which the home names to a computer older than `HEYGM_NAMES_SINCE`.
-A computer that runs work gives its crewmates the browser command as `heygm-browser-axi`, and placed instructions keep the home's words unchanged.
-It recovers saved conversations once, before any opens (`docs/helper.md`, "After the one-time move").
+The `gm:session:source-file` and `gm:working-copy:source-ref` orders carry verified source cards, media and starting work to the destination computer (`docs/work-mode.md`, "Starting from a source task"), and the home names destination paths and refs only after that computer acknowledges them.
+`gm:working-copy:source-ref` fetches into `refs/heygm/sources/` from a kept ref under `refs/heygm/kept/`, and accepts GM 3000's `refs/fm3000/` names too, which the home names to a computer older than `HEYGM_NAMES_SINCE`.
+A computer that runs work gives its helpers the browser command as `heygm-browser-axi`, and placed instructions keep the home's words unchanged.
+It recovers saved conversations once, before any opens (`docs/work-mode.md`, "After the one-time move").
 
-`inf:session:clean-files` removes only a closed placed task's leftover files, after the home checks its retention age and live dependencies, and answers the removed names (`removedFiles`) and byte count (`bytes`).
-`inf:session:clean-temp` removes only a closed task's provisioned temporary folder (`docs/task-retention.md`, "A task's temporary folder"); a pending answer is not final and is asked again.
+`gm:session:clean-files` removes only a closed placed task's leftover files, after the home checks its retention age and live dependencies, and answers the removed names (`removedFiles`) and byte count (`bytes`).
+`gm:session:clean-temp` removes only a closed task's provisioned temporary folder (`docs/task-retention.md`, "A task's temporary folder"); a pending answer is not final and is asked again.
 
-`inf:session:copy` may carry `refresh`, which has the computer refresh its app-owned session record from the live client's transcript before answering the first piece of a copy (`docs/helper.md`, "The record's copy").
+`gm:session:copy` may carry `refresh`, which has the computer refresh its app-owned session record from the live client's transcript before answering the first piece of a copy (`docs/work-mode.md`, "The record's copy").
 It may also carry `withoutStaged`, sent only to a computer that lists `record-copy-leaves-staged`, which leaves the sessions' staged skills out of the answer (#1997).
 A placed `continuation_ended` may carry `interrupted` when shutdown or recovery ended the computer's work, and the home then uses its own interruption wording with that computer's name; an ordinary client failure keeps its own `error` and `cutOff`.
-A background job's end (`inf:work:job-exit`) may carry `interrupted` (`docs/helper.md`, "Holding a conversation").
-It is `quit` or `crash` at a computer's next start, for a job its last run's end cut off, so the home tells the crewmate the job never exited.
+A background job's end (`gm:work:job-exit`) may carry `interrupted` (`docs/work-mode.md`, "Holding a conversation").
+It is `quit` or `crash` at a computer's next start, for a job its last run's end cut off, so the home tells the helper the job never exited.
 It is `client` at once for each background task a Claude client still ran when the client ended while the computer ran on: the home let go of it, a moved contract reopened the conversation, or the client stopped by itself.
 A home before `CLIENT_JOB_ENDS_SINCE` hears a client end without `interrupted`, and words it as an exit by signal.
-It may carry `stopped: "owner"` for a job its crewmate stopped with its load command's cancel, sent only to a home that lists the `job-stopped-by-owner` change; an older home hears the plain exit.
+It may carry `stopped: "owner"` for a job its helper stopped with its load command's cancel, sent only to a home that lists the `job-stopped-by-owner` change; an older home hears the plain exit.
 
-The read-only `inf:computer:placement` order carries actual served models and project, tool and physical-computer facts, and projects and tasks may declare placement requirements and keep placement explanations.
-Each account a computer's sign-ins serve may carry `accountList`, the ids a Codex or Grok account's own model list named there, beside Pi's catalog for it, which the home narrows behind its own rail (`docs/helper.md`, "Its own sign-ins").
+The read-only `gm:computer:placement` order carries actual served models and project, tool and physical-computer facts, and projects and tasks may declare placement requirements and keep placement explanations.
+Each account a computer's sign-ins serve may carry `accountList`, the ids a Codex or Grok account's own model list named there, beside Pi's catalog for it, which the home narrows behind its own rail (`docs/work-mode.md`, "Its own sign-ins").
 
 ### Resources
 
-The read-only `inf:computer:resources` order in `resourceOrders` answers bounded, numbered resource observations or an explicit unknown (`docs/helper.md`, "Resource observations").
+The read-only `gm:computer:resources` order in `resourceOrders` answers bounded, numbered resource observations or an explicit unknown (`docs/work-mode.md`, "Resource observations").
 The home may include a receipt of qualifying disk volumes from the same sampler epoch after the warning observer receives them.
 A sampled observation may carry disk space and bounded growth facts for each work volume, without absolute file paths, device numbers or process identifiers.
 A missing disk block means unknown.
 A Mac's memory reading may carry inactive memory, speculative memory and macOS pressure, and a reading without them counts free, purgeable and file-backed bytes as free (`docs/routing.md`).
-A Linux reading carries the level that computer works out (`docs/helper/linux-memory-level.md`).
+A Linux reading carries the level that computer works out (`docs/work-mode/linux-memory-level.md`).
 A fresh reading may carry `memoryUsedBytes`, installed memory the home counts as used, by the one figure in `docs/routing.md`.
-The `computers.resources` panel read, the `inf:computers:resources` request and its push share these live observations (`docs/helper.md`, "Shared live readings").
+The `computers.resources` panel read, the `gm:computers:resources` request and its push share these live observations (`docs/work-mode.md`, "Shared live readings").
 The request is read-only and open to paired views but not work connections, and a panel must declare the read to subscribe.
 The push goes to a view as a `live` frame, outside the numbering, and to a phone not at all (`computer-readings-live`, `docs/connection.md`, "Live pushes").
 A fresh reading can include `disks` with a name, free bytes and total bytes per observed startup or working-copy disk; a missing list or disk is unknown.
@@ -393,7 +393,7 @@ The published reading keeps every raw count, and a panel is handed installed mem
 ### Files
 
 The `fileOrders` list a folder on a computer that runs work, set one file aside there, read it in pieces of at most 4 MB, and let it go, for the files command (`docs/files.md`).
-The current work major includes them, with the work requests `inf:work:files` and `inf:work:copy-file` and the placed spec's optional `files`; a home asks them only of a computer on its work major, and a computer asks the requests only of a home that sent it `files`.
+The current work major includes them, with the work requests `gm:work:files` and `gm:work:copy-file` and the placed spec's optional `files`; a home asks them only of a computer on its work major, and a computer asks the requests only of a home that sent it `files`.
 
 ## The scripted client
 

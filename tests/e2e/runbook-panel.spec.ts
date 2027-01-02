@@ -13,8 +13,8 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { commandSearch, focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * A runbook of the captain's own shows its panels while it is on
- * (docs/runbooks.md, "Panels"; the captain's ask that runbooks can include
+ * A runbook of the person's own shows its panels while it is on
+ * (docs/runbooks.md, "Panels"; the person's ask that runbooks can include
  * panels). The throwaway workspace holds a runbook whose manifest lists one
  * panel folder, the panel-cards fixture with a command. The journey turns
  * the runbook on in Settings → Runbooks by keys, finds its panel on the rail

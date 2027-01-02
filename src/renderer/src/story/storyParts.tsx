@@ -14,7 +14,7 @@ export function PageState({ page, asked }: { page: StoryPage; asked: boolean }) 
   const approved = lamp === "done";
   return (
     <span data-story-state={approved ? "approved" : "waits"}>
-      <i className="fm-lamp" data-tone={lamp} />
+      <i className="gm-lamp" data-tone={lamp} />
       {asked
         ? storyPageState(page) === "approved"
           ? m.storyStateApprovedAsked()

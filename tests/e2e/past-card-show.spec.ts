@@ -3,29 +3,29 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { ACTIONS } from "../../src/shared/actions";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
+import { waitForGmIdle } from "./studio";
 
 const PLAN_TITLE = "How to make every view of a task consistent";
 
 /**
- * Asking for an earlier card (FI3-579 piece 4): Firstmate takes the one
+ * Asking for an earlier card: GM takes the one
  * show-card door and the closed card comes forward on the stage as it was,
  * with no new card made; the shell's own gesture takes the same door.
  */
-test("asking Firstmate for an earlier plan shows it read-only on the stage and makes no new card", async () => {
+test("asking GM for an earlier plan shows it read-only on the stage and makes no new card", async () => {
   const userDataDir = scratchDir("heygm-show-card-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   store.upsert({
     id: "plan-views",
     title: PLAN_TITLE,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>One status mark for every place a task appears.</p>",
     status: "ready",
     createdAt: Date.now() - 86_400_000,
@@ -53,10 +53,10 @@ test("asking Firstmate for an earlier plan shows it read-only on the stage and m
     await expect(chosen).toBeDisabled();
     await expect(chosen).toHaveAttribute("data-past-chosen", "");
     await expect(feedLine(page, ACTIONS["show-card"].done({ title: PLAN_TITLE }))).toBeVisible();
-    await waitForFirstmateIdle(page);
-    // Firstmate pointed; it made no card of its own and the saved card is unchanged.
+    await waitForGmIdle(page);
+    // GM pointed; it made no card of its own and the saved card is unchanged.
     expect(await live()).toEqual([]);
-    await page.screenshot({ path: test.info().outputPath("past-card-shown-by-firstmate.png") });
+    await page.screenshot({ path: test.info().outputPath("past-card-shown-by-gm.png") });
     // Hide closes the held entry; the shell's own gesture reopens it through the same door.
     await page.keyboard.press("Escape");
     await expect(past).toHaveCount(0);

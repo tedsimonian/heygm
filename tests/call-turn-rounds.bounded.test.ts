@@ -11,8 +11,8 @@ import {
 } from "../src/renderer/src/call/callTurns";
 
 /**
- * Formal verification, bounded check (INF-15922's approved plan, rules 1, 5
- * and 8): the first mate's computer's own turn rule and the window's own
+ * Formal verification, bounded check (an approved plan, rules 1, 5
+ * and 8): the GM's computer's own turn rule and the window's own
  * placing, over every order of up to five of the steps below, from a call's
  * start and after a sound no words came of, the record reaching the window
  * after any of them.

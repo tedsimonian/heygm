@@ -7,35 +7,35 @@ function spentApproval(record: TaskRecord) {
 }
 
 /**
- * The merge card offer the captain's own click merged a task's change by. A
- * kept approval says it when the merge spent one: the captain's, never the
+ * The merge card offer the person's own click merged a task's change by. A
+ * kept approval says it when the merge spent one: the person's, never the
  * app's autonomy. A merge with no kept approval - a local branch, or a host
- * with no checks to keep one for - is the captain's when the captain's own
+ * with no checks to keep one for - is the person's when the person's own
  * settle closed it (`closedBy`), from the merge card their click recorded
- * (`TaskDelivery.mergeClick`). Absent for a merge the app or the first mate
+ * (`TaskDelivery.mergeClick`). Absent for a merge the app or the GM
  * made. The after-merge filing and the settle's account of steps that card
  * showed both read the click here, so they never disagree about it.
  */
-export function captainMergeCard(
+export function personMergeCard(
   record: TaskRecord,
   closedBy: string | undefined,
 ): { id: string; offerId: string } | undefined {
   const spent = spentApproval(record);
-  if (spent) return spent.issuer === "captain" ? spent.card : undefined;
+  if (spent) return spent.issuer === "person" ? spent.card : undefined;
   const click = record.delivery?.mergeClick;
-  return closedBy === "captain" && click ? { id: click.cardId, offerId: click.offerId } : undefined;
+  return closedBy === "person" && click ? { id: click.cardId, offerId: click.offerId } : undefined;
 }
 
 /**
- * The captain's own click that merged a task's change (`captainMergeCard`),
+ * The person's own click that merged a task's change (`personMergeCard`),
  * and the story revision its card showed. Absent for a merge the app or the
- * first mate made, or a click whose card offer was not recorded.
+ * GM made, or a click whose card offer was not recorded.
  */
-export function captainMergeClick(
+export function personMergeClick(
   record: TaskRecord,
   closedBy: string | undefined,
 ): { card: string; revision: number } | undefined {
-  const card = captainMergeCard(record, closedBy);
+  const card = personMergeCard(record, closedBy);
   if (!card) return undefined;
   const revision = spentApproval(record)
     ? clickedStoryRevision(record)
@@ -57,7 +57,7 @@ export function mergedStoryRevision(record: TaskRecord): number | undefined {
 }
 
 /**
- * The story revision the clicked merge card showed (INF-3623): a story
+ * The story revision the clicked merge card showed: a story
  * revised after the click merges, but its steps stay the card's until a new
  * merge card shows them. Only an approval that stands or that its own merge
  * spent: one that ended another way names a card the task no longer merges
@@ -89,7 +89,7 @@ function clickedStoryRevision(record: TaskRecord): number | undefined {
  * saved before saving kept the clicked revision: an accepted repair had the
  * host save the shown story again at the repaired version, with the same
  * words, as a new revision naming it by `refreshOf`, and the save pruned the
- * shown one (INF-8706: a batched merge after a repair filed none of its
+ * shown one (a batched merge after a repair filed none of its
  * clicked card's after-merge steps). The shown revision itself when no save carries it.
  */
 function keptRevision(record: TaskRecord, shown: number | undefined): number | undefined {

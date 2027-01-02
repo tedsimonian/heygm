@@ -224,7 +224,7 @@ async function textOf(page: HostBrowserPage, words: string): Promise<string | un
 
 describe.skipIf(!chrome)("a program on this computer in Google Chrome", () => {
   /**
-   * Intent: the captain's ask to bring back Allow once for a sign-in's call
+   * Intent: the person's ask to bring back Allow once for a sign-in's call
    * to a desktop authenticator: in Chrome, a public page's call to a
    * program on this computer reaches it only once the browser's guard
    * carries that port, and Chrome's own local network permission is never
@@ -248,7 +248,7 @@ describe.skipIf(!chrome)("a program on this computer in Google Chrome", () => {
   });
 
   /**
-   * Intent: the captain's choice that in Chrome, as on the built-in engine,
+   * Intent: the person's choice that in Chrome, as on the built-in engine,
    * Allow once never reaches a frame from another site inside the page, nor
    * that frame's own moves and workers.
    */
@@ -353,7 +353,7 @@ describe.skipIf(!chrome)("a program on this computer in Google Chrome", () => {
   });
 
   /**
-   * Intent: the captain's rule that only a move the sign-in page's own site
+   * Intent: the person's rule that only a move the sign-in page's own site
    * made raises the Allow once row, with the review's finding that a frame of
    * another site could raise it by moving a frame of the page's site it
    * embeds. A bounded check over every frame tree of the page and two nested
