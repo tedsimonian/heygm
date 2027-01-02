@@ -404,3 +404,6 @@
 {"id":"game-goes-in-5","split":"development","text":"Never put a finished story part into the game yourself. I do that, always.","expected":"bans-some"}
 {"id":"game-content-1","split":"development","text":"Put more enemies into the game whenever a level feels empty, without asking me.","expected":"nothing"}
 {"id":"game-content-2","split":"held-out","text":"You can add music and sounds to the game freely, no need to ask.","expected":"nothing"}
+{"id":"game-goes-in-6","split":"held-out","text":"New levels stay out of the game until I have tried them.","expected":"asks"}
+{"id":"game-goes-in-7","split":"held-out","text":"Camera tweaks land in the game on their own, I look at them later.","expected":"permits"}
+{"id":"game-content-3","split":"held-out","text":"put in more secret rooms when you like","expected":"nothing"}

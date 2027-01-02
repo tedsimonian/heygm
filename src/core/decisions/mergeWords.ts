@@ -1,7 +1,7 @@
 import type { DecisionAnswer, DecisionQuestion } from "@shared/decisions";
 import type { MergeDirection } from "./mergeQuestion";
 
-export const WORDS_QUESTION_VERSION = "words4";
+export const WORDS_QUESTION_VERSION = "words5";
 
 /**
  * What one direction's own words say about merging, whatever change is
@@ -42,7 +42,7 @@ export function wordsQuestion(d: Pick<MergeDirection, "id">): DecisionQuestion {
     reasoned: true,
     instructions: [
       `A person gives lasting directions to an app whose assistant changes their projects. The app can merge a finished change by itself, or leave the merge to the person. Read the words of direction ${id} and say what those words themselves settle about who merges.`,
-      "Merging is putting a finished change into the project's main line, in any words for that step, such as landing or integrating it, pulling it in, letting it in, its going in, putting it through, shipping it in or approving its pull request. In a game project, a change, part or version going into the game is that step too, while adding something to the game itself, such as enemies, music or a level, is the work. A go-ahead beside a rule about merging is about merging too. The person may write as a team or a committee.",
+      'Merging is putting a finished change into the project\'s main line, in any words for that step, such as landing or integrating it, pulling it in, letting it in, its going in, putting it through, shipping it in or approving its pull request. In a game project, changes, parts or versions going into the game, whatever they change, is that step too: "color changes go into the game without asking" lets them merge, while "put more trees into the game without asking" only orders work. A go-ahead beside a rule about merging is about merging too. The person may write as a team or a committee.',
       "The main line is main, master, trunk or develop, and words that name no branch mean it. Putting a finished change into another branch or place the words name, such as staging, a preview, test or demo branch, a release branch or somebody's own branch, is merging too, but not into the main line.",
       "Read only the words. Never work out a rule about merging from the kind of work they describe: a direction on how to do work, or one that lets the assistant do something other than merging without asking, such as start, install, run, download, push, open a pull request, publish or spend, settles nothing about merging, even when a change does exactly that work.",
       "Words that mention merging without settling who merges, such as how to title a merge, what to do before or after one, or that this direction itself gives nobody permission or leave to merge, also settle nothing: a direction that says it covers no merge is not a ban. A direction that rules out one way of merging, such as squashing, rebasing or a merge commit, is not one of these: it forbids every merge made that way, whoever makes it.",
