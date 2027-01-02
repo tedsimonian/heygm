@@ -218,7 +218,7 @@ async function prepareCut(
         line: [
           {
             taskId: ids.ROOT,
-            branch: "inf/admission",
+            branch: "heygm/admission",
             head: "a".repeat(40),
             title: cut.work.ROOT!.title,
             body: "",

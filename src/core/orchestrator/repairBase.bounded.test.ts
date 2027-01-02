@@ -120,7 +120,7 @@ class PushedBranches extends FakeForge {
     super();
   }
   async branchHead(branch: string): Promise<string> {
-    return this.tips[branch] ?? branch.replace("inf/own-", "repaired-");
+    return this.tips[branch] ?? branch.replace("heygm/own-", "repaired-");
   }
 }
 
@@ -277,7 +277,7 @@ function reviewOf(
 /** The other task's change, with the version the repair sits on and the approval it had. */
 function other(tasks: TaskService, dir: string, n: number, at: Case, base = `base-${n}`): void {
   const id = `other-${n}`;
-  const branch = `inf/${id}`;
+  const branch = `heygm/${id}`;
   const repoId = at.project === "this project" ? "meter" : "gauge";
   const request = REQUESTS[at.destination];
   seedTask(tasks, {
@@ -368,7 +368,7 @@ function own(
   request?: (typeof REQUESTS)[keyof typeof REQUESTS],
 ): string {
   const id = `own-${n}`;
-  const branch = `inf/${id}`;
+  const branch = `heygm/${id}`;
   const head = `approved-${n}`;
   seedTask(tasks, {
     id,

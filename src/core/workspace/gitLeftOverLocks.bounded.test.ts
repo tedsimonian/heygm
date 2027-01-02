@@ -23,7 +23,7 @@ const PLACES = [
   { path: "refs/heads/main.lock", onARef: true },
   // The two INF-14069 found.
   { path: "refs/remotes/pr/320.lock", onARef: true },
-  { path: "refs/remotes/origin/inf/main-rerun-flake-guard-fd6a.lock", onARef: true },
+  { path: "refs/remotes/origin/heygm/main-rerun-flake-guard-fd6a.lock", onARef: true },
   { path: "logs/HEAD.lock", onARef: true },
   { path: "logs/refs/remotes/pr/320.lock", onARef: true },
   { path: "worktrees/copy/HEAD.lock", onARef: true },

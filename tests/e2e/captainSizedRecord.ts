@@ -562,7 +562,7 @@ export async function seedCaptainSizedRecord(
       // A started task with a crewmate's folder has its working copy too.
       const folders = isActive(index) && index - firstActive < R.crewFolders;
       const worktreeDir = join(paths.worktreesDir, id);
-      const branch = `inf/piece-${index}`;
+      const branch = `heygm/piece-${index}`;
       if (folders)
         execFileSync(
           "git",

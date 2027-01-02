@@ -1295,7 +1295,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
           host: "github.com",
           owner: "example",
           name: "nimbus-api",
-          branch: "inf/feature-a1b2",
+          branch: "heygm/feature-a1b2",
           delivery: "direct-pr",
           method: "squash",
         },

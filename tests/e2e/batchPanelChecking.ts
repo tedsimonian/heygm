@@ -61,11 +61,11 @@ export async function launchChecking({
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" });
   const heads = {} as Record<"parser" | "export" | "legend", string>;
   for (const id of ["parser", "export", "legend"] as const) {
-    git("checkout", "--quiet", "-b", `inf/${id}`, "main");
+    git("checkout", "--quiet", "-b", `heygm/${id}`, "main");
     writeFileSync(join(repoDir, `${id}.txt`), `${CHANGES[id]}\n`);
     git("add", `${id}.txt`);
     git("commit", "--quiet", "-m", CHANGES[id]);
-    heads[id] = branchHead(`inf/${id}`);
+    heads[id] = branchHead(`heygm/${id}`);
     if (moved && id === "legend")
       git("commit", "--quiet", "--allow-empty", "-m", "test(chart): try a longer legend");
     git("checkout", "--quiet", "main");
@@ -110,7 +110,7 @@ export async function launchChecking({
       title: CHANGES[id],
       repoId: REPO,
       repoDir,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -128,7 +128,7 @@ export async function launchChecking({
           host: "github.com",
           owner: "o",
           name: "meterlab",
-          branch: `inf/${id}`,
+          branch: `heygm/${id}`,
           delivery: "direct-pr",
           method: "squash",
         },
@@ -141,7 +141,7 @@ export async function launchChecking({
   }
   const change = (id: (typeof ids)[number]) => ({
     taskId: `t-${id}`,
-    branch: `inf/${id}`,
+    branch: `heygm/${id}`,
     head: heads[id],
     title: CHANGES[id],
     body: "",
@@ -150,7 +150,7 @@ export async function launchChecking({
   const parts = [];
   const ahead = [];
   if (part) {
-    git("checkout", "--quiet", "-b", "inf/axis", "main");
+    git("checkout", "--quiet", "-b", "heygm/axis", "main");
     writeFileSync(join(repoDir, "axis.txt"), `${CHANGES.axis}\n`);
     git("add", "axis.txt");
     git("commit", "--quiet", "-m", CHANGES.axis);
@@ -160,7 +160,7 @@ export async function launchChecking({
       title: "feat(chart): draw the time axis",
       repoId: REPO,
       repoDir,
-      branch: "inf/base",
+      branch: "heygm/base",
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -169,7 +169,7 @@ export async function launchChecking({
       title: CHANGES.axis,
       repoId: REPO,
       repoDir,
-      branch: "inf/axis",
+      branch: "heygm/axis",
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -187,11 +187,11 @@ export async function launchChecking({
           host: "github.com",
           owner: "o",
           name: "meterlab",
-          branch: "inf/axis",
+          branch: "heygm/axis",
           delivery: "direct-pr",
           method: "squash",
         },
-        approvedHead: branchHead("inf/axis"),
+        approvedHead: branchHead("heygm/axis"),
         lineage: [],
         proceedWithOpen: false,
         status: "standing",
@@ -199,17 +199,17 @@ export async function launchChecking({
     });
     parts.push({
       taskId: "t-axis",
-      branch: "inf/axis",
-      head: branchHead("inf/axis"),
+      branch: "heygm/axis",
+      head: branchHead("heygm/axis"),
       title: CHANGES.axis,
       body: "",
       at: now - 2 * 60 * 60_000,
       after: "t-base",
-      base: "inf/base",
+      base: "heygm/base",
     });
   }
   if (stacked === "dates") {
-    git("checkout", "--quiet", "-b", "inf/dates", "main");
+    git("checkout", "--quiet", "-b", "heygm/dates", "main");
     writeFileSync(join(repoDir, "dates.txt"), `${DATES_TITLE}\n`);
     git("add", "dates.txt");
     git("commit", "--quiet", "-m", DATES_TITLE);
@@ -219,7 +219,7 @@ export async function launchChecking({
       title: DATES_TITLE,
       repoId: REPO,
       repoDir,
-      branch: "inf/dates",
+      branch: "heygm/dates",
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -227,19 +227,19 @@ export async function launchChecking({
   if (stacked) {
     // A pull request of its own whose base is that branch, built on its commit, and approved an
     // hour before the parser change, so it stands ahead of it in line.
-    git("checkout", "--quiet", "-b", "inf/units", `inf/${stacked}`);
+    git("checkout", "--quiet", "-b", "heygm/units", `heygm/${stacked}`);
     writeFileSync(join(repoDir, "units.txt"), `${STACKED_TITLE}\n`);
     git("add", "units.txt");
     git("commit", "--quiet", "-m", STACKED_TITLE);
     git("checkout", "--quiet", "main");
-    const head = branchHead("inf/units");
+    const head = branchHead("heygm/units");
     const at = now - 4 * 60 * 60_000;
     keys.units = seedTask(tasks, {
       id: "t-units",
       title: STACKED_TITLE,
       repoId: REPO,
       repoDir,
-      branch: "inf/units",
+      branch: "heygm/units",
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -256,7 +256,7 @@ export async function launchChecking({
           host: "github.com",
           owner: "o",
           name: "meterlab",
-          branch: "inf/units",
+          branch: "heygm/units",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -269,12 +269,12 @@ export async function launchChecking({
     // The line keeps approval order, so the earlier approval stands first.
     ahead.push({
       taskId: "t-units",
-      branch: "inf/units",
+      branch: "heygm/units",
       head,
       title: STACKED_TITLE,
       body: "",
       at,
-      base: `inf/${stacked}`,
+      base: `heygm/${stacked}`,
     });
   }
   new RepoRegistry(db, userDataDir).recordBatch(

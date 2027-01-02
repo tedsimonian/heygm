@@ -951,7 +951,7 @@ describe("a Review finding card's strip", () => {
     });
     seedDelivery(tasks, "builder", {
       mode: "queue-pr",
-      changeLabel: "inf/ssh-address-default-add-computer",
+      changeLabel: "heygm/ssh-address-default-add-computer",
       headSha: HEAD,
       ci: "red",
       ciAt: failedAt,
@@ -1401,7 +1401,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       title: "Fix meter and label",
       status: "idle",
       repoId: "repo-pr",
-      branch: "inf/meter-7",
+      branch: "heygm/meter-7",
     });
     // Record PR #7 while current so ChangeStore keeps its ChangeRecord.
     seedDelivery(tasks, "t1", {
@@ -1427,7 +1427,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       number: 8,
       headSha: HEAD_8,
       base: "main",
-      branch: "inf/label-8",
+      branch: "heygm/label-8",
       method: "squash" as const,
       title: "fix: label",
       at: NOW,
@@ -1452,7 +1452,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       facts.strip("t1", "whole", {
         prNumber: 7,
         repoId: "repo-pr",
-        branch: "inf/meter-7",
+        branch: "heygm/meter-7",
         headSha: HEAD_7,
       }) ?? "";
     expect(strip7).toContain('href="https://github.com/o/r/pull/7"');
@@ -1478,7 +1478,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
     );
     expect(reviewTarget).toEqual({
       prNumber: 8,
-      branch: "inf/label-8",
+      branch: "heygm/label-8",
       headSha: HEAD_8,
       reviewId: "rev-8",
       prUrl: "https://github.com/o/r/pull/8",
@@ -1538,7 +1538,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                   number: 8,
                   headSha: HEAD_8,
                   base: "main",
-                  branch: "inf/label-8",
+                  branch: "heygm/label-8",
                   method: "squash" as const,
                   title: "fix: label",
                   at: NOW,
@@ -1548,7 +1548,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                   title: "Bounded check",
                   status: "idle",
                   repoId: "repo-pr",
-                  branch: "inf/meter-7",
+                  branch: "heygm/meter-7",
                 });
                 const seed7 = () =>
                   seedDelivery(tasks, taskId, {
@@ -1647,7 +1647,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                       destination: {
                         repoId: "repo-pr",
                         origin: "https://github.com/o/r.git",
-                        branch: "inf/meter-7",
+                        branch: "heygm/meter-7",
                       },
                     },
                     {
@@ -1660,7 +1660,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                       destination: {
                         repoId: "repo-pr",
                         origin: "https://github.com/o/r.git",
-                        branch: "inf/label-8",
+                        branch: "heygm/label-8",
                       },
                     },
                   ],

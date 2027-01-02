@@ -554,7 +554,7 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
           id: runId,
           name: "Checks",
           headSha: head,
-          branch: "inf/release-change",
+          branch: "heygm/release-change",
           attempt: 1,
           status: done ? "completed" : "in_progress",
           conclusion: done ? "success" : null,

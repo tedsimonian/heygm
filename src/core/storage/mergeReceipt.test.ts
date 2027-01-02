@@ -55,7 +55,7 @@ it("bounds receipt attribution across every host, method and outcome path", asyn
           kind === "none";
         const reading = { head, sha, from: range ? base : undefined };
         const forge = new FakeForge({ kind });
-        const change = { number: 23, url: null, branch: "inf/merge-outcomes", headSha: head };
+        const change = { number: 23, url: null, branch: "heygm/merge-outcomes", headSha: head };
         let result: MergeResult | undefined;
         if (path === "sent" || path === "unknown" || path === "refused" || path === "queued") {
           if (kind === "none") {
@@ -139,7 +139,7 @@ it("preserves old merge credits on upgrade and never grants a stripped export th
       title: `Merge ${id}`,
       status: "idle",
       repoId: "harbour",
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
     });
     seedDelivery(tasks, id, { mode: "direct-pr", headSha: head, ci: "merged" });
     const old = {
@@ -187,7 +187,7 @@ it("keeps a rowless task’s legacy merge on upgrade and reopen", () => {
   seedTask(tasks, {
     id,
     title: "Publish harbour tide tables",
-    branch: "inf/tides",
+    branch: "heygm/tides",
     status: "idle",
   });
   tasks.close(id, { status: "done", reason: "released", actor: "captain" });

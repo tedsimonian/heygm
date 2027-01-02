@@ -91,7 +91,7 @@ function offering(
       title: "Test the meter export's date format",
       status: "running",
       repoId: project.id,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
     });
     h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
     const record = h.tasks.get(task.id);

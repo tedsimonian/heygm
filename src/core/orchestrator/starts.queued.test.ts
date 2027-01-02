@@ -621,7 +621,7 @@ describe("the task graph (R1)", () => {
           host: "github.com",
           owner: "example",
           name: "nimbus-api",
-          branch: "inf/fix-reading-a1b2",
+          branch: "heygm/fix-reading-a1b2",
           delivery: "direct-pr",
           method: "squash",
         },

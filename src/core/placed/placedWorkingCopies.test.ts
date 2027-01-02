@@ -374,7 +374,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.tasks.get("t-copy")?.activity).toBe("idle");
     expect(await git(work, ["rev-parse", "HEAD"])).toBe(project.main);
     // On the branch the home named from the task's title and code.
-    const branch = "inf/website-t-co";
+    const branch = "heygm/website-t-co";
     expect(await git(work, ["symbolic-ref", "--short", "HEAD"])).toBe(branch);
     expect(home.tasks.get("t-copy")).toMatchObject({
       branch,
@@ -458,7 +458,7 @@ describe("a task that runs on a computer that runs work", () => {
   it("sends a replacement's starting work there as only the commits its working copy lacks, fetching main here first", async () => {
     const project = await gitProject();
     // A closed task's own work, kept here on a branch of its own.
-    await git(project.home, ["checkout", "--quiet", "-b", "inf/old-footer"]);
+    await git(project.home, ["checkout", "--quiet", "-b", "heygm/old-footer"]);
     writeFileSync(join(project.home, "footer.html"), "<footer>blue</footer>\n");
     const tip = await commit(project.home, "feat: a blue footer");
     await git(project.home, ["checkout", "--quiet", "main"]);
@@ -513,7 +513,7 @@ describe("a task that runs on a computer that runs work", () => {
       "t-next",
       repo.id,
       "t-old",
-      "inf/old-footer",
+      "heygm/old-footer",
     );
 
     expect(await git(work, ["rev-parse", to])).toBe(tip);
@@ -685,9 +685,9 @@ describe("a task that runs on a computer that runs work", () => {
     const branch = home.tasks.get("t-renamed")?.branch;
     writeFileSync(join(work, "units.ts"), "export const unit = 'mWh';\n");
     const head = await commit(work, "fix: keep the units");
-    await git(work, ["branch", "-m", "inf/keep-units"]);
+    await git(work, ["branch", "-m", "heygm/keep-units"]);
     expect(await home.placed.checkedOut("t-renamed")).toEqual({
-      branch: "inf/keep-units",
+      branch: "heygm/keep-units",
       head,
       dirty: false,
       renamedFrom: [branch],

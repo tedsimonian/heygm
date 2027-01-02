@@ -53,7 +53,7 @@ it(`keeps every ask of one task in order over every sequence of up to ${BOUND} e
   const home = setup();
   const member: BatchChange = {
     taskId: "t-parser",
-    branch: "inf/parser-dates",
+    branch: "heygm/parser-dates",
     head: id("parser"),
     title: "fix(parser): read dates with a time zone",
     body: "",
@@ -87,7 +87,7 @@ it(`keeps every ask of one task in order over every sequence of up to ${BOUND} e
       const taskId = `t-${cases}`;
       const change = (version: string, title: string): BatchChange => ({
         taskId,
-        branch: `inf/change-${cases}`,
+        branch: `heygm/change-${cases}`,
         head: id(`${taskId} ${version}`),
         title,
         body: "",

@@ -76,7 +76,7 @@ describe("the plan card's strip of when each part and step starts", () => {
           host: "github.com",
           owner: "o",
           name: "meter",
-          branch: `inf/${id}`,
+          branch: `heygm/${id}`,
           delivery: "direct-pr",
           method: "squash",
         },
@@ -307,7 +307,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     approveMerge(h, audit.id);
     h.tasks.placement.setBuiltOn(docs.id, {
       task: api.key,
-      branch: "inf/api",
+      branch: "heygm/api",
       head: "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a",
     });
     const part = (id: string, needs: { on: string }[]) => ({

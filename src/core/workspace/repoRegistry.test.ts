@@ -500,7 +500,7 @@ describe("RepoRegistry reads of a batched project", () => {
   const MAIN = "9d1c7e2a4b6f8091a3c5e7d9f1b3a5c7e9d1f3b5";
   const approved = (taskId: string, head: string) => ({
     taskId,
-    branch: `inf/fix-login-timeout-${taskId.slice(0, 4)}`,
+    branch: `heygm/fix-login-timeout-${taskId.slice(0, 4)}`,
     head,
     title: "fix(login): keep the sign-in open while the code is typed",
     body: "The sign-in no longer times out while a person types the code from their phone.",

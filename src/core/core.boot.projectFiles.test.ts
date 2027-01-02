@@ -75,7 +75,7 @@ describe("a merge card on a change to the project's own files, open at a restart
     ]);
     // The task's change adds the triage rule and rewrites the nightly rule's prompt.
     const defaultBranch = await git(repo.path, ["branch", "--show-current"]);
-    await git(repo.path, ["switch", "--quiet", "-c", "inf/triage-rule"]);
+    await git(repo.path, ["switch", "--quiet", "-c", "heygm/triage-rule"]);
     await commit(
       {
         ".heygm/rules/triage.json": JSON.stringify({
@@ -95,7 +95,7 @@ describe("a merge card on a change to the project's own files, open at a restart
       status: "idle",
       repoId: repo.id,
       repoDir: repo.path,
-      branch: "inf/triage-rule",
+      branch: "heygm/triage-rule",
     });
     seedDelivery(earlier.services.tasks, "t-triage", { mode: "queue-pr", headSha: head });
     earlier.services.supervisor.cards.hostCards.raiseHostCard({

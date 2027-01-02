@@ -1661,7 +1661,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       const base = tasks.create({ id: "base", title: "Add the export", prompt: "p", repoId: null });
       tasks.placement.setBuiltOn(builderId, {
         task: base.key,
-        branch: "inf/export",
+        branch: "heygm/export",
         head: APPROVED,
       });
       const transcript = "pnpm test src/meter.test.ts: 10 of 10 passed\n";

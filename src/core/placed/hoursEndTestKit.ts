@@ -56,7 +56,7 @@ export function hoursTask(
     status: "active",
     repoId: "ledger",
     sessionFile: `/sessions/${id}.jsonl`,
-    branch: `inf/${id}`,
+    branch: `heygm/${id}`,
     deviceId: on,
     shape: watch ? { hours_watch: watch } : {},
   } as unknown as TaskRecord;

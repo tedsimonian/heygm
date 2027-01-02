@@ -33,7 +33,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(checks(installer.jobs.installed)).toHaveLength(1);
   for (const reuse of ["", "reviewed declaration"]) {
     const inputs = { reuse };
-    const github = { repository: "tedsimonian/heygm-archive", ref: "refs/heads/inf/rehearsal" };
+    const github = { repository: "tedsimonian/heygm-archive", ref: "refs/heads/heygm/rehearsal" };
     expect(selected(installer.jobs.build, { inputs, github })).toBe(!reuse);
     expect(
       selected(installer.jobs.installed, {
@@ -57,11 +57,11 @@ it("selects only the complete installed checks for reuse, without a signing job"
   };
   expect(selected(installer.jobs.build, { github, inputs: { reuse: "", ref: source } })).toBe(true);
   expect(
-    selected(installer.jobs.build, { github, inputs: { reuse: "", ref: "inf/rehearsal" } }),
+    selected(installer.jobs.build, { github, inputs: { reuse: "", ref: "heygm/rehearsal" } }),
   ).toBe(false);
   expect(
     selected(installer.jobs.build, {
-      github: { ...github, ref: "refs/heads/inf/rehearsal" },
+      github: { ...github, ref: "refs/heads/heygm/rehearsal" },
       inputs: { reuse: "", ref: source },
     }),
   ).toBe(false);

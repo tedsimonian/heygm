@@ -26,12 +26,12 @@ const NEW = "2".repeat(40);
 const REFS = [
   "refs/heads/main",
   "refs/heads/release",
-  "refs/heads/inf/recorded",
-  "refs/heads/inf/made-here",
+  "refs/heads/heygm/recorded",
+  "refs/heads/heygm/made-here",
   "refs/heads/someone-else",
   "refs/tags/v1.0.0",
   "refs/notes/commits",
-  "refs/heads/inf/brand-new",
+  "refs/heads/heygm/brand-new",
 ];
 const MOVES = [
   { name: "create", old: ZERO, new: NEW },
@@ -45,8 +45,8 @@ const COMMANDS: RefCommand[] = REFS.flatMap((ref) =>
 
 const TASK: PushRights = {
   kind: "task",
-  owned: new Set(["inf/recorded"]),
-  createdHere: new Set(["inf/made-here"]),
+  owned: new Set(["heygm/recorded"]),
+  createdHere: new Set(["heygm/made-here"]),
 };
 const RIGHTS: { name: string; rights: PushRights }[] = [
   { name: "a task", rights: TASK },
@@ -75,7 +75,7 @@ function mayMoveAlone(command: RefCommand, rights: PushRights, repo: RepositoryF
   const branch = command.ref.slice("refs/heads/".length);
   if (branch === repo.defaultBranch || repo.workingBranches.has(branch)) return false;
   const creating = command.old === ZERO && command.new !== ZERO;
-  return branch === "inf/recorded" || branch === "inf/made-here" || creating;
+  return branch === "heygm/recorded" || branch === "heygm/made-here" || creating;
 }
 
 function* pushes(maxLength: number): Generator<RefCommand[]> {

@@ -23,7 +23,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const TASK = "t-moving";
-const BRANCH = "inf/blue-footer-t-mov";
+const BRANCH = "heygm/blue-footer-t-mov";
 const PROJECT = "website";
 
 /** Each state a branch of the task's name can be in where it moves. */

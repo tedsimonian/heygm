@@ -85,7 +85,7 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
     });
     const start = (id: string, assignee: string) =>
       tasks.starts.dispatch(id, {
-        workspace: { repoDir: "", worktreeDir: "", branch: `inf/${id}` },
+        workspace: { repoDir: "", worktreeDir: "", branch: `heygm/${id}` },
         accountId: null,
         assignee,
       });

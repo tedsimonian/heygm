@@ -59,7 +59,7 @@ function approval(issuer: MergeAuthorization["issuer"], number: number, sha: str
       owner: "octo",
       name: "harbour",
       prNumber: number,
-      branch: `inf/task-${number}`,
+      branch: `heygm/task-${number}`,
       delivery: "direct-pr",
       method: "squash",
     },
@@ -104,7 +104,7 @@ it("counts every merge the app made, by the captain's click, autonomy or a direc
       title: `Change ${one.number}`,
       status: "idle",
       repoId: "harbour",
-      branch: `inf/task-${one.number}`,
+      branch: `heygm/task-${one.number}`,
     });
     seedDelivery(tasks, one.id, {
       ...delivery(one.number),
@@ -148,7 +148,7 @@ it("counts a local land the captain's click sent and one the app sent, each with
       title: `Land ${land.id}`,
       status: "idle",
       repoId: "tideway",
-      branch: `inf/${land.id}`,
+      branch: `heygm/${land.id}`,
     });
     seedDelivery(tasks, land.id, { mode: "local-only", headSha: land.sha ?? HEAD });
     tasks.close(land.id, {

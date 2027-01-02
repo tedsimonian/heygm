@@ -268,7 +268,7 @@ describe("a start interrupted before a working copy write", () => {
       await closeTask(workspace, first);
     }
     const id = "acac2222";
-    const branch = "inf/plan-beds";
+    const branch = "heygm/plan-beds";
     const start = (owner: WorkspaceService) =>
       owner.createTaskWorktree(id, repo, undefined, undefined, branch);
     await point.stop(() => start(workspace));
