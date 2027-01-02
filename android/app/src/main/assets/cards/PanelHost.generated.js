@@ -121677,37 +121677,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameNameHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `اتركه فارغًا وسأبتكر اسمًا`;
+        return `اكتب اسمًا`;
       case "cs":
-        return `Nechte prázdné a nějaký vymyslím`;
+        return `Napište název`;
       case "de":
-        return `Leer lassen, dann denke ich mir einen aus`;
+        return `Gib einen Namen ein`;
       case "es":
-        return `Déjalo vacío y me invento uno`;
+        return `Escribe un nombre`;
       case "fr":
-        return `Laissez vide et j’en invente un`;
+        return `Écrivez un nom`;
       case "ja":
-        return `空欄なら、こちらで考えます`;
+        return `名前を入力`;
       case "ko":
-        return `비워 두면 제가 지어 드려요`;
+        return `이름을 입력하세요`;
       case "pl":
-        return `Zostaw puste, a coś wymyślę`;
+        return `Wpisz nazwę`;
       case "pt-BR":
-        return `Deixe vazio e eu invento um`;
+        return `Digite um nome`;
       case "ru":
-        return `Оставьте пустым — придумаю название`;
+        return `Введите название`;
       case "vi":
-        return `Để trống, tôi sẽ nghĩ ra một tên`;
+        return `Nhập tên`;
       case "zh-Hans":
-        return `留空的话，我来起一个`;
+        return `输入名称`;
       case "zh-Hant":
-        return `留空的話，我來取一個`;
+        return `輸入名稱`;
       case "en-XA":
-        return `[Ļéáṽé îţ éɱþţý áñð Î’ļļ ɱáķé öñé ûþ ~~~~~~~~~~~~]`;
+        return `[Ţýþé á ñáɱé ~~~~]`;
       case "ar-XB":
-        return `‮Leave it empty and I’ll make one up‬`;
+        return `‮Type a name‬`;
     }
-    return `Leave it empty and I’ll make one up`;
+    return `Type a name`;
   }
   function gameNameLabel() {
     switch (currentLanguage()) {
@@ -121744,6 +121744,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name of your game`;
   }
+  function gameNameNeeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطِ لعبتك اسمًا أولًا.`;
+      case "cs":
+        return `Nejdřív dejte hře název.`;
+      case "de":
+        return `Gib deinem Spiel zuerst einen Namen.`;
+      case "es":
+        return `Primero ponle un nombre a tu juego.`;
+      case "fr":
+        return `Donnez d’abord un nom à votre jeu.`;
+      case "ja":
+        return `先にゲームの名前を付けてください。`;
+      case "ko":
+        return `먼저 게임 이름을 지어 주세요.`;
+      case "pl":
+        return `Najpierw nadaj grze nazwę.`;
+      case "pt-BR":
+        return `Primeiro dê um nome ao seu jogo.`;
+      case "ru":
+        return `Сначала дайте игре название.`;
+      case "vi":
+        return `Hãy đặt tên cho trò chơi trước.`;
+      case "zh-Hans":
+        return `请先给游戏起个名字。`;
+      case "zh-Hant":
+        return `請先幫遊戲取個名字。`;
+      case "en-XA":
+        return `[Ĝîṽé ýöûŕ ĝáɱé á ñáɱé ƒîŕšţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give your game a name first.‬`;
+    }
+    return `Give your game a name first.`;
+  }
   function gameNameSave() {
     switch (currentLanguage()) {
       case "ar":
@@ -121778,6 +121813,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Save the name‬`;
     }
     return `Save the name`;
+  }
+  function gameNameSuggested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا اقتراحي. يمكنك تغييره.`;
+      case "cs":
+        return `Můj nápad. Klidně ho změňte.`;
+      case "de":
+        return `Mein Vorschlag. Du kannst ihn ändern.`;
+      case "es":
+        return `Es mi idea. Cámbiala si quieres.`;
+      case "fr":
+        return `C’est mon idée. Changez-la si vous voulez.`;
+      case "ja":
+        return `こちらの案です。自由に変えられます。`;
+      case "ko":
+        return `제 제안이에요. 바꿔도 돼요.`;
+      case "pl":
+        return `To mój pomysł. Możesz go zmienić.`;
+      case "pt-BR":
+        return `É a minha ideia. Mude se quiser.`;
+      case "ru":
+        return `Моя идея. Её можно изменить.`;
+      case "vi":
+        return `Gợi ý của tôi. Bạn có thể đổi.`;
+      case "zh-Hans":
+        return `这是我的建议，可以改。`;
+      case "zh-Hant":
+        return `這是我的建議，可以改。`;
+      case "en-XA":
+        return `[Ṁý îðéá. Çĥáñĝé îţ îƒ ýöû ļîķé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮My idea. Change it if you like.‬`;
+    }
+    return `My idea. Change it if you like.`;
+  }
+  function gameNameThinking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أفكر في اسم…`;
+      case "cs":
+        return `Vymýšlím název…`;
+      case "de":
+        return `Ich überlege mir einen Namen …`;
+      case "es":
+        return `Pensando un nombre…`;
+      case "fr":
+        return `Je cherche un nom…`;
+      case "ja":
+        return `名前を考えています…`;
+      case "ko":
+        return `이름을 생각하고 있어요…`;
+      case "pl":
+        return `Wymyślam nazwę…`;
+      case "pt-BR":
+        return `Pensando em um nome…`;
+      case "ru":
+        return `Придумываю название…`;
+      case "vi":
+        return `Đang nghĩ tên…`;
+      case "zh-Hans":
+        return `正在想名字…`;
+      case "zh-Hant":
+        return `正在想名字…`;
+      case "en-XA":
+        return `[Ţĥîñķîñĝ öƒ á ñáɱé… ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Thinking of a name…‬`;
+    }
+    return `Thinking of a name…`;
   }
   function gameNew() {
     switch (currentLanguage()) {
@@ -429720,7 +429825,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNameDefault,
     gameNameHint,
     gameNameLabel,
+    gameNameNeeded,
     gameNameSave,
+    gameNameSuggested,
+    gameNameThinking,
     gameNew,
     gameNewTitle,
     gameNextPart,
@@ -440748,7 +440856,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNameDefault": [],
     "gameNameHint": [],
     "gameNameLabel": [],
+    "gameNameNeeded": [],
     "gameNameSave": [],
+    "gameNameSuggested": [],
+    "gameNameThinking": [],
     "gameNew": [],
     "gameNewTitle": [],
     "gameNextPart": [],

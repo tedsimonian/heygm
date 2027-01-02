@@ -35,7 +35,11 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
 
 The person accepts or changes the name before anything starts: no project, folder, task or task number exists until the yes, and an empty box asks for a name instead.
 One of our ideas brings its own name.
-For any other idea the app asks the person's cheapest model for a short one as the sheet opens, in one small turn without tools, once for each idea (`suggestName`; `gm:game:name`, `src/core/game/gameNames.ts`).
+For any other idea the app asks the person's cheapest model for a short one as the sheet opens,
+in one small turn without tools,
+once for each idea (`suggestName`;
+`gm:game:name`,
+`src/core/game/gameNames.ts`).
 That turn ends after 10 seconds at most.
 With no name from it, a few words before the idea's first stop are the suggestion, or else "My game" (`nameWithoutModel`).
 A name the person typed is never written over.
