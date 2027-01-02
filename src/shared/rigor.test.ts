@@ -122,7 +122,7 @@ describe("the typed finding and the blocking rule", () => {
     expect(findingsBlock([{ severity: "error", action: "auto-fix" }])).toBe(true);
     expect(findingsBlock([{ severity: "warning", action: "no-op" }])).toBe(true);
     expect(findingsBlock([{ severity: "info", action: "ask-user" }])).toBe(true);
-    // Info never blocks (the no-mistakes rule).
+    // Info never blocks.
     expect(findingsBlock([{ severity: "info", action: "no-op" }])).toBe(false);
     expect(findingsBlock([])).toBe(false);
   });

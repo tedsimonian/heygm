@@ -2290,7 +2290,7 @@ The contract and its review are owned by `docs/delivery-rigor.md`,
 "Careful live validation";
 since an earlier task no host gate reads the record,
 only the pull request's attestation (`docs/forge.md`,
-"No-mistakes' attestation").
+"The Careful record").
 A keyed `tasks` read includes `live_validation` and, for a reviewer, `validation_assignment`; compact lists include neither.
 That agent-facing record carries proof identities and digests, not duplicate transcript bytes; the reviewer reads the verified files named in its assignment.
 

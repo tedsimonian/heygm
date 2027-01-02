@@ -317,7 +317,7 @@ describe("batch project-setup proposals", () => {
     const first = await setups.propose({
       kind: "batch",
       projects: [
-        { kind: "adopt", path: alphaDir, rigor: "reviewed", note: "From gm no-mistakes" },
+        { kind: "adopt", path: alphaDir, rigor: "reviewed", note: "From gm reviewed" },
         { kind: "adopt", path: betaDir, delivery: "local-only", autonomy: true },
       ],
       work: "bring over the queued work",
@@ -339,7 +339,7 @@ describe("batch project-setup proposals", () => {
     expect(card.body).toContain("projectsSetupBatchSuggested");
     expect(card.body).toContain(`name="include" value="${alphaToken}" checked`);
     expect(card.body).toContain(`name="include" value="${betaToken}" checked`);
-    expect(card.body).toContain("From gm no-mistakes");
+    expect(card.body).toContain("From gm reviewed");
     expect(card.body).toContain(`name="${batchSetupField(alphaToken, SETUP_CARD_FIELDS.landing)}"`);
     expect(card.body).toContain(`name="${batchSetupField(alphaToken, SETUP_CARD_FIELDS.runsOn)}"`);
     expect(card.body).toContain(

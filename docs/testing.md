@@ -750,7 +750,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   "Main's desktop release check") and any other request run there only the tests tagged `MAC_ONLY_TAG`,
   since `linux-e2e` runs every other one ("Tests that need a Mac").
   Helper validation is agent-driven and evidence-first (person rulings 2026-09-19,
-  the no-mistakes alignment;
+  the review alignment;
   `docs/delivery-rigor.md`):
   demonstrate the user intent end-to-end with product-level evidence for each concrete thing an end user would do and relevant existing end-to-end tests covering the surfaces changed,
   re-run after an overlapping rebase,

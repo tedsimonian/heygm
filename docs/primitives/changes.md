@@ -55,7 +55,7 @@ Do not make the host enforce a care through it:
 the care is a name on the task's policies,
 the review and live validation Careful's guidance orders are recorded here when they happen,
 and the host reads them only to attest a pull request ([the forge seam](../forge.md),
-"No-mistakes' attestation").
+"The Careful record").
 Work that ships nothing - an answer, a review the host raised, work in the personal workspace - carries no change.
 
 ## Owner and entry points
@@ -269,6 +269,6 @@ A remote version the host has not seen pushed carries nothing until it is; a rev
 ## Where the detail lives
 
 - [The task record](../task-record.md): "A task's change", "A task's change evidence and permissions".
-- [The forge seam](../forge.md): "Check facts and studio judgment", "Saved change stories", "A requested merge", "Batches of your own", "A held batch", "No-mistakes' attestation".
+- [The forge seam](../forge.md): "Check facts and studio judgment", "Saved change stories", "A requested merge", "Batches of your own", "A held batch", "The Careful record".
 - [Delivery rigor](../delivery-rigor.md): "The three care names", "The review", "The record and its holds", "The holds".
 - [Runbooks](../runbooks.md): the delivery judgment and the Rigor levels runbook.

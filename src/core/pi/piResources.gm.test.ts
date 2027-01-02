@@ -236,7 +236,7 @@ describe("GM_PROMPT_CORE (contract v1)", () => {
     // routing rule (delivery rigor phase 2) - the one place the GM
     // learns what a reviewer's findings become, because the host routes
     // none of it: steers, a re-review, one decision card, or the merge.
-    // v3.5 (the no-mistakes alignment) grew the reviewed-tier rule: the
+    // v3.5 (the review alignment) grew the reviewed-tier rule: the
     // review-before-PR sequence, the fixer preamble, the info-never-blocks
     // rule, the per-round card, and the user_chose_to_ignore convergence
     // sentence all live in the one rigor rule; the task-level delivery ask

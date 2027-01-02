@@ -33,13 +33,13 @@ import {
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
 import {
+  carefulRecordSection,
   changeTitle,
   type Forge,
   type ForgeChange,
   ForgeWriteError,
-  neutralizePipelineAttestation,
+  neutralizeCarefulRecord,
   PresentationAroundError,
-  pipelineAttestationSection,
   presentationAround,
   presentationBodyLimit,
   presentationCardBody,
@@ -609,7 +609,7 @@ export class ChangePresentations {
       (ledger.pipelineRecord === true || ((await forge.checksReadRecord?.()) ?? false));
     const attested = (rendered: string): string => {
       const region = recorded
-        ? `${rendered}\n\n${pipelineAttestationSection(story.head, story.liveValidation)}`
+        ? `${rendered}\n\n${carefulRecordSection(story.head, story.liveValidation)}`
         : rendered;
       if (!forge.storyInComment) return region;
       // The native title belongs to the contributor. Only the hidden markers identify the review comment as ours.
@@ -641,11 +641,11 @@ export class ChangePresentations {
           )
         : replaced;
       // The check reads the first attestation it finds; words around the region carry none live.
-      const outside = region.includes(pipelineAttestationSection(story.head, story.liveValidation))
+      const outside = region.includes(carefulRecordSection(story.head, story.liveValidation))
         ? presentationAround(changed, taskId, [region])
         : undefined;
       const body = outside
-        ? `${neutralizePipelineAttestation(outside.above)}${region}${neutralizePipelineAttestation(outside.below)}`
+        ? `${neutralizeCarefulRecord(outside.above)}${region}${neutralizeCarefulRecord(outside.below)}`
         : changed;
       const limit = presentationBodyLimit(presentationFormat(destination));
       if (Array.from(body).length > limit)

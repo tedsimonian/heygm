@@ -135,7 +135,7 @@ export class GitHubAttachments implements ForgeAttachments {
           "sign-in",
           notSignedInText("GitHub", "github.com"),
         );
-      // GitHub's client and no-mistakes refuse App-user and installation keys for this route.
+      // GitHub's client refuses App-user and installation keys for this route.
       // Do not inspect another store or substitute another kind of sign-in.
       if (!/^(gho_|ghp_|github_pat_)/.test(token))
         throw new AttachmentUploadError(

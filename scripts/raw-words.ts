@@ -446,7 +446,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/forge/forkStory.ts": 1,
   "src/core/forge/githubCli.ts": 3,
   "src/core/forge/healthNote.ts": 1,
-  "src/core/forge/pipelineAttestation.ts": 3,
+  "src/core/forge/carefulRecord.ts": 3,
   "src/core/forge/presentation.ts": 23,
   "src/core/forge/presentationTiers.ts": 19,
   "src/core/forge/presentationValidation.ts": 2,

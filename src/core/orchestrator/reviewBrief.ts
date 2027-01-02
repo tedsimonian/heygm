@@ -418,7 +418,7 @@ export type ReviewBriefPartKey =
 /**
  * The reviewer's brief, byte-stable like the escalation brief. The person's
  * words stay the verbatim, outranking section; the review instruction is
- * the fixed text, aligned to the no-mistakes review prompt the person has
+ * the fixed text, aligned to the earlier review prompt the person has
  * battle-tested (2026-09-19): what to read, what not to run, the severity
  * and action vocabulary, the full-pass and genuinely-matters rules, the
  * risk ladder, the ignore-list convergence rule, and the two lines the

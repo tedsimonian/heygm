@@ -351,7 +351,7 @@ export const DECIDED_SO_FAR = "Decided so far";
 /**
  * The section a reviewer's assignment carries, and a later handoff in the same
  * conversation when it changed, and the GM's findings wake reads,
- * after no-mistakes' round history and settled questions: chronological,
+ * each round's history and the settled questions: chronological,
  * advisory metadata, a later entry superseding an earlier one. Empty when
  * nothing was decided yet.
  */
