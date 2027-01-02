@@ -597,6 +597,24 @@
       <string>La comprobación que falló se superó al volver a ejecutarse. Se fusiona por su cuenta cuando terminen las otras %1$ld comprobaciones. No necesitas hacer nada.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld guardado más</string>
+      <key>many</key>
+      <string>%1$ld de guardados más</string>
+      <key>other</key>
+      <string>%1$ld guardados más</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

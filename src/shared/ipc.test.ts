@@ -980,6 +980,7 @@ describe("ipc contract", () => {
       // Your asks (docs/task-board.md): another computer's board draws the view as the home's does.
       "gm:tasks:asks",
       "gm:tasks:board",
+      "gm:tasks:branches",
       "gm:tasks:detail",
       "gm:tasks:helper",
       "gm:tasks:helper:live",
