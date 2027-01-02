@@ -13,7 +13,7 @@ import { orgErrorBodies } from "./orgTelemetryFormats";
 // The approved enterprise telemetry plan's admin guide part: an administrator
 // names the organization's collector in Claude Code's managed settings, from
 // the samples the docs site serves beside the policy samples
-// (docs-site/public/policy/claude-code/, docs/managed-policy.md "Samples").
+// (docs/policy-samples/claude-code/, docs/managed-policy.md "Samples").
 // Each is read as the managed tier, the way the app reads an administrator's
 // file, so a sample the app would not report to fails here.
 

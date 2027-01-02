@@ -13,7 +13,7 @@ This page owns that data, who writes it, the checks on it, the version tracking,
   A note about internal work becomes an exclusion, and a product the app does not support is written out of the note.
   Prefer a new feature most people will see and use over a bug fix or a niche case when choosing highlights.
   Inspect each highlight's hero picture; the lead always has one.
-  For each docs site page a note names, read the page and check it now tells the truth about the change, and that its pictures still show the view, retaking a pair that would mislead (`docs/docs-site.md`, "Pictures"); for a `noDocsSite` reason, check it holds.
+  For each docs site page a note names, read the page and check it now tells the truth about the change, and that its pictures still show the view; for a `noDocsSite` reason, check it holds.
   An automatic alpha uses the exact fully checked main commit, with no notes-only review commit or follow-up record commit required for publication (`docs/alpha.md`, "Cutting an alpha").
   The existing published-release reader derives an uncommitted manifest from its immutable source tag; committed records remain immutable and are still validated.
   Editorial corrections merge as ordinary changes and wait for their own passing main check.
@@ -116,23 +116,27 @@ The captain's FI3-745 plan: every change a person can see keeps one hero picture
 
 ### The docs site declaration
 
-The captain's INF-6704 plan: the docs site (`docs/docs-site.md`) changes in the same pull request as the code it describes.
+The docs site (`website/`) changes in the same pull request as the code it describes.
 
 - **What it is.**
-  `docsSite` lists the hand-written English pages the change added or edited, each by its file name under `docs-site/src/content/docs/` without the extension, such as `["settings"]`.
+  `docsSite` lists the pages the change added or edited, each by its path under `website/src/content/docs/` without the extension, such as `["features/studio"]`.
   `noDocsSite` says in one sentence of at most 300 characters why no page needs to change, such as "No page covers automation logs".
   An entry declares one or the other, never both, and never an empty list.
-  Keyboard and What's new are written by scripts (`docs/docs-site.md`, "Generated pages"), so a note never names them.
 - **Who declares.**
   A `feature`, `improvement` or `removal` entry of origin `change` that does not name other commits in `covers`.
   Fixes, release-review entries, backfilled history and every entry recorded before the rule need not declare, though any page one names is still checked; exclusions never declare.
   An entry that names commits in `covers` need not declare either, and any page it names need only exist, since they may have changed in the commits it covers.
 - **The check.**
   `change` and `batch` (below) read only the note files the change adds.
-  They refuse an entry that should declare and declares neither, a page that is not a hand-written page, and a page whose English file the change did not add or modify; in a batch, the commit that adds the note must edit the page, or for an outside pull request, the merge that carries it ("The release check").
+  They refuse an entry that should declare and declares neither,
+  a page that does not exist,
+  and a page whose file the change did not add or modify;
+  in a batch,
+  the commit that adds the note must edit the page,
+  or for an outside pull request,
+  the merge that carries it ("The release check").
   The refusal lists the page names.
   Every other check parses the fields by shape only, so renaming a page never breaks an older note, and the packaged catalog leaves both fields out.
-- **Translations** follow the English page through the languages check (`docs/docs-site.md`, "The languages check"), which makes the same change carry every catalog language.
 - **Whether the page tells the truth** stays with the author and the reviewing crewmate ("Who writes what" above), as a note's prose does.
 
 ### Backfill and its limits

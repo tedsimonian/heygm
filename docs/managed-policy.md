@@ -536,7 +536,7 @@ Settings > General's Crew actions row offers the three modes in a select, with a
 
 ## Samples
 
-The docs site serves an administrator's samples from `docs-site/public/policy/`, laid out as a policy folder, and its page "Manage HeyGM in your organization" (`manage-in-your-organization.md`) explains them:
+An administrator's samples are in `docs/policy-samples/`, laid out as a policy folder:
 
 - `heygm.mobileconfig`, a Mac configuration profile whose settings payload has the type `com.heygm.heygm`, with the remote access list, the organization's hooks, the MCP server lists, the install sources and the policy address keys each in a note an administrator deletes to use them;
 - `HeyGM.admx` and `en-US/HeyGM.adml`, Group Policy templates for `Software\Policies\HeyGM`, each policy for the computer and for each account: `allowRemoteAccess` and `allowedApprovalModes` each as a list of numbered values in its own subkey, `autoReview` as a subkey of one `REG_MULTI_SZ` per list, `allowedMcpServers` and `deniedMcpTools` each as a list of numbered values holding one entry's JSON text, `allowedInstallSources` as a list of numbered values, and `hooks` as a text field Group Policy writes as one `REG_SZ` of JSON text, whose explanation gives the example hook as that text;

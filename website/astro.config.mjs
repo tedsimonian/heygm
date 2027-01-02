@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { base, languages, name, repoUrl, site, tagline } from './site.config.mjs';
+import counting from './src/counting/index.mjs';
 
 const wordsOf = (lang) => {
 	const file = new URL(`./src/content/i18n/${lang}.json`, import.meta.url);
@@ -45,6 +46,7 @@ export default defineConfig({
 		'/release/money/': '/guides/stores/',
 	},
 	integrations: [
+		counting(),
 		starlight({
 			title: name,
 			description: tagline,
@@ -137,6 +139,7 @@ export default defineConfig({
 						'about/sources',
 						'about/credits',
 						'about/help-out',
+						'about/privacy',
 					],
 				},
 			],

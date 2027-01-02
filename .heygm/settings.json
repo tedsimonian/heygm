@@ -1,5 +1,5 @@
 {
-  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/tedsimonian/heygm/main/docs/schemas/project-settings.schema.json",
   "ownPlaceCommands": [
     "pnpm check:changed",
     "pnpm typecheck",

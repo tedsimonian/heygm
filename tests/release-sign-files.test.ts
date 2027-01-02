@@ -60,7 +60,7 @@ describe("what the release signs", () => {
       .map((name) => readFileSync(join(root, folder, name)));
   const data = [
     ...folderFiles("src/renderer/src/design/assets/fonts", ".woff2"),
-    ...folderFiles("docs-site/public/share", ".jpg"),
+    ...folderFiles("tests/fixtures/pictures", ".jpg"),
     readFileSync(join(root, "src/main/assets/trayIcon.png")),
     readFileSync(join(root, "packaging/build/icon.icns")),
     readFileSync(join(root, "README.md")),

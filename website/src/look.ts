@@ -95,6 +95,7 @@ const tiles: Record<string, number> = {
 	'about/sources': 5,
 	'about/credits': 8,
 	'about/help-out': 3,
+	'about/privacy': 7,
 };
 // The page of the Roadmap shows the cartridges of all its steps.
 const parts: Record<string, [from: number, to: number]> = { 'features/roadmap': [0, 8] };
