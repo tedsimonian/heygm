@@ -19,13 +19,18 @@ A note is the person's alone: no model and no helper ever reads it.
 
 A scene also says what it leads to: what is so once it has happened, which is the bridge to the next scene or chapter.
 
-The outline holds the parts the game uses, the chapters with their scenes in order, and what the game remembers: numbers, yes-or-no values and one-of-a-list values that conditions read and effects change.
+The outline holds the parts the game uses,
+the chapters with their scenes in order,
+and what the game remembers:
+numbers,
+yes-or-no values and one-of-a-list values that conditions read and effects change.
 
 A chapter may be marked as the end, and every new chapter comes before it.
 
 ## Parts
 
-"How does your game tell its story?" (`src/renderer/src/story/Start.tsx`) offers chapters, a world to explore, words on things, a mix, no story at all, or a text the person already has.
+"How does your game tell its story?"
+(`src/renderer/src/story/Start.tsx`) offers chapters, a world to explore, words on things, a mix, no story at all, or a text the person already has.
 Each answer switches on the parts that fit, and the person can switch each one on or off then and later, under Change parts.
 The parts are chapters, quests, lore to find, lines, item words, people and places (`STORY_PARTS`, `src/shared/story/types.ts`).
 No part is ever needed, and a part switched off keeps its words and shows them again when it is switched on.
@@ -220,7 +225,13 @@ The Story screen lists them under the page's words as things to fix, and none of
 
 ## Where it is kept
 
-The story is in the record's own database: `story_books`, `story_pages`, `story_versions`, `story_suggestions`, `story_uses` and `story_on_purpose` (`src/core/storage/migration-steps/story.ts`), and `story_placed` and `story_asked` (`story-placed.ts` beside it).
+The story is in the record's own database:
+`story_books`,
+`story_pages`,
+`story_versions`,
+`story_suggestions`,
+`story_uses` and `story_on_purpose` (`src/core/storage/migration-steps/story.ts`),
+and `story_placed` and `story_asked` (`story-placed.ts` beside it).
 `StoryStore` is their one writer.
 Nothing prunes them, and clearing old tasks leaves the story as it is.
 
