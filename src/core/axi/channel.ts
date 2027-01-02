@@ -20,6 +20,9 @@ import { RESOURCE_REFRESH_MS } from "@shared/resources";
 import { HERE } from "../../shared/deviceNames";
 import { browserPolicyRefusal } from "../browser/browserPolicy";
 import { BROWSER_COMMAND } from "../browser/commandWords";
+import { NO_COMPARE_WORDS } from "../browser/comparePage";
+import { refused } from "../browser/helperCommands";
+import { NO_PLAY_WORDS } from "../browser/playPage";
 import type { HelperBrowser } from "../browser/taskBrowsers";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
@@ -269,6 +272,8 @@ const OPS: ReadonlySet<BrowserOp> = new Set([
   "capture",
   "close",
   "pages",
+  "compare",
+  "play",
 ]);
 
 type Grant = {
@@ -1444,18 +1449,24 @@ export class AxiChannel {
     // A saved start runs, and a page's file is found, in the folder the command's shell was in,
     // as the channel knows it.
     const input = (
-      op !== "navigate"
-        ? asked
-        : asked.start
-          ? { ...asked, start: { ...asked.start, cwd } }
-          : asked.url && !asked.url.includes("://")
-            ? { ...asked, folder: cwd }
-            : asked
+      op === "compare" || op === "play"
+        ? { ...asked, folder: cwd }
+        : op !== "navigate"
+          ? asked
+          : asked.start
+            ? { ...asked, start: { ...asked.start, cwd } }
+            : asked.url && !asked.url.includes("://")
+              ? { ...asked, folder: cwd }
+              : asked
     ) as never;
     try {
       const { image: _image, ...answer } = await (op === "pages"
         ? browser.pages()
-        : browser[op](input));
+        : op === "compare"
+          ? (browser.compare?.(input) ?? refused(NO_COMPARE_WORDS))
+          : op === "play"
+            ? (browser.play?.(input) ?? refused(NO_PLAY_WORDS))
+            : browser[op](input));
       return answer;
     } catch (error) {
       return {

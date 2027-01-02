@@ -364,6 +364,7 @@ The helper commits the answers beside the game as `game/vision.md`, a line for e
 Every later helper reads it first (`studio.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
 The app never writes this page; once it is in the game, a second AI reads each later version against it (`docs/game-judge.md`).
 Change the page it is given only with a new race.
+Its helper plays the game from one script in one command, and the app refuses a third whole play after a clean one (`docs/task-browser.md`, "A whole play in one script").
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
 What a card or a game skill teaches comes from people who made such games, the maker of the engine, store or console, or published research; what HeyGM adds itself is marked **Ours**.
 Link the original, not a copy of it, and never a post whose author has no games, teaching or published work behind them (`tests/game-advice-sources.test.ts`).
@@ -402,6 +403,8 @@ and the name of the game's `vision.md` when it has one (`gm:game:small-change`,
 with no GM turn,
 and shows its row on the page (`docs/orchestrator-contract.md`,
 "A small job goes to a plain model").
+It starts on the middle AI (`intelligence: "medium"`), since one small thing in the person's own words needs no search for a cause; a player's note to fix and a round's check keep their level.
+Words that do not say what to change, such as "make it more fun", are the GM's: the helper changes nothing and says what is open, and a turn that changed nothing goes to the GM, who knows game design.
 Anything bigger goes to the GM, as the line under the box says.
 A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
 

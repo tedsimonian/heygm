@@ -121,6 +121,10 @@ export function helperToolDelegate(): Required<
     onPrepareChange: async (input) => answer("onPrepareChange", "story prepared")(input),
     onOpenChange: async (input) => answer("onOpenChange", "change opened")(input),
     onShowMergeCard: async (input) => answer("onShowMergeCard", "merge card shown")(input),
+    onFinishWork: async (title) => {
+      answer("onFinishWork", "committed")(title);
+      return { base: "a".repeat(40), head: "b".repeat(40), shown: () => true };
+    },
     onCheckChange: async () => answer("onCheckChange", "overall: green")(),
     browser: {
       navigate: async (input) => ({ text: answer("browser.navigate", "page opened")(input) }),

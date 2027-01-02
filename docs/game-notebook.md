@@ -93,7 +93,13 @@ When a job's work comes into the game, the same notice says which files and func
 A running helper whose copy changed one of those files hears of it even where no page changed; one that waits for the person does not, since each notice costs an answer.
 Git tells the place, so a merge on a pull request, whose versions this computer may not hold, brings the page's words alone.
 The notice is one line for each changed fact, with what it said before, and rides the durable inbox like any other wake.
-A helper that finished and waits for the person hears it too, because its work may now be wrong.
+A helper in a turn reads it in that turn.
+One that is not in a turn gets no turn for it: the notice waits on its lane for its next turn, whatever starts that (`isStandingNotice`).
+One exception keeps the game true to what was decided:
+while the task's merge card is open or its merge is approved,
+its work could go in before its next turn,
+so the notice starts one at once,
+and a notice that waited goes with it (`StudioFacts.hearsGameNow`).
 
 ## What it points at
 

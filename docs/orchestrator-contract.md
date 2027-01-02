@@ -265,8 +265,9 @@ current value,
 tier,
 and consistent static `personAllowed` / `gmAllowed` flags,
 plus `allowedNow` for the current code-stamped wake.
-An area read leaves out a schema or value longer than `AREA_FIELD_MAX` and names the one-action read that answers it,
-since a conversation carries every answer through all its later requests.
+An area read answers each action in short, since a conversation carries every answer through all its later requests:
+the first sentence of its line, its tier, `allowedNow` and its current value, and for a value longer than `AREA_FIELD_MAX` the one-action read that answers it.
+The one-action read answers the whole line and the value schema.
 `app_state` with `area: "reads"` lists the named reads with their args,
 and with `read` it answers one of them on demand (`APP_READS` in `src/core/pi/appReads.ts`):
 what Settings shows beyond the lines' current values - usage,
@@ -874,6 +875,24 @@ The whole instructions still hold: the session writes them to `whole-instruction
 A rule every small job meets goes in both texts.
 It lists only the skills its brief names, and the `careful-change` skill, since a job rated high or sent to Review first turns Careful while it runs.
 
+## A small job ends in one command
+
+`heygm-change-axi merge-card --id <name> --finish @<file>` does all of a small job's ending (`src/core/pi/finishWork.ts`).
+The helper writes only what it alone knows: what is better, what it saw in each picture, what it checked, how risky it is and its report.
+The app commits what is left under the title,
+finds the versions and the pictures' files,
+writes the story,
+shows the merge card and sends the report.
+Nothing is committed when the file is wrong or a picture it names is missing.
+A picture older than the last changed file, notes apart, is refused, because it shows another version.
+The short instructions above name only this way; `--story` stays for every other job, and for work that does not merge on this computer.
+
+## Programs this computer lacks
+
+A helper on this computer is told in one line when Python or Node.js is missing (`src/core/orchestrator/missingPrograms.ts`), before it writes a script that needs it.
+With both there, nothing is served.
+Windows answers `python` with an opener of its store until Python is installed, which counts as missing.
+
 ## A small job goes to a plain model
 
 A small job asked in the person's own words alone,
@@ -882,6 +901,7 @@ is served none of that:
 a plain model got the same result for fewer tokens (`scripts/bench/race/README.md`).
 Its instructions are four lines,
 where to work and what needs the person's yes (`plainJobPrompt`),
+with one more naming `heygm-browser-axi play` where the project has a page or is a Godot game (`pageOf`),
 and its brief is the person's words,
 with one line naming `game/vision.md` where the game has it (`plainJobBrief`).
 A direction the person set still rides its brief, because it is their rule.

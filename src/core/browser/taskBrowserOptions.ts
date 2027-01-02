@@ -7,6 +7,7 @@ import type { Said } from "@shared/i18n/said";
 import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import type { HostBrowserFrame, HostTaskBrowser } from "../host";
 import type { BrowserAudit } from "./browserAudit";
+import type { BrowserCompareInput, ComparePlaces } from "./comparePage";
 import type { ConnectionGuardHandle, ConnectionGuardOptions, GuardLookup } from "./connectionGuard";
 import type {
   BrowserActInput,
@@ -19,6 +20,7 @@ import type {
 import type { KeptPages } from "./keptPages";
 import type { AnswerProbe } from "./pageAnswers";
 import type { PageStarts } from "./pageStarts";
+import type { BrowserPlayInput } from "./playPage";
 import type { ProjectServer } from "./projectServer";
 import type { SignInStore } from "./savedSignInGrants";
 
@@ -34,6 +36,10 @@ export type HelperBrowser = {
   close: (input?: BrowserCloseInput) => Promise<BrowserAnswer>;
   /** Every page the browser holds, or that no browser is open; reads nothing on a page. */
   pages: () => Promise<BrowserAnswer>;
+  /** A page before and after the change, played in a hidden page of its own; absent where the computer has none. */
+  compare?: (input: BrowserCompareInput) => Promise<BrowserAnswer>;
+  /** A page played by a helper's script in a hidden page of its own; absent where the computer has none. */
+  play?: (input: BrowserPlayInput) => Promise<BrowserAnswer>;
 };
 
 export type TaskBrowsersOptions = {
@@ -65,6 +71,8 @@ export type TaskBrowsersOptions = {
    * for a file"). With none, it attaches nothing.
    */
   workingCopy?: (taskId: string) => string | undefined;
+  /** Where a page is compared with an earlier version, or played by a script (docs/task-browser.md, "Before and after"); none does neither. */
+  compare?: (taskId: string) => ComparePlaces | undefined;
   /**
    * One line on the task's own timeline: words, or the app's own words as a
    * fact the record words in the reader's language (docs/i18n.md, "Saved facts").

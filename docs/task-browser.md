@@ -53,6 +53,8 @@ One command in its shell, `heygm-browser-axi`, on Pi and the Claude client alike
   into the task's evidence folder,
   where the helper opens it with its read tool;
   once the person has handed the browser back it needs `--reason` ("A signed-in page").
+- `play` plays a page from one script, with its checks and photos ("A whole play in one script").
+- `compare` photographs a page before and after the change in one step ("Before and after").
 - A file a page downloads is saved in the task's evidence folder, and the next answer says where ("A download").
 - `stop` stops the browser, and `closepage` closes only a second page; `pages`, `console` and `network` read the browser's pages and the page's lists.
 
@@ -123,6 +125,66 @@ whether anything answers at a page's loopback address (`pageOutages.ts`),
 who holds a browser and its helper's request for help (`browserControl.ts`) and what each of its pages does,
 a second page included (`pageEvents.ts`).
 Callers drive every browser through `TaskBrowsers`, and import the shapes and words they share from the part that owns them.
+
+## A whole play in one script
+
+One command for each look and press made a whole play of one real first version take about eight minutes, and its helper played it eight times.
+`heygm-browser-axi play index.html --script <file.js>` plays it in one command (`src/core/browser/playPage.ts`):
+
+- The helper's script runs inside the playtester's hidden page, never in the task's own browser: that page has no sign-ins, and reaches nothing but the game's own files.
+- It presses real keys and clicks, checks the game's own values, and takes photos (`src/core/browser/playScript.ts`).
+- Two scripts play one after another, with the page opened again between them, so a saved game is checked too.
+- `--speed` plays up to ten steps of the game for each frame, each as long as always, so a long day passes in seconds and the game's sums stay true.
+- The answer names each check, what the page logged as an error, each photo and one sheet of them all.
+
+`TurnPlays` counts for each turn of a helper, and a new turn starts anew:
+
+- After two whole plays, the last one clean, a third is refused.
+  A play that found a fault always gets another.
+- `--part` plays only what changed, or takes one missing photo, in 12 seconds, as often as needed.
+- After 60 presses and clicks by hand on a page of plain files, the refusal names `play`.
+  Reading and photographing stay open, and a website or a page with a server of its own is not counted.
+
+### A Godot game
+
+`play project.godot --script <file.gd>` does the same for a Godot 4 game, with the same counts (`src/core/browser/playGodot.ts`).
+The person's own Godot runs the game with the helper's script beside it (`godotDriver.ts`): `--engine` names the program where `godot` is not on the search path.
+
+- Each frame is one sixtieth of a second of the game and is drawn as fast as the computer can, so a long day passes in seconds without `--speed`.
+- It is silent.
+  On Linux its window is on a hidden screen, drawn by Godot's Compatibility renderer because that screen has no graphics card.
+  On Windows and Mac the window opens beyond the screen's edge and does not take the keyboard once the game runs.
+- Nothing is read from a copy Godot has not imported yet: the refusal gives the one command that does it.
+- What Godot logs as an error makes the play not clean, a fault in the helper's script too.
+- It is the helper's own work on its own copy, as running Godot from its shell is, so no question is asked first; the game may reach the network and its own save folder as it can from there.
+
+A game of another engine is played from the helper's shell, and nothing counts its plays.
+
+### Where there is no play
+
+A computer that runs work has no hidden page, so there `play` refuses in words and nothing is counted.
+
+## Before and after
+
+A card that changes what a person sees shows a picture of before and one of after.
+Taking them by hand cost a helper one request for each step, and three jobs of one real game built a server of their own only to show the older version.
+`heygm-browser-axi compare index.html` does those steps with no model (`src/core/browser/comparePage.ts`):
+
+- It copies the version the change started from out of git into the task's temp folder, and removes it after: `--from`, or the last commit while files are uncommitted.
+- It plays that page and the page in the working copy the same way,
+  with the same random numbers and the presses of `--press`,
+  in the playtester's hidden page (`docs/playtest.md`,
+  "Permission"),
+  which reaches nothing but the game's own files.
+- It saves both pictures in the evidence folder and records them as the browser's own (`takenPictures.ts`), so a story takes them.
+- It answers how much of the picture changed and where, what the page logged as an error, one joined picture to look at, and the `views` line for the card.
+
+The helper still looks at the joined picture, and writes what it shows: a script cannot tell whether a change looks right.
+It refuses a page the older version does not have, a version over 500 MB and presses longer than 15 seconds, and says what to do instead.
+A page that needs a server of its project,
+a sign-in or another site is photographed with `open` and `screenshot`,
+and so is any page on a computer that runs work,
+whose app has no such hidden page for it.
 
 ## Finding pages without the browser
 

@@ -144,6 +144,8 @@ function messageOutput(answer: ChannelAnswer, rules: readonly string[]): string 
       help: [`\`${BROWSER_COMMAND} selectpage <n>\` makes a page current`, ...rules],
     });
   }
+  if (answer.plain)
+    return [answer.text, ...(rules.length > 0 ? [encode({ help: rules })] : [])].join("\n");
   return encode({ browser: answer.text, ...(rules.length > 0 ? { help: rules } : {}) });
 }
 
@@ -236,6 +238,12 @@ function command(
 const NO_RULES: readonly string[] = [];
 // i18n-exempt: a command's usage, read in the helper's shell
 const OPEN_SPEC = "open <url or file.html> [--start <command> --within <seconds>]";
+// i18n-exempt: a command's usage, read in the helper's shell
+const COMPARE_SPEC =
+  "compare <file.html> [--from <commit>] [--name <name>] [--press <keys>] [--after <seconds>] [--size <WxH>]";
+// i18n-exempt: a command's usage, read in the helper's shell
+const PLAY_SPEC =
+  "play <file.html> --script <file.js>[,<file.js>] [--part] [--speed <2-10>] [--size <WxH>] [--engine <godot>]";
 const SCROLL_DIRECTIONS = ["up", "down", "top", "bottom"] as const;
 type ScrollDirection = (typeof SCROLL_DIRECTIONS)[number];
 
@@ -506,6 +514,103 @@ export function browserCommands(
         );
       },
       { "--uid": "value", "--full-page": "switch", "--reason": "value" },
+    ),
+    compare: command(
+      COMPARE_SPEC,
+      // i18n-exempt: a command's help, read in the helper's shell
+      `Show what your change did to a page of plain files in one step: plays the page from the commit your change started from and the page you have now the same way, in hidden pages with the same random numbers, and saves name-before.png, name-after.png and name-both.png, the two beside each other, in your evidence folder. It says how much changed and where, and gives the views line for your card. No server, no checkout and no open browser needed. --from is that start commit; without it, your uncommitted files against the last commit. --press plays into the game first, such as "Enter ArrowUp:2 click:0.5,0.5": a key, a key held 2 seconds, a click at parts of the width and height. --after waits that many seconds, 2 without it.`,
+      async (args, browser) => {
+        const page = args.positional[0];
+        if (!page || args.positional.length > 1)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("compare needs one HTML file", usage("compare", COMPARE_SPEC));
+        const { "--from": from, "--name": name, "--press": press } = args.flags;
+        const after = args.flags["--after"];
+        const size = args.flags["--size"];
+        const seconds = after === undefined ? undefined : Number(after);
+        if (seconds !== undefined && !(seconds >= 0))
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("--after needs a number of seconds", usage("compare", COMPARE_SPEC));
+        const [, width, height] = /^(\d{3,4})x(\d{3,4})$/.exec(String(size ?? "")) ?? [];
+        if (size !== undefined && !width)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid(
+            "--size needs a width and height, such as 1280x720",
+            usage("compare", COMPARE_SPEC),
+          );
+        return ask(
+          browser,
+          "compare",
+          "compare",
+          {
+            page,
+            ...(typeof from === "string" ? { from } : {}),
+            ...(typeof name === "string" ? { name } : {}),
+            ...(typeof press === "string" ? { press } : {}),
+            ...(seconds !== undefined ? { after: seconds } : {}),
+            ...(width ? { size: { width: Number(width), height: Number(height) } } : {}),
+          },
+          NO_RULES,
+        );
+      },
+      {
+        "--from": "value",
+        "--name": "value",
+        "--press": "value",
+        "--after": "value",
+        "--size": "value",
+      },
+    ),
+    play: command(
+      PLAY_SPEC,
+      // i18n-exempt: a command's help, read in the helper's shell
+      `Play a page of plain files from one script, in a hidden page with real keys and clicks: one command for a whole play, in seconds. The script, in your working copy or temp folder, runs inside the page, so it reads the game's own top-level values and functions. It uses: await play.key("ArrowRight", 0.5), held half a second; await play.click("#start"), a selector, the words on a button, or parts of the width and height such as play.click(0.5, 0.5); play.fill("#name", "Ann"); await play.wait(2); await play.until(() => score > 0, 10), within ten seconds; await play.check("bees come home", () => bees > 0, bees), which goes on when it fails; await play.photo("night"), saved as night.png. Two scripts with a comma: the page opens again between them and keeps what it saved. --speed plays the game's clock that many times faster, step by step; sounds and CSS motion keep their pace. A whole play has 45 seconds. After two whole plays in a turn, the last one clean, only --part plays: what you changed or one missing photo, in 12 seconds. A Godot 4 game plays the same way: play project.godot --script play.gd, with --engine <path> when godot is not on the path. The script is func play(p): and uses await p.key("Right", 0.5), a key by Godot's name; await p.click("Play now"), a button's words or node name, or p.click(0.5, 0.5); await p.wait(2); await p.until(func(): return p.scene.score > 0, 10); p.check("bees come home", p.scene.bees > 0, p.scene.bees); await p.photo("night"). p.scene is the scene on screen and p.root.get_node("Game") an autoload. It runs as fast as the computer draws, so --speed is for pages only.`,
+      async (args, browser) => {
+        const page = args.positional[0];
+        const {
+          "--script": script,
+          "--part": part,
+          "--speed": speed,
+          "--size": size,
+          "--engine": engine,
+        } = args.flags;
+        const scripts = typeof script === "string" ? script.split(",").filter(Boolean) : [];
+        if (!page || args.positional.length > 1 || scripts.length === 0)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid(
+            "play needs one HTML file or project.godot, and its --script",
+            usage("play", PLAY_SPEC),
+          );
+        const times = speed === undefined ? 1 : Number(speed);
+        if (!Number.isInteger(times) || times < 1 || times > 10)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("--speed is a whole number up to 10", usage("play", PLAY_SPEC));
+        const [, width, height] = /^(\d{3,4})x(\d{3,4})$/.exec(String(size ?? "")) ?? [];
+        if (size !== undefined && !width)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("--size needs a width and height, such as 1280x720", usage("play", PLAY_SPEC));
+        return ask(
+          browser,
+          "play",
+          "play",
+          {
+            page,
+            scripts,
+            ...(part ? { part: true } : {}),
+            ...(typeof engine === "string" ? { engine } : {}),
+            ...(times > 1 ? { speed: times } : {}),
+            ...(width ? { size: { width: Number(width), height: Number(height) } } : {}),
+          },
+          NO_RULES,
+        );
+      },
+      {
+        "--script": "value",
+        "--part": "switch",
+        "--speed": "value",
+        "--size": "value",
+        "--engine": "value",
+      },
     ),
     pages: command(
       "pages",

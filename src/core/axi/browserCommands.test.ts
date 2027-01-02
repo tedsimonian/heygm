@@ -126,6 +126,26 @@ describe("heygm-browser-axi's commands", () => {
       { name: "after-send", fullPage: true, reason: "The booking reference" },
     ],
     [["screenshot", "--uid", "@g3:e4"], "capture", { ref: "g3:e4" }],
+    [
+      ["play", "index.html", "--script", "a.js,b.js", "--part", "--speed", "4"],
+      "play",
+      { page: "index.html", scripts: ["a.js", "b.js"], part: true, speed: 4 },
+    ],
+    [
+      ["play", "project.godot", "--script", "a.gd", "--engine", "C:\\Godot\\Godot_v4.exe"],
+      "play",
+      { page: "project.godot", scripts: ["a.gd"], engine: "C:\\Godot\\Godot_v4.exe" },
+    ],
+    [
+      ["compare", "index.html", "--from", "abc123", "--name", "cactus", "--press", "Enter a:2"],
+      "compare",
+      { page: "index.html", from: "abc123", name: "cactus", press: "Enter a:2" },
+    ],
+    [
+      ["compare", "game/index.html", "--after", "0.5", "--size", "800x600"],
+      "compare",
+      { page: "game/index.html", after: 0.5, size: { width: 800, height: 600 } },
+    ],
     [["pages"], "pages", {}],
     [["selectpage", "2"], "navigate", { page: 2 }],
     [["closepage", "2"], "close", { page: 2 }],
@@ -161,6 +181,11 @@ describe("heygm-browser-axi's commands", () => {
     ["snapshot", "--from", "zero"],
     ["snapshot", "--find", "x", "--full"],
     ["screenshot", "--uid", "@g3:e1", "--full-page"],
+    ["compare"],
+    ["play", "index.html"],
+    ["play", "index.html", "--script", "a.js", "--speed", "11"],
+    ["compare", "index.html", "--after", "soon"],
+    ["compare", "index.html", "--size", "big"],
     ["wait"],
     ["back", "now"],
     ["withdraw", "now"],
@@ -174,12 +199,13 @@ describe("heygm-browser-axi's commands", () => {
   // The approved design (rev-10), with the person's choice on an earlier task that a
   // helper attaches a file a page asked for from its own working copy, and
   // an earlier task's that it takes back its own request for the person's help.
-  it("offers exactly the approved commands, and nothing that runs script, answers a dialog, emulates, profiles or updates", async () => {
+  it("offers exactly the approved commands, and nothing that runs script in a page of the web, answers a dialog, emulates, profiles or updates", async () => {
     expect(Object.keys(BROWSER_COMMANDS).sort()).toEqual(
       [
         "back",
         "click",
         "closepage",
+        "compare",
         "console",
         "drag",
         "fill",
@@ -189,6 +215,7 @@ describe("heygm-browser-axi's commands", () => {
         "network",
         "open",
         "pages",
+        "play",
         "press",
         "reload",
         "screenshot",
@@ -340,6 +367,15 @@ describe("heygm-browser-axi's commands", () => {
     expect(network.stdout).toContain(
       'rows[1]{method,url,type,result}:\n  GET,"https://shop.example/api",Fetch,status 200',
     );
+  });
+
+  it("prints a comparison's lines as they are, so its views can be copied", async () => {
+    const text = '1.0% of the picture changed.\nFor your card: {"id":"cactus"}';
+    const answer = await run(["compare", "index.html"], () => ({
+      kind: "answer",
+      answer: { text, plain: true },
+    }));
+    expect(answer.stdout.trim()).toBe(text);
   });
 
   it("prints a picture's path for the read tool, never its bytes", async () => {

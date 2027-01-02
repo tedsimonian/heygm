@@ -262,16 +262,13 @@ describe("the trail a change leaves, driven through the core with no Electron in
         "gm · window size 150%",
       ]);
       expect(operations()).toBe(before + 3);
-      const lines = JSON.parse((await state.run({ area: "appearance" })).text);
-      expect(lines.find((line: { action: string }) => line.action === "window-size")).toMatchObject(
-        {
-          tier: "asked",
-          personAllowed: true,
-          gmAllowed: true,
-          allowedNow: true,
-          current: { size: 150 },
-        },
-      );
+      expect(JSON.parse((await state.run({ action: "window-size" })).text)).toMatchObject({
+        tier: "asked",
+        personAllowed: true,
+        gmAllowed: true,
+        allowedNow: true,
+        current: { size: 150 },
+      });
     } finally {
       detach();
       await core.dispatch("gm:settings:appearance:set", [appearance]);

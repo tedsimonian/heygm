@@ -30,6 +30,7 @@ import {
   type ReferencedFile,
   referencedFilesLines,
 } from "./handedPictures";
+import { keptGameNotice } from "./keptGameNotice";
 import { isPersonGuidance } from "./mergeAuthorization";
 import { filesRefusal, helperFiles, pictureHost, pictureSetRefusal } from "./messageHandover";
 import type { CardAuthorLane } from "./namedTaskWakes";
@@ -277,6 +278,12 @@ export class StudioSteer {
    * record before they steer.
    */
   programEvent(taskId: string, wake: TypedWake): void {
+    const kept = keptGameNotice(this.core, taskId, wake.facts);
+    if (kept) {
+      if (kept.row)
+        this.recordSteer(taskId, renderWake(wake), SUPERVISION, "recorded-held", kept.row);
+      return;
+    }
     this.core.options.tasks.turns.endIdle(taskId);
     void this.steerInternal(taskId, wake, SUPERVISION).catch(() => {
       console.warn("[studio] A program event's steer not delivered.");

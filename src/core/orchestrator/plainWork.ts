@@ -1,8 +1,11 @@
+import { stat } from "node:fs/promises";
+import { join } from "node:path";
 import type { ChangePresentationDraft } from "@shared/changePresentation";
 import * as m from "@shared/i18n/messages.generated";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { helperCardPicturesDir } from "../paths";
 import { stageChangePresentation } from "../pi/changePresentation";
+import type { FinishedVersions } from "../pi/finishWork";
 import { resolveCommitName } from "../workspace/commitName";
 import { git } from "../workspace/git";
 import { landingBranch } from "../workspace/localLand";
@@ -28,6 +31,79 @@ export function closingLines(words: string): string[] {
   return kept.map((line) => line.slice(0, 4_000));
 }
 
+/** Commits what a helper left, under the person's name; false while a command of its own still runs beside it. */
+async function commitLeftWork(
+  core: StudioCore,
+  task: TaskRuntime,
+  cwd: string,
+  message: string,
+): Promise<boolean> {
+  if (!(await git(cwd, ["status", "--porcelain"]))) return true;
+  if (core.options.hasRunningJobs?.(task.id)) return false;
+  const named = await (core.options.commitName?.(cwd, task.id) ?? resolveCommitName(cwd));
+  await git(cwd, ["add", "-A"]);
+  await git(cwd, [
+    "-c",
+    `user.name=${named.name}`,
+    "-c",
+    `user.email=${named.email}`,
+    "commit",
+    "-m",
+    message,
+  ]);
+  return true;
+}
+
+/** Where a local change started from the branch it goes into. */
+async function changeBase(
+  core: StudioCore,
+  task: TaskRuntime,
+  cwd: string,
+  head: string,
+): Promise<string | undefined> {
+  const record = core.options.tasks.get(task.id);
+  if (!record) return undefined;
+  const repo = record.repoId ? core.options.repos.get(record.repoId) : undefined;
+  const into = await landingBranch(cwd, branchWorkGoesInto(record, repo));
+  return into ? git(cwd, ["merge-base", head, `refs/heads/${into}`]) : undefined;
+}
+
+/** Files that change no picture, such as the notes a helper writes last. */
+const NO_PICTURE_FILE = /\.(md|txt)$/i;
+
+/**
+ * The commit and versions of a small job that ends in one command
+ * (`src/core/pi/finishWork.ts`); a throw says what stands in the way.
+ */
+export async function finishedVersions(
+  core: StudioCore,
+  task: TaskRuntime,
+  title: string,
+): Promise<FinishedVersions> {
+  const cwd = task.workspace?.cwd;
+  // i18n-exempt: refusals served only to the helper
+  const words = {
+    elsewhere: "This task's work does not merge on this computer: use story instead of finish.",
+    running: "A command of yours still runs beside files you did not commit: wait for it first.",
+    nothing: "Nothing changed since your task began, so there is no card to show.",
+  };
+  if (!cwd || !core.options.tasks.get(task.id)?.branch) throw new Error(words.elsewhere);
+  if (!(await commitLeftWork(core, task, cwd, title))) throw new Error(words.running);
+  const head = await git(cwd, ["rev-parse", "HEAD"]);
+  const base = await changeBase(core, task, cwd, head);
+  if (!base) throw new Error(words.elsewhere);
+  if (base === head) throw new Error(words.nothing);
+  const files = (await git(cwd, ["diff", "--name-only", "--diff-filter=d", "-z", base, head]))
+    .split("\0")
+    .filter((file) => file && !NO_PICTURE_FILE.test(file));
+  let written: FinishedVersions["written"];
+  for (const file of files) {
+    const at = (await stat(join(cwd, file)).catch(() => undefined))?.mtimeMs;
+    if (at !== undefined && at > (written?.at ?? 0)) written = { file, at };
+  }
+  return { base, head, ...(written ? { written } : {}) };
+}
+
 /**
  * Finishes a plain job (docs/orchestrator-contract.md, "A small job goes to a
  * plain model"): its helper was told nothing of cards, so when its turn ends
@@ -47,26 +123,11 @@ export async function offerPlainWork(
   const words = closingLines(closing);
   if (!record?.branch || !cwd || !walk || words.length === 0) return undefined;
   try {
-    if (await git(cwd, ["status", "--porcelain"])) {
-      // Uncommitted work beside a running command is not done: the command's end wakes the helper.
-      if (core.options.hasRunningJobs?.(task.id)) return undefined;
-      const named = await (core.options.commitName?.(cwd, task.id) ?? resolveCommitName(cwd));
-      await git(cwd, ["add", "-A"]);
-      await git(cwd, [
-        "-c",
-        `user.name=${named.name}`,
-        "-c",
-        `user.email=${named.email}`,
-        "commit",
-        "-m",
-        task.title,
-      ]);
-    }
+    // Uncommitted work beside a running command is not done: the command's end wakes the helper.
+    if (!(await commitLeftWork(core, task, cwd, task.title))) return undefined;
     const head = await git(cwd, ["rev-parse", "HEAD"]);
-    const repo = record.repoId ? core.options.repos.get(record.repoId) : undefined;
-    const into = await landingBranch(cwd, branchWorkGoesInto(record, repo));
-    if (!into) return undefined;
-    const base = await git(cwd, ["merge-base", head, `refs/heads/${into}`]);
+    const base = await changeBase(core, task, cwd, head);
+    if (!base) return undefined;
     if (base === head) return undefined;
     // A turn the app started, such as a notebook notice, that moved nothing leaves the card its words.
     const up = core.helperCards.openMergeCard(task.id);

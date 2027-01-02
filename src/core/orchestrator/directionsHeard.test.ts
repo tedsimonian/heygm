@@ -139,6 +139,43 @@ describe("where the person's words for a direction were heard", () => {
     });
   });
 
+  it("says which of the person's words the GM saved a direction from, so nothing asks about them again", async () => {
+    const directionHeard = vi.fn();
+    const h = setup({ silent: true, directionHeard });
+    bindDirections(h.agent, h.knowledge as KnowledgeService);
+    let ask = "";
+    await h.agent.converse({
+      text: "From now on, squash-merge every pull request.",
+      onAsk: (id) => {
+        ask = id;
+      },
+    });
+    await direction(
+      h,
+      { op: "add", id: "squash", text: "Squash-merge every pull request.", from: "turn" },
+      "The user said it in this turn.",
+    );
+    expect(directionHeard.mock.calls).toEqual([[{ messages: [ask] }]]);
+
+    const releases = card(h, "Ask before each release?");
+    h.supervisor.cardActions.replyToCard(releases, "Yes, ask me before every release.");
+    await tick();
+    await direction(
+      h,
+      { op: "add", id: "releases", text: "Ask before every release.", from: releases },
+      "The user replied on the card.",
+    );
+    expect(directionHeard).toHaveBeenLastCalledWith({ card: releases });
+    // A direction nobody said, and one that was refused, end no question.
+    await direction(h, { op: "add", id: "own", text: "Keep it short." }, "My own idea.");
+    await direction(
+      h,
+      { op: "add", id: "none", text: "Keep it.", from: "card-nope" },
+      "Not there.",
+    );
+    expect(directionHeard).toHaveBeenCalledTimes(2);
+  });
+
   it("refuses a citation the record does not hold, and saves nothing", async () => {
     const h = setup({
       silent: true,

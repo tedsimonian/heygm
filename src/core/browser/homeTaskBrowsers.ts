@@ -9,7 +9,7 @@ import type { DevicePairing } from "../devices/pairing";
 import type { HostCapabilities } from "../host";
 import type { JobManager } from "../jobs/jobManager";
 import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
-import { type AppPaths, helperEvidenceDir } from "../paths";
+import { type AppPaths, helperEvidenceDir, helperTempDir } from "../paths";
 import {
   type AuditCrossed,
   HomeBrowsers,
@@ -36,7 +36,7 @@ export type HomeBrowserAudit = Pick<OrgTelemetry, "audit" | "auditFrom" | "audit
  * another computer"), wherever this Mac keeps task browsers of its own.
  */
 type HomeBrowserOptions = {
-  host: Pick<HostCapabilities, "app" | "browser">;
+  host: Pick<HostCapabilities, "app" | "browser" | "playtestPages">;
   paths: AppPaths;
   tasks: Pick<TaskService, "get" | "note" | "listActive" | "onChange">;
   /** The computers that run work, which hold the browsers of their tasks. */
@@ -74,6 +74,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
   // The person's private sites list (docs/task-browser.md, "Private sites"):
   // read here as a browser opens a page, and lent to every computer that runs work.
   const privateSites = new PrivateSites(paths.privateSitesFile);
+  const workingCopy = (taskId: string) => tasks.get(taskId)?.worktreeDir ?? undefined;
   const localBrowsers = new TaskBrowsers({
     host: host.browser,
     max: taskBrowserLimit(
@@ -85,7 +86,19 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     ...browserLookup(host.app.packaged),
     evidenceDir: (taskId) => helperEvidenceDir(paths, taskId),
     // A page's request for a file takes one from the task's working copy alone.
-    workingCopy: (taskId) => tasks.get(taskId)?.worktreeDir ?? undefined,
+    workingCopy,
+    // A page before and after the change, each in the playtester's hidden page.
+    compare: (taskId) => {
+      const copy = workingCopy(taskId);
+      return host.playtestPages && copy
+        ? {
+            pages: host.playtestPages,
+            evidenceDir: helperEvidenceDir(paths, taskId),
+            workingCopy: copy,
+            tempDir: helperTempDir(paths, taskId),
+          }
+        : undefined;
+    },
     // What happens to a task's browser is news on its record.
     note: (taskId, text) => tasks.note(taskId, text, { news: true }),
     ...(options.audit

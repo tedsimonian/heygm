@@ -20,7 +20,7 @@ import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { helperSessionsDir } from "../paths";
-import { isPlainJob, isSmallJob } from "../pi/smallJobPrompt";
+import { isPlainJob, isSmallJob, pageOf } from "../pi/smallJobPrompt";
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/studioMachines";
@@ -50,6 +50,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { provisionTaskTemp } from "../tasks/taskTemp";
 import { customConnectionGone } from "./customConnection";
+import { missingPrograms } from "./missingPrograms";
 import { notePersonalRead } from "./personalRead";
 import { premiumWaitAt } from "./premiumHold";
 import { keptOn, reopenedOn } from "./reopenedOn";
@@ -140,9 +141,23 @@ export class StudioSessions {
   private readonly handover: StudioHandover;
   private readonly stops: StudioStops;
 
+  /** Programs this computer lacks, as last looked for. */
+  private missing: readonly string[] = [];
+
   constructor(private readonly core: StudioCore) {
     this.handover = new StudioHandover(core, this);
     this.stops = new StudioStops(core, this);
+    this.lookForPrograms();
+  }
+
+  /** Looked for beside the work, so no helper's start waits; each start looks again for the next. */
+  private lookForPrograms(): void {
+    void missingPrograms().then(
+      (missing) => {
+        this.missing = missing;
+      },
+      () => {},
+    );
   }
 
   /** The next helper's name: its number counts every helper opened since the app started. */
@@ -214,6 +229,7 @@ export class StudioSessions {
     if (helper.machineId === LOCAL_MACHINE_ID) {
       provisionTaskTemp(join(this.core.options.paths.helpersDir, task.id));
     }
+    this.lookForPrograms();
     const briefed = {
       ...helper,
       ...(this.core.options.source ? { source: await this.core.options.source() } : {}),
@@ -223,7 +239,10 @@ export class StudioSessions {
       // Every helper is told the person's computers and which one it runs on.
       ...this.core.placement.computersFor(helper.machineId),
       // Its app reads here are answerable by the quiet check; there, that computer keeps its own.
-      ...(helper.machineId === LOCAL_MACHINE_ID ? { openReads: task.openReads } : {}),
+      // Only this computer's programs are looked for; another one's helper finds out as before.
+      ...(helper.machineId === LOCAL_MACHINE_ID
+        ? { openReads: task.openReads, missing: this.missing }
+        : {}),
       // A bare command run through its command tool shows what the channel's would; a computer
       // that runs work builds its own, since a function does not cross to it.
       ...(helper.appCommandTool
@@ -257,10 +276,17 @@ export class StudioSessions {
         isSmallJob(this.core.options.tasks.get(task.id)?.shape, briefed.procedure) &&
         served.served.every(({ source }) => source === "builtin");
       if (smallJob) Object.assign(briefed, { smallJob: true as const });
-      if (smallJob && isPlainJob(this.core.options.tasks.get(task.id), briefed.procedure))
+      if (smallJob && isPlainJob(this.core.options.tasks.get(task.id), briefed.procedure)) {
+        const page = pageOf(
+          this.core.briefs.runbookFacts(task.id, briefed.procedure, binding.backend).projectFiles,
+        );
         Object.assign(briefed, {
-          plainJob: { tools: await this.core.toolHooks.plainJobTools(task.id) },
+          plainJob: {
+            tools: await this.core.toolHooks.plainJobTools(task.id),
+            ...(page ? { page } : {}),
+          },
         });
+      }
       // A small job lists only the skills its brief names; a list of thirty is read on every request.
       // One rated high, or sent to Review first, turns Careful while it runs, and its care notice
       // names that skill. A plain job is rated by nobody, so it never does.

@@ -228,6 +228,7 @@ While the game is on no branch, as in a rebase, the files are only written.
 
 At a save, the helpers at work on its changed files are told, and no others, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
 The game's notebook says who they are: one who read a notebook page on that file, or whose working copy changed it (`docs/game-notebook.md`, "Who hears of a change").
+A helper that is not in a turn hears it with its next one, several saves of one editor as one notice.
 A new property is one line for the whole list, not one for each record.
 The GM is not woken, because a person who tunes numbers for an hour would pay for a turn each time; it reads the game's files when it next needs them.
 **Ask your GM** opens a box over the page, typed or spoken, and sends the words with the editor's and the game's name; the person stays where they are, and the answer comes in the chat.

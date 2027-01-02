@@ -603,8 +603,12 @@ describe("the core, driven with no Electron in the process", () => {
     expect(lines.map((line: { action: string }) => line.action).sort()).toEqual(
       [...ACTION_NAMES].sort(),
     );
+    // Who may act is each action's own read; an area names its tier.
+    const whole = await Promise.all(
+      ACTION_NAMES.map(async (action) => JSON.parse((await state.run({ action })).text)),
+    );
     expect(
-      lines.every(
+      whole.every(
         (line: { action: keyof typeof ACTIONS; personAllowed: boolean; gmAllowed: boolean }) =>
           line.personAllowed &&
           line.gmAllowed ===
@@ -623,11 +627,9 @@ describe("the core, driven with no Electron in the process", () => {
     expect((await change.run({ ...scheduler, evidence: "A report asked." })).text).toContain(
       "stays with the user",
     );
-    expect(
-      JSON.parse((await state.run({ area: "general" })).text).find(
-        (line: { action: string }) => line.action === scheduler.action,
-      ),
-    ).toMatchObject({ allowedNow: false });
+    expect(JSON.parse((await state.run({ action: scheduler.action })).text)).toMatchObject({
+      allowedNow: false,
+    });
     const rule = "A fix for a broken main merges on its own once all of its checks pass.";
     const kept = await change.run({
       action: "direction",
@@ -668,9 +670,7 @@ describe("the core, driven with no Electron in the process", () => {
     await core.dispatch("gm:knowledge:direction:set", [
       { op: "retire", id: "d:window-rule", expectedRevision: 1, reason: "Done with it." },
     ]);
-    const listed = JSON.parse((await state.run({ area: "general" })).text).find(
-      (line: { action: string }) => line.action === "direction",
-    );
+    const listed = JSON.parse((await state.run({ action: "direction" })).text);
     expect(listed).toMatchObject({ tier: "judgment", gmAllowed: true, allowedNow: true });
     expect(listed.current.directions).toContainEqual(
       expect.objectContaining({ id: "d:fix-merge" }),
@@ -713,9 +713,7 @@ describe("the core, driven with no Electron in the process", () => {
       value: { op: "retire", id: "d:fix-merge", expectedRevision: 3 },
       evidence: "The user retired it.",
     });
-    const after = JSON.parse((await state.run({ area: "general" })).text).find(
-      (line: { action: string }) => line.action === "direction",
-    );
+    const after = JSON.parse((await state.run({ action: "direction" })).text);
     expect(after.current.directions).not.toContainEqual(
       expect.objectContaining({ id: "d:fix-merge" }),
     );
@@ -1119,8 +1117,7 @@ describe("the core, driven with no Electron in the process", () => {
         (line) => line.text === "GM · gitlab.example.com signed out",
       ),
     ).toBe(true);
-    const lines = JSON.parse((await state.run({ area: "general" })).text);
-    expect(lines.find((l: { action: string }) => l.action === "purge")).toMatchObject({
+    expect(JSON.parse((await state.run({ action: "purge" })).text)).toMatchObject({
       personAllowed: true,
       gmAllowed: false,
       allowedNow: false,

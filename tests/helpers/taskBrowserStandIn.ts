@@ -385,6 +385,7 @@ export function harness(
     openApp?: HostTaskBrowser["openApp"];
     serve?: TaskBrowsersOptions["serve"];
     privateSites?: TaskBrowsersOptions["privateSites"];
+    compare?: TaskBrowsersOptions["compare"];
     /** Set when the host should open no page, as one that cannot start a browser. */
     refuseOpen?: () => boolean;
     /** Awaited as each open the host was asked for begins: a test then decides when it finishes, or makes it fail. */
@@ -485,6 +486,7 @@ export function harness(
     ...(options.signIns ? { signIns: options.signIns } : {}),
     ...(options.now ? { now: options.now } : {}),
     ...(options.serve ? { serve: options.serve } : {}),
+    ...(options.compare ? { compare: options.compare } : {}),
     ...(options.privateSites ? { privateSites: options.privateSites } : {}),
     ...(options.installedOnly ? { installedOnly: options.installedOnly } : {}),
     ...(options.rules ? { rules: options.rules } : {}),

@@ -91,6 +91,32 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "an area read leaves a longer schema or value out and names the one-action read, which answers it whole",
     ),
   },
+  "src/core/browser/comparePage.ts": {
+    VERSION_MAX_BYTES: physical(
+      "an older version past 500 MB is not copied out of git to be played; the refusal names open and screenshot, which photograph any page",
+    ),
+    PLAY_MAX_SECONDS: physical(
+      "both versions are played inside the command's own minute, so each play ends by 15 seconds; a longer one goes through open, press and screenshot",
+    ),
+  },
+  "src/core/browser/playPage.ts": {
+    WHOLE_MAX_SECONDS: physical(
+      "a whole play ends inside the command's own minute; the answer names --speed, which plays ten times as much game in it",
+    ),
+    PART_MAX_SECONDS: physical(
+      "a part is what changed, played straight to; with --speed it holds two minutes of game, and there is no end to the parts a turn may play",
+    ),
+    WHOLE_PLAYS_MAX: physical(
+      "a third whole play right after a clean one is refused and --part named instead; a play that found a fault always gets another, and a new turn starts anew",
+    ),
+    HAND_STEPS_MAX: physical(
+      "past 60 presses by hand in a turn on a page of plain files the refusal names play, which does them in one command; reading stays open, and other pages are not counted",
+    ),
+    PHOTOS_MAX: physical("one play's photos fill one sheet; the next play takes more"),
+    SPEED_MAX: physical(
+      "a frame plays at most ten steps of the game, so it still draws; a longer game is played in parts",
+    ),
+  },
   "src/core/hooks/hookRunner.ts": {
     OUTPUT_MAX: physical(
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",

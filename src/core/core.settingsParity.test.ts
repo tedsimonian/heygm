@@ -262,10 +262,8 @@ describe("the GM's Settings actions, driven through the whole core", () => {
       const ownLines = () =>
         said.filter((text) => text === ACTIONS["ambient-own-style"].done(named)).length;
       expect(ownLines()).toBe(1);
-      const look = JSON.parse((await tool("app_state").run({ area: "appearance" })).text);
-      expect(
-        look.find((line: { action: string }) => line.action === "ambient-own-style").current,
-      ).toEqual(named);
+      const look = JSON.parse((await tool("app_state").run({ action: "ambient-own-style" })).text);
+      expect(look.current).toEqual(named);
       // One style reads whole by its name in any case, as Settings reads it.
       const lateShift = (await appearance()).ambientOwnStyles?.find(
         (own) => own.name === "Late shift 1",

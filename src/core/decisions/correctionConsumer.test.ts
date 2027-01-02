@@ -99,6 +99,29 @@ describe("durable correction consumer", () => {
     expect((h.db.prepare("SELECT COUNT(*) AS n FROM tasks").get() as { n: number }).n).toBe(0);
   });
 
+  it("asks the GM nothing about words it already saved a direction from", async () => {
+    // Flagged, and its wake still waits for the GM's turn to end.
+    const flagged = fixture(review);
+    flagged.consumer.enqueue(flagged.source, flagged.state);
+    await flagged.consumer.drain();
+    flagged.consumer.heard((source) => source.askId === "another");
+    expect(flagged.inbox.allFor(GM_RECIPIENT)).toHaveLength(1);
+    flagged.consumer.heard((source) => source.askId === "source-one");
+    expect(flagged.inbox.allFor(GM_RECIPIENT)).toEqual([]);
+    expect(flagged.inbox.allFor(CORRECTION_CASES)).toEqual([]);
+
+    // Still being asked as the GM saves: its late answer flags nothing.
+    const running = fixture(review, true);
+    running.consumer.enqueue(running.source, running.state);
+    const drained = running.consumer.drain();
+    await vi.waitFor(() => expect(running.decide).toHaveBeenCalledTimes(1));
+    running.consumer.heard((source) => source.askId === "source-one");
+    running.release();
+    await drained;
+    expect(running.inbox.allFor(GM_RECIPIENT)).toEqual([]);
+    expect(running.inbox.allFor(CORRECTION_CASES)).toEqual([]);
+  });
+
   it.each<DecisionAnswer>([
     { ...review, value: "ordinary" },
     { ...review, value: "unclear", outcome: "abstained" },

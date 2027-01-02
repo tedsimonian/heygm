@@ -22,6 +22,7 @@ import {
   THREAD_STEER_PREAMBLE,
 } from "./personWakes";
 import {
+  ONLY_CHECK_PASSED,
   REVIEW_HANDOFF_NEXT,
   REVIEW_NEW_HEAD_NEXT,
   REVIEWER_IDLE_NEXT,
@@ -606,6 +607,19 @@ describe("renderWake", () => {
         },
       }),
     ).toBe(`Host handoff from PI3-9 at 0123456789ab: verdict: pass\n${REVIEW_HANDOFF_NEXT.ship}`);
+    // Only where one review was all the change asked for does its pass rule out a proof.
+    expect(
+      renderWake({
+        facts: {
+          kind: "review-handoff",
+          from: "PI3-9",
+          head: "0123456789ab",
+          stage: "ship",
+          excerpt: "verdict: pass",
+          onlyCheck: true,
+        },
+      }),
+    ).toContain(`${REVIEW_HANDOFF_NEXT.ship} ${ONLY_CHECK_PASSED}`);
     expect(REVIEW_HANDOFF_NEXT.ship).toContain(
       "A local-only change needs no push or pull request.",
     );

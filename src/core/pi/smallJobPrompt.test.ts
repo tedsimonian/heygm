@@ -2,7 +2,7 @@ import { RISK_DIMENSIONS, RISK_LEVELS, RISK_WORDS } from "@shared/risk";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { HelperProcedureFacts } from "./piResources";
-import { isPlainJob, isSmallJob, smallJobPrompt } from "./smallJobPrompt";
+import { isPlainJob, isSmallJob, pageOf, plainJobPrompt, smallJobPrompt } from "./smallJobPrompt";
 
 const procedure = { delivery: "local-only", rigor: "standard" } as HelperProcedureFacts;
 const shape = { kind: "build", skipped_plan_because: "One small fix." } as unknown as WorkShape;
@@ -78,5 +78,19 @@ describe("smallJobPrompt", () => {
 
   it("stays far under the whole instructions' size", () => {
     expect(text.length).toBeLessThan(8_000);
+  });
+});
+
+describe("pageOf", () => {
+  it("names a Godot game's project file before any page", () => {
+    expect(pageOf(["docs/help.html", "game/index.html"])).toBe("game/index.html");
+    expect(pageOf(["help.html", "game/project.godot"])).toBe("game/project.godot");
+    expect(pageOf(["main.lua"])).toBeUndefined();
+  });
+
+  it("gives a plain job the script its game takes", () => {
+    expect(plainJobPrompt("/temp", "game/project.godot")).toContain("--script <file.gd>");
+    expect(plainJobPrompt("/temp", "index.html")).toContain("--script <file.js>");
+    expect(plainJobPrompt("/temp")).not.toContain("play");
   });
 });

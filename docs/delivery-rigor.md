@@ -308,6 +308,9 @@ The helper reads which dimensions it rated high, the review's key, and to report
 The review reads the test the helper ran on that version and is the only check:
 the app marks the change as one review and nothing more (`TaskDelivery.reviewOnly`),
 so a pass brings the card up with no second live proof, and after a fix the helper tests only what the fix reaches.
+The reviewer's brief and the handoff of its pass both say so (`onlyCheck`),
+since a report that called the proof missing once made the helper plan one and a second reviewer read it.
+When the reviewer rates such a change low, its warnings are notes that start no second round (`ONLY_CHECK_NOTES`); an error or a question for the person still blocks.
 On a real first game, the same rule with a second proof and its rounds cost half of the whole bill.
 A planned scenario, a run or an asked permission still asks for its proof.
 Two calls at once start one review, and a call while a review is open names that review.
@@ -2710,6 +2713,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Observe gains a fifth group, **Review**, listing review tasks with their verdicts (the verdict lives on the builder, read only while it still names that review task).
 
 ## Careful live validation
+
+A reviewer reads the rules for judging a proof run only when its builder has a live-validation record;
+without one its brief says how to answer that none was planned (`validationRules` in `src/core/orchestrator/reviewBrief.ts`).
+A record that arrives between two rounds brings the rules with it.
 
 Careful change work uses the builder to gather proof,
 with gm coordination when needed,

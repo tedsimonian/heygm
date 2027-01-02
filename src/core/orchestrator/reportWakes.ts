@@ -45,6 +45,8 @@ export type ReportFacts =
       round?: number;
       /** The change's lines at `head`, when the host read them (`ReviewHandoffData.lines`). */
       lines?: RoundLines;
+      /** With `ship`: this review was the whole check, so no live proof follows its pass. */
+      onlyCheck?: boolean;
       /**
        * The evidence and state revisions a `reread` hands over with `head`: a findings verdict
        * that read all three takes the handoff back while it waits (`Reviews.takeBackRead`). Absent
@@ -660,6 +662,11 @@ function requestedResponseNext(facts: Extract<ReportFacts, { kind: "requested-re
   return facts.line && facts.status === "answered" ? answered : relay;
 }
 
+/** A helper with no such word planned a proof after the pass, and a second reviewer read it. */
+// i18n-exempt: served to the helper in its handoff, stays English
+export const ONLY_CHECK_PASSED =
+  "That review was the whole check: plan and run no live proof and ask for no proof review, even where its report calls proof missing.";
+
 /** A review handoff's typed facts for its steer's record (`SteerEventData.handoff`); none for any other wake. */
 export function reviewHandoffOf(facts: { kind: string }): ReviewHandoffData | undefined {
   if (facts.kind !== "review-handoff") return undefined;
@@ -678,7 +685,7 @@ export const REPORT_WORDS: KindWords<ReportFacts> = {
   "review-handoff": (facts) => {
     const grown = facts.stage === "fix" ? grownFrom(facts.history, facts.lines) : undefined;
     // i18n-exempt: served to the helper in its handoff, stays English
-    return `Host handoff from ${facts.from} at ${facts.head}: ${facts.excerpt}${facts.lines ? `\nThe host counted the whole change at ${facts.head}: ${roundLinesWords(facts.lines)}.` : ""}${facts.findings?.length ? `\n${facts.stage === "card" ? "Findings for the user" : "Auto-fix findings"}:\n${facts.findings.map((line) => `- ${line}`).join("\n")}` : ""}${facts.history?.length ? `\n${renderReviewHistory(facts.history)}\n` : ""}\n${REVIEW_HANDOFF_NEXT[facts.stage]}${grown ? `\n${outgrownFixRule(grown)}` : ""}`;
+    return `Host handoff from ${facts.from} at ${facts.head}: ${facts.excerpt}${facts.lines ? `\nThe host counted the whole change at ${facts.head}: ${roundLinesWords(facts.lines)}.` : ""}${facts.findings?.length ? `\n${facts.stage === "card" ? "Findings for the user" : "Auto-fix findings"}:\n${facts.findings.map((line) => `- ${line}`).join("\n")}` : ""}${facts.history?.length ? `\n${renderReviewHistory(facts.history)}\n` : ""}\n${REVIEW_HANDOFF_NEXT[facts.stage]}${facts.onlyCheck ? ` ${ONLY_CHECK_PASSED}` : ""}${grown ? `\n${outgrownFixRule(grown)}` : ""}`;
   },
   "requested-response": (facts) =>
     `${REQUESTED_RESPONSE_OPENING}${facts.responseId} to request ${facts.requestId} for task ${facts.taskId}, submitted by task ${facts.contributorTask} (${facts.status}). Request: ${facts.question}\nResponse: ${facts.excerpt}\nThis is a saved response, independent of later reports and continuing work. Handling acknowledges delivery, not correctness. ${requestedResponseNext(facts)}`,

@@ -68,7 +68,7 @@ import {
 } from "./mergeAuthorization";
 import { fixFindings, fixOnce } from "./repeatedFixes";
 import type { ReviewReturn, ReviewVerdictFacts } from "./reportWakes";
-import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
+import { readingBasesOf, reviewCoversHead, reviewOnlyAsked, sameFilesOf } from "./reviewCarry";
 import { earlierHistory, isPersonAnswer, reviewHistory } from "./reviewHistory";
 import { type ReviewPick, reviewPick, reviewPickSaid } from "./reviewPick";
 import type { SettleOwners } from "./settleOwners";
@@ -339,6 +339,7 @@ export class Reviews {
       ...(standing ? { override: standing } : {}),
       allowed: alreadyAllowed(this.options.tasks, builder, headSha).allowances,
       proofFiles,
+      onlyCheck: builder.delivery?.reviewOnly,
       validation: validation
         ? {
             ...validation,
@@ -1070,6 +1071,7 @@ export class Reviews {
           from: task.key,
           head: sha,
           stage: "ship",
+          onlyCheck: reviewOnlyAsked(this.options.tasks.get(builder.id)?.delivery),
           ...(lines ? { lines } : {}),
           excerpt,
           round: this.roundsOf(builder),

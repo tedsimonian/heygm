@@ -3,6 +3,7 @@ import type { GameGenre } from "@shared/game/answers";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
 import { lintCardShape } from "../pi/cardLint";
+import { pictureQuestionsBody } from "../pi/pictureQuestions";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRST_VERSION_PAGE, firstVersionTask, isFirstVersion } from "./firstVersion";
 import { smallChangeTask } from "./smallChange";
@@ -43,8 +44,8 @@ describe("firstVersionTask", () => {
   });
 
   it("shows a picture question the card check accepts", () => {
-    const [question] =
-      FIRST_VERSION_PAGE.match(/<fieldset class="gm-picture-options".*<\/fieldset>/) ?? [];
+    const [, example = ""] = FIRST_VERSION_PAGE.match(/`(\{"things".*\})`/) ?? [];
+    const question = pictureQuestionsBody(example.replace(/<the number of[^>]*>/, "1"));
     const card = {
       title: "Eight questions about your game",
       body: question,

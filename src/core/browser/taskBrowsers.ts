@@ -53,13 +53,14 @@ import {
   titleOf,
   toldApp,
 } from "./browserRecord";
+import { type BrowserCompareInput, comparePage, NO_COMPARE_WORDS } from "./comparePage";
 import { type ConnectionGuardHandle, startConnectionGuard } from "./connectionGuard";
 import { checkOpenable, decidePageRequest, headersOf, originKey, pageBlock } from "./destinations";
 import { PageDiagnostics } from "./diagnostics";
 import { personEngineRefusal } from "./engineRefusal";
 import { saveDownload } from "./evidenceFiles";
 import { onGoogleRefusal } from "./googleRefusal";
-import { HelperCommands, refused } from "./helperCommands";
+import { type BrowserAnswer, HelperCommands, refused } from "./helperCommands";
 import { HiddenKeys } from "./hiddenKeys";
 import { RefBook } from "./outline";
 import { PageActions } from "./pageActions";
@@ -70,6 +71,7 @@ import { PageOutages } from "./pageOutages";
 import { startAfterOpen, startBeforeOpen, startMissing } from "./pageStartSteps";
 import { PersonInput } from "./personInput";
 import { pagePlaces } from "./places";
+import { type BrowserPlayInput, NO_PLAY_WORDS, TurnPlays } from "./playPage";
 import { type ProjectServer, serveProjectFolder } from "./projectServer";
 import { SavedSignInGrants } from "./savedSignInGrants";
 import { SiteAsks } from "./siteAsks";
@@ -288,6 +290,8 @@ export class TaskBrowsers {
    */
   private policyEpoch = 0;
   private keptGuard?: Promise<ConnectionGuardHandle | undefined>;
+
+  private readonly plays = new TurnPlays();
 
   constructor(private readonly options: TaskBrowsersOptions) {
     this.max = options.max ?? taskBrowserLimit(thisComputerSize());
@@ -651,6 +655,25 @@ export class TaskBrowsers {
     });
   }
 
+  /** A hidden page of its own, so the person's hold on the task's browser and its queue do not matter. */
+  private async compare(taskId: string, input: BrowserCompareInput): Promise<BrowserAnswer> {
+    if (this.disabled()) return browserPolicyRefusal();
+    const places = this.options.compare?.(taskId);
+    return places ? comparePage(input, places) : refused(NO_COMPARE_WORDS);
+  }
+
+  private async play(taskId: string, input: BrowserPlayInput): Promise<BrowserAnswer> {
+    if (this.disabled()) return browserPolicyRefusal();
+    const places = this.options.compare?.(taskId);
+    return places ? this.plays.play(taskId, input, places) : refused(NO_PLAY_WORDS);
+  }
+
+  /** The words that end a play by hand, where a script could play the page instead. */
+  private handStep(taskId: string): BrowserAnswer | undefined {
+    const words = this.options.compare?.(taskId) ? this.plays.handStep(taskId) : undefined;
+    return words ? refused(words) : undefined;
+  }
+
   /**
    * The browser one task's helper drives. Each command asks, as it starts,
    * whether the person holds the browser, so a command queued behind the
@@ -660,6 +683,8 @@ export class TaskBrowsers {
     const commands = this.commands;
     const policy = () => (this.disabled() ? browserPolicyRefusal() : undefined);
     return {
+      compare: (input) => this.compare(taskId, input),
+      play: (input) => this.play(taskId, input),
       navigate: async ({ start: asked, ...input }) => {
         if (this.disabled()) return browserPolicyRefusal();
         const cancelled = this.policyCancellation();
@@ -677,6 +702,7 @@ export class TaskBrowsers {
             const answer =
               this.control.held(taskId) ?? (await commands.navigate(taskId, input, cancelled));
             if (cancelled()) return browserPolicyRefusal();
+            if (input.url && !answer.refused) this.plays.opened(taskId, !input.url.includes("://"));
             const open = this.browsers.has(taskId);
             return startAfterOpen(taskId, answer, before, open, this.options.starts);
           })
@@ -690,7 +716,11 @@ export class TaskBrowsers {
       act: (input) =>
         this.queues.run(
           taskId,
-          async () => policy() ?? this.control.held(taskId) ?? this.actions.act(taskId, input),
+          async () =>
+            policy() ??
+            this.control.held(taskId) ??
+            this.handStep(taskId) ??
+            this.actions.act(taskId, input),
         ),
       capture: (input) =>
         this.queues.run(
@@ -986,6 +1016,7 @@ export class TaskBrowsers {
 
   /** A turn of the task's helper began or ended: a build the host started lives through it. */
   turn(taskId: string, running: boolean): void {
+    if (running) this.plays.began(taskId);
     if (!this.disabled()) this.options.starts?.turn(taskId, running, this.browsers.has(taskId));
   }
 
@@ -1022,6 +1053,7 @@ export class TaskBrowsers {
     this.outages.forget(taskId);
     this.stopped.delete(taskId);
     this.waiting.delete(taskId);
+    this.plays.forget(taskId);
   }
 
   /**
