@@ -378,7 +378,7 @@ describe("a helper's start_program", () => {
         args: { files: ["src/meter.ts"] },
         bound: 1,
       }),
-    ).toContain("Nothing was filed. The short title is 4 words and 25 characters");
+    ).toContain("Nothing was filed. The short title is 4 words and 27 characters");
     expect(h.tasks.list()).toHaveLength(before);
     await h.spec?.onStartProgram?.({
       title: "Cap each renderer",

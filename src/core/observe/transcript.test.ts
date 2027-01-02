@@ -207,7 +207,7 @@ describe("parseSessionJsonl", () => {
       timestamp: "2026-08-13T20:02:00.000Z",
       message: {
         role: "user",
-        content: "You are GM 3000, the user's calm desktop first officer. Hidden.",
+        content: "You are the GM aboard HeyGM, the user's calm desktop first officer. Hidden.",
       },
     });
     const parsed = parseSessionJsonl(`${header}\n${leaked}\n{"type":"message","id":`);

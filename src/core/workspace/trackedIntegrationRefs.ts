@@ -1,6 +1,6 @@
 import { defaultBranchName } from "./changeReading";
 import { git } from "./git";
-import { OLDER_SEEDED_REF, SEEDED_REF } from "./workspaceRefs";
+import { SEEDED_REF } from "./workspaceRefs";
 import type { TaskWorkspace } from "./workspaceService";
 
 /**
@@ -22,7 +22,6 @@ export async function trackedIntegrationRefs(
   // What the home sent this computer's default workspace is where its tasks
   // started, so it is merged work, not the task's.
   candidates.add(SEEDED_REF);
-  candidates.add(OLDER_SEEDED_REF);
   // The local default branch is where a local merge lands (`landTaskWork`),
   // whichever branch the folder has checked out.
   candidates.add(`refs/heads/${await defaultBranchName(repoDir)}`);

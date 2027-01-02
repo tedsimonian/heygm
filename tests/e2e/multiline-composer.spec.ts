@@ -8,7 +8,7 @@ import { pastePictures, promptInput } from "./prompt";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * The multi-line composer (fm3000-multiline-input-s1, PR 2; docs/composer.md).
+ * The multi-line composer (multiline-input-s1, PR 2; docs/composer.md).
  * Each test drives the real field and reads what reached the provider: a
  * long paste rides the turn as a chip whose full text the core writes to a
  * file, and on a Mac the shell keys edit the draft. The keys, short pastes,

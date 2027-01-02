@@ -135,8 +135,8 @@ describe("GmAgent flagship binding (broker phase 6)", () => {
         "No API key found for the selected model.",
         "",
         "Use /login to log into a provider via OAuth or API key. See:",
-        "  /Applications/Gm 3000.app/Contents/Resources/app/node_modules/@earendil-works/pi-coding-agent/docs/providers.md",
-        "  /Applications/Gm 3000.app/Contents/Resources/app/node_modules/@earendil-works/pi-coding-agent/docs/models.md",
+        "  /Applications/HeyGM.app/Contents/Resources/app/node_modules/@earendil-works/pi-coding-agent/docs/providers.md",
+        "  /Applications/HeyGM.app/Contents/Resources/app/node_modules/@earendil-works/pi-coding-agent/docs/models.md",
       ].join("\n"),
     );
     await tick();

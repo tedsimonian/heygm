@@ -35,15 +35,8 @@ describe("the state directory guard", () => {
     }
   });
 
-  // The HeyGM rename: the person's data lives under
-  // HeyGM's folders, and GM 3000's stay on disk as the recovery copy.
-  it("refuses the app's folders under both names", () => {
-    expect(protectedStateDirs(home).map((dir) => basename(dir))).toEqual([
-      "heygm",
-      "heygm-dev",
-      "gm-3000",
-      "gm-3000-dev",
-    ]);
+  it("refuses the app's folders for both builds", () => {
+    expect(protectedStateDirs(home).map((dir) => basename(dir))).toEqual(["heygm", "heygm-dev"]);
     for (const target of protectedStateDirs(home)) {
       expect(() => assertIsolatedStateDir(target, home)).toThrow(/overlaps the app's data/);
     }

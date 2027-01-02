@@ -384,8 +384,6 @@ const shared: ViteUserConfig = {
       // imports (tests/panel-contracts-aliases.test.ts).
       "@heygm/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
       "@heygm/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
-      "@gm/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
-      "@gm/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
     },
   },
   test: {

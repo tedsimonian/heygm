@@ -76,7 +76,6 @@ import {
   AXI_BASH_ENV,
   AXI_KEY_ENV,
   AXI_VERSION_ENV,
-  ownTaskCommand,
   STUDIO_SHELL_PROGRAM,
 } from "./names";
 import { ownPlaceCommands } from "./ownPlace";
@@ -677,8 +676,7 @@ export class AxiChannel {
     // Every answer from here comes back through the shell, a refusal too.
     const shell = form.get("shell");
     if (shell) this.options.answering?.(shell);
-    // GM 3000's name for a command is the same command.
-    const tool = ownTaskCommand(form.get("tool") ?? "");
+    const tool = form.get("tool") ?? "";
     const deadline = shellDeadline(received, form.get("cap"), form.get("started"));
     const appSpecs = isAppToolCommand(tool) ? this.appSpecsFor(grant, tool) : undefined;
     if (tool === BROWSER_COMMAND && this.options.browserDisabled?.(grant.taskId)) {

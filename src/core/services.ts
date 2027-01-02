@@ -36,6 +36,7 @@ import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
+import { bringOlderNames } from "./folderMove/olderNames";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
@@ -168,6 +169,7 @@ async function buildServices(
 ): Promise<CoreServices> {
   const startTimings = new StartTimings(undefined, undefined, options.progress);
   const paths = appPathsFor(host.app.userDataDir);
+  bringOlderNames(paths.userData);
   // Refuse before account warming, shell probes, counters or any service writes.
   assertSavedDataCompatible(paths.userData);
   startTimings.mark("saved-data-check");
@@ -245,8 +247,7 @@ async function buildServices(
   // Optional query index builds run after startCore returns.
   const db = await openDatabaseForStart(paths.userData);
   startTimings.mark("database-open");
-  // The one decision ledger (P6): routing, account and whose-turn sort rows,
-  // one writer.
+  // The one decision ledger (P6): routing, account and whose-turn sort rows, one writer.
   const ledger = new DecisionStore(db);
   const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "gm.db"));
   // The person's own-server hosts the app knows (GitHub Enterprise), read from the sign-ins below.
@@ -382,13 +383,8 @@ async function buildServices(
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each helper did from its kept sessions.
-  const studioRecords = startHomeStudioRecords({
-    paths,
-    vault,
-    tasks,
-    cards: cardStore,
-    modelLabel,
-  });
+  const recordSources = { paths, vault, tasks, cards: cardStore, modelLabel };
+  const studioRecords = startHomeStudioRecords(recordSources);
   const { helperTranscript, timeline } = studioRecords;
   const {
     taskProtocol,

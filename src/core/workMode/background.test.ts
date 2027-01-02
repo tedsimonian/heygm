@@ -8,13 +8,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { workLabelOf } from "@shared/codeNames";
 import type { DeviceGrant } from "@shared/devices";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createKeyIdentity } from "../devices/identity";
 import { JoinedHome } from "../devices/joinedHome";
-import { writeMoveRecord } from "../folderMove/record";
 import {
   acquireMoveLock,
   MOVE_LOCK_TRUST_MS,
@@ -26,16 +24,13 @@ import {
   agentRunExit,
   type BackgroundContext,
   bootUnit,
-  moveInBackground,
   pauseNewerWork,
   readInstalled,
-  retireStrays,
   serviceLabel,
   servicePlist,
   serviceUnit,
   startInBackground,
   stopInBackground,
-  writeInstalled,
 } from "./background";
 import { lockFolder } from "./lock";
 import { RUN_STOP_FILE } from "./windowsTask";
@@ -311,8 +306,7 @@ describe("the code a run its own agent started exits with", () => {
 });
 
 /**
- * The HeyGM rename: an agent kept under the other
- * app's label moves to this app's own in one step. The new one is set up and
+ * An agent kept under another label moves to this app's own in one step. The new one is set up and
  * started before the old one goes, and one the service manager refuses
  * leaves the old one as it was.
  */
@@ -378,143 +372,6 @@ describe("running in the background on Windows", () => {
     expect(existsSync(service.file)).toBe(false);
     expect(asked).toEqual([["/Delete", "/TN", service.label, "/F"]]);
     expect(existsSync(join(ctx.dataDir, RUN_STOP_FILE))).toBe(true);
-  });
-});
-
-describe("moving the background between the app's two names", () => {
-  const GM = workLabelOf("gm", "dev");
-  const agentFile = (ctx: BackgroundContext, label: string) =>
-    join(ctx.homeDir, "Library", "LaunchAgents", `${label}.plist`);
-
-  /** An agent GM 3000 set up for this folder, as its record and its file. */
-  const keptByGm = (ctx: BackgroundContext) => {
-    const file = agentFile(ctx, GM);
-    mkdirSync(join(ctx.homeDir, "Library", "LaunchAgents"), { recursive: true });
-    writeFileSync(
-      file,
-      servicePlist({ label: GM, launcher: LAUNCHER, dataDir: ctx.dataDir, env: {} }),
-    );
-    writeInstalled(ctx.dataDir, { service: { label: GM, file }, app: null });
-    return { label: GM, file };
-  };
-
-  it("starts this app's own agent first, then takes the other one away", async () => {
-    const { ctx, asked } = context();
-    const old = keptByGm(ctx);
-    expect(await startInBackground(ctx, { launcher: LAUNCHER, env: {}, app: null })).toBe(
-      "running",
-    );
-    const label = serviceLabel("dev");
-    const file = agentFile(ctx, label);
-    expect(asked).toEqual([
-      ["bootout", `gui/502/${label}`],
-      ["bootstrap", "gui/502", file],
-      ["print", `gui/502/${label}`],
-      ["bootout", `gui/502/${old.label}`],
-    ]);
-    expect(existsSync(file)).toBe(true);
-    expect(existsSync(old.file)).toBe(false);
-    expect(readInstalled(ctx.dataDir).service).toEqual({ label, file });
-  });
-
-  it("leaves the old agent as it was when the service manager refuses the new one", async () => {
-    const { ctx, asked } = context({ bootstrap: false });
-    const old = keptByGm(ctx);
-    const moved = await moveInBackground(ctx, {
-      label: serviceLabel("dev"),
-      launcher: LAUNCHER,
-      env: {},
-      app: null,
-    });
-    expect(moved.state).toBe("failed");
-    await moved.retire();
-    expect(existsSync(agentFile(ctx, serviceLabel("dev")))).toBe(false);
-    expect(existsSync(old.file)).toBe(true);
-    expect(readInstalled(ctx.dataDir).service).toEqual(old);
-    // The old one is started again, and never taken away.
-    expect(asked.at(-1)).toEqual(["bootstrap", "gui/502", old.file]);
-    expect(asked).not.toContainEqual(["bootout", `gui/502/${old.label}`]);
-  });
-
-  it("takes away what a move left: another label's agent for this folder, and another kept copy", async () => {
-    const { ctx, asked } = context();
-    const app = join(ctx.dataDir, "app", "HeyGM Dev.app");
-    const left = join(ctx.dataDir, "app", "GM 3000 Dev.app");
-    mkdirSync(app, { recursive: true });
-    mkdirSync(left, { recursive: true });
-    await startInBackground(ctx, { launcher: LAUNCHER, env: {}, app });
-    // An agent of the other label naming this folder, as a move that stopped partway leaves it.
-    const stray = agentFile(ctx, GM);
-    writeFileSync(
-      stray,
-      servicePlist({ label: GM, launcher: LAUNCHER, dataDir: ctx.dataDir, env: {} }),
-    );
-    asked.length = 0;
-    await retireStrays(ctx);
-    expect(existsSync(stray)).toBe(false);
-    expect(asked).toEqual([["bootout", `gui/502/${GM}`]]);
-    expect(existsSync(app)).toBe(true);
-    expect(existsSync(left)).toBe(false);
-    expect(existsSync(agentFile(ctx, serviceLabel("dev")))).toBe(true);
-  });
-
-  it("takes away an agent a move left that names the folder this one moved from", async () => {
-    const { ctx, asked } = context();
-    const older = scratchDir("heygm-background-older-");
-    writeMoveRecord(dirname(ctx.dataDir), {
-      schemaVersion: 1,
-      state: "done",
-      from: older,
-      to: dirname(ctx.dataDir),
-      at: "2026-10-14T00:00:00.000Z",
-    });
-    await startInBackground(ctx, { launcher: LAUNCHER, env: {}, app: null });
-    // The other label's agent, still naming the older folder's grant.
-    const stray = agentFile(ctx, GM);
-    writeFileSync(
-      stray,
-      servicePlist({
-        label: GM,
-        launcher: LAUNCHER,
-        dataDir: join(older, "work"),
-        env: {},
-      }),
-    );
-    asked.length = 0;
-    await retireStrays(ctx);
-    expect(existsSync(stray)).toBe(false);
-    expect(asked).toEqual([["bootout", `gui/502/${GM}`]]);
-    expect(existsSync(agentFile(ctx, serviceLabel("dev")))).toBe(true);
-  });
-
-  it("keeps its label with the folder its work is in", async () => {
-    const { ctx, asked } = context();
-    const older = { ...ctx, spelling: "gm" as const };
-    expect(await startInBackground(older, { launcher: LAUNCHER, env: {}, app: null })).toBe(
-      "running",
-    );
-    expect(readInstalled(ctx.dataDir).service).toEqual({
-      label: GM,
-      file: agentFile(ctx, GM),
-    });
-    expect(asked.slice(-2)).toEqual([
-      ["bootstrap", "gui/502", agentFile(ctx, GM)],
-      ["print", `gui/502/${GM}`],
-    ]);
-  });
-
-  it("leaves another folder's agent under the other label alone", async () => {
-    const { ctx, asked } = context();
-    await startInBackground(ctx, { launcher: LAUNCHER, env: {}, app: null });
-    const other = agentFile(ctx, GM);
-    writeFileSync(
-      other,
-      servicePlist({ label: GM, launcher: LAUNCHER, dataDir: "/elsewhere/work", env: {} }),
-    );
-    asked.length = 0;
-    await retireStrays(ctx);
-    expect(existsSync(other)).toBe(true);
-    expect(asked).toEqual([]);
   });
 });
 

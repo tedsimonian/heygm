@@ -46,12 +46,12 @@ describe("studio tools", () => {
   it("exposes exactly the closed set", () => {
     const { byName } = toolset();
     expect([...byName.keys()].sort()).toEqual([
-      "studio_status",
       "interrupt_helper",
       "move_task",
       "settle_task",
       "spawn_helper",
       "steer_helper",
+      "studio_status",
     ]);
   });
 

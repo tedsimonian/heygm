@@ -166,7 +166,7 @@ describe("Usage's cost per task", () => {
     at: NOW,
     tasks: daysAgo.map((ago, index) => ({
       closedAt: NOW - ago * DAY,
-      project: { id: "repo-gm", name: "gm-3000" },
+      project: { id: "repo-gm", name: "heygm" },
       kind: "implement",
       tokens: 2_000_000 + index * 100_000,
       cost: 2 + index / 10,

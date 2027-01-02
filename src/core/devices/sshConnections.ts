@@ -550,7 +550,6 @@ export class SshConnections {
     this.options.changed();
     let stopFor: SshStopReason | null = null;
     let routed = false;
-    let movedAway = false;
     let master: SshMaster;
     // What this attempt's controller says counts only while the line is still
     // its own: once an operation holds the line, or it closed, a late word -
@@ -596,7 +595,6 @@ export class SshConnections {
           this.options.changed();
           return;
         case "refused":
-          movedAway = message.reason === "moved";
           stopFor = stopForRefusal(message.reason);
           return;
       }
@@ -659,10 +657,7 @@ export class SshConnections {
       if (line.upAt !== null && this.now() - line.upAt >= (this.options.stableMs ?? STABLE_MS))
         line.failures = 0;
       line.upAt = null;
-      // Its work's folder moved: made again by design, so connecting, not a drop.
-      // Its tries keep backing off: a far end that keeps ending this way is not coming up.
-      if (movedAway) this.startConnecting(line, true);
-      else line.fresh = false;
+      line.fresh = false;
       line.agent = "unknown";
       line.toldNotStarted = false;
       // Past what stopped it: dropped like any other, so tried again as one.

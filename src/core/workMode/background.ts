@@ -1,15 +1,13 @@
 import { execFile, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import type { NetworkInterfaceInfo } from "node:os";
-import { basename, dirname, join } from "node:path";
-import { OWN_IDENTITY, type Spelling, workLabelOf, workLabels } from "@shared/codeNames";
+import { dirname, join } from "node:path";
+import { workLabelOf } from "@shared/codeNames";
 import { automaticStartupSchema } from "@shared/devices";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 import { JoinedHome } from "../devices/joinedHome";
-import { pathsOf } from "../folderMove/due";
-import { readMoveRecord } from "../folderMove/record";
 import { hostEnv } from "../hostEnv";
 import { moveLockPathFor, moveLockRunning } from "../storage/moveLock";
 import { onHomeMac } from "./homePlace";
@@ -23,14 +21,12 @@ import {
   type LaunchctlResult,
   type Launcher,
   launchdLifecycle,
-  plistString,
   reloadAgent,
   reloadAgentCommand,
   type StopAnswer,
   type Systemctl,
   systemdLifecycle,
   systemdUserUnits,
-  unitWord,
   wantedBy,
 } from "./serviceLifecycle";
 import { trialPathOf } from "./updateTrial";
@@ -90,13 +86,6 @@ export type ServiceManager =
 export type BackgroundContext = {
   flavor: BuildFlavor;
   dataDir: string;
-  /**
-   * The spelling whose folder `dataDir` is in (`WorkModePlace.folderSpelling`):
-   * the agent's label follows the folder, so an agent set up while the work
-   * is still in an older spelling's folder keeps that spelling's label, and
-   * the one-time move hands it to this app's own. This app's own when absent.
-   */
-  spelling?: Spelling;
   /** The user's home folder, whose `Library/LaunchAgents` holds a Mac's agent. */
   homeDir: string;
   /** The user's number: the agent runs in that user's own session. */
@@ -143,11 +132,10 @@ function writeAutomaticStartup(
 
 /**
  * This app's agent label: one per flavor, so a development copy never
- * stands in for the installed one (`workLabelOf`, `@shared/codeNames`); for
- * a work folder of another spelling, that spelling's.
+ * stands in for the installed one (`workLabelOf`, `@shared/codeNames`).
  */
-export function serviceLabel(flavor: BuildFlavor, spelling: Spelling = OWN_IDENTITY): string {
-  return workLabelOf(spelling, flavor);
+export function serviceLabel(flavor: BuildFlavor): string {
+  return workLabelOf(flavor);
 }
 
 /** What GM set up outside its data folder here, or nothing when it set up nothing. */
@@ -356,7 +344,7 @@ type AgentText = { launcher: Launcher; env: Readonly<Record<string, string>> };
 const AGENTS: Record<"launchd" | "systemd" | "schtasks", Adapter> = {
   launchd: {
     service: (context, named) => {
-      const label = named ?? serviceLabel(context.flavor, context.spelling);
+      const label = named ?? serviceLabel(context.flavor);
       return { label, file: join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`) };
     },
     write: (context, service, text) =>
@@ -390,7 +378,7 @@ const AGENTS: Record<"launchd" | "systemd" | "schtasks", Adapter> = {
   },
   systemd: {
     service: (context, named) => {
-      const label = `${named ?? serviceLabel(context.flavor, context.spelling)}.service`;
+      const label = `${named ?? serviceLabel(context.flavor)}.service`;
       return { label, file: join(systemdUserUnits(configHomeOf(context)), label) };
     },
     write: (context, service, text) =>
@@ -418,7 +406,7 @@ const AGENTS: Record<"launchd" | "systemd" | "schtasks", Adapter> = {
    */
   schtasks: {
     service: (context, named) => {
-      const label = named ?? serviceLabel(context.flavor, context.spelling);
+      const label = named ?? serviceLabel(context.flavor);
       return { label, file: join(context.dataDir, `${label}.xml`) };
     },
     write: (context, service, text) => {
@@ -556,7 +544,7 @@ export async function startInBackground(
 ): Promise<InBackgroundNow> {
   const moved = await moveInBackground(context, {
     ...options,
-    label: serviceLabel(context.flavor, context.spelling),
+    label: serviceLabel(context.flavor),
   });
   await moved.retire();
   return moved.state;
@@ -578,8 +566,7 @@ export type MovedInBackground = {
  * Sets up the agent under `label` and starts it. Under the label
  * `installed.json` records already, or with none recorded, that is all, as
  * a join or an update always did. Under another label it is a move, in one
- * step (the HeyGM rename): a renamed app's agent, or
- * one coming back to this app, takes the place of the one recorded. The
+ * step: this app's agent takes the place of the one recorded. The
  * new one is set up and started first, and recorded only once the service
  * manager took it; the old one goes last (`retire`). Their runs never
  * overlap: each works only while it holds the data folder
@@ -654,24 +641,9 @@ export async function moveInBackground(
 }
 
 /**
- * The grants an agent of this work folder may name: its own, and, once the
- * one-time move brought its data folder over from an older one, the older
- * folder's, as named and as the disk resolves it (`pathsOf`).
- */
-function grantsOf(dataDir: string): string[] {
-  const from = readMoveRecord(dirname(dataDir))?.from;
-  return [
-    join(dataDir, "home.json"),
-    ...(from ? pathsOf(from).map((older) => join(older, basename(dataDir), "home.json")) : []),
-  ];
-}
-
-/**
  * Writes the agent's file anew for this work folder and records it, without
  * asking the service manager, which reads the file at its next load - the
- * next login: for an agent whose own run cannot set it up anew now, after
- * the one-time move took its folder elsewhere and the agent under this app's
- * own label was refused.
+ * next login: for an agent whose own run cannot set it up anew now.
  */
 export function rewriteInBackground(
   context: BackgroundContext,
@@ -716,46 +688,22 @@ export async function reloadInBackground(
 }
 
 /**
- * What a move that stopped partway left beside the agent `installed.json`
- * records, taken away by the run once it holds the data folder: an agent of
- * this flavor under another of the app's labels whose file still names this
- * folder - or the older folder the one-time move brought it from - and a
- * copy of GM in `app/` other than the one recorded. It reads only
- * those labels' files and that folder, so another folder's agent stays.
- * Run from such an agent, letting it go ends this process, as a retire
- * does; the recorded one then runs.
+ * Takes away what an update that stopped partway left beside the copy
+ * `installed.json` records: any other copy of the app in `app/`.
  */
-export async function retireStrays(context: BackgroundContext): Promise<void> {
-  const { service, app } = readInstalled(context.dataDir);
-  if (app) {
-    const kept = dirname(app);
-    let entries: string[] = [];
-    try {
-      entries = readdirSync(kept);
-    } catch {
-      // Nothing kept there.
-    }
-    for (const entry of entries)
-      if (join(kept, entry) !== app && /\.app(\.next)?$/.test(entry))
-        rmSync(join(kept, entry), { recursive: true, force: true });
+export function retireStrays(context: Pick<BackgroundContext, "dataDir">): void {
+  const { app } = readInstalled(context.dataDir);
+  if (!app) return;
+  const kept = dirname(app);
+  let entries: string[] = [];
+  try {
+    entries = readdirSync(kept);
+  } catch {
+    // Nothing kept there.
   }
-  if (!service) return;
-  const adapter = adapterOf(context);
-  const grants = grantsOf(context.dataDir);
-  for (const label of workLabels(context.flavor)) {
-    const stray = adapter.service(context, label);
-    if (stray.label === service.label) continue;
-    let text = "";
-    try {
-      text = readFileSync(stray.file, "utf8");
-    } catch {
-      continue;
-    }
-    if (!grants.some((home) => text.includes(plistString(home)) || text.includes(unitWord(home))))
-      continue;
-    for (const file of serviceFiles(stray)) rmSync(file, { force: true });
-    await adapter.unload(context, stray);
-  }
+  for (const entry of entries)
+    if (join(kept, entry) !== app && /\.app(\.next)?$/.test(entry))
+      rmSync(join(kept, entry), { recursive: true, force: true });
 }
 
 /**

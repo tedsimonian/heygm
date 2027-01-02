@@ -73,8 +73,8 @@ const RAIN = {
 const listed = (has: boolean): OwnList =>
   has ? { styles: [RAIN], themes: [HARBOUR] } : NO_OWN_LIST;
 
-type Gm = "studio" | "pro";
-type Step = { kind: "show" | "toggle"; gm: Gm } | { kind: "wear" | "base" | "save" };
+type GM = "studio" | "pro";
+type Step = { kind: "show" | "toggle"; gm: GM } | { kind: "wear" | "base" | "save" };
 const STEPS: readonly Step[] = [
   { kind: "show", gm: "studio" },
   { kind: "show", gm: "pro" },
@@ -92,12 +92,12 @@ const said = (step: Step) => ("gm" in step ? `${step.kind} ${step.gm}` : step.ki
  * computer last heard that list, is heard without it.
  */
 type Model = {
-  lists: Record<Gm, boolean>;
-  heard: Record<Gm, boolean>;
+  lists: Record<GM, boolean>;
+  heard: Record<GM, boolean>;
   shown: GM;
   wearing: boolean;
 };
-function hearModel(model: Model, gm: Gm): void {
+function hearModel(model: Model, gm: GM): void {
   if (model.wearing && model.heard[gm] && !model.lists[gm]) model.wearing = false;
   model.heard[gm] = model.lists[gm];
 }
@@ -121,11 +121,11 @@ function stepModel(model: Model, step: Step): void {
  */
 function twoGms(studio: boolean, pro: boolean) {
   const top = scratchDir("view-look-gms-");
-  const folders: Record<Gm, JoinedHome> = {
+  const folders: Record<GM, JoinedHome> = {
     studio: new JoinedHome(top),
     pro: new JoinedHome(join(top, "kept", "pro")),
   };
-  const open = (gm: Gm) =>
+  const open = (gm: GM) =>
     new ViewLook(
       new JoinedHome(top),
       () => {},

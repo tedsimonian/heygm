@@ -37,9 +37,8 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * the D-9 card-body bridge and replaces it for every frame the host opens -
  * card bodies (srcdoc) and template mounts (the app-frame vehicle) alike.
  *
- * Inside the frame it exposes exactly `window.gm` and nothing more - the
- * same bridge also as `window.gm`, GM 3000's name for it, which a
- * card or panel written before the HeyGM rename calls:
+ * Inside the frame it exposes exactly `window.gm` and nothing more, also
+ * under each other spelling this build reads (`SPELLINGS`):
  *
  * - `gm.subscribe(read, args, onValue, onError?)` - a read-catalog
  *   subscription. The host executes the read, pushes the first value and
@@ -105,8 +104,7 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * host rounds it as its layout needs (a card body up to a whole pixel, a
  * panel in the frame realm not at all, so it lays out exactly as the same
  * panel does in the app's window). `resize` and `link` are one-way notifications
- * kept from v1; `data-gm-action` clicks and `window.gmAction` (and
- * GM 3000's `data-gm-action` and `window.gmAction`) stay for the
+ * kept from v1; `data-gm-action` clicks and `window.gmAction` stay for the
  * agent-authored card bodies that already use them. `image` is their
  * sibling (card pictures, phase 3 of the locked plan): a click on ANY
  * `<img>` posts the clicked index and every picture of the body a press
@@ -260,9 +258,8 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var caps = { pictures: false, escape: false, expand: false, sound: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
-  // A hook in another spelling of the app's code names - GM 3000's
-  // data-gm-action, gm-mono - reads as this build's own too, so a card
-  // written before the HeyGM rename works here (src/shared/codeNames.ts). Every
+  // A hook in another spelling of the app's code names reads as this
+  // build's own too, so an older card works here (src/shared/codeNames.ts). Every
   // element is read as it arrives and again as such an attribute changes; the
   // author's own attributes and classes stay as written.
   var OWN = ${JSON.stringify(OWN_SPELLING)};
@@ -771,8 +768,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     }
   };
   Object.freeze(gm);
-  // The same bridge under every spelling's name: window.gm, and window.gm
-  // for a body written before the HeyGM rename.
+  // The same bridge under every spelling's name.
   ${SPELLINGS.map((spelling) => `window.${spelling} = gm;`).join(" ")}
   ${SPELLINGS.map(
     (spelling) =>
@@ -1089,4 +1085,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-P4ndMskgpNhnfaWYgHf9NLRyiNyLA4Yz5Ev1SPPwptA=";
+export const FRAME_BRIDGE_SHA256 = "sha256-G/BeQQmwgSwPhbBDL6V+bV5bMVwmTHLi4YFPPE2yOWU=";

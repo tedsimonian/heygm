@@ -17,13 +17,6 @@ export const UBUNTU_PACKAGE_RELEASES = ["24.04", "26.04"] as const;
 
 export const UBUNTU_PACKAGE_BIN = "/opt/heygm/heygm";
 
-/**
- * Where GM 3000's Ubuntu package put its program. HeyGM's
- * package replaces that package and leaves this path as a link to its own
- * program (docs/linux-packages.md, "The old program path").
- */
-export const GM_PACKAGE_BIN = "/opt/gm-3000/gm-3000";
-
 /** What `sudo -n true` found: install with no password, a password, or not at all. */
 export type SudoRight = "free" | "password" | "no";
 
@@ -114,13 +107,12 @@ export const UBUNTU_PROBE_LINES: readonly string[] = [
 /**
  * Finds the copy the work runs from. On Ubuntu 24.04 and 26.04 the package's
  * own program wins, so removing the computer does not need an AppImage kept
- * there; a computer still on GM 3000's package runs from its program
- * until it takes HeyGM's. Anywhere else, the AppImage kept in the work
+ * there. Anywhere else, the AppImage kept in the work
  * folder, as before.
  */
 export const UBUNTU_KEPT_LINES: readonly string[] = [
   'U=""',
-  `for u in ${UBUNTU_PACKAGE_BIN} ${GM_PACKAGE_BIN}; do if [ -x "$u" ]; then U="$u"; break; fi; done`,
+  `if [ -x ${UBUNTU_PACKAGE_BIN} ]; then U=${UBUNTU_PACKAGE_BIN}; fi`,
   'if [ -n "$U" ] && [ -r /etc/os-release ]; then',
   "  ID=\"$(sed -n 's/^ID=//p' /etc/os-release | head -n 1 | tr -d '\"')\"",
   "  VER=\"$(sed -n 's/^VERSION_ID=//p' /etc/os-release | head -n 1 | tr -d '\"')\"",

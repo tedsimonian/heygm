@@ -68,6 +68,7 @@ import { ownFirewallLook } from "../devices/firewall";
 import { HomeLink, type HomeLinkState } from "../devices/homeLink";
 import { JoinedHome } from "../devices/joinedHome";
 import { FileReach, protectedPlaces } from "../files/fileReach";
+import { bringOlderNames } from "../folderMove/olderNames";
 import { type GitRouteHandle, openGitRoute } from "../forge/gitEndpoint/openGitRoute";
 import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../homeMove/arriving";
 import { JOIN_SAVE_MS, joinNotedBeside } from "../homeMove/joinHere";
@@ -203,6 +204,7 @@ export function startWorkMode(options: StartWorkModeOptions): StartWorkModeOutco
     say(workModeWords.busy);
     return { ok: false, reason: "busy" };
   }
+  bringOlderNames(dataDir);
   // Read again under the lock: a join or a removal may have finished between.
   const joined = joinedHome.read();
   if (!joined) {
@@ -233,11 +235,8 @@ export function startWorkMode(options: StartWorkModeOptions): StartWorkModeOutco
     // i18n-exempt: a line of the work log, never shown
     log(`the sign-ins a GM left here stay where they are: ${String(error)}`);
   }
-  // With the folder held, an agent or copy a move left behind goes.
-  if (options.background)
-    void retireStrays(options.background.context).catch((error) =>
-      log(`could not take away what a move left: ${String(error)}`),
-    );
+  // With the folder held, a copy of the app an update left behind goes.
+  if (options.background) retireStrays(options.background.context);
   // A Windows PC's own copies: the ones an update replaced go, or a trial
   // whose watcher a sign-out ended is watched again.
   const settleCopies = () =>

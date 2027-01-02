@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
 import { PassThrough } from "node:stream";
 import { REMOTE_ACCESS_DISABLED_REASON } from "@shared/managedPolicy";
 import {
@@ -20,7 +20,6 @@ import { JoinedHome } from "../devices/joinedHome";
 import { DevicePairing } from "../devices/pairing";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
-import { writeRetiredMarker } from "../folderMove/record";
 import { type ConnectEnded, type ConnectOptions, connectFromHome } from "./connect";
 import { HomeRoute, ROUTE_LEASE_MS } from "./route";
 
@@ -244,21 +243,6 @@ describe("the controller of the home's SSH connection", () => {
     await vi.waitFor(() => expect(new HomeRoute(dataDir).current(grant)).toBe(nextSocket));
     next.hangUp();
     expect(await next.ended).toBe("ended");
-  });
-
-  it("ends at the next beat once its folder moved into a newer app's, so the home connects to where the work is", async () => {
-    const { port, grant, expected } = await joined();
-    const dataDir = join(scratchDir("heygm-connect-moving-"), "work");
-    new JoinedHome(dataDir).join(grant, 0);
-    const moving = controller({ dataDir, expected });
-    await forwardAt(await moving.socket(), port);
-    moving.home("forwarded");
-    await vi.waitFor(() => expect(moving.said[1]?.gm).toBe("route"));
-    writeRetiredMarker(dirname(dataDir), "/Users/sam/Library/Application Support/heygm", "x");
-    moving.home("beat");
-    expect(await moving.ended).toBe("moved");
-    expect(moving.said.at(-1)).toEqual({ gm: "refused", reason: "moved" });
-    expect(new HomeRoute(dataDir).current(grant)).toBeNull();
   });
 
   it("refuses a folder that runs work for another home or as another computer, or none, and touches nothing", async () => {

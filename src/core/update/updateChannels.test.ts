@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   buildUpdateTarget,
-  GM_TAP,
   HEYGM_TAP,
   parseUpdateTargets,
   readUpdateChannelMarker,
@@ -62,7 +61,7 @@ describe("the installed subscription", () => {
   // An explicit tap/cask lets Homebrew trust an older installation's
   // selected cask, without trusting the rest of either public tap.
   it("names each channel's own tap and cask in its upgrade command", () => {
-    for (const tap of [HEYGM_TAP, GM_TAP]) {
+    for (const tap of [HEYGM_TAP]) {
       for (const channel of ["stable", "alpha"] as const) {
         expect(upgradeCommandFor(channel, tap)).toBe(
           `brew update && brew upgrade --cask ${tap.tap}/${tap.caskTokens[channel]}`,
@@ -162,17 +161,5 @@ describe("the published update targets", () => {
         sourceCommit: "c".repeat(40),
       }),
     ).toThrow(/not a stable or alpha version/);
-  });
-});
-
-describe("the channel marker an install writes", () => {
-  it("reads the channel of a marker that says it came through the old cask", () => {
-    const dir = scratchDir("gm-channel-old-cask-");
-    writeFileSync(
-      join(dir, UPDATE_CHANNEL_MARKER),
-      `${JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true })}\n`,
-    );
-    expect(readUpdateChannelMarker(dir)).toBe("alpha");
-    expect(resolveUpdateChannel(dir, "0.4.0-alpha.75")).toBe("alpha");
   });
 });

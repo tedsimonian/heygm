@@ -17,7 +17,7 @@ export async function checkInstalledHomebrew(world) {
   assert(env.HEYGM_LOCAL_CODESIGN_DIR.startsWith(`${home}/`));
   assert(existsSync(brewPath), "The disposable Mac must provide Homebrew for its installation check");
   const { renderCask } = await runner.import(join(root, "src/core/update/tapPublication.ts"));
-  const { HEYGM_TAP, GM_TAP, buildUpdateTarget, targetsUrlOf, upgradeCommandFor } =
+  const { HEYGM_TAP, buildUpdateTarget, targetsUrlOf, upgradeCommandFor } =
     await runner.import(join(root, "src/core/update/updateChannels.ts"));
   const { MAC_INSTALLATION_ATTRIBUTE, MAC_INSTALLATION_RESOURCE, DIRECT_MAC_INSTALLATION,
     homebrewInstallationReceipt } = await runner.import(join(root, "src/core/update/macInstallation.ts"));
@@ -46,7 +46,7 @@ export async function checkInstalledHomebrew(world) {
   await stopApp();
   rmSync(installed, { recursive: true, force: true });
   assert(saved.savedWorkPresent(data), "Switching methods must retain the direct installation's saved work");
-  for (const tap of [HEYGM_TAP, GM_TAP]) {
+  for (const tap of [HEYGM_TAP]) {
     assert(!initialTaps.includes(tap.tap), "The disposable image must not already contain the verification tap");
     const source = join(work, tap.tap.replaceAll("/", "-"));
     mkdirSync(join(source, "Casks"), { recursive: true });

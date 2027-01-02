@@ -614,7 +614,7 @@ export const GM_PERSONA = "You are the GM aboard HeyGM";
 
 /**
  * The v1 GM prompt core (contract v1, spec
- * data/fm3000-trainable-contract-v1-spec-s1 section 2.1, with the person's
+ * data/trainable-contract-v1-spec-s1 section 2.1, with the person's
  * decisions A and B applied: no bash or direct filesystem reads). BYTE-STABLE
  * by design: no interpolation, no dynamics -
  * the self-source path and every fleet fact ride the per-turn context block.

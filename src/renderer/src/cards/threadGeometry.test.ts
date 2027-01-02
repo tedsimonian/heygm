@@ -105,7 +105,7 @@ describe("where a card's thread goes (R3.1)", () => {
 
 /**
  * A card as wide as its content (the person's Q5 to Q7 A of 2026-09-28,
- * proposal 2 of `fm3000-card-decisions-width-s1`): the report's window/dock
+ * proposal 2 of `card-decisions-width-s1`): the report's window/dock
  * table, walked with the rails the shell really docks. The report drew it
  * with 300px rails; at 1728 a rail is 20vw (345.6px), so the docked stage
  * there is 1036.8 and a full card 1004.8.

@@ -52,7 +52,7 @@ export async function physicalComputerId(): Promise<string | null> {
       if (hardware) return hardware;
       const id = (await readFile("/etc/machine-id", "utf8")).trim();
       if (!/^[0-9a-f]{32}$/i.test(id) || /^0+$/.test(id)) return null;
-      return identityHash(`fm3000-linux-machine-v1:${id.toLowerCase()}`);
+      return identityHash(`heygm-linux-machine-v1:${id.toLowerCase()}`);
     }
     if (platform === "win32") {
       // Every account on this PC reads the one MachineGuid Windows wrote at
@@ -88,7 +88,7 @@ export function windowsMachineIdentity(regAnswer: string): string | null {
 function hardwareIdentity(uuid: string | undefined): string | null {
   if (!uuid || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(uuid)) return null;
   if (/^[0f-]+$/i.test(uuid)) return null;
-  return identityHash(`fm3000-physical-v1:${uuid.toLowerCase()}`);
+  return identityHash(`heygm-physical-v1:${uuid.toLowerCase()}`);
 }
 
 function identityHash(identity: string): string {

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { lstat, open, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
+import { APP_IDENTITY } from "@shared/codeNames";
 import { releaseRequirementFor } from "@shared/releaseRequirement";
 import {
   FSEVENTSD_AUTO_RESTART_BYTES,
@@ -21,7 +21,7 @@ import { footprintOver, quote } from "./fseventsdShell";
  * One job per Mac, whichever build or data folder turned it on, so its label
  * carries no development suffix (docs/fseventsd.md, "Automatic restart").
  */
-export const AUTO_RESTART_LABEL = `${APP_IDENTITIES[OWN_IDENTITY].bundleId}.fseventsd-restart`;
+export const AUTO_RESTART_LABEL = `${APP_IDENTITY.bundleId}.fseventsd-restart`;
 
 /**
  * Every folder on these paths is writable only by root on macOS, so nothing
@@ -119,7 +119,7 @@ export function fseventsdJobPlist(
   </array>
   <key>AssociatedBundleIdentifiers</key>
   <array>
-    <string>${APP_IDENTITIES[OWN_IDENTITY].bundleId}</string>
+    <string>${APP_IDENTITY.bundleId}</string>
   </array>
   <key>StartInterval</key>
   <integer>${INTERVAL_SECONDS}</integer>

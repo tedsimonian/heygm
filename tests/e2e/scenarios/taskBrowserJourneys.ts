@@ -55,21 +55,13 @@ function taskBrowserReadingStep(body: string): ScriptedCall[] | undefined {
     case 0:
       return [browser("open", url)];
     case 1: {
-      const ref = refOf(
-        answers[0],
-        "link",
-        "GM 3000 0.2.1-alpha.52 (private alpha, alpha channel)",
-      );
+      const ref = refOf(answers[0], "link", "HeyGM 0.2.1-alpha.52 (private alpha, alpha channel)");
       return ref ? [browser("click", `@${ref}`)] : missing("the release link");
     }
     case 2: {
       // The release link's ref from before the page moved, used where a
       // stale ref would do least: a scroll.
-      const ref = refOf(
-        answers[0],
-        "link",
-        "GM 3000 0.2.1-alpha.52 (private alpha, alpha channel)",
-      );
+      const ref = refOf(answers[0], "link", "HeyGM 0.2.1-alpha.52 (private alpha, alpha channel)");
       return ref ? [browser("scroll", `@${ref}`)] : missing("the release link");
     }
     case 3: {
@@ -94,7 +86,7 @@ function taskBrowserReadingStep(body: string): ScriptedCall[] | undefined {
       const feed = answers[6] ?? "";
       const [movedOk, titleOk, timeOk, tipOk, tailOk, atomOk] = MOCK_BROWSER_READING_PASSES;
       const moved = click.includes("/reading/one") ? movedOk : "stayed";
-      const title = click.includes('heading "GM 3000 0.2.1-alpha.52"') ? titleOk : "old title";
+      const title = click.includes('heading "HeyGM 0.2.1-alpha.52"') ? titleOk : "old title";
       const time = listed.includes("2026-10-08T21:52:52Z") ? timeOk : "no time";
       const tip = listed.includes("Oct 8, 2026, 2:52 PM PDT") ? tipOk : "no tooltip";
       const tail = notes.includes("anything stays secret in the notes") ? tailOk : "notes cut";

@@ -65,8 +65,8 @@
       }
     ],
     "column": [
-      "studio-reports",
       "open-prs",
+      "studio-reports",
       "tokyo-clock",
       "now-playing",
       "quota-glance",

@@ -374,8 +374,6 @@ export const LEDGER: Ledger = {
   nameOnly: {
     "src/core/placed/placedLedger.ts PlacedLedger":
       "the home's record of the calls a conversation on another computer made; Ledger is the release notes' catalog",
-    "src/core/standby/takeOver.ts TakeOverHere":
-      "a standby taking over the home on this computer; folderMove's TakeOver moves the data folder",
     "src/core/tasks/leftBehind.ts LeftBehindHere": "this computer's record of what finished tasks left; LeftBehind is the shape it holds",
     "src/core/tasks/leftoverPrograms.ts leftBehindHere": "reads this computer's left-behind list; folderMove's leftBehind walks a folder tree",
     "src/main/view/namedHere.ts namedHere": "what this window is named; knowledge's named finds an entry",

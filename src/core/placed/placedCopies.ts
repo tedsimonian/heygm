@@ -2,7 +2,6 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { speaksHeyGMNames } from "@shared/contractFeatures";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE } from "@shared/deviceNames";
 import { computerForgeName } from "@shared/deviceSetup";
@@ -52,8 +51,6 @@ import {
   type DependencyInstall,
   KEPT_REF_PREFIX,
   keptRefFor,
-  keptRefsFor,
-  OLDER_KEPT_REF_PREFIX,
   sourceRefFor,
   type WorktreeAcquisition,
 } from "../workspace/workspaceService";
@@ -515,18 +512,12 @@ export class PlacedCopies {
       );
     // Read before a stand-in is made from it, whose git error would name neither.
     if (!(await commitOf(repoDir, named))) throw missing();
-    const heygm = speaksHeyGMNames(this.options.devices.version(deviceId)?.contract ?? "");
-    // A computer from before the rename takes kept work only under GM
-    // 3000's name, and any computer takes only a ref named in the order's
-    // letters, so the bundle carries other work under a stand-in kept ref,
-    // made here only for the bundle; any kept ref already there is left alone.
-    const kept = heygm ? KEPT_REF_PREFIX : OLDER_KEPT_REF_PREFIX;
-    const standIn =
-      !heygm && named.startsWith(KEPT_REF_PREFIX)
-        ? `${OLDER_KEPT_REF_PREFIX}for-older/${taskId}-${sourceId}`
-        : SOURCE_REF_FROM.test(named)
-          ? null
-          : `${kept}for-transfer/${taskId}-${sourceId}`;
+    // A computer takes only a ref named in the order's letters, so the bundle
+    // carries other work under a stand-in kept ref, made here only for the
+    // bundle; any kept ref already there is left alone.
+    const standIn = SOURCE_REF_FROM.test(named)
+      ? null
+      : `${KEPT_REF_PREFIX}for-transfer/${taskId}-${sourceId}`;
     const from = standIn ?? named;
     const name = `${sourceId}.bundle`;
     const file = join(helperPlacedDir(this.options.paths, taskId), name);
@@ -551,7 +542,7 @@ export class PlacedCopies {
           `${there} cannot get ${whose}'s work: its starting ref ${named} is at ${made.sha} on ${HERE.this}, but its bundle came out empty.`,
         );
       await sendSourceFile(this.options.devices, deviceId, taskId, name, file);
-      const to = sourceRefFor(taskId, sourceId, heygm);
+      const to = sourceRefFor(taskId, sourceId);
       const answer = await this.ask(deviceId, "gm:working-copy:source-ref", [
         {
           task: taskId,
@@ -1370,10 +1361,7 @@ export class PlacedCopies {
     const receive = own ? `refs/heygm/received/${randomUUID()}` : to;
     try {
       await this.download(deviceId, taskId, ref, bundle.size, dir, file);
-      const from =
-        branch === undefined
-          ? await bundledName(repoDir, file, taskId, ref, to)
-          : `refs/heads/${branch}`;
+      const from = branch === undefined ? bundledName(taskId, ref, to) : `refs/heads/${branch}`;
       await this.landing(taskId, async () => {
         await takeBundle(repoDir, file, bundle, from, receive, sha);
         await finish();
@@ -1415,7 +1403,7 @@ export class PlacedCopies {
     const record = this.options.tasks.get(taskId);
     const refs = [
       ...(record?.branch ? [`refs/heads/${record.branch}`] : []),
-      ...keptRefsFor(taskId),
+      keptRefFor(taskId),
       "refs/remotes/origin/HEAD",
       "HEAD",
       ...this.startedFrom(taskId),
@@ -1577,23 +1565,9 @@ export class PlacedCopies {
   }
 }
 
-/**
- * The ref a bundle of that kind carries, as the computer names it: a kept
- * one under HeyGM's name or, from a computer not yet updated, under
- * GM 3000's, read off the bundle's own heads.
- */
-async function bundledName(
-  repoDir: string,
-  file: string,
-  taskId: string,
-  ref: BundledRef,
-  branchRef: string,
-): Promise<string> {
-  if (ref !== "kept") return branchRef;
-  const heads = (await git(repoDir, ["bundle", "list-heads", file]))
-    .split("\n")
-    .map((line) => line.trim().split(/\s+/)[1] ?? "");
-  return keptRefsFor(taskId).find((name) => heads.includes(name)) ?? keptRefFor(taskId);
+/** The ref a bundle of that kind carries, as the computer names it. */
+function bundledName(taskId: string, ref: BundledRef, branchRef: string): string {
+  return ref === "kept" ? keptRefFor(taskId) : branchRef;
 }
 
 function messageOf(error: unknown): string {

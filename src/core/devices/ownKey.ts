@@ -31,11 +31,6 @@ const PRIVATE_FILE = "id_ed25519";
 const PUBLIC_FILE = `${PRIVATE_FILE}.pub`;
 /** How the key names itself in that Mac's `authorized_keys`. */
 export const OWN_KEY_COMMENT = "heygm";
-/**
- * Every comment a key of this kind may carry: the one this app writes, and
- * GM 3000's, which a key made before the HeyGM rename keeps.
- */
-export const OWN_KEY_COMMENTS = [OWN_KEY_COMMENT, "gm-3000"] as const;
 const KEYGEN_TIMEOUT_MS = 15_000;
 
 const ownKeyPlacedSchema = z.strictObject({
@@ -83,9 +78,8 @@ export class OwnKeyPlaced {
 }
 
 /** The public half as one `authorized_keys` line. */
-const PUBLIC_LINE = new RegExp(
-  `^ssh-ed25519 [A-Za-z0-9+/]+={0,2} (?:${OWN_KEY_COMMENTS.join("|")})$`,
-);
+// i18n-exempt: the shape of a line in authorized_keys, never shown to a person
+const PUBLIC_LINE = new RegExp(`^ssh-ed25519 [A-Za-z0-9+/]+={0,2} ${OWN_KEY_COMMENT}$`);
 
 export type OwnKey = {
   /** The private half, which `ssh -i` reads. */

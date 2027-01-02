@@ -1,4 +1,4 @@
-import type { SqlAnswer, SqlValue } from "@gm/contracts";
+import type { SqlAnswer, SqlValue } from "@heygm/contracts";
 
 /**
  * The `usage` skill's query: the tokens each task spent since `?`, busiest

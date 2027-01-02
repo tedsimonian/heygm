@@ -121,6 +121,25 @@ export function projectRunbookOf(id: string): { repoId: string; folder: string }
     : undefined;
 }
 
+/**
+ * A manifest's parts from before HeyGM's own words, under today's names, so a
+ * runbook someone already wrote still loads. Each name as written wins.
+ */
+const OLDER_MANIFEST_NAMES = {
+  firstmate: "gm",
+  firstmateWhen: "gmWhen",
+  crew: "studio",
+} as const;
+export function manifestInTodaysNames(manifest: object): Record<string, unknown> {
+  const named: Record<string, unknown> = { ...manifest };
+  for (const [older, name] of Object.entries(OLDER_MANIFEST_NAMES))
+    if (Object.hasOwn(named, older) && !Object.hasOwn(named, name)) {
+      named[name] = named[older];
+      delete named[older];
+    }
+  return named;
+}
+
 export const runbookManifestSchema = z.strictObject({
   id: runbookIdSchema,
   name: z.string().min(1),

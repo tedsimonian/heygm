@@ -39,7 +39,7 @@ import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 
 /**
  * The application core, entire (daemon study D1,
- * data/fm3000-daemon-process-study-s1 section 4.5).
+ * data/daemon-process-study-s1 section 4.5).
  *
  * One function starts everything the product does, and hands back the two
  * seams a client needs: `dispatch` for requests and `events` for pushes.

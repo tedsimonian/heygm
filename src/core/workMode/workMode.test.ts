@@ -74,7 +74,7 @@ describe("joining a home as a computer that runs work", () => {
     const at = await home();
     const dataDir = scratchDir("heygm-helper-");
     for (const [text, words] of [
-      ["gm3000://join?as=work", workModeWords.notALink],
+      ["heygm://join?as=work", workModeWords.notALink],
       ["hello", workModeWords.notALink],
       [await at.link("view"), workModeWords.viewLink],
     ] as const) {
@@ -325,9 +325,9 @@ describe("joining a home as a computer that runs work", () => {
 
   it("joins with the copy a command fetched without asking again, and keeps that copy", async () => {
     const at = await home();
-    const fetched = join(scratchDir("heygm-helper-fetched-"), "GM 3000.app");
+    const fetched = join(scratchDir("heygm-helper-fetched-"), "HeyGM.app");
     mkdirSync(join(fetched, "Contents", "MacOS"), { recursive: true });
-    writeFileSync(join(fetched, "Contents", "MacOS", "GM 3000"), "#!/bin/sh\n", {
+    writeFileSync(join(fetched, "Contents", "MacOS", "HeyGM"), "#!/bin/sh\n", {
       mode: 0o755,
     });
     const dataDir = scratchDir("heygm-helper-");
@@ -351,12 +351,12 @@ describe("joining a home as a computer that runs work", () => {
     const first = await join2(link, dataDir);
     expect(first.outcome).toMatchObject({ ok: true });
     expect(first.asked).toEqual([]);
-    const kept = join(dataDir, "app", "GM 3000.app");
-    expect(readFileSync(join(kept, "Contents", "MacOS", "GM 3000"), "utf8")).toBe("#!/bin/sh\n");
-    expect(statSync(join(kept, "Contents", "MacOS", "GM 3000")).mode & 0o111).not.toBe(0);
+    const kept = join(dataDir, "app", "HeyGM.app");
+    expect(readFileSync(join(kept, "Contents", "MacOS", "HeyGM"), "utf8")).toBe("#!/bin/sh\n");
+    expect(statSync(join(kept, "Contents", "MacOS", "HeyGM")).mode & 0o111).not.toBe(0);
     expect(launchers).toEqual([
       {
-        launcher: { executable: join(kept, "Contents", "MacOS", "GM 3000"), args: [] },
+        launcher: { executable: join(kept, "Contents", "MacOS", "HeyGM"), args: [] },
         app: kept,
       },
     ]);
@@ -364,7 +364,7 @@ describe("joining a home as a computer that runs work", () => {
     const other = scratchDir("heygm-helper-");
     const used = await join2(link, other);
     expect(used.outcome).toMatchObject({ ok: false, reason: "used" });
-    expect(existsSync(join(other, "app", "GM 3000.app"))).toBe(false);
+    expect(existsSync(join(other, "app", "HeyGM.app"))).toBe(false);
   });
 
   it("refuses while another process works from the same folder", async () => {
@@ -544,9 +544,9 @@ describe("finding the home again after its address changes", () => {
   it("keeps the copy of GM a new command got in place of the one kept here", async () => {
     const at = await home();
     const bundle = (text: string) => {
-      const app = join(scratchDir("heygm-helper-fetched-"), "GM 3000.app");
+      const app = join(scratchDir("heygm-helper-fetched-"), "HeyGM.app");
       mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
-      writeFileSync(join(app, "Contents", "MacOS", "GM 3000"), text, { mode: 0o755 });
+      writeFileSync(join(app, "Contents", "MacOS", "HeyGM"), text, { mode: 0o755 });
       return app;
     };
     const dataDir = scratchDir("heygm-helper-");
@@ -569,12 +569,12 @@ describe("finding the home again after its address changes", () => {
     expect(await joinWith(bundle("#!/bin/sh\n# first\n"))).toMatchObject({ again: false });
     await at.move();
     expect(await joinWith(bundle("#!/bin/sh\n# second\n"))).toMatchObject({ again: true });
-    const kept = join(dataDir, "app", "GM 3000.app");
-    expect(readFileSync(join(kept, "Contents", "MacOS", "GM 3000"), "utf8")).toBe(
+    const kept = join(dataDir, "app", "HeyGM.app");
+    expect(readFileSync(join(kept, "Contents", "MacOS", "HeyGM"), "utf8")).toBe(
       "#!/bin/sh\n# second\n",
     );
     expect(started.at(-1)).toEqual({
-      executable: join(kept, "Contents", "MacOS", "GM 3000"),
+      executable: join(kept, "Contents", "MacOS", "HeyGM"),
       args: [],
     });
   });
@@ -835,9 +835,9 @@ describe("leaving a home that is gone for a new one", () => {
   it("asks only about leaving when a command fetched this copy after its own question", async () => {
     const { dataDir } = await joinedToGone();
     const at = await home();
-    const app = join(scratchDir("heygm-helper-fetched-"), "GM 3000.app");
+    const app = join(scratchDir("heygm-helper-fetched-"), "HeyGM.app");
     mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
-    writeFileSync(join(app, "Contents", "MacOS", "GM 3000"), "#!/bin/sh\n", {
+    writeFileSync(join(app, "Contents", "MacOS", "HeyGM"), "#!/bin/sh\n", {
       mode: 0o755,
     });
     const { io, asked } = person();
@@ -852,7 +852,7 @@ describe("leaving a home that is gone for a new one", () => {
     });
     expect(outcome).toMatchObject({ ok: true, again: false });
     expect(asked).toEqual([[...workModeWords.askLeave(from), workModeWords.prompt]]);
-    expect(existsSync(join(dataDir, "app", "GM 3000.app"))).toBe(true);
+    expect(existsSync(join(dataDir, "app", "HeyGM.app"))).toBe(true);
   });
 
   it("changes nothing without a yes, or when the new home does not answer", async () => {

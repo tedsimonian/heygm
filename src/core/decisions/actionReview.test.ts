@@ -34,7 +34,7 @@ describe("the reviewer's question", () => {
     // `promptCache`, moves this digest and keeps the version.
     expect({ version: ACTION_REVIEW_QUESTION_VERSION, digest }).toEqual({
       version: "ar1",
-      digest: "d4e9cf1b0e4d1bed",
+      digest: "4aba3d21ab70244c",
     });
   });
 

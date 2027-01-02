@@ -5,7 +5,7 @@
  * re-validating the same payload. The preload runs on the renderer's main
  * thread - the thread that draws the character - so per-subscriber work on
  * a push is time taken from its frames (character-jank scout,
- * fm3000-character-anim-jank-s1).
+ * character-anim-jank-s1).
  *
  * Kept free of Electron so it can be exercised directly: the preload hands
  * it `ipcRenderer`'s on/off and the push contract's validation.

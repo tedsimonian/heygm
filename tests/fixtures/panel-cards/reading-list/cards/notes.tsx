@@ -1,5 +1,5 @@
-import type { PanelProps } from "@gm/contracts";
-import { Input } from "@gm/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { Input } from "@heygm/ui";
 import { useState } from "react";
 
 /** One piece's notes; an Escape its field uses to clear itself keeps the card. */

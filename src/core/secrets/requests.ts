@@ -876,8 +876,7 @@ function controlVariable(name: string): boolean {
     ].includes(name) ||
     name.startsWith("LD_") ||
     name.startsWith("DYLD_") ||
-    name.startsWith("HEYGM_") ||
-    name.startsWith("FM3000_") // GM 3000's launcher controls remain forbidden.
+    name.startsWith("HEYGM_")
   );
 }
 

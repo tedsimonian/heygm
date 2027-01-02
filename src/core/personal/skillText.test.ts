@@ -66,7 +66,6 @@ describe("the authoring skills have one home", () => {
       buildHelperSystemPrompt("pi"),
     ]) {
       expect(prompt).not.toContain("@heygm/ui");
-      expect(prompt).not.toContain("@gm/ui");
       expect(prompt).not.toContain("panel.tsx");
       expect(prompt).not.toContain("lint_panel");
     }

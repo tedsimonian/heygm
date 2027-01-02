@@ -38,8 +38,8 @@ function board(): PanelTaskBoard {
   const project: PanelProject = {
     id: "proj-r1",
     key: "PI3",
-    name: "gm-3000",
-    repo: { name: "gm-3000" },
+    name: "heygm",
+    repo: { name: "heygm" },
     archived: false,
     counts: { needsYou: 0, waitingOnYou: 0, open: 1, active: 0, doneRecent: 0 },
   };
@@ -95,7 +95,7 @@ describe("the earlier group", () => {
     // The status is in the name too: the keyboard and a screen reader get
     // what the pointer reads in the row's tooltip.
     expect(html).toContain(
-      'aria-label="PI3-81 · Investigate idle answer-task cleanup · gm-3000 · Done"',
+      'aria-label="PI3-81 · Investigate idle answer-task cleanup · heygm · Done"',
     );
     expect(html).toContain("data-now-dot");
     expect(html).toContain('data-now-status="done"');

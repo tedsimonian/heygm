@@ -272,23 +272,19 @@ PATH='${bin}':"$PATH"`,
   it("does not hand a child a shell limit inherited from the process that started the app", async () => {
     // A Pi shell's cap, start and id must not reach the Claude client.
     // JobManager sets them again, through extra, for the shells it starts.
-    const olderCap = "FM3000_SHELL_CAP_MS";
     const saved = {
       cap: process.env[SHELL_CAP_ENV],
       started: process.env[SHELL_STARTED_ENV],
       id: process.env[SHELL_ID_ENV],
-      older: process.env[olderCap],
     };
     process.env[SHELL_CAP_ENV] = "3000";
     process.env[SHELL_STARTED_ENV] = "1";
     process.env[SHELL_ID_ENV] = "a-pi-shell";
-    process.env[olderCap] = "3000";
     try {
       const dropped = hostEnv();
       expect(dropped[SHELL_CAP_ENV]).toBeUndefined();
       expect(dropped[SHELL_STARTED_ENV]).toBeUndefined();
       expect(dropped[SHELL_ID_ENV]).toBeUndefined();
-      expect(dropped[olderCap]).toBeUndefined();
       const restored = hostEnv({
         [SHELL_CAP_ENV]: "3000",
         [SHELL_STARTED_ENV]: "1700000000000",
@@ -304,15 +300,13 @@ PATH='${bin}':"$PATH"`,
       else process.env[SHELL_STARTED_ENV] = saved.started;
       if (saved.id === undefined) delete process.env[SHELL_ID_ENV];
       else process.env[SHELL_ID_ENV] = saved.id;
-      if (saved.older === undefined) delete process.env[olderCap];
-      else process.env[olderCap] = saved.older;
     }
   });
 
   // An approved plan, piece 2: only the app pnpm dev's starter started
   // asks that starter to update the copy; an app a helper's test starts never does.
   it("does not hand a child the starter folder of the app pnpm dev started", () => {
-    const names = ["HEYGM_DEV_STARTER", "FM3000_DEV_STARTER"];
+    const names = ["HEYGM_DEV_STARTER"];
     const saved = names.map((name) => process.env[name]);
     for (const name of names) process.env[name] = "/tmp/heygm-dev-starter";
     try {

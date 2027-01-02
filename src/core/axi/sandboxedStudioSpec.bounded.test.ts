@@ -120,7 +120,7 @@ describe("a Claude helper with no task channel under a sandbox policy", () => {
         line: `heygm-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`,
         program: true,
       },
-      { line: "gm-task-axi program --program HGM-7 --stop true", program: true },
+      { line: "heygm-task-axi program --program HGM-7 --stop true", program: true },
       { line: "heygm-task-axi program --help", program: true },
       { line: "git status" },
       { line: "heygm-task-axi progress --text ok > progress.txt" },

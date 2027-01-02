@@ -51,8 +51,8 @@ describe("compilePersonalModule", () => {
       "clock/panel.tsx": [
         'import React, { useState } from "react";',
         'import * as All from "react";',
-        'import { Badge as Chip, Button } from "@gm/ui";',
-        'import type { PanelProps } from "@gm/contracts";',
+        'import { Badge as Chip, Button } from "@heygm/ui";',
+        'import type { PanelProps } from "@heygm/contracts";',
         'import { label } from "./lib/format";',
         'import { deep } from "./lib";',
         "export default function Panel(props: PanelProps) {",
@@ -90,7 +90,7 @@ describe("compilePersonalModule", () => {
     expect(panel).toMatch(
       /import (__gm_host\d) from "app-frame:\/\/lib\/jsx-runtime\.mjs";\nconst \{ jsxs: _jsxs \} = \1;/,
     );
-    expect(panel).not.toContain("@gm/contracts");
+    expect(panel).not.toContain("@heygm/contracts");
     expect(panel).not.toContain('"react"');
     expect(panel).toContain('import { label } from "./lib/format.mjs";');
     expect(panel).toContain('import { deep } from "./lib/index.mjs";');
@@ -141,7 +141,7 @@ describe("compilePersonalModule", () => {
     const { root, cache } = workspace({
       "meter/panel.tsx": [
         'import { useState } from "react";',
-        'import { Badge } from "@gm/ui";',
+        'import { Badge } from "@heygm/ui";',
         "export default function Panel() {",
         "  const [n] = useState(1);",
         "  return <Badge>{n}</Badge>;",
@@ -249,9 +249,9 @@ describe("compilePersonalModule", () => {
       ],
       [
         "contracts as a value",
-        'import { PanelProps } from "@gm/contracts"; console.log(PanelProps);',
+        'import { PanelProps } from "@heygm/contracts"; console.log(PanelProps);',
         "panel",
-        'bad/panel.tsx imports "@gm/contracts" as a value; it is type-only',
+        'bad/panel.tsx imports "@heygm/contracts" as a value; it is type-only',
       ],
       [
         "dynamic import",
@@ -315,7 +315,7 @@ describe("compilePersonalModule", () => {
 describe("a panel's card views (docs/ui-plugins.md, \"A panel's cards\")", () => {
   const PANEL = "export default function Panel() { return null; }";
   const VIEW = [
-    'import { Badge } from "@gm/ui";',
+    'import { Badge } from "@heygm/ui";',
     'import { shared } from "../lib/shared";',
     "export default function Notes() { return <Badge>{shared}</Badge>; }",
   ].join("\n");

@@ -59,10 +59,21 @@ Remove under them takes away the theme worn, on every computer, and Describe you
 - **Surfaces.**
   `--bg-1` to `--bg-3` step from the background as Dark and Light step, in the background's hue, and a near-black window still gets cards a person can tell from it.
 - **Floors.**
-  Each color is moved in lightness only, never hue, until it reaches its floor (`FLOORS`): text 7:1, quiet text 4.5:1 and faint text 3:1 on the surface they read worst on, and `--accent`, `--hot`, `--danger` and `--person` 3:1 on a card's `--bg-2`.
+  Each color is moved in lightness only,
+  never hue,
+  until it reaches its floor (`FLOORS`):
+  text 7:1,
+  quiet text 4.5:1 and faint text 3:1 on the surface they read worst on,
+  and `--accent`,
+  `--hot`,
+  `--danger` and `--person` 3:1 on a card's `--bg-2`.
   What moved is listed in `moved`.
 - **Distances.**
-  `--accent` and `--hot`, and `--accent` and `--danger`, stay at least 0.12 apart in OKLab, and `--hot` and `--danger` at least 0.06 (`APART`), so a working helper never looks idle and an error never looks like a link.
+  `--accent` and `--hot`,
+  and `--accent` and `--danger`,
+  stay at least 0.12 apart in OKLab,
+  and `--hot` and `--danger` at least 0.06 (`APART`),
+  so a working helper never looks idle and an error never looks like a link.
   A theme that misses one lists it in `faults`, and a built-in theme has none.
 - **Words on the accent.**
   `--on-accent` is the color of words on an accent-filled control, such as a primary button or an on switch: a dark theme's own background when it reads best, else white or Dark's void, at least 4.5:1.
@@ -98,7 +109,10 @@ A frame gets the same rule two ways:
 - On every later change, the bridge's `theme` message carries the rule as `colors`, so an open card or panel follows without being built again.
 
 A frame drawn in the other base, such as a hero picture of a Light window while the window wears a dark theme, takes that base's own tokens.
-Canvas drawings that read colors once, the GM and the studio ring, read them again whenever the base or the theme changes (`useThemeColorsDrawn`), and picture marks follow `data-color-theme` as they follow `data-theme`.
+Canvas drawings that read colors once,
+the GM and the studio ring,
+read them again whenever the base or the theme changes (`useThemeColorsDrawn`),
+and picture marks follow `data-color-theme` as they follow `data-theme`.
 
 ## On the phone
 
@@ -112,8 +126,19 @@ The trusted page around each frame takes the same base as its color scheme (`pag
 The studio's palette cache, the media viewer's page background and the scene's colors follow the pick.
 Device, Dark, Light and the launch screen keep their colors.
 
-The person's own themes reach the phone worked out: `gm:settings:own-themes:get` answers each saved theme's id, name, base and every token `workOutTheme` gives, `--on-accent` included (`workedOwnThemes`, contract change `own-themes-worked`), so the phone holds none of the math.
-The phone reads it when the computer comes in reach and on each `gm:shell:preferences` push, keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`, written only by `PhoneAppearance`), and lists every kept computer's lists together under Yours, after the built-in themes, in the same group of tiles.
+The person's own themes reach the phone worked out:
+`gm:settings:own-themes:get` answers each saved theme's id,
+name,
+base and every token `workOutTheme` gives,
+`--on-accent` included (`workedOwnThemes`,
+contract change `own-themes-worked`),
+so the phone holds none of the math.
+The phone reads it when the computer comes in reach and on each `gm:shell:preferences` push,
+keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`,
+written only by `PhoneAppearance`),
+and lists every kept computer's lists together under Yours,
+after the built-in themes,
+in the same group of tiles.
 A home that lists no `own-themes-worked` is never asked, and the phone keeps the list it last had from it; a forgotten computer's list goes with it.
 An own theme's palette is built once from its tokens (`PhoneOwnPalettes`), and the window's color theme trait carries the theme's id with a fingerprint of its tokens, so a theme saved again under its name is a new trait value and every view resolves its colors again.
 Cards and panels get the tokens themselves in place of an id, and `phoneThemeRule` (`CardRuntime/themeRule.ts`) writes them with `themeRule`.

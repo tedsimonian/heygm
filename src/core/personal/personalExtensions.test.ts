@@ -47,7 +47,7 @@ describe("PersonalExtensions", () => {
     h.write("tokens/panel.tsx", PANEL);
     h.write(
       "tokens/server.ts",
-      'import type { ServerContext } from "@gm/contracts";\nexport const actions = { count: (input: unknown, context: ServerContext) => context.sql("SELECT COUNT(*) AS n FROM v_usage_v1", [input as number]) };',
+      'import type { ServerContext } from "@heygm/contracts";\nexport const actions = { count: (input: unknown, context: ServerContext) => context.sql("SELECT COUNT(*) AS n FROM v_usage_v1", [input as number]) };',
     );
     h.write("newer/manifest.json", JSON.stringify({ title: "Newer", sql: ["v_usage_v2"] }));
     h.write("newer/panel.tsx", PANEL);
@@ -254,7 +254,7 @@ describe("PersonalExtensions", () => {
     h.write(
       "meter/server.ts",
       [
-        'import type { ServerModule } from "@gm/contracts";',
+        'import type { ServerModule } from "@heygm/contracts";',
         "export const actions: ServerModule['actions'] = {",
         "  fill: async (input, context) => { await context.db.set('items', input as never); return 'filled'; },",
         "  boom: () => { throw new Error('no'); },",
@@ -1034,7 +1034,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
 describe("PersonalExtensions builds apart from the rails", () => {
   const SERVER = (word: string) =>
     [
-      'import type { ServerModule } from "@gm/contracts";',
+      'import type { ServerModule } from "@heygm/contracts";',
       `export const actions: ServerModule["actions"] = { word: () => "${word}" };`,
       "",
     ].join("\n");

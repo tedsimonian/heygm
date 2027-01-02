@@ -20,10 +20,8 @@
       "@core/*": ["./src/core/*"],
       "@shared/*": ["./src/shared/*"],
       // The personal fixtures' server halves are extension code: they import
-      // the authoring types by the specifier the workspace serves, under
-      // either name.
-      "@heygm/contracts": ["./src/shared/personal/contracts.ts"],
-      "@gm/contracts": ["./src/shared/personal/contracts.ts"]
+      // the authoring types by the specifier the workspace serves.
+      "@heygm/contracts": ["./src/shared/personal/contracts.ts"]
     }
   },
   "include": [

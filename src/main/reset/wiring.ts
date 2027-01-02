@@ -47,7 +47,6 @@ export function resetsFor(input: {
     work: {
       dataDir: work.place.dataDir,
       flavor: work.place.flavor,
-      spelling: work.place.folderSpelling,
       serviceManager: work.serviceManager,
     },
   };

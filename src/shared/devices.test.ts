@@ -62,13 +62,6 @@ describe("the pairing link", () => {
     expect(parsePairingLink(buildPairingLink(link))).not.toHaveProperty("via");
   });
 
-  it("reads a link in the GM 3000 scheme the same as one in HeyGM's", () => {
-    const renamed = buildPairingLink(link);
-    const old = renamed.replace("heygm://", "gm3000://");
-    expect(parsePairingLink(old)).toEqual(link);
-    expect(parsePairingLink(` ${old}\n`)).toEqual(parsePairingLink(renamed));
-  });
-
   it("refuses a link it cannot read, and never repeats it in the reason", () => {
     const good = buildPairingLink(link);
     const damaged = [

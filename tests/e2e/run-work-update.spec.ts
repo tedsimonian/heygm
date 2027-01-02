@@ -46,10 +46,10 @@ function onAMac(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 test("updated over the connection: the copy a command kept gets the home's GM with its own key, keeps it, and ends for its background to start it again", async () => {
   // The home sends a bundle whose program starts the built app, as an
   // installed GM's own program is the app itself.
-  const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "HeyGM.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
-  const program = join(bundle, "Contents", "MacOS", "GM 3000");
+  const program = join(bundle, "Contents", "MacOS", "HeyGM");
   writeFileSync(
     program,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -67,14 +67,14 @@ test("updated over the connection: the copy a command kept gets the home's GM wi
   });
   expect(await terminal(command, onAMac(me.env), "yes\n").exited).toBe(0);
   const [device] = at.pairing.list();
-  const kept = join(me.dataDir, "app", "GM 3000.app");
+  const kept = join(me.dataDir, "app", "HeyGM.app");
   const marker = () => readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8").trim();
   expect(marker()).toBe("the copy the command got");
 
   // The home's GM moves on; the background starts the copy kept there.
   writeFileSync(join(bundle, "Contents", "Resources", "marker"), "the home's newer copy\n");
   const started = () =>
-    terminal(`${shellWord(join(kept, "Contents", "MacOS", "GM 3000"))} work run`, me.env, "");
+    terminal(`${shellWord(join(kept, "Contents", "MacOS", "HeyGM"))} work run`, me.env, "");
   const before = started();
   const inReach = workModeWords.inReach(THIS_MAC, "MacBook Pro")[0];
   await expect.poll(before.lines, { timeout: RUN_START_TIMEOUT_MS }).toContain(inReach);
@@ -109,9 +109,9 @@ test("updated over the connection, the copy a command kept downloads the publish
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.skip(process.platform !== "darwin", "a Mac downloads a Mac's app");
-  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "GM 3000");
+  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "HeyGM");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
+    const bundle = join(scratchDir("heygm-run-work-bundle-"), "HeyGM.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(
@@ -135,7 +135,7 @@ test("updated over the connection, the copy a command kept downloads the publish
     });
     expect(await terminal(command, onAMac(me.env), "yes\n").exited).toBe(0);
     const [device] = at.pairing.list();
-    const kept = join(me.dataDir, "app", "GM 3000.app");
+    const kept = join(me.dataDir, "app", "HeyGM.app");
     const marker = () => readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8").trim();
     const env = {
       ...me.env,

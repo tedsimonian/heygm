@@ -1,5 +1,5 @@
-import type { PanelProps, PanelTaskBoard } from "@gm/contracts";
-import { Button, Empty, TaskStatusMark, taskStatusOf } from "@gm/ui";
+import type { PanelProps, PanelTaskBoard } from "@heygm/contracts";
+import { Button, Empty, TaskStatusMark, taskStatusOf } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import styles from "./desk.css";
 import { liveWork } from "./rows";

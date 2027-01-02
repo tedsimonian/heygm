@@ -54,7 +54,7 @@ import { fontFaceUrls } from "./fontFaces";
 
 /**
  * Pictures by reference (card pictures, phase 2 of the locked plan; person's
- * rounds 1-4 on `fm3000-card-images-proposal-s1`). A picture is markup: an
+ * rounds 1-4 on `card-images-proposal-s1`). A picture is markup: an
  * `<img src="<working-copy path>" alt="<what it proves>">` wherever it belongs
  * in the body, and several inside `<figure class="gm-pictures">` are one
  * group. The host walks the body with the parser the card lint uses, verifies

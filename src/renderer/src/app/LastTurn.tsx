@@ -98,7 +98,7 @@ const LEAVE_MS = 160;
  * The GM's line: working, its words so far while the turn that read
  * the message writes them (`gm_writing`), or the reply line.
  */
-type Gm =
+type GM =
   | { kind: "working" }
   /** Words so far; on a call's turn `arriving` says whether more come. */
   | { kind: "writing"; text: string; arriving?: boolean }
@@ -187,7 +187,7 @@ function RevertControl({ onRevert }: { onRevert: () => void }) {
  * grow, so each piece that arrives draws in place rather than replaying the
  * leave and rise.
  */
-function gmKey(gm: Gm | null): string {
+function gmKey(gm: GM | null): string {
   if (gm === null) return "";
   if (gm.kind === "reply") return `reply:${gm.problem}:${gm.text}`;
   return gm.kind;
@@ -292,7 +292,7 @@ function GmLine({
   /** The turn of a call the line belongs to, whose words are read out once as they settle. */
   turn?: string | undefined;
 }) {
-  const [shown, setShown] = useState<Gm | null>(target);
+  const [shown, setShown] = useState<GM | null>(target);
   const [leaving, setLeaving] = useState(false);
   const shownRef = useRef(shown);
   shownRef.current = shown;
@@ -330,7 +330,7 @@ function GmLine({
   const reply = shown?.kind === "reply" ? shown : null;
   // The words so far grow without a new key, so they are read from the target.
   // On the frame the line that follows them comes in, they stand as they last were.
-  const lastWriting = useRef<Extract<Gm, { kind: "writing" }> | null>(null);
+  const lastWriting = useRef<Extract<GM, { kind: "writing" }> | null>(null);
   if (target?.kind === "writing") lastWriting.current = target;
   const soFar = shown?.kind === "writing" ? (lastWriting.current ?? shown) : null;
   const writing = soFar?.text ?? null;
