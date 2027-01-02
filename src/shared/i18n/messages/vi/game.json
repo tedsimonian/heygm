@@ -62,9 +62,18 @@
   "gameConsoleNote": "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.",
   "gameContinue": "Tiếp tục",
   "gameCostChange": "Đổi số tiền này",
-  "gameCostFirst": "Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng {low} đến {high}. Trò chơi lớn hơn dùng nhiều hơn.",
+  "gameCostFirst": "Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng {low} đến {high}. Một trò chơi 3D công phu dùng khoảng {deep}, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.",
   "gameCostLimit": "Đến khoảng {limit}, tôi dừng lại và hỏi bạn.",
   "gameCostNoLimit": "Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.",
+  "gameCostOnlyFirst": "Phiên bản đầu tiên của trò chơi này dùng khoảng {usd}. Chưa có phần nào khác được đo.",
+  "gameCostOwnFirst": {
+    "plural": "count",
+    "other": "{count} phiên bản đầu tiên gần nhất của bạn dùng khoảng {low} đến {high}."
+  },
+  "gameCostParts": {
+    "plural": "count",
+    "other": "{count} phần đã xong gần nhất của trò chơi này dùng khoảng {low} đến {high} mỗi phần."
+  },
   "gameCostUses": "Việc này dùng tài khoản AI bạn đã kết nối.",
   "gameCutEpic": "Không lấy gì từ 1 triệu đô la đầu tiên mỗi năm, sau đó lấy 12%.",
   "gameCutGooglePlay": "Ở nhiều nước là 10% của 1 triệu đô la đầu tiên mỗi năm, sau đó cao hơn, thêm 5% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.",
