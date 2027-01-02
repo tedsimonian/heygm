@@ -577,6 +577,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { taskId };
     },
     "gm:game:fix-note": (repoId, noteId) => fixPlayerNote(services, repoId, noteId),
+    "gm:game:bills": () => services.gamePaths.bills(),
     "gm:game:rounds": () => services.gamePaths.rounds(),
     "gm:game:round-answer": (repoId, round, addCheck) =>
       answerRound(services, repoId, round, addCheck),

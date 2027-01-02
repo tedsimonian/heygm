@@ -43,8 +43,16 @@ On Home, one row above the message box names the open game and its step, with **
 
 A button that starts a helper by itself says what it will use before it is pressed (`CostNote.tsx`): on the start's sheet, wherever the first version starts, and beside the plan's next round.
 
-- It names the AI account the person connected, and for a first version what a small one cost in HeyGM's own runs with a real model.
-  Those two numbers are measured and written in the file, never guessed by a model.
+- It names the AI account the person connected, and then what such work really cost before, never what a model thinks it will cost.
+  - For a first version:
+    what the person's own last ones cost (`gm:game:bills`,
+    `src/core/game/gameBills.ts`),
+    and what HeyGM's test games cost with a real model,
+    a small 2D one and a rich 3D one apart.
+    The test numbers are measured and written in the file.
+  - For the next part: what this game's last finished parts cost, or its first version while no part is finished.
+  - Each amount counts all the job started, a review included, and work with a price missing is left out.
+    Up to five bills show as the cheapest and the dearest, since the same job can cost twice as much on another day.
 - It says at about which amount the work stops and asks, read live: the project's own limit, else the app's (`docs/usage.md`, "The cost limit").
   With the limit off it says that nothing stops to ask, and when the limit cannot be read it leaves that line out.
 - **Change this amount** opens the app's limit in the settings; the idea waits in the box.

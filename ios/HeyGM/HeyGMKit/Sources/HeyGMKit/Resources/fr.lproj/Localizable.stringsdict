@@ -1911,6 +1911,42 @@
       <string>%1$ld chemins de fichier ajoutés comme texte</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Votre dernière première version a coûté environ %2$@.</string>
+      <key>many</key>
+      <string>Vos %1$ld dernières premières versions ont coûté environ %3$@ à %2$@.</string>
+      <key>other</key>
+      <string>Vos %1$ld dernières premières versions ont coûté environ %3$@ à %2$@.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>La dernière partie finie de ce jeu a coûté environ %2$@.</string>
+      <key>many</key>
+      <string>Les %1$ld dernières parties finies de ce jeu ont coûté environ %3$@ à %2$@ chacune.</string>
+      <key>other</key>
+      <string>Les %1$ld dernières parties finies de ce jeu ont coûté environ %3$@ à %2$@ chacune.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

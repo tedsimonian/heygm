@@ -62,9 +62,22 @@
   "gameConsoleNote": "Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.",
   "gameContinue": "Continuar",
   "gameCostChange": "Mudar este valor",
-  "gameCostFirst": "Nos nossos testes, uma primeira versão pequena usou cerca de {low} a {high}. Um jogo maior usa mais.",
+  "gameCostFirst": "Nos nossos testes, um jogo 2D pequeno usou cerca de {low} a {high}. Um jogo 3D caprichado usou cerca de {deep}, com a revisão extra que o HeyGM iniciou. O seu pode usar mais.",
   "gameCostLimit": "Eu paro e pergunto a você em cerca de {limit}.",
   "gameCostNoLimit": "O limite de custo está desligado, então eu não paro para perguntar.",
+  "gameCostOnlyFirst": "A primeira versão deste jogo usou cerca de {usd}. Nenhuma outra parte foi medida ainda.",
+  "gameCostOwnFirst": {
+    "plural": "count",
+    "one": "Sua última primeira versão usou cerca de {high}.",
+    "many": "Suas últimas {count} primeiras versões usaram cerca de {low} a {high}.",
+    "other": "Suas últimas {count} primeiras versões usaram cerca de {low} a {high}."
+  },
+  "gameCostParts": {
+    "plural": "count",
+    "one": "A última parte pronta deste jogo usou cerca de {high}.",
+    "many": "As últimas {count} partes prontas deste jogo usaram cerca de {low} a {high} cada uma.",
+    "other": "As últimas {count} partes prontas deste jogo usaram cerca de {low} a {high} cada uma."
+  },
   "gameCostUses": "Isto usa a conta de IA que você conectou.",
   "gameCutEpic": "Nada do primeiro US$ 1 milhão de cada ano; depois, 12%.",
   "gameCutGooglePlay": "Em muitos países, 10% do primeiro US$ 1 milhão de cada ano, mais que isso depois, e mais 5% quando o pagamento passa pelo Google. Veja como é nos países dos seus jogadores.",

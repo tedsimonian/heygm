@@ -3591,9 +3591,26 @@
     <string name="gameConsoleNote">يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.</string>
     <string name="gameContinue">متابعة</string>
     <string name="gameCostChange">تغيير هذا المبلغ</string>
-    <string name="gameCostFirst">في اختباراتنا، استهلكت نسخة أولى صغيرة نحو %2$s إلى %1$s. واللعبة الأكبر تستهلك أكثر.</string>
+    <string name="gameCostFirst">في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو %3$s إلى %2$s. واستهلكت لعبة ثلاثية الأبعاد غنية نحو %1$s، مع الفحص الإضافي الذي بدأه HeyGM. وقد تستهلك لعبتك أكثر.</string>
     <string name="gameCostLimit">أتوقف وأسألك عند نحو %1$s.</string>
     <string name="gameCostNoLimit">حد التكلفة متوقف، لذلك لن أتوقف لأسألك.</string>
+    <string name="gameCostOnlyFirst">استهلكت النسخة الأولى من هذه اللعبة نحو %1$s. ولم يُقَس أي جزء آخر بعد.</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="zero">استهلكت آخر %1$s نسخة أولى لك نحو %3$s إلى %2$s.</item>
+        <item quantity="one">استهلكت آخر نسخة أولى لك نحو %2$s.</item>
+        <item quantity="two">استهلكت آخر نسختين أوليين لك نحو %3$s إلى %2$s.</item>
+        <item quantity="few">استهلكت آخر %1$s نسخ أولى لك نحو %3$s إلى %2$s.</item>
+        <item quantity="many">استهلكت آخر %1$s نسخة أولى لك نحو %3$s إلى %2$s.</item>
+        <item quantity="other">استهلكت آخر %1$s نسخة أولى لك نحو %3$s إلى %2$s.</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="zero">استهلك آخر %1$s جزء مكتمل من هذه اللعبة نحو %3$s إلى %2$s لكل جزء.</item>
+        <item quantity="one">استهلك آخر جزء مكتمل من هذه اللعبة نحو %2$s.</item>
+        <item quantity="two">استهلك آخر جزأين مكتملين من هذه اللعبة نحو %3$s إلى %2$s لكل جزء.</item>
+        <item quantity="few">استهلكت آخر %1$s أجزاء مكتملة من هذه اللعبة نحو %3$s إلى %2$s لكل جزء.</item>
+        <item quantity="many">استهلك آخر %1$s جزءًا مكتملًا من هذه اللعبة نحو %3$s إلى %2$s لكل جزء.</item>
+        <item quantity="other">استهلك آخر %1$s جزء مكتمل من هذه اللعبة نحو %3$s إلى %2$s لكل جزء.</item>
+    </plurals>
     <string name="gameCostUses">يستخدم هذا حساب الذكاء الاصطناعي الذي ربطته.</string>
     <string name="gameCutEpic">لا شيء من أول مليون دولار كل سنة، ثم 12%%.</string>
     <string name="gameCutGooglePlay">في بلدان كثيرة 10%% من أول مليون دولار كل سنة، وأكثر بعد ذلك، و5%% إضافية عندما يدفع اللاعبون عبر Google. تحقّق من بلدان لاعبيك.</string>
