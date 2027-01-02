@@ -671,6 +671,10 @@
 "cardAdvanced" = "Подробности для опытных";
 "cardAdvancedAi" = "ИИ и цена";
 "cardAdvancedAsked" = "Твоя просьба";
+"cardAdvancedBranchDrawing" = "Ветки вашей игры, сначала новые сохранения";
+"cardAdvancedBranchEmpty" = "Здесь пока ничего не сохранено";
+"cardAdvancedBranchGone" = "Этой копии нет на компьютере GM, поэтому её ветки нельзя нарисовать.";
+"cardAdvancedBranchStarts" = "Начинается здесь: %1$@";
 "cardAdvancedClose" = "Закрыть";
 "cardAdvancedCopy" = "Копия";
 "cardAdvancedCopyGame" = "Ваша игра";

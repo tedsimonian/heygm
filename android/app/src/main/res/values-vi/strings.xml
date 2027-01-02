@@ -773,6 +773,13 @@
     <string name="cardAdvanced">Thông tin nâng cao</string>
     <string name="cardAdvancedAi">AI và chi phí</string>
     <string name="cardAdvancedAsked">Bạn đã nhờ</string>
+    <string name="cardAdvancedBranchDrawing">Các nhánh của trò chơi, bản lưu mới nhất trước</string>
+    <string name="cardAdvancedBranchEmpty">Chưa lưu gì ở đây</string>
+    <string name="cardAdvancedBranchGone">Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">Thêm %1$s bản lưu</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Bắt đầu từ đây: %1$s</string>
     <string name="cardAdvancedClose">Đóng</string>
     <string name="cardAdvancedCopy">Bản sao</string>
     <string name="cardAdvancedCopyGame">Trò chơi của bạn</string>

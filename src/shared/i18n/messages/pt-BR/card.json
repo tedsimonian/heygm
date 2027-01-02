@@ -9,6 +9,16 @@
   "cardAdvanced": "Informações avançadas",
   "cardAdvancedAi": "IA e custo",
   "cardAdvancedAsked": "O que você pediu",
+  "cardAdvancedBranchDrawing": "Os branches do seu jogo, o salvamento mais novo primeiro",
+  "cardAdvancedBranchEmpty": "Nada salvo aqui ainda",
+  "cardAdvancedBranchGone": "Esta cópia não está no computador do GM, então não dá para desenhar seus branches.",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "one": "Mais {count} salvamento",
+    "many": "Mais {count} de salvamentos",
+    "other": "Mais {count} salvamentos"
+  },
+  "cardAdvancedBranchStarts": "Começa aqui: {names}",
   "cardAdvancedClose": "Fechar",
   "cardAdvancedCopy": "Cópia",
   "cardAdvancedCopyGame": "Seu jogo",

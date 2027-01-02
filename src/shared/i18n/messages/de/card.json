@@ -9,6 +9,15 @@
   "cardAdvanced": "Erweiterte Infos",
   "cardAdvancedAi": "KI und Kosten",
   "cardAdvancedAsked": "Dein Wunsch",
+  "cardAdvancedBranchDrawing": "Die Branches deines Spiels, neuester Stand zuerst",
+  "cardAdvancedBranchEmpty": "Hier ist noch nichts gespeichert",
+  "cardAdvancedBranchGone": "Diese Kopie liegt nicht auf dem Computer des GM, darum lassen sich ihre Branches nicht zeichnen.",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "one": "{count} weiterer Stand",
+    "other": "{count} weitere Stände"
+  },
+  "cardAdvancedBranchStarts": "Beginnt hier: {names}",
   "cardAdvancedClose": "Schließen",
   "cardAdvancedCopy": "Kopie",
   "cardAdvancedCopyGame": "Dein Spiel",

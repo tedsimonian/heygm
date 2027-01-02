@@ -129,7 +129,11 @@ A job's tabs, each only where it holds something, are `What it did`, `What you a
   `GOAL` is the goal whole in `--fg-1`, with the person's words folded under it, closed, the fold's name counting them (`Your 2 messages`): a quiet caret line in `--fg-3` that opens to why it was filed, why the GM built without a plan, the person's words verbatim behind a `--line-2` hairline, and later asks with their short ages.
   Then `PROJECT`, `TAGS` once the project has tags or the task carries one (`docs/task-tags.md`), and `PULL REQUESTS` while the task has more than one, a line for each in number order with its `#N` in mono, its state, and `merging it closes the task` on the one whose merge does.
   Tags are in `--fg-1`, parted by `,`, or `No tags` in `--fg-3`, then `Edit tags` as a quiet text button that opens the row menu (`RowMenu`) of the project's tags, each its name over its description with an on/off switch, a tick saving at once and leaving the menu open.
-- **Copy**: a drawing of the game's line in `--ok` with the helper's copy beside it in `--accent`, its key, `Your game is safe: the work happens in a copy.` and the copy's name in mono.
+- **Copy**: `Your game is safe: the work happens in a copy.`, then the branches as Git holds them, newest save first, and the copy's name in mono.
+  Each line is one 22px column, 3px wide: the game in `--ok` with square points, the job's copy in `--hot`, and other open copies in `--slot-premium`, `--warn` and `--person`, all with round points.
+  A line's name stands in its color at its newest point, and the save a copy started from says `Art guy's copy starts here` under its words in `--fg-3`.
+  A copy bends out of the point it started from; an open point is a copy with nothing saved yet; a dashed piece with `3 more saves` stands for saves left out.
+  Words that do not fit show whole on rest.
 - **Files**: the Files tab's list.
 - **AI and cost**: one row for each fact, its name in `--fg-3` in a 7.5em column and its value in `--fg-1`, `--text-sm`, a `--line-1` hairline under each: `Model`, `Difficulty` as its badge, `Reasoning`, the pull request with its checks as one state, `Review`, `Number` (the task's key), `Delivery` (`Pull request · Default rigor`), `Priority`, `Runs on`, `Use`, `Run` while a heavy run is declared, and `Spend`; then the footnote saying why that model, and Why this model.
   Model opens the model menu on started work that may switch (`docs/task-record.md`, "The model menu").

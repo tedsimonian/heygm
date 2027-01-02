@@ -773,6 +773,13 @@
     <string name="cardAdvanced">高级信息</string>
     <string name="cardAdvancedAi">AI 与费用</string>
     <string name="cardAdvancedAsked">你的要求</string>
+    <string name="cardAdvancedBranchDrawing">游戏的分支,最新保存在前</string>
+    <string name="cardAdvancedBranchEmpty">这里还没有保存内容</string>
+    <string name="cardAdvancedBranchGone">此副本不在 GM 的电脑上,因此无法画出它的分支。</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">还有 %1$s 次保存</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">从这里开始:%1$s</string>
     <string name="cardAdvancedClose">关闭</string>
     <string name="cardAdvancedCopy">副本</string>
     <string name="cardAdvancedCopyGame">你的游戏</string>

@@ -597,6 +597,24 @@
       <string>La vérification en échec a réussi en étant relancée. Le lot fusionne de lui-même dès que les %1$ld autres vérifications se terminent. Rien n’est attendu de vous.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld autre sauvegarde</string>
+      <key>many</key>
+      <string>%1$ld d’autres sauvegardes</string>
+      <key>other</key>
+      <string>%1$ld autres sauvegardes</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

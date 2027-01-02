@@ -9,6 +9,17 @@
   "cardAdvanced": "Подробности для опытных",
   "cardAdvancedAi": "ИИ и цена",
   "cardAdvancedAsked": "Твоя просьба",
+  "cardAdvancedBranchDrawing": "Ветки вашей игры, сначала новые сохранения",
+  "cardAdvancedBranchEmpty": "Здесь пока ничего не сохранено",
+  "cardAdvancedBranchGone": "Этой копии нет на компьютере GM, поэтому её ветки нельзя нарисовать.",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "one": "Ещё {count} сохранение",
+    "few": "Ещё {count} сохранения",
+    "many": "Ещё {count} сохранений",
+    "other": "Ещё {count} сохранения"
+  },
+  "cardAdvancedBranchStarts": "Начинается здесь: {names}",
   "cardAdvancedClose": "Закрыть",
   "cardAdvancedCopy": "Копия",
   "cardAdvancedCopyGame": "Ваша игра",

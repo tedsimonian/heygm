@@ -597,6 +597,24 @@
       <string>A verificação que falhou passou ao rodar de novo. Ele é mesclado sozinho assim que as outras %1$ld verificações terminarem. Nada é necessário de você.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Mais %1$ld salvamento</string>
+      <key>many</key>
+      <string>Mais %1$ld de salvamentos</string>
+      <key>other</key>
+      <string>Mais %1$ld salvamentos</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

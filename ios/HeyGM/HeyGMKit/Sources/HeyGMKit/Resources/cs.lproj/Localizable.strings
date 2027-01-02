@@ -671,6 +671,10 @@
 "cardAdvanced" = "Pokročilé informace";
 "cardAdvancedAi" = "AI a cena";
 "cardAdvancedAsked" = "Co jsi chtěl/a";
+"cardAdvancedBranchDrawing" = "Větve vaší hry od nejnovějšího uložení";
+"cardAdvancedBranchEmpty" = "Zatím tu není nic uloženo";
+"cardAdvancedBranchGone" = "Tato kopie není na počítači GM, takže její větve nelze nakreslit.";
+"cardAdvancedBranchStarts" = "Začíná zde: %1$@";
 "cardAdvancedClose" = "Zavřít";
 "cardAdvancedCopy" = "Kopie";
 "cardAdvancedCopyGame" = "Vaše hra";
