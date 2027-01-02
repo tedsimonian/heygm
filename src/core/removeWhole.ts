@@ -57,10 +57,9 @@ export function removeAll(path: string): boolean {
 
 function writable(path: string): void {
   const stat = lstatSync(path);
-  if (!stat.isDirectory()) {
-    if (stat.isFile() && hostPlatformProfile().windows) chmodSync(path, 0o600);
-    return;
-  }
-  chmodSync(path, (stat.mode & 0o7777) | 0o700);
+  const folder = stat.isDirectory();
+  if (!folder && !(stat.isFile() && hostPlatformProfile().windows)) return;
+  chmodSync(path, (stat.mode & 0o7777) | (folder ? 0o700 : 0o600));
+  if (!folder) return;
   for (const entry of readdirSync(path)) writable(join(path, entry));
 }
