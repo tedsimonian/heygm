@@ -8,10 +8,10 @@ A game with no map is only watched there (`Playtests.watch`; `docs/game-map.md`,
 ## Permission
 
 Nothing is looked for and no game is played before the person says yes.
-Three things open a web game's page without that question:
+Four things open a web game's page without that question:
 the picture diary (`docs/game-path.md`,
 "The picture diary"),
-the basic check of a game with no map (`Playtests.watch`) and a helper's `compare` of its page before and after a change (`docs/task-browser.md`,
+the basic check of a game with no map (`Playtests.watch`) , a helper's `play` of its page from a script, and its `compare` of its page before and after a change (`docs/task-browser.md`,
 "Before and after").
 All use the hidden page, which is silent, takes no window, keyboard or mouse from the person and reaches only the game's own files, and the basic check presses no key.
 A question for each version of each small job would teach the person to press yes without reading.

@@ -60,6 +60,24 @@ describe("a helper opens a page of its own files", () => {
     browsers.closeTask("t1");
   });
 
+  it("names one script after sixty presses by hand on a page of files, until the next turn", async () => {
+    const places = { pages: {} as never, evidenceDir: "", workingCopy: "", tempDir: "" };
+    const { browsers } = harness({ compare: () => places });
+    const helper = browsers.forTask("t1");
+    const press = () => helper.act({ action: "press", key: "Enter" } as never);
+    await helper.navigate({ url: "https://example.com/" });
+    for (let n = 0; n < 61; n += 1) await press();
+    expect((await press()).text).not.toContain("play index.html --script");
+    await helper.navigate({ url: "index.html", folder: game("One") });
+    for (let n = 0; n < 60; n += 1) await press();
+    const late = await press();
+    expect(late.refused).toBeTruthy();
+    expect(late.text).toContain("play index.html --script");
+    browsers.turn("t1", true);
+    expect((await press()).text).not.toContain("play index.html --script");
+    browsers.closeTask("t1");
+  });
+
   it("counts no picture of an address another task's browser had open first, whatever its name", async () => {
     const { browsers, evidence } = harness();
     const taken = async () => (await takenPictures(join(evidence, "t2"))).size;

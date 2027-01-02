@@ -241,6 +241,9 @@ const OPEN_SPEC = "open <url or file.html> [--start <command> --within <seconds>
 // i18n-exempt: a command's usage, read in the helper's shell
 const COMPARE_SPEC =
   "compare <file.html> [--from <commit>] [--name <name>] [--press <keys>] [--after <seconds>] [--size <WxH>]";
+// i18n-exempt: a command's usage, read in the helper's shell
+const PLAY_SPEC =
+  "play <file.html> --script <file.js>[,<file.js>] [--part] [--speed <2-10>] [--size <WxH>]";
 const SCROLL_DIRECTIONS = ["up", "down", "top", "bottom"] as const;
 type ScrollDirection = (typeof SCROLL_DIRECTIONS)[number];
 
@@ -557,6 +560,41 @@ export function browserCommands(
         "--after": "value",
         "--size": "value",
       },
+    ),
+    play: command(
+      PLAY_SPEC,
+      // i18n-exempt: a command's help, read in the helper's shell
+      `Play a page of plain files from one script, in a hidden page with real keys and clicks: one command for a whole play, in seconds. The script, in your working copy or temp folder, runs inside the page, so it reads the game's own top-level values and functions. It uses: await play.key("ArrowRight", 0.5), held half a second; await play.click("#start"), a selector, the words on a button, or parts of the width and height such as play.click(0.5, 0.5); play.fill("#name", "Ann"); await play.wait(2); await play.until(() => score > 0, 10), within ten seconds; await play.check("bees come home", () => bees > 0, bees), which goes on when it fails; await play.photo("night"), saved as night.png. Two scripts with a comma: the page opens again between them and keeps what it saved. --speed plays the game's clock that many times faster, step by step; sounds and CSS motion keep their pace. A whole play has 45 seconds. After two whole plays in a turn, the last one clean, only --part plays: what you changed or one missing photo, in 12 seconds.`,
+      async (args, browser) => {
+        const page = args.positional[0];
+        const { "--script": script, "--part": part, "--speed": speed, "--size": size } = args.flags;
+        const scripts = typeof script === "string" ? script.split(",").filter(Boolean) : [];
+        if (!page || args.positional.length > 1 || scripts.length === 0)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("play needs one HTML file and its --script", usage("play", PLAY_SPEC));
+        const times = speed === undefined ? 1 : Number(speed);
+        if (!Number.isInteger(times) || times < 1 || times > 10)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("--speed is a whole number up to 10", usage("play", PLAY_SPEC));
+        const [, width, height] = /^(\d{3,4})x(\d{3,4})$/.exec(String(size ?? "")) ?? [];
+        if (size !== undefined && !width)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("--size needs a width and height, such as 1280x720", usage("play", PLAY_SPEC));
+        return ask(
+          browser,
+          "play",
+          "play",
+          {
+            page,
+            scripts,
+            ...(part ? { part: true } : {}),
+            ...(times > 1 ? { speed: times } : {}),
+            ...(width ? { size: { width: Number(width), height: Number(height) } } : {}),
+          },
+          NO_RULES,
+        );
+      },
+      { "--script": "value", "--part": "switch", "--speed": "value", "--size": "value" },
     ),
     pages: command(
       "pages",

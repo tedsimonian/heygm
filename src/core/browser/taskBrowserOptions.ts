@@ -20,6 +20,7 @@ import type {
 import type { KeptPages } from "./keptPages";
 import type { AnswerProbe } from "./pageAnswers";
 import type { PageStarts } from "./pageStarts";
+import type { BrowserPlayInput } from "./playPage";
 import type { ProjectServer } from "./projectServer";
 import type { SignInStore } from "./savedSignInGrants";
 
@@ -37,6 +38,8 @@ export type HelperBrowser = {
   pages: () => Promise<BrowserAnswer>;
   /** A page before and after the change, played in a hidden page of its own; absent where the computer has none. */
   compare?: (input: BrowserCompareInput) => Promise<BrowserAnswer>;
+  /** A page played by a helper's script in a hidden page of its own; absent where the computer has none. */
+  play?: (input: BrowserPlayInput) => Promise<BrowserAnswer>;
 };
 
 export type TaskBrowsersOptions = {
@@ -68,7 +71,7 @@ export type TaskBrowsersOptions = {
    * for a file"). With none, it attaches nothing.
    */
   workingCopy?: (taskId: string) => string | undefined;
-  /** Where a page is compared with an earlier version (docs/task-browser.md, "Before and after"); none compares nothing. */
+  /** Where a page is compared with an earlier version, or played by a script (docs/task-browser.md, "Before and after"); none does neither. */
   compare?: (taskId: string) => ComparePlaces | undefined;
   /**
    * One line on the task's own timeline: words, or the app's own words as a

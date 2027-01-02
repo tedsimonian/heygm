@@ -8,6 +8,12 @@ The sizes come from one real game's bill.
 A change's pictures took about five requests and, in three jobs, a server of the helper's own.
 Home: the command's own help; the helper's browser line, the small job's prompt and the refusal of a picture the browser did not take name it, about 20, 35 and 20 tokens.
 
+**A whole play in one command.**
+`heygm-browser-axi play` runs a helper's script in a hidden page, with real keys, checks and photos.
+In a timed race a first version took 100 minutes, 62 of them eight whole plays by hand; seven of those found nothing.
+The app refuses a third whole play after a clean one, and presses by hand past 60 in a turn; both refusals name what passes.
+Home: the command's own help; the first version's page, the small job's prompt and the helper's browser line name it, about 75, 60 and 25 tokens.
+
 **App actions in short.**
 An `app_state` area answers the first sentence of each action's line, its tier, `allowedNow` and a short current value.
 The general area goes from about 38,800 characters to about 11,400; the whole rule and the value format are the one-action read's, which now carries the line too.

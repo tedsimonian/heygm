@@ -7,6 +7,7 @@ import type {
   BrowserInspectInput,
   BrowserNavigateInput,
 } from "../browser/helperCommands";
+import type { BrowserPlayInput } from "../browser/playPage";
 import type { AppToolOp, AppToolReply, BridgeToolSpec } from "./appToolCommands";
 import type { AppToolWordsMode } from "./appToolWords";
 import type { AssetsOp, AssetsReply } from "./assetCommands";
@@ -35,7 +36,15 @@ import type { StopsOp, StopsReply } from "./stopCommands";
 export const AXI_KEY_HEADER = "x-heygm-axi-key";
 
 /** The task browser's operations a command may ask for: `HelperBrowser`'s, nothing more. */
-export type BrowserOp = "navigate" | "inspect" | "act" | "capture" | "close" | "pages" | "compare";
+export type BrowserOp =
+  | "navigate"
+  | "inspect"
+  | "act"
+  | "capture"
+  | "close"
+  | "pages"
+  | "compare"
+  | "play";
 
 export type BrowserOpInput = {
   navigate: BrowserNavigateInput;
@@ -45,6 +54,7 @@ export type BrowserOpInput = {
   close: BrowserCloseInput;
   pages: Record<string, never>;
   compare: BrowserCompareInput;
+  play: BrowserPlayInput;
 };
 
 /** A browser answer as it crosses into the command process: never the picture's bytes. */

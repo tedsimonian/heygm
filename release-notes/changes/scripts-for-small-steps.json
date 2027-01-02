@@ -2,6 +2,18 @@
   "bump": "patch",
   "entries": [
     {
+      "id": "one-script-play",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Your game is tested much faster",
+      "body": "HeyGM now plays your browser game from start to end with one script, and no longer plays it all again when nothing was wrong. A small fix gets a short test of that part.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
       "id": "before-after-by-app",
       "kind": "improvement",
       "area": "tasks",

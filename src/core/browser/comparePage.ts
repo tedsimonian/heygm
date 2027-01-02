@@ -300,8 +300,13 @@ export function sideBySide(before: Picture, after: Picture, box: Box | undefined
   const out: Picture = { width, height, rgb: Buffer.alloc(width * height * 3, 128) };
   for (const [column, from] of [before, after].entries()) {
     const x = column * (half.width + GAP);
-    draw(out, { x, y: 0, ...half }, from, { x: 0, y: 0, width: from.width, height: from.height });
-    if (small) draw(out, { x, y: half.height + GAP, ...half }, from, small);
+    drawPicture(out, { x, y: 0, ...half }, from, {
+      x: 0,
+      y: 0,
+      width: from.width,
+      height: from.height,
+    });
+    if (small) drawPicture(out, { x, y: half.height + GAP, ...half }, from, small);
   }
   return out;
 }
@@ -324,7 +329,7 @@ function around(box: Box, shape: { width: number; height: number }, within: Pict
   };
 }
 
-function draw(out: Picture, to: Box, from: Picture, part: Box): void {
+export function drawPicture(out: Picture, to: Box, from: Picture, part: Box): void {
   for (let y = 0; y < to.height; y++) {
     const row = Math.min(from.height - 1, part.y + Math.floor((y * part.height) / to.height));
     for (let x = 0; x < to.width; x++) {

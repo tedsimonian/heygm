@@ -464,6 +464,7 @@
         "!src/core/core.settings.doors.test.ts",
         "!src/core/core.settings.reads.test.ts",
         "!src/core/browser/comparePage.integration.test.ts",
+        "!src/core/browser/playPage.integration.test.ts",
         "!src/core/core.settings.test.ts",
         "!src/core/core.settings.trail.test.ts",
         "!src/core/core.settingsParity.test.ts",

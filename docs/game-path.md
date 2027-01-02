@@ -357,6 +357,7 @@ The helper commits the answers beside the game as `game/vision.md`, a line for e
 Every later helper reads it first (`studio.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
 The app never writes this page; once it is in the game, a second AI reads each later version against it (`docs/game-judge.md`).
 Change the page it is given only with a new race.
+Its helper plays the game from one script in one command, and the app refuses a third whole play after a clean one (`docs/task-browser.md`, "A whole play in one script").
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
 What a card or a game skill teaches comes from people who made such games, the maker of the engine, store or console, or published research; what HeyGM adds itself is marked **Ours**.
 Link the original, not a copy of it, and never a post whose author has no games, teaching or published work behind them (`tests/game-advice-sources.test.ts`).

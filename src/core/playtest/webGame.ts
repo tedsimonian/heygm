@@ -86,7 +86,25 @@ const wordsOf = (args: unknown): string =>
     .map((arg) => (arg.value === undefined ? (arg.description ?? "") : String(arg.value)))
     .join(" ");
 
-export function webGames(host: HostPlaytestPages): StartGame {
+/** What a caller adds to the page itself (docs/task-browser.md, "A whole play in one script"). */
+export type PageExtras = {
+  /** Runs in the page before the game. */
+  before: string;
+  /** What the page tells through `globalThis[name]`, as words. */
+  tells: { name: string; heard: (words: string) => void };
+};
+
+export type RunningWebGame = RunningGame & {
+  /** Runs words of a program in the page; a throw there is thrown here. */
+  evaluate: (expression: string) => Promise<unknown>;
+  /** Opens the page again with what it saved kept; `ready` says when it shows. */
+  reload: () => Promise<void>;
+};
+
+export function webGames(
+  host: HostPlaytestPages,
+  extras?: PageExtras,
+): (input: Parameters<StartGame>[0]) => Promise<RunningWebGame> {
   return async ({ plan, gameDir }) => {
     // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (!("page" in plan.start)) throw new NotTested("The plan names no page to open.");
@@ -123,6 +141,8 @@ export function webGames(host: HostPlaytestPages): StartGame {
         if (method === "Runtime.bindingCalled" && params.name === FRAME) {
           const at = Number(params.payload);
           if (Number.isFinite(at)) frames.push(at);
+        } else if (method === "Runtime.bindingCalled" && params.name === extras?.tells.name) {
+          extras?.tells.heard(String(params.payload));
         } else if (method === "Page.frameNavigated") {
           const { parentId } = (params.frame ?? {}) as { parentId?: string };
           if (!parentId) shown = true;
@@ -154,6 +174,10 @@ export function webGames(host: HostPlaytestPages): StartGame {
         mobile: false,
       });
       await send("Runtime.addBinding", { name: FRAME });
+      if (extras) {
+        await send("Runtime.addBinding", { name: extras.tells.name });
+        await send("Page.addScriptToEvaluateOnNewDocument", { source: extras.before });
+      }
       await send("Page.addScriptToEvaluateOnNewDocument", { source: pageScript(plan.seed) });
       const seed = plan.seed === null ? "" : `?seed=${plan.seed}`;
       const path = plan.start.page.split("/").map(encodeURIComponent).join("/");
@@ -193,6 +217,18 @@ export function webGames(host: HostPlaytestPages): StartGame {
             button: "left",
             clickCount: 1,
           });
+        },
+        evaluate: async (expression) => {
+          const { result, exceptionDetails: thrown } = (await send("Runtime.evaluate", {
+            expression,
+            returnByValue: true,
+          })) as { result?: RemoteObject; exceptionDetails?: { exception?: RemoteObject } };
+          if (thrown) throw new Error(thrown.exception?.description ?? "unknown");
+          return result?.value;
+        },
+        reload: async () => {
+          shown = false;
+          await send("Page.reload");
         },
         // A page that never asks for a drawing step counts its time some other way.
         frames: () => (frames.length === 0 ? null : frames),

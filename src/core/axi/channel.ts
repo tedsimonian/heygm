@@ -22,6 +22,7 @@ import { browserPolicyRefusal } from "../browser/browserPolicy";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import { NO_COMPARE_WORDS } from "../browser/comparePage";
 import { refused } from "../browser/helperCommands";
+import { NO_PLAY_WORDS } from "../browser/playPage";
 import type { HelperBrowser } from "../browser/taskBrowsers";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
@@ -272,6 +273,7 @@ const OPS: ReadonlySet<BrowserOp> = new Set([
   "close",
   "pages",
   "compare",
+  "play",
 ]);
 
 type Grant = {
@@ -1447,7 +1449,7 @@ export class AxiChannel {
     // A saved start runs, and a page's file is found, in the folder the command's shell was in,
     // as the channel knows it.
     const input = (
-      op === "compare"
+      op === "compare" || op === "play"
         ? { ...asked, folder: cwd }
         : op !== "navigate"
           ? asked
@@ -1462,7 +1464,9 @@ export class AxiChannel {
         ? browser.pages()
         : op === "compare"
           ? (browser.compare?.(input) ?? refused(NO_COMPARE_WORDS))
-          : browser[op](input));
+          : op === "play"
+            ? (browser.play?.(input) ?? refused(NO_PLAY_WORDS))
+            : browser[op](input));
       return answer;
     } catch (error) {
       return {

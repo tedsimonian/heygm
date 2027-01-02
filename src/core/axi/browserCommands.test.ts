@@ -127,6 +127,11 @@ describe("heygm-browser-axi's commands", () => {
     ],
     [["screenshot", "--uid", "@g3:e4"], "capture", { ref: "g3:e4" }],
     [
+      ["play", "index.html", "--script", "a.js,b.js", "--part", "--speed", "4"],
+      "play",
+      { page: "index.html", scripts: ["a.js", "b.js"], part: true, speed: 4 },
+    ],
+    [
       ["compare", "index.html", "--from", "abc123", "--name", "cactus", "--press", "Enter a:2"],
       "compare",
       { page: "index.html", from: "abc123", name: "cactus", press: "Enter a:2" },
@@ -172,6 +177,8 @@ describe("heygm-browser-axi's commands", () => {
     ["snapshot", "--find", "x", "--full"],
     ["screenshot", "--uid", "@g3:e1", "--full-page"],
     ["compare"],
+    ["play", "index.html"],
+    ["play", "index.html", "--script", "a.js", "--speed", "11"],
     ["compare", "index.html", "--after", "soon"],
     ["compare", "index.html", "--size", "big"],
     ["wait"],
@@ -187,7 +194,7 @@ describe("heygm-browser-axi's commands", () => {
   // The approved design (rev-10), with the person's choice on an earlier task that a
   // helper attaches a file a page asked for from its own working copy, and
   // an earlier task's that it takes back its own request for the person's help.
-  it("offers exactly the approved commands, and nothing that runs script, answers a dialog, emulates, profiles or updates", async () => {
+  it("offers exactly the approved commands, and nothing that runs script in a page of the web, answers a dialog, emulates, profiles or updates", async () => {
     expect(Object.keys(BROWSER_COMMANDS).sort()).toEqual(
       [
         "back",
@@ -203,6 +210,7 @@ describe("heygm-browser-axi's commands", () => {
         "network",
         "open",
         "pages",
+        "play",
         "press",
         "reload",
         "screenshot",
