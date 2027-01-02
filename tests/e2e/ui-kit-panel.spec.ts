@@ -122,9 +122,9 @@ test.describe("the fixture extensions the data skills teach", () => {
         { timeout: 60_000 },
       )
       .toEqual([
-        ["studio-reports", "compiled"],
         ["open-prs", "compiled"],
         ["quota-glance", "compiled"],
+        ["studio-reports", "compiled"],
         ["tokyo-clock", "compiled"],
       ]);
   });

@@ -190,7 +190,7 @@ function seed(
 
 /** A decision on a task in each project, and one about no task, raised before the window opens. */
 const CARDS = [
-  { id: "card-gm", taskId: "gm-2", title: "Which test owns the flaky retry?" },
+  { id: "card-hgm", taskId: "gm-2", title: "Which test owns the flaky retry?" },
   { id: "card-web", taskId: "web-1", title: "Merge the new pricing page?" },
   { id: "card-lab", taskId: "lab-1", title: "Which ledger row is right?" },
   { id: "card-gm", title: "Read the release notes before the alpha?" },

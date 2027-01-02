@@ -72,14 +72,14 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
       .poll(() => forgottenAreaCalls.areas, { timeout: 30_000 })
       .toEqual([undefined, "art"]);
     await pressKey(place(page, "art"), "Enter");
-    const coin = list(page).locator("[data-studio-closer-gm]").filter({ hasText: COIN_TITLE });
+    const coin = list(page).locator("[data-studio-closer-helper]").filter({ hasText: COIN_TITLE });
     await expect(coin).toBeVisible({ timeout: 30_000 });
     await expect(coin).toContainText("Art guy");
     await page.keyboard.press("Escape");
 
     await pressKey(place(page, "code"), "Enter");
     await expect(list(page)).toHaveAttribute("data-studio-closer", "code");
-    await expect(list(page).locator("[data-studio-closer-gm]")).toHaveCount(0);
+    await expect(list(page).locator("[data-studio-closer-helper]")).toHaveCount(0);
   } finally {
     await close();
   }
